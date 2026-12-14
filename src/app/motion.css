@@ -186,3 +186,22 @@ button:active > .btn-primary { transform: scale(0.97); }
   .m-fill { animation: none !important; stroke-dashoffset: 0; }
   .btn-option, .btn-primary { transition: none; }
 }
+
+/* ---------- Narrator intro (Stage `hero`) ----------
+ * The big head pops in with a squashy spring, says one line, then Stage
+ * shrinks it into place (a FLIP in script). Reduced motion: Stage skips it. */
+.hero-head { display: block; line-height: 0; }
+.hero-head svg { width: min(66vw, 300px); height: auto; }
+.m-hero { animation: m-hero 760ms var(--ease-pop) both; transform-origin: 50% 90%; }
+.m-hero-line { animation: m-hero-line 420ms var(--ease-pop) 420ms both; transform-origin: 50% 0; }
+@keyframes m-hero {
+  0% { opacity: 0; transform: translateY(40px) scale(0.25, 0.2) rotate(-10deg); }
+  45% { opacity: 1; transform: translateY(-14px) scale(1.06, 1.12) rotate(4deg); }
+  65% { transform: translateY(4px) scale(1.1, 0.9) rotate(-2deg); }
+  82% { transform: translateY(-3px) scale(0.98, 1.03) rotate(1deg); }
+  100% { transform: none; }
+}
+@keyframes m-hero-line { from { opacity: 0; transform: scale(0.6) translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .m-hero, .m-hero-line { animation: none !important; }
+}

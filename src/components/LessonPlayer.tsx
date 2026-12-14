@@ -162,7 +162,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
       >
         {node.type === "question" ? (
           <>
-            <Stage narrator={narrator} speakers={speakers} enter={motion.enter} talk={node.text} intro={intro} />
+            <Stage narrator={narrator} speakers={speakers} enter={motion.enter} hero={motion.hero} talk={node.text} intro={intro} />
             <h2 className="font-hand text-[1.75rem] font-bold leading-tight">{node.text}</h2>
             <div className="flex flex-col gap-3">
               {node.choices.map((c, i) => (
@@ -180,7 +180,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
           </>
         ) : (
           <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
-            <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} mood={mood} intro={intro} />
+            <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} intro={intro} />
             {node.type === "branch" && picked && (
               <span className="flex flex-wrap items-center gap-2 font-hand text-lg text-muted">
                 You picked

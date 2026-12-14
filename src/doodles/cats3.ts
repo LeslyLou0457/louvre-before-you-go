@@ -56,13 +56,31 @@ export function filters(u: string): string {
 <feComposite in="d" in2="holes" operator="in"/></filter>`;
 }
 
-/** A crayon patch: filled blob, a dashed broken rim and two lighter scribble rings. */
+/** Seeded crayon spiral: circular strokes winding in from the rim, like a wax crayon going round and round. */
+function spiral(cx: number, cy: number, rx: number, ry: number, seed: number, rot = 0, turns = 5): string {
+  let s = seed * 7919 + 104729;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  const n = Math.round(turns * 22);
+  const a0 = rnd() * 6.28;
+  let d = "";
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const a = a0 + t * turns * 2 * Math.PI;
+    const r = (0.95 - t * 0.8) * (1 + (rnd() * 2 - 1) * 0.06);
+    const x = rx * r * Math.cos(a), y = ry * r * Math.sin(a);
+    d += `${i ? "L" : "M"}${(cx + x * c - y * sn).toFixed(1)},${(cy + x * sn + y * c).toFixed(1)}`;
+  }
+  return d;
+}
+
+/** A crayon patch: filled blob, a dashed broken rim and circular crayon strokes on top. */
 function patch(u: string, cx: number, cy: number, rx: number, ry: number, seed: number, col: string, rot = 0, lite = "#fff"): string {
   const d = blob(cx, cy, rx, ry, seed, rot);
-  const r1 = blob(cx, cy, rx * 0.68, ry * 0.68, seed + 1, rot, 0.08);
-  const r2 = blob(cx, cy, rx * 0.36, ry * 0.36, seed + 2, rot, 0.08);
+  const turns = Math.max(3, Math.round(Math.max(rx, ry) / 4));
   return `<g filter="url(#c${u})"><path d="${d}" fill="${col}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="2.5 2"/>` +
-    `<path d="${r1}" fill="none" stroke="${lite}" stroke-width="1" stroke-dasharray="3 4" opacity=".22"/><path d="${r2}" fill="none" stroke="${lite}" stroke-width="1" stroke-dasharray="2 5" opacity=".2"/></g>`;
+    `<path d="${spiral(cx, cy, rx, ry, seed, rot, turns)}" fill="none" stroke="${lite}" stroke-width="1.4" stroke-dasharray="7 1.6" stroke-linejoin="round" opacity=".42"/>` +
+    `<path d="${spiral(cx + 1, cy - 1, rx * 0.9, ry * 0.9, seed + 3, rot + 0.4, turns - 1)}" fill="none" stroke="${lite}" stroke-width=".8" stroke-dasharray="3 3" opacity=".22"/></g>`;
 }
 
 /** A crayon stripe (tabby marking): a short thick stroke with a ragged edge. */
@@ -247,48 +265,84 @@ export function leslyAvatar(u: string) {
   return { body, eyes: eyes(x, y - 2, s), mouth: mouthW(x, y, s), mouthOpen: mouthOpen(x, y, s) };
 }
 
+
 /**
- * TT rolling the yarn ball; its strand writes `big` (the countdown) with
- * `small` under it. CSS animation only, off under prefers-reduced-motion.
- * Coordinates: 320 x 210, bold ultramarine ground.
+ * TT on the cover: a play-bow pounce. Front low, rear up and wiggling, tail
+ * whipping, ears twitching; he springs at the ball (stretch), lands (squash)
+ * and bats it, so it spins and hops while its strand writes `big` (the
+ * countdown) with `small` under it. A loop of yarn has caught his front paw.
+ * CSS animation only, off under prefers-reduced-motion (the pose and the
+ * number stay). Coordinates: 320 x 210, bold ultramarine ground.
  */
 export function ttYarnScene(u: string, big: string, small: string, title: string): string {
-  const fs = big.length > 3 ? 46 : 80;
-  const ny = fs > 60 ? 116 : 102;
+  const fs = big.length > 3 ? 44 : 78;
+  const ny = fs > 60 ? 104 : 92;
   const font = "font-family:var(--font-gaegu),Gaegu,'Comic Sans MS',cursive";
-  return `${svgOpen("0 0 320 210", title)}<defs>${filters(u)}</defs>
+  const FUR = "#a08d78", DARK = "#5a4a3c", CREAM = "#f7f1e6", YARN = "#f08a6c";
+  // Silhouette: chest low on the left, back rising to a raised rump, hind leg down.
+  const SIL = "M150,178 Q156,150 190,130 Q214,96 252,90 Q292,86 294,122 Q296,148 286,166 L290,188 Q278,197 264,190 L262,168 Q236,160 214,178 Q190,186 150,178Z";
+  const HEADP = "M44,84 Q42,46 100,46 Q158,46 156,84 Q166,132 100,134 Q34,132 44,84Z";
+  const box = (o: string) => `transform-box:view-box;transform-origin:${o}`;
+  return `${svgOpen("0 0 320 210", title)}<defs>${filters(u)}<clipPath id="s${u}"><path d="${SIL}"/></clipPath><clipPath id="k${u}"><path d="${HEADP}"/></clipPath></defs>
 <style>
-.ty${u} *{transform-box:fill-box}
 .ty${u} .n{stroke-dasharray:520;stroke-dashoffset:520;animation:ty${u}d 2.4s .3s ease-out forwards}
 .ty${u} .s{stroke-dasharray:400;stroke-dashoffset:400;animation:ty${u}d 2s ease-out forwards}
 .ty${u} .f{opacity:0;animation:ty${u}f .8s 2.2s forwards}
-.ty${u} .ball{transform-origin:center;animation:ty${u}r 3.2s ease-in-out infinite}
-.ty${u} .wind{transform-origin:center;animation:ty${u}s 3.2s ease-in-out infinite}
-.ty${u} .cat{transform-origin:50% 100%;animation:ty${u}t 3.2s ease-in-out infinite}
-.ty${u} .paw{transform-origin:100% 0%;animation:ty${u}b 3.2s ease-in-out infinite}
-.ty${u} .tail{transform-origin:0% 100%;animation:ty${u}w 1.6s ease-in-out infinite alternate}
+.ty${u} .hop{${box("200px 194px")};animation:ty${u}hop 2.8s cubic-bezier(.4,0,.3,1) infinite}
+.ty${u} .wig{${box("140px 190px")};animation:ty${u}wig 2.8s ease-in-out infinite}
+.ty${u} .head{${box("170px 160px")};animation:ty${u}head 2.8s ease-in-out infinite}
+.ty${u} .el{${box("120px 152px")};animation:ty${u}ear 1.4s ease-in-out infinite}
+.ty${u} .er{${box("150px 146px")};animation:ty${u}ear 1.4s .35s ease-in-out infinite}
+.ty${u} .tail{${box("288px 112px")};animation:ty${u}tail .7s ease-in-out infinite alternate}
+.ty${u} .tie{${box("158px 156px")};animation:ty${u}tie 1.4s ease-in-out infinite alternate}
+.ty${u} .ball{${box("104px 196px")};animation:ty${u}ball 2.8s cubic-bezier(.3,0,.3,1) infinite}
+.ty${u} .spin{${box("104px 176px")};animation:ty${u}spin 2.8s ease-in-out infinite}
+.ty${u} .zip{opacity:0;animation:ty${u}zip 2.8s linear infinite}
 @keyframes ty${u}d{to{stroke-dashoffset:0}}
 @keyframes ty${u}f{to{opacity:1}}
-@keyframes ty${u}r{0%,100%{transform:translateX(0)}45%{transform:translateX(-22px)}60%{transform:translateX(-18px)}}
-@keyframes ty${u}s{0%,100%{transform:rotate(0)}45%,60%{transform:rotate(-150deg)}}
-@keyframes ty${u}t{0%,100%{transform:rotate(0)}40%{transform:rotate(-3deg)}70%{transform:rotate(2deg)}}
-@keyframes ty${u}b{0%,25%,100%{transform:rotate(0)}38%{transform:rotate(-24deg)}50%{transform:rotate(0)}}
-@keyframes ty${u}w{from{transform:rotate(-6deg)}to{transform:rotate(10deg)}}
-@media (prefers-reduced-motion:reduce){.ty${u} *{animation:none!important}.ty${u} .n,.ty${u} .s{stroke-dashoffset:0}.ty${u} .f{opacity:1}}
+@keyframes ty${u}hop{0%,8%{transform:none}22%{transform:scale(1.04,.93)}38%{transform:scale(1.06,.9)}48%{transform:translate(-14px,-16px) scale(.93,1.09) rotate(-5deg)}58%{transform:translate(-8px,0) scale(1.1,.86)}68%{transform:translate(-3px,-2px) scale(.97,1.04)}80%,100%{transform:none}}
+@keyframes ty${u}wig{0%,10%,44%,100%{transform:none}16%{transform:rotate(-2.4deg)}22%{transform:rotate(2.4deg)}28%{transform:rotate(-2.4deg)}34%{transform:rotate(2.4deg)}40%{transform:rotate(-1deg)}}
+@keyframes ty${u}head{0%,100%{transform:rotate(-10deg)}30%{transform:rotate(-16deg) translateY(2px)}50%{transform:rotate(4deg) translateY(-2px)}64%{transform:rotate(-6deg)}}
+@keyframes ty${u}ear{0%,60%,100%{transform:none}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}}
+@keyframes ty${u}tail{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+@keyframes ty${u}tie{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes ty${u}ball{0%,46%{transform:none}52%{transform:translate(-12px,-22px) scale(.92,1.1)}60%{transform:translate(-20px,0) scale(1.18,.82)}66%{transform:translate(-22px,-6px)}74%{transform:translate(-20px,0) scale(1.06,.94)}88%,100%{transform:none}}
+@keyframes ty${u}spin{0%,46%{transform:none}74%{transform:rotate(-260deg)}100%{transform:rotate(-360deg)}}
+@keyframes ty${u}zip{0%,46%{opacity:0}50%,60%{opacity:1}68%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ty${u} *{animation:none!important}.ty${u} .n,.ty${u} .s{stroke-dashoffset:0}.ty${u} .f{opacity:1}.ty${u} .zip{opacity:0}}
 </style>
 <g class="ty${u}">
 <g filter="url(#p${u})"><rect x="2" y="2" width="316" height="206" rx="24" fill="#2f55b0"/></g>
-<path class="s" d="M150,186 C118,204 46,200 36,168 C30,146 48,132 58,${ny}" fill="none" stroke="#f08a6c" stroke-width="3" stroke-linecap="round"/>
-<text x="92" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="n" fill="none" stroke="#f08a6c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${big}</text>
-<text x="92" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="f" fill="#f08a6c" opacity=".45">${big}</text>
-<text x="92" y="146" text-anchor="middle" style="${font}" font-size="19" fill="#fbf3e0" class="f">${small}</text>
-<g class="ball"><g transform="translate(158 184)"><g class="wind"><g filter="url(#c${u})"><circle r="19" fill="#f08a6c"/></g>
-<path d="M-15-9 Q0-2 15-10 M-18 2 Q0 10 17 1 M-12 13 Q2 14 11 15 M-6-17 Q4 0 -2 18 M6-18 Q14 0 8 17" fill="none" stroke="#c9604a" stroke-width="2" stroke-linecap="round"/></g></g></g>
-<g class="cat"><g transform="translate(176 48) scale(.7)">
-<g class="tail"><path d="M170,190 Q206,178 196,138 Q192,124 182,128" fill="none" stroke="#8c7965" stroke-width="16" stroke-linecap="round"/></g>
-${body(u, { ...TT_COAT, tail: "none" })}<g filter="url(#p${u})">${TIE}</g>
-${eyes(100, 74, 1)}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1, "#2a2420")}
-<g class="paw"><g filter="url(#p${u})"><path d="M44,168 Q20,176 0,184 Q-12,188 -10,178 Q-6,168 6,166 Q26,160 44,152Z" fill="#a08d78"/><ellipse cx="-2" cy="177" rx="9" ry="7" fill="#f7f1e6"/></g></g>
+<path d="M30,196 Q160,190 300,196" fill="none" stroke="#21418e" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path class="s" d="M88,182 C60,196 22,192 20,160 C18,138 34,126 48,${ny + 6}" fill="none" stroke="${YARN}" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="n" fill="none" stroke="${YARN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${big}</text>
+<text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="f" fill="${YARN}" opacity=".45">${big}</text>
+<text x="62" y="136" text-anchor="middle" style="${font}" font-size="19"${small.length > 12 ? ' textLength="104" lengthAdjust="spacingAndGlyphs"' : ""} fill="#fbf3e0" class="f">${small}</text>
+<g class="zip" fill="none" stroke="#fbf3e0" stroke-width="2.4" stroke-linecap="round"><path d="M78,150 l-8,-6 M84,140 l-3,-9 M96,138 l2,-9"/></g>
+<g class="ball"><g class="spin">${patch(u, 104, 176, 20, 20, 12, YARN, 0, "#fff3e8")}
+<path d="M88,168 Q104,174 120,166 M86,180 Q104,188 122,178 M98,157 Q110,176 100,195" fill="none" stroke="#c9604a" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="hop"><g class="wig">
+<g class="tail"><g filter="url(#p${u})"><path d="M288,114 Q314,96 302,66 Q294,44 308,30" fill="none" stroke="${FUR}" stroke-width="14" stroke-linecap="round"/></g>
+<path d="M288,114 Q314,96 302,66 Q294,44 308,30" fill="none" stroke="${DARK}" stroke-width="14" stroke-dasharray="5 9" opacity=".85"/></g>
+<g filter="url(#p${u})"><path d="M276,170 L280,190 Q270,196 258,190 L256,170Z" fill="#8c7965"/>
+<path d="${SIL}" fill="${FUR}"/>
+<path d="M186,170 L122,186" stroke="${FUR}" stroke-width="15" stroke-linecap="round"/><path d="M176,178 L132,192" stroke="#8c7965" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="121" cy="186" rx="9" ry="7" fill="${CREAM}"/><ellipse cx="131" cy="192" rx="8" ry="6" fill="${CREAM}"/></g>
+<path d="M114,184 v4 M119,183 v5 M124,184 v4" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>
+<g clip-path="url(#s${u})">${stripe(u, "M206,112 Q216,124 212,140 M226,100 Q236,114 232,132 M246,92 Q256,106 252,124 M266,92 Q274,104 272,120", DARK, 7)}
+${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18, 10, 23, "#6e5c4b", -0.2, CREAM)}
+<g filter="url(#p${u})"><ellipse cx="182" cy="178" rx="20" ry="9" fill="${CREAM}"/></g></g>
+<path d="M124,190 q-10,-14 4,-16 q12,0 6,12" fill="none" stroke="${YARN}" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M118,188 Q108,182 104,180" fill="none" stroke="${YARN}" stroke-width="2" stroke-linecap="round"/>
+<g class="head"><g transform="translate(104 90) scale(.64)">
+<g class="el"><g filter="url(#p${u})"><path d="M48,66 L44,12 Q66,22 90,50Z" fill="${FUR}"/><path d="M54,58 L52,28 Q64,36 76,50Z" fill="${PINK}" opacity=".75"/></g></g>
+<g class="er"><g filter="url(#p${u})"><path d="M152,66 L156,12 Q134,22 110,50Z" fill="${FUR}"/><path d="M146,58 L148,28 Q136,36 124,50Z" fill="${PINK}" opacity=".75"/></g></g>
+<g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
+<g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
+<g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${TIE}</g></g>
+${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
+</g></g>
 </g></g>
 </g></svg>`;
 }

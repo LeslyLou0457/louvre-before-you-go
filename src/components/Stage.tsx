@@ -16,8 +16,14 @@
 // `intro`: the guide's one-time introduction (PRODUCT.md "0.5 pages and
 // interaction"), one extra handwritten line on the stage the first time a
 // player meets her; the player decides when, the stage only shows it.
+//
+// `hero`: the first screen a narrator is on in a level. A big head (about two
+// thirds of the screen width) pops in with a springy entrance and says one
+// short hello (heroLine), then shrinks smoothly into its normal place on the
+// stage (a FLIP from the big head's box) and the screen carries on. A tap on
+// the big head skips ahead. Under prefers-reduced-motion: only the final state.
 
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Head, type Mood } from "@/doodles/avatars";
 import type { Speaker, Voice } from "@/lib/types";
 
@@ -31,7 +37,21 @@ type Props = {
   talk?: string;
   /** A one-time line introducing the speaker, shown under the head. */
   intro?: string;
+  /** First screen of this narrator in the level: big head pops in, then shrinks. */
+  hero?: boolean;
 };
+
+/** Head sizes (px). Normal sizes leave a ~150 px bubble at a 320 px screen. */
+const HEAD = { voice: 92, talk: 92, quiet: 80 };
+const HERO_MS = 2600;
+
+/** The one line the big head says. */
+export function heroLine(speaker: Pick<Speaker, "name" | "kind">): string {
+  return speaker.kind === "guide" ? `Bonjour! I'm ${speaker.name}, your guide.` : `Bonjour! I'm ${speaker.name}.`;
+}
+
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * The tag under an imagined line (PRODUCT.md "Data format"): an artist's or
@@ -47,9 +67,71 @@ export function stageSpeakerId(narratorId: string | undefined, voice: Voice | un
   return voice ? voice.speaker : narratorId;
 }
 
-export default function Stage({ narrator, voice, speakers, enter, mood, talk, intro }: Props) {
+export default function Stage(props: Props) {
+  const { hero, voice, speakers, narrator } = props;
   const speaker = voice ? speakers[voice.speaker] : narrator;
+  // Derived, not stored: `hero` turns on only once the player is ready.
+  const [done, setDone] = useState(false);
+  const big = !!hero && !done && !reducedMotion();
+  const from = useRef<DOMRect | null>(null);
+  const heroRef = useRef<HTMLSpanElement>(null);
+  const smallRef = useRef<HTMLDivElement>(null);
+
+  function shrink() {
+    from.current = heroRef.current?.getBoundingClientRect() ?? null;
+    setDone(true);
+  }
+  useEffect(() => {
+    if (!big) return;
+    const t = setTimeout(shrink, HERO_MS);
+    return () => clearTimeout(t);
+  }, [big]);
+  // FLIP: the small head starts where the big one was and settles into place.
+  useLayoutEffect(() => {
+    if (big || !from.current) return;
+    const el = smallRef.current?.querySelector<HTMLElement>(".hd");
+    const a = from.current;
+    from.current = null;
+    if (!el?.animate) return;
+    const b = el.getBoundingClientRect();
+    const k = a.width / b.width;
+    el.animate(
+      [
+        { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${k})`, transformOrigin: "0 0" },
+        { transform: "none", transformOrigin: "0 0" },
+      ],
+      { duration: 560, easing: "cubic-bezier(.3,1.25,.5,1)" },
+    );
+  }, [big]);
+
   if (!speaker) return null;
+  if (big) {
+    return (
+      <div
+        className="hero-stage flex flex-col items-center gap-3 bg-stage px-3 pb-4 pt-5"
+        onClick={(e) => {
+          e.stopPropagation();
+          shrink();
+        }}
+      >
+        <span ref={heroRef} className="hero-head m-hero">
+          <Head speaker={speaker} size={240} mood={undefined} talk={heroLine(speaker)} enter={false} />
+        </span>
+        <p className="m-hero-line wobbly-alt border-2 border-ink bg-mat px-4 py-2 text-center font-hand text-[1.3rem] leading-snug">
+          {heroLine(speaker)}
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div ref={smallRef}>
+      <StageBody {...props} enter={props.enter && !hero} />
+    </div>
+  );
+}
+
+function StageBody({ narrator, voice, speakers, enter, mood, talk, intro }: Props) {
+  const speaker = (voice ? speakers[voice.speaker] : narrator)!;
 
   const introLine = intro ? (
     <p className="border-t border-line pt-1.5 font-hand text-lg leading-snug text-ink">{intro}</p>
@@ -58,7 +140,7 @@ export default function Stage({ narrator, voice, speakers, enter, mood, talk, in
   if (!voice) {
     const row = (
       <div className={`flex items-center gap-3 ${introLine ? "" : "bg-stage px-3 py-2"}`}>
-        <Head speaker={speaker} size={talk ? 76 : 64} enter={enter} mood={mood} talk={talk} />
+        <Head speaker={speaker} size={talk ? HEAD.talk : HEAD.quiet} enter={enter} mood={mood} talk={talk} />
         <span className="font-hand text-lg leading-tight text-muted">{speaker.name}</span>
       </div>
     );
@@ -75,7 +157,7 @@ export default function Stage({ narrator, voice, speakers, enter, mood, talk, in
   return (
     <figure className="flex flex-col gap-1.5 bg-stage px-3 py-3">
       <div className="flex items-start gap-2">
-        <Head speaker={speaker} size={76} boxClassName="mt-1" enter={enter} mood={mood} talk={voice.text} />
+        <Head speaker={speaker} size={HEAD.voice} boxClassName="mt-1" enter={enter} mood={mood} talk={voice.text} />
         <div
           className="m-bubble relative flex-1 pl-2"
           style={{ "--bubble-delay": enter ? "200ms" : mood ? "120ms" : "80ms" } as CSSProperties}

@@ -209,7 +209,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage }
       >
         {node.type === "question" ? (
           <>
-            <Stage narrator={narrator} speakers={speakers} enter={motion.enter} talk={node.text} />
+            <Stage narrator={narrator} speakers={speakers} enter={motion.enter} hero={motion.hero} talk={node.text} />
             <h2 className="font-hand text-[1.75rem] font-bold leading-tight">{node.text}</h2>
             <div className="flex flex-col gap-3">
               {node.choices.map((c, i) => (
@@ -228,7 +228,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage }
         ) : (
           <>
             <button type="button" onClick={() => go(node.next)} className="flex flex-col gap-4 text-left">
-              <Stage narrator={narrator} speakers={speakers} enter={motion.enter} mood={mood} />
+              <Stage narrator={narrator} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} />
               {qIndex === 0 && nodeId === start && (
                 <span className="font-hand text-xl font-bold leading-tight text-muted">{lesson.title}</span>
               )}
