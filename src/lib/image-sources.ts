@@ -136,4 +136,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:0_Psych%C3%A9_ranim%C3%A9e_par_le_baiser_de_l%27Amour_-_Canova_-_Louvre_1.JPG",
   "nymph-of-fontainebleau":
     "https://commons.wikimedia.org/wiki/File:La_Nymphe_de_Fontainebleau_-_Benvenuto_Cellini_-_Mus%C3%A9e_du_Louvre_Sculptures_MR_1706_%3B_N_15050.jpg",
+  "horse-restrained-by-a-groom-marly-horse":
+    "https://commons.wikimedia.org/wiki/File:Marly_horse_Louvre_MR1802.jpg",
 };

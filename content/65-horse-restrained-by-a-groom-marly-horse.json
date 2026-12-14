@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "horse-restrained-by-a-groom-marly-horse",
+    "title": "Horse Restrained by a Groom (Marly Horse)",
+    "artist": "Guillaume Coustou",
+    "year": "1745",
+    "image": "/images/horse-restrained-by-a-groom-marly-horse.jpg",
+    "imageCredit": "Photo: Jastrow, via Wikimedia Commons · CC BY 2.5",
+    "medium": "Carrara marble",
+    "dimensions": "H. 3.40 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091992"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "horse-restrained-by-a-groom-marly-horse-1",
+      "order": 1,
+      "title": "A horse that won't be tamed",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A marble horse three and a half metres high rears up, mouth open, mane flying. A young man braces his leg on a rock and hauls on the bridle.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Wild horse, strong arm. Which one is winning?"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Marly was a royal estate. Where exactly did he first stand?",
+          "choices": [
+            {
+              "label": "In front of the Louvre",
+              "next": "b2a"
+            },
+            {
+              "label": "Inside the royal stables",
+              "next": "b2b"
+            },
+            {
+              "label": "By the horse pond, on a tall pedestal",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It is in the Louvre now, but it was made for a royal garden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was carved in a workshop at the Louvre.",
+            "truth": "On a tall pedestal by the horse pond at Marly.",
+            "evidence": "The Louvre record; d'Argenville (1768); Grobert (1796)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A horse, but not indoors: he stood in the gardens.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a horse.",
+            "truth": "On a tall pedestal by the horse pond at Marly.",
+            "evidence": "The Louvre record; d'Argenville (1768); Grobert (1796)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. On a tall pedestal at the end of the terrace of the king's gardens at Marly, by the horse pond.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was he made alone?",
+          "choices": [
+            {
+              "label": "No, he has a twin",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, he is one of a kind",
+              "next": "b3b"
+            },
+            {
+              "label": "No, there were twelve",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Coustou made two groups, a pair of rearing horses with their grooms.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There are two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Each group is a complete scene.",
+            "truth": "A pair of horse groups.",
+            "evidence": "The Louvre record; d'Argenville (1768); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Just two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal gardens were full of statues.",
+            "truth": "A pair of horse groups.",
+            "evidence": "The Louvre record; d'Argenville (1768); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Then came the Revolution, and the king's gardens were no longer the king's.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two marble horses on tall pedestals. Someone decided to move them to Paris."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where were they taken in 1794?",
+          "choices": [
+            {
+              "label": "To Versailles",
+              "next": "b4a"
+            },
+            {
+              "label": "To the entrance of the Champs-Élysées",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "To a museum in Italy",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Versailles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Versailles was the great royal palace nearby.",
+            "truth": "To Paris, to the entrance of the Champs-Élysées.",
+            "evidence": "The Louvre record; Grobert (1796); Baedeker (1913)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. They were hauled to Paris and set up where the Champs-Élysées begins.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They stayed in France.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The marble came from Carrara, in Italy.",
+            "truth": "To the entrance of the Champs-Élysées.",
+            "evidence": "The Louvre record; Grobert (1796); Baedeker (1913)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did they face across the square?",
+          "choices": [
+            {
+              "label": "A statue of Louis XIV",
+              "next": "b5a"
+            },
+            {
+              "label": "The Arc de Triomphe",
+              "next": "b5b"
+            },
+            {
+              "label": "Winged horses at the Tuileries",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal squares often had royal statues.",
+            "truth": "Coysevox's winged horses at the Tuileries.",
+            "evidence": "Baedeker (1913); Grobert (1796)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "That lies at the far end of the avenue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the great monument of the Champs-Élysées.",
+            "truth": "Coysevox's winged horses at the Tuileries.",
+            "evidence": "Baedeker (1913); Grobert (1796)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. At the other end of the square stood Antoine Coysevox's winged horses, at the gate of the Tuileries Garden: a counterpart to Coustou's pair.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A royal horse, a revolution, and a long trip to Paris.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Carved in 1745 for a king's garden. He has been pulling at that bridle ever since."
+          }
+        }
+      },
+      "takeaway": "In 1745 Guillaume Coustou carved a rearing horse and a groom straining to hold it, one of a pair for the royal gardens of Marly; in the Revolution the two groups were hauled to Paris and stood at the entrance of the Champs-Élysées, facing Coysevox's winged horses across the square.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091992",
+        "https://archive.org/details/chepfl-lipr-axd-21",
+        "https://archive.org/details/voyagepittoresq00dargoog",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
