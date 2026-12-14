@@ -1,7 +1,7 @@
 "use client";
 
 // The visit countdown on the cover (PRODUCT.md "Visit countdown"): the
-// grey-and-white kitten TT holds up a sign, "N days to the Louvre", counting down
+// tabby kitten TT, in his yellow bow tie, holds up a sign, "N days to the Louvre", counting down
 // to the visit day the player picked. The picker only takes a future date.
 // No day yet: the sign asks for one. The day itself: "Louvre day!". A day
 // that has passed: a gentle line and the picker, to choose the next visit.
@@ -55,7 +55,7 @@ export default function VisitCountdown() {
       >
         {sign}
       </p>
-      <TTKitten title="TT the kitten holds up the countdown sign" className="relative z-20 -mt-3 h-auto w-[112px]" />
+      <TTKitten title="TT the kitten holds up the countdown sign" className="relative z-20 -mt-4 h-auto w-[124px]" />
       <p className="mt-1 max-w-[300px] text-center font-hand text-xl leading-snug">
         <span className="sr-only">TT says: </span>
         {ttLine(days === null ? "none" : passed ? "passed" : days === 0 ? "today" : "days", days ?? 0)}
