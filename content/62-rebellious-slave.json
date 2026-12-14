@@ -1,0 +1,350 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "rebellious-slave",
+    "title": "Rebellious Slave",
+    "artist": "Michelangelo",
+    "year": "1513–1515",
+    "image": "/images/rebellious-slave.jpg",
+    "imageCredit": "Photo: Jörg Bittner Unna, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Marble",
+    "dimensions": "H. 2.15 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091871"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rebellious-slave-1",
+      "order": 1,
+      "title": "Two prisoners on a long journey",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A marble young man, taller than life, throws his head back. His chest swells, one knee pushes forward, and something holds his arms.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He is not resting like his brother. Look at his arms."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where are his arms?",
+          "choices": [
+            {
+              "label": "Raised over his head",
+              "next": "b1a"
+            },
+            {
+              "label": "Bound behind his back",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Holding a shield",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is the Dying Slave's pose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two statues are a pair.",
+            "truth": "Bound behind his back.",
+            "evidence": "Cabanne (2022); the Louvre's teaching file."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. His arms are tied behind his back with a wide band.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No shield.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fighters often carry shields.",
+            "truth": "Bound behind his back.",
+            "evidence": "Cabanne (2022); the Louvre's teaching file."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is his body doing?",
+          "choices": [
+            {
+              "label": "Sleeping",
+              "next": "b2a"
+            },
+            {
+              "label": "Dancing",
+              "next": "b2b"
+            },
+            {
+              "label": "Twisting to break free",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "His eyes are open, looking up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His twin seems to sleep.",
+            "truth": "Twisting to break free.",
+            "evidence": "Cabanne (2022); the Louvre's teaching file; Baedeker (1913)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a dance: a struggle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The twist of his body looks like a dance step.",
+            "truth": "Twisting to break free.",
+            "evidence": "Cabanne (2022); the Louvre's teaching file; Baedeker (1913)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He strains against his bonds, his muscles swelling, as if to burst them.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was he made for?",
+          "choices": [
+            {
+              "label": "The tomb of Pope Julius II",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A gate of Florence",
+              "next": "b3b"
+            },
+            {
+              "label": "A French king's château",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. With the Dying Slave, for the base of the pope's tomb. The tomb was scaled down and both were left out.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a city gate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Michelangelo came from Florence.",
+            "truth": "The tomb of Pope Julius II.",
+            "evidence": "The Louvre record; Condivi (1553); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a château: he was made for Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did stand outside a French château for years.",
+            "truth": "The tomb of Pope Julius II.",
+            "evidence": "The Louvre record; Condivi (1553); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Left off the tomb, the two prisoners were Michelangelo's to give away.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two marble prisoners, too big for the new tomb. Michelangelo had a friend."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who did Michelangelo give them to?",
+          "choices": [
+            {
+              "label": "The pope's family",
+              "next": "b4a"
+            },
+            {
+              "label": "His friend Roberto Strozzi",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The king of France directly",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not the pope's heirs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They had paid for the tomb.",
+            "truth": "His friend Roberto Strozzi.",
+            "evidence": "The Louvre record; Condivi (1553)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Condivi says he gave \"the two statues\" to Roberto Strozzi, \"his great friend\".",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The king got them next, from Strozzi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is where they ended up.",
+            "truth": "His friend Roberto Strozzi.",
+            "evidence": "The Louvre record; Condivi (1553)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did they stand in France?",
+          "choices": [
+            {
+              "label": "In the Tuileries Garden",
+              "next": "b5a"
+            },
+            {
+              "label": "In Notre-Dame",
+              "next": "b5b"
+            },
+            {
+              "label": "At the château of Écouen",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not the Tuileries.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues stood in Paris gardens.",
+            "truth": "At the château of Écouen, home of the Constable of Montmorency.",
+            "evidence": "The Louvre record; Holroyd (1903)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were made for a tomb.",
+            "truth": "At the château of Écouen.",
+            "evidence": "The Louvre record; Holroyd (1903)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. A king of France gave them to Anne de Montmorency, the Constable of France, who set them in niches of his château at Écouen.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did they reach the Louvre?",
+          "choices": [
+            {
+              "label": "Saved for the nation in the Revolution",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon brought them from Italy",
+              "next": "b6b"
+            },
+            {
+              "label": "A collector left them in his will",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Seized from their noble owners, they were set aside \"for the Nation\" in 1793 by Alexandre Lenoir and entered the Louvre in 1794.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "They were already in France for 250 years.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Napoleon did bring many statues from Italy.",
+            "truth": "Saved for the nation during the Revolution.",
+            "evidence": "The Louvre record; Holroyd (1903)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a bequest.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Louvre works came that way.",
+            "truth": "Saved for the nation during the Revolution.",
+            "evidence": "The Louvre record; Holroyd (1903)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Rome, a friend, a king, a constable's château, a revolution, and the Louvre.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Made for a pope, given to a friend, saved by a revolution. Still pulling at his bonds."
+          }
+        }
+      },
+      "takeaway": "The Rebellious Slave, arms bound behind his back, twists to break free; Michelangelo made him with the Dying Slave for Pope Julius II's tomb, then gave both to his friend Roberto Strozzi, and they passed to a king of France, to the Constable of Montmorency at Écouen, and in the Revolution to the nation and the Louvre.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091871",
+        "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
+        "https://archive.org/details/gri_000033125008675841",
+        "https://www.gutenberg.org/ebooks/19332",
+        "https://panoramadelart.com/analyse/esclave-mourant-et-esclave-rebelle",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
