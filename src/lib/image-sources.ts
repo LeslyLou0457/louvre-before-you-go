@@ -66,4 +66,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Chapiteau_d%27une_colonne_de_l%27apadana_du_Palais_de_Darius_Ier_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AOD_1.jpg",
   "mesha-stele":
     "https://commons.wikimedia.org/wiki/File:Mesha_stele_%28Louvre%2C_AO_5066%29.jpg",
+  "baal-with-thunderbolt-stele":
+    "https://commons.wikimedia.org/wiki/File:St%C3%A8le_de_Baal_au_foudre_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_15775.jpg",
 };
