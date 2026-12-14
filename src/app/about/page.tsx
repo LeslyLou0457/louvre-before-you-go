@@ -39,8 +39,8 @@ export default function AboutPage() {
           The costume is a nod, not a claim about any artwork, and she only tells each work&apos;s sourced history.
         </p>
         <p>
-          Artwork images are photographs of the real works, never redrawn or filtered. The doodles and artist heads are
-          temporary placeholders until the hand-drawn ones arrive.
+          Artwork images are photographs of the real works, never redrawn or filtered. The artist heads, the cats and
+          the baguette are our own hand-coded drawings, each head based on a well-known portrait of that person.
         </p>
       </div>
 

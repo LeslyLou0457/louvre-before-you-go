@@ -1,0 +1,348 @@
+// The helper cats, style 3: printmaking-like, hand-typed SVG (no AI images).
+// A big, simple, chubby silhouette in flat colour; crayon / dry-brush patches
+// with broken edges (an SVG turbulence + displacement filter that also punches
+// small holes, plus a dashed rim and a few lighter scribble rings inside);
+// a tiny face (bean eyes, pink triangle nose, "w" mouth, thin whiskers);
+// a grainy paper texture over everything; a bold flat background.
+//
+// Every function returns an SVG string. `uid` keeps filter and clip ids
+// unique when several drawings share a page. Shapes are seeded, so the server
+// and the browser draw the same thing.
+//
+//   Lulu   pale silver tabby, forehead stripes, blue eyes, red painter's beret
+//   TT     grey-brown tabby kitten, white chest and chin, little necktie
+//   Lesly  calico (white, orange, black), pearl earring, blue and yellow turban
+
+const INK = "#1e1a18";
+const PINK = "#ef8fa0";
+
+/** Seeded wobbly blob: an organic closed path around (cx, cy). */
+function blob(cx: number, cy: number, rx: number, ry: number, seed: number, rot = 0, j = 0.12, n = 9): string {
+  let s = seed * 9301 + 49297;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const pts: [number, number][] = [];
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  for (let i = 0; i < n; i++) {
+    const a = (2 * Math.PI * i) / n;
+    const k = 1 + (rnd() * 2 - 1) * j;
+    const x = rx * k * Math.cos(a), y = ry * k * Math.sin(a);
+    pts.push([cx + x * c - y * sn, cy + x * sn + y * c]);
+  }
+  const f = (v: number) => v.toFixed(1);
+  const mid = (p: [number, number], q: [number, number]) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const m0 = mid(pts[n - 1], pts[0]);
+  let d = `M${f(m0[0])},${f(m0[1])}`;
+  for (let i = 0; i < n; i++) {
+    const p = pts[i], m = mid(p, pts[(i + 1) % n]);
+    d += ` Q${f(p[0])},${f(p[1])} ${f(m[0])},${f(m[1])}`;
+  }
+  return d + "Z";
+}
+
+/** The two textures: `p` paper grain over a flat shape, `c` crayon / dry brush with broken edges. */
+export function filters(u: string): string {
+  return `<filter id="p${u}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="5" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 -0.9 .48" result="na"/>
+<feComposite in="na" in2="d" operator="in" result="g"/>
+<feMerge><feMergeNode in="d"/><feMergeNode in="g"/></feMerge></filter>
+<filter id="c${u}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1 0.5" numOctaves="2" seed="8" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.5 3.3" result="holes"/>
+<feComposite in="d" in2="holes" operator="in"/></filter>`;
+}
+
+/** Seeded crayon spiral: circular strokes winding in from the rim, like a wax crayon going round and round. */
+function spiral(cx: number, cy: number, rx: number, ry: number, seed: number, rot = 0, turns = 5): string {
+  let s = seed * 7919 + 104729;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  const n = Math.round(turns * 22);
+  const a0 = rnd() * 6.28;
+  let d = "";
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const a = a0 + t * turns * 2 * Math.PI;
+    const r = (0.95 - t * 0.8) * (1 + (rnd() * 2 - 1) * 0.06);
+    const x = rx * r * Math.cos(a), y = ry * r * Math.sin(a);
+    d += `${i ? "L" : "M"}${(cx + x * c - y * sn).toFixed(1)},${(cy + x * sn + y * c).toFixed(1)}`;
+  }
+  return d;
+}
+
+/** A crayon patch: filled blob, a dashed broken rim and circular crayon strokes on top. */
+function patch(u: string, cx: number, cy: number, rx: number, ry: number, seed: number, col: string, rot = 0, lite = "#fff"): string {
+  const d = blob(cx, cy, rx, ry, seed, rot);
+  const turns = Math.max(3, Math.round(Math.max(rx, ry) / 4));
+  return `<g filter="url(#c${u})"><path d="${d}" fill="${col}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="2.5 2"/>` +
+    `<path d="${spiral(cx, cy, rx, ry, seed, rot, turns)}" fill="none" stroke="${lite}" stroke-width="1.4" stroke-dasharray="7 1.6" stroke-linejoin="round" opacity=".42"/>` +
+    `<path d="${spiral(cx + 1, cy - 1, rx * 0.9, ry * 0.9, seed + 3, rot + 0.4, turns - 1)}" fill="none" stroke="${lite}" stroke-width=".8" stroke-dasharray="3 3" opacity=".22"/></g>`;
+}
+
+/** A crayon stripe (tabby marking): a short thick stroke with a ragged edge. */
+function stripe(u: string, d: string, col: string, w = 7): string {
+  return `<g filter="url(#c${u})"><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/></g>`;
+}
+
+// ---- shared face, at head centre (x, y), scale s ----
+function eyes(x: number, y: number, s: number, iris?: string): string {
+  const e = (ex: number) =>
+    iris
+      ? `<ellipse cx="${ex}" cy="${y}" rx="${3.6 * s}" ry="${4.8 * s}" fill="${iris}"/><ellipse cx="${ex}" cy="${y + 0.6 * s}" rx="${1.9 * s}" ry="${3.4 * s}" fill="${INK}"/><circle cx="${ex + 1.1 * s}" cy="${y - 1.8 * s}" r="${0.9 * s}" fill="#fff"/>`
+      : `<ellipse cx="${ex}" cy="${y}" rx="${2.8 * s}" ry="${4.4 * s}" fill="${INK}"/>`;
+  return e(x - 15 * s) + e(x + 15 * s);
+}
+function squint(x: number, y: number, s: number): string {
+  const a = (ex: number) => `<path d="M${ex - 4.5 * s},${y + 1 * s} Q${ex},${y - 4 * s} ${ex + 4.5 * s},${y + 1 * s}" fill="none" stroke="${INK}" stroke-width="${2 * s}" stroke-linecap="round"/>`;
+  return a(x - 15 * s) + a(x + 15 * s);
+}
+function muzzle(x: number, y: number, s: number, col: string): string {
+  return `<ellipse cx="${x - 6 * s}" cy="${y + 12 * s}" rx="${8 * s}" ry="${6.5 * s}" fill="${col}"/><ellipse cx="${x + 6 * s}" cy="${y + 12 * s}" rx="${8 * s}" ry="${6.5 * s}" fill="${col}"/>`;
+}
+function nose(x: number, y: number, s: number): string {
+  return `<path d="M${x - 3.6 * s},${y + 5 * s} L${x + 3.6 * s},${y + 5 * s} L${x},${y + 9.5 * s}Z" fill="${PINK}" stroke="${PINK}" stroke-width="${0.8 * s}" stroke-linejoin="round"/>`;
+}
+function mouthW(x: number, y: number, s: number): string {
+  return `<path d="M${x - 5 * s},${y + 12 * s} Q${x - 4.5 * s},${y + 17 * s} ${x - 1.5 * s},${y + 15 * s} Q${x},${y + 13 * s} ${x},${y + 10 * s} M${x},${y + 13 * s} Q${x},${y + 13 * s} ${x + 1.5 * s},${y + 15 * s} Q${x + 4.5 * s},${y + 17 * s} ${x + 5 * s},${y + 12 * s}" fill="none" stroke="${INK}" stroke-width="${1.5 * s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function mouthOpen(x: number, y: number, s: number): string {
+  return `<ellipse cx="${x}" cy="${y + 15 * s}" rx="${4.5 * s}" ry="${4.2 * s}" fill="#8a2a2a"/><ellipse cx="${x}" cy="${y + 17 * s}" rx="${2.6 * s}" ry="${1.8 * s}" fill="${PINK}"/>`;
+}
+function whiskers(x: number, y: number, s: number, col = INK): string {
+  const w = (dir: number) =>
+    [-3, 1, 5]
+      .map((dy, i) => `M${x + dir * 12 * s},${y + (11 + dy * 0.4) * s} L${x + dir * (34 - i * 2) * s},${y + (8 + dy * 1.3) * s}`)
+      .join(" ");
+  return `<path d="${w(-1)} ${w(1)}" fill="none" stroke="${col}" stroke-width="${0.9 * s}" stroke-linecap="round" opacity=".85"/>`;
+}
+
+// ---- one chubby body, 200 x 220 units; ears at the top, face around (100, 78) ----
+const BODY = "M50,74 L46,16 Q60,22 84,50 Q100,46 116,50 Q140,22 154,16 L150,74 Q188,100 186,152 Q184,208 100,210 Q16,208 14,152 Q12,100 50,74Z";
+const EARS_IN = "M54,60 L53,28 Q64,36 74,50Z M146,60 L147,28 Q136,36 126,50Z";
+const PAWS = (fur: string) =>
+  `<ellipse cx="80" cy="206" rx="15" ry="9" fill="${fur}"/><ellipse cx="120" cy="206" rx="15" ry="9" fill="${fur}"/>` +
+  `<path d="M74,209 v-5 M80,210 v-6 M86,209 v-5 M114,209 v-5 M120,210 v-6 M126,209 v-5" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`;
+
+type Coat = { fur: string; belly: string; muz: string; marks: (u: string) => string; tail: string; tailMarks?: string };
+
+function body(u: string, c: Coat, extraBelly = 0): string {
+  const tail = `<path d="M170,190 Q206,178 196,138 Q192,124 182,128" fill="none" stroke="${c.tail}" stroke-width="16" stroke-linecap="round"/>`;
+  return `<clipPath id="b${u}"><path d="${BODY}"/></clipPath>
+<g filter="url(#p${u})">${tail}<path d="${BODY}" fill="${c.fur}"/>
+<ellipse cx="100" cy="${158 - extraBelly / 2}" rx="${54 + extraBelly}" ry="${44 + extraBelly}" fill="${c.belly}"/></g>
+${c.tailMarks ?? ""}
+<g clip-path="url(#b${u})">${c.marks(u)}</g>
+<g filter="url(#p${u})"><path d="${EARS_IN}" fill="${PINK}" opacity=".75"/>${muzzle(100, 78, 1, c.muz)}${PAWS(c.fur)}</g>`;
+}
+
+// ---- coats ----
+const LULU: Coat = {
+  fur: "#e4e2df",
+  belly: "#f6f3ee",
+  muz: "#fbf9f5",
+  tail: "#d6d3cf",
+  tailMarks: "",
+  marks: (u) =>
+    stripe(u, "M86,40 L88,60 M100,36 L100,58 M114,40 L112,60", "#4c4a4a", 5) +
+    stripe(u, "M30,100 Q40,104 46,112 M24,124 Q36,126 44,134 M170,100 Q160,104 154,112 M176,124 Q164,126 156,134", "#9a9794", 6) +
+    patch(u, 30, 176, 18, 24, 4, "#b8b5b1", 0.3, "#fff") +
+    patch(u, 172, 176, 16, 22, 9, "#b8b5b1", -0.3, "#fff"),
+};
+const TT_COAT: Coat = {
+  fur: "#a08d78",
+  belly: "#f7f1e6",
+  muz: "#f7f1e6",
+  tail: "#8c7965",
+  marks: (u) =>
+    stripe(u, "M84,40 L86,58 M100,34 L100,56 M116,40 L114,58", "#4a3c30", 5) +
+    stripe(u, "M22,110 Q36,112 44,124 M18,140 Q32,142 40,152 M178,110 Q164,112 156,124 M182,140 Q168,142 160,152", "#5a4a3c", 8) +
+    stripe(u, "M58,66 Q64,72 70,72 M142,66 Q136,72 130,72", "#5a4a3c", 4) +
+    patch(u, 30, 184, 16, 20, 3, "#6e5c4b", 0.2, "#f7f1e6") +
+    patch(u, 170, 184, 16, 20, 7, "#6e5c4b", -0.2, "#f7f1e6") +
+    `<g filter="url(#p${u})"><path d="M76,88 Q100,118 124,88 Q122,104 100,112 Q78,104 76,88Z" fill="#f7f1e6"/></g>`,
+};
+const LESLY_COAT: Coat = {
+  fur: "#f8efdc",
+  belly: "#fdf7ea",
+  muz: "#fffaf0",
+  tail: "#e98a3a",
+  marks: (u) =>
+    patch(u, 46, 120, 30, 26, 2, "#e98a3a", 0.4, "#fff") +
+    patch(u, 158, 168, 24, 30, 5, INK, -0.2, "#fff") +
+    patch(u, 64, 186, 18, 14, 6, INK, 0.1, "#fff") +
+    patch(u, 140, 112, 16, 12, 8, "#e98a3a", 0.5, "#fff"),
+};
+
+/** Red painter's beret, tilted, on a head whose top is near (100, 50) * scale. */
+function beret(x: number, y: number, s: number, u: string): string {
+  return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(-14) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="11" fill="#cf3a2c"/><path d="M-24,-2 Q-4,-22 26,-4Z" fill="#cf3a2c"/><path d="M-2,-14 q2,-8 6,-8" fill="none" stroke="#cf3a2c" stroke-width="4" stroke-linecap="round"/><path d="M-26,4 Q0,12 28,3" fill="none" stroke="#9e2a20" stroke-width="2" opacity=".6"/></g>`;
+}
+
+const svgOpen = (vb: string, title: string, extra = "") =>
+  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'} ${extra}>`;
+
+/** Lulu sitting, belly extra round and full, eyes shut happily, crumbs about. Bold teal ground. */
+export function luluFullSvg(u: string, title = ""): string {
+  return `${svgOpen("0 0 220 236", title)}<defs>${filters(u)}</defs>
+<g filter="url(#p${u})"><rect x="2" y="2" width="216" height="232" rx="22" fill="#2a8c82"/></g>
+<g transform="translate(10 14)">${body(u, LULU, 8)}
+${squint(100, 76, 1)}${nose(100, 76, 1)}${mouthW(100, 76, 1)}${whiskers(100, 76, 1)}
+${beret(104, 34, 1, u)}
+<g filter="url(#p${u})"><circle cx="52" cy="200" r="3" fill="#e8b66a"/><circle cx="150" cy="198" r="2.4" fill="#c9762a"/><circle cx="160" cy="190" r="2" fill="#e8b66a"/></g></g></svg>`;
+}
+
+/** Lulu's head and paws, mouth open on the end of the baguette. No background (it sits on the bar). */
+export function luluBiteSvg(u: string, title = ""): string {
+  return `${svgOpen("8 0 184 140", title)}<defs>${filters(u)}<clipPath id="h${u}"><path d="${HEAD}"/></clipPath></defs>
+<g filter="url(#p${u})"><path d="${HEAD}" fill="#e4e2df"/><path d="${EARS_IN}" fill="${PINK}" opacity=".75"/></g>
+<g clip-path="url(#h${u})">${stripe(u, "M86,40 L88,58 M100,36 L100,56 M114,40 L112,58", "#4c4a4a", 5)}${stripe(u, "M22,96 Q34,98 42,108 M178,96 Q166,98 158,108", "#9a9794", 6)}</g>
+<g filter="url(#p${u})">${muzzle(100, 78, 1, "#fbf9f5")}</g>
+${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthOpen(100, 78, 1)}${whiskers(100, 78, 1)}
+${beret(104, 34, 1, u)}</svg>`;
+}
+const HEAD = "M44,84 L46,16 Q60,22 84,50 Q100,46 116,50 Q140,22 154,16 L156,84 Q166,132 100,134 Q34,132 44,84Z";
+
+/** Lulu sitting, normal pose, blue eyes (used in the preview sheet). */
+export function luluSvg(u: string, title = ""): string {
+  return `${svgOpen("0 0 220 236", title)}<defs>${filters(u)}</defs>
+<g filter="url(#p${u})"><rect x="2" y="2" width="216" height="232" rx="22" fill="#f0b23a"/></g>
+<g transform="translate(10 14)">${body(u, LULU)}${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}${beret(104, 34, 1, u)}</g></svg>`;
+}
+
+/** TT's necktie, under his chin. */
+const TIE = `<path d="M94,110 L106,110 L103,117 L108,146 L100,156 L92,146 L97,117Z" fill="#d6452f"/><path d="M94,110 L106,110 L103,117 L97,117Z" fill="#a8301f"/><path d="M95,126 l9,4 M94,136 l11,4" stroke="#f2c14e" stroke-width="2.2" stroke-linecap="round"/>`;
+
+/** TT sitting (preview sheet). */
+export function ttSvg(u: string, title = ""): string {
+  return `${svgOpen("0 0 220 236", title)}<defs>${filters(u)}</defs>
+<g filter="url(#p${u})"><rect x="2" y="2" width="216" height="232" rx="22" fill="#2f55b0"/></g>
+<g transform="translate(10 14)">${body(u, TT_COAT)}<g filter="url(#p${u})">${TIE}</g>${eyes(100, 74, 1)}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}</g></svg>`;
+}
+
+/** Lesly's turban: blue wrap with the yellow tail falling behind, and the pearl. */
+function turban(u: string): string {
+  return `<g filter="url(#p${u})"><path d="M150,40 Q178,58 176,104 Q172,140 160,150 Q156,120 150,96Z" fill="#f2c14e"/>
+<path d="M44,62 Q46,22 100,20 Q154,22 158,62 Q130,48 100,50 Q70,48 44,62Z" fill="#2f55b0"/>
+<path d="M60,46 Q100,30 144,46 M54,56 Q100,40 150,56" fill="none" stroke="#21418e" stroke-width="3" stroke-linecap="round"/>
+<path d="M136,26 Q156,16 162,40 Q150,34 140,38Z" fill="#f2c14e"/></g>`;
+}
+const PEARL = `<circle cx="42" cy="100" r="7.5" fill="#f4f1ea"/><circle cx="42" cy="100" r="7.5" fill="none" stroke="#b9b2a4" stroke-width="1.2"/><circle cx="39.5" cy="97.5" r="2.4" fill="#fff"/><path d="M43,84 q-2,6 -1,9" fill="none" stroke="#b9b2a4" stroke-width="1.4"/>`;
+
+/** Lesly full body (preview sheet). */
+export function leslySvg(u: string, title = ""): string {
+  return `${svgOpen("0 0 220 236", title)}<defs>${filters(u)}</defs>
+<g filter="url(#p${u})"><rect x="2" y="2" width="216" height="232" rx="22" fill="#d8402e"/></g>
+<g transform="translate(10 14)">${body(u, LESLY_COAT)}${turban(u)}<g filter="url(#p${u})">${PEARL}</g>${eyes(100, 74, 1)}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}</g></svg>`;
+}
+
+/**
+ * Lesly as an avatar drawing in the 200-unit head space the Avatar component
+ * frames (centre about (100, 106)). Layers: body, eyes, mouth, mouthOpen.
+ * Face features are drawn at 1.5x so they still read at 32 px.
+ */
+export function leslyAvatar(u: string) {
+  const s = 1.5, x = 100, y = 98;
+  const head = "M30,124 L28,40 Q50,48 74,72 Q100,66 126,72 Q150,48 172,40 L170,124 Q184,186 100,190 Q16,186 30,124Z";
+  const body =
+    `<defs>${filters(u)}<clipPath id="h${u}"><path d="${head}"/></clipPath></defs>` +
+    `<g filter="url(#p${u})"><rect x="-20" y="-20" width="240" height="240" fill="#d8402e"/>` +
+    `<path d="M150,60 Q190,90 186,150 Q182,190 166,200 Q160,150 150,110Z" fill="#f2c14e"/>` +
+    `<path d="M10,240 Q14,176 100,170 Q186,176 190,240Z" fill="#2f55b0"/>` +
+    `<path d="${head}" fill="#f8efdc"/></g>` +
+    `<g clip-path="url(#h${u})">${patch(u, 46, 150, 30, 26, 2, "#e98a3a", 0.4)}${patch(u, 160, 150, 22, 26, 5, INK, -0.2)}${patch(u, 70, 58, 22, 14, 6, INK, 0.3)}</g>` +
+    `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
+    `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/>` +
+    muzzle(x, y, s, "#fffaf0") +
+    `</g>` +
+    nose(x, y, s) +
+    whiskers(x, y, s) +
+    `<circle cx="30" cy="150" r="11" fill="#f4f1ea"/><circle cx="30" cy="150" r="11" fill="none" stroke="#b9b2a4" stroke-width="1.6"/><circle cx="26.5" cy="146.5" r="3.4" fill="#fff"/>`;
+  return { body, eyes: eyes(x, y - 2, s), mouth: mouthW(x, y, s), mouthOpen: mouthOpen(x, y, s) };
+}
+
+
+/**
+ * TT on the cover: a play-bow pounce. Front low, rear up and wiggling, tail
+ * whipping, ears twitching; he springs at the ball (stretch), lands (squash)
+ * and bats it, so it spins and hops while its strand writes `big` (the
+ * countdown) with `small` under it. A loop of yarn has caught his front paw.
+ * CSS animation only, off under prefers-reduced-motion (the pose and the
+ * number stay). Coordinates: 320 x 210, bold ultramarine ground.
+ */
+export function ttYarnScene(u: string, big: string, small: string, title: string): string {
+  const fs = big.length > 3 ? 44 : 78;
+  const ny = fs > 60 ? 104 : 92;
+  const font = "font-family:var(--font-gaegu),Gaegu,'Comic Sans MS',cursive";
+  const FUR = "#a08d78", DARK = "#5a4a3c", CREAM = "#f7f1e6", YARN = "#f08a6c";
+  // Silhouette: chest low on the left, back rising to a raised rump, hind leg down.
+  const SIL = "M150,178 Q156,150 190,130 Q214,96 252,90 Q292,86 294,122 Q296,148 286,166 L290,188 Q278,197 264,190 L262,168 Q236,160 214,178 Q190,186 150,178Z";
+  const HEADP = "M44,84 Q42,46 100,46 Q158,46 156,84 Q166,132 100,134 Q34,132 44,84Z";
+  const box = (o: string) => `transform-box:view-box;transform-origin:${o}`;
+  return `${svgOpen("0 0 320 210", title)}<defs>${filters(u)}<clipPath id="s${u}"><path d="${SIL}"/></clipPath><clipPath id="k${u}"><path d="${HEADP}"/></clipPath></defs>
+<style>
+.ty${u} .n{stroke-dasharray:520;stroke-dashoffset:520;animation:ty${u}d 2.4s .3s ease-out forwards}
+.ty${u} .s{stroke-dasharray:400;stroke-dashoffset:400;animation:ty${u}d 2s ease-out forwards}
+.ty${u} .f{opacity:0;animation:ty${u}f .8s 2.2s forwards}
+.ty${u} .hop{${box("200px 194px")};animation:ty${u}hop 2.8s cubic-bezier(.4,0,.3,1) infinite}
+.ty${u} .wig{${box("140px 190px")};animation:ty${u}wig 2.8s ease-in-out infinite}
+.ty${u} .head{${box("170px 160px")};animation:ty${u}head 2.8s ease-in-out infinite}
+.ty${u} .el{${box("120px 152px")};animation:ty${u}ear 1.4s ease-in-out infinite}
+.ty${u} .er{${box("150px 146px")};animation:ty${u}ear 1.4s .35s ease-in-out infinite}
+.ty${u} .tail{${box("288px 112px")};animation:ty${u}tail .7s ease-in-out infinite alternate}
+.ty${u} .tie{${box("158px 156px")};animation:ty${u}tie 1.4s ease-in-out infinite alternate}
+.ty${u} .ball{${box("104px 196px")};animation:ty${u}ball 2.8s cubic-bezier(.3,0,.3,1) infinite}
+.ty${u} .spin{${box("104px 176px")};animation:ty${u}spin 2.8s ease-in-out infinite}
+.ty${u} .zip{opacity:0;animation:ty${u}zip 2.8s linear infinite}
+@keyframes ty${u}d{to{stroke-dashoffset:0}}
+@keyframes ty${u}f{to{opacity:1}}
+@keyframes ty${u}hop{0%,8%{transform:none}22%{transform:scale(1.04,.93)}38%{transform:scale(1.06,.9)}48%{transform:translate(-14px,-16px) scale(.93,1.09) rotate(-5deg)}58%{transform:translate(-8px,0) scale(1.1,.86)}68%{transform:translate(-3px,-2px) scale(.97,1.04)}80%,100%{transform:none}}
+@keyframes ty${u}wig{0%,10%,44%,100%{transform:none}16%{transform:rotate(-2.4deg)}22%{transform:rotate(2.4deg)}28%{transform:rotate(-2.4deg)}34%{transform:rotate(2.4deg)}40%{transform:rotate(-1deg)}}
+@keyframes ty${u}head{0%,100%{transform:rotate(-10deg)}30%{transform:rotate(-16deg) translateY(2px)}50%{transform:rotate(4deg) translateY(-2px)}64%{transform:rotate(-6deg)}}
+@keyframes ty${u}ear{0%,60%,100%{transform:none}70%{transform:rotate(-14deg)}80%{transform:rotate(6deg)}}
+@keyframes ty${u}tail{from{transform:rotate(-14deg)}to{transform:rotate(18deg)}}
+@keyframes ty${u}tie{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@keyframes ty${u}ball{0%,46%{transform:none}52%{transform:translate(-12px,-22px) scale(.92,1.1)}60%{transform:translate(-20px,0) scale(1.18,.82)}66%{transform:translate(-22px,-6px)}74%{transform:translate(-20px,0) scale(1.06,.94)}88%,100%{transform:none}}
+@keyframes ty${u}spin{0%,46%{transform:none}74%{transform:rotate(-260deg)}100%{transform:rotate(-360deg)}}
+@keyframes ty${u}zip{0%,46%{opacity:0}50%,60%{opacity:1}68%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ty${u} *{animation:none!important}.ty${u} .n,.ty${u} .s{stroke-dashoffset:0}.ty${u} .f{opacity:1}.ty${u} .zip{opacity:0}}
+</style>
+<g class="ty${u}">
+<g filter="url(#p${u})"><rect x="2" y="2" width="316" height="206" rx="24" fill="#2f55b0"/></g>
+<path d="M30,196 Q160,190 300,196" fill="none" stroke="#21418e" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path class="s" d="M88,182 C60,196 22,192 20,160 C18,138 34,126 48,${ny + 6}" fill="none" stroke="${YARN}" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="n" fill="none" stroke="${YARN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${big}</text>
+<text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="f" fill="${YARN}" opacity=".45">${big}</text>
+<text x="62" y="136" text-anchor="middle" style="${font}" font-size="19"${small.length > 12 ? ' textLength="104" lengthAdjust="spacingAndGlyphs"' : ""} fill="#fbf3e0" class="f">${small}</text>
+<g class="zip" fill="none" stroke="#fbf3e0" stroke-width="2.4" stroke-linecap="round"><path d="M78,150 l-8,-6 M84,140 l-3,-9 M96,138 l2,-9"/></g>
+<g class="ball"><g class="spin">${patch(u, 104, 176, 20, 20, 12, YARN, 0, "#fff3e8")}
+<path d="M88,168 Q104,174 120,166 M86,180 Q104,188 122,178 M98,157 Q110,176 100,195" fill="none" stroke="#c9604a" stroke-width="2" stroke-linecap="round"/></g></g>
+<g class="hop"><g class="wig">
+<g class="tail"><g filter="url(#p${u})"><path d="M288,114 Q314,96 302,66 Q294,44 308,30" fill="none" stroke="${FUR}" stroke-width="14" stroke-linecap="round"/></g>
+<path d="M288,114 Q314,96 302,66 Q294,44 308,30" fill="none" stroke="${DARK}" stroke-width="14" stroke-dasharray="5 9" opacity=".85"/></g>
+<g filter="url(#p${u})"><path d="M276,170 L280,190 Q270,196 258,190 L256,170Z" fill="#8c7965"/>
+<path d="${SIL}" fill="${FUR}"/>
+<path d="M186,170 L122,186" stroke="${FUR}" stroke-width="15" stroke-linecap="round"/><path d="M176,178 L132,192" stroke="#8c7965" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="121" cy="186" rx="9" ry="7" fill="${CREAM}"/><ellipse cx="131" cy="192" rx="8" ry="6" fill="${CREAM}"/></g>
+<path d="M114,184 v4 M119,183 v5 M124,184 v4" stroke="${INK}" stroke-width="1.1" stroke-linecap="round"/>
+<g clip-path="url(#s${u})">${stripe(u, "M206,112 Q216,124 212,140 M226,100 Q236,114 232,132 M246,92 Q256,106 252,124 M266,92 Q274,104 272,120", DARK, 7)}
+${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18, 10, 23, "#6e5c4b", -0.2, CREAM)}
+<g filter="url(#p${u})"><ellipse cx="182" cy="178" rx="20" ry="9" fill="${CREAM}"/></g></g>
+<path d="M124,190 q-10,-14 4,-16 q12,0 6,12" fill="none" stroke="${YARN}" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M118,188 Q108,182 104,180" fill="none" stroke="${YARN}" stroke-width="2" stroke-linecap="round"/>
+<g class="head"><g transform="translate(104 90) scale(.64)">
+<g class="el"><g filter="url(#p${u})"><path d="M48,66 L44,12 Q66,22 90,50Z" fill="${FUR}"/><path d="M54,58 L52,28 Q64,36 76,50Z" fill="${PINK}" opacity=".75"/></g></g>
+<g class="er"><g filter="url(#p${u})"><path d="M152,66 L156,12 Q134,22 110,50Z" fill="${FUR}"/><path d="M146,58 L148,28 Q136,36 124,50Z" fill="${PINK}" opacity=".75"/></g></g>
+<g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
+<g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
+<g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${TIE}</g></g>
+${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
+</g></g>
+</g></g>
+</g></svg>`;
+}
