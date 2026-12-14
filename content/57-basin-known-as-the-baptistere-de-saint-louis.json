@@ -1,0 +1,307 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "basin-known-as-the-baptistere-de-saint-louis",
+    "title": "Basin known as the 'Baptistère de Saint Louis'",
+    "artist": "Muhammad ibn al-Zayn (Mamluk Syria or Egypt)",
+    "year": "1325–1340",
+    "image": "/images/basin-known-as-the-baptistere-de-saint-louis.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Brass inlaid with silver and gold",
+    "dimensions": "diam. 50.5 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010318774"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "basin-known-as-the-baptistere-de-saint-louis-1",
+      "order": 1,
+      "title": "The king's basin that wasn't",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wide metal basin, half a metre across. Inside and out, rows of tiny people march around it: riders, hunters, servants carrying things.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone in here is busy. Someone is bringing food, someone is hunting. Let's find out who made this crowd."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we know who made it?",
+          "choices": [
+            {
+              "label": "A royal account book names him",
+              "next": "b2a"
+            },
+            {
+              "label": "The style matches his other works",
+              "next": "b2b"
+            },
+            {
+              "label": "He signed it, again and again",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No document names him: the basin itself does.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal treasures often appear in inventories.",
+            "truth": "The maker signed it, several times.",
+            "evidence": "The Louvre record; Wiet (1932)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No need to guess from style here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Unsigned works are often attributed by style.",
+            "truth": "The maker signed it, several times.",
+            "evidence": "The Louvre record; Wiet (1932)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. \"Work of the master Muhammad ibn al-Zayn, may he be forgiven\" runs under the rim, and \"Work of Ibn al-Zayn\" is written again on tiny cups in the scenes.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One servant carries a small box. What is written on it?",
+          "choices": [
+            {
+              "label": "\"Writing-case\"",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The servant's name",
+              "next": "b3b"
+            },
+            {
+              "label": "A prayer",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The box is a writing-case, and it says so in Arabic. A tray elsewhere even says \"I am a vessel to bring food.\"",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a name: the object's own label.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The maker's name is written all over the basin.",
+            "truth": "The box is labelled \"writing-case\".",
+            "evidence": "The Louvre record; Wiet (1932)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a prayer: a label.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Islamic metalwork pieces carry blessings.",
+            "truth": "The box is labelled \"writing-case\".",
+            "evidence": "The Louvre record; Wiet (1932)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A basin full of Arabic writing, kept for centuries in France under a French king's name.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Saint Louis is right there in its name. So the crusader king must have brought it home. Must he?"
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What links it to Saint Louis, King Louis IX?",
+          "choices": [
+            {
+              "label": "Only a legend",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He was baptised in it",
+              "next": "b4b"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. No document connects the king with the basin. The name spread through a legend, which the antiquarian Aubin-Louis Millin repeated in 1791.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Louis IX: later French princes were.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is called a \"baptistère\", a baptismal basin.",
+            "truth": "Only a legend links it to Louis IX.",
+            "evidence": "Van den Bent; Migeon (1907)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did the French royal family use it for?",
+          "choices": [
+            {
+              "label": "Washing hands at banquets",
+              "next": "b5a"
+            },
+            {
+              "label": "Holding coins in the treasury",
+              "next": "b5b"
+            },
+            {
+              "label": "Baptising royal children",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not at the table: at baptisms.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Basins like this were made for washing and serving.",
+            "truth": "Baptising royal children.",
+            "evidence": "The Louvre's text; Millin (1791)."
+          },
+          "next": "q7"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not money: holy water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious objects were often stored in treasuries.",
+            "truth": "Baptising royal children.",
+            "evidence": "The Louvre's text; Millin (1791)."
+          },
+          "next": "q7"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Children of French kings were baptised in it; in 1606 it was used for the future Louis XIII.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "When was it made?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "Exactly 1330, the year it was signed",
+              "next": "b7b"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Yes. Some have dated it to the mid-1200s; the Louvre today says about 1325–1340; others say the early 1300s.",
+          "next": "q8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "The signatures give a name, not a year.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is signed several times.",
+            "truth": "Scholars disagree, from the mid-1200s to the 1330s.",
+            "evidence": "The Louvre record; Wiet (1932); van den Bent."
+          },
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "Among the hunting animals there are French lilies, fleurs-de-lis. How did they get there?",
+          "choices": [
+            {
+              "label": "They are Mamluk lotus flowers",
+              "next": "b8a"
+            },
+            {
+              "label": "Probably added later, in Europe",
+              "next": "b8b",
+              "correct": true
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "Not the original design.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flowers are common in Islamic ornament.",
+            "truth": "They were probably added later, in Europe.",
+            "evidence": "Millin (1791); Lane-Poole (1886)."
+          },
+          "next": "n3"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "Yes. Writers from 1791 on have judged them later additions; exactly when is not known.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A signed Mamluk masterpiece, a French royal font, and a famous name it never earned.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Made by Muhammad ibn al-Zayn, used for French princes, named after a king who never touched it."
+          }
+        }
+      },
+      "takeaway": "A brass basin inlaid with silver and gold, signed again and again by the metalworker Muhammad ibn al-Zayn and covered with hunters, horsemen and servants, was made in the Mamluk lands of Egypt or Syria; nobody knows how it reached France, where French royal children were baptised in it, and its name ties it to Saint Louis only through a legend.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010318774",
+        "https://www.louvre.fr/expositions-et-evenements/expositions/mamlouks/oeuvres-en-lumiere/une-icone-ambigue",
+        "https://www.gutenberg.org/ebooks/78943",
+        "https://archive.org/details/Wiet_1932",
+        "https://archive.org/details/manueldartmusulv2sala",
+        "https://archive.org/details/bub_gb_3s0WAAAAQAAJ",
+        "https://medievalslavery.org/middle-east-and-north-africa/source-the-baptistere-de-saint-louis/",
+        "https://www.academia.edu/64440557/_The_Baptist%C3%A8re_de_Saint_Louis_the_Making_of_a_Historical_Monument_"
+      ]
+    }
+  ]
+}
