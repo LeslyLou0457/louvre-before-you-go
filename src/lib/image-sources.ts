@@ -124,4 +124,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Baptist%C3%A8re_de_Saint_Louis_-_Mus%C3%A9e_du_Louvre_Arts_de_l%27Islam_LP_16.jpg",
   "mantes-carpet":
     "https://commons.wikimedia.org/wiki/File:Mantes_carpet_Louvre_OA6610_n01.jpg",
+  "saint-mary-magdalene":
+    "https://commons.wikimedia.org/wiki/File:Sainte_Marie_Madeleine_-_Gregor_Erhart_-_Mus%C3%A9e_du_Louvre_Sculptures_RF_1338.jpg",
 };
