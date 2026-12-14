@@ -1,5 +1,5 @@
-// Level time model (PRODUCT.md "Three details": about 5 minutes, never more
-// than 7; one work, level plus close-up round, within 10). Pure functions with
+// Level time model (PRODUCT.md "Three details": a level about 5 to 8 minutes;
+// one work, level plus close-up round, never more than 10). Pure functions with
 // no runtime imports, shared by the content check (plain Node) and the app.
 //
 // The same reading model as the Close-Up Challenge (lib/rotation.ts
@@ -14,9 +14,7 @@ export const LEVEL_TIME_MODEL = {
   secondsPerWord: 0.3,
   secondsPerScreen: 1,
   secondsPerChoice: 5,
-  /** "About 5 minutes": the content check warns when the all-right path is longer than 6. */
-  rightWarnSeconds: 360,
-  /** "Never more than 7": the content check fails a level whose slowest path is longer. */
+  /** The content check warns (no longer fails) when a level's slowest path is longer. */
   capSeconds: 420,
   /** One work, its level plus its close-up round. */
   workCapSeconds: 600,

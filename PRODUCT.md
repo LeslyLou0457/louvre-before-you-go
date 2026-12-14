@@ -80,7 +80,7 @@ The trail is the five 0.5 levels in a fixed route order, with the Close-Up Chall
 
 ### Content status (19 Oct 2026)
 
-28 works have a level and a close-up round. `content/modules.json` is the live list (a work with a `levelId` is playable), and `npm run check-content` prints the counts and every level's timing. Twenty-six levels have 5 or 6 questions (the five batch 04 levels were expanded on 19 Oct 2026); the two 4-question levels of batch 03 (La Belle Ferronnière, Pastoral Concert) are waiting to be expanded to 5 or 6 ("Rules for one level"), from facts already checked in their research ledgers where possible.
+28 works have a level and a close-up round. `content/modules.json` is the live list (a work with a `levelId` is playable), and `npm run check-content` prints the counts and every level's timing. Twenty-six levels have 5 or 6 questions and two (La Belle Ferronnière, Pastoral Concert) have 4; built levels are not re-cut for their question count ("Rules for one level").
 
 | Chapter | Works with a level |
 |---|---|
@@ -96,13 +96,13 @@ Chapters 09 and 10 have a level for every work, and Chapter 04 for every work ex
 
 ## 02 · How a level plays — tell a story, ask, branch, return
 
-**Flow of one level · a loop of 5 or 6 questions**
+**Flow of one level · a loop of questions (the count follows the content)**
 
 ```
 Main line: tell a story → ask a question ─┬─ pick A → branch A ─┬→ back to main line
                                           └─ pick B → branch B ─┘     │
                                              (a wrong answer never blocks you)
-        ↑──────────── next question (5 or 6 per level) ────────────────┤
+        ↑──────────── next question (as many as the content holds) ────┤
                                                                        └─ all answered → level cleared
 ```
 
@@ -111,13 +111,13 @@ Main line: tell a story → ask a question ─┬─ pick A → branch A ─┬�
 1. The main line tells a short story: one to three screens between questions, each 2–4 sentences.
 2. A question appears, with 2–3 options.
 3. The choice leads to a short branch (1–3 sentences), then back to the main line.
-4. Repeat for every question, then clear the level. **A level has 5 or 6 questions** (6 for a rich work), always within the time budget below; the product owner wants real learning, not three-minute fast food. `npm run check-content` fails a level with more than 6, and one with fewer than 5. The exception is temporary: the levels built before this rule with 4 questions and not yet expanded (La Belle Ferronnière, Pastoral Concert) are listed in the check's `LEVELS_AWAITING_EXPANSION` and only warn until each one is expanded and taken off the list. New questions in an expansion follow the same rules as any other ("Facts and sources"): no new question ships without its two sources.
+4. Repeat for every question, then clear the level. **The number of questions follows the sourced content**: 7 or 8 for a rich work, fewer when the sources hold less, never padded and never fewer than 3. The hard limit is time: one work, its level plus its close-up round, stays within 10 minutes (below). Built levels are never re-cut or re-edited for their question count. `npm run check-content` fails a level with fewer than 3 questions; it sets no maximum. New questions follow the same rules as any other ("Facts and sources"): no question ships without its two sources.
 
 ### Three details
 
 - **A wrong answer never blocks you, and it is always corrected.** A wrong pick opens its own branch. The branch says plainly that the answer isn't right, then a correction card explains why the idea is tempting, what is actually true, and the evidence (a detail in the work or a documented fact) that settles it. Never shown in red. A wrong answer is another chance to tell a story.
 - **Some questions have no right answer.** For example, "Where did your eye land first?": each option leads to a different branch.
-- **A level takes about 5 minutes, never more than 7.** One screen shows one passage or one question; tap to move on. Everything about one work, its level plus its close-up round, stays within 10 minutes. `npm run check-content` times every level with the challenge's reading model (0.3 s a word, counting each screen's text, voice line, options and, on a wrong branch, its correction card; plus a 1 s tap per screen and 5 s per question to choose): it fails a level whose slowest path (every answer wrong, every card read) is over 7 minutes, warns when the all-right path is over 6, and fails a work whose level plus its heaviest close-up play is over 10 minutes. The deploy runs the same check before it builds, so a level over budget can't ship. Six questions fit this budget: the six live 6-question levels take 3:56–4:50 with every answer right and at most 6:05 on the slowest path. A 6-question level written at the full word cap on every screen would not fit 7 minutes, so its screens stay well under the caps.
+- **A level takes about 5 to 8 minutes; one work, level plus close-up round, never more than 10.** One screen shows one passage or one question; tap to move on. `npm run check-content` times every level with the challenge's reading model (0.3 s a word, counting each screen's text, voice line, options and, on a wrong branch, its correction card; plus a 1 s tap per screen and 5 s per question to choose): it fails a work whose level slowest path (every answer wrong, every card read) plus its heaviest close-up play is over 10 minutes, and warns when a level's slowest path alone is over 7 minutes, as a hint that its screens could be lighter. The deploy runs the same check before it builds, so a work over budget can't ship. A long level keeps its screens well under the word caps so that the work fits 10 minutes.
 
 > **Audio waits for 1.0:** the product is text only for now; get the story and pacing right first. Write it the way people speak, so the 1.0 voice-over needs no rewrite.
 
@@ -209,7 +209,7 @@ From the approved framework design (project files: `framework/DESIGN.html`, its 
 
 - **Module:** a group of neighbouring rooms of one region or period, in the product owner's own curatorial structure, not an official Louvre route. On screen it is called a chapter ("Chapter 09"), as in the design's book: the cover, the contents page and room numbers used as page numbers.
 - **Floor:** one of the Louvre's floors, −1 to 2, keeping the Louvre's own numbering. On screen it is labelled "Floor 1", never "Level 1"; the screen, this spec and the data all say "floor" so it is never confused with a game level.
-- **Level:** the game about one work (5 or 6 questions).
+- **Level:** the game about one work (its question count follows the content).
 
 ### Structure and navigation
 
@@ -555,7 +555,7 @@ New levels arrive in research batches, in the order the product owner picks from
 1. **Research in.** For each work the product owner sends a research file written to the research brief (`research/brief/RESEARCH_BRIEF.pdf`): bilingual memos, a source list and a claims ledger.
 2. **Review.** Every claim is checked against two independent sources that were actually opened (the Louvre record first, via its ark URL plus `.json`); errors are fixed, what can't be verified becomes "TBD", and each work gets a change log (`research/works/<slug>/REVIEW.md`) and a checked ledger (`ledger.json`).
 3. **Batch PDF.** The batch is compiled into one bilingual PDF with every edit highlighted, for the product owner to read (`research/batches/batch-NN/`).
-4. **Question plan.** `content-plans/<slug>/QUESTIONS.md`: the label, the narrator, 5 or 6 questions, every screen with its ledger claim ids, what is kept out and why. If the ledger can't support 5 sourced questions, more research comes first; the level is never padded. It follows "Facts and sources" and "Questions and options"; it does not wait for approval.
+4. **Question plan.** `content-plans/<slug>/QUESTIONS.md`: the label, the narrator, as many questions as the sourced content holds (at least 3), every screen with its ledger claim ids, what is kept out and why. If the ledger can't support 3 sourced questions, more research comes first; the level is never padded. It follows "Facts and sources" and "Questions and options"; it does not wait for approval.
 5. **Narrator.** A known maker with a documented likeness gets a painted head (traits sourced in `content-plans/artist-voices/<NAME>_HEAD.md`); otherwise Lesly narrates.
 6. **Photos first.** All the batch's photos are fetched and rights-checked before any level is built (`images/<slug>/` with `credit.json`, and a row in `images/INDEX.md`): public domain or CC0, never credited to the Louvre or the RMN.
 7. **Build.** One pull request per work, stacked in order when they touch the same files: the level file, the challenge file and its crops, the photo, the work's `levelId`, a `content/README.md` entry. Each passes `npm run check-content`, `tsc --noEmit` and the build, and is played through at 390 and 320 px before it is opened.
@@ -683,7 +683,7 @@ Every item can be ticked, no gut feeling. When all are ticked, the version is do
 ### 0.5 acceptance
 
 - [ ] All 5 artworks, 5 levels and 25 questions live; every fact checked and sourced
-- [ ] On a phone, each level finishes in about 5 minutes, and never more than 7; one work (level plus close-up round) within 10 minutes; the whole Close-Up Challenge (5 rounds) within 12 minutes
+- [ ] On a phone, each level finishes in about 5 to 8 minutes; one work (level plus close-up round) within 10 minutes; the whole Close-Up Challenge (5 rounds) within 12 minutes
 - [ ] Close the browser and reopen it: progress is still there
 - [ ] Leave a level mid-way and reopen it: it continues from the same question
 - [ ] 3 people who didn't help build it play it; at least 2 finish all 5 levels without prompting
@@ -786,6 +786,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 2026-12-14 | The question count follows the content (7 or 8 for a rich work, fewer when the sources hold less, at least 3, never padded); built levels are never re-cut for count. The only hard time limit is one work, level plus close-up round, within 10 minutes; the 7-minute level cap becomes a warning. Product owner, 19 Oct 2026, superseding the same day's "5 or 6"; written into the spec before the bundle levels are built |
 | 2026-10-25 | Product owner's follow-ups: the baguette is the only progress indicator (segment bar and "Question n / N" removed), low-key, with an aria progress label; TT says a short encouraging line per countdown state; the baguette and full-bellied Lulu also in close-up rounds; the six thank-you lines approved ("Visit countdown and baguette progress") |
 | 2026-10-25 | Visit countdown on the cover (TT the kitten, with "N days to the Louvre", future dates only, one new localStorage key `visit:v1`) and baguette progress in levels with Lulu the cat, full-bellied with a warm thank-you line on the level-cleared page ("Visit countdown and baguette progress") |
 | 2026-10-19 | 5 or 6 questions per level, replacing the flexible "at least 3" of 15 Oct; the product owner: "I still want 5–6 questions per level, not 3–5-minute fast-food learning." Target length stays about 5 minutes and the time caps are unchanged; the seven 4-question levels only warn until they are expanded ("Rules for one level") |
