@@ -1,0 +1,429 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "mastaba-chapel-of-akhethetep",
+    "title": "Mastaba Chapel of Akhethetep",
+    "artist": "Egyptian, 5th Dynasty (reigns of Niuserre to Djedkare)",
+    "year": "about 2490–2432 BC",
+    "image": "/images/mastaba-chapel-of-akhethetep.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Painted limestone relief",
+    "dimensions": "4.32 × 4.83 × 3.8 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010077681"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "mastaba-chapel-of-akhethetep-1",
+      "order": 1,
+      "title": "Walk into a tomb",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A narrow doorway in a stone wall. Step through: you are inside an Egyptian tomb, its walls covered with tiny people at work.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Mind your head. This room is about 4,400 years old, and it was built for visitors."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was this chapel for?",
+          "choices": [
+            {
+              "label": "A living family, as a home",
+              "next": "b1a"
+            },
+            {
+              "label": "A dead man, fed by offerings",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A god, worshipped by priests",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a home for the living: a chapel for the dead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a small private room.",
+            "truth": "The offering chapel of a tomb.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The chapel of a mastaba tomb, where the family brought offerings to the dead man.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a god's temple: a man's tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The walls are carved like a temple's.",
+            "truth": "The offering chapel of a tomb.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Akhethetep?",
+          "choices": [
+            {
+              "label": "A pharaoh",
+              "next": "b2a"
+            },
+            {
+              "label": "A sculptor",
+              "next": "b2b"
+            },
+            {
+              "label": "A high official",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a king: an official.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His tomb is grand.",
+            "truth": "A high official at the royal court.",
+            "evidence": "The Louvre; Archaeology magazine (1997)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the artist: the owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The walls are full of carving.",
+            "truth": "A high official at the royal court.",
+            "evidence": "The Louvre; Archaeology magazine (1997)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A high official at the king's court.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was his tomb?",
+          "choices": [
+            {
+              "label": "At Saqqara",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In the Valley of the Kings",
+              "next": "b3b"
+            },
+            {
+              "label": "Inside a pyramid",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. At Saqqara, the great burial ground near ancient Memphis, south of Cairo.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not there: at Saqqara.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is Egypt's most famous burial ground.",
+            "truth": "At Saqqara.",
+            "evidence": "The Louvre record; Archaeology magazine (1997)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a pyramid: his own mastaba tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saqqara has pyramids too.",
+            "truth": "His own mastaba at Saqqara.",
+            "evidence": "The Louvre record; Archaeology magazine (1997)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why fill the walls with farming and fishing?",
+          "choices": [
+            {
+              "label": "To show off his wealth to neighbours",
+              "next": "b4a"
+            },
+            {
+              "label": "To supply him for ever",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "To teach farmers their jobs",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not for neighbours: for him, for ever.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scenes do look like a rich estate.",
+            "truth": "To supply the dead man for eternity.",
+            "evidence": "Maspero (Manual); the Louvre."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The scenes of ploughing, harvest, herding and fishing were meant to keep the dead man supplied for eternity.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a lesson: a supply.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scenes are very detailed.",
+            "truth": "To supply the dead man for eternity.",
+            "evidence": "Maspero (Manual); the Louvre."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why is one man shown so much bigger than the rest?",
+          "choices": [
+            {
+              "label": "He was a giant",
+              "next": "b5a"
+            },
+            {
+              "label": "He is closer to us",
+              "next": "b5b"
+            },
+            {
+              "label": "He is the tomb's owner",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a giant: the most important person.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He really does tower over them.",
+            "truth": "He is Akhethetep, the tomb owner.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not distance: size shows who matters most.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In photos, closer things look bigger.",
+            "truth": "He is Akhethetep, the tomb owner.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The big man is Akhethetep himself, towering over his workers and animals.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How old is the chapel?",
+          "choices": [
+            {
+              "label": "About 4,400 years",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "About 2,000 years",
+              "next": "b6b"
+            },
+            {
+              "label": "About 3,300 years",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. From Egypt's Fifth Dynasty, about 4,400 years ago.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours and carving look fresh.",
+            "truth": "About 4,400 years.",
+            "evidence": "The Louvre record; Archaeology magazine (1997)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Older still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tutankhamun's age is the best known.",
+            "truth": "About 4,400 years.",
+            "evidence": "The Louvre record; Archaeology magazine (1997)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How did the chapel get to Paris?",
+          "choices": [
+            {
+              "label": "Napoleon's army brought it",
+              "next": "b7a"
+            },
+            {
+              "label": "Bought from Egypt in 1903",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "It was copied in Paris",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "No: it came in 1903.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His expedition brought many finds.",
+            "truth": "Bought from Egypt in 1903 and shipped in blocks.",
+            "evidence": "The Louvre; Archaeology magazine (1997)."
+          },
+          "next": "q8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Bought from Egypt in 1903, taken apart and shipped to Paris block by block.",
+          "next": "q8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a copy: the real stones.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some museum rooms are replicas.",
+            "truth": "Bought from Egypt in 1903.",
+            "evidence": "The Louvre; Archaeology magazine (1997)."
+          },
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "What happened to the rest of his tomb?",
+          "choices": [
+            {
+              "label": "It was blown up",
+              "next": "b8a"
+            },
+            {
+              "label": "It is in another museum",
+              "next": "b8b"
+            },
+            {
+              "label": "Lost, then found again",
+              "next": "b8c",
+              "correct": true
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "No: it was buried by sand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some old monuments were destroyed.",
+            "truth": "Lost under the sand, then found again by a Louvre team.",
+            "evidence": "Archaeology magazine (1997); the Louvre."
+          },
+          "next": "n2"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "No: it stayed at Saqqara.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tombs are often split between museums.",
+            "truth": "Lost under the sand, then found again by a Louvre team.",
+            "evidence": "Archaeology magazine (1997); the Louvre."
+          },
+          "next": "n2"
+        },
+        "b8c": {
+          "type": "branch",
+          "text": "Yes. Sand covered it and it was forgotten. In the 1990s a Louvre team used old notes to find it again.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "You are standing where his family once stood. Room 333, ground floor of the Sully wing."
+        }
+      },
+      "takeaway": "You can step inside this room: the offering chapel of the tomb of Akhethetep, a high official of about 4,400 years ago, from Saqqara; its walls of farming, fishing and boating were meant to supply him for ever, with Akhethetep himself shown far larger than everyone else; bought in 1903, it lost its tomb under the sand until a Louvre team found it again.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010077681",
+        "https://www.louvre.fr/en-ce-moment/vie-du-musee/le-mastaba-du-louvre-prend-de-la-hauteur",
+        "https://www.louvre.fr/louvreplus/audio-tombeau-pour-perpetuer-les-plaisirs-ou-porte-vers-le-ciel-le-mastaba-d-akhethetep",
+        "https://archive.org/details/gazette-des-beaux-arts_1905_33",
+        "https://archive.archaeology.org/online/news/saqqara.html",
+        "http://www.enim-egyptologie.fr/revue/2021/9/Servajean_ENiM14_p189-227.pdf",
+        "https://archeologie.culture.gouv.fr/en/mastaba-akhethetep-0",
+        "https://www.gutenberg.org/ebooks/14400"
+      ]
+    }
+  ]
+}

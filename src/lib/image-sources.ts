@@ -92,4 +92,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Am%C3%A9nophis_IV-Akh%C3%A9naton_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_27112_-_photo_2.jpg",
   "statue-of-karomama":
     "https://commons.wikimedia.org/wiki/File:Karomama_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_500_%3B_CC_243.jpg",
+  "mastaba-chapel-of-akhethetep":
+    "https://commons.wikimedia.org/wiki/File:Chapelle_du_mastaba_d%27Akheth%C3%A9tep_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_10958_A.jpg",
 };
