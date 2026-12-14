@@ -1,0 +1,384 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "antaios-krater",
+    "title": "Antaios Krater",
+    "artist": "Euphronios (painter)",
+    "year": "about 515–510 BC",
+    "image": "/images/antaios-krater.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Clay, red-figure",
+    "dimensions": "H. 45.5 cm, diam. 56 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010269994"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "antaios-krater-1",
+      "order": 1,
+      "title": "Wrestling a giant",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two bearded men locked together on the ground. Behind them, women run away, arms raised.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A wrestling match, with no referee. Names are written right beside them. Let's read."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is wrestling?",
+          "choices": [
+            {
+              "label": "Herakles and a giant",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Two Olympic athletes",
+              "next": "b1b"
+            },
+            {
+              "label": "Theseus and the Minotaur",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The hero Herakles and the giant Antaios. Their names are painted beside them.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not athletes: a hero and a giant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Greek wrestling was an Olympic sport.",
+            "truth": "Herakles and the giant Antaios.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No bull's head here: the names say Herakles and Antaios.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Greek myths are full of monster fights.",
+            "truth": "Herakles and the giant Antaios.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What made Antaios so hard to beat?",
+          "choices": [
+            {
+              "label": "He had six arms",
+              "next": "b2a"
+            },
+            {
+              "label": "He could turn invisible",
+              "next": "b2b"
+            },
+            {
+              "label": "The earth made him stronger",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Just two arms: his power came from the ground.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Giants in stories often have strange bodies.",
+            "truth": "Touching the earth made him stronger.",
+            "evidence": "Apollodorus; the Louvre."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not invisibility: the earth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Magic powers fill Greek myths.",
+            "truth": "Touching the earth made him stronger.",
+            "evidence": "Apollodorus; the Louvre."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Whenever he touched the ground, he grew stronger. He killed strangers by forcing them to wrestle him.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How can you tell which one is Herakles, even without his name?",
+          "choices": [
+            {
+              "label": "He wears a crown",
+              "next": "b3a"
+            },
+            {
+              "label": "His lion skin and club hang beside him",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He has wings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No crown: look at the wall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heroes are often crowned.",
+            "truth": "His lion skin, club and quiver hang beside him.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His lion skin, club and quiver hang at the left. He has put them down to wrestle.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No wings: his gear is hung up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Greek heroes fly.",
+            "truth": "His lion skin, club and quiver hang beside him.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The label names Euphronios. How do we know he painted it?",
+          "choices": [
+            {
+              "label": "He signed it on the vase",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "We don't: it's only a guess",
+              "next": "b4b"
+            },
+            {
+              "label": "An ancient writer says so",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. \"Euphronios painted it\" is written on the vase, near the woman at the left.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "We do: he signed it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient makers left no name.",
+            "truth": "Euphronios signed it.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No book needed: his signature is on the vase.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient writers tell us about some artists.",
+            "truth": "Euphronios signed it: \"Euphronios painted it.\"",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The label says red-figure. What does that mean?",
+          "choices": [
+            {
+              "label": "Black figures on a red ground",
+              "next": "b5a"
+            },
+            {
+              "label": "Figures painted red on top",
+              "next": "b5b"
+            },
+            {
+              "label": "Clay-coloured figures, black background",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The other way round here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Black and red are the two colours.",
+            "truth": "Red figures on a black background.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not painted red: they keep the colour of the clay.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name says red.",
+            "truth": "Red figures on a black background.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The figures keep the red-orange of the clay; the background is painted black. This is called red-figure.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What is a krater for?",
+          "choices": [
+            {
+              "label": "Keeping ashes",
+              "next": "b6a"
+            },
+            {
+              "label": "A large mixing bowl",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "Carrying water from a well",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not an urn: a mixing bowl.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a big pot.",
+            "truth": "A large mixing bowl.",
+            "evidence": "The Cleveland and Met museum catalogues."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. A krater is a big mixing bowl.",
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Too wide and heavy: it is a mixing bowl.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a big pot.",
+            "truth": "A large mixing bowl.",
+            "evidence": "The Cleveland and Met museum catalogues."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Where was this Athenian vase found?",
+          "choices": [
+            {
+              "label": "In Etruria, in Italy",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "On the Acropolis of Athens",
+              "next": "b7b"
+            },
+            {
+              "label": "In Egypt",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Yes. Made in Athens, it was found in Etruria, in central Italy.",
+          "next": "n2"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Made in Athens, but found in Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made in Athens.",
+            "truth": "Found in Etruria, in Italy.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "n2"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not Egypt: Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient treasures came from Egypt.",
+            "truth": "Found in Etruria, in Italy.",
+            "evidence": "The Louvre record; Perseus catalogue."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "On the other side, a calmer scene: a young man with a double flute steps up to play. It is not on display at the moment: you can see both sides here."
+        }
+      },
+      "takeaway": "About 2,500 years ago in Athens, Euphronios signed this great mixing bowl, painted in the new red-figure style: Herakles, his lion skin and club hung aside, wrestles the giant Antaios, who killed strangers by wrestling them and grew stronger whenever he touched the earth.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010269994",
+        "https://www.louvre.fr/en/exhibitions-and-events/exhibitions/olympism/at-the-heart-of-a-merciless-struggle",
+        "https://archive.org/details/vasesantiquesdu00pottgoog",
+        "https://www.perseus.tufts.edu/hopper/artifact?name=Louvre+G+103&object=Vase",
+        "https://www.perseus.tufts.edu/hopper/text?doc=Apollod.+2.5.11",
+        "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0162:book=I.:poem=4",
+        "https://clevelandart.org/art/1991.1",
+        "https://www.metmuseum.org/art/collection/search/249090",
+        "https://www.carc.ox.ac.uk/record/82C177D2-3944-4907-AF7F-7E978698C123"
+      ]
+    }
+  ]
+}
