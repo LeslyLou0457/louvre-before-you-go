@@ -58,7 +58,7 @@ export default function Stage({ narrator, voice, speakers, enter, mood, talk, in
   if (!voice) {
     const row = (
       <div className={`flex items-center gap-3 ${introLine ? "" : "bg-stage px-3 py-2"}`}>
-        <Head speaker={speaker} size={talk ? 56 : 44} enter={enter} mood={mood} talk={talk} />
+        <Head speaker={speaker} size={talk ? 76 : 64} enter={enter} mood={mood} talk={talk} />
         <span className="font-hand text-lg leading-tight text-muted">{speaker.name}</span>
       </div>
     );
@@ -75,7 +75,7 @@ export default function Stage({ narrator, voice, speakers, enter, mood, talk, in
   return (
     <figure className="flex flex-col gap-1.5 bg-stage px-3 py-3">
       <div className="flex items-start gap-2">
-        <Head speaker={speaker} size={56} boxClassName="mt-1" enter={enter} mood={mood} talk={voice.text} />
+        <Head speaker={speaker} size={76} boxClassName="mt-1" enter={enter} mood={mood} talk={voice.text} />
         <div
           className="m-bubble relative flex-1 pl-2"
           style={{ "--bubble-delay": enter ? "200ms" : mood ? "120ms" : "80ms" } as CSSProperties}
