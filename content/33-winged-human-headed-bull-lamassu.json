@@ -1,0 +1,349 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "winged-human-headed-bull-lamassu",
+    "title": "Winged Human-Headed Bull (Lamassu)",
+    "artist": "Neo-Assyrian, reign of Sargon II",
+    "year": "721–705 BC",
+    "image": "/images/winged-human-headed-bull-lamassu.jpg",
+    "imageCredit": "Photo: Gary Todd, via Wikimedia Commons · CC0",
+    "medium": "Gypsum alabaster",
+    "dimensions": "420 × 436 × 97 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010122557"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "winged-human-headed-bull-lamassu-1",
+      "order": 1,
+      "title": "The guard at the gate",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A stone animal more than four metres tall. A bull's body, great wings, and a bearded human face that looks straight at you.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand in front of him first. Then walk to his side and look again."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is this creature?",
+          "choices": [
+            {
+              "label": "A winged bull with a human head",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A sphinx: a lion with a human head",
+              "next": "b1b"
+            },
+            {
+              "label": "A portrait of a real horse",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A lamassu: a bull's body, wings, and a man's head.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close, but the body is a bull's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt's sphinx also has a human head on an animal body.",
+            "truth": "It is a winged bull with a human head, a lamassu.",
+            "evidence": "The Louvre record; Perrot & Chipiez (1884)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a real animal: a creature made of several.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The legs and hooves are carved very naturally.",
+            "truth": "Bull, wings and human head together make a lamassu.",
+            "evidence": "The Louvre record; Perrot & Chipiez (1884)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He came from the palace of an Assyrian king, Sargon II, at Khorsabad, in what is now northern Iraq.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where in the palace did he stand?",
+          "choices": [
+            {
+              "label": "Alone in the middle of a courtyard",
+              "next": "b2a"
+            },
+            {
+              "label": "On the roof",
+              "next": "b2b"
+            },
+            {
+              "label": "Beside a doorway, one of a pair",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not alone: in pairs, at a doorway.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big statues often stand in the open.",
+            "truth": "Two bulls stood on either side of a doorway.",
+            "evidence": "Botta (1845); Handcock (1912); Rawlinson."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not on the roof: at a doorway, at ground level.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some buildings carry statues on top.",
+            "truth": "Two bulls stood on either side of a doorway.",
+            "evidence": "Botta (1845); Handcock (1912); Rawlinson."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Two bulls stood on either side of the palace's doorways, facing whoever came in.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was his job there?",
+          "choices": [
+            {
+              "label": "To show the king's love of animals",
+              "next": "b3a"
+            },
+            {
+              "label": "To guard the door against evil",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "To hold up the roof, nothing more",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He is not a farm animal: he is a guardian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real bulls and lions appear in Assyrian art too.",
+            "truth": "He guarded the doorway and kept evil away.",
+            "evidence": "Perrot & Chipiez (1884); Handcock (1912)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A protective spirit at the door, meant to keep evil spirits out of the palace.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did help frame the doorway, but that was not his main job.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is part of the wall.",
+            "truth": "His main role was to guard the door against evil.",
+            "evidence": "Perrot & Chipiez (1884); Handcock (1912)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Now count his legs. From the front, then from the side.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many legs does he have?",
+          "choices": [
+            {
+              "label": "Five",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Four, like any bull",
+              "next": "b4b"
+            },
+            {
+              "label": "Six, like an insect",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Five legs: two in front, four seen from the side, sharing one.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Count again: there are five.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real bulls have four.",
+            "truth": "The sculptor gave him five legs.",
+            "evidence": "The Louvre record; Botta (1845); Handcock (1912)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not six: five.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "From an angle the legs seem to multiply.",
+            "truth": "He has five legs.",
+            "evidence": "The Louvre record; Botta (1845); Handcock (1912)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why five legs?",
+          "choices": [
+            {
+              "label": "A mistake by the sculptor",
+              "next": "b5a"
+            },
+            {
+              "label": "He was a sacred five-legged animal",
+              "next": "b5b"
+            },
+            {
+              "label": "So he looks right from front and side",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a mistake: a clever solution.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real animals have four legs.",
+            "truth": "Five legs make him look right from both the front and the side.",
+            "evidence": "Botta (1845); Handcock (1912)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No such animal: the fifth leg is for the viewer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a magical creature.",
+            "truth": "Five legs make him look right from both the front and the side.",
+            "evidence": "Botta (1845); Handcock (1912)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. From the front he stands still on two legs; from the side he walks on four.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In 1843–44 a French team led by Paul-Émile Botta dug him out at Khorsabad.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did a stone bull over four metres tall get to Paris?",
+          "choices": [
+            {
+              "label": "In one piece, dragged across the land",
+              "next": "b6a"
+            },
+            {
+              "label": "Sawn into pieces, then rebuilt",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "He was copied in plaster; the real one stayed",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Too heavy: he was cut up first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient Assyrians did drag whole colossi.",
+            "truth": "He was sawn into pieces for the journey and put back together in the Louvre.",
+            "evidence": "The Louvre record; Handcock (1912)."
+          },
+          "next": "n5"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. He was cut into pieces for the journey and fitted back together in the Louvre.",
+          "next": "n5"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "This is the real stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many museums show casts.",
+            "truth": "The original was cut into pieces, shipped, and rebuilt in the Louvre.",
+            "evidence": "The Louvre record; Handcock (1912)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Today he still guards a doorway: in the Cour Khorsabad, Room 229, Floor 0 of the Richelieu wing."
+        }
+      },
+      "takeaway": "Pairs of huge winged bulls with human heads, called lamassu, stood on either side of the doorways of King Sargon II's palace at Khorsabad to guard them against evil; this one has five legs so that it looks right from the front and from the side; French excavators sawed it into pieces to bring it to Paris.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010122557",
+        "https://archive.org/details/lettresdembotta00bottgoog",
+        "https://archive.org/details/histoiredelartda02perruoft",
+        "https://www.gutenberg.org/ebooks/45229",
+        "https://www.gutenberg.org/ebooks/16162"
+      ]
+    }
+  ]
+}
