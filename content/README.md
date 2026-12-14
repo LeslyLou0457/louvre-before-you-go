@@ -72,3 +72,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Mantes Carpet): `58-mantes-carpet.json` (7 questions), built from `research/works/mantes-carpet/REVIEW.md` and `content-plans/mantes-carpet/QUESTIONS.md`.
 - 2026-12-14 (Saint Mary Magdalene): `59-saint-mary-magdalene.json` (6 questions), built from `research/works/saint-mary-magdalene/REVIEW.md` and `content-plans/saint-mary-magdalene/QUESTIONS.md`.
 - 2026-12-14 (Tomb of Philippe Pot): `60-tomb-of-philippe-pot.json` (7 questions), built from `research/works/tomb-of-philippe-pot/REVIEW.md` and `content-plans/tomb-of-philippe-pot/QUESTIONS.md`.
+- 2026-12-14 (Dying Slave): `61-dying-slave.json` (7 questions), built from `research/works/dying-slave/REVIEW.md` and `content-plans/dying-slave/QUESTIONS.md`.

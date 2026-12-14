@@ -128,4 +128,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Sainte_Marie_Madeleine_-_Gregor_Erhart_-_Mus%C3%A9e_du_Louvre_Sculptures_RF_1338.jpg",
   "tomb-of-philippe-pot":
     "https://commons.wikimedia.org/wiki/File:Tomb_of_Philippe_Pot%2C_Right_Side_-_Louvre%2C_Room_10.jpg",
+  "dying-slave":
+    "https://commons.wikimedia.org/wiki/File:Dying_slave_Louvre_MR_1590%2C_Louvre.jpg",
 };
