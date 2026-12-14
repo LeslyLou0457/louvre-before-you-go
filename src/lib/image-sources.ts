@@ -152,4 +152,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:La_Vierge_et_l%27Enfant_en_majest%C3%A9_entour%C3%A9s_de_six_anges_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_INV_254_%3B_MR_159.jpg",
   "battle-of-san-romano":
     "https://commons.wikimedia.org/wiki/File:Paolo_Uccello_%E2%80%94_The_Decisive_Attack_of_Micheletto_Attendolo_at_San_Romano.jpg",
+  "virgin-of-chancellor-rolin":
+    "https://commons.wikimedia.org/wiki/File:The_Virgin_with_Chancellor_Rolin_by_Jan_van_Eyck_%28Louvre%29.webp",
 };
