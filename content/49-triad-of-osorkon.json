@@ -1,0 +1,289 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "triad-of-osorkon",
+    "title": "Triad of Osorkon",
+    "artist": "Egyptian, reign of Osorkon II",
+    "year": "about 865–830 BC",
+    "image": "/images/triad-of-osorkon.jpg",
+    "imageCredit": "Photo: Rama, via Wikimedia Commons · CC BY-SA 3.0 FR",
+    "medium": "Gold, lapis lazuli",
+    "dimensions": "9 × 6.6 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010006343"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "triad-of-osorkon-1",
+      "order": 1,
+      "title": "A family in gold",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three gold figures, smaller than your hand, on a little base. The one in the middle sits on a pillar of deep blue stone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small enough to hold, but these are gods. Let me introduce the family."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the god in the middle?",
+          "choices": [
+            {
+              "label": "Ra, the sun god",
+              "next": "b1a"
+            },
+            {
+              "label": "A pharaoh",
+              "next": "b1b"
+            },
+            {
+              "label": "Osiris, king of the dead",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Ra: Osiris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ra is the best-known Egyptian god.",
+            "truth": "Osiris, king of the other world.",
+            "evidence": "The Louvre record; Budge (British Museum Guide)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a living king: a god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He wears a crown and a false beard.",
+            "truth": "Osiris, king of the other world.",
+            "evidence": "The Louvre record; Budge (British Museum Guide)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Osiris, wrapped like a mummy: king of the other world and judge of the dead.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the falcon-headed god?",
+          "choices": [
+            {
+              "label": "Horus, son of Osiris and Isis",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Anubis",
+              "next": "b2b"
+            },
+            {
+              "label": "Thoth",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Horus, the son of Osiris and Isis.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Anubis: this head is a falcon's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Anubis is another animal-headed god.",
+            "truth": "Horus, the falcon god.",
+            "evidence": "The Louvre record; Budge (1912)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Thoth: this head is a falcon's, the sign of Horus.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thoth is another bird-headed god.",
+            "truth": "Horus, the falcon god.",
+            "evidence": "The Louvre record; Budge (1912)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the goddess, and what are she and Horus doing?",
+          "choices": [
+            {
+              "label": "A servant, offering food",
+              "next": "b3a"
+            },
+            {
+              "label": "Isis, protecting her husband",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A queen, waving hello",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a servant: a great goddess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Servants raise their hands in many scenes.",
+            "truth": "Isis and Horus protect Osiris.",
+            "evidence": "The Louvre record; Budge (1912)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Isis, Osiris's sister and wife. She and Horus each raise an arm to protect him.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a queen, not a wave: a protecting goddess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The raised arm looks like a greeting.",
+            "truth": "Isis and Horus protect Osiris.",
+            "evidence": "The Louvre record; Budge (1912)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Osorkon's name is written on it. Who was he?",
+          "choices": [
+            {
+              "label": "A fourth god of the family",
+              "next": "b4a"
+            },
+            {
+              "label": "The goldsmith who made it",
+              "next": "b4b"
+            },
+            {
+              "label": "A king of Egypt",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a god: a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name sits beside three gods.",
+            "truth": "King Osorkon II.",
+            "evidence": "The Louvre record; Meffre (2013)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the maker: a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes sign their work.",
+            "truth": "King Osorkon II.",
+            "evidence": "The Louvre record; Meffre (2013)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The hieroglyphs on the pillar and base name King Osorkon II.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 2,850 years",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "About 1,000 years",
+              "next": "b5b"
+            },
+            {
+              "label": "About 5,000 years",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. From the ninth century BC.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold still shines like new.",
+            "truth": "About 2,850 years.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not that old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian things often feel older still.",
+            "truth": "About 2,850 years.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It is not on display at the moment: you can meet the family here."
+        }
+      },
+      "takeaway": "This tiny gold pendant, about 2,850 years old and carrying the name of King Osorkon II, shows a divine family: Osiris, king of the other world, on a pillar of blue lapis lazuli, protected by his sister-wife Isis and their falcon-headed son Horus.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010006343",
+        "https://api-www.louvre.fr/sites/default/files/2025-11/Dossier_pedagogique_Louvre%20en%20classe.pdf",
+        "https://api-www.louvre.fr/sites/default/files/2022-03/Pharaons%20des%20Deux%20Terres-BAT_1.pdf",
+        "https://hal.science/halshs-01169458",
+        "https://www.gutenberg.org/ebooks/9411",
+        "https://www.gutenberg.org/ebooks/76000"
+      ]
+    }
+  ]
+}

@@ -104,4 +104,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Princess_Nefertiabet_before_her_meal-E_15591-IMG_9645-gradient.jpg",
   "mummy-portrait-known-as-leuropeenne":
     "https://commons.wikimedia.org/wiki/File:Antino%C3%A9%2C_ritratto_di_donna_detta_l%27europea%2C_150-200_ca..jpg",
+  "triad-of-osorkon":
+    "https://commons.wikimedia.org/wiki/File:Horus_family-Louvre-E6204.jpg",
 };
