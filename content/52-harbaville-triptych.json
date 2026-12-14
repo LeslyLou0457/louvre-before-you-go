@@ -1,0 +1,286 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "harbaville-triptych",
+    "title": "Harbaville Triptych",
+    "artist": "Romanos group workshop, Constantinople",
+    "year": "940–960",
+    "image": "/images/harbaville-triptych.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen (Jastrow), 2006, via Wikimedia Commons · public domain",
+    "medium": "Elephant ivory",
+    "dimensions": "24.2 × 28.2 cm (open)",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010112515"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "harbaville-triptych-1",
+      "order": 1,
+      "title": "A folding heaven",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small ivory panel with two little doors that fold shut. Open them: rows and rows of tiny saints.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small enough to carry, crowded with saints. Count the halos before you start."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label says triptych. What is a triptych?",
+          "choices": [
+            {
+              "label": "A small box with a lid",
+              "next": "b1a"
+            },
+            {
+              "label": "A centre panel with two folding wings",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A book cover in three parts",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a box: a folding panel of pictures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small, precious and closes.",
+            "truth": "A triptych: a centre panel with two folding wings.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A triptych: a centre panel with two wings that fold over it.",
+          "next": "q3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a cover: a standing panel of three parts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some ivories did cover books.",
+            "truth": "A triptych: a centre panel with two folding wings.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the many standing figures?",
+          "choices": [
+            {
+              "label": "Saints, each with a name",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The emperor's family",
+              "next": "b3b"
+            },
+            {
+              "label": "Ancient Greek gods",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Saints in rows, each named in Greek beside the head: soldier saints in armour, bishops, healers.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a family: saints.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Byzantine art does show emperors.",
+            "truth": "Saints, each with a name.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not gods: Christian saints.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The writing is Greek.",
+            "truth": "Saints, each with a name.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is carved on the back?",
+          "choices": [
+            {
+              "label": "The emperor's portrait",
+              "next": "b4a"
+            },
+            {
+              "label": "A cross in Paradise",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it is plain",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No emperor: a cross.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Coins and ivories often show emperors.",
+            "truth": "A cross in the garden of Paradise.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A great cross in a garden of Paradise, with trees, plants and little animals.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not plain: richly carved.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Backs of panels are often left plain.",
+            "truth": "A cross in the garden of Paradise.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Was it always plain ivory colour?",
+          "choices": [
+            {
+              "label": "Yes, always plain",
+              "next": "b5a"
+            },
+            {
+              "label": "It was painted all over in blue",
+              "next": "b5b"
+            },
+            {
+              "label": "No: touched with gold and red",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No: traces of colour remain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ivory looks best plain today.",
+            "truth": "Once partly gilded, with red letters.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not blue all over: gold and red touches.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Byzantine art loves blue and gold.",
+            "truth": "Once partly gilded, with red letters.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It was partly gilded, and the letters of the names were coloured red. Traces still show.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What have scholars said about it?",
+          "choices": [
+            {
+              "label": "That it is the finest of its kind",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "That it is a modern fake",
+              "next": "b6b"
+            },
+            {
+              "label": "That it is unfinished",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A Louvre curator in 1896 called it the finest such triptych; a British Museum scholar in 1911, \"perhaps the most finished work\" of Byzantine carving.",
+          "next": "n2"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine ivories have sometimes been faked.",
+            "truth": "Two scholars called it the finest of its kind.",
+            "evidence": "Molinier (1896); Dalton (1911)."
+          },
+          "next": "n2"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "It is complete.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some carvings were left half done.",
+            "truth": "Two scholars called it the finest of its kind.",
+            "evidence": "Molinier (1896); Dalton (1911)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It is named after a collector from Arras, Louis-François Harbaville, the Louvre says. Room 501, Floor 1 of the Richelieu wing."
+        }
+      },
+      "takeaway": "Carved in ivory in Byzantium about a thousand years ago, this folding triptych sets rows of named saints around Christ; on the back, a cross rises in the garden of Paradise; once touched with gold and red, it has been called the finest work of its kind.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010112515",
+        "https://archive.org/details/catalogueivoies00muse",
+        "https://archive.org/details/byzantineartarch00dalt"
+      ]
+    }
+  ]
+}
