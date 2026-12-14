@@ -1,0 +1,333 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "lion-of-monzon",
+    "title": "Lion of Monzón",
+    "artist": "Al-Andalus, Córdoba (?)",
+    "year": "975–1100",
+    "image": "/images/lion-of-monzon.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Cast and engraved bronze",
+    "dimensions": "31.5 × 54.5 × 13.7 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010330266"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "lion-of-monzon-1",
+      "order": 1,
+      "title": "A lion that poured water",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bronze lion, about half a metre long, mouth wide open. Patterns cover every inch of it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He looks like he's roaring. Or is he doing something else with that open mouth?"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it found?",
+          "choices": [
+            {
+              "label": "In a mosque in Córdoba",
+              "next": "b2a"
+            },
+            {
+              "label": "On a beach in Sicily",
+              "next": "b2b"
+            },
+            {
+              "label": "Near a ruined castle in Spain",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a mosque: near a ruined castle in the north.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Córdoba was the great city of Muslim Spain.",
+            "truth": "Near the ruins of a castle at Monzón, northern Spain.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Sicily: Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronze animals like this were made around the Mediterranean.",
+            "truth": "Near the ruins of a castle at Monzón, northern Spain.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Near the ruins of a castle at Monzón, in northern Spain, a castle founded by the Arabs.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the writing on its sides say?",
+          "choices": [
+            {
+              "label": "The maker's name",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Perfect blessing, complete happiness\"",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A verse about lions",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a name: good wishes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some bronzes are signed.",
+            "truth": "\"Perfect blessing\" and \"Complete happiness\".",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Good wishes in Arabic, in Kufic letters, on its sides and back.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a poem: a blessing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a lion.",
+            "truth": "\"Perfect blessing\" and \"Complete happiness\".",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was its open mouth for?",
+          "choices": [
+            {
+              "label": "Probably spouting water",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Burning incense",
+              "next": "b4b"
+            },
+            {
+              "label": "Just roaring",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A channel inside leads from an opening underneath to its mouth: it was probably part of a fountain.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not smoke: water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some animal-shaped bronzes held other things.",
+            "truth": "Probably a fountain spout.",
+            "evidence": "Riaño (1879); a Louvre study."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is open for a reason: water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions roar.",
+            "truth": "Probably a fountain spout.",
+            "evidence": "Riaño (1879); a Louvre study."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What does its mane look like?",
+          "choices": [
+            {
+              "label": "Long and flowing",
+              "next": "b5a"
+            },
+            {
+              "label": "There is no mane",
+              "next": "b5b"
+            },
+            {
+              "label": "Neat, symmetrical curls",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not flowing: neat, stiff curls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real lions have shaggy manes.",
+            "truth": "Neat, symmetrical curls.",
+            "evidence": "Riaño (1879); Migeon (1907)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "There is one, in pattern.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The patterns hide it.",
+            "truth": "Neat, symmetrical curls.",
+            "evidence": "Riaño (1879); Migeon (1907)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Stiff, symmetrical curls, which reminded two early scholars of ancient Assyrian sculpture.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 2,500 years",
+              "next": "b6a"
+            },
+            {
+              "label": "About 1,000 years",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "About 200 years",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Much younger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its mane recalls ancient Assyria.",
+            "truth": "About 1,000 years.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. From around the tenth or eleventh century.",
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks crisp and well kept.",
+            "truth": "About 1,000 years.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Which artist once owned it?",
+          "choices": [
+            {
+              "label": "The painter Mariano Fortuny",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "Pablo Picasso",
+              "next": "b7b"
+            },
+            {
+              "label": "Francisco Goya",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Yes. The painter Mariano Fortuny owned it; it was sold in 1875.",
+          "next": "n2"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Not Picasso: Fortuny.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is Spain's most famous painter.",
+            "truth": "Mariano Fortuny.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "n2"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not Goya: Fortuny.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous Spanish painter.",
+            "truth": "Mariano Fortuny.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Scholars have argued where it was cast: Córdoba, as the museum suggests with a question mark, or further east. It is not on display at the moment: meet it here."
+        }
+      },
+      "takeaway": "About 1,000 years ago a bronze lion, engraved all over and wishing \"perfect blessing, complete happiness\" in Arabic, probably spouted water from its open mouth in a fountain; it was found near the ruins of a castle at Monzón in northern Spain, and scholars have disagreed about where it was cast.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010330266",
+        "https://archive.org/details/manueldartmusulm02sala",
+        "https://archive.org/details/expositiondesar00unio",
+        "https://www.gutenberg.org/ebooks/39602"
+      ]
+    }
+  ]
+}
