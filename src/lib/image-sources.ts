@@ -144,4 +144,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Diane_chasseresse_-_Jean-Antoine_Houdon_-_Mus%C3%A9e_du_Louvre_Sculptures_CC_204_%3B_N_15496.jpg",
   "milo-of-croton":
     "https://commons.wikimedia.org/wiki/File:Louvre_statue_DSC00917.jpg",
+  "venus-and-the-three-graces-presenting-gifts-to-a-young-woman":
+    "https://commons.wikimedia.org/wiki/File:V%C3%A9nus_et_les_trois_Gr%C3%A2ces_offrant_des_pr%C3%A9sents_%C3%A0_une_jeune_fille_-_Sandro_Botticelli_-_Mus%C3%A9e_du_Louvre_Peintures_RF_321.jpg",
 };
