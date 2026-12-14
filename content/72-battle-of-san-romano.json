@@ -1,0 +1,348 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "battle-of-san-romano",
+    "title": "The Battle of San Romano",
+    "artist": "Paolo Uccello",
+    "year": "1450–1475",
+    "image": "/images/battle-of-san-romano.jpg",
+    "imageCredit": "Photo: Gsimonov, via Wikimedia Commons · CC0",
+    "medium": "Tempera (?) on panel",
+    "dimensions": "1.82 × 3.17 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010065339"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "battle-of-san-romano-1",
+      "order": 1,
+      "title": "Lances in a dark wood",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A battle of 1432 on a wide, dark panel: knights in silver armour, plumed helmets, long lances, horses with red straps and gold discs, a black hedge behind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Mind the lances. Uccello painted a great many of them."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This panel is one of a set. Where are the others?",
+          "choices": [
+            {
+              "label": "Both in Florence",
+              "next": "b2a"
+            },
+            {
+              "label": "Both in Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "London and Florence",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Only one stayed in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The battle was Florence's.",
+            "truth": "One in London, one in Florence.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome is the obvious guess for Italian art.",
+            "truth": "One in London, one in Florence.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Three panels: Paris, the National Gallery in London, and the Uffizi in Florence.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the Paris panel show?",
+          "choices": [
+            {
+              "label": "An ally of Florence leading a counter-attack",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Florence's army in retreat",
+              "next": "b3b"
+            },
+            {
+              "label": "The signing of the peace",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Micheletto Attendolo da Cotignola, Florence's ally, orders the attack.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No retreat here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Battles have losers.",
+            "truth": "An ally's counter-attack.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Still mid-battle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sets of battle pictures sometimes end with peace.",
+            "truth": "An ally's counter-attack.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The three panels were made for a Florentine, Lionardo Bartolini Salimbeni, for a room in his house. They didn't stay there.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A painter makes the picture. Who keeps it is another matter."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who took the three panels for his own palace?",
+          "choices": [
+            {
+              "label": "The King of France",
+              "next": "b4a"
+            },
+            {
+              "label": "Lorenzo de' Medici",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Pope",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Paris panel is in the old royal palace.",
+            "truth": "Lorenzo de' Medici.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Lorenzo de' Medici had them moved to the Medici palace; they are listed in his room in 1492.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popes were powerful patrons.",
+            "truth": "Lorenzo de' Medici.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did Uccello love above all?",
+          "choices": [
+            {
+              "label": "Painting portraits of popes",
+              "next": "b5a"
+            },
+            {
+              "label": "Copying Greek statues",
+              "next": "b5b"
+            },
+            {
+              "label": "Perspective",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not portraits.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits are a painter's everyday work.",
+            "truth": "Perspective.",
+            "evidence": "Vasari; the National Gallery, London."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not statues.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Renaissance artists studied antiquity.",
+            "truth": "Perspective.",
+            "evidence": "Vasari; the National Gallery, London."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. He loved drawing space with lines. Vasari tells that he would say, \"Oh, what a sweet thing is this perspective!\"",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Was the panel always this shape?",
+          "choices": [
+            {
+              "label": "No: the top was cut square",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "No: it was a round picture",
+              "next": "b6b"
+            },
+            {
+              "label": "Yes, it's untouched",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. It once had an arched top; it was cut down to a rectangle.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some old pictures are round.",
+            "truth": "It had an arched top, later cut square.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "It has been cut.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The frame looks neat.",
+            "truth": "It had an arched top, later cut square.",
+            "evidence": "The Louvre record; the National Gallery, London."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Were the panels painted during the battle of 1432?",
+          "choices": [
+            {
+              "label": "Yes, as the knights fought",
+              "next": "b7a"
+            },
+            {
+              "label": "No, years later; the exact date is debated",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "No, a century later",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "No: some years after the event.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The battle was in 1432.",
+            "truth": "Scholars disagree: the 1440s, or 1450–1475.",
+            "evidence": "The National Gallery, London; the Louvre record."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. London says the 1440s; the Louvre's record gives 1450–1475.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not that late: the 1440s, or 1450–1475.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The panels are full of fancy armour.",
+            "truth": "Scholars disagree: the 1440s, or 1450–1475.",
+            "evidence": "The National Gallery, London; the Louvre record."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A battle of 1432, an ally's counter-attack, a Medici who took the pictures, and a painter in love with perspective.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Lances fall in straight lines. Uccello made sure of that."
+          }
+        }
+      },
+      "takeaway": "Paolo Uccello painted three big panels of Florence's 1432 victory at San Romano; this one shows the ally Micheletto Attendolo's counter-attack; Lorenzo de' Medici took the set for his palace; Uccello loved perspective; the arched top was cut square; and scholars disagree on the date.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010065339",
+        "https://www.nationalgallery.org.uk/paintings/paolo-uccello-the-battle-of-san-romano",
+        "https://www.gutenberg.org/ebooks/25759",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
