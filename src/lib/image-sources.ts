@@ -166,4 +166,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Les_Bergers_d%27Arcadie_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7300_%3B_MR_2339.jpg",
   "pieta-of-villeneuve-les-avignon":
     "https://commons.wikimedia.org/wiki/File:F0082_Louvre_Pieta%CC%80_de_Villeneuve-le%CC%80s-Avignon_RF_1569_rwk.jpg",
+  "cheat-with-the-ace-of-diamonds":
+    "https://commons.wikimedia.org/wiki/File:Le_Tricheur_%C3%A0_l%27as_de_carreau_-_Georges_de_La_Tour_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1972_8.jpg",
 };

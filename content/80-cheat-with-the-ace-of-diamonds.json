@@ -1,0 +1,300 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "cheat-with-the-ace-of-diamonds",
+    "title": "The Cheat with the Ace of Diamonds",
+    "artist": "Georges de La Tour",
+    "year": "about 1636–1640",
+    "image": "/images/cheat-with-the-ace-of-diamonds.jpg",
+    "imageCredit": "Photo: Shonagon, 2024, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "1.06 × 1.46 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010066276"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "cheat-with-the-ace-of-diamonds-1",
+      "order": 1,
+      "title": "Watch the eyes",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four people at a green table heaped with gold coins. Nobody speaks, but everybody's eyes are busy.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Don't watch the cards. Watch where they're looking."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where is the ace of diamonds?",
+          "choices": [
+            {
+              "label": "On the table",
+              "next": "b2a"
+            },
+            {
+              "label": "Up the young man's sleeve",
+              "next": "b2b"
+            },
+            {
+              "label": "Behind the cheat's back",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It's hidden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are cards on the table.",
+            "truth": "Behind the cheat's back.",
+            "evidence": "The Louvre (the title); our looking."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Wrong person.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sleeves are the classic hiding place.",
+            "truth": "Behind the cheat's back.",
+            "evidence": "The Louvre (the title); our looking."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The man at the left slips an ace of diamonds from behind his back, and we can see it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which one is the victim?",
+          "choices": [
+            {
+              "label": "The richly dressed young man at right",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The woman with pearls",
+              "next": "b3b"
+            },
+            {
+              "label": "The maid",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The young man with the huge feather and lace collar: his fancy clothes show his vanity.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not her: look for the richest clothes at the table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks the richest.",
+            "truth": "The richly dressed young man.",
+            "evidence": "The Louvre record; the Kimbell Art Museum."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the maid: look for the richest clothes at the table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Servants are often the victims.",
+            "truth": "The richly dressed young man.",
+            "evidence": "The Louvre record; the Kimbell Art Museum."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The seated woman's eyes slide sideways to the maid. The maid looks back.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A look can be a whole sentence."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who is in on the trick?",
+          "choices": [
+            {
+              "label": "Only the cheat",
+              "next": "b4a"
+            },
+            {
+              "label": "The cheat, the lady and the maid",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nobody: it's a fair game",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He has help.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He's holding the hidden card.",
+            "truth": "The cheat, the lady and the maid together.",
+            "evidence": "The Kimbell Art Museum; the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A team of three, signalling with glances and gestures.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The title gives it away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyone looks so composed.",
+            "truth": "The cheat, the lady and the maid together.",
+            "evidence": "The Kimbell Art Museum; the Louvre record."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What lesson is the picture warning about?",
+          "choices": [
+            {
+              "label": "Always count your change",
+              "next": "b5a"
+            },
+            {
+              "label": "Learn to play better",
+              "next": "b5b"
+            },
+            {
+              "label": "The dangers of wine, women and gambling",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Bigger than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There's money on the table.",
+            "truth": "The dangers of wine, women and gambling.",
+            "evidence": "The Kimbell Art Museum; the Louvre record."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No skill beats a cheat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a card game.",
+            "truth": "The dangers of wine, women and gambling.",
+            "evidence": "The Kimbell Art Museum; the Louvre record."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. A naive young man, a glass of wine, a seductive lady and a card game, all set against him.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Is this the only version?",
+          "choices": [
+            {
+              "label": "No: there's another, in Texas",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it's unique",
+              "next": "b6b"
+            },
+            {
+              "label": "There are a dozen copies",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A second version, *The Cheat with the Ace of Clubs*, is in Fort Worth, Texas, and was probably painted first.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "There are two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous pictures often feel one of a kind.",
+            "truth": "Another version is in Fort Worth, Texas.",
+            "evidence": "The Louvre record; the Kimbell Art Museum."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Two by La Tour himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popular subjects were copied.",
+            "truth": "Another version is in Fort Worth, Texas.",
+            "evidence": "The Louvre record; the Kimbell Art Museum."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A hidden ace, a sideways look, a glass of wine, and a rich boy about to lose. La Tour told it twice.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "If you ever play cards in Paris, sit with your back to the wall."
+          }
+        }
+      },
+      "takeaway": "La Tour shows a rich, naive young man being fleeced at cards; the cheat hides an ace of diamonds behind his back while the lady and the maid trade glances; it is a warning about wine, women and gambling; and a sister version with an ace of clubs, probably painted first, hangs in Fort Worth, Texas.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010066276",
+        "https://kimbellart.org/collection/ap-198106"
+      ]
+    }
+  ]
+}
