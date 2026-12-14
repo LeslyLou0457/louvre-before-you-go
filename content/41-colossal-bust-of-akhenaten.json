@@ -1,0 +1,380 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "colossal-bust-of-akhenaten",
+    "title": "Colossal Bust of Akhenaten",
+    "artist": "Egyptian, reign of Amenhotep IV / Akhenaten",
+    "year": "about 1349–1333 BC",
+    "image": "/images/colossal-bust-of-akhenaten.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Sandstone with traces of paint",
+    "dimensions": "135 × 87 × 49 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010003776"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "colossal-bust-of-akhenaten-1",
+      "order": 1,
+      "title": "The king who changed the rules",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A stone face, taller than you. Long chin, heavy lips, eyes half closed. Arms crossed on the chest.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is not how pharaohs usually looked. That was the point. Who dared?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Akhenaten, the man named on the label?",
+          "choices": [
+            {
+              "label": "The sculptor who carved it",
+              "next": "b1a"
+            },
+            {
+              "label": "A pharaoh of Egypt",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The god Osiris",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the sculptor: Akhenaten is the king the statue shows.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Labels often name the maker.",
+            "truth": "A pharaoh of Egypt.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A pharaoh, first called Amenhotep IV. A few scholars wonder if some of these colossi show his queen, Nefertiti.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The crossed arms recall Osiris, but this is the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Osiris also crosses his arms.",
+            "truth": "A pharaoh of Egypt.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which god did Akhenaten put above all others?",
+          "choices": [
+            {
+              "label": "Amun, king of the gods",
+              "next": "b2a"
+            },
+            {
+              "label": "Anubis, the jackal",
+              "next": "b2b"
+            },
+            {
+              "label": "The Aten, the sun disc",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Amun was the great god before him; Akhenaten turned away from him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Karnak was Amun's great temple.",
+            "truth": "The Aten, the sun disc.",
+            "evidence": "Weigall (1911); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Anubis: the sun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Anubis is a famous Egyptian god.",
+            "truth": "The Aten, the sun disc.",
+            "evidence": "Weigall (1911); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Aten, the sun disc. He even changed his own name to honour it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did this giant stand?",
+          "choices": [
+            {
+              "label": "In his temple to the Aten at Karnak",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "At the door of his tomb",
+              "next": "b3b"
+            },
+            {
+              "label": "In a palace garden",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In a temple he built at Karnak for the Aten, in a long row of giant statues.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a tomb: a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues guarded tombs.",
+            "truth": "In his temple to the Aten at Karnak.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a garden: a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings filled palaces with statues.",
+            "truth": "In his temple to the Aten at Karnak.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why are his face and chin so long?",
+          "choices": [
+            {
+              "label": "The sculptor made a mistake",
+              "next": "b4a"
+            },
+            {
+              "label": "Scholars disagree",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The stone was stretched by the weight above",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a mistake: a whole row looks this way.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It breaks the usual rules.",
+            "truth": "A new style; scholars disagree how far it shows his real body.",
+            "evidence": "Maspero (1913); Manniche (2007)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Early scholars read it as his real, sickly body. Today many see a deliberate style for a new religion.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Stone doesn't stretch: it was carved this way.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks pulled downwards.",
+            "truth": "A new style; scholars disagree how far it shows his real body.",
+            "evidence": "Maspero (1913); Manniche (2007)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What happened to these giants after his reign?",
+          "choices": [
+            {
+              "label": "They were moved to his new city",
+              "next": "b5a"
+            },
+            {
+              "label": "They stood until the 1900s",
+              "next": "b5b"
+            },
+            {
+              "label": "They were toppled and broken",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not moved: toppled.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did build a new capital.",
+            "truth": "They were toppled and broken, and his name was erased.",
+            "evidence": "Manniche (2007); Weigall (1911)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "They were found lying broken, from 1925.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Karnak statues still stand.",
+            "truth": "They were toppled and broken.",
+            "evidence": "Manniche (2007); Desroches-Noblecourt (1974)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Toppled and broken, while his name was erased from monuments. Archaeologists found them from 1925.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did the bust come to Paris?",
+          "choices": [
+            {
+              "label": "A gift from Egypt",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon's army took it",
+              "next": "b6b"
+            },
+            {
+              "label": "The Louvre bought it at auction",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Egypt gave it to France in 1972, in thanks for France's help in saving the temples of Nubia.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No: it was found in the 1920s and given in 1972.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon's expedition brought many finds to France.",
+            "truth": "A gift from Egypt, 1972.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not bought: given.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Museums buy many works.",
+            "truth": "A gift from Egypt, 1972.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How tall was the whole statue?",
+          "choices": [
+            {
+              "label": "About life size",
+              "next": "b7a"
+            },
+            {
+              "label": "A colossus, far bigger than life",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "Small, like a doll",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Bigger: this piece alone is 1.35 m tall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues are life size.",
+            "truth": "A colossus: the bust alone is 1.35 m tall.",
+            "evidence": "The Louvre record; Desroches-Noblecourt (1974)."
+          },
+          "next": "n2"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. A colossus: from head to chest alone, it is 1.35 metres tall.",
+          "next": "n2"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Egyptian figures are small.",
+            "truth": "A colossus.",
+            "evidence": "The Louvre record; Manniche (2007)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A king who broke the rules, broken in turn. Room 638, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "This giant sandstone bust comes from a row of pillar statues in the temple that Akhenaten built at Karnak for the Aten, the sun disc; its long face and jutting chin belong to a startling new style, which scholars once read as his real body and now mostly read as a deliberate image; toppled after his reign and dug up from 1925, it was Egypt's gift to France in 1972.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010003776",
+        "https://www.persee.fr/doc/piot_1148-6023_1974_num_59_1_1542",
+        "https://daes.dk/wp-content/uploads/2015/01/Papyrus07_2.pdf",
+        "https://www.gutenberg.org/ebooks/16160",
+        "https://www.gutenberg.org/ebooks/64387"
+      ]
+    }
+  ]
+}
