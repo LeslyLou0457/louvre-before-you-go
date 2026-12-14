@@ -1,0 +1,158 @@
+{
+  "artworkId": "seated-scribe",
+  "zoomImage": {
+    "file": "Le Scribe accroupi - Musée du Louvre Antiquités égyptiennes E 3023.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File:Le_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg",
+    "width": 3840,
+    "height": 4289,
+    "licence": "CC0 1.0 (the photographer's own release)",
+    "credit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "overview": "/images/challenge/seated-scribe/overview.jpg"
+  },
+  "lessons": [
+    {
+      "id": "seated-scribe-challenge",
+      "kind": "challenge",
+      "order": 1,
+      "title": "Close-up: the scribe",
+      "narrator": "guide",
+      "unlock": "all-base-levels",
+      "roundSize": 1,
+      "pool": [
+        "c3"
+      ],
+      "held": [],
+      "nodes": {
+        "c3": {
+          "type": "story",
+          "zoom": {
+            "x": 0.28,
+            "y": 0.3,
+            "w": 0.44,
+            "h": 0.32,
+            "label": "The chest and belly",
+            "image": "/images/challenge/seated-scribe/c3.jpg"
+          },
+          "text": "Level one: nobody knows who he was.",
+          "next": "c3q"
+        },
+        "c3q": {
+          "type": "question",
+          "zoom": {
+            "x": 0.28,
+            "y": 0.3,
+            "w": 0.44,
+            "h": 0.32,
+            "label": "The chest and belly",
+            "image": "/images/challenge/seated-scribe/c3.jpg"
+          },
+          "text": "How did the sculptor show his body?",
+          "choices": [
+            {
+              "label": "A muscular athlete",
+              "role": "near-miss",
+              "next": "c3a"
+            },
+            {
+              "label": "A real man, a little plump",
+              "role": "right",
+              "next": "c3b",
+              "correct": true
+            },
+            {
+              "label": "A thin old man",
+              "role": "near-miss",
+              "next": "c3c"
+            }
+          ],
+          "sources": [
+            {
+              "title": "G. Maspero, Egyptian Art: Studies, 'The Crouching Scribe', Project Gutenberg",
+              "url": "https://www.gutenberg.org/ebooks/64387"
+            },
+            {
+              "title": "Popular history of ancient Egypt, Dunod (excerpt)",
+              "url": "https://www.dunod.com/sites/default/files/atoms/files/extrait-light_1.pdf"
+            }
+          ]
+        },
+        "c3a": {
+          "type": "branch",
+          "text": "Not an athlete: a man who sat at work.",
+          "next": "c3m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues show perfect bodies.",
+            "truth": "A real, slightly plump body.",
+            "evidence": "Maspero; Dunod."
+          }
+        },
+        "c3b": {
+          "type": "branch",
+          "text": "Yes. A soft belly and fleshy chest: a real man, not an ideal athlete.",
+          "next": "c3m"
+        },
+        "c3c": {
+          "type": "branch",
+          "text": "Not thin: soft and fleshy.",
+          "next": "c3m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is over forty, Maspero thought.",
+            "truth": "A real, slightly plump body.",
+            "evidence": "Maspero; Dunod."
+          }
+        },
+        "c3m": {
+          "type": "story",
+          "text": "Carved from life."
+        }
+      }
+    }
+  ],
+  "review": {
+    "c3q": {
+      "extends": {
+        "nodes": [
+          "q6"
+        ],
+        "concept": "From \"nobody knows his name\" (level) to how the sculptor showed his body"
+      },
+      "framing": "what-is-there",
+      "what_you_learn": "The body is a real man's, soft and a little plump, not an ideal athlete's.",
+      "regionSources": [
+        {
+          "title": "G. Maspero, Egyptian Art: Studies, 'The Crouching Scribe', Project Gutenberg",
+          "url": "https://www.gutenberg.org/ebooks/64387",
+          "quote": "The flesh hangs a little, as is fitting with a man of a certain age whose occupations prevent exercise.",
+          "supports": "Maspero: the scribe's flesh hangs a little, a man of a certain age who sat at work.",
+          "readVia": "Saved texts in the research folder (research/works/seated-scribe/sources/), re-read 14 Dec 2026"
+        },
+        {
+          "title": "Popular history of ancient Egypt, Dunod (excerpt)",
+          "url": "https://www.dunod.com/sites/default/files/atoms/files/extrait-light_1.pdf",
+          "quote": "Le léger embonpoint du corps ne nuit en rien à la dignité de ce haut fonctionnaire",
+          "supports": "Dunod: the body's slight plumpness takes nothing from the official's dignity.",
+          "readVia": "Saved texts in the research folder (research/works/seated-scribe/sources/), re-read 14 Dec 2026"
+        }
+      ],
+      "choiceSources": {
+        "c3a": [
+          {
+            "title": "G. Maspero, Egyptian Art: Studies, 'The Crouching Scribe', Project Gutenberg",
+            "url": "https://www.gutenberg.org/ebooks/64387",
+            "quote": "The flesh hangs a little, as is fitting with a man of a certain age whose occupations prevent exercise."
+          }
+        ],
+        "c3c": [
+          {
+            "title": "G. Maspero, Egyptian Art: Studies, 'The Crouching Scribe', Project Gutenberg",
+            "url": "https://www.gutenberg.org/ebooks/64387",
+            "quote": "The flesh hangs a little, as is fitting with a man of a certain age whose occupations prevent exercise."
+          }
+        ]
+      },
+      "confidence": "Medium: Maspero plus a popular book, both on the body shown in the crop"
+    }
+  }
+}
