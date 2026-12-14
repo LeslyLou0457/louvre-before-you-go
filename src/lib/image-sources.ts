@@ -148,4 +148,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:V%C3%A9nus_et_les_trois_Gr%C3%A2ces_offrant_des_pr%C3%A9sents_%C3%A0_une_jeune_fille_-_Sandro_Botticelli_-_Mus%C3%A9e_du_Louvre_Peintures_RF_321.jpg",
   "coronation-of-the-virgin":
     "https://commons.wikimedia.org/wiki/File:Le_Couronnement_de_la_Vierge_-_Fra_Angelico_-_Mus%C3%A9e_du_Louvre_Peintures_INV_314_%3B_MR_220.jpg",
+  "maesta-virgin-and-child-in-majesty-with-six-angels":
+    "https://commons.wikimedia.org/wiki/File:La_Vierge_et_l%27Enfant_en_majest%C3%A9_entour%C3%A9s_de_six_anges_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_INV_254_%3B_MR_159.jpg",
 };
