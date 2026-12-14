@@ -84,4 +84,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk-black.jpg",
   "great-sphinx-of-tanis":
     "https://commons.wikimedia.org/wiki/File:Grand_sphinx_de_Tanis_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_23_%3B_A_23_%3B_Salt_3837.jpg",
+  "gebel-el-arak-knife":
+    "https://commons.wikimedia.org/wiki/File:Couteau_de_Gebel_el-Arak_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_11517_-_recto_verso.jpg",
 };

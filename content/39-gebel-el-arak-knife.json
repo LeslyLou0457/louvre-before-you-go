@@ -1,0 +1,385 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "gebel-el-arak-knife",
+    "title": "Gebel el-Arak Knife",
+    "artist": "Egyptian, Naqada II C–D",
+    "year": "about 3600–3200 BC",
+    "image": "/images/gebel-el-arak-knife.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Hippopotamus ivory (handle), flint (blade)",
+    "dimensions": "25.5 × 4.5 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010007467"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "gebel-el-arak-knife-1",
+      "order": 1,
+      "title": "A battle on a knife handle",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A knife no longer than a hand and a half. A pale stone blade, and a handle covered in tiny carved figures.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely at the handle. How many tiny fighters can you count?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is it made of?",
+          "choices": [
+            {
+              "label": "Bronze blade, wooden handle",
+              "next": "b1a"
+            },
+            {
+              "label": "A flint blade and an ivory handle",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Bone blade, gold handle",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not metal or wood: stone and ivory.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most later knives are metal.",
+            "truth": "A flint blade and a hippopotamus-ivory handle.",
+            "evidence": "The Louvre record; a popular history (Dunod)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A blade of flint, a hard stone, and a handle cut from a hippopotamus tooth.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not bone or gold: flint and ivory.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious knives sometimes had gold.",
+            "truth": "A flint blade and a hippopotamus-ivory handle.",
+            "evidence": "The Louvre record; Dunod."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What happens on one side of the handle?",
+          "choices": [
+            {
+              "label": "A battle, with boats below",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A harvest festival",
+              "next": "b2b"
+            },
+            {
+              "label": "A royal wedding",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Men fight hand to hand; below them, boats, and the bodies of the dead among them.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a feast: a fight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many rows of figures look like a procession.",
+            "truth": "A battle, with boats below.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No king or bride: a fight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many figures gather together.",
+            "truth": "A battle, with boats below.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How can you tell the two sides apart?",
+          "choices": [
+            {
+              "label": "By their shields",
+              "next": "b3a"
+            },
+            {
+              "label": "By their skin colour",
+              "next": "b3b"
+            },
+            {
+              "label": "By their hair",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No shields: look at their heads.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Armies often have different shields.",
+            "truth": "By their hair: shaved heads on one side, a lock of hair on the other.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The ivory has no colour: look at their heads.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painted scenes often show this.",
+            "truth": "By their hair: shaved heads on one side, a lock of hair on the other.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. One group has shaved heads; the other wears a lock of hair at the side. Otherwise they look alike.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Turn the knife over.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is on the other side?",
+          "choices": [
+            {
+              "label": "A king on his throne",
+              "next": "b4a"
+            },
+            {
+              "label": "A man between two lions",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Two lions fighting each other",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a throne scene: a man between two lions.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later Egyptian art is full of kings.",
+            "truth": "A bearded man stands between two rearing lions.",
+            "evidence": "The Louvre record; Capart (1919)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A bearded man in a cap stands between two rearing lions. Below are dogs and wild animals.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They flank a man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lions rear up on their hind legs.",
+            "truth": "A bearded man stands between two rearing lions.",
+            "evidence": "The Louvre record; Capart (1919)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where does this \"man between two lions\" idea come from?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "It is certainly copied from Mesopotamia",
+              "next": "b5b"
+            },
+            {
+              "label": "It is a purely Egyptian invention, everyone agrees",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It looks like images from Mesopotamia, and some scholars saw contact with Asia. Others asked why Egypt must be the borrower. The debate is still open.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Some thought so; others disagreed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Very similar figures appear in Mesopotamian art.",
+            "truth": "Scholars disagree about where the idea came from.",
+            "evidence": "Bénédite (1916); Capart (1919); du Mesnil du Buisson (1969)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No agreement: it is debated.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The knife was made in Egypt.",
+            "truth": "Scholars disagree about where the idea came from.",
+            "evidence": "Bénédite (1916); Capart (1919)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 2,000 years: Roman times",
+              "next": "b6a"
+            },
+            {
+              "label": "About 3,300 years: Tutankhamun's time",
+              "next": "b6b"
+            },
+            {
+              "label": "More than 5,000 years",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Far older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine ivory work is common in Roman times.",
+            "truth": "More than 5,000 years old, from before the first pharaohs.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Older still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tutankhamun's treasures are famous.",
+            "truth": "More than 5,000 years old, from before the first pharaohs.",
+            "evidence": "The Louvre record; du Mesnil du Buisson (1969)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. It was made before the first pharaohs, more than 5,000 years ago.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Where was it found?",
+          "choices": [
+            {
+              "label": "At Gebel el-Arak, for certain",
+              "next": "b7a"
+            },
+            {
+              "label": "Nobody knows for sure",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "In a royal tomb, excavated by the Louvre",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "That is only what the seller said.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It carries the name Gebel el-Arak.",
+            "truth": "Nobody knows for sure: it was bought from a dealer in Cairo.",
+            "evidence": "The Louvre record; Dunod."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. It was bought from a dealer in Cairo in 1914. Only the dealer said it came from Gebel el-Arak.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "No excavation: a dealer's sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Louvre objects come from excavations.",
+            "truth": "Nobody knows for sure: it was bought from a dealer in Cairo.",
+            "evidence": "The Louvre record; Dunod."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A battle older than the pharaohs, on a handle you could hold in one hand. Room 633, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "More than 5,000 years ago, before the first pharaohs, someone carved a hippopotamus-ivory handle for a fine flint blade: one side shows a battle with boats, the other a bearded man between two lions, a motif that makes scholars argue about contacts with Mesopotamia; where it was found is known only from a dealer's word.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010007467",
+        "https://www.persee.fr/doc/piot_1148-6023_1916_num_22_1_1790",
+        "https://www.persee.fr/doc/crai_0065-0536_1919_num_63_5_74203",
+        "https://www.ifao.egnet.net/bifao/068/07/",
+        "https://www.dunod.com/sites/default/files/atoms/files/extrait-light_1.pdf"
+      ]
+    }
+  ]
+}
