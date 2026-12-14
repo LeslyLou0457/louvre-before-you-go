@@ -78,4 +78,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Ebih-ii_en_priere.jpg",
   "stele-of-the-vultures":
     "https://commons.wikimedia.org/wiki/File:Limestone_Victory_Stele_of_King_Eannatum_of_Lagash_%28Stele_of_the_Vultures%29%2C_c._2450_BC_%2828185888002%29.jpg",
+  "gudea-with-the-flowing-vase":
+    "https://commons.wikimedia.org/wiki/File:Gudea%2C_prince_de_Lagash%2C_au_vase_jaillissant_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_22126.jpg",
 };
