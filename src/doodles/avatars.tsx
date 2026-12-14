@@ -30,9 +30,10 @@
 //   castiglione  Raphael's portrait of him, c. 1514-15, Louvre: huge black
 //                beret, full brown beard, blue-grey eyes, grey fur.
 //   guide        Lesly, the museum guide who narrates works whose maker is
-//                unknown: a calico cat dressed after Vermeer's Girl with a
-//                Pearl Earring (blue headwrap, yellow tail, pearl), our own
-//                drawing. Eyes, nose and pearl are enlarged to read at 32 px.
+//                unknown: a calico cat (white, orange and black crayon
+//                patches) after Vermeer's Girl with a Pearl Earring (blue
+//                turban, yellow tail, big pearl), on a bold red ground. Drawn
+//                in cats style 3 (./cats3.ts); face enlarged to read at 32 px.
 //
 // Layers (PRODUCT.md "Motion"): `head` (everything), `eyes` (blink),
 // `mouthClosed` / `mouthOpen` (swapped while talking). The gouache filter sits
@@ -43,13 +44,14 @@ import type { CSSProperties } from "react";
 import type { AvatarId } from "@/lib/avatar-ids";
 import type { Speaker } from "@/lib/types";
 import { HEADS } from "./art-data";
+import { leslyAvatar } from "./cats3";
 import { GouacheFilter } from "./gouache";
 
 const INK = "#1f1f1f";
 
 type Drawing = { body: string; eyes: string; mouth: string; mouthOpen: string };
 
-const AVATARS: Record<AvatarId, Drawing> = HEADS;
+const AVATARS: Record<AvatarId, Drawing> = { ...HEADS, guide: leslyAvatar("lesly") };
 
 /** The part of the 200-unit drawing that fills the circle. Lesly's ears and wrap need more room. */
 const VIEW: Partial<Record<AvatarId, string>> = { guide: "translate(32 32) scale(0.37) translate(-100 -106)" };
