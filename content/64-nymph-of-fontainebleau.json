@@ -1,0 +1,304 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "nymph-of-fontainebleau",
+    "title": "The Nymph of Fontainebleau",
+    "artist": "Benvenuto Cellini, with Pierre Bontemps",
+    "year": "1542–1543",
+    "image": "/images/nymph-of-fontainebleau.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Bronze",
+    "dimensions": "2.05 × 4.09 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091932"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nymph-of-fontainebleau-1",
+      "order": 1,
+      "title": "A door that never got its nymph",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bronze half-moon over four metres wide. A long, reclining woman, a stag with huge antlers, and animals all around.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Four metres of bronze, shaped like a half-moon. Count the animals while you can."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Cellini made it in Paris. Who was it for?",
+          "choices": [
+            {
+              "label": "Diane de Poitiers",
+              "next": "b1a"
+            },
+            {
+              "label": "King Francis I of France",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The city of Florence",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Diane got it later; it was made for the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Diane did own it, later.",
+            "truth": "For King Francis I of France.",
+            "evidence": "The Louvre record; Cellini's Life; Marsengill."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Florentine goldsmith and sculptor made it in Paris in 1542–1543 for the king of France.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Florence: the king of France.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cellini was a Florentine.",
+            "truth": "For King Francis I of France.",
+            "evidence": "The Louvre record; Cellini's Life; Marsengill."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it meant to go?",
+          "choices": [
+            {
+              "label": "On a fountain",
+              "next": "b2a"
+            },
+            {
+              "label": "On the king's tomb",
+              "next": "b2b"
+            },
+            {
+              "label": "Over a palace door",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Water flows in it, but it was not made for a fountain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fontainebleau is named after a spring.",
+            "truth": "Over a door of the château of Fontainebleau.",
+            "evidence": "The Louvre record; Cellini's *Life*."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big reliefs often decorate tombs.",
+            "truth": "Over a door of the château of Fontainebleau.",
+            "evidence": "The Louvre record; Cellini's *Life*."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The half-moon was to fill the arch over a door of the king's château at Fontainebleau. Cellini even redesigned the door.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Her arm rests on a big animal with antlers.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Boars on one side, hounds on the other, and a stag right under her arm."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did it ever go up over the Fontainebleau door?",
+          "choices": [
+            {
+              "label": "Yes, for two hundred years",
+              "next": "b4a"
+            },
+            {
+              "label": "No: Cellini left France first",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No: it was melted down",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It never got there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made for that door.",
+            "truth": "No. Cellini left France in 1545, leaving it in his Paris workshop.",
+            "evidence": "The Louvre record; Marsengill."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No. Cellini left France in 1545, and the finished bronze stayed behind in his Paris workshop.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It survives: you are looking at it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many bronzes were melted for their metal.",
+            "truth": "Cellini left France in 1545, leaving it behind.",
+            "evidence": "The Louvre record; Marsengill."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did it end up instead?",
+          "choices": [
+            {
+              "label": "In the Pope's palace in Rome",
+              "next": "b5a"
+            },
+            {
+              "label": "In Cellini's house in Florence",
+              "next": "b5b"
+            },
+            {
+              "label": "Over the gate of the château of Anet",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It stayed in France.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cellini went back to Italy.",
+            "truth": "Over the gate of the château of Anet.",
+            "evidence": "The Louvre record; Marsengill."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He didn't take it with him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He went home to Florence.",
+            "truth": "Over the gate of the château of Anet.",
+            "evidence": "The Louvre record; Marsengill."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Under King Henri II, the architect Philibert de l'Orme set it over the entrance of Anet, the château of Diane de Poitiers.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Cellini also made two bronze Victories for the corners. Where are they now?",
+          "choices": [
+            {
+              "label": "Lost",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Beside her in the Louvre",
+              "next": "b6b"
+            },
+            {
+              "label": "Still at Fontainebleau",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. The bronze Victories are lost. The Louvre keeps plaster casts taken from them before they disappeared.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Only plaster casts are there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Louvre does show Victories with her.",
+            "truth": "The bronzes are lost; plaster casts survive.",
+            "evidence": "The Louvre records; Marsengill."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "They never went there either.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were made for its door.",
+            "truth": "The bronzes are lost; plaster casts survive.",
+            "evidence": "The Louvre records; Marsengill."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A king's door, a spirit with a stag, and a bronze that ended up at the wrong château.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Made for Fontainebleau, set up at Anet, kept at the Louvre. The stag stayed under her arm the whole way."
+          }
+        }
+      },
+      "takeaway": "Benvenuto Cellini cast this huge bronze for King Francis I, to crown a door of Fontainebleau with the spirit of the place, her arm round a stag among boars and hounds; he left France before it was installed, and it went instead over the gate of Diane de Poitiers's château at Anet.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091932",
+        "https://collections.louvre.fr/ark:/53355/cl010094305",
+        "https://www.gutenberg.org/ebooks/4028",
+        "https://journals.flvc.org/athanor/article/download/126461/125933/",
+        "https://archive.org/details/descriptionsculp00muse",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
