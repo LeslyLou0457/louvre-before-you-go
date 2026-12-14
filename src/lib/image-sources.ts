@@ -174,4 +174,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Portrait_of_Louis_XIV_of_France_in_Coronation_Robes_%28by_Hyacinthe_Rigaud%29_-_Louvre_Museum.jpg",
   "self-portrait-with-a-thistle":
     "https://commons.wikimedia.org/wiki/File:Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg",
+  "sugers-eagle":
+    "https://commons.wikimedia.org/wiki/File:Aigle_de_Suger_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MR_422.jpg",
 };
