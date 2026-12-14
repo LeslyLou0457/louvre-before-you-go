@@ -1,0 +1,401 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "stele-of-the-vultures",
+    "title": "Stele of the Vultures",
+    "artist": "Sumerian, Lagash, reign of Eannatum",
+    "year": "about 2450–2425 BC",
+    "image": "/images/stele-of-the-vultures.jpg",
+    "imageCredit": "Photo: Gary Todd, via Wikimedia Commons · CC0",
+    "medium": "Limestone",
+    "dimensions": "180 × 130 × 11 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010121794"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "stele-of-the-vultures-1",
+      "order": 1,
+      "title": "Birds over the battlefield",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Broken pieces of a tall stone, set back together on a board. Many parts are missing. Look for the birds near the top.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Start with the birds. Then ask yourself what they are carrying."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is it called the Stele of the Vultures?",
+          "choices": [
+            {
+              "label": "Vultures were the symbol of Lagash",
+              "next": "b1a"
+            },
+            {
+              "label": "Vultures carry off the remains of the dead",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The stone was found in a vultures' nest",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Lagash's emblem was a lion-headed eagle, not the vultures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Birds often stand for cities.",
+            "truth": "The name comes from vultures carrying off the remains of the dead.",
+            "evidence": "King (1910); Handcock (1912); the Louvre record."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Vultures fly off with heads and limbs of the fallen. The stone is named after them.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a nest: a scene on the stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many objects get named after where they were found.",
+            "truth": "The name comes from the vultures carved on it.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What victory does the stone record?",
+          "choices": [
+            {
+              "label": "Lagash's victory over its neighbour Umma",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Babylon's victory over Assyria",
+              "next": "b2b"
+            },
+            {
+              "label": "Egypt's victory over Sumer",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Eannatum, ruler of the city of Lagash, defeated the neighbouring city of Umma.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much later empires: this is a war between two neighbouring cities.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Babylon and Assyria are the famous names of Mesopotamia.",
+            "truth": "Lagash defeated its neighbour Umma.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Egypt: two Sumerian cities.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt fought many wars in the region.",
+            "truth": "Lagash defeated its neighbour Umma.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The king's own words survive on the stone. Lesly reads one line:",
+          "voice": {
+            "speaker": "guide",
+            "kind": "quote",
+            "text": "On the men of Umma have I, Eannatum, cast the great net of Enlil!",
+            "cite": "Eannatum's inscription on the stele, tr. L. W. King (1910)",
+            "source": "https://www.gutenberg.org/ebooks/49345"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do the king's soldiers fight?",
+          "choices": [
+            {
+              "label": "Each man alone, with sword and small shield",
+              "next": "b3a"
+            },
+            {
+              "label": "On horseback",
+              "next": "b3b"
+            },
+            {
+              "label": "In a tight block behind huge shields",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not alone: in a tight block.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many battle scenes show single fighters.",
+            "truth": "They advance in a tight block behind huge shields, spears pointing forward.",
+            "evidence": "King (1910); the Louvre record."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No riders: soldiers on foot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later armies used cavalry.",
+            "truth": "They advance on foot in a tight block behind huge shields.",
+            "evidence": "King (1910); the Louvre record."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A solid block of soldiers behind a wall of shields, spears pointing forward, marching over the fallen.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How does the king lead his army on the march?",
+          "choices": [
+            {
+              "label": "Carried in a chair",
+              "next": "b4a"
+            },
+            {
+              "label": "In a chariot, at their head",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "From behind, giving orders",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not carried: he drives.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings were often carried.",
+            "truth": "He rides in a chariot at the head of his soldiers.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Eannatum rides in a chariot in front of his soldiers, spear in hand.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not behind: in front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Commanders often stay back.",
+            "truth": "He rides at the head of his soldiers.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Further along, two men climb a heap, baskets on their heads.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What are they doing?",
+          "choices": [
+            {
+              "label": "Piling up the dead for burial",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Building a city wall",
+              "next": "b5b"
+            },
+            {
+              "label": "Collecting the harvest",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. After the battle, the dead are gathered and piled up for burial.",
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a wall: a heap of bodies.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Baskets carried earth and bricks for building.",
+            "truth": "They are piling up the dead for burial.",
+            "evidence": "King (1910); the Louvre record."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not grain: the dead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Baskets on the head usually mean farm work.",
+            "truth": "They are piling up the dead for burial.",
+            "evidence": "King (1910); the Louvre record."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Turn to the other side of the stone. A giant figure fills it, far bigger than the soldiers.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What does the giant hold in front of him?",
+          "choices": [
+            {
+              "label": "A basket of offerings",
+              "next": "b6a"
+            },
+            {
+              "label": "A fishing net full of fish",
+              "next": "b6b"
+            },
+            {
+              "label": "A net full of captured enemies",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not offerings: people.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We just saw baskets on the other side.",
+            "truth": "A net full of captured enemies.",
+            "evidence": "The Louvre record; King (1910); Handcock (1912)."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "A net, but not of fish.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nets are for fishing.",
+            "truth": "The net is full of captured enemies.",
+            "evidence": "The Louvre record; King (1910); Handcock (1912)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. A great net full of enemies, and a mace in his other hand.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Who is the giant with the net?",
+          "choices": [
+            {
+              "label": "An ordinary soldier of Lagash",
+              "next": "b7a"
+            },
+            {
+              "label": "Probably the god Ningirsu: scholars disagree",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "A vulture spirit",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Far too big for a soldier, and he holds the city's emblem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The other side is full of soldiers.",
+            "truth": "Probably the god Ningirsu, though scholars disagree.",
+            "evidence": "King (1910); Handcock (1912); the Louvre record."
+          },
+          "next": "n5"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Many scholars see the god Ningirsu, who has a beard while Eannatum is shown clean-shaven; the Louvre's catalogue names King Eannatum. Scholars disagree.",
+          "next": "n5"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a bird: a giant man with a beard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stone is named after vultures.",
+            "truth": "Probably the god Ningirsu, though scholars disagree.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "A city's victory, broken into pieces and pieced back together. Room 236, Floor 0 of the Richelieu wing."
+        }
+      },
+      "takeaway": "Eannatum, ruler of the city of Lagash, set up this stone to record his victory over the neighbouring city of Umma; one side shows his army in a tight block behind huge shields, the king in his chariot, the dead piled up for burial and vultures carrying off their remains; the other side shows a giant figure holding a net full of captured enemies, probably the god Ningirsu, though scholars disagree.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010121794",
+        "https://archive.org/details/lesinscriptionsd00thuruoft",
+        "https://www.gutenberg.org/ebooks/49345",
+        "https://www.gutenberg.org/ebooks/45229"
+      ]
+    }
+  ]
+}

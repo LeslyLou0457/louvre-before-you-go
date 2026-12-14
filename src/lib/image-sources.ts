@@ -76,4 +76,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Lamassu_(Winged_Bull)_of_Throne_Room_of_Palace_of_Sargon_II,_Khorsabad,_Assyria_(27681700183).jpg",
   "statue-of-ebih-il":
     "https://commons.wikimedia.org/wiki/File:Ebih-ii_en_priere.jpg",
+  "stele-of-the-vultures":
+    "https://commons.wikimedia.org/wiki/File:Limestone_Victory_Stele_of_King_Eannatum_of_Lagash_%28Stele_of_the_Vultures%29%2C_c._2450_BC_%2828185888002%29.jpg",
 };
