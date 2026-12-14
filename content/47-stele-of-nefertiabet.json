@@ -1,0 +1,384 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "stele-of-nefertiabet",
+    "title": "Stele of Nefertiabet",
+    "artist": "Egyptian, 4th Dynasty (Khufu–Khafre)",
+    "year": "about 2636–2573 BC",
+    "image": "/images/stele-of-nefertiabet.jpg",
+    "imageCredit": "Photo: Rama, via Wikimedia Commons · CC BY-SA 3.0 FR",
+    "medium": "Painted limestone, raised relief",
+    "dimensions": "37.7 × 52.5 × 8.3 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010005261"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "stele-of-nefertiabet-1",
+      "order": 1,
+      "title": "Dinner for ever",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman sits on a stool at the left. Before her, a table. Around her, rows and rows of little signs, still bright with paint.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Her name is Nefertiabet. This stone was her menu for eternity. Let's read it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was she, according to the stele?",
+          "choices": [
+            {
+              "label": "A king's daughter",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A queen",
+              "next": "b1b"
+            },
+            {
+              "label": "A priestess of Isis",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Her title reads \"king's daughter\". Scholars note such titles may be real or honorary.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not \"queen\": the title is \"king's daughter\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is shown with care, like royalty.",
+            "truth": "The stele calls her a king's daughter.",
+            "evidence": "The Louvre record; Der Manuelian (Giza Project)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a priestess: a king's daughter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Women in Egyptian art often serve gods.",
+            "truth": "The stele calls her a king's daughter.",
+            "evidence": "The Louvre record; Der Manuelian (Giza Project)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is she wearing over her dress?",
+          "choices": [
+            {
+              "label": "A feather cloak",
+              "next": "b2a"
+            },
+            {
+              "label": "Chain armour",
+              "next": "b2b"
+            },
+            {
+              "label": "A leopard skin",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not feathers: spots.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pattern looks like plumage from afar.",
+            "truth": "A leopard skin.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not metal: an animal skin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pattern repeats like rings.",
+            "truth": "A leopard skin.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A leopard skin, painted over a carved dress.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is in front of her?",
+          "choices": [
+            {
+              "label": "A loom",
+              "next": "b3a"
+            },
+            {
+              "label": "A table of food offerings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A board game",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a loom: a table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The upright shapes look like threads.",
+            "truth": "A table of food offerings.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A table of offerings: she sits at her funeral meal.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a game: food.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Board games do appear in Egyptian tombs.",
+            "truth": "A table of food offerings.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "All around the table: hieroglyphs naming food and drink, as a list.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why carve a list of food on a tomb stone?",
+          "choices": [
+            {
+              "label": "To feed her for ever",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "It was the funeral bill",
+              "next": "b4b"
+            },
+            {
+              "label": "A recipe book for the living",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Egyptians believed the carved list, read or spoken, kept the dead supplied with food and drink.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a bill: a magic supply.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It does look like an account.",
+            "truth": "The list was meant to feed her in the afterlife.",
+            "evidence": "Maspero (1914); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not for the living: for her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lists of food sound like recipes.",
+            "truth": "The list was meant to feed her in the afterlife.",
+            "evidence": "Maspero (1914); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where was the stele found?",
+          "choices": [
+            {
+              "label": "In a temple at Karnak",
+              "next": "b5a"
+            },
+            {
+              "label": "Inside the Great Pyramid",
+              "next": "b5b"
+            },
+            {
+              "label": "In her tomb at Giza",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a temple: a tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Karnak is full of carved stones.",
+            "truth": "In her tomb at Giza.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not inside the pyramid: in her own tomb nearby.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She lived in the pyramid builders' time.",
+            "truth": "In her tomb at Giza.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. In her tomb in the Western Cemetery at Giza, found about 1902.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 2,000 years",
+              "next": "b6a"
+            },
+            {
+              "label": "About 4,600 years",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "About 3,300 years",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Far older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its colours look fresh.",
+            "truth": "About 4,600 years: the time of the pyramid builders.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. From the time of the kings who built the Giza pyramids.",
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Older still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tutankhamun's age is the best known.",
+            "truth": "About 4,600 years.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How did it keep its colours?",
+          "choices": [
+            {
+              "label": "It is painted stone that stayed in the tomb",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "The colours were added by the museum",
+              "next": "b7b"
+            },
+            {
+              "label": "The stone is naturally coloured",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Yes. Painted relief in red, yellow and black, found in her tomb.",
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "No: the paint is ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks almost too fresh.",
+            "truth": "The paint is ancient.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "The stone is pale limestone: the colour is paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Egyptian stones are red or black.",
+            "truth": "Painted limestone.",
+            "evidence": "The Louvre record; Der Manuelian (1998)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Her dinner is still served. Room 635, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "This painted stone from a tomb at Giza, from the time of the pyramid builders, shows Nefertiabet, called a king's daughter, in a leopard skin at her funeral meal before a table of offerings; its list of food was meant to feed her for ever.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010005261",
+        "https://d1g9lvwdq3dcse.cloudfront.net/images/MFA-images/Giza/GizaImage/full/library/manuelian_fs_stadelmann.pdf",
+        "https://giza.fas.harvard.edu/ancientpeople/1736/full/",
+        "https://www.gutenberg.org/ebooks/14400"
+      ]
+    }
+  ]
+}

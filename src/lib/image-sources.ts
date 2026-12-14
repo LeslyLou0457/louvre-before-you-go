@@ -100,4 +100,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg",
   "stele-of-the-serpent-king-djet":
     "https://commons.wikimedia.org/wiki/File:St%C3%A8le_du_roi_Serpent_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%89gyptiennes_E_11007_-_photo_2.jpg",
+  "stele-of-nefertiabet":
+    "https://commons.wikimedia.org/wiki/File:Princess_Nefertiabet_before_her_meal-E_15591-IMG_9645-gradient.jpg",
 };
