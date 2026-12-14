@@ -1,0 +1,289 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "mummy-portrait-known-as-leuropeenne",
+    "title": "Mummy Portrait known as 'L'Européenne'",
+    "artist": "Roman Egypt (Antinoé, by comparison)",
+    "year": "about AD 100–150",
+    "image": "/images/mummy-portrait-known-as-leuropeenne.jpg",
+    "imageCredit": "Photo: Sailko, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Encaustic on cedar, gold leaf, linen",
+    "dimensions": "42.5 × 24 × 1.6 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010451181"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "mummy-portrait-known-as-leuropeenne-1",
+      "order": 1,
+      "title": "A face for the journey",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman looks straight at you: big dark eyes, earrings, a band of gold at her neck.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She looks ready to speak. Nearly two thousand years ago, this face went somewhere surprising."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was this picture placed?",
+          "choices": [
+            {
+              "label": "Hung on the wall of her tomb",
+              "next": "b1a"
+            },
+            {
+              "label": "Over the face of her mummy",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the lid of her coffin",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not hung up: bandaged into the mummy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a framed portrait.",
+            "truth": "Over the face of her mummy.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was bandaged into the wrappings over her face. Bits of linen still cling to the back.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not on a lid: bandaged right over her face.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Egyptian coffins have painted faces.",
+            "truth": "Over the face of her mummy.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The label says encaustic. What is that paint made with?",
+          "choices": [
+            {
+              "label": "Oil, like a Renaissance painting",
+              "next": "b2a"
+            },
+            {
+              "label": "Watercolour",
+              "next": "b2b"
+            },
+            {
+              "label": "Coloured wax",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not oil: wax.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks as rich as an oil painting.",
+            "truth": "Wax, worked hot: encaustic.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "q4"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not water: wax.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours are fresh and thin in places.",
+            "truth": "Wax, worked hot: encaustic.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "q4"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Pigment in wax: a technique called encaustic.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When was it painted?",
+          "choices": [
+            {
+              "label": "Only after she died",
+              "next": "b4a"
+            },
+            {
+              "label": "Probably while she was alive",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Long after, by a museum",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Some scholars once thought so; most now think otherwise.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made for her mummy.",
+            "truth": "Probably while she was alive.",
+            "evidence": "Petrie (1911); the Louvre's own study."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes, probably. Such portraits seem to have hung at home first, then gone with the body to burial. Scholars long debated this.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No: it is ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks so fresh.",
+            "truth": "Probably while she was alive.",
+            "evidence": "Petrie (1911); the Louvre's own study."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 500 years",
+              "next": "b5a"
+            },
+            {
+              "label": "About 4,000 years",
+              "next": "b5b"
+            },
+            {
+              "label": "About 1,900 years",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a Renaissance face.",
+            "truth": "About 1,900 years.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not that old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mummies make us think of the pharaohs.",
+            "truth": "About 1,900 years, from Roman Egypt.",
+            "evidence": "The Louvre record; Maspero (Manual)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. From about AD 100 to 150, when Egypt was part of the Roman Empire.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Why does she look so unlike older Egyptian art?",
+          "choices": [
+            {
+              "label": "Two traditions meet",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "She was painted in Rome",
+              "next": "b6b"
+            },
+            {
+              "label": "The museum restored her in a modern style",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. An Egyptian burial custom met Greek and Roman portrait painting: a lifelike face replaced the old carved mask.",
+          "next": "n2"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not in Rome: in Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The style looks Roman.",
+            "truth": "Painted in Roman Egypt, where two traditions met.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "n2"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No: the style is ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks modern.",
+            "truth": "Painted in Roman Egypt, where two traditions met.",
+            "evidence": "The Louvre record; Maspero (1912)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A face painted to be remembered. Room 644, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "About 1,900 years ago, in Roman Egypt, this young woman's face was painted in hot wax on a thin wooden panel, probably while she was alive; at her burial it was bandaged over the face of her mummy, where an Egyptian custom met Greek and Roman portrait painting.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010451181",
+        "https://www.getty.edu/publications/mummy-portraits-2/_assets/downloads/mummy-portraits-2-02.pdf",
+        "https://www.persee.fr/doc/bsfe_0037-9379_1953_num_13_1_1327",
+        "https://archive.org/details/romanportraitsm00petr",
+        "https://archive.org/details/artinegypt00masp",
+        "https://www.gutenberg.org/ebooks/14400"
+      ]
+    }
+  ]
+}
