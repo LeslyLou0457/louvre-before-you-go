@@ -132,4 +132,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Dying_slave_Louvre_MR_1590%2C_Louvre.jpg",
   "rebellious-slave":
     "https://commons.wikimedia.org/wiki/File:%27Rebellious_Slave%27_Michelangelo_JBU81.jpg",
+  "psyche-revived-by-cupids-kiss":
+    "https://commons.wikimedia.org/wiki/File:0_Psych%C3%A9_ranim%C3%A9e_par_le_baiser_de_l%27Amour_-_Canova_-_Louvre_1.JPG",
 };

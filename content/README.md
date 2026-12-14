@@ -74,3 +74,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Tomb of Philippe Pot): `60-tomb-of-philippe-pot.json` (7 questions), built from `research/works/tomb-of-philippe-pot/REVIEW.md` and `content-plans/tomb-of-philippe-pot/QUESTIONS.md`.
 - 2026-12-14 (Dying Slave): `61-dying-slave.json` (7 questions), built from `research/works/dying-slave/REVIEW.md` and `content-plans/dying-slave/QUESTIONS.md`.
 - 2026-12-14 (Rebellious Slave): `62-rebellious-slave.json` (6 questions), built from `research/works/rebellious-slave/REVIEW.md` and `content-plans/rebellious-slave/QUESTIONS.md`.
+- 2026-12-14 (Psyche Revived by Cupid's Kiss): `63-psyche-revived-by-cupids-kiss.json` (7 questions), built from `research/works/psyche-revived-by-cupids-kiss/REVIEW.md` and `content-plans/psyche-revived-by-cupids-kiss/QUESTIONS.md`.

@@ -1,0 +1,303 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "psyche-revived-by-cupids-kiss",
+    "title": "Psyche Revived by Cupid's Kiss",
+    "artist": "Antonio Canova",
+    "year": "1787–1793",
+    "image": "/images/psyche-revived-by-cupids-kiss.jpg",
+    "imageCredit": "Photo: Jean-Pol Grandmont, via Wikimedia Commons · CC BY 4.0",
+    "medium": "Marble",
+    "dimensions": "H. 1.55 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091976"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "psyche-revived-by-cupids-kiss-1",
+      "order": 1,
+      "title": "Woken from a deadly sleep",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Cupid, the winged god of love, swoops down onto a rock where Psyche lies back. Their story is an ancient tale told by Apuleius. Her arms circle his head; their lips almost touch.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "One white block, two bodies, and a gap between their lips no wider than a finger."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What has just happened to Psyche?",
+          "choices": [
+            {
+              "label": "She fell into a deathlike sleep",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "She fainted from joy",
+              "next": "b3b"
+            },
+            {
+              "label": "She was hit by Cupid's arrow",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She opened a box from the underworld that held only a \"deadly sleepe\", and fell down \"as a sleeping corps\".",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not joy: a spell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She seems to swoon in his arms.",
+            "truth": "A deathlike sleep from a box.",
+            "evidence": "Apuleius; the Louvre's title."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No arrow wound: something else laid her low.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cupid's arrows make people fall in love.",
+            "truth": "A deathlike sleep from a box.",
+            "evidence": "Apuleius; the Louvre's title."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The statue's popular name says a kiss brings her back.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone calls it a kiss. Did the old story say so?"
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In Apuleius's story, how does Cupid wake her?",
+          "choices": [
+            {
+              "label": "With a kiss",
+              "next": "b4a"
+            },
+            {
+              "label": "With the tip of an arrow",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "With a song",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The statue's nickname says so; the old story doesn't.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is the statue's popular name.",
+            "truth": "With the tip of one of his arrows.",
+            "evidence": "Apuleius, in Adlington's English."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He wipes the sleep from her face, puts it back in the box, and \"awaked her with the tip of one of his arrows\".",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No song.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods often wake heroes with music.",
+            "truth": "With the tip of one of his arrows.",
+            "evidence": "Apuleius, in Adlington's English."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who ordered the statue?",
+          "choices": [
+            {
+              "label": "Napoleon",
+              "next": "b5a"
+            },
+            {
+              "label": "The pope",
+              "next": "b5b"
+            },
+            {
+              "label": "A Scottish traveller",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "He owned it later, but he did not order it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It passed through French imperial hands.",
+            "truth": "John Campbell, a Scottish traveller, in 1787.",
+            "evidence": "The Louvre record; the Met."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not the pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Canova worked in Rome.",
+            "truth": "John Campbell, a Scottish traveller, in 1787.",
+            "evidence": "The Louvre record; the Met."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. John Campbell, a Scot on his Grand Tour of Italy, ordered it in 1787, but it was never delivered to him.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who had it in France first?",
+          "choices": [
+            {
+              "label": "Joachim Murat",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "King Louis XVI",
+              "next": "b6b"
+            },
+            {
+              "label": "The Louvre, straight from Rome",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Joachim Murat bought it and placed it in his country house at Villiers, near Paris; Canova went to see it there in 1802.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not a king of the old regime.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings collected sculpture.",
+            "truth": "Joachim Murat.",
+            "evidence": "The Louvre record; Quatremère (1836)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "It came by way of a private owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in the Louvre now.",
+            "truth": "Joachim Murat.",
+            "evidence": "The Louvre record; Quatremère (1836)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Is this the only marble of this composition?",
+          "choices": [
+            {
+              "label": "Yes, it is unique",
+              "next": "b7a"
+            },
+            {
+              "label": "No, Canova carved it twice",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "No, the Romans made the first one",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "There is a second.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Masterpieces are often one of a kind.",
+            "truth": "Canova carved it twice.",
+            "evidence": "The Met; Quatremère (1836)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. He made two marbles of the composition, with small differences. This one, the first, is in Paris.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a Roman original: Canova's own design.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks ancient.",
+            "truth": "Canova carved it twice.",
+            "evidence": "The Met; Quatremère (1836)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A god of love, a girl woken from a deadly sleep, and a sculptor who carved the moment twice.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Ordered by a Scot, kept by Murat, carved twice. Her arms still circle his head."
+          }
+        }
+      },
+      "takeaway": "Antonio Canova carved Cupid bending over Psyche, who wakes from a deathlike sleep in the ancient story; ordered in 1787 by a Scottish traveller who never got it, it went to Joachim Murat near Paris and then to the Louvre, and Canova carved the same composition a second time.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091976",
+        "https://www.metmuseum.org/art/collection/search/188954",
+        "https://archive.org/details/cu31924026475909",
+        "https://archive.org/details/canovaetsesouvr00quingoog",
+        "https://archive.org/details/descriptionsculp00muse"
+      ]
+    }
+  ]
+}
