@@ -1,0 +1,302 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "christ-and-abbot-mena",
+    "title": "Christ and Abbot Mena",
+    "artist": "Bawit, Egypt",
+    "year": "700–799",
+    "image": "/images/christ-and-abbot-mena.jpg",
+    "imageCredit": "Photo: Draceane, 2013, via Wikimedia Commons · public domain",
+    "medium": "Encaustic and tempera on sycamore fig wood",
+    "dimensions": "58.5 × 57.7 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010048163"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "christ-and-abbot-mena-1",
+      "order": 1,
+      "title": "Two friends on a wooden board",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A square wooden board, cracked and chipped at the edges. Two men stand side by side against an orange sky, each with a round golden halo.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two haloes, two pairs of huge round eyes, one orange sky. Who are these two?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the younger man on the right, with the long dark hair?",
+          "choices": [
+            {
+              "label": "Abbot Mena",
+              "next": "b1a"
+            },
+            {
+              "label": "Christ",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Mena is the older man, on the left.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The label names Mena too.",
+            "truth": "Christ stands on the right; Mena is on the left.",
+            "evidence": "The Louvre record; Delattre (2025)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Christ stands on the right; the man beside him is Mena.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where does Christ put his right arm?",
+          "choices": [
+            {
+              "label": "Raised in blessing over the crowd",
+              "next": "b2a"
+            },
+            {
+              "label": "Holding a cross",
+              "next": "b2b"
+            },
+            {
+              "label": "On Mena's shoulder",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not raised: it reaches across to his companion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Christ is often shown with a hand raised in blessing.",
+            "truth": "His arm rests across Mena's shoulders.",
+            "evidence": "Delattre (2025); the Louvre's photograph."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The only cross is a small one in the sky between their heads.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A cross is easy to expect in a Christian picture.",
+            "truth": "His arm rests across Mena's shoulders.",
+            "evidence": "Delattre (2025); the Louvre's photograph."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His arm reaches across Mena's back to his far shoulder. The papyrologist Alain Delattre reads it as a sign of protection.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label calls Mena an abbot. What was an abbot?",
+          "choices": [
+            {
+              "label": "The head of the monastery",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A Roman governor",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The Louvre calls him \"abbé\" and \"Apa\"; Delattre calls him the abbot, in Greek *proestos*.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not an official: a monk.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saints standing next to Christ are often apostles.",
+            "truth": "Mena was the abbot of the monastery.",
+            "evidence": "The Louvre record; Delattre (2025)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Painted side by side, as if they were old companions.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not a famous saint. The boss of one monastery, standing next to Christ. Where did that monastery stand?"
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Archaeologists found it in 1902. How did it reach the Louvre?",
+          "choices": [
+            {
+              "label": "The dig sent it straight to Paris",
+              "next": "b5a"
+            },
+            {
+              "label": "It was stolen, then given by a collector",
+              "next": "b5b",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not straight from the dig.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Egyptian pieces did come to France after Napoleon's expedition.",
+            "truth": "It was stolen from the dig; a collector bought it and gave it to the Louvre in 1918.",
+            "evidence": "The Louvre record; Delattre (2025)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. It was stolen from the excavation site, bought by a French collector, and given to the Louvre in 1918.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What does Christ hold in his left hand?",
+          "choices": [
+            {
+              "label": "A book with a jewelled cover",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "A key",
+              "next": "b6b"
+            },
+            {
+              "label": "A loaf of bread",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A book, its cover set with round ornaments.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No key here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Keys turn up in other pictures of monks.",
+            "truth": "A book with a decorated cover.",
+            "evidence": "The Louvre record; the Louvre's photograph."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Round shapes, but on a book cover.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The round ornaments can look like a loaf.",
+            "truth": "A book with a decorated cover.",
+            "evidence": "The Louvre record; the Louvre's photograph."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Besides panels like this, where else did Bawit have painted figures?",
+          "choices": [
+            {
+              "label": "On carpets",
+              "next": "b7a"
+            },
+            {
+              "label": "On its walls",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "Only on panels like this one",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not carpets: walls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Carpets with figures were woven in Egypt.",
+            "truth": "The chapel walls were painted with figures, monks among them.",
+            "evidence": "Clédat (1904); Delattre (2025)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. The excavator Jean Clédat found chapels painted with figures, some named beside them, and Delattre describes a monk Mena painted on a wall there.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not only panels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This panel is the famous survivor.",
+            "truth": "The chapel walls were painted with figures, monks among them.",
+            "evidence": "Clédat (1904); Delattre (2025)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Two haloes, one arm around a shoulder, and a monk who ran his monastery.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Christ and a monastery's abbot, side by side like friends. Stolen once, and safe in Paris since 1918."
+          }
+        }
+      },
+      "takeaway": "A painted wooden panel from the monastery of Bawit in Egypt shows Christ standing beside Mena, the head of the monastery, his arm resting on Mena's shoulder; found in 1902, it was stolen from the dig and reached the Louvre as a gift in 1918.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010048163",
+        "https://formazioneericerca.museoegizio.it/wp-content/uploads/2025/12/ME_FeR_Coptica_Taurinensia.pdf",
+        "https://archive.org/details/MIFAO12et13"
+      ]
+    }
+  ]
+}

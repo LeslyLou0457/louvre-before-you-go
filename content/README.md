@@ -67,3 +67,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Pyxis of al-Mughira): `53-pyxis-of-al-mughira.json` (6 questions), built from `research/works/pyxis-of-al-mughira/REVIEW.md` and `content-plans/pyxis-of-al-mughira/QUESTIONS.md`.
 - 2026-12-14 (Lion of Monzón): `54-lion-of-monzon.json` (7 questions), built from `research/works/lion-of-monzon/REVIEW.md` and `content-plans/lion-of-monzon/QUESTIONS.md`.
 - 2026-12-14 (Panel with a Poetic Contest): `55-panel-with-a-poetic-contest.json` (6 questions), built from `research/works/panel-with-a-poetic-contest/REVIEW.md` and `content-plans/panel-with-a-poetic-contest/QUESTIONS.md`.
+- 2026-12-14 (Christ and Abbot Mena): `56-christ-and-abbot-mena.json` (7 questions), built from `research/works/christ-and-abbot-mena/REVIEW.md` and `content-plans/christ-and-abbot-mena/QUESTIONS.md`.
