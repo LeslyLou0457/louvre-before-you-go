@@ -168,4 +168,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:F0082_Louvre_Pieta%CC%80_de_Villeneuve-le%CC%80s-Avignon_RF_1569_rwk.jpg",
   "cheat-with-the-ace-of-diamonds":
     "https://commons.wikimedia.org/wiki/File:Le_Tricheur_%C3%A0_l%27as_de_carreau_-_Georges_de_La_Tour_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1972_8.jpg",
+  "pilgrimage-to-cythera":
+    "https://commons.wikimedia.org/wiki/File:L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg",
 };

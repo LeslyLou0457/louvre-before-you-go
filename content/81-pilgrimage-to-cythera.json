@@ -1,0 +1,293 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "pilgrimage-to-cythera",
+    "title": "Pilgrimage to Cythera",
+    "artist": "Jean-Antoine Watteau",
+    "year": "1717",
+    "image": "/images/pilgrimage-to-cythera.jpg",
+    "imageCredit": "C2RMF scan via Wikimedia Commons (retouched) · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "1.29 × 1.94 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010061995"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "pilgrimage-to-cythera-1",
+      "order": 1,
+      "title": "Pilgrims of love",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Pale gold light, misty blue hills, a calm lake. Couples in silk drift down a slope towards a gilded boat. Little winged children swirl overhead.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nobody hurries here. That's the whole point."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is Cythera?",
+          "choices": [
+            {
+              "label": "A city in Italy",
+              "next": "b2a"
+            },
+            {
+              "label": "A famous Paris garden",
+              "next": "b2b"
+            },
+            {
+              "label": "The island of love",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a real-life city here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds Italian.",
+            "truth": "The island of love.",
+            "evidence": "The Goncourts (1860); Hind (1910)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a garden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene looks like a park.",
+            "truth": "The island of love.",
+            "evidence": "The Goncourts (1860); Hind (1910)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. An island of love from ancient myth, the dream destination of these lovers.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did he paint this picture?",
+          "choices": [
+            {
+              "label": "To join the Royal Academy",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "For the King's bedroom",
+              "next": "b3b"
+            },
+            {
+              "label": "As a wedding present",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was his entry piece for the Royal Academy of Painting, accepted on 28 August 1717.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not for the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Louvre paintings were royal.",
+            "truth": "As his entry piece for the Royal Academy.",
+            "evidence": "The Louvre record; Caylus (1748); Hind (1910)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a gift.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's full of lovers.",
+            "truth": "As his entry piece for the Royal Academy.",
+            "evidence": "The Louvre record; Caylus (1748); Hind (1910)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Was he on time?",
+          "choices": [
+            {
+              "label": "Yes, a week early",
+              "next": "b4a"
+            },
+            {
+              "label": "No: about five years late",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He never finished it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Good students are early.",
+            "truth": "Five years late; the Academy had to remind him.",
+            "evidence": "Caylus (1748); Hind (1910)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. More than five years passed, and the Academy had to remind him several times.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He did, in 1717.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Five years is a long wait.",
+            "truth": "Five years late; the Academy had to remind him.",
+            "evidence": "Caylus (1748); Hind (1910)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The Academy invented a label for him. What was it?",
+          "choices": [
+            {
+              "label": "Painter of battles",
+              "next": "b5a"
+            },
+            {
+              "label": "Painter of saints",
+              "next": "b5b"
+            },
+            {
+              "label": "Painter of \"fêtes galantes\"",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not battles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Academies loved grand subjects.",
+            "truth": "Painter of \"fêtes galantes\", elegant outdoor parties.",
+            "evidence": "The Academy's list, cited by Mollett (1883); Hind (1910)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not saints.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Religious art was prized.",
+            "truth": "Painter of \"fêtes galantes\", elegant outdoor parties.",
+            "evidence": "The Academy's list, cited by Mollett (1883); Hind (1910)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. \"Painter of fêtes galantes\": elegant parties of lovers outdoors. It was a new category, made for him.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Did Watteau paint the scene again?",
+          "choices": [
+            {
+              "label": "Yes, a second version, now in Germany",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "No, never",
+              "next": "b6b"
+            },
+            {
+              "label": "Yes, as a tapestry for Versailles",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. He repeated it, more finished. That version is now in Germany.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "He did.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Entry pieces were one-offs.",
+            "truth": "A second version is now in Germany.",
+            "evidence": "Caylus (1748); Hind (1910); Mauclair (1906)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a tapestry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous pictures were woven.",
+            "truth": "A second painted version, now in Germany.",
+            "evidence": "Caylus (1748); Hind (1910); Mauclair (1906)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Lovers dressed as pilgrims, a gilded boat, cupids in the air, an entry piece five years late, and a whole new kind of painting.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Late, yes. But they had to invent a word for him."
+          }
+        }
+      },
+      "takeaway": "Watteau's couples, dressed as pilgrims, make their way to a gilded boat bound for Cythera, the island of love; he painted it, five years late, as his entry piece for the Royal Academy in 1717; the Academy called him a painter of \"fêtes galantes\"; and he painted a second version, now in Germany.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010061995",
+        "https://archive.org/details/watteauetudecont00gonc",
+        "https://archive.org/details/watteau00moll",
+        "https://archive.org/details/watteau00hind",
+        "https://archive.org/details/antoinewatteau00mauc"
+      ]
+    }
+  ]
+}
