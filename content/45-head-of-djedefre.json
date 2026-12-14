@@ -1,0 +1,379 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "head-of-djedefre",
+    "title": "Head of Djedefre",
+    "artist": "Egyptian, reign of Djedefre",
+    "year": "about 2605–2597 BC",
+    "image": "/images/head-of-djedefre.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Quartzite (silicified sandstone)",
+    "dimensions": "26.5 × 33.5 × 28.8 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010007230"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "head-of-djedefre-1",
+      "order": 1,
+      "title": "The broken king",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A head of reddish stone, a little smaller than life. The nose is broken away.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Someone once smashed this king's statues. Let's find out who he was first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the king wearing on his head?",
+          "choices": [
+            {
+              "label": "A crown of feathers",
+              "next": "b1a"
+            },
+            {
+              "label": "A war helmet",
+              "next": "b1b"
+            },
+            {
+              "label": "The royal headcloth, with a cobra",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No feathers: a cloth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Egyptian gods wear tall feathers.",
+            "truth": "The nemes, the royal headcloth, with a cobra at the brow.",
+            "evidence": "The Louvre record; Megahed (2016)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a helmet: a cloth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It fits close around the head.",
+            "truth": "The nemes, the royal headcloth, with a cobra at the brow.",
+            "evidence": "The Louvre record; Megahed (2016)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The nemes headcloth, with the uraeus, a rearing cobra, at the brow.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "When did Djedefre rule?",
+          "choices": [
+            {
+              "label": "After Khufu, before Khafre",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the time of Cleopatra",
+              "next": "b2b"
+            },
+            {
+              "label": "In the time of Tutankhamun",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A king of the Fourth Dynasty, about 4,500 years ago, between Khufu and Khafre.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is Egypt's best-known ruler.",
+            "truth": "In the Fourth Dynasty, after Khufu.",
+            "evidence": "Valloggia (2017–19); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His is the best-known king's name.",
+            "truth": "In the Fourth Dynasty, after Khufu.",
+            "evidence": "Valloggia (2017–19); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was the head found?",
+          "choices": [
+            {
+              "label": "In the Valley of the Kings",
+              "next": "b3a"
+            },
+            {
+              "label": "At his pyramid at Abu Rawash",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In a temple at Thebes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not there: at his own pyramid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is Egypt's famous royal burial ground.",
+            "truth": "At his pyramid at Abu Rawash.",
+            "evidence": "The Louvre record; Chassinat (1921)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. At his pyramid complex at Abu Rawash, dug by Émile Chassinat in 1900–1901.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a temple at Thebes: his pyramid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues come from temples.",
+            "truth": "At his pyramid at Abu Rawash.",
+            "evidence": "The Louvre record; Chassinat (1921)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What state were his statues in?",
+          "choices": [
+            {
+              "label": "Buried whole, in a hidden room",
+              "next": "b4a"
+            },
+            {
+              "label": "Never finished",
+              "next": "b4b"
+            },
+            {
+              "label": "Smashed into many pieces",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not whole: smashed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some statues were found safe in hiding places.",
+            "truth": "Smashed into many pieces.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They were finished, then broken.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Unfinished statues do turn up at building sites.",
+            "truth": "Smashed into many pieces.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Dozens of statues lay in pieces. More than 350 fragments are now shared by the Louvre, Cairo and Munich.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who smashed them?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "An earthquake",
+              "next": "b5b"
+            },
+            {
+              "label": "Napoleon's soldiers",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The excavator thought it was done on royal orders in ancient Egypt. Later digs found pieces lying with Roman-era pottery, which points much later.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Neither side blames nature: people broke them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Earthquakes have toppled statues elsewhere.",
+            "truth": "People broke them; who and when is debated.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Soldiers are often blamed for broken statues.",
+            "truth": "People broke them; who and when is debated.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "And what happened to his pyramid?",
+          "choices": [
+            {
+              "label": "It was moved to Giza",
+              "next": "b6a"
+            },
+            {
+              "label": "It became a stone quarry",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "It is still complete",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "No: this one was taken apart.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some ancient monuments were moved.",
+            "truth": "People used it as a stone quarry for centuries.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. For centuries people carried off its stones, until the 1800s.",
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Giza pyramids still stand tall.",
+            "truth": "People used it as a stone quarry for centuries.",
+            "evidence": "Chassinat (1921); Valloggia (2017–19)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Was the head always this bare stone colour?",
+          "choices": [
+            {
+              "label": "Yes, they left stone plain",
+              "next": "b7a"
+            },
+            {
+              "label": "It was covered in gold",
+              "next": "b7b"
+            },
+            {
+              "label": "No, it was painted",
+              "next": "b7c",
+              "correct": true
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not this one: it was painted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Museum statues often look plain today.",
+            "truth": "It was painted; traces of red remain.",
+            "evidence": "The Louvre record; Chassinat (1921)."
+          },
+          "next": "n2"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Paint, not gold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pharaohs and gold go together.",
+            "truth": "It was painted; traces of red remain.",
+            "evidence": "The Louvre record; Chassinat (1921)."
+          },
+          "next": "n2"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Yes. Traces of red remain. On these statues the skin was painted red ochre.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A king almost wiped away, then pieced together. Room 635, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "This red stone head shows Djedefre, a king of the Fourth Dynasty who reigned after Khufu, about 4,500 years ago, in the royal headcloth with the cobra; it was found at his pyramid at Abu Rawash, where his statues lay smashed into pieces, and scholars disagree about who broke them and when.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010007230",
+        "https://www.persee.fr/doc/piot_1148-6023_1921_num_25_1_1816",
+        "https://www.academiedesbeauxarts.fr/sites/default/files/inline-files/Communications-2017-2019-Michel%20Valloggia_0.pdf",
+        "https://pes.ff.cuni.cz/wp-content/uploads/sites/13/2017/01/mohamed_megahed_24-33.pdf"
+      ]
+    }
+  ]
+}

@@ -96,4 +96,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Chapelle_du_mastaba_d%27Akheth%C3%A9tep_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_10958_A.jpg",
   "antaios-krater":
     "https://commons.wikimedia.org/wiki/File:Crat%C3%A8re_d%27Ant%C3%A9e_-_Mus%C3%A9e_du_Louvre_AGER_CA_6682_bis_%3B_CA_6682_%3B_Cp_674.c_%3B_Cp_748_-_photo_2.jpg",
+  "head-of-djedefre":
+    "https://commons.wikimedia.org/wiki/File:T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg",
 };
