@@ -1,0 +1,303 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "mantes-carpet",
+    "title": "Mantes Carpet",
+    "artist": "North-west Iran",
+    "year": "1530–1550",
+    "image": "/images/mantes-carpet.jpg",
+    "imageCredit": "Photo: Pierre-Yves Beaudouin, 2014, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Wool pile on cotton",
+    "dimensions": "780 × 390 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010329405"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "mantes-carpet-1",
+      "order": 1,
+      "title": "A Persian garden in a French church",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A carpet almost eight metres long. A dark-blue ground, a red border, and in the middle a great star. Everywhere: trees, flowers, birds and beasts.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "You could walk across this one for a while. Every step, a new animal."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the design show?",
+          "choices": [
+            {
+              "label": "A map of Persia",
+              "next": "b2a"
+            },
+            {
+              "label": "A royal battle",
+              "next": "b2b"
+            },
+            {
+              "label": "A garden of paradise",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a map.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The layout is very orderly, like a plan.",
+            "truth": "A garden of paradise.",
+            "evidence": "The Louvre record; Cuni-Gramont (2024)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There are fights and hunts, but the whole is a garden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Animals fight all over it.",
+            "truth": "A garden of paradise.",
+            "evidence": "The Louvre record; Cuni-Gramont (2024)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Louvre's title calls it a paradise-garden carpet: trees, flowers, a pond and animals everywhere.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the great star at the centre, creatures are fighting.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not lions this time. Something with scales, and something with long feathers."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who is fighting in the central star?",
+          "choices": [
+            {
+              "label": "Two knights",
+              "next": "b4a"
+            },
+            {
+              "label": "Dragons and phoenix-like birds",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Eagles and snakes",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No people in that fight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Combat scenes often show riders.",
+            "truth": "Dragons and phoenix-like birds.",
+            "evidence": "The Louvre record; Kendrick and Tattersall (1922)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Dragons fight long-tailed birds: the Louvre calls them phoenixes, others call them simurghs. The dragons come from Chinese art.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Close, but these are dragons and phoenixes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scales and feathers.",
+            "truth": "Dragons and phoenix-like birds.",
+            "evidence": "The Louvre record; Kendrick and Tattersall (1922)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Near the pond, a turbaned man kneels and takes aim. With what?",
+          "choices": [
+            {
+              "label": "A bow and arrow",
+              "next": "b5a"
+            },
+            {
+              "label": "A falcon",
+              "next": "b5b"
+            },
+            {
+              "label": "A gun",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a bow.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hunters in older pictures often carry bows.",
+            "truth": "A gun.",
+            "evidence": "Amiet and Makariou; Cuni-Gramont (2024)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No bird on his arm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Falconry was a royal Persian sport.",
+            "truth": "A gun.",
+            "evidence": "Amiet and Makariou; Cuni-Gramont (2024)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. A musket.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Why is it called the Mantes Carpet?",
+          "choices": [
+            {
+              "label": "It lay in the church of Mantes",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "It was woven in Mantes",
+              "next": "b6b"
+            },
+            {
+              "label": "A Mr Mantes collected it",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. It belonged to the collegiate church of Mantes, in France. How it got there is unknown.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It was woven in Persia.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many objects are named after where they were made.",
+            "truth": "It belonged to the church of Mantes.",
+            "evidence": "The Louvre record; Kendrick and Tattersall (1922)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a person: a town.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some works are named after their owners.",
+            "truth": "It belonged to the church of Mantes.",
+            "evidence": "The Louvre record; Kendrick and Tattersall (1922)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "What did the church do with it?",
+          "choices": [
+            {
+              "label": "Hung it behind the altar",
+              "next": "b7a"
+            },
+            {
+              "label": "Spread it on the floor",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "Kept it rolled up in a chest",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not on the wall: on the floor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious textiles were often hung up in churches.",
+            "truth": "It was spread on the church floor.",
+            "evidence": "Amiet and Makariou; Cuni-Gramont (2024)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. It was laid out on the church floor until the Louvre bought it in 1912.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "It was used, not just stored.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fragile old textiles are usually kept away from feet.",
+            "truth": "It was spread on the church floor.",
+            "evidence": "Amiet and Makariou; Cuni-Gramont (2024)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A Persian paradise garden that spent centuries under French feet.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Dragons from China, a hunter with a gun, a garden of paradise, all knotted in wool. And people once walked on it in church."
+          }
+        }
+      },
+      "takeaway": "A huge knotted wool carpet woven in Persia in the 1500s shows a paradise garden full of animals, with Chinese-style dragons fighting phoenix-like birds and a hunter with a gun; it lay in the church of Mantes, in France, until the Louvre bought it in 1912.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010329405",
+        "https://www.iranicaonline.org/articles/louvre-museum-ii/",
+        "https://www.persee.fr/doc/syria_0039-7946_1922_num_3_3_8844",
+        "https://panoramadelart.com/analyse/tapis-de-mantes",
+        "https://archive.org/details/handwovencarpets01kend"
+      ]
+    }
+  ]
+}

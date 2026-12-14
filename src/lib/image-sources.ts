@@ -122,4 +122,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Kristus_a_svat%C3%BD_Menas.jpg",
   "basin-known-as-the-baptistere-de-saint-louis":
     "https://commons.wikimedia.org/wiki/File:Baptist%C3%A8re_de_Saint_Louis_-_Mus%C3%A9e_du_Louvre_Arts_de_l%27Islam_LP_16.jpg",
+  "mantes-carpet":
+    "https://commons.wikimedia.org/wiki/File:Mantes_carpet_Louvre_OA6610_n01.jpg",
 };
