@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "diana",
+    "title": "Diana",
+    "artist": "Jean-Antoine Houdon",
+    "year": "1790",
+    "image": "/images/diana.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Bronze",
+    "dimensions": "H. 1.93 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010089223"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "diana-1",
+      "order": 1,
+      "title": "A goddess too bare for the Salon",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bronze woman runs on the tips of her toes, one leg flung back, as if she barely touches the ground. A crescent shines in her hair.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She balances on one foot. Two metres of bronze, and almost no contact with the ground."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she hold?",
+          "choices": [
+            {
+              "label": "A spear",
+              "next": "b2a"
+            },
+            {
+              "label": "A torch",
+              "next": "b2b"
+            },
+            {
+              "label": "An arrow",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Shorter and lighter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hunters carry spears.",
+            "truth": "An arrow, with a bow.",
+            "evidence": "The Louvre's photographs; Delerot and Legrelle (1856)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No torch.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She hunts by moonlight.",
+            "truth": "An arrow, with a bow.",
+            "evidence": "The Louvre's photographs; Delerot and Legrelle (1856)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. An arrow in one hand, a bow in the other: she is on her way to hunt.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1781 Paris expected to see her at the Salon, the great art show.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone talked about her. Then came the Salon."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened with the Salon?",
+          "choices": [
+            {
+              "label": "She was kept out",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "She won first prize",
+              "next": "b3b"
+            },
+            {
+              "label": "She was shown and sold at once",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Shown entirely nude, she did not appear. The old books disagree: some say she was refused, others that Houdon held her back to avoid a forced removal.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "She wasn't even shown.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a famous work.",
+            "truth": "She was kept out of the Salon.",
+            "evidence": "Delerot and Legrelle (1856); Hart (1911); Giacometti (1918)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Neither.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous Salon works found buyers.",
+            "truth": "She was kept out of the Salon.",
+            "evidence": "Delerot and Legrelle (1856); Hart (1911); Giacometti (1918)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who cast the bronze?",
+          "choices": [
+            {
+              "label": "The royal foundry",
+              "next": "b4a"
+            },
+            {
+              "label": "Houdon himself",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "An Italian workshop",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not the king's founders.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big bronzes usually went to professional founders.",
+            "truth": "Houdon himself.",
+            "evidence": "Houdon's memorandum, printed by Delerot and Legrelle (1856) and Giacometti (1918)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He set up as his own founder and, after many failed and costly trials, cast statues himself.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Italy had famous bronze founders.",
+            "truth": "Houdon himself.",
+            "evidence": "Houdon's memorandum, printed by Delerot and Legrelle (1856) and Giacometti (1918)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How did she reach the Louvre?",
+          "choices": [
+            {
+              "label": "Napoleon bought her",
+              "next": "b5a"
+            },
+            {
+              "label": "She was ordered by the king in 1790",
+              "next": "b5b"
+            },
+            {
+              "label": "From Houdon's estate, after his death",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Napoleon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon collected for the Louvre.",
+            "truth": "After Houdon's death, from his estate.",
+            "evidence": "The Louvre record; Giacometti (1918)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No buyer then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "1790 is the date on the plinth.",
+            "truth": "After Houdon's death, from his estate.",
+            "evidence": "The Louvre record; Giacometti (1918)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. She failed to sell at his 1795 sale and stayed with him; after his death in 1828 she entered the national collections.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A goddess who ran too bare for the Salon, cast by the sculptor's own hands, unsold until he died.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He cast her himself. She waited in his studio until he died."
+          }
+        }
+      },
+      "takeaway": "Houdon's Diana runs on tiptoe, arrow in hand, entirely nude; she was kept out of the Salon (the books disagree whether she was refused or held back), Houdon cast the bronze himself, and it stayed unsold until the state acquired it after his death.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010089223",
+        "https://archive.org/details/lestatuairejeana03giac",
+        "https://archive.org/details/noticesurjahoud00legrgoog",
+        "https://archive.org/details/memoirsoflifewor00hart"
+      ]
+    }
+  ]
+}

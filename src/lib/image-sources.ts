@@ -140,4 +140,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Marly_horse_Louvre_MR1802.jpg",
   "lion-with-serpent":
     "https://commons.wikimedia.org/wiki/File:0_Lion_au_serpent-_A-L_Barye_-_LP_1184_-_Louvre.JPG",
+  "diana":
+    "https://commons.wikimedia.org/wiki/File:Diane_chasseresse_-_Jean-Antoine_Houdon_-_Mus%C3%A9e_du_Louvre_Sculptures_CC_204_%3B_N_15496.jpg",
 };
