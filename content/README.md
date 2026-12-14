@@ -71,3 +71,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Basin known as the 'Baptistère de Saint Louis'): `57-basin-known-as-the-baptistere-de-saint-louis.json` (8 questions), built from `research/works/basin-known-as-the-baptistere-de-saint-louis/REVIEW.md` and `content-plans/basin-known-as-the-baptistere-de-saint-louis/QUESTIONS.md`.
 - 2026-12-14 (Mantes Carpet): `58-mantes-carpet.json` (7 questions), built from `research/works/mantes-carpet/REVIEW.md` and `content-plans/mantes-carpet/QUESTIONS.md`.
 - 2026-12-14 (Saint Mary Magdalene): `59-saint-mary-magdalene.json` (6 questions), built from `research/works/saint-mary-magdalene/REVIEW.md` and `content-plans/saint-mary-magdalene/QUESTIONS.md`.
+- 2026-12-14 (Tomb of Philippe Pot): `60-tomb-of-philippe-pot.json` (7 questions), built from `research/works/tomb-of-philippe-pot/REVIEW.md` and `content-plans/tomb-of-philippe-pot/QUESTIONS.md`.

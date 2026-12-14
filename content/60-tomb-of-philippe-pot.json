@@ -1,0 +1,395 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "tomb-of-philippe-pot",
+    "title": "Tomb of Philippe Pot",
+    "artist": "Attributed to Antoine Le Moiturier",
+    "year": "about 1477–1483",
+    "image": "/images/tomb-of-philippe-pot.jpg",
+    "imageCredit": "Photo: Poulpy, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Painted limestone, gilding, lead",
+    "dimensions": "H. 1.81 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010093252"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "tomb-of-philippe-pot-1",
+      "order": 1,
+      "title": "Carried by eight shadows",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Eight figures in black hooded cloaks, faces hidden. Above them lies a knight in armour, hands joined.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A funeral that never ends. Who is the knight, and who are the eight hooded figures?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the eight hooded figures?",
+          "choices": [
+            {
+              "label": "Monks of the abbey",
+              "next": "b1a"
+            },
+            {
+              "label": "Mourners",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Executioners",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not monks: mourners.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tomb stood in an abbey.",
+            "truth": "Mourners, in a funeral procession carved in stone.",
+            "evidence": "The Louvre record; Baedeker (1913); Marcoux."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Mourners in black cloaks, as in a real funeral procession, carved in stone.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They hide their faces, but they are mourners.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Black hoods look sinister.",
+            "truth": "Mourners, in a funeral procession carved in stone.",
+            "evidence": "The Louvre record; Baedeker (1913); Marcoux."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What makes this tomb so unusual?",
+          "choices": [
+            {
+              "label": "It is made of gold",
+              "next": "b2a"
+            },
+            {
+              "label": "It is the oldest tomb with mourners",
+              "next": "b2b"
+            },
+            {
+              "label": "The mourners carry the slab",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Painted stone, with a little gilding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some details shine gold.",
+            "truth": "The mourners carry the dead man themselves.",
+            "evidence": "Jugie (Louvre); Marcoux."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Older tombs with mourners exist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the most famous one.",
+            "truth": "Here the mourners carry the slab on their shoulders.",
+            "evidence": "Jugie (Louvre); Marcoux."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Mourners usually stand around a tomb. Here they hold the dead man up on their shoulders, which is exceptional.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was Philippe Pot?",
+          "choices": [
+            {
+              "label": "A lord of Burgundy",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A king of France",
+              "next": "b3b"
+            },
+            {
+              "label": "A crusader",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A Burgundian lord, close to Duke Philip the Good, who gave him the Golden Fleece; later he became Grand Seneschal of Burgundy.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a king: he served one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tomb is grand enough for a king.",
+            "truth": "A lord of Burgundy, Grand Seneschal.",
+            "evidence": "The Louvre record; Marcoux; Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Armour, but no crusade.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Knights in armour on tombs often bring crusades to mind.",
+            "truth": "A lord of Burgundy, Grand Seneschal.",
+            "evidence": "The Louvre record; Marcoux; Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "His life had a sharp turn in the middle.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "First a duke's man, then a king's. Someone wasn't pleased."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1477, after the last duke of Burgundy died, what did Philippe Pot do?",
+          "choices": [
+            {
+              "label": "Became duke himself",
+              "next": "b4a"
+            },
+            {
+              "label": "Changed sides to the king of France",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Retired to the abbey",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He never ruled Burgundy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was one of its most powerful lords.",
+            "truth": "He went over to King Louis XI of France.",
+            "evidence": "Jugie (Louvre); Marcoux."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He went over to King Louis XI, who made him Grand Seneschal of Burgundy. In 1481 he was struck from the duke's Order of the Golden Fleece.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He kept his career.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His tomb was in an abbey.",
+            "truth": "He went over to King Louis XI of France.",
+            "evidence": "Jugie (Louvre); Marcoux."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did the tomb first stand?",
+          "choices": [
+            {
+              "label": "In Notre-Dame de Paris",
+              "next": "b5a"
+            },
+            {
+              "label": "In his castle garden",
+              "next": "b5b"
+            },
+            {
+              "label": "In the abbey of Cîteaux",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Paris: Burgundy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many great tombs are in Paris churches.",
+            "truth": "In the abbey of Cîteaux, in Burgundy.",
+            "evidence": "The Louvre record; Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It spent time in a garden much later, but it was made for an abbey.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some lords were buried on their estates.",
+            "truth": "In the abbey of Cîteaux.",
+            "evidence": "The Louvre record; Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. He was buried at the abbey of Cîteaux, in Burgundy, and the tomb was made for it.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who carved it?",
+          "choices": [
+            {
+              "label": "Nobody knows for sure",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Antoine Le Moiturier, as his signature shows",
+              "next": "b6b"
+            },
+            {
+              "label": "Philippe Pot himself",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. It has long been attributed to Antoine Le Moiturier, but there is no proof, and scholars have proposed other names.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "There is no signature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is on the label.",
+            "truth": "The label says \"attributed to\"; scholars disagree.",
+            "evidence": "The Louvre record; Marcoux."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "He ordered a tomb, he didn't carve it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He arranged his own burial at Cîteaux.",
+            "truth": "The sculptor is unknown.",
+            "evidence": "The Louvre record; Marcoux."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "What do the mourners hold besides the slab?",
+          "choices": [
+            {
+              "label": "Candles",
+              "next": "b7a"
+            },
+            {
+              "label": "Shields with coats of arms",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "Swords",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "No candles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Funeral processions carry candles.",
+            "truth": "Shields with coats of arms.",
+            "evidence": "The Louvre record; the Louvre's photographs."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Each mourner carries a shield with the arms of a family linked to the Pots.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "The knight has a sword; the mourners carry shields.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Knights' funerals were military.",
+            "truth": "Shields with coats of arms.",
+            "evidence": "The Louvre record; the Louvre's photographs."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A knight who changed sides, carried for ever by his family's mourners.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Eight hoods, eight shields, one slab. And still no name for the sculptor."
+          }
+        }
+      },
+      "takeaway": "The tomb of Philippe Pot, a Burgundian lord who changed sides to the king of France, shows him lying in armour on a slab carried by eight hooded mourners with coats of arms; made for the abbey of Cîteaux around 1480, it is exceptional because the mourners carry the dead man themselves, and nobody knows for sure who carved it.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010093252",
+        "https://presse.louvre.fr/restauration-du-tombeau-de-philippe-pot/",
+        "https://www.academia.edu/908840",
+        "https://journals.openedition.org/memini/76",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
