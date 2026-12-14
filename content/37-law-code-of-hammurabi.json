@@ -1,0 +1,450 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "law-code-of-hammurabi",
+    "title": "Law Code of Hammurabi",
+    "artist": "Babylonian, reign of Hammurabi",
+    "year": "about 1792–1750 BC",
+    "image": "/images/law-code-of-hammurabi.jpg",
+    "imageCredit": "Photo: Mbzt, 2011, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Basalt",
+    "dimensions": "225 × 79 × 47 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010174436"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "law-code-of-hammurabi-1",
+      "order": 1,
+      "title": "Laws carved in stone",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A black stone taller than a man, covered from top to bottom in tiny wedge-shaped signs. At the top, two figures face each other.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand close and look at the signs. Then step back: can you find where the writing stops?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is written on the stone?",
+          "choices": [
+            {
+              "label": "Laws issued by a king",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A list of a king's battles",
+              "next": "b1b"
+            },
+            {
+              "label": "Prayers to the gods",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Some 280 laws of King Hammurabi of Babylon.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not battles: laws.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many royal stones boast of victories.",
+            "truth": "It is a collection of King Hammurabi's laws.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not prayers: laws.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A god sits at the top.",
+            "truth": "Under the god come the laws of King Hammurabi.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The signs are made of little wedges. This is the writing of ancient Mesopotamia.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is this writing called?",
+          "choices": [
+            {
+              "label": "Hieroglyphs",
+              "next": "b2a"
+            },
+            {
+              "label": "An alphabet",
+              "next": "b2b"
+            },
+            {
+              "label": "Cuneiform",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not hieroglyphs: cuneiform.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt's writing is the most famous ancient script.",
+            "truth": "It is cuneiform, the script of Mesopotamia.",
+            "evidence": "The Louvre record; Scheil (1902)."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not an alphabet: cuneiform.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "All modern European scripts are alphabets.",
+            "truth": "It is cuneiform.",
+            "evidence": "The Louvre record; Scheil (1902)."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Cuneiform. Here it writes Old Babylonian.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "At the top, a man stands before a seated figure with a horned crown. Rays rise from the seated figure's shoulders.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the seated figure?",
+          "choices": [
+            {
+              "label": "King Hammurabi",
+              "next": "b3a"
+            },
+            {
+              "label": "Shamash, the sun god",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Marduk, god of Babylon",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The king is the one standing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings often sit on thrones.",
+            "truth": "The seated figure is the god Shamash; Hammurabi stands before him.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Shamash, the sun god, called \"the judge of heaven and earth\".",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Marduk is named in the text, but this is the sun god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marduk was Babylon's great god.",
+            "truth": "The seated god is Shamash.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The god holds something out toward the king. The king stands with one hand raised.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the scene tell us about the laws below?",
+          "choices": [
+            {
+              "label": "They come with the god's backing",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The god is on trial",
+              "next": "b4b"
+            },
+            {
+              "label": "The king is giving orders to the god",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The scene ties the king's justice to the sun god. Scholars describe it differently: the god dictating the laws, handing them over, or simply meeting the king.",
+          "next": "n5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a trial: a meeting of god and king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stone is about justice.",
+            "truth": "The scene links the king's laws to the god of justice.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "n5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The king's name is on the whole stone.",
+            "truth": "The king stands humbly before the seated god.",
+            "evidence": "The Louvre record; Scheil (1902)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Below the scene come the laws: on theft, farming, trade, marriage, wages, and injuries.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Law 196: if a man destroys another man's eye, what happens?",
+          "choices": [
+            {
+              "label": "He pays a fine in silver",
+              "next": "b5a"
+            },
+            {
+              "label": "He is sent into exile",
+              "next": "b5b"
+            },
+            {
+              "label": "His own eye is destroyed",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not between equals: that is for other victims.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some laws do ask for silver.",
+            "truth": "Between equals, his own eye is destroyed. For a victim of another rank, he pays silver instead.",
+            "evidence": "Scheil (1902); Johns (1903)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not exile: the same injury.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Banishment was a punishment in many places.",
+            "truth": "His own eye shall be destroyed.",
+            "evidence": "Scheil (1902); Johns (1903)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. \"An eye for an eye\", and a tooth for a tooth (law 200). But only between equals.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "So was the punishment the same for everyone?",
+          "choices": [
+            {
+              "label": "Yes: the law was blind to rank",
+              "next": "b6a"
+            },
+            {
+              "label": "No: it depended on who the victim was",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "No: kings and priests set each case freely",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "No: rank changed the penalty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We expect laws to treat everyone alike.",
+            "truth": "For a victim of another rank, the offender paid silver; for a slave, half the slave's price.",
+            "evidence": "Scheil (1902); Johns (1903)."
+          },
+          "next": "n6"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. Between equals: eye for eye. For a victim of another rank: a mina of silver. For someone's slave: half the slave's price.",
+          "next": "n6"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "The penalties are written out case by case.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Judges always have some freedom.",
+            "truth": "The laws fix the penalty, and it changes with the victim's rank.",
+            "evidence": "Scheil (1902); Johns (1903)."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "The stone was dug up in the winter of 1901–02 by a French mission, in pieces that fitted together easily. Within months it had been translated and published.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Where was it found?",
+          "choices": [
+            {
+              "label": "At Susa, in Elam",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "In Babylon",
+              "next": "b7b"
+            },
+            {
+              "label": "In Egypt",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Yes. Not in Babylon but at Susa, a capital of Elam, Babylon's great rival.",
+          "next": "q8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Not Babylon: it had travelled.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hammurabi was king of Babylon.",
+            "truth": "It was found at Susa, in Elam.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "q8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not Egypt: Susa.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many great stones come from Egypt.",
+            "truth": "It was found at Susa, in Elam.",
+            "evidence": "The Louvre record; Scheil (1902); Johns (1903)."
+          },
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "Why was a Babylonian stone at Susa, with a blank patch at the bottom?",
+          "choices": [
+            {
+              "label": "Hammurabi sent copies to every city",
+              "next": "b8a"
+            },
+            {
+              "label": "An earthquake wiped part of it",
+              "next": "b8b"
+            },
+            {
+              "label": "Most likely war booty, partly erased",
+              "next": "b8c",
+              "correct": true
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "Possible, but not the likely story here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scheil himself thought copies may have existed.",
+            "truth": "Most likely an Elamite king carried it off as war booty and had several columns of laws erased, to add his own name.",
+            "evidence": "Scheil (1902); Johns (1903); Charpin (2022)."
+          },
+          "next": "n7"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "Not nature: the surface was polished smooth on purpose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stone was found broken.",
+            "truth": "Several columns were erased, most likely by an Elamite conqueror.",
+            "evidence": "Scheil (1902); Johns (1903)."
+          },
+          "next": "n7"
+        },
+        "b8c": {
+          "type": "branch",
+          "text": "Yes. Most likely an Elamite king took it from Babylonia as booty. Several columns of laws were polished away to make room for his own inscription, which was never carved.",
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "A king's laws, carried off by his enemies, now in their own room: Room 227, Floor 0 of the Richelieu wing."
+        }
+      },
+      "takeaway": "King Hammurabi of Babylon had his laws carved in cuneiform on a tall stone under a scene of the sun god Shamash; the laws punish \"eye for an eye\" only between equals, and the penalty changes with the victim's status; the stele was found not in Babylon but at Susa, most likely carried off as war booty by an Elamite king, who had several columns of laws erased.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+        "https://archive.org/details/mmoires04franuoft",
+        "https://www.gutenberg.org/ebooks/17150",
+        "https://books.openedition.org/lesbelleslettres/28893"
+      ]
+    }
+  ]
+}

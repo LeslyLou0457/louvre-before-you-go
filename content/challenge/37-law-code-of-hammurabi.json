@@ -1,0 +1,159 @@
+{
+  "artworkId": "law-code-of-hammurabi",
+  "zoomImage": {
+    "file": "P1050763 Louvre code Hammurabi face rwk-black.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File%3AP1050763_Louvre_code_Hammurabi_face_rwk-black.jpg",
+    "width": 461,
+    "height": 1536,
+    "licence": "CC BY 3.0 (attribution); the black background is trimmed",
+    "credit": "Photo: Mbzt, 2011, via Wikimedia Commons · CC BY 3.0",
+    "overview": "/images/challenge/law-code-of-hammurabi/overview.jpg"
+  },
+  "lessons": [
+    {
+      "id": "law-code-of-hammurabi-challenge",
+      "kind": "challenge",
+      "order": 1,
+      "title": "Close-up: the god and the king",
+      "narrator": "guide",
+      "unlock": "all-base-levels",
+      "roundSize": 1,
+      "pool": [
+        "c2"
+      ],
+      "held": [],
+      "nodes": {
+        "c2": {
+          "type": "story",
+          "zoom": {
+            "x": 0.36,
+            "y": 0.09,
+            "w": 0.3,
+            "h": 0.11,
+            "label": "The god's outstretched hand, between the two figures",
+            "image": "/images/challenge/law-code-of-hammurabi/c2.jpg"
+          },
+          "text": "Level one: the scene backs the king's laws.",
+          "next": "c2q"
+        },
+        "c2q": {
+          "type": "question",
+          "zoom": {
+            "x": 0.36,
+            "y": 0.09,
+            "w": 0.3,
+            "h": 0.11,
+            "label": "The god's outstretched hand, between the two figures",
+            "image": "/images/challenge/law-code-of-hammurabi/c2.jpg"
+          },
+          "text": "What does the god hold out?",
+          "choices": [
+            {
+              "label": "A ring and a rod",
+              "role": "right",
+              "next": "c2a",
+              "correct": true
+            },
+            {
+              "label": "A sword",
+              "role": "near-miss",
+              "next": "c2b"
+            },
+            {
+              "label": "A tablet of laws",
+              "role": "near-miss",
+              "next": "c2c"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Musée du Louvre, collection record Sb 8",
+              "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436"
+            },
+            {
+              "title": "J.-V. Scheil, Textes élamites-sémitiques, Mémoires de la Délégation en Perse IV (1902)",
+              "url": "https://archive.org/details/mmoires04franuoft"
+            }
+          ]
+        },
+        "c2a": {
+          "type": "branch",
+          "text": "Yes. A ring and a straight rod, held out toward the king.",
+          "next": "c2m"
+        },
+        "c2b": {
+          "type": "branch",
+          "text": "No blade: a ring and a rod.",
+          "next": "c2m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Justice is often shown with a sword.",
+            "truth": "He holds out a ring and a rod.",
+            "evidence": "The Louvre record; Scheil (1902)."
+          }
+        },
+        "c2c": {
+          "type": "branch",
+          "text": "Not a tablet: a ring and a rod.",
+          "next": "c2m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stone is about laws.",
+            "truth": "He holds out a ring and a rod.",
+            "evidence": "The Louvre record; Scheil (1902)."
+          }
+        },
+        "c2m": {
+          "type": "story",
+          "text": "Signs of power, held out to the king."
+        }
+      }
+    }
+  ],
+  "review": {
+    "c2q": {
+      "extends": {
+        "nodes": [
+          "n4",
+          "q4"
+        ],
+        "concept": "From \"the god holds something out toward the king\" (level) to what it is"
+      },
+      "framing": "what-is-there",
+      "what_you_learn": "Shamash holds out a ring and a rod toward the king.",
+      "regionSources": [
+        {
+          "title": "Musée du Louvre, collection record Sb 8",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+          "quote": "Shamash (assis, trône, tendant, cercle et bâton)",
+          "supports": "The record: Shamash, seated on a throne, holding out a ring and a rod.",
+          "readVia": "Saved text in the research folder (research/works/law-code-of-hammurabi/sources/), re-read 14 Dec 2026"
+        },
+        {
+          "title": "J.-V. Scheil, Textes élamites-sémitiques, Mémoires de la Délégation en Perse IV (1902)",
+          "url": "https://archive.org/details/mmoires04franuoft",
+          "quote": "un stylet de scribe et un cercle",
+          "supports": "Scheil: the god holds out a scribe's stylus and a ring (he reads the rod as a stylus).",
+          "readVia": "Saved text in the research folder (research/works/law-code-of-hammurabi/sources/), re-read 14 Dec 2026"
+        }
+      ],
+      "choiceSources": {
+        "c2b": [
+          {
+            "title": "Musée du Louvre, collection record Sb 8",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+            "quote": "Shamash (assis, trône, tendant, cercle et bâton)"
+          }
+        ],
+        "c2c": [
+          {
+            "title": "Musée du Louvre, collection record Sb 8",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010174436",
+            "quote": "Shamash (assis, trône, tendant, cercle et bâton)"
+          }
+        ]
+      },
+      "confidence": "Medium: the sources agree on the ring; they differ on what the rod is, so the game says only rod"
+    }
+  }
+}
