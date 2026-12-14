@@ -1,0 +1,285 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "panel-with-a-poetic-contest",
+    "title": "Panel with a Poetic Contest",
+    "artist": "Safavid Iran, Isfahan",
+    "year": "17th century",
+    "image": "/images/panel-with-a-poetic-contest.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen (Jastrow), 2006, via Wikimedia Commons · public domain",
+    "medium": "Fritware, cuerda seca glazes",
+    "dimensions": "175.7 × 118 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010327350"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "panel-with-a-poetic-contest-1",
+      "order": 1,
+      "title": "Poems in the garden",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big picture, taller than a person. Two young men kneel side by side, each holding something small. A man stands to the left, a woman to the right.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No swords, no thrones. Just something small in each hand. What's going on?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label says fritware and glazes. So what is the picture made of?",
+          "choices": [
+            {
+              "label": "Woven wool, like a carpet",
+              "next": "b1a"
+            },
+            {
+              "label": "Glazed ceramic tiles",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Paint on canvas",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a carpet: tiles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Persian carpets are famous.",
+            "truth": "Glazed ceramic tiles.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Square ceramic tiles, painted with coloured glazes and fired.",
+          "next": "q3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not canvas: tiles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a painting.",
+            "truth": "Glazed ceramic tiles.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label says poetic contest. What does each young man hold?",
+          "choices": [
+            {
+              "label": "A small notebook of poems",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Playing cards",
+              "next": "b3b"
+            },
+            {
+              "label": "Prayer beads",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Each holds a small notebook of poems: one seems to recite while the other writes.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not cards: notebooks of poems.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They hold small flat things.",
+            "truth": "Each holds a small notebook of poems.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not prayers: poems.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They kneel.",
+            "truth": "Each holds a small notebook of poems.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did a panel like this belong?",
+          "choices": [
+            {
+              "label": "On the floor of a mosque",
+              "next": "b4a"
+            },
+            {
+              "label": "On the wall of a royal pavilion",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "On the lid of a chest",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a floor, and not a mosque: a palace wall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mosques are covered in tiles.",
+            "truth": "On the wall of a royal garden pavilion.",
+            "evidence": "The Louvre; Emami (2019)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. On a wall of a royal pavilion in Isfahan. Scholars debate which pavilion.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Far too big: almost two metres wide.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tiles decorated many things.",
+            "truth": "On the wall of a royal garden pavilion.",
+            "evidence": "The Louvre; Emami (2019)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What keeps the colours from running together?",
+          "choices": [
+            {
+              "label": "Gold wires",
+              "next": "b5a"
+            },
+            {
+              "label": "They were painted after firing",
+              "next": "b5b"
+            },
+            {
+              "label": "A dark outline",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not metal: a dark line.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a fine border.",
+            "truth": "A dark outline between the colours.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No: the glazes were fired.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paint stays where you put it.",
+            "truth": "A dark outline between the colours.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. A dark line separates each colour. The technique is called cuerda seca, \"dry cord\".",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Where is the scene set?",
+          "choices": [
+            {
+              "label": "In a garden",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "In a library",
+              "next": "b6b"
+            },
+            {
+              "label": "On a battlefield",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A flowering garden with trees, flowers and a dish of fruit.",
+          "next": "n2"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "They have books, but they sit outdoors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They hold notebooks.",
+            "truth": "In a garden.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "n2"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Nothing warlike here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many royal pictures show battles.",
+            "truth": "In a garden.",
+            "evidence": "The Louvre record; Emami (2019)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The Louvre bought it in 1893. It is on loan abroad at the moment: enjoy the poems here."
+        }
+      },
+      "takeaway": "Made of glazed tiles in Isfahan about 400 years ago, this panel shows young men in a garden holding little notebooks, in a contest of poetry; it once covered the wall of a royal pavilion, though scholars debate which one.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010327350",
+        "https://www.academia.edu/41808049/All_the_Citys_Courtesans_A_Now_Lost_Safavid_Pavilion_and_Its_Figural_Tile_Panels"
+      ]
+    }
+  ]
+}

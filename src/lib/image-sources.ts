@@ -116,4 +116,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Pyxid_Al_Mughira_OA_4068.jpg",
   "lion-of-monzon":
     "https://commons.wikimedia.org/wiki/File:Lion_de_Monz%C3%B3n_-_Mus%C3%A9e_du_Louvre_Arts_de_l%27Islam_OA_7883.jpg",
+  "panel-with-a-poetic-contest":
+    "https://commons.wikimedia.org/wiki/File:Entertainment_garden_Louvre_OA3340.jpg",
 };
