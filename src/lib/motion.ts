@@ -22,26 +22,31 @@ export function moodFor(nodes: Record<string, LessonNode>, nodeId: string): Mood
   return node.correction ? "tilt" : undefined;
 }
 
-type Shown = { node: string | null; enter: boolean; filled?: number };
+type Shown = { node: string | null; enter: boolean; hero: boolean; filled?: number };
 
 /**
  * Per screen: does the head rise in (first screen shown in this visit, or the
  * speaker changed), and which progress segment was answered on this screen
  * (none on the first screen, so a resumed level doesn't replay its fills).
  * Worked out once per node, so a re-render of the same screen never restarts
- * an animation.
+ * an animation. `hero`: the first screen this speaker is on in this visit
+ * (Stage pops the big intro head there).
  */
 export function useScreenMotion(ready: boolean, nodeId: string, speakerId: string | undefined, answered: number) {
-  const shown = useRef<Shown>({ node: null, enter: false });
+  const shown = useRef<Shown>({ node: null, enter: false, hero: false });
+  const met = useRef(new Set<string>());
   const lastSpeaker = useRef<string | undefined | null>(null);
   const lastAnswered = useRef<number | null>(null);
-  if (!ready) return { enter: false, filled: undefined };
+  if (!ready) return { enter: false, hero: false, filled: undefined };
   if (shown.current.node !== nodeId) {
     const enter = speakerId !== undefined && lastSpeaker.current !== speakerId;
     const filled = lastAnswered.current !== null && answered > lastAnswered.current ? answered - 1 : undefined;
+    // The first screen a speaker is on in this visit gets the big intro head.
+    const hero = speakerId !== undefined && !met.current.has(speakerId);
+    if (speakerId !== undefined) met.current.add(speakerId);
     lastSpeaker.current = speakerId;
     lastAnswered.current = answered;
-    shown.current = { node: nodeId, enter, filled };
+    shown.current = { node: nodeId, enter, hero, filled };
   }
-  return { enter: shown.current.enter, filled: shown.current.filled };
+  return { enter: shown.current.enter, hero: shown.current.hero, filled: shown.current.filled };
 }

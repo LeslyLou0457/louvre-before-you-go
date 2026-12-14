@@ -1,41 +1,47 @@
-// The baguette progress bar (PRODUCT.md "Baguette progress"): a long loaf
-// along the bottom of a level, with Lulu the Siamese cat chewing at its left end.
-// Each answered question is one more share eaten: Lulu moves along and the
-// eaten part is gone. Tied to the same `answered` count as "Question n / N",
-// so a resumed level shows the same amount eaten. When the count goes up the
-// cat gives one small chomp (a one-shot, not on a resumed screen, none under
-// reduced motion).
+// The baguette progress bar (PRODUCT.md "Baguette progress"): the baguette v1
+// loaf along the bottom of a level, with Lulu the silver tabby biting into it.
+// Each answered question is one more share eaten: the scalloped bite edge moves
+// along and Lulu moves with it, her mouth on the crust. Tied to the same
+// `answered` count as "Question n / N", so a resumed level shows the same
+// amount eaten. When the count goes up the cat gives one small chomp (a
+// one-shot, not on a resumed screen, none under reduced motion).
 
-import type { CSSProperties } from "react";
-import { Baguette, LuluChew } from "@/doodles/cats";
+import { useId, type CSSProperties } from "react";
+import { Baguette, LuluBite } from "@/doodles/cats";
 
-const CAT = 44; // px
+const CAT = 46; // px
+const LEAD = Math.round(CAT * 0.6); // room left of the loaf so Lulu fits at 0
 
 export default function BaguetteBar({ answered, total, chomp }: { answered: number; total: number; chomp?: boolean }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const share = total > 0 ? Math.min(answered / total, 1) : 0;
   const done = share >= 1;
+  // Where the bite edge sits along the loaf (0 to 1), from the baguette v1 geometry.
+  const edge = Math.max(0, (925 * share - 20) / 1000);
+  const n = Math.min(answered, total);
   return (
     <div
       role="progressbar"
       aria-label="Lulu's baguette: questions answered"
       aria-valuemin={0}
       aria-valuemax={total}
-      aria-valuenow={Math.min(answered, total)}
-      aria-valuetext={`Lulu has eaten ${Math.min(answered, total)} of ${total} pieces: ${Math.min(answered, total)} of ${total} questions answered`}
+      aria-valuenow={n}
+      aria-valuetext={`Lulu has eaten ${n} of ${total} pieces: ${n} of ${total} questions answered`}
       className="relative h-14 overflow-x-clip"
-      style={{ "--share": share, "--cat": `${CAT}px` } as CSSProperties}
     >
       {!done && (
         <Baguette
-          className="absolute inset-x-0 bottom-1 h-6 w-full"
-          style={{ clipPath: `inset(0 0 0 calc(${share} * (100% - var(--cat)) + var(--cat) * 0.7))` }}
+          eaten={share}
+          uid={uid}
+          className="absolute bottom-0 h-auto"
+          style={{ left: LEAD, width: `calc(100% - ${LEAD}px)` }}
         />
       )}
-      {/* The cat travels in a box one cat narrower than the bar, so it never runs past the end. */}
-      <div className="absolute inset-y-0 left-0" style={{ right: `${CAT}px` }}>
-        <div className="h-full" style={{ transform: `translateX(${share * 100}%)` }}>
-          <LuluChew key={answered} className={`h-11 w-11 ${chomp ? "m-chomp" : ""}`} />
-        </div>
+      <div
+        className="absolute top-0"
+        style={{ left: `calc(${LEAD}px + (100% - ${LEAD}px) * ${edge} - ${CAT * 0.72}px)` } as CSSProperties}
+      >
+        <LuluBite key={answered} className={`h-[46px] w-[46px] ${chomp ? "m-chomp" : ""}`} />
       </div>
     </div>
   );
