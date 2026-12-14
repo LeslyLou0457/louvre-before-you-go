@@ -61,3 +61,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Stele of Nefertiabet): `47-stele-of-nefertiabet.json` (7 questions), built from `research/works/stele-of-nefertiabet/REVIEW.md` and `content-plans/stele-of-nefertiabet/QUESTIONS.md`.
 - 2026-12-14 (Mummy Portrait known as 'L'Européenne'): `48-mummy-portrait-known-as-leuropeenne.json` (6 questions), built from `research/works/mummy-portrait-known-as-leuropeenne/REVIEW.md` and `content-plans/mummy-portrait-known-as-leuropeenne/QUESTIONS.md`.
 - 2026-12-14 (Triad of Osorkon): `49-triad-of-osorkon.json` (5 questions), built from `research/works/triad-of-osorkon/REVIEW.md` and `content-plans/triad-of-osorkon/QUESTIONS.md`.
+- 2026-12-14 (Dendera Zodiac): `50-dendera-zodiac.json` (8 questions), built from `research/works/dendera-zodiac/REVIEW.md` and `content-plans/dendera-zodiac/QUESTIONS.md`.

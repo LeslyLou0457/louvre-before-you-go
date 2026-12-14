@@ -106,4 +106,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Antino%C3%A9%2C_ritratto_di_donna_detta_l%27europea%2C_150-200_ca..jpg",
   "triad-of-osorkon":
     "https://commons.wikimedia.org/wiki/File:Horus_family-Louvre-E6204.jpg",
+  "dendera-zodiac":
+    "https://commons.wikimedia.org/wiki/File:Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg",
 };

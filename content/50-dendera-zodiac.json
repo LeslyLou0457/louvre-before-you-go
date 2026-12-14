@@ -1,0 +1,433 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "dendera-zodiac",
+    "title": "Dendera Zodiac",
+    "artist": "Egyptian, reign of Cleopatra VII",
+    "year": "June–August 50 BC",
+    "image": "/images/dendera-zodiac.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Sandstone relief",
+    "dimensions": "255 × 253 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010028871"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "dendera-zodiac-1",
+      "order": 1,
+      "title": "A sky on the ceiling",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Look up. A great stone circle, crowded with animals, people and stars, held up by kneeling and standing figures.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This was made to be seen from below, lying on your back. Let's read the sky."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was this slab originally?",
+          "choices": [
+            {
+              "label": "On a palace floor",
+              "next": "b1a"
+            },
+            {
+              "label": "On a temple ceiling",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On a tomb door",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a floor: a ceiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a big flat square.",
+            "truth": "Half the ceiling of a chapel on the roof of a temple.",
+            "evidence": "The Louvre record; Aubourg (1995)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Half the ceiling of a chapel of Osiris, up on the roof of the temple of the goddess Hathor at Dendera.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a door: a ceiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian tombs are full of carvings.",
+            "truth": "Half the ceiling of a chapel on the roof of a temple.",
+            "evidence": "The Louvre record; Aubourg (1995)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the big disc show?",
+          "choices": [
+            {
+              "label": "A map of Egypt",
+              "next": "b2a"
+            },
+            {
+              "label": "A calendar of festivals",
+              "next": "b2b"
+            },
+            {
+              "label": "The night sky",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the land: the sky.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is round and full of figures, like an old map.",
+            "truth": "The sky: the zodiac signs, planets and eclipses.",
+            "evidence": "The Louvre; Aubourg (1995)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not festivals: the stars.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Temples did keep festival calendars.",
+            "truth": "The sky: the zodiac signs, planets and eclipses.",
+            "evidence": "The Louvre; Aubourg (1995)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The twelve signs of the zodiac, the five planets known then, and two eclipses.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the zodiac signs come from?",
+          "choices": [
+            {
+              "label": "From abroad, mixed with Egyptian stars",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Invented at Dendera",
+              "next": "b3b"
+            },
+            {
+              "label": "From China",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The twelve signs came from Babylon and the Greek world. Around them run 36 decans, Egypt's own star groups.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not invented here: borrowed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This is the most famous zodiac from Egypt.",
+            "truth": "The signs came from abroad; the decans are Egyptian.",
+            "evidence": "Aubourg (1995); Priskin (2015)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not China: Babylon and the Greek world.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "China has a famous zodiac too.",
+            "truth": "The signs came from abroad; the decans are Egyptian.",
+            "evidence": "Aubourg (1995); Priskin (2015)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The label says June–August 50 BC. How can the date be so exact?",
+          "choices": [
+            {
+              "label": "From a date carved in hieroglyphs",
+              "next": "b4a"
+            },
+            {
+              "label": "From a laboratory test of the stone",
+              "next": "b4b"
+            },
+            {
+              "label": "From where the planets are shown",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The exact months come from the planets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian monuments often name a king's year.",
+            "truth": "The planets are shown where they stood in summer 50 BC.",
+            "evidence": "Aubourg (1995); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a lab test: the exact months come from the planets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scientists date many old things in the lab.",
+            "truth": "The planets are shown where they stood in summer 50 BC.",
+            "evidence": "Aubourg (1995); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Éric Aubourg matched the planets on the disc to the sky of June to August 50 BC, under Cleopatra. The Louvre gives his date.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What was it meant to show? Scholars…",
+          "choices": [
+            {
+              "label": "…agree it is a horoscope for Cleopatra",
+              "next": "b5a"
+            },
+            {
+              "label": "…disagree",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "…agree it is a star map for sailors",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Zodiacs today mean horoscopes.",
+            "truth": "Scholars disagree about its purpose.",
+            "evidence": "Priskin (2015); Aubourg (1995)."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Some see a snapshot of the sky around 50 BC; others a timeless catalogue of stars, or a story of Osiris, Isis and Horus.",
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No: it was hidden on a chapel ceiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Star maps help navigation.",
+            "truth": "Scholars disagree about its purpose.",
+            "evidence": "Priskin (2015); Aubourg (1995)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In January 1799, Napoleon's army reached Dendera. The artist Vivant Denon climbed to the roof chapel and drew the strange sky.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Why did it cause a sensation in Europe?",
+          "choices": [
+            {
+              "label": "People hoped it would date ancient Egypt",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "It was made of gold",
+              "next": "b6b"
+            },
+            {
+              "label": "It showed Napoleon's birth sign",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. If the sky could be dated, so could Egypt. Some feared it would prove Egypt older than the Bible allowed.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It is sandstone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian treasures are often gold.",
+            "truth": "People hoped it would date ancient Egypt.",
+            "evidence": "The Louvre; Linda Hall Library."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No: it is 1,800 years older than Napoleon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found by his expedition.",
+            "truth": "People hoped it would date ancient Egypt.",
+            "evidence": "The Louvre; Linda Hall Library."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How did it get to Paris?",
+          "choices": [
+            {
+              "label": "Napoleon shipped it home in 1799",
+              "next": "b7a"
+            },
+            {
+              "label": "Egypt lent it for an exhibition",
+              "next": "b7b"
+            },
+            {
+              "label": "Cut out and sold to the king",
+              "next": "b7c",
+              "correct": true
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not then: it stayed in place until the 1820s.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His expedition found it.",
+            "truth": "Cut out of the ceiling in the early 1820s, bought by King Louis XVIII in 1822.",
+            "evidence": "The Louvre record; Linda Hall Library."
+          },
+          "next": "q8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Not a loan: it was removed and sold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Museums often borrow works.",
+            "truth": "Cut out of the ceiling in the early 1820s, bought by King Louis XVIII in 1822.",
+            "evidence": "The Louvre record; Linda Hall Library."
+          },
+          "next": "q8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Yes. It was cut out of the ceiling in the early 1820s and bought by King Louis XVIII in 1822.",
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "What is on the chapel ceiling at Dendera today?",
+          "choices": [
+            {
+              "label": "An empty hole",
+              "next": "b8a"
+            },
+            {
+              "label": "A copy",
+              "next": "b8b",
+              "correct": true
+            },
+            {
+              "label": "The original, returned",
+              "next": "b8c"
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "Not empty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The original is in Paris.",
+            "truth": "A cast, a copy, fills the gap.",
+            "evidence": "Aubourg (1995); the Louvre's bibliography."
+          },
+          "next": "n3"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "Yes. A cast of the zodiac now fills its place in the temple.",
+          "next": "n3"
+        },
+        "b8c": {
+          "type": "branch",
+          "text": "No: the original is here in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some works have gone home.",
+            "truth": "A cast, a copy, fills the gap.",
+            "evidence": "Aubourg (1995); the Louvre's bibliography."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Lie back, if you could, and look up. Room 325, ground floor of the Sully wing."
+        }
+      },
+      "takeaway": "This sandstone slab was half the ceiling of a chapel of Osiris on the roof of Hathor's temple at Dendera, carved about 50 BC under Cleopatra: a map of the sky with the twelve zodiac signs from abroad, Egypt's own 36 decans, the planets and two eclipses; found by Napoleon's expedition, it caused a sensation in Paris, and scholars still debate what it was meant to show.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010028871",
+        "https://collections.louvre.fr/ark:/53355/cl010077401",
+        "https://www.louvre.fr/l-egypte-augmentee-au-musee-du-louvre",
+        "https://www.ifao.egnet.net/bifao/95/1/",
+        "http://www.enim-egyptologie.fr/index.php?page=enim-8&n=9",
+        "https://www.lindahall.org/experience/digital-exhibitions/napoleon-and-the-scientific-expedition-to-egypt/14-the-zodiac-of-dendera/",
+        "http://hdl.handle.net/2451/75508"
+      ]
+    }
+  ]
+}
