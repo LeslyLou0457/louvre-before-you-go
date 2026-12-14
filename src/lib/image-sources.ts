@@ -164,4 +164,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Gabrielle_d%27Estr%C3%A9es_et_une_de_ses_s%C5%93urs_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1937_1.jpg",
   "arcadian-shepherds-et-in-arcadia-ego":
     "https://commons.wikimedia.org/wiki/File:Les_Bergers_d%27Arcadie_-_Nicolas_Poussin_-_Mus%C3%A9e_du_Louvre_Peintures_INV_7300_%3B_MR_2339.jpg",
+  "pieta-of-villeneuve-les-avignon":
+    "https://commons.wikimedia.org/wiki/File:F0082_Louvre_Pieta%CC%80_de_Villeneuve-le%CC%80s-Avignon_RF_1569_rwk.jpg",
 };
