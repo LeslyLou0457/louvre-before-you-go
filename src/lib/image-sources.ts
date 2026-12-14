@@ -176,4 +176,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg",
   "sugers-eagle":
     "https://commons.wikimedia.org/wiki/File:Aigle_de_Suger_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MR_422.jpg",
+  "eleanor-of-aquitaines-vase":
+    "https://commons.wikimedia.org/wiki/File:Vase_d%27Ali%C3%A9nor_-_Mus%C3%A9e_du_Louvre_Objets_d%27Art_MR_340.jpg",
 };
