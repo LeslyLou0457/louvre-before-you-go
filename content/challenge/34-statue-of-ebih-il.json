@@ -1,0 +1,159 @@
+{
+  "artworkId": "statue-of-ebih-il",
+  "zoomImage": {
+    "file": "Ebih-ii en priere.jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File%3AEbih-ii_en_priere.jpg",
+    "width": 1920,
+    "height": 2724,
+    "licence": "CC BY-SA 4.0 (attribution and share-alike)",
+    "credit": "Photo: Applejuice, via Wikimedia Commons · CC BY-SA 4.0",
+    "overview": "/images/challenge/statue-of-ebih-il/overview.jpg"
+  },
+  "lessons": [
+    {
+      "id": "statue-of-ebih-il-challenge",
+      "kind": "challenge",
+      "order": 1,
+      "title": "Close-up: the worshipper",
+      "narrator": "guide",
+      "unlock": "all-base-levels",
+      "roundSize": 1,
+      "pool": [
+        "c4"
+      ],
+      "held": [],
+      "nodes": {
+        "c4": {
+          "type": "story",
+          "zoom": {
+            "x": 0.38,
+            "y": 0.09,
+            "w": 0.26,
+            "h": 0.1,
+            "label": "His brows and eyes",
+            "image": "/images/challenge/statue-of-ebih-il/c4.jpg"
+          },
+          "text": "Level one: his eyes are inlaid. Now look just above them.",
+          "next": "c4q"
+        },
+        "c4q": {
+          "type": "question",
+          "zoom": {
+            "x": 0.38,
+            "y": 0.09,
+            "w": 0.26,
+            "h": 0.1,
+            "label": "His brows and eyes",
+            "image": "/images/challenge/statue-of-ebih-il/c4.jpg"
+          },
+          "text": "What once filled the groove of his eyebrows?",
+          "choices": [
+            {
+              "label": "Gold leaf",
+              "role": "near-miss",
+              "next": "c4a"
+            },
+            {
+              "label": "Black bitumen",
+              "role": "right",
+              "next": "c4b",
+              "correct": true
+            },
+            {
+              "label": "Painted lines",
+              "role": "near-miss",
+              "next": "c4c"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Musée du Louvre, collection record AO 17551 A",
+              "url": "https://collections.louvre.fr/en/ark:/53355/cl010120528"
+            },
+            {
+              "title": "André Parrot, 'Les fouilles de Mari. Première campagne', Syria 16 (1935)",
+              "url": "https://www.persee.fr/doc/syria_0039-7946_1935_num_16_1_8338"
+            }
+          ]
+        },
+        "c4a": {
+          "type": "branch",
+          "text": "Not gold: something dark.",
+          "next": "c4m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious statues often had gold.",
+            "truth": "The joined brows were inlaid with bitumen.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          }
+        },
+        "c4b": {
+          "type": "branch",
+          "text": "Yes. The joined brows were inlaid with bitumen, a black natural tar.",
+          "next": "c4m"
+        },
+        "c4c": {
+          "type": "branch",
+          "text": "Not paint: an inlay.",
+          "next": "c4m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Faces were often painted.",
+            "truth": "The joined brows were inlaid with bitumen.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          }
+        },
+        "c4m": {
+          "type": "story",
+          "text": "Dark brows above blue eyes."
+        }
+      }
+    }
+  ],
+  "review": {
+    "c4q": {
+      "extends": {
+        "nodes": [
+          "n3",
+          "q4"
+        ],
+        "concept": "From \"the eyes are inlaid with shell and lapis\" (level) to the brows above them, inlaid with another material"
+      },
+      "framing": "what-is-there",
+      "what_you_learn": "The joined eyebrows were inlaid with black bitumen.",
+      "regionSources": [
+        {
+          "title": "Musée du Louvre, collection record AO 17551 A",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010120528",
+          "quote": "les yeux sont traités en incrustations comme devaient l'être les sourcils et la barbe",
+          "supports": "The record: the eyes are inlaid, as the brows and beard were meant to be; bitumen is among the materials.",
+          "readVia": "Saved record in the research folder (research/works/statue-of-ebih-il/sources/louvre-AO17551A.json) and the bundle ledger's copied passage from Parrot 1935, re-read 14 Dec 2026"
+        },
+        {
+          "title": "André Parrot, 'Les fouilles de Mari. Première campagne', Syria 16 (1935)",
+          "url": "https://www.persee.fr/doc/syria_0039-7946_1935_num_16_1_8338",
+          "quote": "Les sourcils réunis à la base et incrustés de bitume",
+          "supports": "Parrot: the brows, joined at the base, are inlaid with bitumen.",
+          "readVia": "Saved record in the research folder (research/works/statue-of-ebih-il/sources/louvre-AO17551A.json) and the bundle ledger's copied passage from Parrot 1935, re-read 14 Dec 2026"
+        }
+      ],
+      "choiceSources": {
+        "c4a": [
+          {
+            "title": "Musée du Louvre, collection record AO 17551 A",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120528",
+            "quote": "les yeux sont traités en incrustations comme devaient l'être les sourcils et la barbe"
+          }
+        ],
+        "c4c": [
+          {
+            "title": "Musée du Louvre, collection record AO 17551 A",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120528",
+            "quote": "les yeux sont traités en incrustations comme devaient l'être les sourcils et la barbe"
+          }
+        ]
+      },
+      "confidence": "High"
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "statue-of-ebih-il",
+    "title": "Statue of Ebih-Il",
+    "artist": "Mari, Early Dynastic IIIB",
+    "year": "about 2400 BC",
+    "image": "/images/statue-of-ebih-il.jpg",
+    "imageCredit": "Photo: Applejuice, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Alabaster, shell, lapis lazuli and bitumen",
+    "dimensions": "52.5 × 20.6 × 30 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010120528"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "statue-of-ebih-il-1",
+      "order": 1,
+      "title": "Hands at prayer",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small white statue, about half a metre high. A seated man with a shaved head and a long beard. His eyes are a startling blue.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He has been staring at someone for a very long time. Not at you. Who?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is he doing with his hands?",
+          "choices": [
+            {
+              "label": "Praying, hands clasped at his chest",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Counting coins",
+              "next": "b1b"
+            },
+            {
+              "label": "Holding a cup",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Hands clasped at the chest: the humble pose of a worshipper before a god.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not money: prayer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was an official, perhaps in charge of goods.",
+            "truth": "His hands are clasped in prayer.",
+            "evidence": "The Louvre record; Parrot (1935); King (1910)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "His hands hold nothing: they are clasped.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many seated figures hold a cup.",
+            "truth": "His hands are clasped in prayer.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is he?",
+          "choices": [
+            {
+              "label": "A king of Mari",
+              "next": "b2a"
+            },
+            {
+              "label": "A god",
+              "next": "b2b"
+            },
+            {
+              "label": "Ebih-Il, an official of Mari",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a king: an official.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine statues were often of kings.",
+            "truth": "The inscription names Ebih-Il, an official.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a god: a worshipper.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sits, like a god on a throne.",
+            "truth": "He is a man at prayer: Ebih-Il, an official.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The inscription on the statue names him: Ebih-Il, an official of the city of Mari.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The writing on the statue ends with a name: \"to Ishtar he dedicated it\".",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the statue stand?",
+          "choices": [
+            {
+              "label": "On his tomb",
+              "next": "b3a"
+            },
+            {
+              "label": "In the goddess Ishtar's temple",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In his house, as a portrait",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a tomb: a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Statues of the dead often stand on tombs.",
+            "truth": "It was an offering set up in the temple of Ishtar.",
+            "evidence": "The Louvre; Parrot (1935)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. An offering to Ishtar, set up in her temple to stand before her. It was found there, at Mari, in 1934.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not at home: in the temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits often hang at home.",
+            "truth": "It was an offering set up in the temple of Ishtar.",
+            "evidence": "The Louvre; Parrot (1935)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Look closely at his eyes.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What are his eyes made of?",
+          "choices": [
+            {
+              "label": "Shell and lapis lazuli, set into the stone",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Blue paint",
+              "next": "b4b"
+            },
+            {
+              "label": "Blue glass",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. White shell for the eye, blue lapis lazuli for the iris, set into the alabaster.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not paint: stones and shell set into the statue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The blue is very bright.",
+            "truth": "The eyes are inlaid with shell and lapis lazuli.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not glass: lapis lazuli, a blue stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Glass can look like this.",
+            "truth": "The eyes are inlaid with shell and lapis lazuli.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What is his skirt carved to look like?",
+          "choices": [
+            {
+              "label": "Feathers",
+              "next": "b5a"
+            },
+            {
+              "label": "Folds of linen",
+              "next": "b5b"
+            },
+            {
+              "label": "Long tufts of wool",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not feathers: wool.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tufts hang in layers like plumage.",
+            "truth": "Long tufts of wool.",
+            "evidence": "The Louvre; Parrot (1935)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not smooth cloth: woolly tufts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient statues wear pleated linen.",
+            "truth": "Long tufts of wool.",
+            "evidence": "The Louvre; Parrot (1935)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Long, wavy tufts of wool. The Louvre calls it a kaunakes skirt; the excavator thought it might be a sheepskin.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What does he sit on?",
+          "choices": [
+            {
+              "label": "A throne of gold",
+              "next": "b6a"
+            },
+            {
+              "label": "A woven stool",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "A rock",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not a throne: a simple woven stool.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Important men sit on thrones.",
+            "truth": "A stool that looks woven, like basketwork.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "n4"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. A stool that looks woven, like basketwork or plaited rushes.",
+          "next": "n4"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a rock: a woven stool.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The seat is rounded and pale like the rest.",
+            "truth": "A stool that looks woven, like basketwork.",
+            "evidence": "The Louvre record; Parrot (1935)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "A worshipper still at prayer. Find him in Room 234, Floor 0 of the Richelieu wing."
+        }
+      },
+      "takeaway": "Ebih-Il, an official of the city of Mari, had this small alabaster statue of himself made and dedicated to the goddess Ishtar; with hands clasped in prayer and blue inlaid eyes, it stood in her temple as an offering, in a skirt of long wool tufts, on a woven stool.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010120528",
+        "https://www.persee.fr/doc/syria_0039-7946_1935_num_16_1_8338",
+        "https://www.gutenberg.org/ebooks/49345",
+        "https://www.gutenberg.org/ebooks/45229"
+      ]
+    }
+  ]
+}
