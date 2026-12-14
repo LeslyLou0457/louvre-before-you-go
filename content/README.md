@@ -79,3 +79,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Horse Restrained by a Groom (Marly Horse)): `65-horse-restrained-by-a-groom-marly-horse.json` (5 questions), built from `research/works/horse-restrained-by-a-groom-marly-horse/REVIEW.md` and `content-plans/horse-restrained-by-a-groom-marly-horse/QUESTIONS.md`.
 - 2026-12-14 (Lion with Serpent): `66-lion-with-serpent.json` (7 questions), built from `research/works/lion-with-serpent/REVIEW.md` and `content-plans/lion-with-serpent/QUESTIONS.md`.
 - 2026-12-14 (Diana): `67-diana.json` (5 questions), built from `research/works/diana/REVIEW.md` and `content-plans/diana/QUESTIONS.md`.
+- 2026-12-14 (Milo of Croton): `68-milo-of-croton.json` (6 questions), built from `research/works/milo-of-croton/REVIEW.md` and `content-plans/milo-of-croton/QUESTIONS.md`.
