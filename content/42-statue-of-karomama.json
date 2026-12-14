@@ -1,0 +1,380 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "statue-of-karomama",
+    "title": "Statue of Karomama",
+    "artist": "Egyptian, reigns of Osorkon II–Takelot II",
+    "year": "about 865–809 BC",
+    "image": "/images/statue-of-karomama.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Bronze inlaid with gold, silver and copper",
+    "dimensions": "H. 53 cm (64 cm with base)",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010007975"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "statue-of-karomama-1",
+      "order": 1,
+      "title": "The god's wife in gold",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A slim woman of dark metal, about half a metre tall. Look closer: tiny lines of gold and silver glint all over her.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She is small, but she served the great god of Thebes. Look at her dress first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Besides the inlay, where did gold once cover her?",
+          "choices": [
+            {
+              "label": "Only her wig",
+              "next": "b1a"
+            },
+            {
+              "label": "Her bare skin: arms, hands, feet",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nowhere: she was dark bronze",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not only the wig: her skin was gilded too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold often marks a crown or a wig.",
+            "truth": "Gold leaf covered her bare arms, hands and feet.",
+            "evidence": "Yoyotte (1972); Chassinat (1897)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Thin gold leaf once covered her arms, hands and feet, and clothed the folds of her dress.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She glittered: gold leaf covered her bare skin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks dark today.",
+            "truth": "Gold leaf covered her bare arms, hands and feet.",
+            "evidence": "Yoyotte (1972); Chassinat (1897)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was her job?",
+          "choices": [
+            {
+              "label": "Queen of all Egypt",
+              "next": "b2a"
+            },
+            {
+              "label": "A temple dancer",
+              "next": "b2b"
+            },
+            {
+              "label": "The \"God's Wife\" of Amun",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a queen: a priestess-ruler at Thebes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks royal, with a cobra on her brow.",
+            "truth": "The Divine Adorer of Amun.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a dancer: the god's own \"wife\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Temple music and dance were real.",
+            "truth": "The Divine Adorer of Amun.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She was the Divine Adorer, or God's Wife, of the god Amun at Thebes.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was she married to a king?",
+          "choices": [
+            {
+              "label": "First called a queen, now seen as unmarried",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, to Ramesses II",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes, to two kings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. For a century she was taken for a king's wife. Scholars now think she never married: her \"husband\" was the god.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No: she lived centuries later, and probably never married.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had many wives.",
+            "truth": "Now seen as unmarried, the god's consort.",
+            "evidence": "Yoyotte (1972); Maspero (1912)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Egyptian queens did marry twice.",
+            "truth": "Now seen as unmarried, the god's consort.",
+            "evidence": "Yoyotte (1972); Maspero (1912)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What covers her dress?",
+          "choices": [
+            {
+              "label": "Fish scales",
+              "next": "b4a"
+            },
+            {
+              "label": "Feathers and folded wings",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Woven reeds",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not scales: feathers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The rows look like scales.",
+            "truth": "Feathers, with wings wrapped around her body.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A feathered dress, with wings wrapped around her body.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not reeds: feathers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The fine lines look woven.",
+            "truth": "Feathers, with wings wrapped around her body.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who had the statue made?",
+          "choices": [
+            {
+              "label": "Her husband, the king",
+              "next": "b5a"
+            },
+            {
+              "label": "She made it herself",
+              "next": "b5b"
+            },
+            {
+              "label": "An official of her household",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a king: an official.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings gave statues to queens.",
+            "truth": "Iahentefnakht, an official of her household.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not her: an official.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is her statue.",
+            "truth": "Iahentefnakht, an official of her household.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Iahentefnakht, who ran her household, made it to keep her name alive in Amun's temple.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who brought her to France?",
+          "choices": [
+            {
+              "label": "Champollion",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon",
+              "next": "b6b"
+            },
+            {
+              "label": "Howard Carter",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Jean-François Champollion, the man who cracked hieroglyphs, brought her back from Egypt. She reached the Louvre in 1830.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not Napoleon: Champollion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon's expedition went to Egypt.",
+            "truth": "Champollion, in 1829–30.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not Carter: Champollion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous Egyptologist.",
+            "truth": "Champollion, in 1829–30.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How old is she?",
+          "choices": [
+            {
+              "label": "About 1,500 years",
+              "next": "b7a"
+            },
+            {
+              "label": "About 2,850 years",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "About 4,500 years",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine metalwork can look late.",
+            "truth": "About 2,850 years.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "n2"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. From the ninth century BC, at Thebes.",
+          "next": "n2"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not that old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian art often feels timeless.",
+            "truth": "About 2,850 years.",
+            "evidence": "The Louvre record; Yoyotte (1972)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Still glinting, after nearly three thousand years. Room 643, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "This bronze from Thebes, about 2,850 years old and once glittering with gold and silver inlay, shows Karomama, the Divine Adorer of Amun, wrapped in feathered wings; long taken for a queen, she is now seen as the god's unmarried consort; an official of her household made it to keep her name alive, and Champollion brought it to France.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010007975",
+        "https://www.persee.fr/doc/bsfe_0037-9379_1972_num_64_1_1529",
+        "https://www.persee.fr/doc/piot_1148-6023_1897_num_4_1_1146",
+        "https://archive.org/details/artinegypt00masp",
+        "https://www.gutenberg.org/ebooks/48649"
+      ]
+    }
+  ]
+}
