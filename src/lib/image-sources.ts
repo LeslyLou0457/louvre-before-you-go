@@ -82,4 +82,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Gudea%2C_prince_de_Lagash%2C_au_vase_jaillissant_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_22126.jpg",
   "law-code-of-hammurabi":
     "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk-black.jpg",
+  "great-sphinx-of-tanis":
+    "https://commons.wikimedia.org/wiki/File:Grand_sphinx_de_Tanis_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_23_%3B_A_23_%3B_Salt_3837.jpg",
 };
