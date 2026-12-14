@@ -154,4 +154,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Paolo_Uccello_%E2%80%94_The_Decisive_Attack_of_Micheletto_Attendolo_at_San_Romano.jpg",
   "virgin-of-chancellor-rolin":
     "https://commons.wikimedia.org/wiki/File:The_Virgin_with_Chancellor_Rolin_by_Jan_van_Eyck_%28Louvre%29.webp",
+  "lacemaker":
+    "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_lacemaker_%28c.1669-1671%29.jpg",
 };

@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "lacemaker",
+    "title": "The Lacemaker",
+    "artist": "Johannes Vermeer",
+    "year": "about 1669–1670",
+    "image": "/images/lacemaker.jpg",
+    "imageCredit": "Image: Musée du Louvre, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas mounted on panel",
+    "dimensions": "0.24 × 0.21 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010064918"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "lacemaker-1",
+      "order": 1,
+      "title": "Small enough to miss",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pale wall, a young woman leaning forward, eyes down, hands busy with fine threads. Nothing else seems to happen.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh. She's counting. Let's not make her lose her place."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was the model?",
+          "choices": [
+            {
+              "label": "No one knows",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Vermeer's wife",
+              "next": "b3b"
+            },
+            {
+              "label": "A famous lacemaker of Delft",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Nothing proves who she was, not even that she was Vermeer's wife.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Never proved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters often used their families.",
+            "truth": "No one knows who she was.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No name is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks skilled.",
+            "truth": "No one knows who she was.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the bottom left corner, a blue cushion. Something spills from it, soft and smudged.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look close. Then look closer. It won't get sharper."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What spills from the cushion at the left?",
+          "choices": [
+            {
+              "label": "Water",
+              "next": "b4a"
+            },
+            {
+              "label": "Red and white threads",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Flowers",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a liquid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like it's flowing.",
+            "truth": "Red and white threads, painted blurred.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Red and white threads spill out, painted soft and out of focus.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not petals.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The red could be petals.",
+            "truth": "Red and white threads, painted blurred.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The Louvre bought it in 1870. How famous was Vermeer then?",
+          "choices": [
+            {
+              "label": "Famous since his lifetime",
+              "next": "b5a"
+            },
+            {
+              "label": "Completely unknown",
+              "next": "b5b"
+            },
+            {
+              "label": "Just being rediscovered",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not continuously.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He's world-famous now.",
+            "truth": "Mostly forgotten, just being rediscovered.",
+            "evidence": "Essential Vermeer; Hale (1913)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "A few people knew him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had been out of fashion a long time.",
+            "truth": "Mostly forgotten, just being rediscovered.",
+            "evidence": "Essential Vermeer; Hale (1913)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. He was nearly forgotten for almost two centuries; a French critic rediscovered him in the 1860s.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What is the little book on the table?",
+          "choices": [
+            {
+              "label": "Probably a prayer book or Bible",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Her diary",
+              "next": "b6b"
+            },
+            {
+              "label": "An account book",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes, probably. Some suggest a lace-pattern book instead.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No evidence for that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small books can be personal.",
+            "truth": "Probably a prayer book or small Bible.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a ledger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's small and plain.",
+            "truth": "Probably a prayer book or small Bible.",
+            "evidence": "The Louvre record; Essential Vermeer."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A tiny picture, a nameless young woman, blurred threads and a prayer book, painted by a man the world nearly forgot.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "I dressed up as one of his girls. This one, I just watch."
+          }
+        }
+      },
+      "takeaway": "Vermeer's tiny Lacemaker shows an unknown young woman bent over her bobbin lace; the threads spilling from her sewing cushion are painted blurred; the little book is probably a prayer book or Bible; and when the Louvre bought it in 1870, Vermeer was only just being rediscovered.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010064918",
+        "https://www.essentialvermeer.com/catalogue/lacemaker.html",
+        "https://archive.org/details/janvermeerofdelf00hale",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
