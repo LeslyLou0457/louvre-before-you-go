@@ -193,30 +193,45 @@
           "text": "The label names Gregor Erhart. Where did he work?",
           "choices": [
             {
-              "label": "In Paris",
-              "next": "b5a"
+              "label": "In Florence, like Michelangelo",
+              "next": "b5c"
             },
             {
               "label": "In Augsburg, southern Germany",
               "next": "b5b",
               "correct": true
+            },
+            {
+              "label": "In Paris",
+              "next": "b5a"
             }
           ]
         },
-        "b5a": {
+        "b5c": {
           "type": "branch",
-          "text": "She came from Germany.",
+          "text": "Not Italy: Augsburg, in Germany.",
           "correction": {
-            "kind": "near-miss",
-            "tempting": "She is in Paris now.",
+            "kind": "myth",
+            "tempting": "The famous sculptors of those years are often Italian.",
             "truth": "Gregor Erhart worked in Augsburg, in southern Germany.",
-            "evidence": "The Louvre record; Lauterbach; Feulner (1926)."
+            "evidence": "The Louvre record; Feulner (1926)."
           },
           "next": "n3"
         },
         "b5b": {
           "type": "branch",
           "text": "Yes. Son of a sculptor of Ulm, Gregor Erhart worked in Augsburg, in southern Germany, from 1494.",
+          "next": "n3"
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Paris: he worked in Augsburg, in Germany. She came to Paris much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is in Paris now.",
+            "truth": "Gregor Erhart worked in Augsburg, in southern Germany.",
+            "evidence": "The Louvre record; Lauterbach; Feulner (1926)."
+          },
           "next": "n3"
         },
         "n3": {
