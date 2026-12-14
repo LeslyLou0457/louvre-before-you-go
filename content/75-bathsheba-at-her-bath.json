@@ -1,0 +1,303 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "bathsheba-at-her-bath",
+    "title": "Bathsheba at Her Bath",
+    "artist": "Rembrandt",
+    "year": "1654",
+    "image": "/images/bathsheba-at-her-bath.jpg",
+    "imageCredit": "Photo: Shonagon, 2024, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "1.42 × 1.42 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010060453"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "bathsheba-at-her-bath-1",
+      "order": 1,
+      "title": "A letter from the king",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Out of a deep brown darkness, a young woman sits on the edge of a bed, head bowed, something held in her hand. At her feet, an old woman kneels. She is Bathsheba, the wife of Uriah, from the Bible.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Life-size. Close enough to watch her think."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she hold?",
+          "choices": [
+            {
+              "label": "A mirror",
+              "next": "b2a"
+            },
+            {
+              "label": "A prayer book",
+              "next": "b2b"
+            },
+            {
+              "label": "A letter from King David",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a mirror.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bathing women often hold mirrors.",
+            "truth": "A letter from King David.",
+            "evidence": "The Louvre record; Michel (1894)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Biblical heroines often read.",
+            "truth": "A letter from King David.",
+            "evidence": "The Louvre record; Michel (1894)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She holds the king's letter. David himself is nowhere in the picture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is that letter in the Bible story?",
+          "choices": [
+            {
+              "label": "No: the Bible has messengers",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, word for word",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes, she writes back",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In the Bible, David sends messengers. The letter was added by painters of Rembrandt's time.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The Bible gives no letter to Bathsheba.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is so specific.",
+            "truth": "The Bible has messengers; painters added the letter.",
+            "evidence": "The Bible (2 Samuel 11); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She sends word later, but not in reply to a letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She does send David a message later.",
+            "truth": "The Bible has messengers; painters added the letter.",
+            "evidence": "The Bible (2 Samuel 11); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look down to the corner: the old woman in dark red is busy with something.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The news is up top. The chores go on below."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is the old woman doing?",
+          "choices": [
+            {
+              "label": "Reading the letter aloud",
+              "next": "b4a"
+            },
+            {
+              "label": "Tending her feet",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Washing the floor",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Her eyes are on the feet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone brought the letter.",
+            "truth": "Tending her feet.",
+            "evidence": "Michel (1894); the Louvre (Technè)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A servant dries and tends Bathsheba's feet, getting her ready.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the floor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She kneels with a cloth.",
+            "truth": "Tending her feet.",
+            "evidence": "Michel (1894); the Louvre (Technè)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who is often thought to have posed?",
+          "choices": [
+            {
+              "label": "Rembrandt's mother",
+              "next": "b5a"
+            },
+            {
+              "label": "A queen of the Netherlands",
+              "next": "b5b"
+            },
+            {
+              "label": "Hendrickje Stoffels",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not his mother.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "Hendrickje Stoffels, often thought to have posed.",
+            "evidence": "The Louvre record; Michel (1894)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No queen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She wears jewels.",
+            "truth": "Hendrickje Stoffels, often thought to have posed.",
+            "evidence": "The Louvre record; Michel (1894)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes, it's often thought so. Hendrickje Stoffels, whom Rembrandt painted several times. No document proves it.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did it come to the Louvre?",
+          "choices": [
+            {
+              "label": "In a doctor's gift in 1869",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon took it from Holland",
+              "next": "b6b"
+            },
+            {
+              "label": "Rembrandt sold it to a French king",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Dr Louis La Caze left it to the Louvre with his collection in 1869.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not a war prize.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "War brought many pictures to Paris.",
+            "truth": "Dr La Caze's bequest, 1869.",
+            "evidence": "The Louvre record; Baedeker (1913)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No royal sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Louvre was once a royal palace.",
+            "truth": "Dr La Caze's bequest, 1869.",
+            "evidence": "The Louvre record; Baedeker (1913)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A king's letter, a servant at her feet, a model whose name we can only guess, and a doctor's gift to Paris.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "David never shows up. You don't need him."
+          }
+        }
+      },
+      "takeaway": "Rembrandt painted Bathsheba, life-size, holding King David's letter while an old woman tends her feet; the Bible's story has messengers, not a letter; the model is often thought to be Hendrickje Stoffels; and the picture came to the Louvre with Dr La Caze's bequest in 1869.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010060453",
+        "https://journals.openedition.org/techne/19107",
+        "https://archive.org/details/rembrandthislife02michuoft",
+        "https://www.gutenberg.org/ebooks/10",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
