@@ -1,0 +1,241 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "pyxis-of-al-mughira",
+    "title": "Pyxis of al-Mughira",
+    "artist": "Al-Andalus, Madinat al-Zahra",
+    "year": "968 (AH 357)",
+    "image": "/images/pyxis-of-al-mughira.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen (Jastrow), 2005, via Wikimedia Commons · public domain",
+    "medium": "Carved elephant ivory",
+    "dimensions": "H. 18 cm, diam. 11.8 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010329109"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "pyxis-of-al-mughira-1",
+      "order": 1,
+      "title": "A prince's ivory box",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small round box of ivory, with a domed lid. Every bit of it is carved: leaves, animals, people.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It fits in your hands, yet it was made for a prince. His name is written on it."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the band of writing round the lid?",
+          "choices": [
+            {
+              "label": "A Bible verse in Latin",
+              "next": "b2a"
+            },
+            {
+              "label": "The carver's signature",
+              "next": "b2b"
+            },
+            {
+              "label": "An Arabic blessing for its owner",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Latin: Arabic.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many medieval treasures carry Latin text.",
+            "truth": "An Arabic blessing naming the owner.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the maker: the owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some makers signed their work.",
+            "truth": "An Arabic blessing naming the owner.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In angular Kufic letters: \"The blessing of God … for al-Mughira, son of the Commander of the Faithful\".",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was al-Mughira?",
+          "choices": [
+            {
+              "label": "A son of the caliph of Córdoba",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The carver's apprentice",
+              "next": "b3b"
+            },
+            {
+              "label": "A merchant from Baghdad",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A son of Abd al-Rahman III, caliph of Córdoba.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a craftsman: a prince.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name could be anyone's.",
+            "truth": "A son of the caliph of Córdoba.",
+            "evidence": "Riaño (1879); the Louvre."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a merchant: a prince of Córdoba.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name sounds like many.",
+            "truth": "A son of the caliph of Córdoba.",
+            "evidence": "Riaño (1879); the Louvre."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The label gives two dates, 968 and AH 357. Why two?",
+          "choices": [
+            {
+              "label": "A date and a museum number",
+              "next": "b4a"
+            },
+            {
+              "label": "Two calendars, Christian and Islamic",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Made in 357, found in 968",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a museum number: the same year in another calendar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Museums give their objects numbers.",
+            "truth": "Two calendars: AH 357 in the Islamic calendar is 968 in ours.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q6"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. AH counts years in the Islamic calendar, from the Hegira. Year 357 there is 968 in ours.",
+          "next": "q6"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "One year, counted in two calendars.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Two dates often mean made and found.",
+            "truth": "Two calendars: AH 357 in the Islamic calendar is 968 in ours.",
+            "evidence": "The Louvre record; Riaño (1879)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What is carved all over the box?",
+          "choices": [
+            {
+              "label": "Figures and animals",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Only Arabic writing",
+              "next": "b6b"
+            },
+            {
+              "label": "Only geometric stars",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Lobed medallions full of people, musicians and animals, set among leaves.",
+          "next": "n2"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "The writing is just one band; the rest is pictures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Islamic art is famous for writing.",
+            "truth": "Figures and animals.",
+            "evidence": "Riaño (1879); the Louvre."
+          },
+          "next": "n2"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not just patterns: living figures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Islamic art is famous for geometry.",
+            "truth": "Figures and animals.",
+            "evidence": "Riaño (1879); the Louvre."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The Louvre bought it in 1898. It is in Abu Dhabi until July 2027: you can open the box here."
+        }
+      },
+      "takeaway": "Carved from elephant ivory in Muslim Spain and dated 968, this round box with a domed lid is crowded with figures and animals; the Arabic band round its lid blesses its owner, al-Mughira, a son of the caliph of Córdoba.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010329109",
+        "https://www.persee.fr/doc/syria_0039-7946_1922_num_3_3_8844",
+        "https://journals.openedition.org/medievales/6206",
+        "https://www.gutenberg.org/ebooks/39602"
+      ]
+    }
+  ]
+}
