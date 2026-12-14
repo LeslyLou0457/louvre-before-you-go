@@ -1,0 +1,255 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "louis-xiv",
+    "title": "Louis XIV",
+    "artist": "Hyacinthe Rigaud",
+    "year": "1701",
+    "image": "/images/louis-xiv.jpg",
+    "imageCredit": "Reproduction via Wikimedia Commons (from gallerix.org) · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "2.77 × 1.94 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010066115"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "louis-xiv-1",
+      "order": 1,
+      "title": "The king in his robes",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A red velvet curtain swept back. A man in a vast blue robe sewn with gold lilies and lined with ermine stands with one leg forward, looking straight at us.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nearly three metres of king. Mind the robe."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who else did Rigaud paint at the same time?",
+          "choices": [
+            {
+              "label": "The Queen of England",
+              "next": "b2a"
+            },
+            {
+              "label": "The Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "The new King of Spain, Louis's grandson",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royals painted royals.",
+            "truth": "Louis's grandson, the new King of Spain.",
+            "evidence": "The Louvre record; Rigaud's account book; Baedeker (1913)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popes were often painted in grand robes.",
+            "truth": "Louis's grandson, the new King of Spain.",
+            "evidence": "The Louvre record; Rigaud's account book; Baedeker (1913)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Philip V, Louis's grandson, had just become King of Spain. Rigaud painted them both. A same-size copy of Louis's portrait went to Spain, and Louis kept this one.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "About how old was Louis XIV here?",
+          "choices": [
+            {
+              "label": "About 63",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "About 25",
+              "next": "b3b"
+            },
+            {
+              "label": "About 90",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Born in 1638, painted in 1701: about 63. His face is clearly older than in earlier portraits.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The legs look young.",
+            "truth": "About 63.",
+            "evidence": "The Louvre record; Roman (1919)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He died at 76.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He reigned for a very long time.",
+            "truth": "About 63.",
+            "evidence": "The Louvre record; Roman (1919)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A column, a throne, a carpet of gold and blue, a curtain of red velvet. Nothing in this room is plain.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Plain is for other painters."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many copies were made of this portrait?",
+          "choices": [
+            {
+              "label": "None: it was forbidden",
+              "next": "b4a"
+            },
+            {
+              "label": "Hundreds",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Exactly one",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Quite the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal images sound protected.",
+            "truth": "Hundreds of copies.",
+            "evidence": "Roman (1919); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was such a success that hundreds of copies and smaller versions were made.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Many more than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "One copy did go to Spain.",
+            "truth": "Hundreds of copies.",
+            "evidence": "Roman (1919); the Louvre record."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did Rigaud write on the painting?",
+          "choices": [
+            {
+              "label": "A prayer for the king",
+              "next": "b5a"
+            },
+            {
+              "label": "The price",
+              "next": "b5b"
+            },
+            {
+              "label": "His name and the date",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No prayer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings ruled \"by the grace of God\".",
+            "truth": "His name and the date, 1701.",
+            "evidence": "The Louvre record; Roman (1919)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Prices went in his account book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His account book records what he was paid.",
+            "truth": "His name and the date, 1701.",
+            "evidence": "The Louvre record; Roman (1919)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. \"Peint par Hyacinthe Rigaud, 1701\", and his name again, low down near the fur.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A king at 63 in his robes, painted beside his grandson's portrait, signed, dated and copied hundreds of times.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hundreds of copies of one king. Someone had to paint them all."
+          }
+        }
+      },
+      "takeaway": "Rigaud painted Louis XIV in 1701, aged about 63, in his royal robes; it was painted alongside the portrait of Louis's grandson, the new King of Spain, and a same-size copy went to Spain while Louis kept this one; Rigaud signed and dated it; and hundreds of copies followed.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010066115",
+        "https://archive.org/details/lelivrederaisond00rigauoft",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}
