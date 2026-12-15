@@ -190,4 +190,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Dais_de_Charles_VII_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_OA_12281.jpg",
   "jewel-coffer-of-louis-xiv":
     "https://commons.wikimedia.org/wiki/File:Coffre_des_pierreries_de_Louis_XIV_-_Mus%C3%A9e_du_Louvre_Objets_d%27arts_MS_159.jpg",
+  "boscoreale-treasure-skeleton-cup":
+    "https://archive.org/details/letresordeboscor00hero/page/n312/mode/2up",
 };

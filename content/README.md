@@ -103,3 +103,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Crown of Louis XV): `89-crown-of-louis-xv.json` (5 questions), built from `research/works/crown-of-louis-xv/REVIEW.md` and `content-plans/crown-of-louis-xv/QUESTIONS.md`.
 - 2026-12-14 (Canopy of Charles VII): `90-canopy-of-charles-vii.json` (4 questions), built from `research/works/canopy-of-charles-vii/REVIEW.md` and `content-plans/canopy-of-charles-vii/QUESTIONS.md`.
 - 2026-12-14 (Jewel Coffer of Louis XIV): `91-jewel-coffer-of-louis-xiv.json` (4 questions), built from `research/works/jewel-coffer-of-louis-xiv/REVIEW.md` and `content-plans/jewel-coffer-of-louis-xiv/QUESTIONS.md`.
+- 2026-12-14 (Boscoreale Treasure: Skeleton Cup): `92-boscoreale-treasure-skeleton-cup.json` (5 questions), built from `research/works/boscoreale-treasure-skeleton-cup/REVIEW.md` and `content-plans/boscoreale-treasure-skeleton-cup/QUESTIONS.md`.
