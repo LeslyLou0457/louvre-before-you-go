@@ -1,0 +1,380 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "barberini-ivory-the-emperor-triumphant",
+    "title": "Barberini Ivory (The Emperor Triumphant)",
+    "artist": "Constantinople",
+    "year": "525–550",
+    "image": "/images/barberini-ivory-the-emperor-triumphant.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Elephant ivory",
+    "dimensions": "34.2 × 26.8 × 2.8 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010114082"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "barberini-ivory-the-emperor-triumphant-1",
+      "order": 1,
+      "title": "An emperor in ivory",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A creamy panel of carved plaques. In the middle, a horse rears, and its rider holds a lance.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everything here bows to one man on a horse. Let's find out who he is."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label says emperor. Which one, most likely?",
+          "choices": [
+            {
+              "label": "Constantine the Great",
+              "next": "b1a"
+            },
+            {
+              "label": "Justinian",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Saint George",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "An old guess: most scholars now favour Justinian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Constantine was once proposed for this rider.",
+            "truth": "Most likely Justinian.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Most likely Justinian, though scholars have also suggested Anastasius or Constantine.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No dragon here: an emperor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is another famous rider in art.",
+            "truth": "An emperor, most likely Justinian.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is shown at the very top?",
+          "choices": [
+            {
+              "label": "The emperor's wife",
+              "next": "b2a"
+            },
+            {
+              "label": "The sun god",
+              "next": "b2b"
+            },
+            {
+              "label": "Christ",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the empress: Christ.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Empresses appear on such ivories.",
+            "truth": "Christ, young and beardless, held up by angels.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a sun god: Christ.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A sun is carved beside him.",
+            "truth": "Christ, young and beardless, held up by angels.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A young, beardless Christ in a medallion, held up by two winged figures. He blesses the emperor below.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the people along the bottom doing?",
+          "choices": [
+            {
+              "label": "Bringing tribute",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Fighting the emperor's army",
+              "next": "b3b"
+            },
+            {
+              "label": "Running a circus",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Defeated peoples from far away bring gifts: a lion, an elephant's tusk, even an elephant and a tiger.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not fighting: they come to submit.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They come from defeated lands.",
+            "truth": "They bring tribute.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a show: tribute.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are wild animals.",
+            "truth": "They bring tribute.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the soldier at the left hold out?",
+          "choices": [
+            {
+              "label": "A sword",
+              "next": "b4a"
+            },
+            {
+              "label": "A little statue of Victory",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A scroll of laws",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "His sword hangs at his waist: he offers a figure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a soldier.",
+            "truth": "A little winged Victory.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q6"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A small winged Victory holding a wreath: a gift for the winner.",
+          "next": "q6"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a scroll: a figure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Emperors often hold scrolls in art.",
+            "truth": "A little winged Victory.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What was it made as?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "A shield",
+              "next": "b6b"
+            },
+            {
+              "label": "A box lid",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. The museum calls it a leaf of an emperor's diptych, a folding pair of panels. Others think it was the cover of a book.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Too small and delicate for battle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows a victory.",
+            "truth": "A diptych leaf or a book cover: scholars disagree.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ivory was carved into many things.",
+            "truth": "A diptych leaf or a book cover: scholars disagree.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Why is it called the Barberini Ivory?",
+          "choices": [
+            {
+              "label": "After the man who carved it",
+              "next": "b7a"
+            },
+            {
+              "label": "After the Barberini family",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "After the place it was found",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "The carver is unknown.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many works are named after their makers.",
+            "truth": "After the Barberini family of Rome, who owned it.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. It belonged to the Barberini family in Rome for almost three centuries, until 1899.",
+          "next": "q8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a place: a family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many finds are named after sites.",
+            "truth": "After the Barberini family of Rome, who owned it.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "What was found on its back?",
+          "choices": [
+            {
+              "label": "A map of Constantinople",
+              "next": "b8a"
+            },
+            {
+              "label": "The carver's signature",
+              "next": "b8b"
+            },
+            {
+              "label": "A list of names",
+              "next": "b8c",
+              "correct": true
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "Not a map: names.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It may have been made there.",
+            "truth": "A list of names in ink from the seventh century.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "n2"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "No signature: a long list of names.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists sign their work.",
+            "truth": "A list of names in ink from the seventh century.",
+            "evidence": "The Louvre record; Dalton (1911)."
+          },
+          "next": "n2"
+        },
+        "b8c": {
+          "type": "branch",
+          "text": "Yes. Hundreds of names written in ink in the seventh century, including Frankish kings. By then it had travelled north to Frankish lands.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "One plaque is lost, and the ivory is now being restored before it moves to new rooms. Check where it is before your visit."
+        }
+      },
+      "takeaway": "Carved in elephant ivory about 1,500 years ago, five plaques (one now lost) show an emperor on horseback, probably Justinian, with Christ above and faraway peoples bringing tribute below; scholars still disagree whether it was a diptych leaf or a book cover; names written on its back in the seventh century show it travelled to Frankish lands, and it is named after the Barberini family of Rome.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010114082",
+        "https://www.louvre.fr/agenda/l-ivoire-barberini-restaurer-un-chef-d-oeuvre-des-collections",
+        "https://www.persee.fr/doc/piot_1148-6023_1900_num_7_1_1180",
+        "https://archive.org/details/bulletinsocinationaleantiqu1900",
+        "https://archive.org/details/byzantineartarch00dalt"
+      ]
+    }
+  ]
+}

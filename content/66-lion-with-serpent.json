@@ -1,0 +1,303 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "lion-with-serpent",
+    "title": "Lion with Serpent",
+    "artist": "Antoine-Louis Barye",
+    "year": "1832",
+    "image": "/images/lion-with-serpent.jpg",
+    "imageCredit": "Photo: Jean-Pol Grandmont, via Wikimedia Commons · CC BY 4.0",
+    "medium": "Bronze",
+    "dimensions": "H. 1.35 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091396"
+  },
+  "speakers": {
+    "barye": {
+      "name": "Antoine-Louis Barye",
+      "kind": "artist",
+      "avatar": "barye"
+    }
+  },
+  "lessons": [
+    {
+      "id": "lion-with-serpent-1",
+      "order": 1,
+      "title": "A real lion in the king's garden",
+      "start": "n1",
+      "narrator": "barye",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big dark bronze lion crouches low, nose almost to the ground, mane bristling. Under one front paw something twists.",
+          "voice": {
+            "speaker": "barye",
+            "kind": "imagined",
+            "text": "Down low, by the paw. That is where the fight is."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1833 the plaster model went on show at the Salon. How did people react?",
+          "choices": [
+            {
+              "label": "It caused a sensation",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Nobody noticed it",
+              "next": "b3b"
+            },
+            {
+              "label": "It was rejected",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It made an extraordinary stir, and the king's government ordered it in bronze.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Quite the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A lion is a simple subject.",
+            "truth": "It caused a sensation and was ordered in bronze.",
+            "evidence": "Alexandre (1900); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was shown, and ordered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "New styles were not always welcome.",
+            "truth": "It caused a sensation and was ordered in bronze.",
+            "evidence": "Alexandre (1900); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Then it had to be turned into metal.",
+          "voice": {
+            "speaker": "barye",
+            "kind": "imagined",
+            "text": "Clay and plaster first. Then a lot of hot metal."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How was the bronze made?",
+          "choices": [
+            {
+              "label": "Carved from a block of bronze",
+              "next": "b4a"
+            },
+            {
+              "label": "Cast by a founder and his two sons",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Barye cast it alone",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Bronze is cast, not carved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Stone statues are carved from blocks.",
+            "truth": "Cast by the lost-wax method, by Honoré Gonon and his two sons.",
+            "evidence": "The Louvre record; De Kay (1889); Alexandre (1900)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Honoré Gonon and his two sons cast it in 1835 by the lost-wax method, and signed the back.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A foundry family did the casting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His signature is on the front.",
+            "truth": "Cast by Honoré Gonon and his two sons.",
+            "evidence": "The Louvre record; De Kay (1889)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did it stand from 1836?",
+          "choices": [
+            {
+              "label": "In front of the Paris zoo",
+              "next": "b5a"
+            },
+            {
+              "label": "On a bridge over the Seine",
+              "next": "b5b"
+            },
+            {
+              "label": "In the Tuileries Garden",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a zoo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a wild animal.",
+            "truth": "In the Tuileries Garden.",
+            "evidence": "The Louvre record; De Kay (1889); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a bridge.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris bridges carry statues.",
+            "truth": "In the Tuileries Garden.",
+            "evidence": "The Louvre record; De Kay (1889); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. In the royal garden of the Tuileries, beside the Louvre, until it came inside in the early 1900s.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "One sculptor did not like it there. What did he sneer?",
+          "choices": [
+            {
+              "label": "\"Are the Tuileries becoming a menagerie?\"",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "\"Lions are too ugly for art\"",
+              "next": "b6b"
+            },
+            {
+              "label": "\"It should be in marble\"",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A rival sculptor, never named, asked whether the garden was turning into a zoo. Barye's lion stayed.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not quite: the complaint was about a royal garden full of beasts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some people find wild animals unfit for art.",
+            "truth": "\"Are the Tuileries becoming a menagerie?\"",
+            "evidence": "De Kay (1889); Alexandre (1900); Saunier (1925)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not his complaint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Garden statues were often marble.",
+            "truth": "\"Are the Tuileries becoming a menagerie?\"",
+            "evidence": "De Kay (1889); Alexandre (1900); Saunier (1925)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "What was new about Barye's lion?",
+          "choices": [
+            {
+              "label": "It was the first statue of a lion",
+              "next": "b7a"
+            },
+            {
+              "label": "It looked like a real, fierce animal",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "It was painted in natural colours",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Lions had been made for centuries: the Louvre has a bronze lion about 1,000 years old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It caused such a stir.",
+            "truth": "It looked like a real wild animal, not a tame ornament with its paw on a ball.",
+            "evidence": "Alexandre (1900); Saunier (1925)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Older garden lions rested a raised paw on a ball. Barye's lion crouches and fights like a real beast.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not painted: dark bronze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Realism might mean colour.",
+            "truth": "It looked like a real wild animal.",
+            "evidence": "Alexandre (1900); Saunier (1925)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A lion with a real snarl, born in plaster, cast in bronze, and once mocked as a menagerie.",
+          "voice": {
+            "speaker": "barye",
+            "kind": "imagined",
+            "text": "No ball under this paw. A snake, and a lion that means it."
+          }
+        }
+      },
+      "takeaway": "Antoine Louis Barye, the great animal sculptor, modelled a crouching lion pinning a snake under its paw in 1832; the plaster caused a stir at the Salon of 1833, the bronze was cast in 1835, and it stood in the Tuileries Garden from 1836, where a rival sneered that the garden was becoming a menagerie, until it came into the Louvre.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091396",
+        "https://archive.org/details/baryelifeworksof00deka_0",
+        "https://archive.org/details/albarye00alex_0",
+        "https://archive.org/details/barye00saun",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

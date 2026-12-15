@@ -1,0 +1,255 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "self-portrait-with-a-thistle",
+    "title": "Self-Portrait with a Thistle",
+    "artist": "Albrecht Dürer",
+    "year": "1493",
+    "image": "/images/self-portrait-with-a-thistle.jpg",
+    "imageCredit": "Photo: Shonagon, 2024, via Wikimedia Commons · Public Domain",
+    "medium": "Parchment mounted on canvas",
+    "dimensions": "0.565 × 0.445 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010065609"
+  },
+  "speakers": {
+    "durer": {
+      "name": "Albrecht Dürer",
+      "kind": "artist",
+      "avatar": "durer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "self-portrait-with-a-thistle-1",
+      "order": 1,
+      "title": "A young man with a flower",
+      "start": "n1",
+      "narrator": "durer",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with long golden hair looks at us sideways. He holds a small prickly blue flower.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "Twenty-two, best shirt on. Be kind to me."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the flower's German name mean?",
+          "choices": [
+            {
+              "label": "\"Devil's claw\"",
+              "next": "b2a"
+            },
+            {
+              "label": "\"Little sun\"",
+              "next": "b2b"
+            },
+            {
+              "label": "\"Men's faithfulness\"",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's prickly.",
+            "truth": "\"Men's faithfulness\".",
+            "evidence": "Thausing (1882); Conway (1889); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flowers often get cheerful names.",
+            "truth": "\"Men's faithfulness\".",
+            "evidence": "Thausing (1882); Conway (1889); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It's an eryngo, a thistle-like plant called \"Mannstreu\" in German: \"men's faithfulness\".",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why might he have painted it?",
+          "choices": [
+            {
+              "label": "Perhaps to help arrange his marriage",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "To sell at a market",
+              "next": "b3b"
+            },
+            {
+              "label": "As a gift for the Emperor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes, perhaps. Scholars have suggested it was meant for his engagement. In 1494 he married Agnes Frey.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Unlikely for a self-portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists did sell small pictures.",
+            "truth": "Perhaps for his engagement; no one knows for sure.",
+            "evidence": "The Louvre record; Thausing (1882); Conway (1889)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dürer later worked for an emperor.",
+            "truth": "Perhaps for his engagement; no one knows for sure.",
+            "evidence": "The Louvre record; Thausing (1882); Conway (1889)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Above his head, beside the date, two lines of old German are written in Gothic letters.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "Read it slowly. It rhymes in German."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What do the words say?",
+          "choices": [
+            {
+              "label": "\"Painted by the best painter in Germany\"",
+              "next": "b4a"
+            },
+            {
+              "label": "\"My affairs go as ordained above\"",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "\"Love conquers all\"",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a boast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters liked to sign proudly.",
+            "truth": "\"My affairs go as ordained above.\"",
+            "evidence": "The Louvre record; Thausing (1882)."
+          },
+          "next": "q6"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He puts his fate in heaven's hands.",
+          "next": "q6"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flower may be about love.",
+            "truth": "\"My affairs go as ordained above.\"",
+            "evidence": "The Louvre record; Thausing (1882)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Where did he paint it?",
+          "choices": [
+            {
+              "label": "No one knows: he was away from home",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "In his Nuremberg workshop",
+              "next": "b6b"
+            },
+            {
+              "label": "In the Louvre",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. He painted it while travelling, far from home in Nuremberg. Where exactly is unknown.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "He was away at the time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nuremberg was his home town.",
+            "truth": "Somewhere on his travels; exactly where is unknown.",
+            "evidence": "Thausing (1882); Conway (1889)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's in the Louvre now.",
+            "truth": "Somewhere on his travels; exactly where is unknown.",
+            "evidence": "Thausing (1882); Conway (1889)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A young man far from home, in his best clothes, holding a flower named for faithfulness, leaving his future to heaven. A year later he was married.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "I came home in 1494. The wedding came quickly."
+          }
+        }
+      },
+      "takeaway": "Dürer painted himself at 22, in 1493, while travelling far from home, dressed in his finest and holding an eryngo, whose German name means \"men's faithfulness\"; it may have been meant to help arrange his marriage to Agnes Frey in 1494; above him he wrote that his affairs go as ordained above; and he painted it on parchment.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010065609",
+        "https://archive.org/details/b24871539_0001",
+        "https://archive.org/details/literaryremainso00conw"
+      ]
+    }
+  ]
+}

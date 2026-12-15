@@ -1,0 +1,350 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "coronation-of-the-virgin",
+    "title": "The Coronation of the Virgin",
+    "artist": "Fra Angelico",
+    "year": "1425–1450",
+    "image": "/images/coronation-of-the-virgin.jpg",
+    "imageCredit": "Photo: Shonagon, 2024, via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on poplar panel",
+    "dimensions": "2.09 × 2.06 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010064473"
+  },
+  "speakers": {
+    "angelico": {
+      "name": "Fra Angelico",
+      "kind": "artist",
+      "avatar": "angelico"
+    }
+  },
+  "lessons": [
+    {
+      "id": "coronation-of-the-virgin-1",
+      "order": 1,
+      "title": "Painted by an angel's hand",
+      "start": "n1",
+      "narrator": "angelico",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Under a blue sky and a Gothic canopy, a crowd of saints and angels with trumpets and lutes surrounds a throne. At the centre, a man lifts a crown.",
+          "voice": {
+            "speaker": "angelico",
+            "kind": "imagined",
+            "text": "Count the haloes if you like. You will lose count."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The label calls him Fra Angelico. What was he?",
+          "choices": [
+            {
+              "label": "A court painter of the Medici",
+              "next": "b2a"
+            },
+            {
+              "label": "A nun",
+              "next": "b2b"
+            },
+            {
+              "label": "A friar",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a court painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici are the best-known name in Florence.",
+            "truth": "Fra Angelico, a Dominican friar.",
+            "evidence": "The Louvre record; Vasari; Douglas (1900)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A friar, not a nun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Religious women also painted.",
+            "truth": "Fra Angelico, a Dominican friar.",
+            "evidence": "The Louvre record; Vasari; Douglas (1900)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Fra Angelico, \"Brother\" Giovanni of Fiesole, a Dominican friar, painted it for his own order's church.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did it hang?",
+          "choices": [
+            {
+              "label": "In San Domenico at Fiesole",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In the Sistine Chapel",
+              "next": "b3b"
+            },
+            {
+              "label": "In the Medici Palace",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In the church of San Domenico at Fiesole, beside the door on the left as you went in.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not in Rome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a great religious picture.",
+            "truth": "San Domenico at Fiesole, near Florence.",
+            "evidence": "Vasari; Supino (1902); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a palace: a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Florence's palaces held great pictures.",
+            "truth": "San Domenico at Fiesole, near Florence.",
+            "evidence": "Vasari; Supino (1902); the Louvre record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "A century later, the painter and writer Giorgio Vasari stood in front of it.",
+          "voice": {
+            "speaker": "angelico",
+            "kind": "imagined",
+            "text": "Another painter came to look, a century after me. Listen to him."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did Vasari say about its colours?",
+          "choices": [
+            {
+              "label": "That they had faded badly",
+              "next": "b4a"
+            },
+            {
+              "label": "That a saint or an angel seemed to have painted them",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "That they were too bright for a church",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He praised them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings fade.",
+            "truth": "That they seemed painted by a saint or an angel.",
+            "evidence": "Vasari, in de Vere's translation."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes: \"the whole colouring of that work appears to be by the hand of a saint or an angel like themselves\". That, he said, is why the friar was called \"Angelico\".",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No complaint at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The blues and golds are very strong.",
+            "truth": "That they seemed painted by a saint or an angel.",
+            "evidence": "Vasari, in de Vere's translation."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What is painted in the strip of small scenes along the bottom?",
+          "choices": [
+            {
+              "label": "The life of Fra Angelico",
+              "next": "b5a"
+            },
+            {
+              "label": "The months of the year",
+              "next": "b5b"
+            },
+            {
+              "label": "Stories of the Virgin and Saint Dominic",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not the painter's life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The friar is the hero of this level.",
+            "truth": "Stories of the Virgin and of Saint Dominic.",
+            "evidence": "The Louvre record; Vasari."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a calendar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small strips of scenes often show the months.",
+            "truth": "Stories of the Virgin and of Saint Dominic.",
+            "evidence": "The Louvre record; Vasari."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The predella tells stories of the Virgin and of Saint Dominic.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did it come to Paris?",
+          "choices": [
+            {
+              "label": "It was taken by the French in 1812",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "The friars sold it",
+              "next": "b6b"
+            },
+            {
+              "label": "A French king bought it",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. During the French occupation of Italy it was taken from Fiesole, with its predella, and brought to the Louvre in 1812.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not a sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Selling is the usual way pictures change hands.",
+            "truth": "It was taken by the French in 1812.",
+            "evidence": "The Louvre record; Supino (1902)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No king bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Louvre was once a royal palace.",
+            "truth": "It was taken by the French in 1812.",
+            "evidence": "The Louvre record; Supino (1902)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "The label gives 1425–1450. Why such a wide range?",
+          "choices": [
+            {
+              "label": "It took him 25 years to paint",
+              "next": "b7a"
+            },
+            {
+              "label": "Scholars disagree on the date",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "The date was rubbed off the frame",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "No: the range is a debate, not a working time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a big, crowded altarpiece.",
+            "truth": "Scholars disagree: about 1425, or the 1430s.",
+            "evidence": "Douglas (1900); the Louvre record."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Some date it to about 1425, others to the 1430s; the Louvre gives 1425–1450.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a lost date: scholars simply disagree.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old frames sometimes carry dates.",
+            "truth": "Scholars disagree: about 1425, or the 1430s.",
+            "evidence": "Douglas (1900); the Louvre record."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A friar's heaven, praised by Vasari, carried off in 1812, and still argued over.",
+          "voice": {
+            "speaker": "angelico",
+            "kind": "imagined",
+            "text": "Angels with trumpets, saints in rows. And they named me after the angels."
+          }
+        }
+      },
+      "takeaway": "The Dominican friar Fra Angelico painted Christ crowning the Virgin among angels and saints for his church of San Domenico at Fiesole; Vasari said its colouring seemed done by a saint or an angel, which is why he was called \"Angelico\"; the French took it to Paris in 1812, and scholars still debate its date.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010064473",
+        "https://pop.culture.gouv.fr/notice/joconde/000PE024634",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://archive.org/details/fraangelico00supi",
+        "https://archive.org/details/FraAngelico",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "virgin-of-chancellor-rolin",
+    "title": "The Virgin of Chancellor Rolin",
+    "artist": "Jan van Eyck",
+    "year": "about 1430–1435",
+    "image": "/images/virgin-of-chancellor-rolin.jpg",
+    "imageCredit": "Image: Musée du Louvre, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on oak panel",
+    "dimensions": "0.66 × 0.62 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010061856"
+  },
+  "speakers": {
+    "vaneyck": {
+      "name": "Jan van Eyck",
+      "kind": "artist",
+      "avatar": "vaneyck"
+    }
+  },
+  "lessons": [
+    {
+      "id": "virgin-of-chancellor-rolin-1",
+      "order": 1,
+      "title": "A city no one can find",
+      "start": "n1",
+      "narrator": "vaneyck",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small panel, about the size of an open newspaper. A man in a fur-trimmed robe kneels at a desk with an open book. Facing him, a woman in a red cloak holds a child.",
+          "voice": {
+            "speaker": "vaneyck",
+            "kind": "imagined",
+            "text": "Bring your eyes close. The tiny things are the best part."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Rolin was a chancellor. Whose chancellor?",
+          "choices": [
+            {
+              "label": "The Pope's",
+              "next": "b1a"
+            },
+            {
+              "label": "The Duke of Burgundy's",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The King of France's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Pope's: the Duke of Burgundy's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He kneels in prayer like a churchman.",
+            "truth": "Chancellor of Philip the Good, Duke of Burgundy.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Nicolas Rolin was chancellor to Philip the Good, Duke of Burgundy.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the king's: the Duke of Burgundy's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Burgundy is part of France today.",
+            "truth": "Chancellor of Philip the Good, Duke of Burgundy.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What hovers over the Virgin's head?",
+          "choices": [
+            {
+              "label": "A dove",
+              "next": "b2a"
+            },
+            {
+              "label": "A halo of gold rays",
+              "next": "b2b"
+            },
+            {
+              "label": "An angel with a crown",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No dove.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Doves often fly above the Virgin.",
+            "truth": "An angel holding a crown.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No halo of rays.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Holy figures often have haloes.",
+            "truth": "An angel holding a crown.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. An angel with rainbow-coloured wings holds a jewelled gold crown over her head.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the Child hold?",
+          "choices": [
+            {
+              "label": "A glass orb with a cross",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "An apple",
+              "next": "b3b"
+            },
+            {
+              "label": "A book",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A crystal orb topped with a jewelled cross. With his other hand he blesses Rolin.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not an apple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Child often holds an apple.",
+            "truth": "A crystal orb with a cross.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The book is Rolin's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There's an open book in the picture.",
+            "truth": "A crystal orb with a cross.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was it made to hang?",
+          "choices": [
+            {
+              "label": "In the Duke's palace at Dijon",
+              "next": "b4a"
+            },
+            {
+              "label": "In a church at Autun, Rolin's home town",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In Bruges Cathedral",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rolin served the Duke of Burgundy.",
+            "truth": "Notre-Dame in Autun, Rolin's home town.",
+            "evidence": "The Louvre record; Weale (1908); Gelfand."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The collegiate church of Notre-Dame-du-Châtel at Autun, in Burgundy, where Rolin was born.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Bruges.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bruges is the city most linked with Flemish painting.",
+            "truth": "Notre-Dame in Autun, Rolin's home town.",
+            "evidence": "The Louvre record; Weale (1908); Gelfand."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Behind the arches: a garden, a terrace, a river with a bridge, a town full of tiny people, then hills and snowy mountains.",
+          "voice": {
+            "speaker": "vaneyck",
+            "kind": "imagined",
+            "text": "Count the people on the bridge, if you have an afternoon."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which city is that in the background?",
+          "choices": [
+            {
+              "label": "Bruges",
+              "next": "b5a"
+            },
+            {
+              "label": "Maastricht",
+              "next": "b5b"
+            },
+            {
+              "label": "No real city has been found",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "An old guess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A writer of 1778 thought it was Bruges.",
+            "truth": "No one has matched it to a real city.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Another old guess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A writer of 1866 thought it was Maastricht.",
+            "truth": "No one has matched it to a real city.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It looks real, but it has never been identified with an actual town.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What runs along the hem of the Virgin's red cloak?",
+          "choices": [
+            {
+              "label": "Words embroidered in gold",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "The painter's signature",
+              "next": "b6b"
+            },
+            {
+              "label": "Rolin's coat of arms",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. A text in gold thread, from a prayer service in honour of the Virgin.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not a signature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes signed along an edge.",
+            "truth": "A prayer text embroidered in gold.",
+            "evidence": "Weale (1908); Rabier (2023)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "No arms on the hem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Donors liked to show their arms.",
+            "truth": "A prayer text embroidered in gold.",
+            "evidence": "Weale (1908); Rabier (2023)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "The label says about 1430–1435. Do all scholars agree?",
+          "choices": [
+            {
+              "label": "Yes: the frame records the year",
+              "next": "b7a"
+            },
+            {
+              "label": "No: guesses run from about 1422 to 1437",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "Yes: a receipt for it survives",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not so: scholars still argue over the date.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old frames sometimes carry dates.",
+            "truth": "Scholars disagree: from the 1420s to the late 1430s.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Guesses run from about 1422 to about 1437; the Louvre says about 1430–1435.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not so: scholars still argue over the date.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rolin was a rich patron with records.",
+            "truth": "Scholars disagree: from the 1420s to the late 1430s.",
+            "evidence": "The Louvre record; Weale (1908)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A chancellor at prayer, a crown held by an angel, a gold-stitched hem, and a city that exists only in paint.",
+          "voice": {
+            "speaker": "vaneyck",
+            "kind": "imagined",
+            "text": "People still search maps for my city. Let them look."
+          }
+        }
+      },
+      "takeaway": "Jan van Eyck painted Nicolas Rolin, chancellor of the Duke of Burgundy, kneeling before the Virgin and Child as an angel crowns her; it was made for a church in Rolin's home town of Autun; the city behind them has never been identified; and scholars still debate the date.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010061856",
+        "https://archive.org/details/hubertjohnvaneyc00wealuoft",
+        "https://jhna.org/articles/piety-nobility-and-posterity-wealth-ruin-nicolas-rolins-reputation/",
+        "https://journals.openedition.org/questes/6614",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "pieta-of-villeneuve-les-avignon",
+    "title": "Pietà of Villeneuve-lès-Avignon",
+    "artist": "Attributed to Enguerrand Quarton",
+    "year": "1450–1475",
+    "image": "/images/pieta-of-villeneuve-les-avignon.jpg",
+    "imageCredit": "Photo: Mbzt, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gold ground on walnut panel",
+    "dimensions": "1.63 × 2.185 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010063345"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "pieta-of-villeneuve-les-avignon-1",
+      "order": 1,
+      "title": "Is there any sorrow like mine?",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The top half is solid gold. Below, against a dark ground, an old woman bows over a dead man lying across her knees.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No sky, no clouds. Just gold, and grief."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the words cut into the gold say?",
+          "choices": [
+            {
+              "label": "The painter's name and the date",
+              "next": "b2a"
+            },
+            {
+              "label": "A prayer for the king",
+              "next": "b2b"
+            },
+            {
+              "label": "\"Is there any sorrow like my sorrow?\"",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a signature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes signed in gold.",
+            "truth": "A Bible line: \"Is there any sorrow like my sorrow?\"",
+            "evidence": "The 1904 catalogue; Lieutaghi; the Bible."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No king is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old altarpieces sometimes honour rulers.",
+            "truth": "A Bible line: \"Is there any sorrow like my sorrow?\"",
+            "evidence": "The 1904 catalogue; Lieutaghi; the Bible."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A line from the Book of Lamentations: \"All ye that pass by, behold, and see if there be any sorrow like unto my sorrow.\"",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the man in white kneeling at the left?",
+          "choices": [
+            {
+              "label": "The man who paid for it, a churchman",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Saint Peter",
+              "next": "b3b"
+            },
+            {
+              "label": "The painter",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The donor, a churchman in a white surplice, praying. His name is unknown.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No halo, no keys.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Peter is often near Christ.",
+            "truth": "The donor, a churchman, name unknown.",
+            "evidence": "The 1904 catalogue; Lieutaghi."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He's the donor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes put themselves in.",
+            "truth": "The donor, a churchman, name unknown.",
+            "evidence": "The 1904 catalogue; Lieutaghi."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "For centuries no one wrote down who painted it; today it is attributed to Enguerrand Quarton. In 1904 it was shown in Paris at a great exhibition of early French painting.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A name came late. Then Paris came to look."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "The label gives 1450–1475. Do scholars agree on the date?",
+          "choices": [
+            {
+              "label": "No: guesses run from about 1425 to 1470",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Yes: it is dated on the gold",
+              "next": "b6b"
+            },
+            {
+              "label": "Yes: a contract gives the year",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Guesses run from about 1425 to about 1470; many say about 1455.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not so: the gold carries a Bible verse, not a date.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Words are cut into the gold.",
+            "truth": "Scholars disagree: somewhere in the 1400s.",
+            "evidence": "The Louvre record; Lieutaghi; the 1904 catalogue."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not so: scholars still argue over the date.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some paintings of this time have contracts.",
+            "truth": "Scholars disagree: somewhere in the 1400s.",
+            "evidence": "The Louvre record; Lieutaghi; the 1904 catalogue."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "How did it come to the Louvre?",
+          "choices": [
+            {
+              "label": "Napoleon's armies brought it",
+              "next": "b7a"
+            },
+            {
+              "label": "A gift from the Friends of the Louvre, 1905",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "The painter left it to the king",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "It came a century later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "War brought many pictures to Paris.",
+            "truth": "The Friends of the Louvre gave it in 1905.",
+            "evidence": "The Louvre record; Lieutaghi."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. In 1905, the year after the exhibition, the Friends of the Louvre gave it to the museum.",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings collected paintings.",
+            "truth": "The Friends of the Louvre gave it in 1905.",
+            "evidence": "The Louvre record; Lieutaghi."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Gold, grief, a Bible line asking every passer-by to stop, a praying churchman, and a painter we now think we can name.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The gold says: stop and look. So we did."
+          }
+        }
+      },
+      "takeaway": "On a field of gold, the Virgin holds her dead son, with John, Mary Magdalene and a praying churchman; a line from Lamentations runs round the gold; the painting comes from Villeneuve-lès-Avignon and is now attributed to Enguerrand Quarton; scholars disagree on its date; and it joined the Louvre in 1905.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010063345",
+        "https://journals.openedition.org/imagesrevues/14845",
+        "https://archive.org/details/expositiondes00bouc",
+        "https://www.gutenberg.org/ebooks/10",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

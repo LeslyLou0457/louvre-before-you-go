@@ -1,0 +1,257 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "saint-mary-magdalene",
+    "title": "Saint Mary Magdalene",
+    "artist": "Gregor Erhart",
+    "year": "about 1515–1520",
+    "image": "/images/saint-mary-magdalene.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Limewood with original polychromy",
+    "dimensions": "H. 1.77 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010093565"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "saint-mary-magdalene-1",
+      "order": 1,
+      "title": "Dressed in her own hair",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A life-size woman carved in wood stands with her hands pressed together.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Pink cheeks, lowered eyes, hands pressed together. Now look at what she wears."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What covers her?",
+          "choices": [
+            {
+              "label": "A thin painted dress",
+              "next": "b2a"
+            },
+            {
+              "label": "A cloak that has broken off",
+              "next": "b2b"
+            },
+            {
+              "label": "Only her long hair",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No dress at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paint on wood can imitate fabric.",
+            "truth": "Only her long hair.",
+            "evidence": "The Louvre's photographs; the Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Nothing has broken off there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old statues often lose pieces.",
+            "truth": "Only her long hair.",
+            "evidence": "The Louvre's photographs; the Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Waves of gilded hair fall over her sides and down her back, past her knees.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the legend she spent thirty years in the wilderness. What happened daily?",
+          "choices": [
+            {
+              "label": "Angels lifted her into the air",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Birds brought her bread",
+              "next": "b3b"
+            },
+            {
+              "label": "She walked to the nearest town",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In *The Golden Legend*, angels lifted her up at every hour of prayer, and she heard the songs of heaven.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not birds: angels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Other hermit stories have ravens bringing bread.",
+            "truth": "Angels lifted her into the air.",
+            "evidence": "*The Golden Legend*, the medieval book of saints' lives."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She saw no one for thirty years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hermits needed food from somewhere.",
+            "truth": "Angels lifted her into the air, and that fed her.",
+            "evidence": "*The Golden Legend*, the medieval book of saints' lives."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "People have given her a nickname.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not a saint's name this time. Something a visitor might whisper."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is her nickname?",
+          "choices": [
+            {
+              "label": "\"The Golden Saint\"",
+              "next": "b4a"
+            },
+            {
+              "label": "\"La Belle Allemande\"",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "\"The Sleeping Beauty\"",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not that one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her hair is gilded.",
+            "truth": "\"La Belle Allemande\".",
+            "evidence": "The Louvre record; Lauterbach."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. \"The Beautiful German Woman\": the Louvre once used it as her title.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Her eyes are lowered, not closed in sleep.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her eyelids are heavy.",
+            "truth": "\"La Belle Allemande\".",
+            "evidence": "The Louvre record; Lauterbach."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The label names Gregor Erhart. Where did he work?",
+          "choices": [
+            {
+              "label": "In Florence, like Michelangelo",
+              "next": "b5c"
+            },
+            {
+              "label": "In Augsburg, southern Germany",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "In Paris",
+              "next": "b5a"
+            }
+          ]
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not Italy: Augsburg, in Germany.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The famous sculptors of those years are often Italian.",
+            "truth": "Gregor Erhart worked in Augsburg, in southern Germany.",
+            "evidence": "The Louvre record; Feulner (1926)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Son of a sculptor of Ulm, Gregor Erhart worked in Augsburg, in southern Germany, from 1494.",
+          "next": "n3"
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Paris: he worked in Augsburg, in Germany. She came to Paris much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is in Paris now.",
+            "truth": "Gregor Erhart worked in Augsburg, in southern Germany.",
+            "evidence": "The Louvre record; Lauterbach; Feulner (1926)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A saint in her own hair, carved in Augsburg about five hundred years ago.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Thirty years in the wilderness, lifted by angels every day. Here she stands, still waiting for them."
+          }
+        }
+      },
+      "takeaway": "Gregor Erhart, a sculptor of Augsburg, carved Mary Magdalene in painted wood, covered only by her long golden hair, as the legend of her thirty years in the wilderness tells it, when angels lifted her into the air every day; her beauty earned her the nickname \"La Belle Allemande\".",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010093565",
+        "https://www.historisches-lexikon-bayerns.de/Lexikon/Central_Art_Collecting_Point_(1945-1949)",
+        "https://archive.org/details/diedeutscheplast0000adol",
+        "https://archive.org/details/TheGoldenLegendVol4",
+        "https://www.wga.hu/html_m/e/erhart/gregor/marymagd.html"
+      ]
+    }
+  ]
+}

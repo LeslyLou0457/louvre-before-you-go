@@ -1,0 +1,258 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "maesta-virgin-and-child-in-majesty-with-six-angels",
+    "title": "Maestà (Virgin and Child in Majesty with Six Angels)",
+    "artist": "Cimabue",
+    "year": "1275–1300",
+    "image": "/images/maesta-virgin-and-child-in-majesty-with-six-angels.jpg",
+    "imageCredit": "Photo: Shonagon, 2025, via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on gold ground on poplar panel",
+    "dimensions": "4.27 × 2.80 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010064463"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "maesta-virgin-and-child-in-majesty-with-six-angels-1",
+      "order": 1,
+      "title": "The giant gold panel",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "More than twice a tall person's height, a gold panel with a pointed top. A wooden throne with steps rises in the middle; winged figures stand in tiers on either side.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand back. Further. This one is over four metres tall."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did it first hang?",
+          "choices": [
+            {
+              "label": "In San Francesco at Pisa",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In Florence Cathedral",
+              "next": "b3b"
+            },
+            {
+              "label": "In a palace in Rome",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was painted for the church of San Francesco at Pisa.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cimabue was a Florentine.",
+            "truth": "San Francesco at Pisa.",
+            "evidence": "The Louvre record; Crowe and Cavalcaselle (1864); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A church, not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome had great patrons.",
+            "truth": "San Francesco at Pisa.",
+            "evidence": "The Louvre record; Crowe and Cavalcaselle (1864); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look past the throne to the frame: a band of small round pictures runs all the way round.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Bring your patience. Someone counted them for us."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many little painted medallions are on the frame?",
+          "choices": [
+            {
+              "label": "Six",
+              "next": "b4a"
+            },
+            {
+              "label": "Twenty-six",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Twelve",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That's the number of angels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Six is in the title.",
+            "truth": "Twenty-six.",
+            "evidence": "The Louvre record; Crowe and Cavalcaselle (1864)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The original frame holds twenty-six small painted medallions.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Too few.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Twelve is a favourite number in church art.",
+            "truth": "Twenty-six.",
+            "evidence": "The Louvre record; Crowe and Cavalcaselle (1864)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What happened to the painting in the 1800s?",
+          "choices": [
+            {
+              "label": "It was cut into pieces",
+              "next": "b5a"
+            },
+            {
+              "label": "It was left untouched",
+              "next": "b5b"
+            },
+            {
+              "label": "It was heavily restored",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It stayed whole.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old panels often look like fragments.",
+            "truth": "It was heavily restored and regilded.",
+            "evidence": "Crowe and Cavalcaselle (1864); Baedeker (1913); the Louvre."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks very old.",
+            "truth": "It was heavily restored and regilded.",
+            "evidence": "Crowe and Cavalcaselle (1864); Baedeker (1913); the Louvre."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Restorers repainted the robes, regilded the gold ground and haloes, and redid heads in the medallions.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "A famous poet wrote that Cimabue lost his fame. To whom?",
+          "choices": [
+            {
+              "label": "Giotto",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Duccio",
+              "next": "b6b"
+            },
+            {
+              "label": "Fra Angelico",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Dante: \"In painting Cimabue thought that he / Should hold the field, now Giotto has the cry.\" Vasari says Giotto was his pupil.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not Duccio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous early Italian name.",
+            "truth": "Giotto.",
+            "evidence": "Dante, *Purgatorio* XI; Vasari."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Born far too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted gold-ground pictures too, as the Coronation shows.",
+            "truth": "Giotto.",
+            "evidence": "Dante, *Purgatorio* XI; Vasari."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A Florentine's gold Madonna from Pisa, restored many times, overtaken by his own pupil. Giotto's Saint Francis came from the same church in Pisa.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Master and pupil, both from one church in Pisa, both in Paris now."
+          }
+        }
+      },
+      "takeaway": "Cimabue, a Florentine painter of the late 1200s, painted this huge gold panel of the Virgin and Child enthroned among angels for San Francesco at Pisa; its frame holds twenty-six little painted medallions; it was heavily restored in the 1800s; and Dante wrote that Cimabue's pupil Giotto took his fame.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010064463",
+        "https://journals.openedition.org/techne/22858",
+        "https://archive.org/details/historyofpaint01crow",
+        "https://www.gutenberg.org/ebooks/1002",
+        "https://www.gutenberg.org/ebooks/25326",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

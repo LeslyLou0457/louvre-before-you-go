@@ -29,6 +29,38 @@
 //                big dark beard, black clothes, small white collar.
 //   castiglione  Raphael's portrait of him, c. 1514-15, Louvre: huge black
 //                beret, full brown beard, blue-grey eyes, grey fur.
+//   michelangelo Daniele da Volterra (attr.), Portrait of Michelangelo, c. 1544,
+//                Metropolitan Museum: tight dark curls, forked beard, broken nose.
+//   botticelli   presumed self-portrait in the Adoration of the Magi, c. 1475,
+//                Uffizi: long auburn hair, ochre cloak.
+//   vaneyck      Portrait of a Man (Self-Portrait?), 1433, National Gallery,
+//                London: the big red chaperon.
+//   rembrandt    Self-Portrait at the Easel, 1660, Louvre: cap, grey curls,
+//                ruddy face.
+//   rubens       Self-Portrait, 1623, Royal Collection: wide black hat, auburn
+//                moustache and beard, white collar.
+//   poussin      Self-Portrait, 1650, Louvre INV 7300: long dark hair, small moustache,
+//                black clothes.
+//   rigaud       Self-Portrait in a Turban, 1698, Perpignan: white turban.
+//   durer        Self-Portrait with a Thistle, 1493, Louvre: red tasselled cap,
+//                fair hair, eryngo.
+//   (the eight above are from the heads v1 sheet; see design/heads-v1/NOTES.md)
+//   canova       Self-portrait, 1790, Uffizi: dark hair swept back, long face.
+//   coustou      Jacques-François Delyen, Portrait of Guillaume Coustou, 1725,
+//                Louvre INV 6408: huge fair wig, open white shirt, blue-grey coat.
+//   puget        Self-portrait, Musée Granet, Aix-en-Provence: bald crown, dark
+//                curls at the sides, wide white collar.
+//   barye        Léon Bonnat, Portrait of Barye, 1885, Walters Art Museum: bald
+//                dome, grey side hair, heavy jowls, red rosette.
+//   houdon       Rembrandt Peale, Portrait of Houdon, 1808: grey receding hair,
+//                ruddy cheeks, white jabot.
+//   angelico     Luca Signorelli, Deeds of the Antichrist, c. 1501, Orvieto
+//                Cathedral (traditional posthumous likeness): black skullcap,
+//                Dominican black over white.
+//   uccello      Five Masters of the Florentine Renaissance, Louvre INV 267:
+//                grey hood, long white beard, red robe.
+//   watteau      Rosalba Carriera, Portrait of Watteau, 1720-21, Museo civico,
+//                Treviso: powdered grey wig, white cravat, brown coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

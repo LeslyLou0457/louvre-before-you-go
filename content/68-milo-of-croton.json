@@ -1,0 +1,302 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "milo-of-croton",
+    "title": "Milo of Croton",
+    "artist": "Pierre Puget",
+    "year": "1672–1682",
+    "image": "/images/milo-of-croton.jpg",
+    "imageCredit": "Photo: David Monniaux, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Carrara marble",
+    "dimensions": "H. 2.70 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010092130"
+  },
+  "speakers": {
+    "puget": {
+      "name": "Pierre Puget",
+      "kind": "artist",
+      "avatar": "puget"
+    }
+  },
+  "lessons": [
+    {
+      "id": "milo-of-croton-1",
+      "order": 1,
+      "title": "The strongest man, caught by a tree",
+      "start": "n1",
+      "narrator": "puget",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge bearded man throws his head back and screams. Something holds his hand, and something has hold of his leg.",
+          "voice": {
+            "speaker": "puget",
+            "kind": "imagined",
+            "text": "Look at his face first, then his hand, then his leg. In that order."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Milo of Croton?",
+          "choices": [
+            {
+              "label": "A Roman emperor",
+              "next": "b1a"
+            },
+            {
+              "label": "A famous strongman of ancient times",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A lion tamer",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a ruler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient heroes in marble are often emperors.",
+            "truth": "An ancient athlete famous for his strength.",
+            "evidence": "Piganiol (1730); Lagrange (1868)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. An ancient athlete of extraordinary strength, \"the strongest of the strong\".",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a tamer: an athlete.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There is a lion.",
+            "truth": "An ancient athlete famous for his strength.",
+            "evidence": "Piganiol (1730); Lagrange (1868)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why can't he get away?",
+          "choices": [
+            {
+              "label": "He is chained to the rock",
+              "next": "b2a"
+            },
+            {
+              "label": "His leg is broken",
+              "next": "b2b"
+            },
+            {
+              "label": "His hand is stuck in a tree",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No chain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heroes in myths are often chained.",
+            "truth": "His hand is trapped in a split tree trunk.",
+            "evidence": "Piganiol (1730); Lagrange (1868)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "His legs are fine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His body is twisted in pain.",
+            "truth": "His hand is trapped in a split tree trunk.",
+            "evidence": "Piganiol (1730); Lagrange (1868)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He tried to tear apart a split tree trunk; the wood snapped shut and trapped his hand.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who attacks him?",
+          "choices": [
+            {
+              "label": "A lion",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A wolf",
+              "next": "b3b"
+            },
+            {
+              "label": "A bear",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A lion sinks its claws into his thigh. In the story, the trapped strongman was devoured.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a wolf: a lion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wolves roamed ancient forests.",
+            "truth": "A lion.",
+            "evidence": "Piganiol (1730); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a bear: a lion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a forest scene.",
+            "truth": "A lion.",
+            "evidence": "Piganiol (1730); Baedeker (1913)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the rock under his right foot. There is writing on it.",
+          "voice": {
+            "speaker": "puget",
+            "kind": "imagined",
+            "text": "I signed it where Milo stands. Name, city, year."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The label names Pierre Puget. Where was he from?",
+          "choices": [
+            {
+              "label": "Florence",
+              "next": "b4a"
+            },
+            {
+              "label": "Marseille",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Lyon",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Florence: Puget was French.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The twisting muscles recall Michelangelo, of Florence.",
+            "truth": "Marseille, as he signed on the rock.",
+            "evidence": "The Louvre record; Piganiol (1730); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The rock is signed \"P. Puget, sculptor of Marseille, made it in the year 1682\".",
+          "next": "q6"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Lyon was Coustou's town; Puget's was Marseille.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Coustou, of Lyon, made the Marly horses next door.",
+            "truth": "Marseille, as he signed on the rock.",
+            "evidence": "The Louvre record; Piganiol (1730); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Where was it first set up?",
+          "choices": [
+            {
+              "label": "At Versailles, for Louis XIV",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "In Marseille's town square",
+              "next": "b6b"
+            },
+            {
+              "label": "In a church",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. It went to the park of Versailles, where the king had it placed facing the entrance of the royal avenue.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It left Marseille.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Puget was from Marseille.",
+            "truth": "In the park of Versailles.",
+            "evidence": "The Louvre record; Lagrange (1868)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Puget also carved religious works.",
+            "truth": "In the park of Versailles.",
+            "evidence": "The Louvre record; Lagrange (1868)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The strongest man in the world, beaten by a tree and a lion.",
+          "voice": {
+            "speaker": "puget",
+            "kind": "imagined",
+            "text": "Ten years and more on one block. Four fingers trapped, and the strongest man is lost."
+          }
+        }
+      },
+      "takeaway": "Pierre Puget of Marseille spent about twelve years on this marble of Milo of Croton, the ancient strongman whose hand was trapped in a split tree trunk as a lion attacked him; finished in 1682, it was set up for Louis XIV at the entrance of the royal avenue at Versailles.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010092130",
+        "https://archive.org/details/pierrepugetpeint00lagr",
+        "https://archive.org/details/nouvelledescript02piga_0",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

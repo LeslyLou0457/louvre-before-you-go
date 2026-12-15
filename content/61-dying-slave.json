@@ -1,0 +1,351 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "dying-slave",
+    "title": "Dying Slave",
+    "artist": "Michelangelo",
+    "year": "1513–1515",
+    "image": "/images/dying-slave.jpg",
+    "imageCredit": "Photo: Wilfredo Rafael Rodriguez Hernandez, via Wikimedia Commons · CC0",
+    "medium": "Marble",
+    "dimensions": "H. 2.28 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010091872"
+  },
+  "speakers": {
+    "michelangelo": {
+      "name": "Michelangelo",
+      "kind": "artist",
+      "avatar": "michelangelo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "dying-slave-1",
+      "order": 1,
+      "title": "A prisoner for a pope's tomb",
+      "start": "n1",
+      "narrator": "michelangelo",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A marble youth, taller than any visitor. One arm is bent over his head, his eyes are closed, and a band of cloth binds his chest.",
+          "voice": {
+            "speaker": "michelangelo",
+            "kind": "imagined",
+            "text": "Two metres of marble, and he seems to be falling asleep in it. Look closer."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was he made for?",
+          "choices": [
+            {
+              "label": "A city fountain",
+              "next": "b2a"
+            },
+            {
+              "label": "A palace staircase",
+              "next": "b2b"
+            },
+            {
+              "label": "The tomb of Pope Julius II",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a fountain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Renaissance statues stood in fountains.",
+            "truth": "The tomb of Pope Julius II.",
+            "evidence": "The Louvre record; Condivi (1553)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He later stood outside a château in France.",
+            "truth": "The tomb of Pope Julius II.",
+            "evidence": "The Louvre record; Condivi (1553)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Pope Julius II ordered a huge tomb in 1505; bound figures like this one were to stand around its base.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why isn't he on the pope's tomb today?",
+          "choices": [
+            {
+              "label": "The tomb was made smaller",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He was stolen from Rome",
+              "next": "b3b"
+            },
+            {
+              "label": "The pope disliked him",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The tomb was scaled down again and again, and in the end the bound figures were left out.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was given away, not stolen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Italian works did leave Rome by force.",
+            "truth": "The tomb was scaled down and he was left out.",
+            "evidence": "The Louvre record; Holroyd (1903); Roy (Lyon)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "There is no sign of that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popes could change their plans.",
+            "truth": "The tomb was scaled down and he was left out.",
+            "evidence": "The Louvre record; Holroyd (1903); Roy (Lyon)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the block of stone behind his legs.",
+          "voice": {
+            "speaker": "michelangelo",
+            "kind": "imagined",
+            "text": "Look low, by his legs. I left something there."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is roughed out in the stone by his legs?",
+          "choices": [
+            {
+              "label": "A lion",
+              "next": "b4a"
+            },
+            {
+              "label": "A monkey",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A second prisoner",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a lion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions often guard tombs.",
+            "truth": "A monkey.",
+            "evidence": "The Louvre's teaching file; Cabanne (2022)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A monkey's head and body, only roughly carved. Scholars still argue about what it means.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a person: an animal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tomb was to have many prisoners.",
+            "truth": "A monkey.",
+            "evidence": "The Louvre's teaching file; Cabanne (2022)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Is the statue finished?",
+          "choices": [
+            {
+              "label": "Yes, every part is polished",
+              "next": "b5a"
+            },
+            {
+              "label": "No, only the head is carved",
+              "next": "b5b"
+            },
+            {
+              "label": "Partly: the body is finished, the block is rough",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not every part.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The body is smooth and glowing.",
+            "truth": "The body is polished; the monkey and the block are rough.",
+            "evidence": "The Louvre's teaching file; Cabanne (2022)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Much more than the head is done.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Unfinished statues are often blocks with a head.",
+            "truth": "The body is polished; the monkey and the block are rough.",
+            "evidence": "The Louvre's teaching file; Cabanne (2022)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Body, head and face are polished; the monkey, the block and the base still show the chisel. Why he stopped, nobody knows.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What did Condivi, Michelangelo's pupil, say the bound figures stood for?",
+          "choices": [
+            {
+              "label": "The arts, made prisoners when the pope died",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Slaves the pope had freed",
+              "next": "b6b"
+            },
+            {
+              "label": "Michelangelo's own students",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Condivi wrote that the bound figures stood for the arts, prisoners of death like Pope Julius. Other scholars read them differently, and the debate goes on.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not in Condivi's account.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are called slaves.",
+            "truth": "Condivi said: the arts, prisoners of death.",
+            "evidence": "Condivi (1553); Cabanne (2022)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not in Condivi's account.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes put friends into their works.",
+            "truth": "Condivi said: the arts, prisoners of death.",
+            "evidence": "Condivi (1553); Cabanne (2022)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "What did Condivi say about the two prisoners Michelangelo finished?",
+          "choices": [
+            {
+              "label": "That they were too ugly to keep",
+              "next": "b7a"
+            },
+            {
+              "label": "That nothing worthier had ever been carved",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "That they were copies of ancient statues",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were left off the tomb.",
+            "truth": "That nothing worthier had ever been carved.",
+            "evidence": "Condivi (1553), in Holroyd's translation (1903)."
+          },
+          "next": "n3"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes: \"those who have seen them declare that no such worthy statues were ever carved.\"",
+          "next": "n3"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not copies.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Michelangelo studied ancient statues.",
+            "truth": "That nothing worthier had ever been carved.",
+            "evidence": "Condivi (1553), in Holroyd's translation (1903)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A prisoner made for a pope, left out of the tomb, and kept for ever half in his block.",
+          "voice": {
+            "speaker": "michelangelo",
+            "kind": "imagined",
+            "text": "Made for a pope's tomb, left off it. My monkey never got out of the stone."
+          }
+        }
+      },
+      "takeaway": "Michelangelo carved this bound young man for the tomb of Pope Julius II, but the tomb was scaled down and he was left out; parts like the monkey in the block stayed rough, and scholars still debate what the bound figures meant.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010091872",
+        "https://api-www.louvre.fr/sites/default/files/2026-04/EXE_DOSSIER_PEDAGOGIQUE_MICHELANGE_RODIN.pdf",
+        "https://archive.org/details/gri_000033125008675841",
+        "https://www.gutenberg.org/ebooks/19332",
+        "https://panoramadelart.com/analyse/esclave-mourant-et-esclave-rebelle",
+        "https://popsciences.universite-lyon.fr/ressources/un-captif-itinerant-les-peripeties-de-lesclave-mourant/",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

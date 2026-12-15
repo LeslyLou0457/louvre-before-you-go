@@ -1,0 +1,301 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "disembarkation-of-marie-de-medici-at-marseilles",
+    "title": "The Disembarkation of Marie de' Medici at Marseilles",
+    "artist": "Peter Paul Rubens",
+    "year": "1622–1625",
+    "image": "/images/disembarkation-of-marie-de-medici-at-marseilles.jpg",
+    "imageCredit": "Photo: Shonagon, 2022, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "3.94 × 2.95 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010060820"
+  },
+  "speakers": {
+    "rubens": {
+      "name": "Peter Paul Rubens",
+      "kind": "artist",
+      "avatar": "rubens"
+    }
+  },
+  "lessons": [
+    {
+      "id": "disembarkation-of-marie-de-medici-at-marseilles-1",
+      "order": 1,
+      "title": "A queen comes ashore",
+      "start": "n1",
+      "narrator": "rubens",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gilded ship, a red gangway, a woman in white satin stepping ashore: Marie de' Medici, newly married to Henri IV of France. Below, the sea is full of bodies, ropes and foam.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Gold above, foam below. Look at both."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was missing from her welcome?",
+          "choices": [
+            {
+              "label": "The Pope",
+              "next": "b2a"
+            },
+            {
+              "label": "Her mother",
+              "next": "b2b"
+            },
+            {
+              "label": "Her husband, the king",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No one expected the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A royal wedding involved the Church.",
+            "truth": "Her husband, King Henri IV.",
+            "evidence": "Michel (1899); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the point here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Brides travelled with family.",
+            "truth": "Her husband, King Henri IV.",
+            "evidence": "Michel (1899); the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Henri IV did not come to meet her. In the painting, Fame flies off to carry the news to him.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the helmeted figure in a blue cloak covered with gold lilies?",
+          "choices": [
+            {
+              "label": "France",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Saint Joan of Arc",
+              "next": "b3b"
+            },
+            {
+              "label": "Henri IV in disguise",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. France, wearing the royal lilies, opens her arms to welcome the new queen.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Joan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A woman in armour with lilies.",
+            "truth": "France.",
+            "evidence": "The Louvre record; Michel (1899)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The king isn't there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone royal should greet her.",
+            "truth": "France.",
+            "evidence": "The Louvre record; Michel (1899)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Down in the water, sea creatures heave on the ship's rope. Someone blows a conch shell.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "A queen needs a sea to match her."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who are the women in the waves?",
+          "choices": [
+            {
+              "label": "Fishermen's wives",
+              "next": "b4a"
+            },
+            {
+              "label": "Nereids, sea nymphs",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Mermaids from a fairy tale",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not real people.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marseilles is a fishing port.",
+            "truth": "Nereids, sea nymphs.",
+            "evidence": "The Louvre record; Michel (1899)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Nereids, with tritons and Neptune with his trident.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Close, but these are classical sea nymphs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They swim in the sea.",
+            "truth": "Nereids, sea nymphs.",
+            "evidence": "The Louvre record; Michel (1899)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where was this picture meant to hang?",
+          "choices": [
+            {
+              "label": "In Marseilles town hall",
+              "next": "b5a"
+            },
+            {
+              "label": "In Florence",
+              "next": "b5b"
+            },
+            {
+              "label": "In her Luxembourg Palace in Paris",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Marseilles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is in Marseilles.",
+            "truth": "In Marie's Luxembourg Palace in Paris.",
+            "evidence": "The Louvre record; Michel (1899); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not her home city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marie came from Florence.",
+            "truth": "In Marie's Luxembourg Palace in Paris.",
+            "evidence": "The Louvre record; Michel (1899); Baedeker (1913)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It is one of twenty-four pictures of her life that she ordered for her Luxembourg Palace, painted 1622–1625.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Did Rubens paint it all himself?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "No, his pupils did it all",
+              "next": "b6b"
+            },
+            {
+              "label": "Yes, and it's signed to prove it",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Older guides say his pupils helped; the Louvre says these canvases are entirely his own.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Too far.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big workshops did use assistants.",
+            "truth": "Scholars disagree about how much help he had.",
+            "evidence": "Baedeker (1913); Michel (1899); the Louvre record."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not so: scholars argue over how much help he had.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous works are often signed.",
+            "truth": "Scholars disagree about how much help he had.",
+            "evidence": "Baedeker (1913); Michel (1899); the Louvre record."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A Florentine princess, a king who stayed away, a sea full of nymphs, and a palace gallery of twenty-four pictures.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Twenty-four canvases for one queen. Here, she arrives."
+          }
+        }
+      },
+      "takeaway": "Rubens painted Marie de' Medici landing at Marseilles in 1600 to become Henri IV's queen; her husband wasn't there, so France welcomes her and Fame flies off with the news; sea nymphs and tritons crowd the water; it belongs to twenty-four pictures of her life made for her Luxembourg Palace; and scholars disagree on how much his pupils helped.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010060820",
+        "https://archive.org/details/rubenshislifehis00mich",
+        "https://archive.org/details/parisenvironswi00karl"
+      ]
+    }
+  ]
+}

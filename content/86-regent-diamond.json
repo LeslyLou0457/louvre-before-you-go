@@ -1,0 +1,357 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "regent-diamond",
+    "title": "The Regent Diamond",
+    "artist": "Cut by Joseph Cope, England",
+    "year": "1704–1706",
+    "image": "/images/regent-diamond.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Diamond",
+    "dimensions": "3.2 × 3.1 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010103121"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "regent-diamond-1",
+      "order": 1,
+      "title": "A stone with many owners",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A clear stone, about three centimetres across, cut into a cushion shape with dozens of facets. It throws little rainbows onto the wall behind it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "One stone, a long list of owners. Let's follow it from hand to hand."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who bought it as a rough stone, in India?",
+          "choices": [
+            {
+              "label": "A French jeweller sent by Louis XIV",
+              "next": "b1a"
+            },
+            {
+              "label": "Thomas Pitt, the English governor at Madras",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "An Indian emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a Frenchman, not yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It ended up in France.",
+            "truth": "Thomas Pitt, the English governor at Madras.",
+            "evidence": "The Louvre record; Bapst (1889); Streeter (1882)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Thomas Pitt, governor of Fort St George at Madras. In 1701 he wrote home about a rough stone of 426 carats.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He didn't buy it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found in India.",
+            "truth": "Thomas Pitt, the English governor at Madras.",
+            "evidence": "The Louvre record; Bapst (1889); Streeter (1882)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Pitt had it cut, and then looked for a buyer. Few people could pay for a stone that size.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A wonderful diamond. A terrible thing to sell."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is it called \"the Regent\"?",
+          "choices": [
+            {
+              "label": "It belonged to a regent of England",
+              "next": "b2a"
+            },
+            {
+              "label": "Louis XIV bought it",
+              "next": "b2b"
+            },
+            {
+              "label": "France's Regent bought it, in 1717",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not England's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pitt was English.",
+            "truth": "The Regent of France, Philippe d'Orléans, bought it.",
+            "evidence": "The Louvre record; Streeter (1882)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the old king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is France's most famous jewel-loving king.",
+            "truth": "The Regent of France, Philippe d'Orléans, bought it in 1717, while Louis XV was a boy.",
+            "evidence": "The Louvre record; Streeter (1882)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Philippe d'Orléans, who ruled France while Louis XV was a boy, bought it in 1717. The stone took his title.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The boy king first wore it in 1721. For what?",
+          "choices": [
+            {
+              "label": "To receive ambassadors from Turkey",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "For his wedding",
+              "next": "b3b"
+            },
+            {
+              "label": "For a portrait",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He wore it on his shoulder to receive the Turkish embassy, the first time it was worn.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He wasn't married yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Weddings call for diamonds.",
+            "truth": "To receive the Turkish embassy.",
+            "evidence": "The Louvre record; Bapst (1889)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a sitting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings posed in their jewels.",
+            "truth": "To receive the Turkish embassy.",
+            "evidence": "The Louvre record; Bapst (1889)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did it sit at his coronation in 1722?",
+          "choices": [
+            {
+              "label": "On his ring",
+              "next": "b4a"
+            },
+            {
+              "label": "At the front of his crown",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "On his sceptre",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a ring.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings wore coronation rings.",
+            "truth": "At the front of the crown.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Right at the front of the coronation crown, forming the front fleur-de-lys.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the sceptre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sceptres carry gems too.",
+            "truth": "At the front of the crown.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In 1792, during the Revolution, thieves broke into the royal storehouse in Paris and carried off the crown jewels. The Regent went with them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The most famous diamond in France, in a thief's pocket."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where was it found again, in 1793?",
+          "choices": [
+            {
+              "label": "In a hole cut in an attic beam",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "At the bottom of the Seine",
+              "next": "b5b"
+            },
+            {
+              "label": "Sewn into a coat",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Someone had drilled a hole about four centimetres wide in a roof beam in an attic and hidden it there.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It stayed dry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thieves throw loot into rivers.",
+            "truth": "In a hole cut in an attic roof beam.",
+            "evidence": "The Louvre record; Bapst, printing the report to the Convention."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not in clothing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Smugglers hid jewels in their clothes.",
+            "truth": "In a hole cut in an attic roof beam.",
+            "evidence": "The Louvre record; Bapst, printing the report to the Convention."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Then Napoleon used it. On what?",
+          "choices": [
+            {
+              "label": "His wife's necklace",
+              "next": "b6a"
+            },
+            {
+              "label": "His throne",
+              "next": "b6b"
+            },
+            {
+              "label": "His sword",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Empresses wore the crown jewels.",
+            "truth": "On his sword.",
+            "evidence": "The Louvre record; Streeter (1882)."
+          },
+          "next": "n4"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not the throne.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thrones were jewelled.",
+            "truth": "On his sword.",
+            "evidence": "The Louvre record; Streeter (1882)."
+          },
+          "next": "n4"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. Napoleon had it set in his sword, first as First Consul, later as Emperor.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Indian mine, English governor, French Regent, a boy king's crown, an attic beam, an emperor's sword. People still call it one of the finest diamonds anywhere, for its purity and its cut.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Some stones sit still. This one travelled."
+          }
+        }
+      },
+      "takeaway": "The Regent came out of India as a 426-carat rough stone bought by Thomas Pitt, was bought for France in 1717 by the Regent Philippe d'Orléans, sat at the front of Louis XV's crown, was stolen in 1792 and found in an attic beam, and ended up in Napoleon's sword.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010103121",
+        "https://archive.org/details/histoiredesjoyau00bapsuoft",
+        "https://archive.org/details/greatdiamondsofw00stre"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "gabrielle-destrees-and-one-of-her-sisters",
+    "title": "Gabrielle d'Estrées and One of Her Sisters",
+    "artist": "School of Fontainebleau",
+    "year": "1575–1600",
+    "image": "/images/gabrielle-destrees-and-one-of-her-sisters.jpg",
+    "imageCredit": "Photo: Shonagon, 2025, via Wikimedia Commons · Public Domain",
+    "medium": "Oil on oak panel",
+    "dimensions": "0.96 × 1.25 m",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010065402"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "gabrielle-destrees-and-one-of-her-sisters-1",
+      "order": 1,
+      "title": "Two sisters in a bath",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Red curtains pulled back like a stage. Two pale young women sit side by side in a bath, looking straight at us. One pinches the other.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Yes, that's what you think it is. Let's find out why."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which one is traditionally Gabrielle?",
+          "choices": [
+            {
+              "label": "The dark-haired one on the left",
+              "next": "b2a"
+            },
+            {
+              "label": "Neither; Gabrielle isn't shown",
+              "next": "b2b"
+            },
+            {
+              "label": "The blonde on the right",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "She's the one doing the pinching.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is the more active of the two.",
+            "truth": "The blonde on the right.",
+            "evidence": "The Louvre; Desclozeaux (1889)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She is in the picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Titles can mislead.",
+            "truth": "The blonde on the right.",
+            "evidence": "The Louvre; Desclozeaux (1889)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes, traditionally. The fair-haired woman on the right, the one being pinched.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Back to that pinch. Painters don't usually put a gesture like that in by accident.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nobody wrote down what it means. People have guessed for a long time."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is the pinch often read as?",
+          "choices": [
+            {
+              "label": "A joke between sisters",
+              "next": "b4a"
+            },
+            {
+              "label": "A sign she was expecting a child",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A medical test for fever",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It's usually read as more than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sisters tease each other.",
+            "truth": "A sign that Gabrielle was expecting the king's child.",
+            "evidence": "The Louvre record; Musée Condé."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes, that's the usual reading: Gabrielle was soon to have a child by Henri IV. No one can prove it.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Doctors once had strange methods.",
+            "truth": "A sign that Gabrielle was expecting the king's child.",
+            "evidence": "The Louvre record; Musée Condé."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did Henri IV plan for Gabrielle?",
+          "choices": [
+            {
+              "label": "To send her to a convent",
+              "next": "b5a"
+            },
+            {
+              "label": "To make her governor of Paris",
+              "next": "b5b"
+            },
+            {
+              "label": "To marry her",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some royal love stories end that way.",
+            "truth": "He meant to marry her; she died in 1599.",
+            "evidence": "Desclozeaux (1889); Michel (1899)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No such post for her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was powerful at court.",
+            "truth": "He meant to marry her; she died in 1599.",
+            "evidence": "Desclozeaux (1889); Michel (1899)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. He planned to marry her, but she died in 1599, before the wedding.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Is this the only picture of this scene?",
+          "choices": [
+            {
+              "label": "No: there are many versions",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it's unique",
+              "next": "b6b"
+            },
+            {
+              "label": "Only one other, in Florence",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Many versions and copies of this bath scene are known.",
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous pictures often feel one of a kind.",
+            "truth": "Many versions are known.",
+            "evidence": "The Louvre record; Desclozeaux (1889)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "More than one, and not in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Henri IV's second queen came from Florence.",
+            "truth": "Many versions are known.",
+            "evidence": "The Louvre record; Desclozeaux (1889)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A king's beloved and her sister, a painter with no name, a gesture that hints at a child, and a wedding that never happened.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She nearly became queen. Instead, she became a famous picture, over and over."
+          }
+        }
+      },
+      "takeaway": "An unknown painter of the School of Fontainebleau showed Gabrielle d'Estrées, Henri IV's beloved, with one of her sisters in a bath; the famous pinch is often read as a sign of her pregnancy; Henri meant to marry her, but she died in 1599; and many versions of the picture exist.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010065402",
+        "https://api-www.louvre.fr/sites/default/files/2025-10/DOSSIER_PEDAGOGIQUE_BEAUTE_MIROIRE.pdf",
+        "https://pop.culture.gouv.fr/notice/joconde/000PE002995",
+        "https://www.musee-conde.fr/fr/notice/pe-278-gabrielle-d-estrees-au-bain-ad7f3b7c-c2e5-4761-814a-e6dd1f0d43a8",
+        "https://archive.org/details/gabrielledestr00descuoft"
+      ]
+    }
+  ]
+}

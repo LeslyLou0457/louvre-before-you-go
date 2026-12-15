@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "sugers-eagle",
+    "title": "Suger's Eagle",
+    "artist": "Île-de-France (Saint-Denis)",
+    "year": "before 1147 (mount)",
+    "image": "/images/sugers-eagle.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Porphyry; silver gilt and niello",
+    "dimensions": "43.1 × 27 × 15.5 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010113063"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "sugers-eagle-1",
+      "order": 1,
+      "title": "A vase grows wings",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A dark red body, speckled with white. On top, a golden bird's head with a hooked beak; at the sides, golden wings; below, golden claws.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Half vase, half bird. Let's work out which half came first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the bird's body made from?",
+          "choices": [
+            {
+              "label": "A carved block of wood",
+              "next": "b1a"
+            },
+            {
+              "label": "An ancient stone vase",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A painted egg",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not wood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks warm and red.",
+            "truth": "An ancient vase of red porphyry.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "q3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. An ancient vase of red porphyry, a very hard stone. Abbot Suger of Saint-Denis had it mounted as a bird before 1147.",
+          "next": "q3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Much too big and heavy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's round, and birds come from eggs.",
+            "truth": "An ancient vase of red porphyry.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where had the vase been before?",
+          "choices": [
+            {
+              "label": "Lying unused in a chest",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "At the bottom of the sea",
+              "next": "b3b"
+            },
+            {
+              "label": "In a pharaoh's tomb",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Suger says it had lain idle in a chest for many years.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No shipwreck story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient treasures are often found underwater.",
+            "truth": "Unused in a chest for many years.",
+            "evidence": "Suger; the Louvre record."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not that we know.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stone may come from Egypt.",
+            "truth": "Unused in a chest for many years.",
+            "evidence": "Suger; the Louvre record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Suger didn't want a pretty ornament. He had a use in mind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "An abbot with a spare vase is an abbot with plans."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was the eagle for?",
+          "choices": [
+            {
+              "label": "A drinking cup for feasts",
+              "next": "b4a"
+            },
+            {
+              "label": "For use at the altar",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A gift for the Pope",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not for feasts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vases hold drinks.",
+            "truth": "For use at the altar in church.",
+            "evidence": "Suger; the Louvre record."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. To serve at the altar during church services, made worthy of it by gold and silver.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It stayed at Saint-Denis.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious objects were sent to Rome.",
+            "truth": "For use at the altar in church.",
+            "evidence": "Suger; the Louvre record."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Latin verses run round its neck. What do they say?",
+          "choices": [
+            {
+              "label": "\"Long live the king\"",
+              "next": "b5a"
+            },
+            {
+              "label": "The goldsmith's name",
+              "next": "b5b"
+            },
+            {
+              "label": "That the stone deserves gold and gems",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold objects often honour kings.",
+            "truth": "The stone deserves gold and gems; now it is worth more than marble.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No goldsmith is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Makers sometimes signed.",
+            "truth": "The stone deserves gold and gems; now it is worth more than marble.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The stone deserves to be set in gems and gold. It was marble, but now it is more precious than marble.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "An old stone vase, left idle in a chest, given wings, a head and claws, and a Latin boast that it is worth more now.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Recycling, twelfth-century style. With extra shine."
+          }
+        }
+      },
+      "takeaway": "Abbot Suger of Saint-Denis found an ancient porphyry vase lying unused in a chest and had goldsmiths turn it into an eagle for the altar; verses on it say the stone deserves gold and gems; and it stayed in the abbey's treasury for centuries.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010113063",
+        "https://archive.org/details/oeuvrescomplte00suge",
+        "https://archive.org/details/gri_33125011111552",
+        "https://archive.org/details/bub_gb_iJrD_9v4hMUC"
+      ]
+    }
+  ]
+}

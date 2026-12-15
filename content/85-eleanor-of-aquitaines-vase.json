@@ -1,0 +1,255 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "eleanor-of-aquitaines-vase",
+    "title": "Eleanor of Aquitaine's Vase",
+    "artist": "Sasanian vase; Saint-Denis mount",
+    "year": "500–700 (vase); before 1147 (mount)",
+    "image": "/images/eleanor-of-aquitaines-vase.jpg",
+    "imageCredit": "Photo: Shonagon, 2023, via Wikimedia Commons · CC0",
+    "medium": "Rock crystal; silver gilt, niello, filigree, precious stones, champlevé enamel",
+    "dimensions": "H. 33.7 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010096614"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "eleanor-of-aquitaines-vase-1",
+      "order": 1,
+      "title": "A vase passed hand to hand",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A clear stone vase, its surface cut into tiny hollows like a honeycomb, rising into a tall neck of gold, pearls and coloured stones.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This vase has had more owners than most houses."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Eleanor gave this vase to King Louis VII. Who was she to him?",
+          "choices": [
+            {
+              "label": "His new wife",
+              "next": "b2c",
+              "correct": true
+            },
+            {
+              "label": "His mother",
+              "next": "b2b"
+            },
+            {
+              "label": "His sister",
+              "next": "b2a"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not his sister.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal brothers and sisters did swap treasures.",
+            "truth": "His new wife: Eleanor of Aquitaine had just married Louis.",
+            "evidence": "The verse on the vase; Suger; Félibien (1706)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his mother.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Family heirlooms pass down.",
+            "truth": "His new wife: Eleanor of Aquitaine had just married Louis.",
+            "evidence": "The verse on the vase; Suger; Félibien (1706)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Eleanor, newly married to Louis, gave it to him as a gift.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Louis do with it?",
+          "choices": [
+            {
+              "label": "Gave it to Abbot Suger",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Sold it to pay for a war",
+              "next": "b3b"
+            },
+            {
+              "label": "Gave it back to Eleanor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He gave it to Abbot Suger, who gave it to the saints of Saint-Denis.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings often needed money.",
+            "truth": "He gave it to Abbot Suger.",
+            "evidence": "The verse on the vase; Suger; Félibien (1706)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It went to Suger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gifts sometimes go back.",
+            "truth": "He gave it to Abbot Suger.",
+            "evidence": "The verse on the vase; Suger; Félibien (1706)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Suger liked to keep records. On this vase, he kept one in metal.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A receipt you can't lose, because it's on the gift."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where is the vase's story written?",
+          "choices": [
+            {
+              "label": "In a letter kept inside it",
+              "next": "b4a"
+            },
+            {
+              "label": "In Latin verses round its foot",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nowhere: it's a legend",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not inside.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vases can hold papers.",
+            "truth": "In Latin verses round its foot.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Two lines of Latin verse run round its foot and tell the whole chain of gifts.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It's written right on it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old stories often have no record.",
+            "truth": "In Latin verses round its foot.",
+            "evidence": "The Louvre record; Suger; Félibien (1706)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who owned it before Eleanor's family?",
+          "choices": [
+            {
+              "label": "Charlemagne",
+              "next": "b5a"
+            },
+            {
+              "label": "The Pharaoh of Egypt",
+              "next": "b5b"
+            },
+            {
+              "label": "A man called Mitadolus",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name comes up with many old treasures.",
+            "truth": "A man called Mitadolus gave it to Eleanor's grandfather.",
+            "evidence": "The verse on the vase (Louvre record); Suger; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No pharaoh.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient treasures often come from Egypt.",
+            "truth": "A man called Mitadolus gave it to Eleanor's grandfather.",
+            "evidence": "The verse on the vase (Louvre record); Suger; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The verse says Mitadolus gave it to Eleanor's grandfather.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Mitadolus, a grandfather, a queen, a king, an abbot, the saints. One vase, two lines of Latin.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "And now, all of us. Visitors count too."
+          }
+        }
+      },
+      "takeaway": "This rock-crystal vase went from a man called Mitadolus to Eleanor of Aquitaine's grandfather, from Eleanor to her new husband King Louis VII, from Louis to Abbot Suger, and from Suger to the saints of Saint-Denis; Suger had the whole chain written in Latin verse on its foot.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010096614",
+        "https://archive.org/details/oeuvrescomplte00suge",
+        "https://archive.org/details/gri_33125011111552"
+      ]
+    }
+  ]
+}
