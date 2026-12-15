@@ -6,7 +6,7 @@
 // outside. The label itself is the museum layer: print type, straight edges.
 // Facts come only from content/modules.json; anything it doesn't hold is "TBD".
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { CloseDoodle } from "@/doodles";
 import { DISPLAY_TEXT, floorLabel, formatDate, isOffView } from "@/lib/book";
 import type { BookWork } from "@/lib/catalogue";
@@ -16,9 +16,13 @@ type Props = {
   /** "Chapter 09" or "Appendix". */
   eyebrow: string;
   onClose: () => void;
+  /** Above the label: the gallery walk shows the work's photo here. */
+  top?: ReactNode;
+  /** Below the label, in place of "not written yet": the gallery walk's level buttons. */
+  children?: ReactNode;
 };
 
-export default function LabelSheet({ work, eyebrow, onClose }: Props) {
+export default function LabelSheet({ work, eyebrow, onClose, top, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -51,6 +55,7 @@ export default function LabelSheet({ work, eyebrow, onClose }: Props) {
             </button>
           </div>
 
+          {top}
           <div className="mt-1 border border-line bg-mat px-3.5 py-3 text-sm leading-normal">
             <p>{work.artist}</p>
             <h2 id="sheet-title" className="text-base font-extrabold italic">
@@ -93,7 +98,9 @@ export default function LabelSheet({ work, eyebrow, onClose }: Props) {
             )}
           </div>
 
-          {isOffView(work) ? (
+          {children ? (
+            children
+          ) : isOffView(work) ? (
             <>
               <p className="mt-3.5 font-hand text-[1.35rem] font-bold leading-tight">
                 Not on view right now, and not written yet.

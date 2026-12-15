@@ -216,6 +216,8 @@ From the approved framework design (project files: `framework/DESIGN.html`, its 
 ```
 Cover → Map → Wing → Floor → Module → Work → Close-up round
 Cover → Contents → Module
+Map → Wing → Floor → Module → Gallery walk → Work sheet → Level
+Module → Gallery walk → Work sheet → Level
 Cover → "Start here" trail → the 5 trail levels and the Close-Up Challenge
 ```
 
@@ -227,6 +229,7 @@ Cover → "Start here" trail → the 5 trail levels and the Close-Up Challenge
 | Wing | `/map/denon/`, `/map/sully/`, `/map/richelieu/` | The map zoomed to one wing and its floors, top floor first, each with its module and work counts and room range. Picking a floor (page state, with a `#level-1` anchor) lists the modules with works on that floor, with "also on Sully, Floor 0"-style notes when a module continues elsewhere. Static pages, so they can be linked |
 | Contents | `/contents/` | All 15 modules and the appendix: number, title, wings and floors, progress, and the room range on the right like page numbers in a book; a wing filter |
 | Module | `/chapter/01/` … `/chapter/15/`, `/chapter/beyond/` | Number, title, wings and floors, room range, progress dots, the "not a walking route" line, then the works under room headings ("Room 711") in module order, works not on view last under "Not on view right now", and the module's close-up rounds at the bottom. A work with a level shows its narrator's head, small and still, at the end of its row; a work without one shows no head. Generated from `content/modules.json` |
+| Gallery walk | `/gallery/01/` … `/gallery/15/`, `/gallery/beyond/` | The module's works hung in a painted corridor, room by room (see "Gallery walk"). Opened from the module page's "Walk the gallery" and from each module row on a wing's floor list (`?from=map-denon&floor=1`, which starts the walk at that wing and floor) |
 | Work | label sheet on the module page | The work's museum label: artist, title, date, where (wing, floor, room), display status with the date checked, and "View at the Louvre →". A work with a level opens its level |
 | Lesson, challenge, about | | A level or round opened from a module (`?from=09`) returns to that module |
 
@@ -332,6 +335,18 @@ Added 25 Oct 2026 (product owner): a daily level needs a reason to come back, an
 - **Baguette progress (levels and close-up rounds).** The only progress indicator, kept low-key: a rough sense of how far along you are that never competes with the content. There is no segment bar and no "Question n / N" text; the baguette carries an accessible progress label ("n of N questions answered"). Pinned to the bottom edge of every level and close-up screen, a long baguette (the baguette v1 loaf) with Lulu, a silver tabby in a red beret, biting into its left end. It follows the answered count: each answered question eats one equal share, the scalloped bite edge and the cat move along and the eaten part is gone, so a resumed level shows the same amount eaten. The cat gives one small chomp when a question is answered on that screen (none under reduced motion). The Continue button sits just above it. In a close-up round it counts the round's questions the same way.
 - **Full cat (level-cleared and close-up-cleared pages).** Under "Level cleared!", Lulu sits with a round, full belly, eyes shut happily, beside a speech card headed "Lulu says" with one warm English line of thanks ("Thank you for learning something new today. That filled me right up!"). The line comes from a small fixed pool (`src/lib/cat-lines.ts`), picked by the level id (or the round id), so a level always says the same line and levels vary. Lines carry no art facts.
 
+### Gallery walk
+
+Added 15 Dec 2026 (product owner, from his 13 Dec brief: "from the map, walk an art corridor that simulates the inside of the Louvre, the works on the walls; tap a work for its page and basic information, and a button to its level"). The product owner chose a 2D side-scrolling corridor over a 3D walk-through (15 Dec 2026): it stays smooth on a phone, needs no new dependency, and never distorts a photo with perspective.
+
+- **What it is:** one corridor per module, swiped left and right (native horizontal scrolling with snap, so a finger, a trackpad, the arrow buttons and the keyboard all work). The works hang room by room in module order; each room starts with a doorway and a room plaque ("Room 711", the French room name, wing and floor). Paintings and drawings hang in painted frames on the wall; every other work stands on a plinth. Each work has a small museum wall label (title, artist, its "Met" or "Play" state).
+- **Honest:** the Louvre's records give a work's room, not its place on the wall, so the corridor says once, at the top: "A schematic hang: every work is in its real room, but not in its real place on the wall." Wall colours, benches and doorways are decoration, not a record of the rooms. No room is drawn that the data doesn't name, and nothing in the corridor is a route.
+- **Works without a level** hang as an empty painted frame or bare plinth with "Photo comes with the level", never a drawing of the work. **Works not on view** sit at the end of the corridor in "Not on view right now", each an empty frame or plinth with its chip ("On loan") and its `rowNote`, as on the module page.
+- **Tap a work:** its work sheet slides up: the real photo on a white mat, the museum label (as on the module page) and the level's button, "Start the level", "Continue · 3 of 5" or "Play again", plus the close-up round once the level is met. A level or round opened here carries `?from=gallery-09` and returns to the corridor; its cleared page behaves as for the module. The corridor remembers the last work looked at for the browser session (sessionStorage, not a progress key), so coming back from a level lands in the same place.
+- **Art:** the corridor (walls, cornice, skylight, dado, parquet, doorways, frames, plinths, benches) is hand-coded SVG in the approved gouache style of the artist heads ("design/STYLE_GUIDE.md", gouache mode: no outlines, flat painted shapes, the shared gouache texture). The artwork photos sit on top as plain images: never textured, cropped, skewed or redrawn, shown whole at their own proportions.
+- **Motion:** none of its own beyond the native scroll and the work sheet sliding up; photos never move except with the scroll. Reduced motion makes the arrow buttons jump instead of glide.
+- **Accessible:** the corridor is a labelled region; each room is a group named by its plaque; each work is one real button (at least 48 px) named by its title and state; "Previous work" and "Next work" buttons under the corridor; a polite live line says the current room ("Room 711 · 2 of 3 rooms").
+
 ### Motion and accessibility
 
 - Motion follows "Motion": the map's ink lines draw themselves once per browser session (about 1.3 s, tappable from the first frame; later visits in the same session show it drawn), the map zooms to a tapped wing while the other wings fade, floors and rows rise in, the work's label sheet slides up. CSS `transform`, `opacity` and stroke drawing only; at most one loop per screen, except on the map (below); nothing waits for motion; artwork photos never move, scale or pan. Reduced motion follows the device setting.
@@ -354,6 +369,7 @@ Small PRs, each run and checked at phone width (390 and 320 px) before committin
 | 7 | Recheck routine: `npm run recheck-records` and the 90-day warning; a person rechecks the records before a release | Done |
 | 8 | Content in batches. Each work: record recheck, rights-checked photo, level, close-up round | In progress: 28 of 100 |
 | — | Module gold seal, its one-shot stamp and `sealSeen` | Not built |
+| 9 | Gallery walk: one painted corridor per module, entries from the module page and the wing's floor list | Done (15 Dec 2026) |
 
 ### Not in 0.6
 
@@ -724,7 +740,7 @@ One principle covers most boundaries: content is written in advance and checked 
 | On-site guiding, identifying artworks from photos | The product is only for before the trip; general AI chat can already identify artworks from photos |
 | Real-time AI-generated content or audio | Every use calls an API, which is costly, and the content can't be checked in advance |
 | Talking with the artist (AI playing Leonardo) | Uses lots of tokens and easily invents things that never happened; to be tested separately later. Scripted artist voices, written and source-checked in advance, are fine (see "Narrators and voices") |
-| 3D or virtual tours, turn-by-turn routes, live open-room data | The product is for before the trip. A schematic map for finding modules is in scope (see "The map"); on-site guiding is not |
+| 3D walk-throughs, turn-by-turn routes, live open-room data | The product is for before the trip. A schematic map for finding modules and a schematic 2D gallery walk for meeting the works room by room are in scope (see "The map" and "Gallery walk"); on-site guiding is not |
 | Museums other than the Louvre | Coming, but the Louvre is done thoroughly first |
 | An in-depth academic edition | Target users are beginners, not scholars. Professional depth in plain language is in scope (see "Depth standard"); footnotes, jargon and exhaustive coverage are not |
 | App, payments, comments and community | Not needed now |
@@ -786,6 +802,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
 | 2026-12-14 | The question count follows the content (7 or 8 for a rich work, fewer when the sources hold less, at least 3, never padded); built levels are never re-cut for count. The only hard time limit is one work, level plus close-up round, within 10 minutes; the 7-minute level cap becomes a warning. Product owner, 19 Oct 2026, superseding the same day's "5 or 6"; written into the spec before the bundle levels are built |
 | 2026-10-25 | Product owner's follow-ups: the baguette is the only progress indicator (segment bar and "Question n / N" removed), low-key, with an aria progress label; TT says a short encouraging line per countdown state; the baguette and full-bellied Lulu also in close-up rounds; the six thank-you lines approved ("Visit countdown and baguette progress") |
 | 2026-10-25 | Visit countdown on the cover (TT the kitten, with "N days to the Louvre", future dates only, one new localStorage key `visit:v1`) and baguette progress in levels with Lulu the cat, full-bellied with a warm thank-you line on the level-cleared page ("Visit countdown and baguette progress") |

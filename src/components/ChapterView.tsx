@@ -18,7 +18,7 @@ import { useEffect, useState } from "react";
 import LabelSheet from "./LabelSheet";
 import TabBar, { TAB_BAR_SPACE } from "./TabBar";
 import { PhotoTile, ProgressDots, StatusChip } from "./WorkBits";
-import { BackDoodle, CheckDoodle, LockDoodle, NextDoodle, ZoomDoodle } from "@/doodles";
+import { BackDoodle, CheckDoodle, LockDoodle, NextDoodle, PictureDoodle, ZoomDoodle } from "@/doodles";
 import { Avatar } from "@/doodles/avatars";
 import { floorLabel, formatDate, isOffView, nextUpId, roundState, summary, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
@@ -87,6 +87,15 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
             <ProgressDots states={states} />
             <span className="text-muted">{summary(states)}</span>
           </p>
+        )}
+        {chapter.works.some((w) => !isOffView(w) && w.location) && (
+          // The chapter's painted corridor (PRODUCT.md "Gallery walk").
+          <Link
+            href={`/gallery/${chapter.id}/`}
+            className="wobbly mt-3 flex min-h-12 items-center justify-center gap-2 border-2 border-ink bg-mat px-3 py-2 font-hand text-[1.3rem] font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
+          >
+            <PictureDoodle className="h-6 w-6" /> Walk the gallery
+          </Link>
         )}
         {chapter.works.length > 0 && (
           <p className="wobbly-alt mt-3 bg-stage px-3 py-2.5 text-[13.5px] leading-normal text-[#3d3a35]">
