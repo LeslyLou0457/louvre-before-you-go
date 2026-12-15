@@ -18,7 +18,7 @@
 import Link from "next/link";
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ProgressDots } from "./WorkBits";
-import { NextDoodle } from "@/doodles";
+import { NextDoodle, PictureDoodle } from "@/doodles";
 import type { Box } from "@/doodles/map";
 import { floorLabel, workState } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
@@ -296,6 +296,14 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
                         </span>
                       </span>
                       <NextDoodle className="h-[22px] w-[22px]" />
+                    </Link>
+                    {/* Walk this chapter's corridor, starting at this wing and floor (PRODUCT.md "Gallery walk"). */}
+                    <Link
+                      href={`/gallery/${ch.id}/?from=map-${current.id}&floor=${shown.floor}`}
+                      className="ml-[58px] inline-flex min-h-11 items-center gap-1.5 font-hand text-lg text-ultramarine underline"
+                    >
+                      <PictureDoodle className="h-5 w-5" /> Walk the rooms
+                      <span className="sr-only"> of Chapter {ch.id}</span>
                     </Link>
                   </li>
                 );

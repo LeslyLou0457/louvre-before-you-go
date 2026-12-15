@@ -1,0 +1,116 @@
+// Build-time data for the gallery walk (PRODUCT.md "Gallery walk"): one 2D
+// painted corridor per chapter, the works hung room by room in module order,
+// works not on view at the end. Runs only on the server during `next build`.
+//
+// The Louvre's records give a work's room, never its place on the wall, so
+// the hang is schematic: rooms are real, positions in them are not. Each photo
+// keeps its own proportions, read from the JPEG file itself, so the corridor
+// can size its frame without cropping or stretching the photo.
+
+import fs from "node:fs";
+import path from "node:path";
+import { floorLabel, isOffView } from "./book";
+import { getBook, type BookChapter, type BookWork } from "./catalogue";
+
+/** Paintings and drawings hang in frames; every other work stands on a plinth. */
+export type HangKind = "frame" | "plinth";
+
+export type GalleryWork = {
+  work: BookWork;
+  kind: HangKind;
+  /** Pixel size of the level photo, when there is one. */
+  photo: { w: number; h: number } | null;
+};
+
+export type GalleryRoom = {
+  /** "711", a numberless place ("Gallery of Five Continents"), or "off" for the works not on view. */
+  key: string;
+  /** "Room 711", the place's own name, or "Not on view right now". */
+  title: string;
+  /** French room name from the record, when there is one. */
+  roomName?: string;
+  /** "Denon · Floor 1", or "" for the works not on view. */
+  where: string;
+  wing?: string;
+  floor?: number;
+  offView: boolean;
+  works: GalleryWork[];
+};
+
+export type GalleryChapter = {
+  chapter: Omit<BookChapter, "works">;
+  rooms: GalleryRoom[];
+  /** All works in corridor order, for the progress hook. */
+  works: BookWork[];
+};
+
+const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings"]);
+
+/** Width and height from a baseline or progressive JPEG's SOF marker, or null if it can't be read. */
+export function jpegSize(file: string): { w: number; h: number } | null {
+  let buf: Buffer;
+  try {
+    buf = fs.readFileSync(file);
+  } catch {
+    return null;
+  }
+  if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) return null;
+    const marker = buf[i + 1];
+    const len = buf.readUInt16BE(i + 2);
+    // SOF0–SOF15, except DHT (C4), JPG (C8) and DAC (CC).
+    if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+      return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+function toGalleryWork(w: BookWork): GalleryWork {
+  const image = w.level?.image;
+  return {
+    work: w,
+    kind: FRAME_DEPARTMENTS.has(w.department) ? "frame" : "plinth",
+    photo: image ? jpegSize(path.join(process.cwd(), "public", image)) : null,
+  };
+}
+
+export function getGallery(id: string): GalleryChapter | null {
+  const c = getBook().chapters.find((x) => x.id === id);
+  if (!c) return null;
+  const rooms: GalleryRoom[] = [];
+  for (const w of c.works.filter((x) => !isOffView(x) && x.location)) {
+    const l = w.location!;
+    const key = l.room ?? l.place ?? "TBD";
+    const last = rooms[rooms.length - 1];
+    if (last && last.key === key) {
+      last.works.push(toGalleryWork(w));
+      continue;
+    }
+    rooms.push({
+      key,
+      title: l.room ? `Room ${l.room}` : key,
+      ...(l.room && l.roomName ? { roomName: l.roomName } : {}),
+      where: `${l.wingName} · Floor ${floorLabel(l.floor)}`,
+      wing: l.wing,
+      floor: l.floor,
+      offView: false,
+      works: [toGalleryWork(w)],
+    });
+  }
+  const off = c.works.filter((x) => isOffView(x) || !x.location);
+  if (off.length) rooms.push({ key: "off", title: "Not on view right now", where: "", offView: true, works: off.map(toGalleryWork) });
+  if (!rooms.some((r) => !r.offView)) return null;
+  const { works: _works, ...chapter } = c;
+  return { chapter, rooms, works: rooms.flatMap((r) => r.works.map((g) => g.work)) };
+}
+
+/** Chapters that have at least one work on view to walk past. */
+export function galleryIds(): string[] {
+  return getBook()
+    .chapters.map((c) => c.id)
+    .filter((id) => getGallery(id) !== null);
+}

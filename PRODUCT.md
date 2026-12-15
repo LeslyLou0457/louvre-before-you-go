@@ -369,7 +369,7 @@ Small PRs, each run and checked at phone width (390 and 320 px) before committin
 | 7 | Recheck routine: `npm run recheck-records` and the 90-day warning; a person rechecks the records before a release | Done |
 | 8 | Content in batches. Each work: record recheck, rights-checked photo, level, close-up round | In progress: 28 of 100 |
 | — | Module gold seal, its one-shot stamp and `sealSeen` | Not built |
-| 9 | Gallery walk: one painted corridor per module, entries from the module page and the wing's floor list | In progress (15 Dec 2026) |
+| 9 | Gallery walk: one painted corridor per module, entries from the module page and the wing's floor list | Done (15 Dec 2026) |
 
 ### Not in 0.6
 
