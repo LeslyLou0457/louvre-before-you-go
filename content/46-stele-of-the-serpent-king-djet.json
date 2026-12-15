@@ -1,0 +1,338 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "stele-of-the-serpent-king-djet",
+    "title": "Stele of the Serpent King (Djet)",
+    "artist": "Egyptian, reign of Djet",
+    "year": "about 3100–2900 BC",
+    "image": "/images/stele-of-the-serpent-king-djet.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Limestone",
+    "dimensions": "143 × 65.5 × 25 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010012035"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "stele-of-the-serpent-king-djet-1",
+      "order": 1,
+      "title": "A king's name in a box",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall slab of pale stone. At the top, a bird stands on a box. Inside the box, a snake.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Three things, stacked like a sign: a bird, a snake, a wall. Read them from top to bottom."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What bird stands on top?",
+          "choices": [
+            {
+              "label": "An eagle of Zeus",
+              "next": "b1a"
+            },
+            {
+              "label": "The falcon of Horus",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A vulture",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not an eagle: a falcon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Eagles crown many emblems.",
+            "truth": "The falcon of the god Horus.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A falcon: the god Horus, standing on the king's name.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a vulture: a falcon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vultures also appear in Egyptian royal art.",
+            "truth": "The falcon of the god Horus.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the box under the falcon for?",
+          "choices": [
+            {
+              "label": "It holds the king's name",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is the god's house",
+              "next": "b2b"
+            },
+            {
+              "label": "It is an offering table",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The box, called a serekh, holds the king's \"Horus name\".",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the god's house: the king's name box.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods were kept in shrines.",
+            "truth": "It holds the king's name.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a table: a name box.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stelae often show offerings.",
+            "truth": "It holds the king's name.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label calls him the Serpent King. Why?",
+          "choices": [
+            {
+              "label": "He kept sacred snakes",
+              "next": "b3a"
+            },
+            {
+              "label": "His real name was never written",
+              "next": "b3b"
+            },
+            {
+              "label": "The snake in the box is his name",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a pet: the snake is a sign that writes his name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptians honoured many animals.",
+            "truth": "The snake in the box spells his name, Djet.",
+            "evidence": "The Louvre record; Amélineau (1899)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is written: the snake in the box is his name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nobody else's name appears on the stone.",
+            "truth": "The snake in the box spells his name, Djet.",
+            "evidence": "The Louvre record; Amélineau (1899)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The snake spells the king's name, Djet. His finder called him \"the Serpent King\".",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the panelled pattern below the snake show?",
+          "choices": [
+            {
+              "label": "A woven mat",
+              "next": "b4a"
+            },
+            {
+              "label": "A building front",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Rows of soldiers",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a mat: a building's walls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The grooves look like weaving.",
+            "truth": "A building front with niches and towers, usually read as the royal palace.",
+            "evidence": "Roeten (2021); Bénédite (1905)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Walls with niches and towers: usually read as the gateway of the royal palace. One early scholar saw the king's tomb instead.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not people: architecture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The upright strips stand in rows.",
+            "truth": "A building front with niches and towers.",
+            "evidence": "Roeten (2021); Bénédite (1905)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The stele was dug up in the 1890s by the French archaeologist Émile Amélineau.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did he find it?",
+          "choices": [
+            {
+              "label": "In the king's tomb at Abydos",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "In a temple in Thebes",
+              "next": "b5b"
+            },
+            {
+              "label": "Beside the Great Pyramid",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. In Djet's tomb at Abydos, the burial ground of Egypt's first kings.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a temple: a tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many stelae stood in temples.",
+            "truth": "In Djet's tomb at Abydos.",
+            "evidence": "The Louvre record; Amélineau (1899)."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not at Giza: in his own tomb at Abydos.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pyramids are Egypt's famous royal tombs.",
+            "truth": "In Djet's tomb at Abydos.",
+            "evidence": "The Louvre record; Amélineau (1899)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How old is it?",
+          "choices": [
+            {
+              "label": "About 2,000 years",
+              "next": "b6a"
+            },
+            {
+              "label": "About 3,300 years",
+              "next": "b6b"
+            },
+            {
+              "label": "About 5,000 years",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Far older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many well-kept stones are Roman.",
+            "truth": "About 5,000 years: from Egypt's first kings.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Older still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tutankhamun's age is the best known.",
+            "truth": "About 5,000 years: from Egypt's first kings.",
+            "evidence": "The Louvre record; Roeten (2021)."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. About 5,000 years: from the time of Egypt's first kings.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "One of the first royal names ever carved in stone. Room 634, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "About 5,000 years ago, one of Egypt's first kings, Djet, had his name carved on this stele: the falcon of Horus stands on a box, the serekh, whose top holds his name, a snake, and whose lower part shows a building front, usually read as the royal palace; it was found in his tomb at Abydos.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010012035",
+        "https://www.persee.fr/doc/piot_1148-6023_1905_num_12_1_1260",
+        "https://archive.org/details/lesnouvellesfoui01am",
+        "https://pes.ff.cuni.cz/wp-content/uploads/sites/13/2021/08/Leo_Roeten_46-78.pdf"
+      ]
+    }
+  ]
+}

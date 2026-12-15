@@ -1,0 +1,391 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "seated-scribe",
+    "title": "The Seated Scribe",
+    "artist": "Egyptian, 4th Dynasty (by style)",
+    "year": "about 2675–2545 BC",
+    "image": "/images/seated-scribe.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Painted limestone; eyes of alabaster, rock crystal and copper",
+    "dimensions": "53.7 × 44 × 35 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010006582"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "seated-scribe-1",
+      "order": 1,
+      "title": "Ready to write",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man sits on the ground, legs crossed, back straight, looking up. He seems to be waiting for someone to speak.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand in front of him and hold his gaze. Then move. Do his eyes follow you?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label calls him a scribe. What was a scribe's job?",
+          "choices": [
+            {
+              "label": "Leading prayers in a temple",
+              "next": "b1a"
+            },
+            {
+              "label": "Writing",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Ruling the land",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not praying: writing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Egyptian statues show people at worship.",
+            "truth": "He is a scribe, ready to write.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A scribe: a man whose job was to write.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a ruler: no throne or crown, and he sits on the ground.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sits very upright and proud.",
+            "truth": "He is a scribe, ready to write.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does he use as a desk?",
+          "choices": [
+            {
+              "label": "His kilt, pulled tight across his lap",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A wooden board",
+              "next": "b2b"
+            },
+            {
+              "label": "The floor",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His white kilt is stretched tight over his crossed legs, so the papyrus lies flat on it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No board: his kilt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scribes did use boards and palettes.",
+            "truth": "The papyrus rests on his tight kilt.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the floor: his lap.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is sitting on the ground.",
+            "truth": "The papyrus rests on his tight kilt.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is in his hands?",
+          "choices": [
+            {
+              "label": "A sword and shield",
+              "next": "b3a"
+            },
+            {
+              "label": "A cup and a loaf",
+              "next": "b3b"
+            },
+            {
+              "label": "A papyrus, and once a reed pen",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not weapons: writing things.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues of men hold weapons.",
+            "truth": "A papyrus in one hand; the other once held a reed pen.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not food: writing things.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tomb statues often go with offerings of food.",
+            "truth": "A papyrus in one hand; the other once held a reed pen.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His left hand holds a papyrus roll. His right hand once held a reed pen, now lost.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at his face. His eyes catch the light.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which material on the label makes his eyes catch the light?",
+          "choices": [
+            {
+              "label": "Copper",
+              "next": "b4a"
+            },
+            {
+              "label": "Rock crystal",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Alabaster",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Copper makes the rim round the eye; the shine is rock crystal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Metal can shine.",
+            "truth": "White stone, a rock-crystal pupil and a metal rim.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A pupil of clear rock crystal, set in white stone with a metal rim like eyelids. The crystal catches the light.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Alabaster is the white of the eye; the shine is rock crystal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Alabaster is the first material named for the eyes.",
+            "truth": "White stone, a rock-crystal pupil and a metal rim.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What colour was his skin painted?",
+          "choices": [
+            {
+              "label": "Reddish brown",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Pale white",
+              "next": "b5b"
+            },
+            {
+              "label": "Gold",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Reddish-brown skin, black hair, a white kilt. Some of the red has flaked off.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "The white is the bare stone where paint fell off.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pale patches show through.",
+            "truth": "His skin was painted red.",
+            "evidence": "Mariette; Maspero."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not gold: red paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt is famous for gold.",
+            "truth": "His skin was painted red.",
+            "evidence": "Mariette; Maspero."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who was he?",
+          "choices": [
+            {
+              "label": "The pharaoh's own son",
+              "next": "b6a"
+            },
+            {
+              "label": "A famous official named in history books",
+              "next": "b6b"
+            },
+            {
+              "label": "Nobody knows his name",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "No inscription says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine statues were often of royals.",
+            "truth": "Nobody knows his name.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "n3"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No: nothing names him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Egyptian officials are known by name.",
+            "truth": "Nobody knows his name.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "n3"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. No name survives with him. He is famous, but we do not know who he was.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He was dug up in the 1850s by the French archaeologist Auguste Mariette.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Where was he found?",
+          "choices": [
+            {
+              "label": "In a palace in Thebes",
+              "next": "b7a"
+            },
+            {
+              "label": "In a tomb at Saqqara",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "In the Great Pyramid",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not a palace: a tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Officials worked in palaces.",
+            "truth": "He was found in a tomb at Saqqara.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "n4"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. In a tomb at Saqqara, the great burial ground near Memphis, close to the Serapeum.",
+          "next": "n4"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Not a pyramid: a tomb at Saqqara.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pyramids are the most famous tombs.",
+            "truth": "He was found in a tomb at Saqqara.",
+            "evidence": "The Louvre record; Maspero."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Still waiting to write, after more than four thousand years. Room 635, Floor 1 of the Sully wing."
+        }
+      },
+      "takeaway": "An Old Kingdom scribe sits cross-legged with papyrus on his lap, his right hand once holding a reed pen; his painted reddish skin and inlaid crystal eyes make him look alive; we do not know his name; he was found in a tomb at Saqqara by Auguste Mariette.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010006582",
+        "https://archive.org/details/lesrapumdememph00marigoog",
+        "https://www.gutenberg.org/ebooks/64387",
+        "https://www.gutenberg.org/ebooks/14400",
+        "https://www.gutenberg.org/ebooks/52830",
+        "https://www.dunod.com/sites/default/files/atoms/files/extrait-light_1.pdf"
+      ]
+    }
+  ]
+}

@@ -84,4 +84,28 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk-black.jpg",
   "great-sphinx-of-tanis":
     "https://commons.wikimedia.org/wiki/File:Grand_sphinx_de_Tanis_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_23_%3B_A_23_%3B_Salt_3837.jpg",
+  "gebel-el-arak-knife":
+    "https://commons.wikimedia.org/wiki/File:Couteau_de_Gebel_el-Arak_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_11517_-_recto_verso.jpg",
+  "seated-scribe":
+    "https://commons.wikimedia.org/wiki/File:Le_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg",
+  "colossal-bust-of-akhenaten":
+    "https://commons.wikimedia.org/wiki/File:Am%C3%A9nophis_IV-Akh%C3%A9naton_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_27112_-_photo_2.jpg",
+  "statue-of-karomama":
+    "https://commons.wikimedia.org/wiki/File:Karomama_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_500_%3B_CC_243.jpg",
+  "mastaba-chapel-of-akhethetep":
+    "https://commons.wikimedia.org/wiki/File:Chapelle_du_mastaba_d%27Akheth%C3%A9tep_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_10958_A.jpg",
+  "antaios-krater":
+    "https://commons.wikimedia.org/wiki/File:Crat%C3%A8re_d%27Ant%C3%A9e_-_Mus%C3%A9e_du_Louvre_AGER_CA_6682_bis_%3B_CA_6682_%3B_Cp_674.c_%3B_Cp_748_-_photo_2.jpg",
+  "head-of-djedefre":
+    "https://commons.wikimedia.org/wiki/File:T%C3%AAte_de_Djedefr%C3%AA_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_12626.jpg",
+  "stele-of-the-serpent-king-djet":
+    "https://commons.wikimedia.org/wiki/File:St%C3%A8le_du_roi_Serpent_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%89gyptiennes_E_11007_-_photo_2.jpg",
+  "stele-of-nefertiabet":
+    "https://commons.wikimedia.org/wiki/File:Princess_Nefertiabet_before_her_meal-E_15591-IMG_9645-gradient.jpg",
+  "mummy-portrait-known-as-leuropeenne":
+    "https://commons.wikimedia.org/wiki/File:Antino%C3%A9%2C_ritratto_di_donna_detta_l%27europea%2C_150-200_ca..jpg",
+  "triad-of-osorkon":
+    "https://commons.wikimedia.org/wiki/File:Horus_family-Louvre-E6204.jpg",
+  "dendera-zodiac":
+    "https://commons.wikimedia.org/wiki/File:Zodiaque_de_Dend%C3%A9ra_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_Egyptiennes_D_38_%3B_E_13482.jpg",
 };
