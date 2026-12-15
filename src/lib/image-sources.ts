@@ -180,4 +180,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Vase_d%27Ali%C3%A9nor_-_Mus%C3%A9e_du_Louvre_Objets_d%27Art_MR_340.jpg",
   "regent-diamond":
     "https://commons.wikimedia.org/wiki/File:Le_R%C3%A9gent_-_Joseph_Cope_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MV_1017.jpg",
+  "sceptre-of-charles-v":
+    "https://commons.wikimedia.org/wiki/File:Sceptre_de_Charles_V_-_Martin-Guillaume_Biennais_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MS_83.jpg",
 };

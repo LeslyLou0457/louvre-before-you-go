@@ -1,0 +1,357 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "sceptre-of-charles-v",
+    "title": "Sceptre of Charles V",
+    "artist": "Attributed to Hennequin du Vivier; altered by Biennais",
+    "year": "before 1380",
+    "image": "/images/sceptre-of-charles-v.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Gold, silver gilt, spinels, pearls, glass",
+    "dimensions": "H. 60 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010113393"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "sceptre-of-charles-v-1",
+      "order": 1,
+      "title": "A king and his famous namesake",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gold rod with a round knob, a lily opening above it, and a tiny seated figure on top, holding his own sceptre and orb.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Kings hold sceptres. Here, a sceptre holds a king."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who sits at the very top?",
+          "choices": [
+            {
+              "label": "King Charles V himself",
+              "next": "b1a"
+            },
+            {
+              "label": "Charlemagne, on a throne",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Saint Louis",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's his sceptre.",
+            "truth": "Charlemagne, the great emperor, enthroned.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380; Félibien (1706)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Charlemagne, the emperor, seated on his throne. The king's own inventory calls him \"saint Charles … emperor of Rome\".",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He's France's royal saint.",
+            "truth": "Charlemagne, enthroned.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380; Félibien (1706)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the throne standing on?",
+          "choices": [
+            {
+              "label": "A golden globe",
+              "next": "b2a"
+            },
+            {
+              "label": "A crouching lion",
+              "next": "b2b"
+            },
+            {
+              "label": "An open lily",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No globe there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers' sceptres often end in an orb.",
+            "truth": "A lily, once enamelled white.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No lion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions often carry thrones.",
+            "truth": "A lily, once enamelled white.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A lily, the flower of the French kings, once enamelled white.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is carved on the round knob below?",
+          "choices": [
+            {
+              "label": "Scenes from Charlemagne's story",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A royal hunt",
+              "next": "b3b"
+            },
+            {
+              "label": "Charles V's coronation",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The knob is carved with the story of Charlemagne.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a hunt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings loved hunting.",
+            "truth": "Scenes from Charlemagne's story.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not his own crowning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a coronation object.",
+            "truth": "Scenes from Charlemagne's story.",
+            "evidence": "The Louvre record; Charles V's inventory of 1380."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Latin, Charles is Carolus, and Charlemagne is Carolus Magnus, Charles the Great. The Louvre points out the message: the new king sets his great namesake above the French lily.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Same name, bigger reputation. Worth borrowing."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How do we know what it looked like in 1380?",
+          "choices": [
+            {
+              "label": "From a painting of the coronation",
+              "next": "b4a"
+            },
+            {
+              "label": "The king's own inventory describes it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "From a drawing made in 1706",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No painting is needed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings record royal ceremonies.",
+            "truth": "The king's own inventory describes it.",
+            "evidence": "The Louvre record; Labarte (1879), who printed the inventory."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The list of Charles V's treasures, drawn up shortly before his death in 1380, describes it piece by piece: the knots, the lilies, the knob, the white lily, Charlemagne in his chair.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That came much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Félibien did draw it, in 1706.",
+            "truth": "The king's own 1380 inventory describes it.",
+            "evidence": "The Louvre record; Labarte (1879)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where was it kept for centuries?",
+          "choices": [
+            {
+              "label": "At the abbey of Saint-Denis",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "In Notre-Dame",
+              "next": "b5b"
+            },
+            {
+              "label": "In a royal palace in Paris",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. In the treasury of Saint-Denis, the abbey near Paris that kept the coronation regalia.",
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's Paris's famous church.",
+            "truth": "In the treasury of Saint-Denis.",
+            "evidence": "The Louvre record; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not with the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was the king's sceptre.",
+            "truth": "In the treasury of Saint-Denis.",
+            "evidence": "The Louvre record; Félibien (1706)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "When Félibien drew it at Saint-Denis in 1706, he measured it at five feet ten inches, nearly two metres. Today it is 60 cm. Under the little throne runs a Latin inscription.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shorter now. Still talking, though."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Does everyone read the inscription the same way?",
+          "choices": [
+            {
+              "label": "Yes, it's perfectly clear",
+              "next": "b6a"
+            },
+            {
+              "label": "It's too worn to read at all",
+              "next": "b6b"
+            },
+            {
+              "label": "No, the ending is disputed",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not the last word.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The first words are clear: SANCTUS KAROLUS MAGNUS, Saint Charles the Great.",
+            "truth": "The ending has been read in different ways.",
+            "evidence": "The Louvre record; Félibien (1706)."
+          },
+          "next": "n4"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Most of it can be read.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old gold gets rubbed.",
+            "truth": "The beginning is clear; the ending has been read in different ways.",
+            "evidence": "The Louvre record; Félibien (1706)."
+          },
+          "next": "n4"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Right. Félibien, like others since 1534, read it ending GALLIA, GERMANIA. The Louvre now says that reading is impossible.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "A small emperor on a white lily, his story on the knob, his name above a king who shared it, and a last word nobody agrees on.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A sceptre that name-drops."
+          }
+        }
+      },
+      "takeaway": "Charles V's gold sceptre puts Charlemagne, enthroned on a white lily, at its top and his story on its knob; we know it from the king's own inventory of 1380; it was kept for centuries at Saint-Denis with the coronation regalia; and people still disagree about how to read its inscription.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010113393",
+        "https://archive.org/details/inventairedumobi00laba",
+        "https://archive.org/details/gri_33125011111552"
+      ]
+    }
+  ]
+}
