@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "canopy-of-charles-vii",
+    "title": "Canopy of Charles VII",
+    "artist": "Jacob de Littemont (?)",
+    "year": "1425–1450",
+    "image": "/images/canopy-of-charles-vii.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Wool and silk tapestry",
+    "dimensions": "292 × 285 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010114435"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "canopy-of-charles-vii-1",
+      "order": 1,
+      "title": "Crowned from above",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge red cloth, taller than a person. A golden sun blazes in the middle, and two angels swoop in from the sides holding a crown.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine sitting in front of this. Now imagine being the person it was made for."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this cloth hang?",
+          "choices": [
+            {
+              "label": "Over a bed",
+              "next": "b1a"
+            },
+            {
+              "label": "Behind a king's throne",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In a cathedral, as a banner",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a bed hanging.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rich beds had cloth canopies.",
+            "truth": "Upright, behind and above a king's throne.",
+            "evidence": "The Louvre record; Belga (2010); Universalis."
+          },
+          "next": "q3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is the upright back of a canopy that hung behind and above King Charles VII's throne.",
+          "next": "q3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not for processions.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Angels suit church banners.",
+            "truth": "Upright, behind and above a king's throne.",
+            "evidence": "The Louvre record; Belga (2010); Universalis."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened when the king sat on his throne?",
+          "choices": [
+            {
+              "label": "Two angels seemed to crown him",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The sun seemed to rise behind him",
+              "next": "b3b"
+            },
+            {
+              "label": "The cloth was lowered to hide him",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Behind him, the two angels seemed to fly down from heaven and crown him.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The sun is there, but the crown is the point.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sun is right in the middle.",
+            "truth": "Two angels seemed to crown him.",
+            "evidence": "The Louvre (Antoine), quoted by Belga; Universalis."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It hung behind him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Canopies can have curtains.",
+            "truth": "Two angels seemed to crown him.",
+            "evidence": "The Louvre (Antoine), quoted by Belga; Universalis."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look again at the centre: a golden sun with long rays, on red.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not just decoration. A sign anyone at court would read."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did the golden sun on red stand for?",
+          "choices": [
+            {
+              "label": "Summer",
+              "next": "b4a"
+            },
+            {
+              "label": "An emblem of the French kings",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The weaver's trademark",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a season.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Suns mean summer.",
+            "truth": "An emblem of the kings of France.",
+            "evidence": "The Louvre record; Universalis."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The golden sun on red was an emblem used by the kings of France in the 1400s.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a maker's mark.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Workshops did mark their work.",
+            "truth": "An emblem of the kings of France.",
+            "evidence": "The Louvre record; Universalis."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The label puts a question mark after the designer's name. Why?",
+          "choices": [
+            {
+              "label": "The name is a nickname",
+              "next": "b5a"
+            },
+            {
+              "label": "He only wove the border",
+              "next": "b5b"
+            },
+            {
+              "label": "It's a good guess, not a certainty",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It's a real name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old artists often went by nicknames.",
+            "truth": "The design is only attributed to him, on grounds of style.",
+            "evidence": "The Louvre record; Belga (2010); Universalis."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "That isn't the doubt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big tapestries had many hands.",
+            "truth": "The design is only attributed to him, on grounds of style.",
+            "evidence": "The Louvre record; Belga (2010); Universalis."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Right. The Louvre gives Jacob de Littemont, a court painter of Flemish origin, on the evidence of style. Other writers say \"probably\" or \"perhaps\".",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A throne canopy, a king crowned by angels every time he sat down, a royal sun, and a designer we can only guess at. The Louvre bought it around 2010 with help from the Friends of the Louvre.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Angels on call, every day of the reign. Good arrangement."
+          }
+        }
+      },
+      "takeaway": "This red tapestry hung upright behind King Charles VII's throne; when he sat, two angels seemed to fly down and crown him; the golden sun on red was a royal emblem; it may have been designed by the court painter Jacob de Littemont; and the Louvre bought it around 2010 with help from the Friends of the Louvre.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010114435",
+        "https://www.persee.fr/doc/bsnaf_0081-1181_2015_num_2010_1_12112",
+        "https://www.rtbf.be/article/un-dais-somptueux-pour-le-trone-de-charles-vii-rejoint-le-louvre-7763094",
+        "https://www.universalis.fr/encyclopedie/les-arts-en-france-sous-charles-vii-exposition/2-de-multiples-foyers-de-creation/"
+      ]
+    }
+  ]
+}

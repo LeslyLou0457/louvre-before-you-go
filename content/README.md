@@ -101,3 +101,4 @@ Five level files built from the playbook doc (https://claude.ai/code/artifact/ff
 - 2026-12-14 (Sceptre of Charles V): `87-sceptre-of-charles-v.json` (6 questions), built from `research/works/sceptre-of-charles-v/REVIEW.md` and `content-plans/sceptre-of-charles-v/QUESTIONS.md`.
 - 2026-12-14 (Hunts of Maximilian: December): `88-hunts-of-maximilian-december.json` (5 questions), built from `research/works/hunts-of-maximilian-december/REVIEW.md` and `content-plans/hunts-of-maximilian-december/QUESTIONS.md`.
 - 2026-12-14 (Crown of Louis XV): `89-crown-of-louis-xv.json` (5 questions), built from `research/works/crown-of-louis-xv/REVIEW.md` and `content-plans/crown-of-louis-xv/QUESTIONS.md`.
+- 2026-12-14 (Canopy of Charles VII): `90-canopy-of-charles-vii.json` (4 questions), built from `research/works/canopy-of-charles-vii/REVIEW.md` and `content-plans/canopy-of-charles-vii/QUESTIONS.md`.
