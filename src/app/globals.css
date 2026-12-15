@@ -160,3 +160,96 @@ body {
   outline: 3px solid var(--color-ultramarine);
   outline-offset: -3px;
 }
+
+/* ---- Gallery cats (PRODUCT.md "Gallery walk": TT and Lulu walk with you) ----
+   Only transforms on the cat, its pose wrapper and its part groups; the
+   textured shapes inside never move themselves. */
+.gc { position: absolute; left: 0; bottom: 3px; will-change: transform; }
+.gc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gc-face { transform-origin: 50% 100%; }
+.gc.is-left .gc-face { transform: scaleX(-1); }
+.gc-lulu { --gait: 0.34s; }
+.gc-tt { --gait: 0.28s; }
+
+/* Idle: a slow tail swish. */
+.gc .gc-tail { animation: gc-swish 2.6s ease-in-out infinite alternate; }
+.gc-tt .gc-tail { animation-duration: 1.7s; }
+@keyframes gc-swish { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+
+/* Running: a little gallop. */
+.gc.is-run .gc-leg-bn, .gc.is-run .gc-leg-ff { animation: gc-stride var(--gait) ease-in-out infinite; }
+.gc.is-run .gc-leg-bf, .gc.is-run .gc-leg-fn { animation: gc-stride var(--gait) ease-in-out infinite; animation-delay: calc(var(--gait) / -2); }
+.gc.is-run .gc-body { animation: gc-bob calc(var(--gait) / 2) ease-in-out infinite alternate; }
+.gc.is-run .gc-tail { animation: none; transform: rotate(-22deg); transition: transform 0.2s; }
+.gc.is-run .gc-pose { animation: none !important; transform: none; }
+@keyframes gc-stride { 0%, 100% { transform: rotate(32deg); } 50% { transform: rotate(-32deg); } }
+@keyframes gc-bob { from { transform: translateY(0) rotate(0); } to { transform: translateY(-4px) rotate(-2.5deg); } }
+
+/* Playing, once you stop: Lulu stretches long and swats; TT wiggles and pounces at her tail. */
+.gc-layer.is-play .gc-lulu:not(.is-run) .gc-body { animation: gc-l-body 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-lulu:not(.is-run) .gc-leg-fn { animation: gc-l-fn 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-lulu:not(.is-run) .gc-leg-ff { animation: gc-l-ff 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-lulu:not(.is-run) .gc-head { animation: gc-l-head 6.4s ease-in-out infinite; }
+@keyframes gc-l-body {
+  0%, 20%, 50%, 100% { transform: none; }
+  28%, 42% { transform: translateX(-5px) rotate(-9deg) scaleX(1.06); }
+}
+@keyframes gc-l-fn {
+  0%, 20%, 50%, 66%, 100% { transform: none; }
+  28%, 42% { transform: rotate(-52deg); }
+  70% { transform: rotate(-95deg); } 73% { transform: rotate(-20deg); }
+  76% { transform: rotate(-95deg); } 80% { transform: none; }
+}
+@keyframes gc-l-ff {
+  0%, 20%, 50%, 100% { transform: none; }
+  28%, 42% { transform: rotate(-44deg); }
+}
+@keyframes gc-l-head {
+  0%, 50%, 62%, 100% { transform: none; }
+  30%, 40% { transform: rotate(6deg); }
+  86%, 94% { transform: rotate(-12deg); }
+}
+
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-pose { animation: gc-t-pose 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-body { animation: gc-t-body 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-leg-fn,
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-leg-ff { animation: gc-t-front 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-leg-bn,
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-leg-bf { animation: gc-t-back 6.4s ease-in-out infinite; }
+.gc-layer.is-play .gc-tt:not(.is-run) .gc-tail { animation: gc-t-tail 6.4s ease-in-out infinite; }
+@keyframes gc-t-pose {
+  0%, 30% { transform: none; }
+  14% { transform: translateX(-2px); } 16% { transform: translateX(2px); } 18% { transform: translateX(-2px); }
+  20% { transform: translateX(2px); } 22% { transform: translateX(-2px); } 24% { transform: translateX(2px); }
+  40% { transform: translate(26px, -30px) rotate(-12deg); }
+  48%, 66% { transform: translateX(44px); }
+  72% { transform: translate(30px, -12px) rotate(8deg); }
+  78% { transform: translateX(16px); }
+  84% { transform: translate(6px, -8px); }
+  90%, 100% { transform: none; }
+}
+@keyframes gc-t-body {
+  0%, 8%, 32%, 100% { transform: none; }
+  12%, 28% { transform: translateY(5px) rotate(4deg); }
+  52%, 62% { transform: translateY(2px) rotate(-3deg); }
+}
+@keyframes gc-t-front {
+  0%, 32%, 48%, 100% { transform: none; }
+  38%, 42% { transform: rotate(-58deg); }
+  54% { transform: rotate(-80deg); } 58% { transform: rotate(-10deg); } 62% { transform: rotate(-80deg); } 66% { transform: none; }
+}
+@keyframes gc-t-back {
+  0%, 32%, 48%, 100% { transform: none; }
+  38%, 42% { transform: rotate(48deg); }
+}
+@keyframes gc-t-tail {
+  0%, 100% { transform: rotate(0); }
+  12%, 28% { transform: rotate(-10deg); } 16% { transform: rotate(12deg); } 20% { transform: rotate(-10deg); } 24% { transform: rotate(12deg); }
+  40% { transform: rotate(-30deg); }
+}
+
+.gc-layer.is-paused * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gc, .gc * { animation: none !important; transition: none !important; }
+}

@@ -13,11 +13,11 @@
 //   TT     grey-brown tabby kitten, white chest and chin, little necktie
 //   Lesly  calico (white, orange, black), pearl earring, blue and yellow turban
 
-const INK = "#1e1a18";
-const PINK = "#ef8fa0";
+export const INK = "#1e1a18";
+export const PINK = "#ef8fa0";
 
 /** Seeded wobbly blob: an organic closed path around (cx, cy). */
-function blob(cx: number, cy: number, rx: number, ry: number, seed: number, rot = 0, j = 0.12, n = 9): string {
+export function blob(cx: number, cy: number, rx: number, ry: number, seed: number, rot = 0, j = 0.12, n = 9): string {
   let s = seed * 9301 + 49297;
   const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   const pts: [number, number][] = [];
@@ -75,7 +75,7 @@ function spiral(cx: number, cy: number, rx: number, ry: number, seed: number, ro
 }
 
 /** A crayon patch: filled blob, a dashed broken rim and circular crayon strokes on top. */
-function patch(u: string, cx: number, cy: number, rx: number, ry: number, seed: number, col: string, rot = 0, lite = "#fff"): string {
+export function patch(u: string, cx: number, cy: number, rx: number, ry: number, seed: number, col: string, rot = 0, lite = "#fff"): string {
   const d = blob(cx, cy, rx, ry, seed, rot);
   const turns = Math.max(3, Math.round(Math.max(rx, ry) / 4));
   return `<g filter="url(#c${u})"><path d="${d}" fill="${col}"/><path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="2.5 2"/>` +
@@ -84,12 +84,12 @@ function patch(u: string, cx: number, cy: number, rx: number, ry: number, seed: 
 }
 
 /** A crayon stripe (tabby marking): a short thick stroke with a ragged edge. */
-function stripe(u: string, d: string, col: string, w = 7): string {
+export function stripe(u: string, d: string, col: string, w = 7): string {
   return `<g filter="url(#c${u})"><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/></g>`;
 }
 
 // ---- shared face, at head centre (x, y), scale s ----
-function eyes(x: number, y: number, s: number, iris?: string): string {
+export function eyes(x: number, y: number, s: number, iris?: string): string {
   const e = (ex: number) =>
     iris
       ? `<ellipse cx="${ex}" cy="${y}" rx="${3.6 * s}" ry="${4.8 * s}" fill="${iris}"/><ellipse cx="${ex}" cy="${y + 0.6 * s}" rx="${1.9 * s}" ry="${3.4 * s}" fill="${INK}"/><circle cx="${ex + 1.1 * s}" cy="${y - 1.8 * s}" r="${0.9 * s}" fill="#fff"/>`
@@ -100,19 +100,19 @@ function squint(x: number, y: number, s: number): string {
   const a = (ex: number) => `<path d="M${ex - 4.5 * s},${y + 1 * s} Q${ex},${y - 4 * s} ${ex + 4.5 * s},${y + 1 * s}" fill="none" stroke="${INK}" stroke-width="${2 * s}" stroke-linecap="round"/>`;
   return a(x - 15 * s) + a(x + 15 * s);
 }
-function muzzle(x: number, y: number, s: number, col: string): string {
+export function muzzle(x: number, y: number, s: number, col: string): string {
   return `<ellipse cx="${x - 6 * s}" cy="${y + 12 * s}" rx="${8 * s}" ry="${6.5 * s}" fill="${col}"/><ellipse cx="${x + 6 * s}" cy="${y + 12 * s}" rx="${8 * s}" ry="${6.5 * s}" fill="${col}"/>`;
 }
-function nose(x: number, y: number, s: number): string {
+export function nose(x: number, y: number, s: number): string {
   return `<path d="M${x - 3.6 * s},${y + 5 * s} L${x + 3.6 * s},${y + 5 * s} L${x},${y + 9.5 * s}Z" fill="${PINK}" stroke="${PINK}" stroke-width="${0.8 * s}" stroke-linejoin="round"/>`;
 }
-function mouthW(x: number, y: number, s: number): string {
+export function mouthW(x: number, y: number, s: number): string {
   return `<path d="M${x - 5 * s},${y + 12 * s} Q${x - 4.5 * s},${y + 17 * s} ${x - 1.5 * s},${y + 15 * s} Q${x},${y + 13 * s} ${x},${y + 10 * s} M${x},${y + 13 * s} Q${x},${y + 13 * s} ${x + 1.5 * s},${y + 15 * s} Q${x + 4.5 * s},${y + 17 * s} ${x + 5 * s},${y + 12 * s}" fill="none" stroke="${INK}" stroke-width="${1.5 * s}" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 function mouthOpen(x: number, y: number, s: number): string {
   return `<ellipse cx="${x}" cy="${y + 15 * s}" rx="${4.5 * s}" ry="${4.2 * s}" fill="#8a2a2a"/><ellipse cx="${x}" cy="${y + 17 * s}" rx="${2.6 * s}" ry="${1.8 * s}" fill="${PINK}"/>`;
 }
-function whiskers(x: number, y: number, s: number, col = INK): string {
+export function whiskers(x: number, y: number, s: number, col = INK): string {
   const w = (dir: number) =>
     [-3, 1, 5]
       .map((dy, i) => `M${x + dir * 12 * s},${y + (11 + dy * 0.4) * s} L${x + dir * (34 - i * 2) * s},${y + (8 + dy * 1.3) * s}`)
@@ -178,7 +178,7 @@ const LESLY_COAT: Coat = {
 };
 
 /** Red painter's beret, tilted, on a head whose top is near (100, 50) * scale. */
-function beret(x: number, y: number, s: number, u: string): string {
+export function beret(x: number, y: number, s: number, u: string): string {
   return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(-14) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="11" fill="#cf3a2c"/><path d="M-24,-2 Q-4,-22 26,-4Z" fill="#cf3a2c"/><path d="M-2,-14 q2,-8 6,-8" fill="none" stroke="#cf3a2c" stroke-width="4" stroke-linecap="round"/><path d="M-26,4 Q0,12 28,3" fill="none" stroke="#9e2a20" stroke-width="2" opacity=".6"/></g>`;
 }
 

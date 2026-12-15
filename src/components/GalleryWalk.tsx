@@ -14,6 +14,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import GalleryCats from "./GalleryCats";
 import LabelSheet from "./LabelSheet";
 import TabBar, { TAB_BAR_SPACE } from "./TabBar";
 import { BackDoodle, CheckDoodle, NextDoodle, PictureDoodle, PlayDoodle, ZoomDoodle } from "@/doodles";
@@ -194,6 +195,8 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
             );
           })}
         </div>
+        {/* TT and Lulu on the floor, walking with you (decoration). */}
+        <GalleryCats scroller={scroller} height={S.height} paused={open !== null} />
       </section>
 
       <div className="mt-2 flex items-center gap-2">
