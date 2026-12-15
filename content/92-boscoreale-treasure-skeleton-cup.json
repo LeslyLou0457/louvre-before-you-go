@@ -1,0 +1,301 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "boscoreale-treasure-skeleton-cup",
+    "title": "Boscoreale Treasure: Skeleton Cup",
+    "artist": "Roman Imperial, Italy",
+    "year": "c. 25 BC–AD 25",
+    "image": "/images/boscoreale-treasure-skeleton-cup.jpg",
+    "imageCredit": "Photo: plate VII in Héron de Villefosse, Le trésor de Boscoreale (1899), via the Internet Archive · public domain",
+    "medium": "Silver",
+    "dimensions": "H. 10.5 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010256165"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "boscoreale-treasure-skeleton-cup-1",
+      "order": 1,
+      "title": "Drinking with skeletons",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small cup, about the height of your hand. Around it, thin skeletons dance, talk and play music.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the ribs. Someone took great care to make death look this lively."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Next to the skeletons are tiny Greek words: names and short sayings.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who are the skeletons meant to be?",
+          "choices": [
+            {
+              "label": "The owner's dead relatives",
+              "next": "b2a"
+            },
+            {
+              "label": "Gladiators killed in the arena",
+              "next": "b2b"
+            },
+            {
+              "label": "Famous poets and philosophers",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not family: famous Greeks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Skeletons make us think of the family dead.",
+            "truth": "They are famous Greek poets and philosophers, shown as skeletons and gently mocked.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not fighters: thinkers and poets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Romans loved the arena.",
+            "truth": "The names written beside them are those of Greek poets and philosophers.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They are labelled as famous Greek poets and thinkers. Here the Louvre reads names such as Menander, Archilochus and Euripides. The scenes poke fun at life, and at what poetry and philosophy make of it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was this cup made on its own?",
+          "choices": [
+            {
+              "label": "No: it is one of a matching pair",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes: it is unique",
+              "next": "b3b"
+            },
+            {
+              "label": "No: one of a set of twelve",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It has a twin, the same size, also covered with skeletons in four scenes. Both are in the Louvre.",
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It has a twin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Few cups like it survive.",
+            "truth": "It is one of a matching pair.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not twelve: a pair.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Romans owned large silver services.",
+            "truth": "The skeleton cups are a pair of two.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "On the twin cup, the skeleton of the philosopher Epicurus reaches for a huge cake while a pig begs for a share. The skeleton of Zeno points at him in scorn.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does a Greek inscription on the twin cup tell the drinker?",
+          "choices": [
+            {
+              "label": "\"Remember the gods at every meal\"",
+              "next": "b4a"
+            },
+            {
+              "label": "\"Drink in moderation\"",
+              "next": "b4b"
+            },
+            {
+              "label": "\"Enjoy life: tomorrow is uncertain\"",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not the gods: life itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Romans often honoured the gods at dinner.",
+            "truth": "It says: while you live, enjoy your share, for tomorrow is uncertain.",
+            "evidence": "Villefosse (1899); Mau and Kelsey (1902)."
+          },
+          "next": "n4"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The opposite, more or less.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Moralists warned against excess.",
+            "truth": "It says: while you live, enjoy your share, for tomorrow is uncertain.",
+            "evidence": "Villefosse (1899); Mau and Kelsey (1902)."
+          },
+          "next": "n4"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. \"So long as you live, take your full share of life, for the morrow is uncertain.\"",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The cups were found in Italy, near Pompeii, together with many other pieces of silver.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where exactly was the treasure found?",
+          "choices": [
+            {
+              "label": "In a tomb",
+              "next": "b5a"
+            },
+            {
+              "label": "In a wine-press cistern of a farm",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "In Pompeii's main square",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not a tomb, despite the skeletons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Skeleton cups seem made for a grave.",
+            "truth": "It lay in the cistern of the wine-press room of a farm villa at Boscoreale.",
+            "evidence": "Giroire (2019), for the Louvre; Mau and Kelsey (1902)."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. In a farm villa at Boscoreale that made wine, in the cistern under the room of the wine presses.",
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not in the town: in a country villa nearby.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pompeii is the famous site nearby.",
+            "truth": "It was in a farm villa at Boscoreale, in the wine-press cistern.",
+            "evidence": "Giroire (2019); Mau and Kelsey (1902)."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "How did it come to the Louvre?",
+          "choices": [
+            {
+              "label": "A gift from Baron Edmond de Rothschild",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon's armies took it",
+              "next": "b6b"
+            },
+            {
+              "label": "It was found in Paris",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. Baron Edmond de Rothschild gave the silver to the Louvre.",
+          "next": "n5"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Not plunder: a gift.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon brought many Italian treasures to Paris.",
+            "truth": "Baron Edmond de Rothschild gave it to the Louvre.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "n5"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "It came from Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Roman objects are found in France too.",
+            "truth": "It was found at Boscoreale, near Pompeii, and given by Rothschild.",
+            "evidence": "The Louvre record; Mau and Kelsey (1902)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "A cup that laughs at death. It is not on display at the moment; its twin and the rest of the treasure belong to the Louvre too."
+        }
+      },
+      "takeaway": "A Roman silver drinking cup covered with skeletons that mock famous Greek poets and philosophers; its twin cup tells the drinker to enjoy life, for tomorrow is uncertain; the pair was found in the wine-press cistern of a farm villa at Boscoreale, near Pompeii, and given to the Louvre by Baron Edmond de Rothschild.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010256165",
+        "https://archive.org/details/letresordeboscor00hero",
+        "https://archive.org/details/pompeiiitslifear01maua"
+      ]
+    }
+  ]
+}
