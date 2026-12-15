@@ -1,5 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
-#  - artist heads v1 (project files design/heads-v1/*.svg) plus three new heads drawn here
+#  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
+#    (three in October, eight more in heads v2, December 2026)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -68,6 +69,73 @@ g += P("M118,30 L126,46 L134,32Z","#3A3533")+S("M50,66 Q100,54 152,64","#3A3533"
 g += nose(114,"#D89C80")
 NEW["castiglione"] = (g, eyes(c="#2F4B6E",s=2.8), mouth(131,"#C8372D"))
 
+# ---- heads v2 (approved 2026-12-15; design/heads-v2/review) ----
+def wig(cx,cy,col,hi,seed,big=1.0,side=True,curls=None):
+    g=P(blob(cx,cy,48*big,34*big,seed,.06),col)
+    pts=curls or [(56,92,14),(54,114,14),(58,136,13),(64,70,14),(144,92,14),(146,114,14),(142,136,13),(136,70,14),(80,54,15),(100,48,16),(120,54,15)]
+    for i,(x,y,r) in enumerate(pts): g+=P(blob(x,y,r*big,r*.92*big,seed+10+i,.12,8),col)
+    for i,(x,y,r) in enumerate(pts[:8]): g+=S(f"M{x-6},{y+2} q6,-7 12,0",hi,1.6,.75)
+    return g
+# --- Canova: Self-portrait, 1790, Uffizi. Dark hair brushed back off a high forehead, bunched over the ears; long pale face; dark coat, white shirt frill.
+g=P(SH,"#24242A")+P("M84,150 Q100,170 116,150 L110,142 Q100,152 90,142Z","#F4F0E8")+P("M92,152 l8,22 l8,-22","#E8E2D6")+P(NECK,"#EFCDB6")
+g+=P("M66,118 C58,100 60,80 70,70 C74,84 74,100 74,118Z","#2E2523")+P("M134,118 C142,100 140,80 130,70 C126,84 126,100 126,118Z","#2E2523")+P(blob(100,62,30,12,23,.08,9),"#2E2523")
+g+=P(FACE,"#F0CCB2")
+g+=P("M70,90 C70,74 82,62 92,60 C86,68 78,78 76,96Z","#2E2523")+P("M130,90 C130,74 118,62 108,60 C114,68 122,78 124,96Z","#2E2523")
+for d in ["M60,86 q4,8 2,16","M140,86 q-4,8 -2,16"]: g+=S(d,"#4A3A36")
+g+=nose(116,"#D49C80")
+NEW["canova"]=(g,eyes(105),mouth(129))
+# --- Guillaume Coustou: J.-F. Delyen, Portrait of Guillaume Coustou, 1725, Louvre INV 6408. Huge fair curled wig, open-necked white shirt, blue-grey coat.
+g=P(SH,"#8E9AA6")+P("M82,150 Q100,176 118,150 L112,140 Q100,154 88,140Z","#F6F2EA")+P(NECK,"#F0CDB4")
+g+=wig(100,86,"#D9C08A","#B39457",31,1.08)
+g+=P(FACE,"#F2CDB3")+P(blob(100,66,24,8,35,.1,8),"#D9C08A")
+g+=nose(115,"#D99B80")
+NEW["coustou"]=(g,eyes(),mouth(128))
+# --- Pierre Puget: Self-portrait, Musée Granet, Aix-en-Provence. Bald crown, bushy dark curls at the sides, wide white collar over black.
+g=P(SH,"#1D1C1E")+P("M66,152 C78,146 92,148 100,156 C108,148 122,146 134,152 C128,166 112,168 100,160 C88,168 72,166 66,152Z","#F2EEE6")+P(NECK,"#E6B999")
+for i,(x,y,r) in enumerate([(62,92,15),(58,112,14),(64,130,12),(138,92,15),(142,112,14),(136,130,12),(72,74,11),(128,74,11)]): g+=P(blob(x,y,r,r*.95,50+i,.14,8),"#3A2C26")
+g+=P(FACE,"#ECC1A2")
+for d in ["M56,98 q6,-6 12,0","M132,98 q6,-6 12,0","M58,120 q6,-6 12,0","M130,120 q6,-6 12,0"]: g+=S(d,"#5A463C")
+g+=P(blob(100,121,10,2.2,57,.1,8),"#B58C76","0.6")
+g+=nose(114,"#C98F74")
+NEW["puget"]=(g,eyes(104),mouth(129))
+# --- Barye: Léon Bonnat, Portrait of Barye, 1885, Walters Art Museum. Bald dome, grey side hair, heavy jowls and a stern look; black coat, white collar, black tie, red rosette.
+g=P(SH,"#1B1A1C")+P("M84,150 Q100,160 116,150 L112,142 Q100,150 88,142Z","#F4F0E8")+P("M94,150 Q100,156 106,150 L104,146 Q100,150 96,146Z","#151313")+E(126,162,3,3,"#C8372D")+P(NECK,"#E9BFA0")
+g+=P(FACE,"#EDC4A6")
+g+=P("M68,112 C66,128 74,142 90,148 C80,138 74,126 74,112Z","#E2B393")+P("M132,112 C134,128 126,142 110,148 C120,138 126,126 126,112Z","#E2B393")
+g+=P(blob(66,96,8,13,61,.12,8),"#B7B2AA")+P(blob(134,96,8,13,62,.12,8),"#B7B2AA")+P(blob(100,64,16,6,63,.12,8),"#C9C4BC","0.8")
+g+=P("M78,95 C84,92 92,94 95,98 C90,97 84,97 78,98Z","#8A8279")+P("M122,95 C116,92 108,94 105,98 C110,97 116,97 122,98Z","#8A8279")
+g+=nose(115,"#C98A6E")
+NEW["barye"]=(g,eyes(103),mouth(130))
+# --- Houdon: Rembrandt Peale, Portrait of Jean-Antoine Houdon, 1808. Grey hair brushed forward and receding, ruddy cheeks; black coat, white cravat and jabot.
+g=P(SH,"#1F1E22")+P("M86,148 Q100,160 114,148 L112,140 Q100,148 88,140Z","#F6F2EA")+P("M92,152 C88,162 96,172 100,176 C104,172 112,162 108,152Z","#F0ECE4")+P(NECK,"#F0CBB0")
+g+=P(blob(64,96,10,16,71,.12,8),"#9E9A94")+P(blob(136,96,10,16,72,.12,8),"#9E9A94")
+g+=P(FACE,"#F2C9AE")
+g+=P("M74,84 C76,70 88,62 100,62 C112,62 124,70 126,84 C118,76 108,72 100,74 C94,72 84,74 74,84Z","#A9A39A")+P(blob(96,70,10,6,73,.2,7),"#A9A39A")
+g+=E(82,116,7,5,"#E9928A")+E(118,116,7,5,"#E9928A")
+g+=nose(114,"#D2917A")
+NEW["houdon"]=(g,eyes(103),mouth(128))
+# --- Fra Angelico: Luca Signorelli, Deeds of the Antichrist (c. 1501), Orvieto Cathedral, traditional posthumous likeness. Black skullcap, Dominican black cloak over white.
+g=P(SH,"#1A1919")+P("M84,148 L100,184 L116,148 Q100,156 84,148Z","#F1EDE4")+P(NECK,"#E4AE8C")
+g+=P(FACE,"#E8B391")
+g+=P("M64,94 C60,70 78,50 100,50 C122,50 140,70 136,94 C126,82 114,76 100,76 C86,76 74,82 64,94Z","#1C1B1D")
+g+=nose(115,"#C4866A")
+NEW["angelico"]=(g,eyes(105),mouth(129))
+# --- Paolo Uccello: Five Masters of the Florentine Renaissance (Louvre, INV 267), his panel. Pale grey hood wrapped high, long white beard, red robe.
+g=P(SH,"#A8382E")+P(NECK,"#E8B696")+P(FACE,"#ECBC9C")
+g+=P("M70,112 C72,124 84,130 100,130 C116,130 128,124 130,112 C134,132 130,160 122,174 C114,184 86,184 78,174 C70,160 66,132 70,112Z","#ECE9E2")
+g+=P("M84,122 C88,117 112,117 116,122 C112,127 106,126 100,126 C94,126 88,127 84,122Z","#E6E2DA")
+for d in ["M86,138 q2,14 6,26","M100,136 l0,34","M114,138 q-2,14 -6,26"]: g+=S(d,"#BDB8AE")
+g+=P("M60,104 C54,70 70,38 102,34 C134,32 150,62 144,100 C140,86 132,80 126,80 C118,72 82,72 74,80 C68,82 62,92 60,104Z","#C9C6C0")
+for d in ["M70,60 q30,-14 64,-2","M66,76 q34,-12 70,0"]: g+=S(d,"#A8A49C",1.8,.8)
+g+=nose(113,"#CC8C70")
+NEW["uccello"]=(g,eyes(102),mouth(124))
+# --- Watteau: Rosalba Carriera, Portrait of Antoine Watteau, 1721, Museo civico, Treviso. Big powdered grey wig, long pale face, white cravat, brown coat.
+g=P(SH,"#6E5636")+P("M84,148 C86,160 94,176 100,180 C106,176 114,160 116,148 C108,152 92,152 84,148Z","#F6F3EE")+P(NECK,"#F3D6C2")
+g+=wig(100,88,"#C7C3BC","#A29E96",81,1.05)
+g+=P(FACE,"#F4D5C0")+P(blob(100,66,24,8,85,.1,8),"#C7C3BC")
+g+=nose(116,"#DDA790")
+NEW["watteau"]=(g,eyes(104,s=2.5),mouth(129))
+
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
@@ -82,7 +150,7 @@ def split_v1(name):
     return inner, em, E(m[0],m[1],m[2],m[3],m[4])
 
 HEADS = {}
-for n in ["leonardo","delacroix","ingres","david","caravaggio","titian"]:
+for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
 def open_mouth(m):
