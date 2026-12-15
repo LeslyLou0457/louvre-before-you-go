@@ -1,0 +1,259 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "jewel-coffer-of-louis-xiv",
+    "title": "Jewel Coffer of Louis XIV",
+    "artist": "Jakob Blanck, goldsmith",
+    "year": "1677",
+    "image": "/images/jewel-coffer-of-louis-xiv.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Oak covered in blue silk, gold panels and feet",
+    "dimensions": "25.2 × 47.5 × 36.2 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010097019"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "jewel-coffer-of-louis-xiv-1",
+      "order": 1,
+      "title": "Gold lace on a box",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A box about half a metre long. Every side you can see is covered in gold so fine it looks like lace.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A box that dresses better than most kings. Let's look closer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does the gold look like lace?",
+          "choices": [
+            {
+              "label": "It is real gold lace, sewn on",
+              "next": "b1a"
+            },
+            {
+              "label": "The gold is pierced right through",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It is gold paint on carved wood",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not thread.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold lace was used on royal clothes.",
+            "truth": "Solid gold panels, pierced right through, over silk.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The gold panels are cut through (openwork), so the silk underneath shows between the leaves and flowers.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gilded wood was common.",
+            "truth": "Solid gold panels, pierced right through, over silk.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What grows through the gold?",
+          "choices": [
+            {
+              "label": "Lions and eagles",
+              "next": "b2a"
+            },
+            {
+              "label": "Stars and suns",
+              "next": "b2b"
+            },
+            {
+              "label": "Flowers on scrolling leaves",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No animals in the scrolls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal objects love lions and eagles.",
+            "truth": "Flowers on scrolling leaves.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not stars.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Louis XIV was the Sun King.",
+            "truth": "Flowers on scrolling leaves.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Big curling acanthus leaves full of flowers. The Louvre names roses, tulips, zinnias, narcissi, carnations and lilies.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What shape are its golden feet?",
+          "choices": [
+            {
+              "label": "Lion's paws",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Eagle's claws",
+              "next": "b3b"
+            },
+            {
+              "label": "Dolphins",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Four solid-gold lion's paws, each resting on a small round base.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Look at the toes: they're furry paws.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Claws also grip things.",
+            "truth": "Lion's paws.",
+            "evidence": "The Louvre record; the photo."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No dolphins.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dolphins held up much French furniture.",
+            "truth": "Lion's paws.",
+            "evidence": "The Louvre record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Now a puzzle. The Louvre's record says the coffer was paid for in spring 1676, to the widow of Jean Pitan, a goldsmith to the king.",
+          "next": "n2b"
+        },
+        "n2b": {
+          "type": "story",
+          "text": "But in 1791 the Crown's inventory listed a wooden coffer with five faces of openwork gold flowers on blue silk, among the objects from Cardinal Richelieu's chapel, which he had given to the Crown.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two old records. One box. They don't agree."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "So where did the coffer come from?",
+          "choices": [
+            {
+              "label": "Made for Louis XIV, no doubt about it",
+              "next": "b4a"
+            },
+            {
+              "label": "The old records disagree",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was Richelieu's, for certain",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That's one side only.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's called Louis XIV's coffer, and the Louvre has the 1676 payment.",
+            "truth": "The records disagree: a 1676 payment for the king, or a place among Richelieu's chapel objects in 1791.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. The Louvre's 1676 payment points to Louis XIV. The 1791 inventory files a matching coffer with Richelieu's chapel. Maybe the inventory only grouped it there, maybe not. The question is open.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That's the other side only.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The 1791 inventory lists it with his chapel.",
+            "truth": "The records disagree: a 1676 payment for the king, or a place among Richelieu's chapel objects in 1791.",
+            "evidence": "The Louvre record; the 1791 inventory, printed by Bapst (1889)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Pierced gold, a garden of flowers, lion's paws, and an origin two records argue over. It stayed with the kings into the 1800s; the Louvre says it stood in the bedrooms of Louis XVIII and Charles X.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Some boxes keep secrets. This one keeps a debate."
+          }
+        }
+      },
+      "takeaway": "This small oak coffer is dressed in pierced gold scrolls full of flowers, laid over blue silk and set on lion's-paw feet; the Louvre says it was paid for in 1676 for Louis XIV, while the 1791 inventory of the Crown jewels lists a matching coffer among the objects from Cardinal Richelieu's chapel, so its first story is still open.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010097019",
+        "https://archive.org/details/histoiredesjoyau00bapsuoft"
+      ]
+    }
+  ]
+}
