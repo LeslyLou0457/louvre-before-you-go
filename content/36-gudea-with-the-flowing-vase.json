@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "gudea-with-the-flowing-vase",
+    "title": "Gudea with the Flowing Vase",
+    "artist": "Neo-Sumerian, Gudea of Lagash",
+    "year": "about 2120–2110 BC",
+    "image": "/images/gudea-with-the-flowing-vase.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Dolerite",
+    "dimensions": "62 × 25.6 × 16 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010119651"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "gudea-with-the-flowing-vase-1",
+      "order": 1,
+      "title": "The vase that never runs dry",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small statue of dark, hard stone. A man in a long robe, one shoulder bare, holds a little vase against his chest.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the vase. Now follow the water. Where does it go, and who is swimming in it?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label names him Gudea. Who was he?",
+          "choices": [
+            {
+              "label": "A god of rivers",
+              "next": "b1a"
+            },
+            {
+              "label": "The ruler of a city",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A water-carrier",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a god: a ruler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods often hold the flowing vase.",
+            "truth": "It is Gudea, ruler of the city of Lagash.",
+            "evidence": "The Louvre record; King (1910); Handcock (1912)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Gudea, ruler of the Sumerian city of Lagash.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a servant: a ruler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is carrying water.",
+            "truth": "It is Gudea, ruler of Lagash.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What pours out of the vase?",
+          "choices": [
+            {
+              "label": "Streams of water, with fish",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Wine",
+              "next": "b2b"
+            },
+            {
+              "label": "Flames",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Streams of water pour out and run down, and fish swim in them.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not wine: water, with fish in it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vases often hold wine.",
+            "truth": "Streams of water with fish.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not fire: water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The wavy lines could be flames.",
+            "truth": "Streams of water with fish.",
+            "evidence": "The Louvre record; King (1910)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the flowing vase stand for?",
+          "choices": [
+            {
+              "label": "Gudea's wealth in wine",
+              "next": "b3a"
+            },
+            {
+              "label": "A flood that destroyed the city",
+              "next": "b3b"
+            },
+            {
+              "label": "Water that makes life grow",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not wine or wealth: water that gives life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A full vase suggests riches.",
+            "truth": "Water that makes life grow.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a disaster: a blessing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mesopotamia has famous flood stories.",
+            "truth": "Water that makes life grow.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A sign of life-giving water, often held by gods. Here Gudea holds it himself.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Gudea built temples for his gods, among them his patron god Ningishzida. The writing on this statue records that work.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Gudea get the hard stone for his statues?",
+          "choices": [
+            {
+              "label": "From the riverbank at Lagash",
+              "next": "b4a"
+            },
+            {
+              "label": "From a distant land, Magan",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "From an old statue he broke up",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not local: brought from far away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The rivers were close by.",
+            "truth": "He had it brought from a distant land called Magan.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Gudea says he fetched the stone for his statues from Magan, far from Lagash.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No: he fetched new stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stones were often reused.",
+            "truth": "He had it brought from Magan.",
+            "evidence": "King (1910); Handcock (1912)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Most statues of Gudea are missing something. What?",
+          "choices": [
+            {
+              "label": "Their heads",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Their inscriptions",
+              "next": "b5b"
+            },
+            {
+              "label": "Their feet",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Most of Gudea's statues lost their heads long ago. This one still has its own.",
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "The writing usually survives: the heads did not.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Inscriptions are easily worn away.",
+            "truth": "Most of his statues lost their heads.",
+            "evidence": "King (1910); Thureau-Dangin (1924)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not the feet: the heads.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Feet and bases often break.",
+            "truth": "Most of his statues lost their heads.",
+            "evidence": "King (1910); Thureau-Dangin (1924)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "This Gudea is not on display at the moment. Here, you can still watch the water flow."
+        }
+      },
+      "takeaway": "Gudea, ruler of the city of Lagash, is shown holding a vase that pours out streams of water with fish in them, a symbol of the water that makes life grow; his statues, carved in hard dark stone he brought from far away, are among the most famous of Sumerian art, and unlike most of them this one still has its head.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010119651",
+        "https://www.gutenberg.org/ebooks/49345",
+        "https://www.gutenberg.org/ebooks/45229"
+      ]
+    }
+  ]
+}

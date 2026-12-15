@@ -64,4 +64,24 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Archers_frieze_Louvre_AOD488.jpg",
   "capital-from-the-apadana-of-darius-i-susa":
     "https://commons.wikimedia.org/wiki/File:Chapiteau_d%27une_colonne_de_l%27apadana_du_Palais_de_Darius_Ier_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AOD_1.jpg",
+  "mesha-stele":
+    "https://commons.wikimedia.org/wiki/File:Mesha_stele_%28Louvre%2C_AO_5066%29.jpg",
+  "baal-with-thunderbolt-stele":
+    "https://commons.wikimedia.org/wiki/File:St%C3%A8le_de_Baal_au_foudre_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_15775.jpg",
+  "diana-of-versailles":
+    "https://commons.wikimedia.org/wiki/File:Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg",
+  "victory-stele-of-naram-sin":
+    "https://commons.wikimedia.org/wiki/File:St%C3%A8le_de_Naram-Sin_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_SB_4_%3B_AS_6065.jpg",
+  "winged-human-headed-bull-lamassu":
+    "https://commons.wikimedia.org/wiki/File:Lamassu_(Winged_Bull)_of_Throne_Room_of_Palace_of_Sargon_II,_Khorsabad,_Assyria_(27681700183).jpg",
+  "statue-of-ebih-il":
+    "https://commons.wikimedia.org/wiki/File:Ebih-ii_en_priere.jpg",
+  "stele-of-the-vultures":
+    "https://commons.wikimedia.org/wiki/File:Limestone_Victory_Stele_of_King_Eannatum_of_Lagash_%28Stele_of_the_Vultures%29%2C_c._2450_BC_%2828185888002%29.jpg",
+  "gudea-with-the-flowing-vase":
+    "https://commons.wikimedia.org/wiki/File:Gudea%2C_prince_de_Lagash%2C_au_vase_jaillissant_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_orientales_AO_22126.jpg",
+  "law-code-of-hammurabi":
+    "https://commons.wikimedia.org/wiki/File:P1050763_Louvre_code_Hammurabi_face_rwk-black.jpg",
+  "great-sphinx-of-tanis":
+    "https://commons.wikimedia.org/wiki/File:Grand_sphinx_de_Tanis_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_N_23_%3B_A_23_%3B_Salt_3837.jpg",
 };

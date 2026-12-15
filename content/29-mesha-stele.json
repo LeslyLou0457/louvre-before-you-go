@@ -1,0 +1,463 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "mesha-stele",
+    "title": "Mesha Stele",
+    "artist": "Moab (Iron Age)",
+    "year": "9th century BC",
+    "image": "/images/mesha-stele.jpg",
+    "imageCredit": "Photo: Tangopaso, 2018, via Wikimedia Commons · public domain",
+    "medium": "Basalt",
+    "dimensions": "125 × 69 × 37 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010120339"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "mesha-stele-1",
+      "order": 1,
+      "title": "A king's boast in stone",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A black stone with a rounded top, covered in 34 lines of small letters. It was carved in the 9th century BC and found at Dibon, in the old land of Moab.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely. Some patches are rough and grainy, some smooth. Keep that in mind."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is speaking in this text?",
+          "choices": [
+            {
+              "label": "Mesha himself, as \"I\"",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A scribe, telling his story",
+              "next": "b1b"
+            },
+            {
+              "label": "King Omri of Israel",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The text opens in the first person: \"I am Mesha … king of Moab, the Dibonite.\"",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a scribe's report: the king speaks as \"I\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is easy to imagine a scribe telling a king's deeds.",
+            "truth": "The text opens in the first person: \"I am Mesha … king of Moab.\"",
+            "evidence": "Clermont-Ganneau's translation (1870); Compston's translation (1919)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Omri is named, but as the enemy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Omri's name appears early in the text.",
+            "truth": "Mesha speaks; he says Omri of Israel had oppressed Moab.",
+            "evidence": "Clermont-Ganneau's translation (1870); Compston's translation (1919)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Mesha says that Omri, king of Israel, had oppressed Moab for many days, and that Omri's son meant to do the same.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does Mesha say he did about it?",
+          "choices": [
+            {
+              "label": "Paid Israel to leave him alone",
+              "next": "b2a"
+            },
+            {
+              "label": "Asked Egypt for help",
+              "next": "b2b"
+            },
+            {
+              "label": "Won back land from Israel",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not in this text: here he fights.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Bible says Mesha once sent Israel's king lambs and rams.",
+            "truth": "The stone tells how he won back Moabite towns and land from Israel.",
+            "evidence": "The Louvre record; Compston's translation (1919); 2 Kings 3."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Egypt is not in the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small kingdoms in the region often sought powerful allies.",
+            "truth": "He credits his own god and his own army: he won back land from Israel.",
+            "evidence": "The Louvre record; Clermont-Ganneau's translation (1870); Compston's translation (1919)."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Louvre sums it up: Mesha tells how he recaptured many Moabite territories from Israel.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He says he built a sanctuary for his god, who had saved him from all his attackers.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which god does Mesha thank?",
+          "choices": [
+            {
+              "label": "Baal",
+              "next": "b3a"
+            },
+            {
+              "label": "Kemosh, god of Moab",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Yahweh, god of Israel",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Baal: the god of Moab.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Baal is the best-known god of the region.",
+            "truth": "Mesha thanks Kemosh, the god of Moab.",
+            "evidence": "The Louvre record; Clermont-Ganneau (1870); Compston (1919)."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Kemosh (also spelled Chemosh) runs through the whole text: he is angry with Moab, then he gives Mesha victory.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yahweh is named, but as the enemy's god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name of Israel's god does appear on the stone.",
+            "truth": "Mesha took \"the vessels of Yahweh\" from Nebo and dragged them before Kemosh.",
+            "evidence": "Clermont-Ganneau's translation (1870); Compston's translation (1919)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Mesha took the town of Nebo from Israel. He says he carried off the vessels of Yahweh, Israel's god, and dragged them before Kemosh.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is King Mesha known from anywhere else?",
+          "choices": [
+            {
+              "label": "Yes: the Bible names him",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "No: only this stone names him",
+              "next": "b4b"
+            },
+            {
+              "label": "Yes: on Egyptian temple walls",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. 2 Kings 3 names \"Mesha king of Moab\": a sheep-breeder who paid tribute to Israel, then rebelled after King Ahab died.",
+          "next": "n5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He is also in the Bible.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most kings of small kingdoms are known only from their own monuments.",
+            "truth": "2 Kings 3 names Mesha, king of Moab, and tells of his revolt against Israel.",
+            "evidence": "2 Kings 3:4–5; Compston (1919)."
+          },
+          "next": "n5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Egypt: the Bible.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian kings listed many foreign rulers.",
+            "truth": "The other text that names him is 2 Kings 3, in the Hebrew Bible.",
+            "evidence": "2 Kings 3:4–5; Compston (1919)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Look at the letters: small, made of straight strokes and angles. They are not pictures and not wedges.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What kind of writing is this?",
+          "choices": [
+            {
+              "label": "Wedge-shaped cuneiform",
+              "next": "b5a"
+            },
+            {
+              "label": "Egyptian hieroglyphs",
+              "next": "b5b"
+            },
+            {
+              "label": "An early alphabet, close to Hebrew",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No wedges: these are letters of an alphabet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cuneiform was used across the Near East.",
+            "truth": "It is a Phoenician-type alphabet; the language is Moabite, very close to Hebrew.",
+            "evidence": "The Louvre record; Compston (1919)."
+          },
+          "next": "n6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No pictures: these are alphabet letters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt was the great writing culture nearby.",
+            "truth": "It is a Phoenician-type alphabet; the language is Moabite, very close to Hebrew.",
+            "evidence": "The Louvre record; Compston (1919)."
+          },
+          "next": "n6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The Louvre calls the letters Phoenician-type and the language Moabite, a dialect very close to Hebrew.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "In 1868 a missionary, F. A. Klein, was shown the stone, lying whole at Dibon. Europeans then competed to get it.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What happened to the stone next?",
+          "choices": [
+            {
+              "label": "It was shipped whole to Paris",
+              "next": "b6a"
+            },
+            {
+              "label": "It was broken into pieces",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "An earthquake split it",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "It never left whole.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It stands in the Louvre today.",
+            "truth": "Local people broke it into pieces soon after Europeans tried to buy it.",
+            "evidence": "Clermont-Ganneau (1870); Compston (1919); King (1878)."
+          },
+          "next": "n7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. Soon after the Europeans' offers, the stone was broken up by local people. Accounts from the time say a fire was lit under it and cold water thrown on it.",
+          "next": "n7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not nature: people broke it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient stones are often found broken.",
+            "truth": "It was whole in 1868 and broken soon after, by local people, amid the Europeans' race to get it.",
+            "evidence": "Clermont-Ganneau (1870); Compston (1919); King (1878)."
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "Most of the pieces were recovered and taken to Paris. The Louvre bought the stele in 1873.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Many pieces were lost. How could the missing words be restored?",
+          "choices": [
+            {
+              "label": "From a drawing made in 1868",
+              "next": "b7a"
+            },
+            {
+              "label": "By guessing from the Bible",
+              "next": "b7b"
+            },
+            {
+              "label": "From a paper squeeze of the text",
+              "next": "b7c",
+              "correct": true
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not a drawing: a paper impression.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The first European to see it could have drawn it.",
+            "truth": "A paper squeeze, pressed onto the stone before it was broken, kept the text.",
+            "evidence": "Compston (1919); the Louvre's records; Finkelstein, Na'aman and Römer (2019)."
+          },
+          "next": "n8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Not guessed: copied from an impression.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Bible tells of the same king.",
+            "truth": "A paper squeeze taken before the break kept the text; the Louvre still has it.",
+            "evidence": "Compston (1919); the Louvre's records."
+          },
+          "next": "n8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Yes. Before the break, wet paper was pressed onto the letters. With that squeeze, the missing parts were restored. The Louvre keeps the squeeze too.",
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "Even with the squeeze, a few lines are hard to read. One is line 31.",
+          "next": "q8"
+        },
+        "q8": {
+          "type": "question",
+          "text": "Does line 31 name the \"House of David\"?",
+          "choices": [
+            {
+              "label": "Scholars disagree",
+              "next": "b8a",
+              "correct": true
+            },
+            {
+              "label": "Yes, clearly",
+              "next": "b8b"
+            },
+            {
+              "label": "No: the line is blank",
+              "next": "b8c"
+            }
+          ]
+        },
+        "b8a": {
+          "type": "branch",
+          "text": "Yes. In 2019 Michael Langlois called \"House of David\" the most probable reading. In the same year Finkelstein, Na'aman and Römer rejected it and proposed another name.",
+          "next": "n9"
+        },
+        "b8b": {
+          "type": "branch",
+          "text": "Not clearly: the letters are damaged.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The reading is famous.",
+            "truth": "Even its defender calls it hypothetical; other scholars read a different name.",
+            "evidence": "Langlois (2019); Finkelstein, Na'aman and Römer (2019)."
+          },
+          "next": "n9"
+        },
+        "b8c": {
+          "type": "branch",
+          "text": "Not blank: it is damaged and disputed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many letters near the edges are lost.",
+            "truth": "Letters survive; scholars disagree on how to read them.",
+            "evidence": "Langlois (2019); Finkelstein, Na'aman and Römer (2019)."
+          },
+          "next": "n9"
+        },
+        "n9": {
+          "type": "story",
+          "text": "A king's boast, broken and rebuilt. The Mesha Stele stands in Room 303, on Floor 0 of the Sully wing."
+        }
+      },
+      "takeaway": "King Mesha of Moab tells, in an alphabet close to Hebrew, how his god Kemosh helped him win land back from Israel; the same king appears in the Bible; the stone was broken soon after its discovery in 1868 and rebuilt from its pieces and a paper squeeze taken before the break.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+        "https://archive.org/details/lastlededhibanou00cler",
+        "https://archive.org/details/inscriptiononste00comprich",
+        "https://archive.org/details/moabspatriarchal00king",
+        "https://www.gutenberg.org/ebooks/10",
+        "https://researchportal.helsinki.fi/en/publications/the-kings-the-city-and-the-house-of-david-on-the-mesha-stele-in-l",
+        "https://cris.tau.ac.il/en/publications/restoring-line-31-in-the-mesha-stele-the-house-of-david-or-biblic/"
+      ]
+    }
+  ]
+}

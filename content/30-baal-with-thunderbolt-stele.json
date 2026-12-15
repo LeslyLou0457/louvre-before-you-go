@@ -1,0 +1,409 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "baal-with-thunderbolt-stele",
+    "title": "Baal with Thunderbolt",
+    "artist": "Ugarit (Ras Shamra), Bronze Age",
+    "year": "2000–1150 BC",
+    "image": "/images/baal-with-thunderbolt-stele.jpg",
+    "imageCredit": "Photo: Shonagon, 2026, via Wikimedia Commons · CC0",
+    "medium": "Limestone",
+    "dimensions": "144 × 57.5 × 29 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010140542"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "baal-with-thunderbolt-stele-1",
+      "order": 1,
+      "title": "The storm god strides out",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall stone, taller than most visitors' shoulders. On it a god strides forward, one arm raised high.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Follow his raised arm up, then his other hand down. What is he holding in each?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label calls him Baal. Who was Baal?",
+          "choices": [
+            {
+              "label": "A pharaoh of Egypt",
+              "next": "b1a"
+            },
+            {
+              "label": "A hunter hero with a spear",
+              "next": "b1b"
+            },
+            {
+              "label": "A god of storms",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a pharaoh, though the pose is Egyptian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pharaohs are often shown striding with an arm raised to strike.",
+            "truth": "He is Baal, the storm god of Ugarit.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a hunter: a god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He carries a spear.",
+            "truth": "He is Baal, the storm god; his spear stands for lightning.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Louvre names him Baal. At Ugarit he was the god of the storm, who brings thunder and rain.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In his raised right hand he swings a weapon back over his head, ready to strike.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the weapon in his raised hand?",
+          "choices": [
+            {
+              "label": "A club",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A sword",
+              "next": "b2b"
+            },
+            {
+              "label": "A torch",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A club, or mace. For a storm god it suggests the crash of thunder.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a blade: a short club.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods of war often carry swords.",
+            "truth": "The Louvre, the excavator and later scholars call it a club or mace.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No flame: a club.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A raised arm can look like it carries a light.",
+            "truth": "It is a club, linked to thunder.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "His other hand holds a long spear, point down. But look at its upper end: it splits into many branches.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do the branching lines stand for?",
+          "choices": [
+            {
+              "label": "Ears of wheat",
+              "next": "b3a"
+            },
+            {
+              "label": "Lightning",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A royal sceptre",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a harvest: a weather sign.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Baal's rain made crops grow, and the lines look like stalks.",
+            "truth": "The excavator and later scholars read it as lightning, and the Louvre's title says \"thunderbolt\".",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The spear turns into a bolt of lightning: the storm god's weapon. That is why the stele is called \"Baal with Thunderbolt\".",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a sceptre: a weapon of the storm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods and kings hold staffs of power.",
+            "truth": "It is a spear whose end is shaped as lightning.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "On his head is a pointed helmet. Two horns curve out from its front.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which animal do the horns recall?",
+          "choices": [
+            {
+              "label": "A ram",
+              "next": "b4a"
+            },
+            {
+              "label": "A gazelle",
+              "next": "b4b"
+            },
+            {
+              "label": "A bull",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a ram: a bull.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ram's horns curl, like these.",
+            "truth": "Scholars link Baal's horns to the bull, a symbol of strength and fertility.",
+            "evidence": "Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a gazelle: a bull.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gazelles were common in the region's art.",
+            "truth": "The horns recall the bull; the texts of Ugarit compare Baal to a charging bull.",
+            "evidence": "Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Baal's horns recall the bull. The texts found at Ugarit compare him to a wild bull striking with its forehead.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He strides with his left foot forward and his arm raised to strike.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did the sculptor borrow this pose from?",
+          "choices": [
+            {
+              "label": "Egyptian art",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Greek art",
+              "next": "b5b"
+            },
+            {
+              "label": "Chinese art",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The striding, smiting pose comes from Egyptian images of the pharaoh in battle. But his horned helmet and curved dagger are Syrian.",
+          "next": "n6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not Greek: the model was Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Greek statues stride too.",
+            "truth": "The pose borrows from Egypt; the helmet and dagger are local Syrian forms.",
+            "evidence": "Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Too far: the model was Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many cultures show warriors in action.",
+            "truth": "The excavator saw an artist trained in Egyptian art; later scholars agree on the Egyptian style.",
+            "evidence": "Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Between his spear and his front leg, a much smaller figure stands on a pedestal, in a long robe, facing the same way.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who is the small figure, most likely?",
+          "choices": [
+            {
+              "label": "A worshipper bringing gifts",
+              "next": "b6a"
+            },
+            {
+              "label": "Probably the king of Ugarit",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "An enemy about to be struck",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not just a worshipper.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small figures before gods are often worshippers.",
+            "truth": "He stands under the god's arm, facing the same way, protected: most likely the king of Ugarit.",
+            "evidence": "The Louvre record; Bessac and Matoïan (2025)."
+          },
+          "next": "n7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes, most likely. The Louvre lists him as a king, and a 2025 study sees Baal protecting the king of Ugarit. Who exactly he is, no one can say.",
+          "next": "n7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not an enemy: he faces the same way as the god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In battle scenes, small figures are often enemies.",
+            "truth": "He stands under Baal's protection; most likely the king.",
+            "evidence": "The Louvre record; Bessac and Matoïan (2025)."
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "The stele was dug up in 1932 by a French expedition, near the temple of Baal on the city's acropolis.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "The label says Ugarit. Where was that city?",
+          "choices": [
+            {
+              "label": "In Iraq, near Babylon",
+              "next": "b7a"
+            },
+            {
+              "label": "In Egypt, near Thebes",
+              "next": "b7b"
+            },
+            {
+              "label": "On the Syrian coast",
+              "next": "b7c",
+              "correct": true
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not in Iraq: Ugarit lay on the Syrian coast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Babylon is the best-known ancient city of the region.",
+            "truth": "Ugarit, today Ras Shamra, lay on the Syrian coast.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Egyptian in style, but Ugarit was not in Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pose is Egyptian.",
+            "truth": "Ugarit lay on the Syrian coast.",
+            "evidence": "The Louvre record; Schaeffer (1934); Kapelrud (1963)."
+          },
+          "next": "n8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Yes. Ugarit, today called Ras Shamra, on the Syrian coast. The stele reached the Louvre the same year, as its share of the finds.",
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "A god of storms, still striding. The stele stands in Room 301, on Floor 0 of the Sully wing."
+        }
+      },
+      "takeaway": "A Bronze Age stele from Ugarit on the Syrian coast shows Baal, god of storm and rain, swinging a club and holding a spear that turns into lightning, with bull's horns on his helmet; a small figure, probably the king, stands under his protection; the pose borrows from Egyptian art, the helmet and dagger are Syrian.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010140542",
+        "https://www.persee.fr/doc/piot_1148-6023_1934_num_34_1_1908",
+        "https://journals.openedition.org/techne/24607",
+        "https://archive.org/details/therasshamradiscoveriesandtheoldtestament"
+      ]
+    }
+  ]
+}

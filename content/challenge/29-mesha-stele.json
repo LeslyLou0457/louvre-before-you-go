@@ -1,0 +1,288 @@
+{
+  "artworkId": "mesha-stele",
+  "zoomImage": {
+    "file": "Mesha stele (Louvre, AO 5066).jpg",
+    "commons": "https://commons.wikimedia.org/wiki/File%3AMesha_stele_%28Louvre%2C_AO_5066%29.jpg",
+    "width": 1920,
+    "height": 2560,
+    "licence": "Public domain (PD-self, the photographer's own release)",
+    "credit": "Photo: Tangopaso, 2018, via Wikimedia Commons · public domain",
+    "overview": "/images/challenge/mesha-stele/overview.jpg"
+  },
+  "lessons": [
+    {
+      "id": "mesha-stele-challenge",
+      "kind": "challenge",
+      "order": 1,
+      "title": "Close-up: two kinds of stone",
+      "narrator": "guide",
+      "unlock": "all-base-levels",
+      "roundSize": 2,
+      "pool": [
+        "c1",
+        "c2"
+      ],
+      "held": [],
+      "nodes": {
+        "c1": {
+          "type": "story",
+          "zoom": {
+            "x": 0.3,
+            "y": 0.42,
+            "w": 0.42,
+            "h": 0.36,
+            "label": "A large rough patch in the lower middle of the stone",
+            "image": "/images/challenge/mesha-stele/c1.jpg"
+          },
+          "text": "Level one: the stone was broken. Now zoom in on one patch.",
+          "next": "c1q"
+        },
+        "c1q": {
+          "type": "question",
+          "zoom": {
+            "x": 0.3,
+            "y": 0.42,
+            "w": 0.42,
+            "h": 0.36,
+            "label": "A large rough patch in the lower middle of the stone",
+            "image": "/images/challenge/mesha-stele/c1.jpg"
+          },
+          "text": "What is this rough, grainy patch?",
+          "choices": [
+            {
+              "label": "An original piece",
+              "role": "right",
+              "next": "c1a",
+              "correct": true
+            },
+            {
+              "label": "Modern plaster",
+              "role": "near-miss",
+              "next": "c1b"
+            },
+            {
+              "label": "A burn mark",
+              "role": "near-miss",
+              "next": "c1c"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Musée du Louvre, collection record AO 5066",
+              "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339"
+            },
+            {
+              "title": "H. F. B. Compston, The Inscription on the Stele of Mesa' (1919)",
+              "url": "https://archive.org/details/inscriptiononste00comprich"
+            }
+          ]
+        },
+        "c1a": {
+          "type": "branch",
+          "text": "Yes. The rough patches are pieces of the broken stele, glued back in place.",
+          "next": "c1m"
+        },
+        "c1b": {
+          "type": "branch",
+          "text": "Not plaster: this is the old basalt.",
+          "next": "c1m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The surface looks crumbly.",
+            "truth": "It is an original fragment, reglued; the smooth areas around it are the restoration.",
+            "evidence": "The Louvre record; Compston (1919)."
+          }
+        },
+        "c1c": {
+          "type": "branch",
+          "text": "Not a burn mark: a surviving piece.",
+          "next": "c1m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Early accounts say the stone was broken with fire and water.",
+            "truth": "It is one of the recovered fragments, glued back in.",
+            "evidence": "The Louvre record; Compston (1919)."
+          }
+        },
+        "c1m": {
+          "type": "story",
+          "text": "Rough means original."
+        },
+        "c2": {
+          "type": "story",
+          "zoom": {
+            "x": 0.18,
+            "y": 0.28,
+            "w": 0.24,
+            "h": 0.14,
+            "label": "A smooth area with letters at the upper left",
+            "image": "/images/challenge/mesha-stele/c2.jpg"
+          },
+          "text": "Level one: many pieces were lost. Now zoom in on a smooth patch.",
+          "next": "c2q"
+        },
+        "c2q": {
+          "type": "question",
+          "zoom": {
+            "x": 0.18,
+            "y": 0.28,
+            "w": 0.24,
+            "h": 0.14,
+            "label": "A smooth area with letters at the upper left",
+            "image": "/images/challenge/mesha-stele/c2.jpg"
+          },
+          "text": "Why are these letters smoother and sharper?",
+          "choices": [
+            {
+              "label": "Wear from hands",
+              "role": "near-miss",
+              "next": "c2a"
+            },
+            {
+              "label": "This part was restored",
+              "role": "right",
+              "next": "c2b",
+              "correct": true
+            },
+            {
+              "label": "A finer chisel",
+              "role": "near-miss",
+              "next": "c2c"
+            }
+          ],
+          "sources": [
+            {
+              "title": "Musée du Louvre, collection record AO 5066",
+              "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339"
+            },
+            {
+              "title": "H. F. B. Compston, The Inscription on the Stele of Mesa' (1919)",
+              "url": "https://archive.org/details/inscriptiononste00comprich"
+            }
+          ]
+        },
+        "c2a": {
+          "type": "branch",
+          "text": "Not wear: a modern fill.",
+          "next": "c2m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Touched stone often turns smooth.",
+            "truth": "The smooth areas are the restoration around the original pieces.",
+            "evidence": "The Louvre record; Compston (1919)."
+          }
+        },
+        "c2b": {
+          "type": "branch",
+          "text": "Yes. Where pieces were lost, the stele was filled in, and the missing words were put back with the help of the squeeze.",
+          "next": "c2m"
+        },
+        "c2c": {
+          "type": "branch",
+          "text": "Not a different chisel: a different age.",
+          "next": "c2m",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient carvers changed tools.",
+            "truth": "The smooth areas are a modern restoration; the words were taken from the squeeze.",
+            "evidence": "The Louvre record; Compston (1919)."
+          }
+        },
+        "c2m": {
+          "type": "story",
+          "text": "Smooth means restored."
+        }
+      }
+    }
+  ],
+  "review": {
+    "c1q": {
+      "extends": {
+        "nodes": [
+          "n6",
+          "n7"
+        ],
+        "concept": "From \"the stone was broken and most pieces recovered\" (level) to telling the original pieces from the restoration on the stone itself"
+      },
+      "framing": "what-is-there",
+      "what_you_learn": "The rough, cracked patches are original fragments of the stele, glued back in place.",
+      "regionSources": [
+        {
+          "title": "Musée du Louvre, collection record AO 5066",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+          "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété",
+          "supports": "The record: incomplete, broken into fragments, reglued and completed.",
+          "readVia": "Saved text in the research folder (research/works/mesha-stele/sources/louvre-AO5066.json and compston-1919_djvu.txt), re-read 14 Dec 2026"
+        },
+        {
+          "title": "H. F. B. Compston, The Inscription on the Stele of Mesa' (1919)",
+          "url": "https://archive.org/details/inscriptiononste00comprich",
+          "quote": "Later on most of the fragments were recovered, the missing portions restored with the help of the rubbings",
+          "supports": "Most fragments were recovered and the missing parts restored.",
+          "readVia": "Saved text in the research folder (research/works/mesha-stele/sources/louvre-AO5066.json and compston-1919_djvu.txt), re-read 14 Dec 2026"
+        }
+      ],
+      "choiceSources": {
+        "c1b": [
+          {
+            "title": "Musée du Louvre, collection record AO 5066",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+            "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété"
+          }
+        ],
+        "c1c": [
+          {
+            "title": "Musée du Louvre, collection record AO 5066",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+            "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété"
+          }
+        ]
+      },
+      "confidence": "Medium: the sources say the stele is reglued fragments plus restoration; that the rough patch is original is our looking at the photo (cracks outline it)."
+    },
+    "c2q": {
+      "extends": {
+        "nodes": [
+          "n7",
+          "q7"
+        ],
+        "concept": "From \"the missing words were restored from the squeeze\" (level) to seeing where the restoration is"
+      },
+      "framing": "what-is-there",
+      "what_you_learn": "The smooth areas are the modern restoration, with the missing words put back from the squeeze.",
+      "regionSources": [
+        {
+          "title": "Musée du Louvre, collection record AO 5066",
+          "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+          "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété",
+          "supports": "The record: completed (complété), that is, restored where pieces were missing.",
+          "readVia": "Saved text in the research folder (research/works/mesha-stele/sources/louvre-AO5066.json and compston-1919_djvu.txt), re-read 14 Dec 2026"
+        },
+        {
+          "title": "H. F. B. Compston, The Inscription on the Stele of Mesa' (1919)",
+          "url": "https://archive.org/details/inscriptiononste00comprich",
+          "quote": "Later on most of the fragments were recovered, the missing portions restored with the help of the rubbings",
+          "supports": "The missing portions were restored with the help of the rubbings (the squeeze).",
+          "readVia": "Saved text in the research folder (research/works/mesha-stele/sources/louvre-AO5066.json and compston-1919_djvu.txt), re-read 14 Dec 2026"
+        }
+      ],
+      "choiceSources": {
+        "c2a": [
+          {
+            "title": "Musée du Louvre, collection record AO 5066",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+            "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété"
+          }
+        ],
+        "c2c": [
+          {
+            "title": "Musée du Louvre, collection record AO 5066",
+            "url": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+            "quote": "Etat de l'oeuvre : incomplet ; fragmenté ; recollé ; complété"
+          }
+        ]
+      },
+      "confidence": "Medium: as c1; the smooth fill is our looking, the restoration is in both sources."
+    }
+  }
+}

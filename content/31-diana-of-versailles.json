@@ -1,0 +1,411 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "diana-of-versailles",
+    "title": "Diana of Versailles",
+    "artist": "Roman, Imperial period",
+    "year": "AD 125–150 (?)",
+    "image": "/images/diana-of-versailles.jpg",
+    "imageCredit": "Photo: Shonagon, 2021, via Wikimedia Commons · CC0",
+    "medium": "Marble",
+    "dimensions": "200 × 139 × 103 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010278930"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "diana-of-versailles-1",
+      "order": 1,
+      "title": "The huntress in a hurry",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman strides forward in a short tunic, her head turned sharply to one side. A small deer leaps beside her.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Walk round her if you can. From each side she seems to be going somewhere new."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is she?",
+          "choices": [
+            {
+              "label": "Athena, goddess of wisdom",
+              "next": "b1a"
+            },
+            {
+              "label": "Artemis, goddess of the hunt",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "An Amazon warrior",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Athena: this is the huntress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Athena is the best-known Greek goddess.",
+            "truth": "She is Artemis, goddess of the hunt; the Romans called her Diana.",
+            "evidence": "The Louvre record; Bieber, quoted by Mare (1997)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Artemis to the Greeks, Diana to the Romans: the huntress, with her quiver and a deer.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not an Amazon: a goddess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Amazons also wear short tunics and carry bows.",
+            "truth": "She is Artemis, goddess of the hunt.",
+            "evidence": "The Louvre record; Bieber, quoted by Mare (1997)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Her left hand reaches toward the deer. Her right hand is up by her shoulder.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is her right hand doing?",
+          "choices": [
+            {
+              "label": "Fixing her hair",
+              "next": "b2a"
+            },
+            {
+              "label": "Waving to someone",
+              "next": "b2b"
+            },
+            {
+              "label": "Taking an arrow from her quiver",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not her hair: something on her back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The hand is right beside her head.",
+            "truth": "She is taking an arrow from the quiver on her shoulder.",
+            "evidence": "The Louvre; Bieber, quoted by Mare (1997)."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a wave: she is arming herself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her head is turned as if she has seen someone.",
+            "truth": "She is drawing an arrow from her quiver.",
+            "evidence": "The Louvre; Bieber, quoted by Mare (1997)."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She pulls an arrow from the quiver on her shoulder while she runs.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The statue has a famous nickname, taken from a French palace.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is she called \"of Versailles\"?",
+          "choices": [
+            {
+              "label": "She once stood in the palace of Versailles",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "She was dug up at Versailles",
+              "next": "b3b"
+            },
+            {
+              "label": "She was carved for Louis XIV",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She stood in the great gallery of Versailles, the Hall of Mirrors, before coming back to the Louvre.",
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not dug up there: she is a Roman statue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many statues are named after where they were found.",
+            "truth": "She was displayed in the gallery at Versailles.",
+            "evidence": "The Louvre; the Château de Versailles catalogue; Bieber, quoted by Mare (1997)."
+          },
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Much older: she is Roman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Versailles was full of new statues for the king.",
+            "truth": "She is a Roman marble that later stood in the gallery at Versailles.",
+            "evidence": "The Louvre record; Bieber, quoted by Mare (1997); the Château de Versailles catalogue."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "She is made of marble, in the time of the Roman emperors. But her design looks older.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What kind of work is she?",
+          "choices": [
+            {
+              "label": "A Greek bronze",
+              "next": "b4a"
+            },
+            {
+              "label": "A Roman marble after a Greek design",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A modern copy of a lost statue",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not bronze: marble.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many famous Greek statues were bronze.",
+            "truth": "She is a Roman marble, based on an earlier Greek design.",
+            "evidence": "The Louvre record; Mare (1997); Furtwängler (1895)."
+          },
+          "next": "n5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The marble was carved in Roman times. Scholars think it follows a Greek huntress designed centuries earlier, now lost.",
+          "next": "n5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not modern: she is ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some parts were added in 1602.",
+            "truth": "The statue is a Roman marble; restorers later added parts.",
+            "evidence": "The Louvre record; Bourgeois (1997)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "For a long time people have compared her with another famous statue, the Apollo Belvedere: the same stride, in mirror image.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who designed the Greek original?",
+          "choices": [
+            {
+              "label": "Leochares: an inscription proves it",
+              "next": "b5a"
+            },
+            {
+              "label": "Nobody: she is a Roman invention",
+              "next": "b5b"
+            },
+            {
+              "label": "Scholars disagree",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No inscription or ancient text proves it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name Leochares is often printed on labels.",
+            "truth": "It is a guess from style, and some scholars date the design later.",
+            "evidence": "The Louvre; Furtwängler (1895); Mare (1997)."
+          },
+          "next": "n6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Her design is Greek.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The marble itself is Roman.",
+            "truth": "She follows an earlier Greek design; the name usually suggested is Leochares, unproven.",
+            "evidence": "The Louvre record; Mare (1997)."
+          },
+          "next": "n6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Many link her to Leochares, the sculptor also linked to the Apollo Belvedere's original, but no ancient text says so. Others date her sandals to about 100 BC, too late for him.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "In 1602 the king's sculptor, Barthélemy Prieur, restored her.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What did his contract ask him to do to the marble?",
+          "choices": [
+            {
+              "label": "Clean and polish it as well as possible",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Paint it in lifelike colours",
+              "next": "b6b"
+            },
+            {
+              "label": "Leave it exactly as found",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. The contract asked him to clean and polish her \"as well and perfectly as can be done\".",
+          "next": "n7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No paint: polish.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A royal restorer might want her to look new.",
+            "truth": "The contract asked him to clean and polish the marble.",
+            "evidence": "The Louvre's 2012 catalogue entry; Bourgeois (1997)."
+          },
+          "next": "n7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Not untouched: cleaned and polished.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was already admired as she was.",
+            "truth": "In 1602 the contract asked for cleaning and polishing.",
+            "evidence": "The Louvre's 2012 catalogue entry; Bourgeois (1997)."
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "Other ancient copies of this statue help show what she once looked like.",
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "In other ancient copies of this statue, which animal runs beside her?",
+          "choices": [
+            {
+              "label": "A lion",
+              "next": "b7a"
+            },
+            {
+              "label": "A dog",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "A horse",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not a lion: a hunting dog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A huntress might have a fierce companion.",
+            "truth": "In copies such as the one from Leptis Magna, a dog runs beside her.",
+            "evidence": "The Louvre's 2012 catalogue entry; R. R. R. Smith, quoted by Mare (1997)."
+          },
+          "next": "n8"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. A copy from Leptis Magna has a dog; in some copies it is a deer, as here.",
+          "next": "n8"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "No horse: she hunts on foot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hunters often ride.",
+            "truth": "Her companion in other copies is a dog, or a deer.",
+            "evidence": "The Louvre's 2012 catalogue entry; R. R. R. Smith, quoted by Mare (1997)."
+          },
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "A Roman huntress with a French nickname. She stands in Room 348, on Floor 0 of the Sully wing."
+        }
+      },
+      "takeaway": "A Roman marble of Artemis, the Greek goddess of the hunt (Diana to the Romans), caught mid-stride as she takes an arrow from her quiver; she is named after the palace gallery at Versailles where she once stood; her Greek original is often linked to Leochares, but that is unproven; in other ancient copies a dog runs at her side.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010278930",
+        "https://www.louvreabudhabi.ae/-/media/learn/learning-resources/from-one-louvre-to-another---english/louvre-abu-dhabi_from-one-louvre-to-another_guide_eng.pdf?rev=fb3cbcdad1b744ce90a109670ed14382",
+        "https://publication.doa.gov.jo/uploads/publications/194/ADAJ_1997_41--277-281.pdf",
+        "https://www.persee.fr/doc/crai_0065-0536_1997_num_141_1_15713?pageId=T1_145",
+        "https://upload.wikimedia.org/wikipedia/commons/d/de/Masterpieces_of_Greek_sculpture_-_a_series_of_essays_on_the_history_of_art_%28IA_masterpiecesofgr00furt_0%29.pdf",
+        "https://sculptures-jardins.chateauversailles.fr/notice/notice.php?id=722"
+      ]
+    }
+  ]
+}

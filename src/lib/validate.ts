@@ -8,19 +8,12 @@ import { AVATAR_IDS } from "./avatar-ids.ts";
 import { LEVEL_TIME_MODEL, levelTime } from "./level-time.ts";
 
 /**
- * Questions per level (PRODUCT.md "Rules for one level", decided 2026-10-19):
- * every level has 5 or 6 questions, within the time budget below. More than 6
- * fails. Fewer than 5 fails, except for the levels built before that decision
- * and listed in LEVELS_AWAITING_EXPANSION: they only warn until each one is
- * expanded and taken off the list (the plan is the project file
- * content-plans/LEVEL_EXPANSION_PLAN.md).
+ * Questions per level (PRODUCT.md "Rules for one level", decided 2026-10-19,
+ * written into the spec 2026-12-14): the count follows the sourced content,
+ * with no maximum; fewer than 3 fails. The hard limit is time: one work, level
+ * plus close-up round, within 10 minutes (checked in validate-challenge.ts).
  */
-export const MIN_QUESTIONS_PER_LEVEL = 5;
-export const MAX_QUESTIONS_PER_LEVEL = 6;
-export const LEVELS_AWAITING_EXPANSION: ReadonlySet<string> = new Set([
-  "la-belle-ferronniere-1",
-  "pastoral-concert-1",
-]);
+export const MIN_QUESTIONS_PER_LEVEL = 3;
 export const WORD_LIMITS = { story: 45, branch: 40, question: 15 } as const;
 export const VOICE_WORD_LIMITS = { imagined: 25, quote: 30 } as const;
 export const CORRECTION_WORD_LIMITS = { verdict: 6, tempting: 30, truth: 35, evidence: 35 } as const;
@@ -187,17 +180,11 @@ export function validateContent(data: unknown, file: string): Report {
         err(`${at}: next "${node.next}" is not a node`);
       }
     }
-    const pending = LEVELS_AWAITING_EXPANSION.has(String(lesson?.id));
-    if (questions > MAX_QUESTIONS_PER_LEVEL) {
-      err(`${where}: has ${questions} questions, at most ${MAX_QUESTIONS_PER_LEVEL}`);
-    } else if (questions < MIN_QUESTIONS_PER_LEVEL && pending) {
-      warn(`${where}: has ${questions} questions, needs ${MIN_QUESTIONS_PER_LEVEL}–${MAX_QUESTIONS_PER_LEVEL} (awaiting expansion)`);
-    } else if (questions < MIN_QUESTIONS_PER_LEVEL) {
-      err(`${where}: has ${questions} questions, needs ${MIN_QUESTIONS_PER_LEVEL}–${MAX_QUESTIONS_PER_LEVEL}`);
-    } else if (pending) {
-      warn(`${where}: has ${questions} questions now; take it off LEVELS_AWAITING_EXPANSION`);
+    if (questions < MIN_QUESTIONS_PER_LEVEL) {
+      err(`${where}: has ${questions} questions, needs at least ${MIN_QUESTIONS_PER_LEVEL}`);
     }
-    // Time budget (PRODUCT.md "Three details"): about 5 minutes, never more than 7.
+    // Time budget (PRODUCT.md "Three details"): the hard cap is per work (level
+    // plus close-up, validate-challenge.ts); a level over 7 minutes only warns.
     const t = levelTime(nodes as Record<string, LessonNode>, lesson.start);
     if (t) {
       // Whole seconds first, so 419.6 s reads 7:00, never 6:60.
@@ -206,9 +193,7 @@ export function validateContent(data: unknown, file: string): Report {
         return `${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`;
       };
       if (t.worst > LEVEL_TIME_MODEL.capSeconds) {
-        err(`${where}: takes ${fmt(t.worst)} on the slowest path (cap ${fmt(LEVEL_TIME_MODEL.capSeconds)})`);
-      } else if (t.right > LEVEL_TIME_MODEL.rightWarnSeconds) {
-        warn(`${where}: takes ${fmt(t.right)} with every answer right (aim for about 5:00)`);
+        warn(`${where}: takes ${fmt(t.worst)} on the slowest path (over ${fmt(LEVEL_TIME_MODEL.capSeconds)}; the work must still fit ${fmt(LEVEL_TIME_MODEL.workCapSeconds)} with its close-up)`);
       }
     }
     if (ends === 0) err(`${where}: no end node (a story or branch without "next")`);

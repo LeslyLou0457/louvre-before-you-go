@@ -1,0 +1,394 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "victory-stele-of-naram-sin",
+    "title": "Victory Stele of Naram-Sin",
+    "artist": "Akkadian, reign of Naram-Sin",
+    "year": "about 2254–2218 BC",
+    "image": "/images/victory-stele-of-naram-sin.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Limestone",
+    "dimensions": "200 × 105 × 27 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010123450"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "victory-stele-of-naram-sin-1",
+      "order": 1,
+      "title": "A king climbs the mountain",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall stone with a pointed top. Soldiers climb a steep mountain between trees. Near the summit stands one man, bigger than all the others.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Follow the soldiers up the slope with your eyes. Where do they all lead you?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the big man near the top?",
+          "choices": [
+            {
+              "label": "A mountain god",
+              "next": "b1a"
+            },
+            {
+              "label": "The king, leading his army",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The enemy chief",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a god of the mountain: the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He stands near the summit, above everyone.",
+            "truth": "It is Naram-Sin, king of Akkad, leading his army.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Naram-Sin, king of Akkad, at the head of his army.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The enemies are below him, falling and fleeing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A leader can stand on either side.",
+            "truth": "The big figure is Naram-Sin; his enemies fall before him.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How does the sculptor make the king stand out?",
+          "choices": [
+            {
+              "label": "He is bigger and higher than everyone",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He sits on a throne",
+              "next": "b2b"
+            },
+            {
+              "label": "His name is written above every figure",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He is carved on a larger scale than the others, near the top of the mountain.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No throne: he is on his feet, climbing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings are often shown enthroned.",
+            "truth": "He is bigger than everyone and stands near the summit.",
+            "evidence": "King (1910); de Morgan (1900)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not labels: size and place.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is writing on the stone.",
+            "truth": "He is bigger than everyone and stands near the summit.",
+            "evidence": "King (1910); de Morgan (1900)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Before him, enemies fall. Some lie on the ground; others turn back and raise their hands.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is he fighting?",
+          "choices": [
+            {
+              "label": "The Egyptians",
+              "next": "b3a"
+            },
+            {
+              "label": "The Elamites",
+              "next": "b3b"
+            },
+            {
+              "label": "The Lullubi, a mountain people",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Egypt: a people of the mountains.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt was the other great power of the ancient world.",
+            "truth": "His enemies are the Lullubi, a mountain people.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Elam comes later in this story, but not as the enemy here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stele was found in Elam.",
+            "truth": "The victory is over the Lullubi, a mountain people.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His own inscription tells of his victories over the Lullubi, who lived in the mountains.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Look at the king's helmet. Two horns curve up from it.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In Mesopotamian art, who usually wore horns on the head?",
+          "choices": [
+            {
+              "label": "Warriors, for courage",
+              "next": "b4a"
+            },
+            {
+              "label": "Gods",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Priests",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not ordinary fighters: the horned crown belonged to gods.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Horns look strong and fierce.",
+            "truth": "A horned crown marked a god.",
+            "evidence": "King (1910); Mackenzie (1915)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A horned crown was the sign of a god. And Naram-Sin was hailed as a god in his own lifetime: the sign for \"god\" stands before his name in his inscriptions.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not priests: gods.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Priests often wear special headdresses.",
+            "truth": "A horned crown marked a god.",
+            "evidence": "King (1910); Mackenzie (1915)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What shines above the mountain top?",
+          "choices": [
+            {
+              "label": "The king's crown, floating",
+              "next": "b5a"
+            },
+            {
+              "label": "Birds of prey",
+              "next": "b5b"
+            },
+            {
+              "label": "Stars, or suns",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The crown is on his head.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Round shapes often mean crowns.",
+            "truth": "Shining discs, read as stars or suns.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not birds: shining discs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Birds circle over battlefields.",
+            "truth": "Shining discs, read as stars or suns.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Shining discs in the sky. The Louvre calls them suns; older writers called them stars.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The stone was dug up in 1898 by a French mission. Not in Mesopotamia, but at Susa, in Elam.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "So where was it made?",
+          "choices": [
+            {
+              "label": "At Sippar, in Mesopotamia",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "At Susa, where it was found",
+              "next": "b6b"
+            },
+            {
+              "label": "In the Lullubi mountains",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. It was made at Sippar, a city of Mesopotamia, not in Elam.",
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It was found there, but not made there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Things are usually found where they were made.",
+            "truth": "It was made at Sippar in Mesopotamia and taken to Susa later.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "That is where the battle was, not where the stone was carved.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is set in the mountains.",
+            "truth": "It was made at Sippar in Mesopotamia.",
+            "evidence": "The Louvre record; de Morgan (1900)."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Then how did it end up at Susa?",
+          "choices": [
+            {
+              "label": "Naram-Sin gave it to Elam as a gift",
+              "next": "b7a"
+            },
+            {
+              "label": "An Elamite king took it as war booty",
+              "next": "b7b",
+              "correct": true
+            },
+            {
+              "label": "It was sold to French collectors",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Not a gift: a trophy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings exchanged gifts.",
+            "truth": "Much later, an Elamite king carried it off as war booty.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n5"
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Yes. Much later, the Elamite king Shutruk-Nahhunte carried it off from Sippar and added an inscription of his own.",
+          "next": "n5"
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "It was dug up at Susa, where it had lain since ancient times.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many antiquities reached Paris through dealers.",
+            "truth": "It reached Susa in ancient times, as Elamite war booty, and was excavated there in 1898.",
+            "evidence": "The Louvre record; de Morgan (1900); King (1910)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "A king's victory, carried off by another king as his own trophy. It stands today in Room 228, Floor 0 of the Richelieu wing."
+        }
+      },
+      "takeaway": "King Naram-Sin of Akkad had his victory over a mountain people, the Lullubi, carved on a tall stone: he is the biggest figure, high on the slope, in a horned helmet of the kind that crowned gods; the stele was made at Sippar in Mesopotamia and much later carried off to Susa as war booty by an Elamite king, who added his own inscription.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010123450",
+        "https://archive.org/details/mmoires01franuoft",
+        "https://www.gutenberg.org/ebooks/49345",
+        "https://www.gutenberg.org/ebooks/16653"
+      ]
+    }
+  ]
+}

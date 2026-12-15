@@ -1,0 +1,293 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "great-sphinx-of-tanis",
+    "title": "Great Sphinx of Tanis",
+    "artist": "Egypt",
+    "year": "date debated",
+    "image": "/images/great-sphinx-of-tanis.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · CC0",
+    "medium": "Pink granite",
+    "dimensions": "183 × 480 × 154 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010010062"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "great-sphinx-of-tanis-1",
+      "order": 1,
+      "title": "A sphinx with many owners",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Down in a vaulted crypt, a lion of pink stone lies with its paws stretched forward. Its face is a man's.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Walk all the way round. Count the names carved into him, if you can."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is a sphinx?",
+          "choices": [
+            {
+              "label": "A lion with a bird's wings",
+              "next": "b1a"
+            },
+            {
+              "label": "A lion's body with a human head",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A real lion that lived at the temple",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is closer to a griffin. This one has a man's head.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient creatures mix lions and birds.",
+            "truth": "A lion's body with a human head.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A lion's body with a human head. Here the head is a king's.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a real animal: an imaginary creature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The body is carved like a real lion.",
+            "truth": "A lion's body with a human head.",
+            "evidence": "Maspero; the Louvre record."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What shows that the head is a king's?",
+          "choices": [
+            {
+              "label": "A crown of feathers",
+              "next": "b2a"
+            },
+            {
+              "label": "A helmet",
+              "next": "b2b"
+            },
+            {
+              "label": "The royal headcloth and cobra",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No feathers: a royal headcloth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Egyptian gods wear feathers.",
+            "truth": "The striped royal headcloth, the cobra on the brow, and a false beard.",
+            "evidence": "The Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a helmet: a cloth headdress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Guardians often wear armour.",
+            "truth": "The striped royal headcloth, the cobra on the brow, and a false beard.",
+            "evidence": "The Louvre record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The striped nemes headcloth, a cobra rising on the brow, and a straight false beard: signs of a pharaoh.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label says Tanis. Where was Tanis?",
+          "choices": [
+            {
+              "label": "In the Nile Delta",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Beside the pyramids at Giza",
+              "next": "b3b"
+            },
+            {
+              "label": "Far south, at Thebes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. At Tanis, a city in the north-east of the Nile Delta.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is the Great Sphinx of Giza. Tanis lies in the Delta.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Giza's sphinx is the most famous.",
+            "truth": "It was found at Tanis, in the Nile Delta.",
+            "evidence": "The Louvre record; Montet."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not in the south: Tanis is in the north-east of the Delta.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thebes is famous for its temples and royal statues.",
+            "truth": "Tanis lies in the north-east of the Nile Delta.",
+            "evidence": "The Louvre record; Montet."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at its shoulders and its base. Royal names in hieroglyphs are carved there.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why does it carry several kings' names?",
+          "choices": [
+            {
+              "label": "Several kings ordered it together",
+              "next": "b4a"
+            },
+            {
+              "label": "Later kings took it over",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It lists the kings buried nearby",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not together: one after another, over centuries.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The names are all on one statue.",
+            "truth": "Later kings took it over and carved their own names on it.",
+            "evidence": "The Louvre record; Montet; Maspero."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Over many centuries, later kings carved their own names on it: a Hyksos ruler, Merenptah, then Shoshenq I.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a list of tombs: owners' names.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian monuments often list kings.",
+            "truth": "Later kings took it over and carved their own names on it.",
+            "evidence": "The Louvre record; Montet."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "So who first had it made, and when?",
+          "choices": [
+            {
+              "label": "Merenptah, the first name we can read",
+              "next": "b5a"
+            },
+            {
+              "label": "Shoshenq I, the last name on it",
+              "next": "b5b"
+            },
+            {
+              "label": "Scholars disagree",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "He was one of the later owners.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is carved on it.",
+            "truth": "Scholars disagree about the first king and the date.",
+            "evidence": "The Louvre record; Montet."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He was the last to take it over.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is carved on it too.",
+            "truth": "Scholars disagree about the first king and the date.",
+            "evidence": "The Louvre record; Montet."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Some date it to the age of the Giza pyramids, about 4,500 years ago; others to the reign of Amenemhat II, about 3,900 years ago. The Louvre gives both.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "It now guards the way into the Louvre's Egyptian galleries, in the Crypt of the Sphinx: Room 338, Floor −1 of the Sully wing."
+        }
+      },
+      "takeaway": "A royal sphinx, a lion's body with a king's head, carved in pink granite and found at Tanis; later kings, among them a Hyksos ruler, Merenptah and Shoshenq I, carved their own names on it; scholars still disagree about when it was first made.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010010062",
+        "https://www.louvre.fr/en/explore/the-palace/the-guardian-of-egyptian-art",
+        "https://www.persee.fr/doc/piot_1148-6023_1963_num_53_1_2106",
+        "http://www.enim-egyptologie.fr/revue/2020/10/Diego_Espinel_ENiM13_p263-273.pdf",
+        "https://www.gutenberg.org/ebooks/14400"
+      ]
+    }
+  ]
+}
