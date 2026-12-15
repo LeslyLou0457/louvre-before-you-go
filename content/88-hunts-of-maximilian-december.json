@@ -1,0 +1,311 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "hunts-of-maximilian-december",
+    "title": "Hunts of Maximilian: December",
+    "artist": "Guillaume Dermoyen after Bernard van Orley",
+    "year": "c. 1531",
+    "image": "/images/hunts-of-maximilian-december.jpg",
+    "imageCredit": "Photo: Shonagon, via Wikimedia Commons · public domain",
+    "medium": "Wool, silk, silver and gilt thread",
+    "dimensions": "453 × 607 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010099561"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "hunts-of-maximilian-december-1",
+      "order": 1,
+      "title": "A winter hunt in wool and gold",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tapestry more than six metres wide. Hunters on horses and on foot, a pack of hounds, a forest, and a lot of commotion. The Louvre calls this piece December.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Six metres of chaos. Let's find out what everyone is chasing."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the trees. What season is it?",
+          "choices": [
+            {
+              "label": "Autumn",
+              "next": "b1a"
+            },
+            {
+              "label": "Winter",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Spring",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not autumn.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold thread makes everything glow.",
+            "truth": "Winter: the trees are bare.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Winter. The trees in the wood have lost their leaves.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The flowers are only in the border.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The frame is full of flowers and fruit.",
+            "truth": "Winter: the trees are bare.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What has the rider in red cornered?",
+          "choices": [
+            {
+              "label": "A stag",
+              "next": "b2a"
+            },
+            {
+              "label": "A bear",
+              "next": "b2b"
+            },
+            {
+              "label": "A huge wild boar",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a stag.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stag hunts were the grandest kind.",
+            "truth": "A huge wild boar.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No bear.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's big, dark and furious.",
+            "truth": "A huge wild boar.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A huge boar, turning on the hunters. Hounds hang on its back and one already lies wounded on the ground. The rider faces it with a hunting sword.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The set was woven in Brussels, with gold and silver thread among the wool and silk. For a long time people were sure they knew who had drawn it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone was sure. Everyone was wrong."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which famous artist got the credit for centuries?",
+          "choices": [
+            {
+              "label": "Albrecht Dürer",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Raphael",
+              "next": "b3b"
+            },
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It long passed for Dürer's. Already in the 1600s the critic Félibien doubted it and named a Brussels painter instead: Bernard van Orley. Scholars agree with him today.",
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Raphael.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His tapestry designs were famous too.",
+            "truth": "It was long credited to Albrecht Dürer.",
+            "evidence": "Wauters (1893), quoting Félibien; Müntz (1885)."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Never him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He gets credit for almost everything.",
+            "truth": "It was long credited to Albrecht Dürer.",
+            "evidence": "Wauters (1893), quoting Félibien; Müntz (1885)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Van Orley probably had help with the landscapes, from a painter called Jan Tons. The set had more than one name, too.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two designers, two names. Busy tapestry."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In France it was also called the Hunts of Guise. Why?",
+          "choices": [
+            {
+              "label": "It shows the town of Guise",
+              "next": "b4a"
+            },
+            {
+              "label": "The Guise family owned it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A weaver named Guise made it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The name isn't a place in the picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many tapestries are named after places.",
+            "truth": "The Guise family owned it.",
+            "evidence": "The Louvre record; Wauters (1893); Müntz (1885)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It belonged to the Guise family before it passed into the French royal collections.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No weaver of that name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tapestries carry weavers' marks.",
+            "truth": "The Guise family owned it.",
+            "evidence": "The Louvre record; Wauters (1893); Müntz (1885)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "So who ordered the set in the first place?",
+          "choices": [
+            {
+              "label": "Emperor Maximilian, of course",
+              "next": "b5a"
+            },
+            {
+              "label": "The Guise family",
+              "next": "b5b"
+            },
+            {
+              "label": "Nobody knows for sure",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The name doesn't prove it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It's called the Hunts of Maximilian.",
+            "truth": "Nobody knows for sure; scholars disagree.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "They owned it later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was named after them.",
+            "truth": "Nobody knows for sure; scholars disagree.",
+            "evidence": "The Louvre record; Wauters (1893)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Right. The Louvre thinks someone close to Emperor Charles V. Wauters, in 1893, argued for Mary of Hungary instead. The question is still open.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "A winter boar hunt, designed by a Brussels painter long mistaken for Dürer, named after an emperor and a family, and ordered by someone we still can't name.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Plenty of names. Just not the one we want."
+          }
+        }
+      },
+      "takeaway": "This huge Brussels tapestry, one month of a famous hunting set, shows a winter boar hunt; it was long credited to Dürer but was designed by Bernard van Orley; it is also called the Hunts of Guise after the family that owned it; and who ordered the set is still debated.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010099561",
+        "https://archive.org/details/bernardvanorley00waut",
+        "https://archive.org/details/shorthistoryofta00mntz"
+      ]
+    }
+  ]
+}
