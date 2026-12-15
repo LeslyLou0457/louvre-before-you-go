@@ -1,0 +1,300 @@
+{
+  "museum": {
+    "id": "louvre",
+    "name": "The Louvre",
+    "city": "Paris"
+  },
+  "artwork": {
+    "id": "crown-of-louis-xv",
+    "title": "Crown of Louis XV",
+    "artist": "Augustin Duflos; Laurent and Claude Rondé",
+    "year": "1722",
+    "image": "/images/crown-of-louis-xv.jpg",
+    "imageCredit": "Photo: Wilfredo Rafael Rodriguez Hernandez, via Wikimedia Commons · CC0",
+    "medium": "Partly gilt silver, embroidered satin, imitation stones",
+    "dimensions": "24 × 22 cm",
+    "museumUrl": "https://collections.louvre.fr/en/ark:/53355/cl010097015"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "crown-of-louis-xv-1",
+      "order": 1,
+      "title": "A crown made down the hall",
+      "start": "n1",
+      "narrator": "guide",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A crown of silver and gold, crusted with coloured stones and ringed with pearls. Arches rise from the band and meet under a single lily at the top.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Royal headgear. Let's find out who wore it, and when."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "It was made for one big day. Which?",
+          "choices": [
+            {
+              "label": "His wedding",
+              "next": "b1a"
+            },
+            {
+              "label": "His coronation",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The birth of his son",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his wedding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal weddings were grand too.",
+            "truth": "His coronation, on 25 October 1722.",
+            "evidence": "The Louvre record; Bapst, quoting Barbier (1722)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Louis XV was crowned on 25 October 1722, and this crown was made for it.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Much too early for that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heirs were celebrated with gifts.",
+            "truth": "His coronation, on 25 October 1722.",
+            "evidence": "The Louvre record; Bapst, quoting Barbier (1722)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous diamond sat at the front, in 1722?",
+          "choices": [
+            {
+              "label": "The Sancy",
+              "next": "b2a"
+            },
+            {
+              "label": "A huge ruby",
+              "next": "b2b"
+            },
+            {
+              "label": "The Regent",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Close: the Sancy was at the very top.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was on this crown too.",
+            "truth": "The Regent sat at the front; the Sancy crowned the top lily.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a ruby.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Crowns often carry big red stones.",
+            "truth": "The Regent diamond.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Regent formed the front lily, and the pear-shaped Sancy crowned the lily at the top.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The Louvre says the real stones were taken out after the coronation and replaced with copies. The shape, though, is the shape of 1722.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Same crown. Cheaper sparkle."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Count the arches. How many close the crown?",
+          "choices": [
+            {
+              "label": "Eight",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Four",
+              "next": "b3b"
+            },
+            {
+              "label": "Twelve",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Eight arches rise from eight lilies round the band and close the crown.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "More than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "From the front you only see a few.",
+            "truth": "Eight arches.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure and Barbier (1722)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Fewer than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Twelve feels royal.",
+            "truth": "Eight arches.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure and Barbier (1722)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was it made?",
+          "choices": [
+            {
+              "label": "At Versailles",
+              "next": "b4a"
+            },
+            {
+              "label": "In the Louvre itself",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In London",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not at Versailles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That's where the court lived.",
+            "truth": "In the royal jewellers' workshop in the Louvre.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure and Barbier (1722)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The royal jewellers, Laurent Rondé and his son Claude, had their workshop in the Louvre. The crown was designed and made there.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not abroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Regent diamond was cut in England.",
+            "truth": "In the royal jewellers' workshop in the Louvre.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure and Barbier (1722)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In 2009 restorers looked under the red cap inside. What was there?",
+          "choices": [
+            {
+              "label": "A hidden letter from the king",
+              "next": "b5a"
+            },
+            {
+              "label": "The original real gems",
+              "next": "b5b"
+            },
+            {
+              "label": "An older violet cap",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hidden notes are a classic find.",
+            "truth": "The violet satin cap described in 1722.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not the gems.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We know the real stones were taken out.",
+            "truth": "The violet satin cap described in 1722.",
+            "evidence": "The Louvre record; Bapst, quoting the Mercure (1722)."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The violet satin cap described in the Mercure in 1722 was still there, under the red one.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A coronation crown, made in the same palace where it is shown today, its great diamonds long since taken out, and its first violet lining still hiding inside.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It came home. It never really left."
+          }
+        }
+      },
+      "takeaway": "This crown was made for Louis XV's coronation in 1722; the Regent diamond sat at the front and the Sancy at the top; eight arches close it; it was made by the royal jewellers, the Rondés, in their workshop in the Louvre; and in 2009 restorers found the violet cap of 1722 hidden under the red one.",
+      "sources": [
+        "https://collections.louvre.fr/en/ark:/53355/cl010097015",
+        "https://archive.org/details/histoiredesjoyau00bapsuoft"
+      ]
+    }
+  ]
+}
