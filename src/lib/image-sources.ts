@@ -184,4 +184,6 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Sceptre_de_Charles_V_-_Martin-Guillaume_Biennais_-_Mus%C3%A9e_du_Louvre_Objets_d%27art_MS_83.jpg",
   "hunts-of-maximilian-december":
     "https://commons.wikimedia.org/wiki/File:Le_mois_de_d%C3%A9cembre_ou_Le_signe_du_capricorne_ou_La_chasse_au_sanglier,_de_la_tenture_dite_des_Chasses_de_Maximilien_-_Mus%C3%A9e_du_Louvre_Objets_d%27Art_OA_7323.jpg",
+  "crown-of-louis-xv":
+    "https://commons.wikimedia.org/wiki/File:Crown_of_Louis_XV_(after_Claude_Ronde),_1722,_at_the_Louvre,_Paris.jpg",
 };
