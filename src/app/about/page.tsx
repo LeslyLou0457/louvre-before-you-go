@@ -65,7 +65,11 @@ export default function AboutPage() {
               {l.imageAvailable && photoSource && (
                 <p className="text-sm">
                   <a href={photoSource} className="text-ultramarine underline" target="_blank" rel="noopener noreferrer">
-                    Photo on Wikimedia Commons
+                    {photoSource.startsWith("https://collections.louvre.fr/")
+                      ? "Photo from the Louvre's record (educational re-use)"
+                      : photoSource.startsWith("https://commons.wikimedia.org/")
+                        ? "Photo on Wikimedia Commons"
+                        : "Photo source"}
                   </a>
                 </p>
               )}

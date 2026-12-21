@@ -6,6 +6,12 @@
 // Files were downloaded at about 2000 px on the long edge and only resized
 // or recompressed to stay light on phones (no crops, no filters).
 //
+// One exception (product owner, 21 Dec 2026; PRODUCT.md "Image rights"): the
+// Palissy basin has no free photo anywhere, so it uses the photo from its own
+// collections.louvre.fr record, which the Louvre's terms (art. 4.1.1.2 a)
+// allow in digital educational publications with the record's credit and a
+// permalink. Its entry here is that record's URL, not a Commons page.
+//
 // The credit shown on the site comes from the content JSON
 // (artwork.imageCredit); the About page links each photo to this page.
 
@@ -192,4 +198,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
     "https://commons.wikimedia.org/wiki/File:Coffre_des_pierreries_de_Louis_XIV_-_Mus%C3%A9e_du_Louvre_Objets_d%27arts_MS_159.jpg",
   "boscoreale-treasure-skeleton-cup":
     "https://archive.org/details/letresordeboscor00hero/page/n312/mode/2up",
+  "palissy-basin-with-rustic-figulines": "https://collections.louvre.fr/en/ark:/53355/cl010116968",
 };
