@@ -574,7 +574,7 @@ New levels arrive in research batches, in the order the product owner picks from
 3. **Batch PDF.** The batch is compiled into one bilingual PDF with every edit highlighted, for the product owner to read (`research/batches/batch-NN/`).
 4. **Question plan.** `content-plans/<slug>/QUESTIONS.md`: the label, the narrator, as many questions as the sourced content holds (at least 3), every screen with its ledger claim ids, what is kept out and why. If the ledger can't support 3 sourced questions, more research comes first; the level is never padded. It follows "Facts and sources" and "Questions and options"; it does not wait for approval.
 5. **Narrator.** A known maker with a documented likeness gets a painted head (traits sourced in `content-plans/artist-voices/<NAME>_HEAD.md`); otherwise Lesly narrates.
-6. **Photos first.** All the batch's photos are fetched and rights-checked before any level is built (`images/<slug>/` with `credit.json`, and a row in `images/INDEX.md`): public domain or CC0, never credited to the Louvre or the RMN.
+6. **Photos first.** All the batch's photos are fetched and rights-checked before any level is built (`images/<slug>/` with `credit.json`, and a row in `images/INDEX.md`): public domain or CC0, never credited to the Louvre or the RMN. The one exception is in "Image rights" below.
 7. **Build.** One pull request per work, stacked in order when they touch the same files: the level file, the challenge file and its crops, the photo, the work's `levelId`, a `content/README.md` entry. Each passes `npm run check-content`, `tsc --noEmit` and the build, and is played through at 390 and 320 px before it is opened.
 8. **Merge and verify.** The product owner merges in order; the deploy runs; each new level is played on the live site and the research progress tracker is ticked.
 
@@ -747,6 +747,8 @@ One principle covers most boundaries: content is written in advance and checked 
 | App, payments, comments and community | Not needed now |
 
 > **Image rights:** use only public-domain or CC0 images of artworks (for a sculpture the photographer's own licence counts, so it must be CC0 or public domain), and credit the source on the "About and sources" page. No AI-generated "copies" of artworks.
+>
+> **Exception, the Louvre's own photo (product owner, 21 Dec 2026):** when no public-domain or CC0 photo of a work exists anywhere after a full search, the level may use the medium-format photo from the work's collections.louvre.fr record. Its terms of use (article 4.1.1.2 a) let anyone re-use those photos of public-domain works free of charge in digital educational publications, provided the photo credit is shown exactly as on the record, with a permalink to the record. So the level's `imageCredit` copies the record's credit, and the About page links the record instead of a Commons page. It only covers this free, non-commercial site: any commercial use would need a paid licence from GrandPalaisRmn. Used for: the Palissy basin (MR 2295).
 
 ---
 
@@ -803,6 +805,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 2026-12-21 | The Louvre's own record photo may be used, credited and linked as its terms require, when no public-domain or CC0 photo of a work exists; first used for the Palissy basin. Product owner's choice on 21 Dec 2026 ("Image rights") |
 | 2026-12-15 | TT and Lulu in the gallery walk: they run to keep up as you move and play when you stop; the second approved exception to "one loop per screen" ("Gallery walk") |
 | 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
 | 2026-12-14 | The question count follows the content (7 or 8 for a rich work, fewer when the sources hold less, at least 3, never padded); built levels are never re-cut for count. The only hard time limit is one work, level plus close-up round, within 10 minutes; the 7-minute level cap becomes a warning. Product owner, 19 Oct 2026, superseding the same day's "5 or 6"; written into the spec before the bundle levels are built |
