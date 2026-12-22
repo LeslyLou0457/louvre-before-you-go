@@ -17,7 +17,7 @@ One level, one small story about one artwork, a few minutes a day.
 | 03 | Content today | 93 playable works, each with one level and one close-up round (see "Content status"); the other 7 works show as "Coming soon" or "Not on view" |
 | 04 | How it grows | In research batches, one work at a time: reviewed research, a rights-checked photo, a level and a close-up round (see "Content pipeline") |
 | 05 | Limits | No AI calls at runtime, no database, no audio, no sign-up; progress lives in the browser |
-| 06 | What's next | Five museums on a world map: the Louvre, the Uffizi, the National Gallery of Art, MoMA and the Palace Museum, 100 works each, the same product everywhere except the progress bar's food. A plan waiting for the product owner's "go" (see "05 · Five museums") |
+| 06 | What's next | Five museums on a world map: the Louvre, the Uffizi, the National Gallery of Art, MoMA and the Palace Museum, 100 works each, the same product everywhere except the progress bar's food. Go given 22 Dec 2026, starting with the NGA (see "05 · Five museums") |
 | 07 | Done when | The acceptance lists under "Done and scope" are ticked |
 
 ---
@@ -65,7 +65,7 @@ People with no interest in art history, who won't do homework before a trip; sch
 |---|---|---|
 | 0.5 | 5 Louvre masterpieces, 1 level each, 25 questions, on one route; the Close-Up Challenge after all five; restrained motion | Built and live. It lives on as the "Start here" trail |
 | 0.6 | The Louvre as a book: cover, contents, 15 chapters and an appendix (100 works), a schematic map, close-up rounds per work, and new levels added in batches | Live since 14 Oct 2026; content (build step 8) in progress, 28 of 100 works playable |
-| 0.7 | Five museums on a world map, 100 works each (see "05 · Five museums") | Planned, waiting for the product owner's "go" |
+| 0.7 | Five museums on a world map, 100 works each (see "05 · Five museums") | Go given 22 Dec 2026; the NGA is next. Not built yet |
 | 1.0 | Audio, login and progress across devices, Vercel and Supabase | Not started (see "Next") |
 
 ### The "Start here" trail: the five 0.5 levels
@@ -746,7 +746,7 @@ One principle covers most boundaries: content is written in advance and checked 
 | Real-time AI-generated content or audio | Every use calls an API, which is costly, and the content can't be checked in advance |
 | Talking with the artist (AI playing Leonardo) | Uses lots of tokens and easily invents things that never happened; to be tested separately later. Scripted artist voices, written and source-checked in advance, are fine (see "Narrators and voices") |
 | 3D walk-throughs, turn-by-turn routes, live open-room data | The product is for before the trip. A schematic map for finding modules and a schematic 2D gallery walk for meeting the works room by room are in scope (see "The map" and "Gallery walk"); on-site guiding is not |
-| Museums other than the Louvre, before the plan in "05 · Five museums" gets its go | The Louvre was done thoroughly first; four more museums are planned, not built |
+| Museums beyond the five in "05 · Five museums" | The Louvre was done thoroughly first; the four planned museums come one at a time |
 | An in-depth academic edition | Target users are beginners, not scholars. Professional depth in plain language is in scope (see "Depth standard"); footnotes, jargon and exhaustive coverage are not |
 | App, payments, comments and community | Not needed now |
 
@@ -803,9 +803,9 @@ Five levels are five angles on the same work. Mona Lisa as an example (sample on
 
 ---
 
-## 05 · FIVE MUSEUMS — the plan beyond the Louvre (0.7, waiting for "go")
+## 05 · FIVE MUSEUMS — the plan beyond the Louvre (0.7, go given 22 Dec 2026)
 
-Added 22 Dec 2026 from the product owner's brief of the same day. **This section is a plan, not built.** Nothing here is coded until the product owner reads it and says "go" (project rule 2); the decisions he has not made yet are listed at the end with the default that ships until he does.
+Added 22 Dec 2026 from the product owner's brief of the same day. **The product owner said go on 22 Dec 2026 and chose the NGA as the next museum.** Nothing is built yet; the mockups (world map, new foods) and the NGA catalogue come to him before they are built in. The decisions he has not made yet are listed at the end with the default that ships until he does.
 
 ### What the product owner asked for
 
@@ -893,8 +893,7 @@ The same steps that built the Louvre, in order. Steps 1–3 happen once per muse
 
 ### Open decisions: the default in brackets ships until the product owner decides
 
-- **Go on this plan.** (Nothing is built until he says go.)
-- **Which museum next.** (NGA.)
+- ~~Go on this plan~~ and ~~which museum next~~: decided 22 Dec 2026, go, and the NGA next.
 - **MoMA's images:** (a) build only from MoMA works whose photos are public domain or CC0, so fewer than 100 works, (b) pay to license images through Art Resource and the rights societies, or (c) another museum instead. (Default: (a), decided when MoMA's turn comes.)
 - **Writing to the Uffizi and the Palace Museum** about non-profit educational use. (Ask the product owner before sending anything.)
 - **Name:** "Museum Before You Go" as the umbrella, each museum's cover keeping its own title. (As written.)
@@ -910,7 +909,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
-| 2026-12-22 | Five museums planned on a world map (Louvre, Uffizi, National Gallery of Art in Washington, MoMA, Palace Museum), 100 works each, topics from each museum's own site, the same features and art everywhere, and a country food as the progress bar (baguette, long pasta, hot dog, tanghulu). Written as a plan; nothing built before the product owner's go. Product owner, "05 · Five museums" |
+| 2026-12-22 | Five museums planned on a world map (Louvre, Uffizi, National Gallery of Art in Washington, MoMA, Palace Museum), 100 works each, topics from each museum's own site, the same features and art everywhere, and a country food as the progress bar (baguette, long pasta, hot dog, tanghulu). The product owner said go the same day and chose the NGA next. Product owner, "05 · Five museums" |
 | 2026-12-21 | The Louvre's own record photo may be used, credited and linked as its terms require, when no public-domain or CC0 photo of a work exists; first used for the Palissy basin. Product owner's choice on 21 Dec 2026 ("Image rights") |
 | 2026-12-15 | TT and Lulu in the gallery walk: they run to keep up as you move and play when you stop; the second approved exception to "one loop per screen" ("Gallery walk") |
 | 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
