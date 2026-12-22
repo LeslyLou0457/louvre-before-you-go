@@ -1,0 +1,204 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-old-musician",
+    "title": "The Old Musician",
+    "artist": "Edouard Manet",
+    "year": "1862",
+    "image": "/images/nga-old-musician.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "187.4 × 248.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46637-old-musician"
+  },
+  "speakers": {
+    "manet": {
+      "name": "Edouard Manet",
+      "kind": "artist",
+      "avatar": "manet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-old-musician-1",
+      "order": 1,
+      "title": "Look who's here",
+      "start": "n1",
+      "narrator": "manet",
+      "takeaway": "Manet painted a ragged group of street people on one of his largest canvases, with the old musician looking straight at us. Shut out of the 1867 World's Fair, Manet showed it in his own exhibition in Paris.",
+      "sources": [
+        "https://www.nga.gov/artworks/46637-old-musician",
+        "https://archive.org/details/in.ernet.dli.2015.179836",
+        "https://en.wikipedia.org/wiki/The_Old_Musician"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a patch of bare ground, children, a girl with a baby and two men gather round an old man with a violin.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "He stops playing and looks at you. So, will you look back?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How is the old man holding his violin?",
+          "choices": [
+            {
+              "label": "Under his chin, ready to bow",
+              "next": "b1a"
+            },
+            {
+              "label": "On his lap, like a guitar",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In its case at his feet",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at his lap.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That's how violins are usually played.",
+            "truth": "It rests on his lap like a guitar.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. One hand holds the neck, the other holds the bow. He seems paused, mid-tune.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The bag at his feet is something else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A bag lies by his shoes.",
+            "truth": "The violin is on his lap, held like a guitar.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It is one of Manet's largest paintings, almost two and a half metres wide.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Manet show it in 1867?",
+          "choices": [
+            {
+              "label": "At his own exhibition in Paris",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "At the 1867 World's Fair",
+              "next": "b2b"
+            },
+            {
+              "label": "At the Royal Academy in London",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Manet was left out of the 1867 World's Fair. He showed his paintings at his own exhibition instead; this was number 10.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was left out of it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paris held a World's Fair that year.",
+            "truth": "Manet showed it in his own private exhibition.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some French painters showed in London.",
+            "truth": "It hung in Manet's own exhibition in Paris.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which Paris art dealer owned it around 1900?",
+          "choices": [
+            {
+              "label": "Goupil",
+              "next": "b3a"
+            },
+            {
+              "label": "Vollard",
+              "next": "b3b"
+            },
+            {
+              "label": "Durand-Ruel",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Another big Paris dealer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goupil sold many salon pictures.",
+            "truth": "It belonged to Durand-Ruel.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Vollard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sold Cézanne and Gauguin.",
+            "truth": "Durand-Ruel owned it from about 1897.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Durand-Ruel gallery owned it around 1900. The collector Chester Dale later left it to the Gallery.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 89, find the signature at lower right: \"ed. Manet 1862\". Then meet the musician's eyes.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "Look at each face. Who do you think they are?"
+          }
+        }
+      }
+    }
+  ]
+}
