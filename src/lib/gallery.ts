@@ -129,6 +129,8 @@ export type GalleryDoor = {
   wingsFloors: string;
   rooms: number;
   works: number;
+  /** The first room's number or place, for its look in the museum's style. */
+  firstRoom: string;
   glimpse: { src: string; w: number; h: number; title: string } | null;
 };
 
@@ -147,6 +149,7 @@ export function galleryDoors(): GalleryDoor[] {
       wingsFloors: c.wingsFloors,
       rooms: shown.length,
       works: g.works.length,
+      firstRoom: shown[0].key,
       glimpse: first ? { src: first.work.level!.image!, w: first.photo!.w, h: first.photo!.h, title: first.work.title } : null,
     };
   });

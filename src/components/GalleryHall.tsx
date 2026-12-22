@@ -10,14 +10,16 @@
 // cover can hang the same hall.
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import GalleryCats from "./GalleryCats";
 import { NextDoodle } from "@/doodles";
 import { GalleryHallScene, HALL, type HallDoor } from "@/doodles/gallery";
+import { galleryStyle } from "@/doodles/gallery-style";
 import type { GalleryDoor } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
 
 const H = HALL;
+const style = galleryStyle();
 
 function glimpseBox(g: GalleryDoor["glimpse"]) {
   if (!g) return null;
@@ -29,7 +31,28 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
   const scroller = useRef<HTMLDivElement>(null);
   const width = H.lead + H.bay * doors.length + H.end;
   const placed = doors.map((d, i) => ({ d, cx: H.lead + H.bay * i + H.bay / 2, box: glimpseBox(d.glimpse) }));
-  const scene: HallDoor[] = placed.map((p, i) => ({ cx: p.cx, tone: i, glimpse: p.box }));
+  const scene: HallDoor[] = placed.map((p, i) => ({ cx: p.cx, look: style.look(p.d.firstRoom, i), glimpse: p.box }));
+
+  // The door nearest the middle: on a touch screen its glimpsed photo comes forward.
+  const [current, setCurrent] = useState(0);
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const mid = el.scrollLeft + el.clientWidth / 2;
+        setCurrent(Math.max(0, Math.min(doors.length - 1, Math.round((mid - H.lead - H.bay / 2) / H.bay))));
+      });
+    };
+    onScroll();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [doors.length]);
 
   const nudge = (way: 1 | -1) => {
     const el = scroller.current;
@@ -61,14 +84,15 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
           aria-label="The gallery hall: scroll sideways to see every door"
         >
           <div className="relative shrink-0" style={{ width, height: H.height }}>
-            <GalleryHallScene width={width} doors={scene} />
+            <GalleryHallScene width={width} look={style.hall} doors={scene} />
             <ul className="contents">
-              {placed.map(({ d, cx, box }) => (
+              {placed.map(({ d, cx, box }, i) => (
                 <li key={d.id}>
                   <Link
                     href={`/gallery/${d.id}/?from=cover`}
                     aria-label={`${d.name}, ${d.title}: walk the gallery, ${d.rooms} room${d.rooms > 1 ? "s" : ""}, ${d.works} work${d.works > 1 ? "s" : ""}`}
-                    className="group absolute block focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"
+                    data-current={i === current || undefined}
+                    className="gw-door group absolute block focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"
                     style={{ left: cx - H.bay / 2, top: H.cornice, width: H.bay, height: H.floor - H.cornice, scrollSnapAlign: "center" }}
                   >
                     {/* The plaque over the door: museum layer, print type. */}
@@ -83,8 +107,9 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
                     {box && d.glimpse && (
                       <span
                         aria-hidden="true"
-                        className="absolute block bg-white"
+                        className="gw-photo absolute z-10 block bg-white"
                         style={{
+                          ["--lift" as string]: 1.4,
                           left: H.bay / 2 - box.w / 2 - 1,
                           top: H.glimpseCentreY - H.cornice - box.h / 2 - 1,
                           width: box.w + 2,
@@ -98,7 +123,7 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
                     )}
                     <span
                       aria-hidden="true"
-                      className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ultramarine px-2.5 py-0.5 font-hand text-[15px] font-bold text-white transition-transform group-hover:-translate-y-0.5"
+                      className="absolute left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full bg-ultramarine px-2.5 py-0.5 font-hand text-[15px] font-bold text-white transition-transform group-hover:-translate-y-0.5"
                       style={{ top: H.doorTop - H.cornice - 8 }}
                     >
                       Step in
@@ -109,8 +134,8 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
             </ul>
           </div>
         </div>
-        {/* TT and Lulu trot along the hall floor (decoration; calm, so the cover keeps one loop). */}
-        <GalleryCats scroller={scroller} height={H.height} paused={false} calm />
+        {/* TT and Lulu trot along the hall floor and play when you stop (decoration). */}
+        <GalleryCats scroller={scroller} height={H.height} paused={false} />
       </div>
 
       <div className="mt-2 flex items-center gap-2">
