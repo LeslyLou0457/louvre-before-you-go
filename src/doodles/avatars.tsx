@@ -102,6 +102,11 @@
 //                sideburns, rosy cheeks, white cravat, black coat.
 //   turner       Self-Portrait, c. 1799, Tate: tousled fair hair, blue-grey
 //                eyes, clean-shaven, loose white cravat, dark coat.
+//   goya         Portrait by Vicente López Portaña, 1826, Prado: broad jowly
+//                face, bald crown, grey tufts over the ears, frown, white
+//                frilled shirt, grey-green coat.
+//   morse        Photograph, Mathew Brady's studio, c. 1866-1872: white hair
+//                swept back, long full white beard, dark coat with medals.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-marquesa-de-pontejos",
+    "title": "The Marquesa de Pontejos",
+    "artist": "Francisco Goya",
+    "year": "c. 1786",
+    "image": "/images/nga-marquesa-de-pontejos.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "210.3 × 127 cm",
+    "museumUrl": "https://www.nga.gov/artworks/92-marquesa-de-pontejos"
+  },
+  "speakers": {
+    "goya": {
+      "name": "Francisco Goya",
+      "kind": "artist",
+      "avatar": "goya"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-marquesa-de-pontejos-1",
+      "order": 1,
+      "title": "Silver, roses and a pug",
+      "start": "n1",
+      "narrator": "goya",
+      "takeaway": "Goya painted the Marquesa de Pontejos life-size around 1786, in a silvery dress full of roses, with a pug at her feet. She married the brother of the all-powerful Count of Floridablanca, who also sat for Goya.",
+      "sources": [
+        "https://www.nga.gov/artworks/92-marquesa-de-pontejos",
+        "https://archive.org/details/goyafrancisco00yriauoft",
+        "https://archive.org/details/goyaaccountofhis00calv"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A slim young woman stands in a simple park, in a silver-grey dress decked with pink roses and a wide straw hat. She looks straight at us.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "Life-size, head to toe."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the little dog wearing?",
+          "choices": [
+            {
+              "label": "A collar with bells",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A ribbon bow",
+              "next": "b1b"
+            },
+            {
+              "label": "Nothing at all",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The pug wears a pink collar with three little bells, and lifts one front paw.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The ribbons are on her dress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her dress is full of ribbons.",
+            "truth": "The pug has a collar with bells.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Look at its neck.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small and far down.",
+            "truth": "It wears a pink collar with bells.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she hold by her hip?",
+          "choices": [
+            {
+              "label": "A letter",
+              "next": "b2a"
+            },
+            {
+              "label": "A rose",
+              "next": "b2b"
+            },
+            {
+              "label": "A carnation",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No paper here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits often show a letter.",
+            "truth": "She holds a pink carnation on a long stem.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close, but not a rose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Roses cover her dress.",
+            "truth": "It's a carnation, with a bud.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A pink carnation with a bloom and a bud. In her other arm a closed fan almost hides in her skirt.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "She married the brother of which powerful man?",
+          "choices": [
+            {
+              "label": "The king of Spain",
+              "next": "b3a"
+            },
+            {
+              "label": "The Count of Floridablanca",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Duke of Alba",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not royal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was a great lady of the court.",
+            "truth": "Her husband's brother was the Count of Floridablanca.",
+            "evidence": "National Gallery record; Yriarte (1867)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her husband, Francisco Moñino, was the brother of the all-powerful count. Goya painted the count too.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Another great house.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goya famously painted the Alba family.",
+            "truth": "Her husband's brother was the Count of Floridablanca.",
+            "evidence": "National Gallery record; Yriarte (1867)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was the painting before 1931?",
+          "choices": [
+            {
+              "label": "With her family in Madrid",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "In the royal palace",
+              "next": "b4b"
+            },
+            {
+              "label": "In a Paris museum",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It passed down through her family and hung in their Miraflores palace in Madrid. Andrew Mellon bought it in 1931.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It stayed private.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goya was a court painter.",
+            "truth": "It stayed with her family until 1931.",
+            "evidence": "National Gallery record; Yriarte (1867)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It never left Spain until 1931.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Spanish pictures went to Paris.",
+            "truth": "It stayed with her family in Madrid.",
+            "evidence": "National Gallery record; Yriarte (1867)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Goya probably painted it for her first marriage. In Gallery 52, step close to her bodice: the lace is just a few loose brushstrokes.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "Lace? Look closer. It's only paint."
+          }
+        }
+      }
+    }
+  ]
+}
