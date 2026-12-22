@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lucretia",
+    "title": "Lucretia",
+    "artist": "Rembrandt van Rijn",
+    "year": "1664",
+    "image": "/images/nga-lucretia.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "120 × 101 cm",
+    "museumUrl": "https://www.nga.gov/artworks/83-lucretia"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lucretia-1",
+      "order": 1,
+      "title": "A story from Livy",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Rembrandt paints Lucretia from Livy's history of Rome, dagger turned toward herself, at the moment before her death. In Livy, her death led Rome to drive out its kings and become a republic.",
+      "sources": [
+        "https://www.nga.gov/artworks/83-lucretia",
+        "https://archive.org/details/gri_33125007719145",
+        "https://www.gutenberg.org/ebooks/19725"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a golden-brown gown and pearls stands alone against the dark. Her face is pale, her eyes red-rimmed.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "This is a very old story. I gave it a quiet light."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who first wrote down Lucretia's story?",
+          "choices": [
+            {
+              "label": "The Roman historian Livy",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Julius Caesar, in his war diary",
+              "next": "b1b"
+            },
+            {
+              "label": "A Dutch poet of Rembrandt's day",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Livy's History of Rome tells it in its first book, set in the sixth century BC.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Caesar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He's the Roman writer everyone knows.",
+            "truth": "The story comes from the historian Livy.",
+            "evidence": "National Gallery record; Livy, book 1."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Much older than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rembrandt often painted stories told in Amsterdam.",
+            "truth": "It's an ancient Roman story, told by Livy.",
+            "evidence": "National Gallery record; Livy, book 1."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Livy, the king's son attacked Lucretia. She told her father and husband, then took her own life.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where is the dagger pointing?",
+          "choices": [
+            {
+              "label": "Down at the floor",
+              "next": "b2a"
+            },
+            {
+              "label": "Out at someone in front of her",
+              "next": "b2b"
+            },
+            {
+              "label": "Toward herself, in her right hand",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She seems to hesitate.",
+            "truth": "The point is turned toward her own breast.",
+            "evidence": "National Gallery record; Michel (1894); the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She is alone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A raised dagger usually means a fight.",
+            "truth": "She turns it toward herself; her other hand is raised.",
+            "evidence": "National Gallery record; Michel (1894)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Her other hand is raised. Rembrandt paints the moment before, not the act.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In Livy's history, what followed her death?",
+          "choices": [
+            {
+              "label": "Nothing: the king stayed on",
+              "next": "b3a"
+            },
+            {
+              "label": "Rome drove out its kings and became a republic",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Rome was burned to the ground",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Everything changed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings were hard to remove.",
+            "truth": "A revolt drove out the kings and Rome became a republic.",
+            "evidence": "Livy, book 1; National Gallery record."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her family swore to avenge her, and the revolt ended the rule of kings at Rome.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No fire in this story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ancient Rome had famous fires.",
+            "truth": "The kings were driven out and the Republic began.",
+            "evidence": "Livy, book 1; National Gallery record."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In the 1800s, whose collection held the painting?",
+          "choices": [
+            {
+              "label": "Prince Demidoff's, near Florence",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The Dutch royal family's",
+              "next": "b4b"
+            },
+            {
+              "label": "The Louvre's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It hung at San Donato, the Demidoff villa, until a great sale in 1880. It reached Washington in 1937.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not royal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a Dutch masterpiece.",
+            "truth": "It belonged to Prince Demidoff at San Donato, near Florence.",
+            "evidence": "National Gallery provenance; Michel (1894)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Never in the Louvre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old masters passed through Paris.",
+            "truth": "Prince Demidoff owned it, at San Donato near Florence.",
+            "evidence": "National Gallery provenance; Michel (1894)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 51, step close to the pearls: a necklace and a single large drop. Then the signature, \"Rembrandt 1664\".",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Look at the light on the pearls, and on her hands."
+          }
+        }
+      }
+    }
+  ]
+}
