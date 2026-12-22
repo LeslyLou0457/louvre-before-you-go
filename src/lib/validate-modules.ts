@@ -52,6 +52,22 @@ function parseDate(v: unknown): number | null {
   return Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== v ? null : t;
 }
 
+/**
+ * A work's date as a span of signed years (BC negative), for ordering works
+ * inside one room, or null when the date is not a plain year or range
+ * ("16th century", "before 1147 (mount)"). Accepts "about"/"c.", "(?)",
+ * "AD 100–150", "2675–2545 BC", "c. 100 BC" and "1830".
+ */
+export function yearSpan(date: string): { from: number; to: number } | null {
+  const s = date.replace(/\(\?\)/g, "").replace(/\b(about|c\.)\s*/gi, "").trim();
+  const m = /^(AD\s+)?(\d{1,4})(?:\s*[–-]\s*(\d{1,4}))?(\s*BC)?$/.exec(s);
+  if (!m) return null;
+  const a = Number(m[2]);
+  const b = m[3] ? Number(m[3]) : a;
+  const span = m[4] ? { from: -a, to: -b } : { from: a, to: b };
+  return span.from <= span.to ? span : null;
+}
+
 /** 0: on view with a room number; 1: on view without one; 2: not on view. */
 function orderGroup(w: CatalogueWork): 0 | 1 | 2 {
   if (OFF_VIEW.includes(w.display)) return 2;
@@ -144,7 +160,7 @@ export function validateCatalogue(
       err(`${g.at}: works is missing`);
       continue;
     }
-    let prev: { group: number; room: number; id: string } | null = null;
+    let prev: { group: number; room: number; id: string; span: { from: number; to: number } | null } | null = null;
     for (const [i, w] of (g.works as CatalogueWork[]).entries()) {
       const at = `${g.at}, work ${isText(w?.id) ? `"${w.id}"` : `#${i + 1}`}`;
       if (!w || typeof w !== "object") {
@@ -213,7 +229,13 @@ export function validateCatalogue(
           : `room ${room} comes before room ${prev.room}`;
         err(`${at}: out of order after "${prev.id}" (${why})`);
       }
-      prev = { group, room, id: String(w.id) };
+      // Inside one room, oldest first: a work may not follow one whose whole date
+      // range is later than its own. Overlapping or unparsed dates keep file order.
+      const span = isText(w.date) ? yearSpan(w.date) : null;
+      if (prev && group === 0 && prev.group === 0 && room === prev.room && span && prev.span && prev.span.from > span.to) {
+        err(`${at}: out of order after "${prev.id}" (inside room ${room}, oldest first: "${prev.id}" is later)`);
+      }
+      prev = { group, room, id: String(w.id), span };
 
       // Link to an existing level.
       if (w.levelId !== undefined) {
