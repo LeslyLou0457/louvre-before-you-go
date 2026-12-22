@@ -83,6 +83,14 @@
 //                of Art 1959.3.2: dark curly hair, curled moustache, tuft under
 //                the lip; the white lock and the eyeglass from Pennell, Life of
 //                James McNeill Whistler (1908).
+//   vangogh      Self-Portrait, 1889, National Gallery of Art 1998.74.5: cropped
+//                orange-red hair, short ginger beard, blue smock, white shirt.
+//   homer        Photograph by Napoleon Sarony: straw boater, big drooping
+//                moustache, high collar and tie, grey suit (black-and-white
+//                photo: the dark brown hair colour is unsourced).
+//   gainsborough Self-Portrait, c. 1759, National Portrait Gallery, London:
+//                own brown hair rolled over the ears, black stock, white
+//                ruffle, brown coat with gilt buttons.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

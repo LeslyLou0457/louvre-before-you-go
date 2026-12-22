@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-la-mousme",
+    "title": "La Mousmé",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "image": "/images/nga-la-mousme.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "73.3 × 60.3 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46626-la-mousme"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-la-mousme-1",
+      "order": 1,
+      "title": "A word from a novel",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "\"Mousmé\" means a young girl in Loti's novel of Japan, which Van Gogh had read. He painted a girl in Arles holding oleander, and described her colours in a letter, almost stroke for stroke.",
+      "sources": [
+        "https://www.nga.gov/artworks/46626-la-mousme",
+        "https://archive.org/details/lettersofpostimp00goghuoft",
+        "https://www.gutenberg.org/ebooks/3995"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl sits in a curly bentwood chair against a pale green-blue wall. Stripes, dots, and something pink in her hand.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "I wrote her colours to a friend, one by one. Check my list."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does \"mousmé\" mean?",
+          "choices": [
+            {
+              "label": "\"Little mouse\" in French",
+              "next": "b1a"
+            },
+            {
+              "label": "The girl's first name",
+              "next": "b1b"
+            },
+            {
+              "label": "A Japanese word for a young girl",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It only sounds like it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Mousmé\" sounds a bit like \"mouse\".",
+            "truth": "It's a Japanese word for a young girl, from a French novel about Japan.",
+            "evidence": "National Gallery record; Loti's Madame Chrysanthème."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits are often titled with names.",
+            "truth": "It means a young girl, a word Van Gogh took from a novel.",
+            "evidence": "National Gallery record; Loti's Madame Chrysanthème."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. In Loti's novel Madame Chrysanthème, \"mousmé\" means a young girl or very young woman.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is she holding?",
+          "choices": [
+            {
+              "label": "A sprig of oleander",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A folding fan",
+              "next": "b2b"
+            },
+            {
+              "label": "A sunflower",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Pink oleander, a southern flower. Van Gogh wrote of \"an oleander flower between her dainty little fingers\".",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No fan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title sounds Japanese.",
+            "truth": "It's a sprig of pink oleander.",
+            "evidence": "National Gallery record; Van Gogh's letter to Bernard."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wrong flower.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Van Gogh and sunflowers go together.",
+            "truth": "Small pink oleander flowers with green leaves.",
+            "evidence": "National Gallery record; Van Gogh's letter to Bernard."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Van Gogh lived in Arles, in the south of France. He was reading a best-selling novel set in Japan.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did he find the word?",
+          "choices": [
+            {
+              "label": "On a trip to Japan",
+              "next": "b3a"
+            },
+            {
+              "label": "In Pierre Loti's novel Madame Chrysanthème",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From the girl herself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No trip.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He loved Japanese things.",
+            "truth": "He found it in a French novel about Japan.",
+            "evidence": "National Gallery record; Van Gogh's letters."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He asked his friend Bernard, \"Have you read 'Madame Chrysantheme'?\" The word means a young girl there.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not her word.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a nickname.",
+            "truth": "It came from Loti's novel about Japan.",
+            "evidence": "National Gallery record; Loti's novel."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at her skirt. What pattern is it?",
+          "choices": [
+            {
+              "label": "Thin red stripes",
+              "next": "b4a"
+            },
+            {
+              "label": "Plain white",
+              "next": "b4b"
+            },
+            {
+              "label": "Blue with big orange dots",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The stripes are on her jacket.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her jacket is striped red and blue.",
+            "truth": "The skirt is blue with big orange dots.",
+            "evidence": "National Gallery record; Van Gogh's letter; the photo."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not plain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her cuffs and collar are white.",
+            "truth": "The skirt is blue with big orange dots.",
+            "evidence": "National Gallery record; Van Gogh's letter."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He wrote \"a blue skirt with large orange-coloured spots\", just as you see it.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 83, step close: every stripe and dot is a single visible brushstroke.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Count the dots if you like. I painted every one."
+          }
+        }
+      }
+    }
+  ]
+}

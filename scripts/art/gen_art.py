@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, eight for the NGA)
+#    (three in October, eight more in heads v2, December 2026, eleven for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -282,6 +282,57 @@ mon = '<circle cx="86" cy="104" r="8" fill="none" stroke="#1A1A1A" stroke-width=
 mon += S("M78,106 C72,120 70,136 74,150", "#1A1A1A", 0.8, .8)
 g += mon
 NEW["whistler"] = (g, eyes(104, c="#2E2620"), mouth(133, "#B8483C"))
+
+# --- Vincent van Gogh: Self-Portrait, 1889, National Gallery of Art 1998.74.5. Cropped
+# orange-red hair, receding at the temples; short ginger beard and moustache; pale face with
+# green shadows; blue painter's smock over a white shirt.
+g = P(SH, "#2E5A9A") + P("M86,150 Q100,156 114,150 L110,142 Q100,150 90,142Z", "#F2EEE4") + P(NECK, "#E9C9A2")
+g += P(FACE, "#EDCFA6")
+g += P(blob(84, 104, 10, 12, 371, .2, 8), "#CFE0B8", ".55")
+g += P("M72,88 C72,68 86,58 100,58 C116,58 128,68 128,88 C122,76 112,72 100,73 C88,72 78,76 72,88Z", "#D9772E")
+g += P(blob(74, 92, 4, 9, 372, .14, 8), "#D9772E") + P(blob(126, 92, 4, 9, 373, .14, 8), "#D9772E")
+# beard: short, ginger, along the jaw and chin; moustache
+g += P("M70,110 C70,132 84,150 100,152 C116,150 130,132 130,110 C124,124 114,132 100,133 C86,132 76,124 70,110Z", "#C9602A")
+g += P("M86,126 C92,120 98,121 100,123 C102,121 108,120 114,126 C108,128 104,127 100,127 C96,127 92,128 86,126Z", "#C9602A")
+g += S("M81,99 C85,97 90,97 93,99", "#C9602A", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#C9602A", 2.2, .9)
+g += nose(114, "#CE9470")
+NEW["vangogh"] = (g, eyes(104, c="#3A6E6A"), mouth(134, "#B8503E"))
+
+# --- Winslow Homer: photograph by Napoleon Sarony (Commons "Winslow Homer by Sarony.jpeg").
+# Straw boater with a dark band, short dark hair, big drooping moustache, clean chin, high
+# collar and tie, grey suit. (Black-and-white photo: the dark brown hair is a reading, not a
+# documented colour.)
+g = P(SH, "#7C7A74") + P("M86,148 Q100,156 114,148 L112,140 Q100,148 88,140Z", "#F4F0E8")
+g += P("M96,148 L100,166 L104,148Z", "#2A2A2E") + P(NECK, "#EECAAC")
+g += P(blob(70, 92, 5, 9, 381, .14, 8), "#3A2E26") + P(blob(130, 92, 5, 9, 382, .14, 8), "#3A2E26")
+g += P(FACE, "#F0CBAE")
+# the boater: flat crown, dark band, wide flat brim
+g += P("M48,80 C60,74 140,74 152,80 C146,86 54,86 48,80Z", "#E0C98A")
+g += P("M70,78 L72,52 C86,48 114,48 128,52 L130,78 C116,76 84,76 70,78Z", "#E6D194")
+g += P("M71,72 C86,69 114,69 129,72 L130,78 C116,76 84,76 70,78Z", "#2A2A2E")
+g += S("M76,60 L124,60", "#C9B072", 1.2, .6) + S("M74,66 L126,66", "#C9B072", 1.2, .6)
+# moustache: big, drooping past the corners of the mouth
+g += P("M78,130 C84,118 96,118 100,122 C104,118 116,118 122,130 C118,134 114,130 108,128 C104,127 100,127 100,127 C100,127 96,127 92,128 C86,130 82,134 78,130Z", "#3A2E26")
+g += S("M82,98 C86,96 91,96 94,98", "#3A2E26", 2.4, .9) + S("M106,98 C109,96 114,96 118,98", "#3A2E26", 2.4, .9)
+g += E(84, 114, 5, 3.4, "#E8A090") + E(116, 114, 5, 3.4, "#E8A090")
+g += nose(116, "#D09078")
+NEW["homer"] = (g, eyes(104, c="#3A3430"), mouth(137, "#B8483C"))
+
+# --- Thomas Gainsborough: Self-Portrait, c. 1759, National Portrait Gallery, London (Commons
+# "Thomas Gainsborough by Thomas Gainsborough.jpg"). His own brown hair brushed back and rolled
+# over the ears, clean-shaven, black stock, white ruffle, brown coat with gilt buttons.
+g = P(SH, "#5A3A28") + P("M88,146 Q100,152 112,146 L110,140 Q100,146 90,140Z", "#1A1818")
+g += P(blob(108, 164, 8, 6, 391, .3, 8), "#F4F0E8") + P(NECK, "#F0CDB2")
+for x, y in [(78, 166), (78, 176)]:
+    g += E(x, y, 2.6, 2.6, "#D9B24A")
+g += P(blob(70, 100, 9, 10, 392, .22, 8), "#6A4430") + P(blob(130, 100, 9, 10, 393, .22, 8), "#6A4430")
+g += P(FACE, "#F2D0B4")
+g += P("M68,96 C64,70 82,54 100,54 C120,54 138,70 132,96 C126,80 114,72 100,72 C86,72 74,80 68,96Z", "#6A4430")
+g += S("M72,104 C70,96 72,92 76,90", "#583826", 2.4, .8) + S("M128,104 C130,96 128,92 124,90", "#583826", 2.4, .8)
+g += S("M81,99 C85,97 90,97 93,99", "#5A3A28", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#5A3A28", 2.2, .9)
+g += E(84, 118, 6, 4, "#EDA79A") + E(116, 118, 6, 4, "#EDA79A")
+g += nose(116, "#D4977E")
+NEW["gainsborough"] = (g, eyes(104, c="#3A3430"), mouth(130, "#C8483A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
