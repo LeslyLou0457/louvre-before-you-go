@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-polish-nobleman",
+    "title": "A Polish Nobleman",
+    "artist": "Rembrandt van Rijn",
+    "year": "1637",
+    "image": "/images/nga-polish-nobleman.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "96.8 × 66 cm",
+    "museumUrl": "https://www.nga.gov/artworks/85-polish-nobleman"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-polish-nobleman-1",
+      "order": 1,
+      "title": "A name with no proof",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Rembrandt's man in a fur hat and gold chains is probably not a portrait of anyone in particular. Over the centuries he has been called a Turk, a Slav prince and a Polish nobleman, but no record supports any of these names.",
+      "sources": [
+        "https://www.nga.gov/artworks/85-polish-nobleman",
+        "https://archive.org/details/gri_33125007719145",
+        "https://en.wikipedia.org/wiki/A_Polish_Nobleman"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a tall fur hat and a fur coat, gold chains on his chest, a pearl in his ear, looks out at us.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Fur, gold, a frown. I didn't need his name. I wanted his presence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the title \"A Polish Nobleman\" rest on?",
+          "choices": [
+            {
+              "label": "Nothing firm: it's a guess from his costume",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A label Rembrandt wrote on the back",
+              "next": "b1b"
+            },
+            {
+              "label": "A letter from the sitter",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Right. The fur hat and gold chain made people think \"Slavic\", but the title has no factual basis. He is probably a type, not a real sitter.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No such label.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old panels carry notes on the back.",
+            "truth": "No record names him; the title is a later guess.",
+            "evidence": "National Gallery record; Michel (1894)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No letter is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portrait sitters often wrote to painters.",
+            "truth": "Nobody knows who he is; the title is a guess.",
+            "evidence": "National Gallery record; Michel (1894)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What else has this man been called?",
+          "choices": [
+            {
+              "label": "The Dutch admiral Tromp",
+              "next": "b2a"
+            },
+            {
+              "label": "A Turk, and a Slav prince",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt's father",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a Dutch hero.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rembrandt painted many Amsterdam worthies.",
+            "truth": "He has been called a Turk, and a Slav prince.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Catherine the Great's catalogue called him \"a Turk\". Later titles include Slav prince and man in Russian costume. None is proven.",
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rembrandt painted his family often.",
+            "truth": "Names given include a Turk and a Slav prince; none is proven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Catherine the Great of Russia bought the panel in 1768 for the Hermitage. Andrew Mellon bought it in 1931.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does he hold in his right hand?",
+          "choices": [
+            {
+              "label": "A sword hilt",
+              "next": "b3a"
+            },
+            {
+              "label": "A rolled letter",
+              "next": "b3b"
+            },
+            {
+              "label": "A gold-tipped cane",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at the gold tip.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Noblemen often posed with swords.",
+            "truth": "He grips a gold-tipped cane, thumb along it.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits often show papers.",
+            "truth": "It's a cane with a gold tip.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His thumb runs along it. A gold medallion pins his fur hat too.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Rembrandt sign this panel?",
+          "choices": [
+            {
+              "label": "Upper right, beside his hat",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "On the gold medallion",
+              "next": "b4b"
+            },
+            {
+              "label": "On the back only",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes: \"Rembrandt f: 1637.\" The year matches the label.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Too small for that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters hid signatures in jewels.",
+            "truth": "The signature is in the upper right corner.",
+            "evidence": "National Gallery record; Michel (1894); the photo."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It's on the front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old panels often carry marks on the back.",
+            "truth": "Upper right: \"Rembrandt f: 1637.\"",
+            "evidence": "National Gallery record; Michel (1894); the photo."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 48, look at his eyes, shaded under a furrowed brow. Rembrandt painted the fur and gold with thick, bold strokes.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Come closer. The paint is thick enough to touch."
+          }
+        }
+      }
+    }
+  ]
+}
