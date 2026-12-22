@@ -1,0 +1,251 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-alba-madonna",
+    "title": "The Alba Madonna",
+    "artist": "Raphael",
+    "year": "c. 1510",
+    "image": "/images/nga-alba-madonna.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel transferred to canvas",
+    "dimensions": "diameter 94.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/26-alba-madonna"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-alba-madonna-1",
+      "order": 1,
+      "title": "A Madonna named for a duke",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "John the Baptist hands the Child a small cross. Raphael painted it soon after moving to Rome; it is named for the Dukes of Alba, sold to a Russian czar and then to Andrew Mellon.",
+      "sources": [
+        "https://www.nga.gov/artworks/26-alba-madonna",
+        "https://archive.org/details/gri_33125012902389",
+        "https://archive.org/details/raphaelhislifewo02crow",
+        "https://en.wikipedia.org/wiki/Alba_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits on the grass against a tree trunk, a book in her hand. Two small boys meet beside her, over a thin cross.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Follow the looks: from her, to the kneeling boy, to my little cross."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the boy in the animal skin?",
+          "choices": [
+            {
+              "label": "An angel without wings",
+              "next": "b1a"
+            },
+            {
+              "label": "A shepherd boy",
+              "next": "b1b"
+            },
+            {
+              "label": "John the Baptist",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not an angel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small helpers in holy pictures are often angels.",
+            "truth": "The animal skin marks him as John the Baptist.",
+            "evidence": "National Gallery audio; Passavant (1872)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a shepherd.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fur clothes and a field look like shepherd's life.",
+            "truth": "He is young John the Baptist, Jesus's cousin.",
+            "evidence": "National Gallery audio; Passavant (1872)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Jesus's cousin, known by his animal skin. He offers the cross; the Child takes it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Raphael paint it?",
+          "choices": [
+            {
+              "label": "In Rome, soon after leaving Florence",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In Madrid, for the Duke of Alba",
+              "next": "b2b"
+            },
+            {
+              "label": "In Florence, before he left",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Both of his great 19th-century biographers say so; one wrote that the picture alone would prove he went straight from Florence to Rome.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The dukes came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name says Alba.",
+            "truth": "Raphael painted it in Rome; the Alba family owned it much later.",
+            "evidence": "Passavant (1872); Crowe and Cavalcaselle (1885); National Gallery provenance."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Close, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its calm style still looks Florentine.",
+            "truth": "It's a Roman picture, painted soon after he arrived.",
+            "evidence": "Passavant (1872); Crowe and Cavalcaselle (1885)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is it called the Alba Madonna?",
+          "choices": [
+            {
+              "label": "Alba means \"dawn\": it shows early morning",
+              "next": "b3a"
+            },
+            {
+              "label": "The Dukes of Alba in Spain owned it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The model was a woman called Alba",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Nice idea, wrong reason.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The sky is light and fresh.",
+            "truth": "It's named for the Dukes of Alba in Spain, who owned it.",
+            "evidence": "National Gallery provenance; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It hung for generations in the Duke of Alba's gallery in Madrid. Before that it was in a church at Nocera, near Naples.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No model by that name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits are named for their sitters.",
+            "truth": "The name comes from its owners, the Dukes of Alba.",
+            "evidence": "National Gallery provenance; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "From Madrid the picture passed to a Danish ambassador, then to a collector in London.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who bought it in 1836?",
+          "choices": [
+            {
+              "label": "The British royal family",
+              "next": "b4a"
+            },
+            {
+              "label": "The King of Spain",
+              "next": "b4b"
+            },
+            {
+              "label": "Czar Nicholas I of Russia",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It left London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was in a London collection then.",
+            "truth": "It was bought for Czar Nicholas I of Russia.",
+            "evidence": "National Gallery provenance; Passavant (1872)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not back to Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It had been in Madrid.",
+            "truth": "It went to Russia, to Czar Nicholas I's Hermitage.",
+            "evidence": "National Gallery provenance; Passavant (1872)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. It hung in the Hermitage in Saint Petersburg for nearly a century, until the Soviet government sold it secretly to Andrew Mellon in 1931.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 20, trace a circle: her foot, her elbow, her face, John, the Child.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Round and round. In a circle, every look leads to the cross."
+          }
+        }
+      }
+    }
+  ]
+}
