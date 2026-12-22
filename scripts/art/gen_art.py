@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, eleven for the NGA)
+#    (three in October, eight more in heads v2, December 2026, fourteen for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -333,6 +333,52 @@ g += S("M81,99 C85,97 90,97 93,99", "#5A3A28", 2.2, .9) + S("M107,99 C110,97 115
 g += E(84, 118, 6, 4, "#EDA79A") + E(116, 118, 6, 4, "#EDA79A")
 g += nose(116, "#D4977E")
 NEW["gainsborough"] = (g, eyes(104, c="#3A3430"), mouth(130, "#C8483A"))
+
+# ---- NGA heads, batch 5 (December 2026; sheet in museums/nga/design/heads5/) ----
+# --- Edouard Manet: photograph by Nadar (Commons "Edouard Manet, en buste, de face - Nadar.jpg").
+# High bald forehead, thick wavy hair bunched at the sides, full bushy beard and moustache, dark
+# coat, white shirt, dark cravat. (Sepia photo: the chestnut colour is a reading, not documented.)
+g = P(SH, "#2C2622") + P("M88,146 Q100,152 112,146 L110,140 Q100,146 90,140Z", "#F2EEE4")
+g += P("M94,148 C96,156 104,156 106,148 L104,166 L96,166Z", "#1E1A18") + P(NECK, "#EBC6A6")
+g += P(blob(68, 88, 15, 17, 501, .34, 9), "#6A4630") + P(blob(132, 88, 15, 17, 502, .34, 9), "#6A4630")
+g += P(blob(76, 70, 9, 8, 503, .3, 8), "#6A4630") + P(blob(124, 70, 9, 8, 504, .3, 8), "#6A4630")
+g += P(FACE, "#EFCBAB")
+g += P("M74,80 C72,70 78,64 84,64 C80,70 79,76 80,84Z", "#6A4630") + P("M126,80 C128,70 122,64 116,64 C120,70 121,76 120,84Z", "#6A4630")
+# beard: full and bushy, from the cheeks to well below the chin
+g += P("M70,106 C66,136 80,162 100,166 C120,162 134,136 130,106 C124,122 114,130 100,131 C86,130 76,122 70,106Z", "#6E4A32")
+g += P("M84,124 C90,117 97,118 100,121 C103,118 110,117 116,124 C110,128 105,126 100,126 C95,126 90,128 84,124Z", "#6E4A32")
+g += S("M81,97 C85,95 90,95 93,97", "#5A3A28", 2.6, .9) + S("M107,97 C110,95 115,95 119,97", "#5A3A28", 2.6, .9)
+g += nose(114, "#D2977A")
+NEW["manet"] = (g, eyes(103, c="#3A3430"), mouth(134, "#B8503E"))
+
+# --- Thomas Cole: Frederic Edwin Church, Portrait of Thomas Cole, c. 1845, graphite,
+# National Gallery of Art 2025.89.17. Neat short hair combed flat, long clean-shaven face,
+# high white collar, black bow tie, dark coat. (Pencil drawing: the brown hair is a reading.)
+g = P(SH, "#2E3036") + P("M86,146 Q100,154 114,146 L112,138 Q100,146 88,138Z", "#F4F0E8")
+g += P(NECK, "#EFCDB0")
+g += P("M84,144 L100,150 L116,144 L112,154 L100,152 L88,154Z", "#F4F0E8")
+g += P("M90,150 L100,155 L110,150 L110,160 L100,155 L90,160Z", "#1A1A1E")
+g += P(FACE, "#F1CFB2")
+g += P("M70,92 C68,66 84,56 100,56 C118,56 132,66 130,92 C126,80 116,72 100,72 C92,72 80,74 70,92Z", "#5A4232")
+g += S("M80,70 C92,66 108,66 122,72", "#4A3426", 1.4, .6)
+g += S("M81,99 C85,97 90,97 93,99", "#4A3426", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#4A3426", 2.2, .9)
+g += E(84, 118, 5, 3.4, "#E8A494") + E(116, 118, 5, 3.4, "#E8A494")
+g += nose(116, "#D4987C")
+NEW["cole"] = (g, eyes(104, c="#3A3A40"), mouth(132, "#C05048"))
+
+# --- John Constable: Ramsay Richard Reinagle, John Constable, c. 1799, National Portrait
+# Gallery, London (Commons "John Constable by Ramsay Richard Reinagle.jpg"). Brown hair brushed
+# forward over the brow, long sideburns, rosy cheeks, high white cravat, black coat.
+g = P(SH, "#1E1E22") + P("M84,144 C90,160 110,160 116,144 L112,138 Q100,148 88,138Z", "#F4F2EC")
+g += P(NECK, "#F2D0B6")
+g += P("M84,142 C88,152 112,152 116,142 L118,154 C110,162 90,162 82,154Z", "#F4F2EC") + P(blob(100, 160, 8, 6, 511, .3, 8), "#F4F2EC")
+g += P(FACE, "#F3D3B8")
+g += P("M68,98 C62,66 84,52 102,54 C122,54 138,70 132,98 C128,84 124,78 118,76 C112,82 104,80 96,78 C86,80 78,82 74,88 C72,92 70,96 68,98Z", "#7A5232")
+g += P("M70,96 C68,108 70,116 74,120 L76,100Z", "#7A5232") + P("M130,96 C132,108 130,116 126,120 L124,100Z", "#7A5232")
+g += S("M81,99 C85,97 90,97 93,99", "#6A4428", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#6A4428", 2.2, .9)
+g += E(84, 116, 7, 4.6, "#EE9A8C") + E(116, 116, 7, 4.6, "#EE9A8C")
+g += nose(116, "#D8987E")
+NEW["constable"] = (g, eyes(104, c="#4A3A30"), mouth(131, "#C8483A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

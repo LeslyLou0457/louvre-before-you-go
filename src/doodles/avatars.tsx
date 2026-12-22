@@ -91,6 +91,15 @@
 //   gainsborough Self-Portrait, c. 1759, National Portrait Gallery, London:
 //                own brown hair rolled over the ears, black stock, white
 //                ruffle, brown coat with gilt buttons.
+//   manet        Photograph by Nadar: bald brow, bushy side hair, full beard,
+//                dark cravat (sepia photo: the chestnut colour is a reading).
+//   cole         Frederic Edwin Church, Portrait of Thomas Cole, c. 1845,
+//                graphite, National Gallery of Art 2025.89.17: combed hair,
+//                clean-shaven, white collar, black bow tie (pencil drawing:
+//                the brown hair colour is a reading).
+//   constable    Ramsay Richard Reinagle, John Constable, c. 1799, National
+//                Portrait Gallery, London: brown hair brushed forward,
+//                sideburns, rosy cheeks, white cravat, black coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
