@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-voyage-of-life-childhood",
+    "title": "The Voyage of Life: Childhood",
+    "artist": "Thomas Cole",
+    "year": "1842",
+    "image": "/images/nga-voyage-of-life-childhood.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "134.3 × 195.3 cm",
+    "museumUrl": "https://www.nga.gov/artworks/52450-voyage-life-childhood"
+  },
+  "speakers": {
+    "cole": {
+      "name": "Thomas Cole",
+      "kind": "artist",
+      "avatar": "cole"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-voyage-of-life-childhood-1",
+      "order": 1,
+      "title": "Born on the river",
+      "start": "n1",
+      "narrator": "cole",
+      "takeaway": "Cole's Voyage of Life follows one traveller down the River of Life in four pictures, from childhood to old age. In this first one a baby drifts out of a dark cave, the \"mysterious Past,\" in a golden boat carved with the Hours. Cole painted this second set in Rome in 1842.",
+      "sources": [
+        "https://www.nga.gov/artworks/52450-voyage-life-childhood",
+        "https://archive.org/details/courseofempirevo00nobl",
+        "https://en.wikipedia.org/wiki/The_Voyage_of_Life"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A golden boat glides out of a dark cave. An angel steers; a baby sits among flowers, arms full.",
+          "voice": {
+            "speaker": "cole",
+            "kind": "imagined",
+            "text": "Every life starts somewhere dark and unknown. Then comes the morning light."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many paintings make up The Voyage of Life?",
+          "choices": [
+            {
+              "label": "Two: Day and Night",
+              "next": "b1a"
+            },
+            {
+              "label": "Four: Childhood, Youth, Manhood, Old Age",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Twelve, one for each month",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "More than two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many paintings come in pairs.",
+            "truth": "Four: Childhood, Youth, Manhood and Old Age.",
+            "evidence": "Cole's own description, in Noble (1853); National Gallery record."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The same boat carries the same traveller through all four. Here he is a baby.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Fewer than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Calendar series of twelve were popular.",
+            "truth": "Four pictures, one for each stage of life.",
+            "evidence": "Cole's own description, in Noble (1853); National Gallery record."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In Cole's own words, what does the dark cave stand for?",
+          "choices": [
+            {
+              "label": "A prison the child escapes",
+              "next": "b2a"
+            },
+            {
+              "label": "The mouth of hell",
+              "next": "b2b"
+            },
+            {
+              "label": "Our earthly origin, the mysterious Past",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a prison.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dark caves often mean danger.",
+            "truth": "Cole wrote that it stands for our earthly origin and the mysterious Past.",
+            "evidence": "Cole's own description, in Noble (1853); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too dark a reading.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cole's series is religious.",
+            "truth": "It means where we come from: the mysterious Past.",
+            "evidence": "Cole's own description, in Noble (1853); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Cole wrote that the cave is \"emblematic of our earthly origin, and the mysterious Past.\"",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the figure on the boat's prow hold?",
+          "choices": [
+            {
+              "label": "An hourglass",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A lantern",
+              "next": "b3b"
+            },
+            {
+              "label": "A trumpet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Time is running from the very start. Cole said the boat itself is carved with figures of the Hours.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Look at the front of the boat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The cave behind is dark.",
+            "truth": "The figurehead holds up an hourglass.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a trumpet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Angels often carry trumpets.",
+            "truth": "An hourglass: the boat is made of the Hours.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Cole first painted the series for a patron, Samuel Ward, who died soon after ordering it. This is the second set.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Cole paint this set of the series?",
+          "choices": [
+            {
+              "label": "In his studio on the Hudson River",
+              "next": "b4a"
+            },
+            {
+              "label": "In Rome, in 1842",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In London, for an English buyer",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That's the first set.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cole lived at Catskill, by the Hudson.",
+            "truth": "He painted this second set in Rome; his signature says so.",
+            "evidence": "National Gallery record; Noble (1853); Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Look at the lower left: \"1842 / T. Cole / Rome\". He painted this second set while in Italy.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rich English buyers were everywhere then.",
+            "truth": "He painted it in Rome; it went home to America.",
+            "evidence": "National Gallery record; Noble (1853)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 60, follow the stream to the next picture. There the baby is a youth, steering alone toward a castle in the sky.",
+          "voice": {
+            "speaker": "cole",
+            "kind": "imagined",
+            "text": "Four pictures, one river. Walk on and see where it goes."
+          }
+        }
+      }
+    }
+  ]
+}
