@@ -29,6 +29,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-george-washington": "https://www.nga.gov/artworks/56916-george-washington",
   "nga-emperor-napoleon-in-his-study-at-the-tuileries": "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries",
   "nga-little-dancer-aged-fourteen": "https://www.nga.gov/artworks/110292-little-dancer-aged-fourteen",
+  "nga-chalice-of-the-abbot-suger-of-saint-denis": "https://www.nga.gov/artworks/1437-chalice-abbot-suger-saint-denis",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
