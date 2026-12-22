@@ -68,6 +68,13 @@
 //                hair, dark blue-green dress, white collar.
 //   copley       Self-Portrait, 1769, pastel, Winterthur Museum: powdered grey
 //                wig rolled at the sides, gold waistcoat, blue-green banyan.
+//   stuart       Self-Portrait, 1778, Redwood Library and Athenaeum, Newport:
+//                broad dark hat, dark hair, pale face, black coat.
+//   degas        Self-Portrait with White Collar, c. 1857, National Gallery of
+//                Art 1995.47.7: brown hair, heavy lids, short beard, white collar.
+//   church       Cabinet photograph by Napoleon Sarony, New York: receding hair,
+//                side-whiskers joined to a moustache, bare chin, bow tie
+//                (black-and-white photo: the brown hair colour is unsourced).
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
