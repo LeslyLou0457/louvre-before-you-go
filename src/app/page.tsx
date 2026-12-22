@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CoverContinue, { type ChapterLevel } from "@/components/CoverContinue";
+import GalleryHall from "@/components/GalleryHall";
 import StickerBook from "@/components/StickerBook";
 import TabBar, { TAB_BAR_SPACE } from "@/components/TabBar";
 import TrailCard from "@/components/TrailCard";
@@ -9,11 +10,13 @@ import { formatDate } from "@/lib/book";
 import { getBook } from "@/lib/catalogue";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
+import { galleryDoors } from "@/lib/gallery";
 import { isTrailLevel } from "@/lib/trail";
 
 // The cover, home since 0.6 build step 3 (PRODUCT.md "Structure and
 // navigation"): the title, the cover copy, the way into the book, the
-// "Start here" card and the sticker book. The 0.5 level route moved to
+// "Start here" card, the gallery hall (the way into the gallery walk) and the
+// sticker book. The 0.5 level route moved to
 // /start/ unchanged.
 export default function Cover() {
   const journey = getJourney();
@@ -72,6 +75,8 @@ export default function Cover() {
       </div>
 
       <TrailCard items={journey} roundIds={getChallenge().map((r) => r.id)} chapters={chapters} />
+
+      <GalleryHall doors={galleryDoors()} />
 
       <StickerBook chapters={book.chapters} />
 

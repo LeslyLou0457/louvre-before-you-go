@@ -218,18 +218,19 @@ Cover → Map → Wing → Floor → Module → Work → Close-up round
 Cover → Contents → Module
 Map → Wing → Floor → Module → Gallery walk → Work sheet → Level
 Module → Gallery walk → Work sheet → Level
+Cover → Gallery hall → Gallery walk → Work sheet → Level
 Cover → "Start here" trail → the 5 trail levels and the Close-Up Challenge
 ```
 
 | Page | Route | What it does |
 |---|---|---|
-| Cover (home) | `/` | The title with a small flat drawing of the Louvre at its right (the palace and the glass pyramid against a pale-blue swash of sky, with "LOUVRE" on the ground and "PARIS" below in the handwriting font; our own drawing, never traced), the cover copy (below), "Open the map", "Contents", the "Start here" card (continue where you left off), a "Continue · <work>" button when a chapter level is left mid-way (the one most recently played, opened in its chapter), and the sticker book: one mark per work, module by module |
+| Cover (home) | `/` | The title with a small flat drawing of the Louvre at its right (the palace and the glass pyramid against a pale-blue swash of sky, with "LOUVRE" on the ground and "PARIS" below in the handwriting font; our own drawing, never traced), the cover copy (below), "Open the map", "Contents", the "Start here" card (continue where you left off), a "Continue · <work>" button when a chapter level is left mid-way (the one most recently played, opened in its chapter), the gallery hall, "Walk the galleries" (see "Gallery walk"), and the sticker book: one mark per work, module by module |
 | Start here | `/start/` | The trail and the Close-Up Challenge |
 | Map | `/map/` | The three wings, tappable (see "The map") |
 | Wing | `/map/denon/`, `/map/sully/`, `/map/richelieu/` | The map zoomed to one wing and its floors, top floor first, each with its module and work counts and room range. Picking a floor (page state, with a `#level-1` anchor) lists the modules with works on that floor, with "also on Sully, Floor 0"-style notes when a module continues elsewhere. Static pages, so they can be linked |
 | Contents | `/contents/` | All 15 modules and the appendix: number, title, wings and floors, progress, and the room range on the right like page numbers in a book; a wing filter |
 | Module | `/chapter/01/` … `/chapter/15/`, `/chapter/beyond/` | Number, title, wings and floors, room range, progress dots, the "not a walking route" line, then the works under room headings ("Room 711") in module order, works not on view last under "Not on view right now", and the module's close-up rounds at the bottom. A work with a level shows its narrator's head, small and still, at the end of its row; a work without one shows no head. Generated from `content/modules.json` |
-| Gallery walk | `/gallery/01/` … `/gallery/15/`, `/gallery/beyond/` | The module's works hung in a painted corridor, room by room (see "Gallery walk"). Opened from the module page's "Walk the gallery" and from each module row on a wing's floor list (`?from=map-denon&floor=1`, which starts the walk at that wing and floor) |
+| Gallery walk | `/gallery/01/` … `/gallery/15/`, `/gallery/beyond/` | The module's works hung in a painted corridor, room by room (see "Gallery walk"). Opened from the cover's gallery hall (`?from=cover`), from the module page's "Walk the gallery" (`?from=chapter`) and from each module row on a wing's floor list (`?from=map-denon&floor=1`, which starts the walk at that wing and floor). Its back arrow returns where the walk was entered, also after a level opened from it |
 | Work | label sheet on the module page | The work's museum label: artist, title, date, where (wing, floor, room), display status with the date checked, and "View at the Louvre →". A work with a level opens its level |
 | Lesson, challenge, about | | A level or round opened from a module (`?from=09`) returns to that module |
 
@@ -280,6 +281,8 @@ Inside a module, works are ordered by the Louvre's room number, computed from th
 1. works on view (on display, restricted or not yet confirmed) with a room number, by room number;
 2. then works on view whose place has no room number (e.g. "Escalier Mollien (upper)"), in catalogue order;
 3. then works **not on view**, last, in catalogue order.
+
+**Inside one room, oldest first** (product owner's brief, 22 Dec 2026: works in a sensible order). The records give the room, never the place on the wall, so the order inside a room is ours: by the work's date, oldest first, which shows how the room's art changed. The content check rejects a work that follows one whose whole date range is later (Liberty, 1830, before the Raft, 1818–1819). Works whose dates overlap (the Seated Scribe, Djedefre and Nefertiabet in room 635) or are not a plain year or range ("16th century", "before 1147") keep catalogue order: the check never claims an order the dates don't support.
 
 Room order is not a walking route: stairs, passages and room closures change the way. Every module page carries one line saying so and telling people to check on the day.
 
@@ -339,6 +342,7 @@ Added 25 Oct 2026 (product owner): a daily level needs a reason to come back, an
 
 Added 15 Dec 2026 (product owner, from his 13 Dec brief: "from the map, walk an art corridor that simulates the inside of the Louvre, the works on the walls; tap a work for its page and basic information, and a button to its level"). The product owner chose a 2D side-scrolling corridor over a 3D walk-through (15 Dec 2026): it stays smooth on a phone, needs no new dependency, and never distorts a photo with perspective.
 
+- **The way in, the gallery hall** (product owner, 22 Dec 2026: "a creative, natural place on the home page to enter the gallery walk"). On the cover, under the "Start here" card, "Walk the galleries" is a short stretch of the same painted corridor: the hall the galleries open off, with one arched doorway per walkable module (and the appendix), in book order. Over each door hangs a plaque with the chapter's number and title and a "Step in" tag; through the door you glimpse that module's first room in its own wall colour, with the real photo of the corridor's first work hanging on the far wall, whole, on a white mat (or an empty frame when it has no photo yet). You swipe along the hall the way you walk a corridor (native sideways scroll, plus "Previous door" and "Next door" buttons), and TT and Lulu trot along its floor to keep up. On the cover they are calm: they move only while catching up and never play or swish their tails when still, so the cover keeps its one loop. Each door is one real link, named by its chapter, title, rooms and works, opening `/gallery/<id>/?from=cover`. The hall takes its doors as data (`src/components/GalleryHall.tsx`, `galleryDoors()` in `src/lib/gallery.ts`), so another museum's page can hang the same hall over its own modules.
 - **What it is:** one corridor per module, swiped left and right (native horizontal scrolling with snap, so a finger, a trackpad, the arrow buttons and the keyboard all work). The works hang room by room in module order; each room starts with a doorway and a room plaque ("Room 711", the French room name, wing and floor). Paintings and drawings hang in painted frames on the wall; every other work stands on a plinth. Each work has a small museum wall label (title, artist, its "Met" or "Play" state).
 - **Honest:** the Louvre's records give a work's room, not its place on the wall, so the corridor says once, at the top: "A schematic hang: every work is in its real room, but not in its real place on the wall." Wall colours, benches and doorways are decoration, not a record of the rooms. No room is drawn that the data doesn't name, and nothing in the corridor is a route.
 - **Works without a level** hang as an empty painted frame or bare plinth with "Photo comes with the level", never a drawing of the work. **Works not on view** sit at the end of the corridor in "Not on view right now", each an empty frame or plinth with its chip ("On loan") and its `rowNote`, as on the module page.
@@ -805,6 +809,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | The gallery walk gets a way in from the cover: the gallery hall, a painted hall with one door per module, glimpsing each module's first room; and inside one room works go oldest first, checked by the content check (product owner's brief, 22 Dec 2026; "Gallery walk", "Order") |
 | 2026-12-21 | The Louvre's own record photo may be used, credited and linked as its terms require, when no public-domain or CC0 photo of a work exists; first used for the Palissy basin. Product owner's choice on 21 Dec 2026 ("Image rights") |
 | 2026-12-15 | TT and Lulu in the gallery walk: they run to keep up as you move and play when you stop; the second approved exception to "one loop per screen" ("Gallery walk") |
 | 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
