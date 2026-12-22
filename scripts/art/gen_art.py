@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, fourteen for the NGA)
+#    (three in October, eight more in heads v2, December 2026, fifteen for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -379,6 +379,22 @@ g += S("M81,99 C85,97 90,97 93,99", "#6A4428", 2.2, .9) + S("M107,99 C110,97 115
 g += E(84, 116, 7, 4.6, "#EE9A8C") + E(116, 116, 7, 4.6, "#EE9A8C")
 g += nose(116, "#D8987E")
 NEW["constable"] = (g, eyes(104, c="#4A3A30"), mouth(131, "#C8483A"))
+
+# ---- NGA heads, batch 6 (December 2026; sheet in museums/nga/design/heads6/) ----
+# --- J. M. W. Turner: Self-Portrait, c. 1799, Tate (Commons "Turner selfportrait (cropped).jpg").
+# Tousled fair hair over the brow and ears, blue-grey eyes, long nose, clean-shaven, loose white
+# cravat, dark coat with a blue lining at the collar.
+g = P(SH, "#2A2624") + P("M80,146 C82,156 90,162 94,160 L92,146Z", "#3A5A8A") + P("M120,146 C118,156 110,162 106,160 L108,146Z", "#3A5A8A")
+g += P(NECK, "#F0CBAA")
+g += P("M84,142 C90,154 110,154 116,142 L114,158 C108,166 92,166 86,158Z", "#F4F0E6") + P(blob(100, 164, 9, 7, 601, .35, 8), "#F4F0E6")
+g += P(blob(70, 96, 9, 13, 602, .3, 9), "#CBB48A") + P(blob(130, 96, 9, 13, 603, .3, 9), "#CBB48A")
+g += P(FACE, "#F1C9A8")
+g += P("M66,98 C60,66 82,52 100,52 C122,52 140,66 134,98 C130,84 122,76 114,76 C108,84 98,80 90,78 C80,80 72,86 66,98Z", "#CBB48A")
+g += S("M84,64 C92,72 96,74 100,74", "#B39C74", 1.4, .7) + S("M106,62 C112,70 116,72 120,72", "#B39C74", 1.4, .7)
+g += S("M81,99 C85,97 90,97 93,99", "#9A8460", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#9A8460", 2.2, .9)
+g += E(84, 118, 6, 3.8, "#E89A86") + E(116, 118, 6, 3.8, "#E89A86")
+g += nose(118, "#D08C70")
+NEW["turner"] = (g, eyes(104, c="#5A7A8A"), mouth(133, "#B8483C"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

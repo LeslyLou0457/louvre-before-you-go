@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-keelmen-heaving-in-coals-by-moonlight",
+    "title": "Keelmen Heaving in Coals by Moonlight",
+    "artist": "Joseph Mallord William Turner",
+    "year": "1835",
+    "image": "/images/nga-keelmen-heaving-in-coals-by-moonlight.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "92.3 × 122.8 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1225-keelmen-heaving-coals-moonlight"
+  },
+  "speakers": {
+    "turner": {
+      "name": "J. M. W. Turner",
+      "kind": "artist",
+      "avatar": "turner"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-keelmen-heaving-in-coals-by-moonlight-1",
+      "order": 1,
+      "title": "Coal by moonlight",
+      "start": "n1",
+      "narrator": "turner",
+      "takeaway": "On the River Tyne at Newcastle, keelmen load coal by torchlight onto tall ships, under a full moon. Turner sets cool moonlight against hot fire. He painted it for the Manchester collector Henry McConnel as a partner to a sunny view of Venice.",
+      "sources": [
+        "https://www.nga.gov/artworks/1225-keelmen-heaving-coals-moonlight",
+        "https://archive.org/details/turnerwalter00armsuoft",
+        "https://en.wikipedia.org/wiki/Keelmen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A full moon glows through the clouds, its light running down the water. On the right, fires flare among dark ships.",
+          "voice": {
+            "speaker": "turner",
+            "kind": "imagined",
+            "text": "Two lights in one night: the moon, and the fires of work."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which river is this?",
+          "choices": [
+            {
+              "label": "The Thames in London",
+              "next": "b1a"
+            },
+            {
+              "label": "The Seine in Paris",
+              "next": "b1b"
+            },
+            {
+              "label": "The Tyne at Newcastle",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Further north.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "London was the great port.",
+            "truth": "It's the Tyne, at Newcastle.",
+            "evidence": "National Gallery record; Armstrong (1902)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not France.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Turner travelled and painted in France.",
+            "truth": "The Tyne, in the north of England.",
+            "evidence": "National Gallery record; Armstrong (1902)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Coal from nearby mines came down the Tyne to be shipped out. Armstrong also lists the picture as \"Tyne by Moonlight.\"",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is a keel?",
+          "choices": [
+            {
+              "label": "A flat, barge-like boat for carrying coal",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A coal mine shaft",
+              "next": "b2b"
+            },
+            {
+              "label": "A kind of lantern",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Keelmen ferried coal in keels out to the tall seagoing ships and heaved it aboard.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It floats.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Coal comes from mines.",
+            "truth": "A keel is a flat, barge-like river boat.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a light.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is full of torches.",
+            "truth": "A keel is a flat boat that carried the coal.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where do the fires burn?",
+          "choices": [
+            {
+              "label": "Inside the houses on the left",
+              "next": "b3a"
+            },
+            {
+              "label": "Beside the ships on the right",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On the moon's reflection",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Those are lit windows.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Windows glow on the left shore.",
+            "truth": "The fires flare beside the ships on the right.",
+            "evidence": "National Gallery record; Armstrong (1902); the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Torches light the men as they shovel coal. Hot orange on one side, cool silver on the other.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That's moonlight on water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The water shines brightest there.",
+            "truth": "The fires are by the ships on the right.",
+            "evidence": "National Gallery record; Armstrong (1902); the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Turner painted it as a partner to a view of which city?",
+          "choices": [
+            {
+              "label": "Rome",
+              "next": "b4a"
+            },
+            {
+              "label": "London",
+              "next": "b4b"
+            },
+            {
+              "label": "Venice",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Another Italian city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Turner painted Rome too.",
+            "truth": "Its partner is a view of Venice.",
+            "evidence": "National Gallery record; Armstrong (1902)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Further away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Turner was a Londoner.",
+            "truth": "Its partner is a sunny view of Venice.",
+            "evidence": "National Gallery record; Armstrong (1902)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Both belonged to Henry McConnel of Manchester. Venice was shown at the Royal Academy in 1834, Keelmen in 1835. Both are now in Washington.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 57, look for a buoy floating at lower left. Turner signed his initials on it: JMWT.",
+          "voice": {
+            "speaker": "turner",
+            "kind": "imagined",
+            "text": "Find my initials. They're floating."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -100,6 +100,8 @@
 //   constable    Ramsay Richard Reinagle, John Constable, c. 1799, National
 //                Portrait Gallery, London: brown hair brushed forward,
 //                sideburns, rosy cheeks, white cravat, black coat.
+//   turner       Self-Portrait, c. 1799, Tate: tousled fair hair, blue-grey
+//                eyes, clean-shaven, loose white cravat, dark coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

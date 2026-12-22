@@ -50,6 +50,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-polish-nobleman": "https://www.nga.gov/artworks/85-polish-nobleman",
   "nga-old-musician": "https://www.nga.gov/artworks/46637-old-musician",
   "nga-saint-martin-and-the-beggar": "https://www.nga.gov/artworks/1164-saint-martin-and-beggar",
+  "nga-keelmen-heaving-in-coals-by-moonlight": "https://www.nga.gov/artworks/1225-keelmen-heaving-coals-moonlight",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
