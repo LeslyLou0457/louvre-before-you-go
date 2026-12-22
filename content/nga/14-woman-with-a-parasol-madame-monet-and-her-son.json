@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-with-a-parasol-madame-monet-and-her-son",
+    "title": "Woman with a Parasol - Madame Monet and Her Son",
+    "artist": "Claude Monet",
+    "year": "1875",
+    "image": "/images/nga-woman-with-a-parasol-madame-monet-and-her-son.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "100 × 81 cm",
+    "museumUrl": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son"
+  },
+  "speakers": {
+    "monet": {
+      "name": "Claude Monet",
+      "kind": "artist",
+      "avatar": "monet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-with-a-parasol-madame-monet-and-her-son-1",
+      "order": 1,
+      "title": "A walk in the wind",
+      "start": "n1",
+      "narrator": "monet",
+      "takeaway": "Monet paints his wife and son from below, against a windy sky. He showed it in 1876 as \"Promenade\" (The Walk), at the painters' own group show in a dealer's gallery, not the official Salon.",
+      "sources": [
+        "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son",
+        "https://archive.org/details/claudemonetsavie00geff",
+        "https://archive.org/details/manetfrenchimpre01dure"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Summer wind on a hilltop. Monet's wife Camille holds a green parasol; their son Jean stands behind the slope.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "Quick, before the cloud moves! Lie down in the grass with me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where are we, the viewers, standing?",
+          "choices": [
+            {
+              "label": "Low on the slope, looking up",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Above them, on the hilltop",
+              "next": "b1b"
+            },
+            {
+              "label": "Across a river",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The parasol nearly touches the top edge, and she stands against open sky. We look up from the grass.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boy seems far off, as if seen from above.",
+            "truth": "We look up at them from low on the hillside.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No river here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet often painted near water.",
+            "truth": "Only grass and sky: we are low on the hill, looking up.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which way is the wind blowing?",
+          "choices": [
+            {
+              "label": "Away from us, into the picture",
+              "next": "b2a"
+            },
+            {
+              "label": "There's no wind at all",
+              "next": "b2b"
+            },
+            {
+              "label": "Toward our left",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look at the skirt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boy seems to stand in calm air.",
+            "truth": "Her veil and skirts blow to our left.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the veil.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She stands so steadily.",
+            "truth": "White strokes show her veil fluttering, and her skirts swirl to our left.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Her veil flutters across her face and her skirts swirl to the left. Even the clouds are quick, choppy strokes.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In April 1876 Monet sent eighteen pictures to a Paris show. This was one of them.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What title did it have at that 1876 show?",
+          "choices": [
+            {
+              "label": "\"Woman with a Parasol\"",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Promenade\" (The Walk)",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "\"Portrait of Madame Monet\"",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That's the name on today's label.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It's the famous title.",
+            "truth": "In 1876 it was simply \"Promenade\", The Walk.",
+            "evidence": "National Gallery exhibition history; Geffroy (1922)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A plain title for a moment on a walk. It was no. 161 in the catalogue.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not called a portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is his wife, and she looks at us.",
+            "truth": "It was shown as \"Promenade\", The Walk.",
+            "evidence": "National Gallery exhibition history; Geffroy (1922)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who put on that 1876 show?",
+          "choices": [
+            {
+              "label": "The painters themselves, as a group",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The official Paris Salon",
+              "next": "b4b"
+            },
+            {
+              "label": "Monet's family, at home",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It was their second group show, in the dealer Durand-Ruel's galleries on the rue Le Peletier. By then people were calling them the Impressionists.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the Salon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Salon was Paris's great yearly show.",
+            "truth": "The painters ran their own show, in Durand-Ruel's galleries.",
+            "evidence": "Geffroy (1922); Duret (1910)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not at home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture shows his own family.",
+            "truth": "It hung in a group show at a dealer's gallery in Paris.",
+            "evidence": "Geffroy (1922); Duret (1910)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 85, step close to the grass: dabs of yellow buttercups. Now find the same yellow on her sleeve.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "The flowers lent her sleeve a little of their yellow."
+          }
+        }
+      }
+    }
+  ]
+}

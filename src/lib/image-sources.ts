@@ -34,6 +34,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-woman-holding-a-balance": "https://www.nga.gov/artworks/1236-woman-holding-balance",
   "nga-daniel-in-the-lions-den": "https://www.nga.gov/artworks/50298-daniel-lions-den",
   "nga-alba-madonna": "https://www.nga.gov/artworks/26-alba-madonna",
+  "nga-woman-with-a-parasol-madame-monet-and-her-son": "https://www.nga.gov/artworks/61379-woman-parasol-madame-monet-and-her-son",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
