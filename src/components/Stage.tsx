@@ -58,8 +58,9 @@ const reducedMotion = () =>
  * a person's line says plainly that the words are not theirs; Lesly, the guide
  * we invented, keeps the older tag, since every line of hers is ours.
  */
-export function imaginedTag(speaker: Pick<Speaker, "kind">): string {
-  return speaker.kind === "guide" ? "Imagined voice, built from sourced facts" : "Imagined voice · not his own words";
+export function imaginedTag(speaker: Pick<Speaker, "kind" | "pronoun">): string {
+  if (speaker.kind === "guide") return "Imagined voice, built from sourced facts";
+  return `Imagined voice · not ${speaker.pronoun ?? "his"} own words`;
 }
 
 /** Who is on the stage for this node: the voice's speaker, else the narrator. */
