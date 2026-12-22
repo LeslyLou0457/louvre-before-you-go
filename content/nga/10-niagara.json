@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-niagara",
+    "title": "Niagara",
+    "artist": "Frederic Edwin Church",
+    "year": "1857",
+    "image": "/images/nga-niagara.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "101.6 × 229.9 cm",
+    "museumUrl": "https://www.nga.gov/artworks/166436-niagara"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-niagara-1",
+      "order": 1,
+      "title": "The unpaintable falls",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Church painted the Horseshoe Fall from the Canadian side, with no shore in front, so you seem to hang over the water. In London, the story goes, Ruskin mistook the painted rainbow for real light through the window. The picture went on to Paris in 1867 before coming to Washington.",
+      "sources": [
+        "https://www.nga.gov/artworks/166436-niagara",
+        "https://www.nga.gov/stories/articles/19th-century-blockbuster-frederic-edwin-churchs-niagara",
+        "https://archive.org/details/bookofartistsame00tuck"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A river rushes toward a great curved waterfall. Mist rises; a thin rainbow glints at the upper left. Look down for the riverbank.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hold on to your seat. There's nothing under you."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is the viewer standing?",
+          "choices": [
+            {
+              "label": "Nowhere: there's no shore in front",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On a bridge over the river",
+              "next": "b1b"
+            },
+            {
+              "label": "On a tourist boat below the falls",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Church left out the foreground, so you seem to hang over the water. Nobody could actually stand there.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No bridge in sight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It feels like looking down from a height.",
+            "truth": "There is no shore or bridge: Church left the foreground out.",
+            "evidence": "NGA object page and audio; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "We're above, not below.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Church did sketch the falls from a little steamer for another picture.",
+            "truth": "Here we look across the top of the fall, with no foreground at all.",
+            "evidence": "NGA object page; the photo; Tuckerman (1867)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which fall is this, seen from which country?",
+          "choices": [
+            {
+              "label": "The American Falls, from New York",
+              "next": "b2a"
+            },
+            {
+              "label": "A fall Church made up",
+              "next": "b2b"
+            },
+            {
+              "label": "The Horseshoe Fall, from Canada",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The other fall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Church was an American painter.",
+            "truth": "It's the Horseshoe Fall, seen from the Canadian side.",
+            "evidence": "NGA article; Tuckerman (1867)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It's real.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The view is impossible to stand in.",
+            "truth": "It's the Horseshoe Fall, from the Canadian side, studied on the spot.",
+            "evidence": "NGA article; Tuckerman (1867)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Tuckerman says it was seen from the Canadian shore, near Table Rock. Church sketched the falls on the spot first.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1858 the painting crossed the Atlantic and was shown in London. Famous critic John Ruskin came to see it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "As the story goes, what fooled Ruskin?",
+          "choices": [
+            {
+              "label": "The water seemed to move",
+              "next": "b3a"
+            },
+            {
+              "label": "The rainbow looked like real light",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He thought it was a photograph",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Viewers did praise the sense of motion.",
+            "truth": "The story is about the rainbow: he thought it was real light from the window.",
+            "evidence": "Tuckerman (1867); NGA article."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Tuckerman says Ruskin went to the window to check the glass. The National Gallery tells it as \"supposedly\".",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a photo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks so detailed.",
+            "truth": "In the story, the rainbow fooled him: he blamed the window glass.",
+            "evidence": "Tuckerman (1867); NGA article."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did Niagara stay in Europe after its tour?",
+          "choices": [
+            {
+              "label": "No: it came home, then went to Paris in 1867",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Yes: a London museum bought it",
+              "next": "b4b"
+            },
+            {
+              "label": "It was lost at sea",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Right. Its New York owner, John Taylor Johnston, lent it to the 1867 world's fair in Paris. It has been in Washington since 1876.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It came back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "London loved it.",
+            "truth": "It returned to New York, went to Paris in 1867, and came to Washington in 1876.",
+            "evidence": "NGA provenance and article; Tuckerman (1867)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It's right here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ocean crossings were risky then.",
+            "truth": "It came safely home and later went to Paris in 1867.",
+            "evidence": "NGA provenance and article; Tuckerman (1867)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Stand back in Gallery 71, then step close to find the thin, broken rainbow in the mist.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No need to check the windows. I already did."
+          }
+        }
+      }
+    }
+  ]
+}
