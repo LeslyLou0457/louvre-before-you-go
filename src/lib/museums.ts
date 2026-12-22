@@ -10,6 +10,10 @@ export type Bar = (typeof BARS)[number];
 export const MUSEUM_STATUSES = ["live", "next", "planned"] as const;
 export type MuseumStatus = (typeof MUSEUM_STATUSES)[number];
 
+/** How the helper cats dress in a museum (doodles/cats3 `CatLook`): local flavour. */
+export const CAT_LOOKS = ["paris", "usa"] as const;
+export type CatLook = (typeof CAT_LOOKS)[number];
+
 export type Museum = {
   /** Slug, also the future path segment: /<id>/. */
   id: string;
@@ -33,6 +37,8 @@ export type Museum = {
   architecture: string;
   /** The word narrators say hello with, in the museum's country: "Bonjour!", "Hello!". */
   greeting: string;
+  /** How Lesly, TT and Lulu dress here: "paris" (beret, turban) or "usa" (baseball caps). Null until the museum is built. */
+  cats: CatLook | null;
   status: MuseumStatus;
   /** Catalogue file in content/, or null before the museum is built in. */
   catalogue: string | null;
@@ -53,7 +59,7 @@ export type MuseumRegistry = { museums: Museum[] };
 
 const KEYS = new Set([
   "id", "name", "shortName", "bookTitle", "callName", "cover", "city", "country", "timeZone", "pin", "bar",
-  "architecture", "greeting", "status", "catalogue", "recordUrlPrefix",
+  "architecture", "greeting", "cats", "status", "catalogue", "recordUrlPrefix",
 ]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
@@ -103,6 +109,8 @@ export function validateMuseums(
     if (!pin || !isNum(pin.lon) || !isNum(pin.lat) || Math.abs(pin.lon) > 180 || Math.abs(pin.lat) > 90) {
       err(`${at}: pin needs lon (-180..180) and lat (-90..90)`);
     }
+    if (m.cats !== null && !CAT_LOOKS.includes(m.cats)) err(`${at}: cats must be one of ${CAT_LOOKS.join(", ")} or null`);
+    if (m.catalogue !== null && m.cats === null) err(`${at}: a museum with a catalogue needs its cats look`);
     if (!BARS.includes(m.bar)) err(`${at}: bar must be one of ${BARS.join(", ")}`);
     if (!MUSEUM_STATUSES.includes(m.status)) err(`${at}: status must be one of ${MUSEUM_STATUSES.join(", ")}`);
     if (m.recordUrlPrefix !== null && !(isText(m.recordUrlPrefix) && m.recordUrlPrefix.startsWith("https://"))) {

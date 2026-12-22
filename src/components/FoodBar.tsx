@@ -12,6 +12,7 @@ import { useId, type CSSProperties } from "react";
 import { Baguette, LuluBite } from "@/doodles/cats";
 import { hotDogSvg, pastaSvg, tanghuluLayout, tanghuluSvg } from "@/doodles/foods";
 import type { Bar } from "@/lib/museums";
+import { useMuseum } from "@/lib/museum-context";
 
 const CAT = 46; // px
 const LEAD = Math.round(CAT * 0.6); // room left of the loaf so Lulu fits at 0
@@ -30,6 +31,7 @@ export default function FoodBar({
   food?: Bar;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const { cats } = useMuseum();
   const share = total > 0 ? Math.min(answered / total, 1) : 0;
   const done = share >= 1;
   const n = Math.min(answered, total);
@@ -67,7 +69,7 @@ export default function FoodBar({
         className="absolute top-0"
         style={{ left: `calc(${LEAD}px + (100% - ${LEAD}px) * ${edge} - ${CAT * 0.72}px)` } as CSSProperties}
       >
-        <LuluBite key={answered} className={`h-[46px] w-[46px] ${chomp ? "m-chomp" : ""}`} />
+        <LuluBite key={answered} look={cats} className={`h-[46px] w-[46px] ${chomp ? "m-chomp" : ""}`} />
       </div>
     </div>
   );

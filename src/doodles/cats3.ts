@@ -12,6 +12,12 @@
 //   Lulu   pale silver tabby, forehead stripes, blue eyes, red painter's beret
 //   TT     grey-brown tabby kitten, white chest and chin, little necktie
 //   Lesly  calico (white, orange, black), pearl earring, blue and yellow turban
+//
+// Each museum dresses them in its country's way (PRODUCT.md "05 · Five
+// museums", local flavour): `CatLook` "paris" is the look above; "usa" (the
+// NGA) swaps the beret and the turban for baseball caps: Lulu a red cap with
+// a white star, TT a navy cap worn sideways (tie kept), Lesly a baby-blue cap
+// (pearl kept).
 
 export const INK = "#1e1a18";
 export const PINK = "#ef8fa0";
@@ -182,27 +188,52 @@ export function beret(x: number, y: number, s: number, u: string): string {
   return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(-14) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="11" fill="#cf3a2c"/><path d="M-24,-2 Q-4,-22 26,-4Z" fill="#cf3a2c"/><path d="M-2,-14 q2,-8 6,-8" fill="none" stroke="#cf3a2c" stroke-width="4" stroke-linecap="round"/><path d="M-26,4 Q0,12 28,3" fill="none" stroke="#9e2a20" stroke-width="2" opacity=".6"/></g>`;
 }
 
+export type { CatLook } from "@/lib/museums";
+import type { CatLook } from "@/lib/museums";
+
+type CapStyle = { crown: string; seam: string; brim: string; rot: number; star?: string; side?: boolean };
+export const LULU_CAP: CapStyle = { crown: "#cf3a2c", seam: "#9e2a20", brim: "#cf3a2c", star: "#fbf9f5", rot: -10 };
+export const TT_CAP: CapStyle = { crown: "#23305e", seam: "#151d3d", brim: "#23305e", star: "#fbf9f5", side: true, rot: 6 };
+export const LESLY_CAP: CapStyle = { crown: "#9cc7ea", seam: "#6c9cc6", brim: "#9cc7ea", rot: -6 };
+
+/**
+ * Baseball cap, front view, centred at (x, y) on a head whose top is near
+ * (100, 50); `side` turns the brim out to one side.
+ */
+export function cap(x: number, y: number, s: number, u: string, o: CapStyle): string {
+  const brim = o.side
+    ? `<path d="M20,-6 Q52,-12 68,0 Q50,10 22,6Z" fill="${o.brim}"/><path d="M26,2 Q48,4 64,0" fill="none" stroke="${o.seam}" stroke-width="2.2" opacity=".6"/>`
+    : `<path d="M-36,0 Q0,-6 36,0 Q42,15 0,19 Q-42,15 -36,0Z" fill="${o.brim}"/><path d="M-34,6 Q0,13 34,6" fill="none" stroke="${o.seam}" stroke-width="2.4" opacity=".55"/>`;
+  const star = o.star
+    ? `<path transform="translate(0 -15) scale(.9)" d="M0,-8 L2.3,-2.5 8,-2.5 3.5,1.2 5,7 0,3.6 -5,7 -3.5,1.2 -8,-2.5 -2.3,-2.5Z" fill="${o.star}"/>`
+    : "";
+  return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(${o.rot}) scale(${s})"><path d="M-34,2 Q-35,-30 0,-33 Q35,-30 34,2 Q0,-4 -34,2Z" fill="${o.crown}"/><path d="M0,-33 Q-9,-16 -12,0 M0,-33 Q9,-16 12,0" fill="none" stroke="${o.seam}" stroke-width="2" opacity=".7"/><circle cx="0" cy="-33" r="3.6" fill="${o.seam}"/>${star}${brim}</g>`;
+}
+
+/** Lulu's hat in each look, on the sitting body or the head (top near (100, 50)). */
+const luluHat = (u: string, look: CatLook, y = 44) => (look === "usa" ? cap(100, y, 1.22, u, LULU_CAP) : beret(104, 34, 1, u));
+
 const svgOpen = (vb: string, title: string, extra = "") =>
   `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'} ${extra}>`;
 
 /** Lulu sitting, belly extra round and full, eyes shut happily, crumbs about. Bold teal ground. */
-export function luluFullSvg(u: string, title = ""): string {
+export function luluFullSvg(u: string, title = "", look: CatLook = "paris"): string {
   return `${svgOpen("0 0 220 236", title)}<defs>${filters(u)}</defs>
 <g filter="url(#p${u})"><rect x="2" y="2" width="216" height="232" rx="22" fill="#2a8c82"/></g>
 <g transform="translate(10 14)">${body(u, LULU, 8)}
 ${squint(100, 76, 1)}${nose(100, 76, 1)}${mouthW(100, 76, 1)}${whiskers(100, 76, 1)}
-${beret(104, 34, 1, u)}
+${luluHat(u, look, 43)}
 <g filter="url(#p${u})"><circle cx="52" cy="200" r="3" fill="#e8b66a"/><circle cx="150" cy="198" r="2.4" fill="#c9762a"/><circle cx="160" cy="190" r="2" fill="#e8b66a"/></g></g></svg>`;
 }
 
 /** Lulu's head and paws, mouth open on the end of the baguette. No background (it sits on the bar). */
-export function luluBiteSvg(u: string, title = ""): string {
+export function luluBiteSvg(u: string, title = "", look: CatLook = "paris"): string {
   return `${svgOpen("8 0 184 140", title)}<defs>${filters(u)}<clipPath id="h${u}"><path d="${HEAD}"/></clipPath></defs>
 <g filter="url(#p${u})"><path d="${HEAD}" fill="#e4e2df"/><path d="${EARS_IN}" fill="${PINK}" opacity=".75"/></g>
 <g clip-path="url(#h${u})">${stripe(u, "M86,40 L88,58 M100,36 L100,56 M114,40 L112,58", "#4c4a4a", 5)}${stripe(u, "M22,96 Q34,98 42,108 M178,96 Q166,98 158,108", "#9a9794", 6)}</g>
 <g filter="url(#p${u})">${muzzle(100, 78, 1, "#fbf9f5")}</g>
 ${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthOpen(100, 78, 1)}${whiskers(100, 78, 1)}
-${beret(104, 34, 1, u)}</svg>`;
+${luluHat(u, look)}</svg>`;
 }
 const HEAD = "M44,84 L46,16 Q60,22 84,50 Q100,46 116,50 Q140,22 154,16 L156,84 Q166,132 100,134 Q34,132 44,84Z";
 
@@ -244,21 +275,23 @@ export function leslySvg(u: string, title = ""): string {
  * frames (centre about (100, 106)). Layers: body, eyes, mouth, mouthOpen.
  * Face features are drawn at 1.5x so they still read at 32 px.
  */
-export function leslyAvatar(u: string) {
+export function leslyAvatar(u: string, look: CatLook = "paris") {
+  const usa = look === "usa";
   const s = 1.5, x = 100, y = 98;
   const head = "M30,124 L28,40 Q50,48 74,72 Q100,66 126,72 Q150,48 172,40 L170,124 Q184,186 100,190 Q16,186 30,124Z";
   const body =
     `<defs>${filters(u)}<clipPath id="h${u}"><path d="${head}"/></clipPath></defs>` +
     `<g filter="url(#p${u})"><rect x="-20" y="-20" width="240" height="240" fill="#d8402e"/>` +
-    `<path d="M150,60 Q190,90 186,150 Q182,190 166,200 Q160,150 150,110Z" fill="#f2c14e"/>` +
+    (usa ? "" : `<path d="M150,60 Q190,90 186,150 Q182,190 166,200 Q160,150 150,110Z" fill="#f2c14e"/>`) +
     `<path d="M10,240 Q14,176 100,170 Q186,176 190,240Z" fill="#2f55b0"/>` +
     `<path d="${head}" fill="#f8efdc"/></g>` +
     `<g clip-path="url(#h${u})">${patch(u, 46, 150, 30, 26, 2, "#e98a3a", 0.4)}${patch(u, 160, 150, 22, 26, 5, INK, -0.2)}${patch(u, 70, 58, 22, 14, 6, INK, 0.3)}</g>` +
-    `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
-    `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
-    `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/>` +
-    muzzle(x, y, s, "#fffaf0") +
-    `</g>` +
+    (usa
+      ? cap(100, 66, 1.7, u, LESLY_CAP)
+      : `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
+        `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
+        `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/></g>`) +
+    `<g filter="url(#p${u})">${muzzle(x, y, s, "#fffaf0")}</g>` +
     nose(x, y, s) +
     whiskers(x, y, s) +
     `<circle cx="30" cy="150" r="11" fill="#f4f1ea"/><circle cx="30" cy="150" r="11" fill="none" stroke="#b9b2a4" stroke-width="1.6"/><circle cx="26.5" cy="146.5" r="3.4" fill="#fff"/>`;
@@ -274,7 +307,7 @@ export function leslyAvatar(u: string) {
  * CSS animation only, off under prefers-reduced-motion (the pose and the
  * number stay). Coordinates: 320 x 210, bold ultramarine ground.
  */
-export function ttYarnScene(u: string, big: string, small: string, title: string): string {
+export function ttYarnScene(u: string, big: string, small: string, title: string, look: CatLook = "paris"): string {
   const fs = big.length > 3 ? 44 : 78;
   const ny = fs > 60 ? 104 : 92;
   const font = "font-family:var(--font-gaegu),Gaegu,'Comic Sans MS',cursive";
@@ -342,6 +375,7 @@ ${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18,
 <g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
 <g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${TIE}</g></g>
 ${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
+${look === "usa" ? cap(96, 52, 1.3, u, TT_CAP) : ""}
 </g></g>
 </g></g>
 </g></svg>`;

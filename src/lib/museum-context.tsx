@@ -7,7 +7,7 @@
 // The default is the Louvre, for pages outside a museum (the 404 page).
 
 import { createContext, useContext, type ReactNode } from "react";
-import type { Bar } from "./museums";
+import type { Bar, CatLook } from "./museums";
 
 export type MuseumInfo = {
   id: string;
@@ -24,6 +24,8 @@ export type MuseumInfo = {
   architecture: string;
   /** What narrators say hello with: "Bonjour!" at the Louvre, "Hello!" at the NGA. */
   greeting: string;
+  /** How Lesly, TT and Lulu dress here (doodles/cats3 `CatLook`). */
+  cats: CatLook;
 };
 
 export const LOUVRE_INFO: MuseumInfo = {
@@ -35,6 +37,7 @@ export const LOUVRE_INFO: MuseumInfo = {
   bar: "baguette",
   architecture: "louvre-palace",
   greeting: "Bonjour!",
+  cats: "paris",
 };
 
 const Ctx = createContext<MuseumInfo>(LOUVRE_INFO);

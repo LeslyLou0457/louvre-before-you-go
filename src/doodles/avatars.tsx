@@ -1,3 +1,5 @@
+"use client";
+
 // SPEAKER HEADS (hand-typed SVG, not AI art).
 //
 // Content files name an avatar per speaker (`speakers.<id>.avatar`). Each id
@@ -81,6 +83,7 @@ import type { CSSProperties } from "react";
 import type { AvatarId } from "@/lib/avatar-ids";
 import type { Speaker } from "@/lib/types";
 import { HEADS } from "./art-data";
+import { useMuseum } from "@/lib/museum-context";
 import { leslyAvatar } from "./cats3";
 import { GouacheFilter } from "./gouache";
 
@@ -89,6 +92,8 @@ const INK = "#1f1f1f";
 type Drawing = { body: string; eyes: string; mouth: string; mouthOpen: string };
 
 const AVATARS: Record<AvatarId, Drawing> = { ...HEADS, guide: leslyAvatar("lesly") };
+/** Lesly in the museum's local look (her cap at the NGA). */
+const LESLY_LOOKS = { usa: leslyAvatar("leslyus", "usa") };
 
 /** The part of the 200-unit drawing that fills the circle. Lesly's ears and wrap need more room. */
 const VIEW: Partial<Record<AvatarId, string>> = { guide: "translate(32 32) scale(0.37) translate(-100 -106)" };
@@ -109,10 +114,12 @@ type Props = {
 
 /** A speaker's avatar inside a hand-drawn ink circle. */
 export function Avatar({ speaker, size = 56, ring = false, ringDrawDelay, className = "" }: Props) {
-  const id = speaker.avatar as AvatarId;
-  const d = AVATARS[id] ?? AVATARS.guide;
-  const clipId = `clip-${speaker.avatar}`;
-  const filterId = `gouache-${speaker.avatar}`;
+  const { cats } = useMuseum();
+  const id = (AVATARS[speaker.avatar as AvatarId] ? speaker.avatar : "guide") as AvatarId;
+  const local = id === "guide" && cats === "usa";
+  const d = local ? LESLY_LOOKS.usa : AVATARS[id];
+  const clipId = `clip-${speaker.avatar}${local ? "-us" : ""}`;
+  const filterId = `gouache-${speaker.avatar}${local ? "-us" : ""}`;
   const drawRing = ring && ringDrawDelay !== undefined;
   return (
     <svg
