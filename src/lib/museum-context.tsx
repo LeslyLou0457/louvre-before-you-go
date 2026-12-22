@@ -20,6 +20,8 @@ export type MuseumInfo = {
   /** In running text, after "the": "Louvre", "National Gallery". */
   callName: string;
   bar: Bar;
+  /** The gallery walk's architecture (doodles/gallery-style): "louvre-palace", "nga-classical". */
+  architecture: string;
 };
 
 export const LOUVRE_INFO: MuseumInfo = {
@@ -29,6 +31,7 @@ export const LOUVRE_INFO: MuseumInfo = {
   bookTitle: "Louvre Before You Go",
   callName: "Louvre",
   bar: "baguette",
+  architecture: "louvre-palace",
 };
 
 const Ctx = createContext<MuseumInfo>(LOUVRE_INFO);

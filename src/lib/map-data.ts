@@ -1,6 +1,8 @@
 // Build-time data for the map and the wing pages (PRODUCT.md "The map" and
-// "Structure and navigation": Map, Wing). Everything is derived from
-// content/modules.json through the book; nothing is typed by hand.
+// "Structure and navigation": Map, Wing). Everything is derived from the
+// museum's catalogue through the book; nothing is typed by hand except each
+// museum's few map words below. The Louvre's map has three wings; the NGA's
+// has two buildings ("05 · Five museums").
 //
 // The map shows works on view, as the chapter pages define it ("Order"): a
 // work with a place in the museum whose display is on-display, restricted or
@@ -8,6 +10,7 @@
 // in their chapters; the map is never the only way in.
 
 import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/doodles/map";
+import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
 import { floorLabel, isOffView } from "./book";
 import { getBook, type BookChapter, type BookWork } from "./catalogue";
 import type { WingId } from "./types";
@@ -17,14 +20,16 @@ export type MapChapterRow = {
   title: string;
   /** Works of this chapter on this floor of this wing. */
   here: number;
-  /** "Room 703", "Rooms 700–702", or a place with no number. */
+  /** "Room 703", "Rooms 700–702", "Galleries 1–7", or a place with no number. */
   rooms: string;
-  /** "Sully, Floor 0", for the chapter's works on view elsewhere. */
+  /** "Sully, Floor 0", "West Building, Ground Floor", for the chapter's works on view elsewhere. */
   also: string[];
 };
 
 export type MapFloor = {
   floor: number;
+  /** "Floor 1" at the Louvre, "Main Floor" at the NGA. */
+  label: string;
   /** "level-1", "level-0", "level-minus-1": the floor's #anchor on the wing page. */
   anchor: string;
   works: number;
@@ -35,7 +40,12 @@ export type MapFloor = {
 
 export type MapWing = {
   id: WingId;
-  name: WingName;
+  /** As in the drawing's data-w: "Denon", "West Building". */
+  name: string;
+  /** In headings and back links: "Denon wing", "West Building". */
+  fullName: string;
+  /** "Floors −1, 0, 1" or "Ground Floor, Main Floor", bottom first. */
+  floorsText: string;
   /** Top floor first, like a cross-section of the building. Floors with no work on view are left out. */
   floors: MapFloor[];
   chapters: number;
@@ -44,7 +54,24 @@ export type MapWing = {
   ariaLabel: string;
 };
 
+/** A museum's few map words. */
+export type MapWords = {
+  /** "Three wings", "Two buildings". */
+  heading: string;
+  /** "wing", "building". */
+  unit: string;
+  /** Where every visit starts, where the pin is: "the Pyramid". */
+  start: string;
+  /** The drawing's spoken name. */
+  aria: string;
+  /** Whether floors have names (wider floor buttons). */
+  namedFloors: boolean;
+  /** "Room", "Gallery": for the note under the floors. */
+  roomWord: string;
+};
+
 export type MapData = {
+  words: MapWords;
   drawing: MapDrawing;
   wings: MapWing[];
   /** The chapters, for each row's progress dots. */
@@ -52,6 +79,22 @@ export type MapData = {
   /** Works of the 100 that are not on the map. */
   offMap: number;
 };
+
+/** Museums with a map drawing, and their words. */
+const WORDS: Record<string, Omit<MapWords, "namedFloors" | "roomWord">> = {
+  louvre: { heading: "Three wings", unit: "wing", start: "the Pyramid", aria: "Schematic map of the Louvre's three wings. Each wing is a button." },
+  nga: {
+    heading: "Two buildings",
+    unit: "building",
+    start: "the Rotunda",
+    aria: "Schematic map of the National Gallery's two buildings on the National Mall. Each building is a button.",
+  },
+};
+
+/** The museums whose map is drawn, for the map pages. */
+export function mappedMuseums(): string[] {
+  return Object.keys(WORDS);
+}
 
 export function floorAnchor(floor: number): string {
   return floor < 0 ? `level-minus-${-floor}` : `level-${floor}`;
@@ -63,23 +106,30 @@ function range(nums: number[]): string {
   return lo === hi ? String(lo) : `${lo}–${hi}`;
 }
 
-function roomsText(works: BookWork[]): string {
-  const nums = works.flatMap((w) => (w.location?.room ? [Number(w.location.room)] : []));
+const roomNum = (room: string) => parseInt(room, 10);
+
+function roomsText(works: BookWork[], word: { one: string; many: string }): string {
+  const nums = works.flatMap((w) => (w.location?.room ? [roomNum(w.location.room)] : []));
   const r = range(nums);
-  if (r) return `${r.includes("–") ? "Rooms" : "Room"} ${r}`;
+  if (r) return `${r.includes("–") ? word.many : word.one} ${r}`;
   return works.find((w) => w.location?.place)?.location?.place ?? "";
 }
 
-let cache: MapData | null = null;
+const cache = new Map<string, MapData>();
 
-export function getMapData(): MapData {
-  if (cache) return cache;
-  const book = getBook();
+/** One museum's map (the Louvre by default); only the museums in WORDS have one. */
+export function getMapData(museum = "louvre"): MapData {
+  const hit = cache.get(museum);
+  if (hit) return hit;
+  const book = getBook(museum);
+  const words0 = WORDS[museum];
+  if (!words0) throw new Error(`No map drawing for ${museum}`);
   const chapters = book.chapters.filter((c) => !c.appendix);
   const onMap = chapters.flatMap((c) => c.works.filter((w) => w.location && !isOffView(w)).map((w) => ({ w, chapter: c })));
 
   const wings: MapWing[] = book.wings.map((wing) => {
-    const name = wing.name as WingName;
+    const name = wing.name;
+    const fullName = words0.unit === "wing" ? `${name} wing` : name;
     const mine = onMap.filter((x) => x.w.location!.wing === wing.id);
     const floorNums = [...new Set(mine.map((x) => x.w.location!.floor))].sort((a, b) => b - a);
     const floors: MapFloor[] = floorNums.map((floor) => {
@@ -87,43 +137,53 @@ export function getMapData(): MapData {
       const ids = [...new Set(here.map((x) => x.chapter.id))].sort();
       return {
         floor,
+        label: here[0].w.location!.floorName,
         anchor: floorAnchor(floor),
         works: here.length,
-        rooms: range(here.flatMap((x) => (x.w.location!.room ? [Number(x.w.location!.room)] : []))),
+        rooms: range(here.flatMap((x) => (x.w.location!.room ? [roomNum(x.w.location!.room)] : []))),
         chapters: ids.map((id) => {
           const chapter = chapters.find((c) => c.id === id)!;
           const works = here.filter((x) => x.chapter.id === id).map((x) => x.w);
           const elsewhere = onMap.filter((x) => x.chapter.id === id && !(x.w.location!.wing === wing.id && x.w.location!.floor === floor));
-          const also = [...new Set(elsewhere.map((x) => `${x.w.location!.wingName}, Floor ${floorLabel(x.w.location!.floor)}`))];
-          return { id, title: chapter.title, here: works.length, rooms: roomsText(works), also };
+          const also = [...new Set(elsewhere.map((x) => `${x.w.location!.wingName}, ${x.w.location!.floorName}`))];
+          return { id, title: chapter.title, here: works.length, rooms: roomsText(works, book.roomWord), also };
         }),
       };
     });
     const nChapters = new Set(mine.map((x) => x.chapter.id)).size;
     const lo = Math.min(...floorNums), hi = Math.max(...floorNums);
+    const named = floors.some((f) => !/^Floor /.test(f.label));
     return {
       id: wing.id,
       name,
+      fullName,
+      floorsText: named ? [...floors].reverse().map((f) => f.label).join(", ") : `Floors ${[...floors].reverse().map((f) => floorLabel(f.floor)).join(", ")}`,
       floors,
       chapters: nChapters,
       works: mine.length,
-      ariaLabel: `${name} wing: ${nChapters} chapters, ${mine.length} works on view, floors ${floorLabel(lo)} to ${floorLabel(hi)}`,
+      ariaLabel: named
+        ? `${fullName}: ${nChapters} chapter${nChapters > 1 ? "s" : ""}, ${mine.length} works on view, ${[...floors].reverse().map((f) => f.label).join(", ")}`
+        : `${fullName}: ${nChapters} chapters, ${mine.length} works on view, floors ${floorLabel(lo)} to ${floorLabel(hi)}`,
     };
   });
 
+  const names: readonly string[] = museum === "louvre" ? WING_NAMES : NGA_BUILDINGS;
   const text = Object.fromEntries(
-    WING_NAMES.map((n) => {
+    names.map((n) => {
       const w = wings.find((x) => x.name === n)!;
       const lo = Math.min(...w.floors.map((f) => f.floor)), hi = Math.max(...w.floors.map((f) => f.floor));
-      return [n, { ariaLabel: w.ariaLabel, levels: `Floors ${floorLabel(lo)} to ${floorLabel(hi)}` }];
+      const levels = museum === "louvre" ? `Floors ${floorLabel(lo)} to ${floorLabel(hi)}` : [...w.floors].reverse().map((f) => f.label).join(" · ");
+      return [n, { ariaLabel: w.ariaLabel, levels }];
     }),
-  ) as Record<WingName, { ariaLabel: string; levels: string }>;
+  );
 
-  cache = {
-    drawing: buildLouvreMap(text),
+  const data: MapData = {
+    words: { ...words0, namedFloors: wings.some((w) => w.floors.some((f) => !/^Floor /.test(f.label))), roomWord: book.roomWord.one },
+    drawing: museum === "louvre" ? buildLouvreMap(text as Record<WingName, { ariaLabel: string; levels: string }>) : buildNgaMap(text),
     wings,
     chapters,
     offMap: book.chapters.reduce((n, c) => n + c.works.length, 0) - onMap.length,
   };
-  return cache;
+  cache.set(museum, data);
+  return data;
 }

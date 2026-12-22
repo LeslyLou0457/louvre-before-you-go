@@ -17,10 +17,9 @@ import { GalleryHallScene, HALL, type HallDoor } from "@/doodles/gallery";
 import { galleryStyle } from "@/doodles/gallery-style";
 import type { GalleryDoor } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
 
 const H = HALL;
-const style = galleryStyle();
 
 function glimpseBox(g: GalleryDoor["glimpse"]) {
   if (!g) return null;
@@ -30,10 +29,11 @@ function glimpseBox(g: GalleryDoor["glimpse"]) {
 
 export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
   const base = useMuseumBase();
+  const style = galleryStyle(useMuseum().architecture);
   const scroller = useRef<HTMLDivElement>(null);
   const width = H.lead + H.bay * doors.length + H.end;
   const placed = doors.map((d, i) => ({ d, cx: H.lead + H.bay * i + H.bay / 2, box: glimpseBox(d.glimpse) }));
-  const scene: HallDoor[] = placed.map((p, i) => ({ cx: p.cx, look: style.look(p.d.firstRoom, i), glimpse: p.box }));
+  const scene: HallDoor[] = placed.map((p, i) => ({ cx: p.cx, look: style.look(p.d.firstRoom, i, p.d.firstWhere), glimpse: p.box }));
 
   // The door nearest the middle: on a touch screen its glimpsed photo comes forward.
   const [current, setCurrent] = useState(0);
