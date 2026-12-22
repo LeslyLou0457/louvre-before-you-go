@@ -1,0 +1,302 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-annunciation-van-eyck",
+    "title": "The Annunciation",
+    "artist": "Jan van Eyck",
+    "year": "c. 1434/1436",
+    "image": "/images/nga-annunciation-van-eyck.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas transferred from panel",
+    "dimensions": "90.2 × 34.1 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46-annunciation"
+  },
+  "speakers": {
+    "vaneyck": {
+      "name": "Jan van Eyck",
+      "kind": "artist",
+      "avatar": "vaneyck"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-annunciation-van-eyck-1",
+      "order": 1,
+      "title": "Words in gold",
+      "start": "n1",
+      "narrator": "vaneyck",
+      "takeaway": "van Eyck wrote the angel's greeting and Mary's answer into the air in gold, hers upside down; he filled the church with signs, from seven rays and a dove to Samson on the floor; the panel was probably one wing of a lost triptych.",
+      "sources": [
+        "https://www.nga.gov/artworks/46-annunciation",
+        "https://www.nga.gov/stories/articles/stories-and-symbols-jan-van-eycks-annunciation",
+        "https://archive.org/details/hubertjohnvaneyc00wealuoft",
+        "https://archive.org/details/vaneyckstheirart00weal"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall, narrow church. The angel Gabriel, in red and gold, greets Mary. His words float in gold letters: AVE GRATIA PLENA, \"Hail, full of grace\" (Luke 1:28). She answers ECCE ANCILLA DOMINI, \"Behold the handmaid of the Lord\" (Luke 1:38).",
+          "voice": {
+            "speaker": "vaneyck",
+            "kind": "imagined",
+            "text": "Read her answer. You may need to tilt your head."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is odd about Mary's golden words?",
+          "choices": [
+            {
+              "label": "They are in Flemish, not Latin",
+              "next": "b1a"
+            },
+            {
+              "label": "They are painted upside down",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "They are hidden in her dress",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They're Latin, like his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Van Eyck was a Flemish painter.",
+            "truth": "Both lines are Latin. Hers is painted upside down.",
+            "evidence": "NGA object page; Weale and Brockwell (1912)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Her reply is inverted, while Gabriel's reads normally. Weale noted it in 1912; the National Gallery points it out too.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They float in the air.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hidden letters are a favourite trick in stories about paintings.",
+            "truth": "Both lines float in the air between them, hers upside down.",
+            "evidence": "NGA object page; Weale (1908); Weale and Brockwell (1912)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Light falls on Mary through the high windows. How many rays?",
+          "choices": [
+            {
+              "label": "Seven",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Three",
+              "next": "b2b"
+            },
+            {
+              "label": "Twelve",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, seven rays, and the dove of the Holy Spirit flies down them toward her.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Count again: more than three.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Three is the number of the Trinity.",
+            "truth": "Seven rays come down, carrying the dove.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Fewer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Twelve apostles, twelve months: a holy-sounding number.",
+            "truth": "There are seven rays.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look down. The floor is inlaid with pictures. Whose story do they tell?",
+          "choices": [
+            {
+              "label": "Hercules",
+              "next": "b3a"
+            },
+            {
+              "label": "Saint George",
+              "next": "b3b"
+            },
+            {
+              "label": "Samson",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a Greek hero.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He's the most famous strongman of all.",
+            "truth": "The strongman here is Samson, from the Old Testament.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No dragon on this floor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A dragon-slayer would suit a church.",
+            "truth": "The panels show Samson, with signs of the zodiac in round medallions.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Samson fights the Philistines, Delilah cuts his hair, and he pulls down the temple, with signs of the zodiac set in medallions between the panels.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Gabriel carries a sceptre of crystal and gold. Look at his wings.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What do Gabriel's wings look like?",
+          "choices": [
+            {
+              "label": "Peacock feathers",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "An eagle's wings",
+              "next": "b4b"
+            },
+            {
+              "label": "A butterfly's wings",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Weale called them \"beautiful peacock-wings\", and the National Gallery points to their jewel-coloured eyes.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not an eagle's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An eagle is the grandest bird you can think of.",
+            "truth": "Their colours and eye-spots are a peacock's.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a butterfly's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They're as bright as one.",
+            "truth": "They're painted like peacock feathers.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "It is a tall, narrow panel, painted on wood.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What was it probably part of?",
+          "choices": [
+            {
+              "label": "A book of prayers",
+              "next": "b5a"
+            },
+            {
+              "label": "A three-part altarpiece",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "A wall of a church",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Far too big for a book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is as finely detailed as a painted book page.",
+            "truth": "It was probably one wing of a three-part altarpiece, a triptych.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Probably. Weale catalogued it as a wing of a triptych, and the National Gallery says it was \"probably once part of a triptych\".",
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It's a panel, not a wall painting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture itself shows a church.",
+            "truth": "It was painted on a wooden panel, probably a wing of a triptych.",
+            "evidence": "NGA article (2025); Weale (1908)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "A dealer later said it came from a church in Dijon, a gift of Philip the Good, Duke of Burgundy. Later it was moved from its wood panel onto canvas. It hung in the Hermitage in St Petersburg from 1850 before it came to Washington.",
+          "voice": {
+            "speaker": "vaneyck",
+            "kind": "imagined",
+            "text": "Every inch tells the story. Look again before you go."
+          }
+        }
+      }
+    }
+  ]
+}
