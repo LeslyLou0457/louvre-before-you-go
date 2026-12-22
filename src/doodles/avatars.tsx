@@ -75,6 +75,14 @@
 //   church       Cabinet photograph by Napoleon Sarony, New York: receding hair,
 //                side-whiskers joined to a moustache, bare chin, bow tie
 //                (black-and-white photo: the brown hair colour is unsourced).
+//   raphael      Self-Portrait, c. 1504-1506, Uffizi, Florence: soft black cap,
+//                long brown hair, beardless, black doublet.
+//   monet        Photograph by Nadar, 1899: cropped white hair, full white
+//                beard, white collar, dark coat.
+//   whistler     Gold and Brown: Self-Portrait, c. 1896-1898, National Gallery
+//                of Art 1959.3.2: dark curly hair, curled moustache, tuft under
+//                the lip; the white lock and the eyeglass from Pennell, Life of
+//                James McNeill Whistler (1908).
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, five for the NGA)
+#    (three in October, eight more in heads v2, December 2026, eight for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -226,6 +226,62 @@ g += P("M84,128 C90,120 97,121 100,123 C103,121 110,120 116,128 C112,132 106,128
 g += E(84, 114, 5, 3.6, "#EBA295") + E(116, 114, 5, 3.6, "#EBA295")
 g += nose(114, "#D2927A")
 NEW["church"] = (g, eyes(102, c="#3A3A40"), mouth(132, "#C8483A"))
+
+# --- Raphael: Self-Portrait, c. 1504-1506, Uffizi (Commons "Raffaello Sanzio.jpg"). Young and
+# beardless; soft black cap tipped back on the crown; long brown hair to the shoulders; dark eyes;
+# long neck; black doublet with a thin white shirt edge.
+g = P(SH, "#151315") + P("M84,152 Q100,158 116,152 L114,148 Q100,154 86,148Z", "#F2EEE4") + P(NECK, "#EFCFB2")
+g += P(blob(70, 114, 10, 28, 331, .14, 8), "#5A3A24") + P(blob(130, 114, 10, 28, 332, .14, 8), "#5A3A24")
+g += P(FACE, "#F2D3B6")
+g += P("M66,96 C64,74 82,62 100,62 C118,62 136,74 134,96 C126,84 114,80 100,80 C86,80 74,84 66,96Z", "#5A3A24")
+# the cap: a soft black beret worn on the back of the head
+g += P("M60,84 C56,62 76,46 102,46 C128,46 148,60 144,80 C134,72 116,68 100,68 C84,68 70,74 60,84Z", "#141214")
+g += P(blob(134, 66, 14, 9, 333, .2, 7), "#141214")
+g += E(85, 118, 5, 3.4, "#EBA898") + E(115, 118, 5, 3.4, "#EBA898")
+g += nose(116, "#D49C80")
+NEW["raphael"] = (g, eyes(104, s=2.6, c="#2A2220"), mouth(130, "#C0504A"))
+
+# --- Claude Monet: photograph by Nadar, 1899 (Commons "Claude Monet 1899 Nadar crop.jpg").
+# Short cropped white hair, high forehead, a big full white beard down to the chest, heavy
+# moustache; white collar, dark coat. (Photo is black and white; the hair and beard read white.)
+g = P(SH, "#2A2A30") + P("M86,150 Q100,156 114,150 L112,144 Q100,150 88,144Z", "#F4F0E8") + P(NECK, "#EEC9AC")
+g += P(FACE, "#EFC9AA")
+g += P("M70,86 C70,66 84,56 100,56 C116,56 130,66 130,86 C124,74 112,70 100,70 C88,70 76,74 70,86Z", "#D8D4CC")
+g += P(blob(70, 96, 5, 9, 341, .14, 8), "#D8D4CC") + P(blob(130, 96, 5, 9, 342, .14, 8), "#D8D4CC")
+# the beard: full, from the cheekbones down past the chin
+g += P("M68,104 C64,128 72,160 100,176 C128,160 136,128 132,104 C126,116 118,124 112,126 C106,124 94,124 88,126 C82,124 74,116 68,104Z", "#E2DED6")
+g += P(blob(100, 158, 22, 14, 343, .18, 9), "#E2DED6")
+g += P("M84,126 C90,118 97,119 100,121 C103,119 110,118 116,126 C110,128 105,126 100,125 C95,126 90,128 84,126Z", "#DCD8D0")
+g += S("M90,140 C92,150 96,160 98,168", "#C9C4BA", 1.4, .6) + S("M110,140 C108,150 104,160 102,168", "#C9C4BA", 1.4, .6)
+g += S("M82,98 C86,96 91,96 94,98", "#CFCAC0", 2.4, .9) + S("M106,98 C109,96 114,96 118,98", "#CFCAC0", 2.4, .9)
+g += E(84, 114, 5, 3.4, "#E5A08E") + E(116, 114, 5, 3.4, "#E5A08E")
+g += nose(114, "#CF8F74")
+NEW["monet"] = (g, eyes(104, c="#3A3A44"), mouth(132, "#B8605A"))
+
+# --- James McNeill Whistler: Gold and Brown: Self-Portrait, c. 1896-1898, National Gallery of Art
+# 1959.3.2 for the face: dark curly hair, curled moustache, small tuft under the
+# lip, white collar, black coat. Pennell, Life (1908): "the white lock and the eyeglass" were part of
+# his personality, so both are drawn: a white curl above the brow and a monocle.
+g = P(SH, "#121012") + P("M84,150 Q100,160 116,150 L112,142 Q100,150 88,142Z", "#F4F0E8")
+g += P("M94,150 L100,156 L106,150 L104,160 L100,157 L96,160Z", "#121012") + P(NECK, "#EDC8A8")
+g += P(blob(68, 92, 11, 15, 351, .22, 9), "#2A2220") + P(blob(132, 92, 11, 15, 352, .22, 9), "#2A2220")
+g += P(FACE, "#EFCCAE")
+g += P("M64,92 C60,66 80,48 100,48 C122,48 142,66 136,92 C128,78 116,72 100,72 C84,72 72,78 64,92Z", "#2A2220")
+for i, (x, y) in enumerate([(72, 62), (86, 52), (116, 52), (130, 64), (100, 48)]):
+    g += P(blob(x, y, 9, 7, 353 + i, .3, 8), "#2A2220")
+# the white lock, a curl above the brow (left of centre)
+g += P(blob(90, 70, 7, 5, 360, .3, 8), "#F2EFE8")
+# curled moustache and the small tuft under the lip
+g += P("M80,126 C86,118 96,120 100,123 C104,120 114,118 120,126 C124,124 126,120 124,118 C126,124 120,130 114,127 C108,126 104,126 100,126 C96,126 92,126 86,127 C80,130 74,124 76,118 C74,120 76,124 80,126Z", "#2A2220")
+g += P(blob(100, 142, 3.4, 5, 361, .1, 6), "#2A2220")
+g += S("M80,98 C84,95 90,95 94,98", "#2A2220", 2.4, .9) + S("M106,98 C110,95 116,95 120,98", "#2A2220", 2.4, .9)
+g += E(84, 116, 5, 3.4, "#E9A091") + E(116, 116, 5, 3.4, "#E9A091")
+g += nose(114, "#D0907A")
+# the eyeglass over his right eye (our left), with its thin cord
+mon = '<circle cx="86" cy="104" r="8" fill="none" stroke="#1A1A1A" stroke-width="1.6"/>'
+mon += S("M78,106 C72,120 70,136 74,150", "#1A1A1A", 0.8, .8)
+g += mon
+NEW["whistler"] = (g, eyes(104, c="#2E2620"), mouth(133, "#B8483C"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
