@@ -26,6 +26,7 @@
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Head, type Mood } from "@/doodles/avatars";
 import type { Speaker, Voice } from "@/lib/types";
+import { useMuseum } from "@/lib/museum-context";
 
 type Props = {
   narrator?: Speaker;
@@ -45,9 +46,9 @@ type Props = {
 const HEAD = { voice: 92, talk: 92, quiet: 80 };
 const HERO_MS = 2600;
 
-/** The one line the big head says. */
-export function heroLine(speaker: Pick<Speaker, "name" | "kind">): string {
-  return speaker.kind === "guide" ? `Bonjour! I'm ${speaker.name}, your guide.` : `Bonjour! I'm ${speaker.name}.`;
+/** The one line the big head says, with the museum's greeting ("Bonjour!", "Hello!"). */
+export function heroLine(speaker: Pick<Speaker, "name" | "kind">, greeting = "Bonjour!"): string {
+  return speaker.kind === "guide" ? `${greeting} I'm ${speaker.name}, your guide.` : `${greeting} I'm ${speaker.name}.`;
 }
 
 const reducedMotion = () =>
@@ -70,6 +71,7 @@ export function stageSpeakerId(narratorId: string | undefined, voice: Voice | un
 
 export default function Stage(props: Props) {
   const { hero, voice, speakers, narrator } = props;
+  const { greeting } = useMuseum();
   const speaker = voice ? speakers[voice.speaker] : narrator;
   // Derived, not stored: `hero` turns on only once the player is ready.
   const [done, setDone] = useState(false);
@@ -116,10 +118,10 @@ export default function Stage(props: Props) {
         }}
       >
         <span ref={heroRef} className="hero-head m-hero">
-          <Head speaker={speaker} size={240} mood={undefined} talk={heroLine(speaker)} enter={false} />
+          <Head speaker={speaker} size={240} mood={undefined} talk={heroLine(speaker, greeting)} enter={false} />
         </span>
         <p className="m-hero-line wobbly-alt border-2 border-ink bg-mat px-4 py-2 text-center font-hand text-[1.3rem] leading-snug">
-          {heroLine(speaker)}
+          {heroLine(speaker, greeting)}
         </p>
       </div>
     );

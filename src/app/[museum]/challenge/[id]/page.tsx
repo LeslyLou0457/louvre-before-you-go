@@ -1,4 +1,4 @@
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, getBookMuseums } from "@/lib/museum-registry";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ChallengePlayer from "@/components/ChallengePlayer";
@@ -7,8 +7,9 @@ import { getRound, getRounds } from "@/lib/challenge";
 // Static export: one page per Close-Up Challenge round, generated at build time.
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  return getRounds(params.museum).map((r) => ({ id: r.lesson.id }));
+// Every museum's pages at once ("bottom up"), so a museum with none adds nothing.
+export function generateStaticParams() {
+  return getBookMuseums().flatMap((m) => getRounds(m.id).map((r) => ({ museum: m.id, id: r.lesson.id })));
 }
 
 type Params = { params: Promise<{ museum: string; id: string }> };

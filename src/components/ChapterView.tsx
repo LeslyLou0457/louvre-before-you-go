@@ -58,7 +58,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
 
   const meta = [
     chapter.wingsFloors || (closed ? "Rooms closed" : ""),
-    chapter.roomRange ? `${chapter.roomRange.includes("–") ? "Rooms" : "Room"} ${chapter.roomRange}` : "",
+    chapter.roomRangeLabel,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -127,7 +127,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
           <section key={g.key} className="mt-5" aria-labelledby={`room-${i}`}>
             <div className="flex flex-wrap items-baseline gap-x-2 border-b-[1.5px] border-dashed border-[#b9b09f] pb-1.5">
               <h2 id={`room-${i}`} className="font-hand text-2xl font-bold leading-none">
-                {numbered ? `Room ${g.key}` : g.key}
+                {numbered ? l.roomLabel : g.key}
               </h2>
               {l && (
                 <span className="text-[12.5px] text-muted">
@@ -136,7 +136,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
                       <span lang="fr">{l.roomName}</span> ·{" "}
                     </>
                   )}
-                  {l.wingName} · Floor {floorLabel(l.floor)}
+                  {l.wingName} · {l.floorName}
                 </span>
               )}
             </div>

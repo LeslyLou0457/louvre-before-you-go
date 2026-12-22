@@ -147,17 +147,34 @@ function Architecture({
       add(blob(x + 6, 13, 98, cb - 26, r, 1), "#e9dcb4");
       add(blob(x + 34, 15, 42, cb - 30, r, 1.2), "#a9c0d0");
     }
+  } else if (look.ceiling === "pyramids") {
+    // Glass pyramids seen from below: a row of glazed triangles on a pale frame.
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#eef2f3");
+    for (let x = -20, i = 0; x < width + 20; x += 36, i++) {
+      const up = i % 2 === 0;
+      const y0 = cb * 0.12, y1 = cb * 0.92;
+      add(
+        up ? `M${x} ${y1}L${x + 36} ${y1}L${x + 18} ${y0}Z` : `M${x} ${y0}L${x + 36} ${y0}L${x + 18} ${y1}Z`,
+        up ? "#d6e4ea" : "#c4d5dd",
+      );
+    }
+    add(blob(-6, cb * 0.92, W, 3, r, 0.4), "#aab7bd");
   } else {
     add(blob(-6, -6, W, cb + 6, r, 1.2), "#e3edf1");
     for (let x = 4; x < width; x += 28) add(blob(x, 0, 3, cb, r, 0.4), "#b8c2c7");
     add(blob(-6, cb * 0.45, W, 3, r, 0.4), "#b8c2c7");
   }
 
-  // Cornice: dentils over an egg-and-dart band.
+  // Cornice: dentils over an egg-and-dart band; a plain modern wall has only a slim reveal.
   const ch = g.cornice - g.ceiling;
-  add(blob(-6, cb, W, ch, r, 1.2), look.cornice);
-  for (let x = 2; x < width; x += 11) add(blob(x, cb + 2, 6, ch * 0.32, r, 0.5), look.wain);
-  for (let x = 4; x < width; x += 14) add(blob(x, cb + ch * 0.48, 8, ch * 0.42, r, 0.6), look.trim);
+  if (look.walls === "plain") {
+    add(blob(-6, cb, W, ch, r, 1.2), look.wall);
+    add(blob(-6, cb + ch - 4, W, 3, r, 0.4), look.wain, 0.6);
+  } else {
+    add(blob(-6, cb, W, ch, r, 1.2), look.cornice);
+    for (let x = 2; x < width; x += 11) add(blob(x, cb + 2, 6, ch * 0.32, r, 0.5), look.wain);
+    for (let x = 4; x < width; x += 14) add(blob(x, cb + ch * 0.48, 8, ch * 0.42, r, 0.6), look.trim);
+  }
 
   // Wall dressing.
   const top = g.cornice + 6;
@@ -190,7 +207,7 @@ function Architecture({
         add(blob(x + dx - 10, top, 20, 12, r, 0.6), look.trim);
         add(blob(x + dx - 10, bottom - 6, 20, 10, r, 0.6), look.cornice);
       }
-    } else if (look.walls !== "stone" && look.feature !== "windows") {
+    } else if (look.walls !== "stone" && look.walls !== "plain" && look.feature !== "windows") {
       const pil = look.walls === "gilt-panels" ? look.trim : look.cornice;
       add(blob(x - 9, top + 10, 18, bottom - top - 10, r, 0.6), pil);
       add(blob(x - 14, top, 28, 12, r, 0.6), look.trim);
@@ -198,9 +215,13 @@ function Architecture({
     }
   }
 
-  // Dado rail and wainscot.
-  add(blob(-6, g.dado, W, g.wainscot - g.dado, r, 1), look.trim === look.cornice ? look.cornice : look.trim);
-  add(blob(-6, g.wainscot, W, g.floor - g.wainscot + 4, r, 1.2), look.wain);
+  // Dado rail and wainscot; a plain wall runs down to a low skirting.
+  if (look.walls === "plain") {
+    add(blob(-6, g.floor - 10, W, 14, r, 0.8), look.wain);
+  } else {
+    add(blob(-6, g.dado, W, g.wainscot - g.dado, r, 1), look.trim === look.cornice ? look.cornice : look.trim);
+    add(blob(-6, g.wainscot, W, g.floor - g.wainscot + 4, r, 1.2), look.wain);
+  }
 
   // Floor.
   if (look.floor === "parquet") {
@@ -217,6 +238,13 @@ function Architecture({
     for (let x = -10, i = 0; x < width + 10; x += 30, i++) {
       add(blob(x, g.floor + 2 + (i % 2) * (fh / 2), 30, fh / 2, r, 0.6), "#9c6e5e");
     }
+  } else if (look.floor === "triangles") {
+    // Pale marble laid in triangles.
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#e6d6cc");
+    const fh = g.height - g.floor;
+    for (let x = -30, i = 0; x < width + 30; x += 40, i++)
+      add(`M${x} ${g.height}L${x + 40} ${g.height}L${x + 20} ${g.floor + 2}Z`, i % 2 ? "#d8c2b6" : "#ecdfd6");
+    add(blob(-6, g.floor + fh / 2 - 1, W, 2, r, 0.4), "#c9b2a5", 0.6);
   } else {
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cbbfa8");
     for (let y = g.floor + 22; y < g.height; y += 24) add(blob(-6, y, W, 2, r, 0.4), "#b0a389");
@@ -400,7 +428,7 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
               <g clipPath={`url(#${fid}-c${i})`}>
                 <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
                 <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : "#b0a389"} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : "#b0a389"} />
               </g>
               {gl ? (
                 <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />

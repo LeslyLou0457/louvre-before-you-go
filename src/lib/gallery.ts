@@ -44,7 +44,8 @@ export type GalleryChapter = {
   works: BookWork[];
 };
 
-const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings"]);
+/** Departments hung in frames: the Louvre's ("Paintings") and the NGA's classification ("Painting"). */
+const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings", "Painting"]);
 
 /** Width and height from a baseline or progressive JPEG's SOF marker, or null if it can't be read. */
 export function jpegSize(file: string): { w: number; h: number } | null {
@@ -92,9 +93,9 @@ export function getGallery(id: string, museum = "louvre"): GalleryChapter | null
     }
     rooms.push({
       key,
-      title: l.room ? `Room ${l.room}` : key,
+      title: l.roomLabel ?? key,
       ...(l.room && l.roomName ? { roomName: l.roomName } : {}),
-      where: `${l.wingName} · Floor ${floorLabel(l.floor)}`,
+      where: `${l.wingName} · ${l.floorName}`,
       wing: l.wing,
       floor: l.floor,
       offView: false,
@@ -129,8 +130,9 @@ export type GalleryDoor = {
   wingsFloors: string;
   rooms: number;
   works: number;
-  /** The first room's number or place, for its look in the museum's style. */
+  /** The first room's number or place, and where it is, for its look in the museum's style. */
   firstRoom: string;
+  firstWhere: { wing?: string; floor?: number };
   glimpse: { src: string; w: number; h: number; title: string } | null;
 };
 
@@ -150,6 +152,7 @@ export function galleryDoors(museum = "louvre"): GalleryDoor[] {
       rooms: shown.length,
       works: g.works.length,
       firstRoom: shown[0].key,
+      firstWhere: { wing: shown[0].wing, floor: shown[0].floor },
       glimpse: first ? { src: first.work.level!.image!, w: first.photo!.w, h: first.photo!.h, title: first.work.title } : null,
     };
   });

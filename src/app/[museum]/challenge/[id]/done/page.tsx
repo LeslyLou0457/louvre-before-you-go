@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import RoundCleared from "@/components/RoundCleared";
 import { getRound, getRounds, getTrailRounds, mergeLines } from "@/lib/challenge";
 import { museumLink, getLevel } from "@/lib/content";
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, getBookMuseums } from "@/lib/museum-registry";
 
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  return getRounds(params.museum).map((r) => ({ id: r.lesson.id }));
+// Every museum's pages at once ("bottom up"), so a museum with none adds nothing.
+export function generateStaticParams() {
+  return getBookMuseums().flatMap((m) => getRounds(m.id).map((r) => ({ museum: m.id, id: r.lesson.id })));
 }
 
 type Params = { params: Promise<{ museum: string; id: string }> };

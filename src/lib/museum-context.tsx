@@ -17,7 +17,13 @@ export type MuseumInfo = {
   shortName: string;
   /** Title on the cover and in page titles: "Louvre Before You Go". */
   bookTitle: string;
+  /** In running text, after "the": "Louvre", "National Gallery". */
+  callName: string;
   bar: Bar;
+  /** The gallery walk's architecture (doodles/gallery-style): "louvre-palace", "nga-classical". */
+  architecture: string;
+  /** What narrators say hello with: "Bonjour!" at the Louvre, "Hello!" at the NGA. */
+  greeting: string;
 };
 
 export const LOUVRE_INFO: MuseumInfo = {
@@ -25,7 +31,10 @@ export const LOUVRE_INFO: MuseumInfo = {
   name: "The Louvre",
   shortName: "Louvre",
   bookTitle: "Louvre Before You Go",
+  callName: "Louvre",
   bar: "baguette",
+  architecture: "louvre-palace",
+  greeting: "Bonjour!",
 };
 
 const Ctx = createContext<MuseumInfo>(LOUVRE_INFO);

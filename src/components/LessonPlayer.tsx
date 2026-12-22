@@ -21,14 +21,14 @@ import { moodFor, useScreenMotion } from "@/lib/motion";
 import { originHref, originLabel, originQuery, readOrigin, TRAIL, type Origin } from "@/lib/origin";
 import { clearPlace, getPlace, leslyMet, markComplete, markLeslyMet, savePlace } from "@/lib/progress";
 import type { Artwork as ArtworkT, Lesson, Speaker } from "@/lib/types";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
 
 /**
  * Lesly's one-time introduction. The costume is our own drawing of our
  * character, not a claim about any artwork.
  */
-const LESLY_INTRO =
-  "Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the Louvre's world of art!";
+const leslyIntro = (callName: string) =>
+  `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
 
 type Props = {
   lesson: Lesson;
@@ -43,6 +43,7 @@ type Props = {
 
 export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable, museumUrl, questionCount, food = "baguette" }: Props) {
   const base = useMuseumBase();
+  const { callName } = useMuseum();
   const router = useRouter();
   const [nodeId, setNodeId] = useState(lesson.start);
   const [answered, setAnswered] = useState(0);
@@ -123,7 +124,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
     setIntroAt(nodeId);
     markLeslyMet();
   }, [ready, guideOnStage, introAt, nodeId]);
-  const intro = introAt === nodeId && stageSpeaker ? LESLY_INTRO : undefined;
+  const intro = introAt === nodeId && stageSpeaker ? leslyIntro(callName) : undefined;
 
   return (
     <main className="flex min-h-dvh flex-col pb-6">
@@ -155,7 +156,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
           available={imageAvailable}
           className="w-[56%] shrink-0"
         />
-        <MuseumLabel artwork={artwork} museumUrl={museumUrl} small />
+        <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />
       </section>
 
       <section

@@ -50,7 +50,7 @@ function floorFromHash(w: MapWing): number | null {
 
 export default function MuseumMap({ data, initialWing }: { data: MapData; initialWing: WingId | null }) {
   const base = useMuseumBase();
-  const { drawing, wings } = data;
+  const { drawing, wings, words } = data;
   const [wing, setWing] = useState<WingId | null>(initialWing);
   const [floor, setFloor] = useState<number | null>(() => {
     const w = wings.find((x) => x.id === initialWing);
@@ -184,9 +184,9 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
   return (
     <>
       <header className="pt-6">
-        <h1 className="font-hand text-[2.15rem] font-bold leading-none">{current ? `${current.name} wing` : "Three wings"}</h1>
+        <h1 className="font-hand text-[2.15rem] font-bold leading-none">{current ? current.fullName : words.heading}</h1>
         <p className="mt-1 text-sm leading-normal text-muted" aria-live="polite">
-          {current ? "Pick a floor, then a chapter." : "Tap a wing to zoom in and see its floors."}
+          {current ? "Pick a floor, then a chapter." : `Tap a ${words.unit} to zoom in and see its floors.`}
         </p>
       </header>
 
@@ -196,7 +196,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
             <svg
               viewBox={`${vx} ${vy} ${vw} ${vh}`}
               role="group"
-              aria-label="Schematic map of the Louvre's three wings. Each wing is a button."
+              aria-label={words.aria}
               dangerouslySetInnerHTML={{ __html: drawing.svg }}
             />
             <div className="mlabels" aria-hidden="true" dangerouslySetInnerHTML={{ __html: drawing.labels }} />
@@ -204,7 +204,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
         </div>
         <p className="mt-1 flex justify-between gap-2 px-4 text-[12.5px] leading-snug text-muted">
           <span>Schematic, not to scale</span>
-          <span>Start: the Pyramid</span>
+          <span>Start: {words.start}</span>
         </p>
       </div>
 
@@ -222,7 +222,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
                   <span>
                     <span className="block font-hand text-[1.6rem] font-bold leading-none">{w.name}</span>
                     <span className="mt-1 block text-sm leading-snug text-muted">
-                      Floors {[...w.floors].reverse().map((f) => floorLabel(f.floor)).join(", ")} · {w.chapters} chapters · {w.works} works
+                      {w.floorsText} · {w.chapters} chapter{w.chapters > 1 ? "s" : ""} · {w.works} works
                     </span>
                   </span>
                   <NextDoodle className="h-[22px] w-[22px]" />
@@ -230,10 +230,12 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
               </li>
             ))}
           </ul>
+          {data.offMap > 0 && (
           <p className="mt-3 text-[12.5px] leading-normal text-muted">
             {data.offMap} works aren&apos;t on the map: not on view right now (storage, loan, appointment, a closed room) or
             their room isn&apos;t confirmed. They keep their place in their chapters and the appendix.
           </p>
+          )}
           <Link href={`${base}/contents/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
             All 100 in Contents
           </Link>
@@ -243,7 +245,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
           <div className="mt-3 flex items-baseline justify-between gap-2.5">
             <h2 className="font-hand text-[2rem] font-bold leading-none">Floors</h2>
             <button type="button" onClick={() => choose(null)} className="min-h-11 text-sm font-bold text-ultramarine underline">
-              All wings
+              All {words.unit}s
             </button>
           </div>
           <div className="mt-2.5 grid gap-1.5" role="group" aria-label={`${current.name} floors, top floor first`}>
@@ -257,12 +259,12 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
                   type="button"
                   aria-pressed={on}
                   onClick={() => pickFloor(f.floor)}
-                  className={`wobbly m-rise grid min-h-[52px] w-full grid-cols-[84px_1fr_auto] items-center gap-2.5 border-2 border-ink px-3 py-1.5 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine ${
+                  className={`wobbly m-rise grid min-h-[52px] w-full ${words.namedFloors ? "grid-cols-[116px_1fr_auto]" : "grid-cols-[84px_1fr_auto]"} items-center gap-2.5 border-2 border-ink px-3 py-1.5 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine ${
                     on ? "bg-ultramarine text-white" : "bg-mat"
                   }`}
                   style={{ ["--i" as string]: i }}
                 >
-                  <span className="whitespace-nowrap font-hand text-[1.4rem] font-bold leading-none">Floor {floorLabel(f.floor)}</span>
+                  <span className={`font-hand font-bold leading-none ${words.namedFloors ? "text-[1.25rem]" : "whitespace-nowrap text-[1.4rem]"}`}>{f.label}</span>
                   <span className={`text-sm leading-snug ${on ? "text-[#dfe4f5]" : "text-muted"}`}>
                     {nch} chapter{nch > 1 ? "s" : ""} · {f.works} work{f.works > 1 ? "s" : ""}
                   </span>
@@ -273,7 +275,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
           </div>
 
           {shown && (
-            <ul className="mt-3.5 grid gap-2.5" aria-label={`Chapters on ${current.name}, Floor ${floorLabel(shown.floor)}`}>
+            <ul className="mt-3.5 grid gap-2.5" aria-label={`Chapters on ${current.name}, ${shown.label}`}>
               {shown.chapters.map((ch, i) => {
                 const chapter = data.chapters.find((c) => c.id === ch.id)!;
                 const states = chapter.works.map((w) => workState(w, progress));
@@ -313,7 +315,8 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
             </ul>
           )}
           <p className="mt-2.5 text-[12.5px] leading-normal text-muted">
-            Floors with no work from the 100 on view are not shown. Room order is not a walking route; check on the day.
+            Floors with no work from the 100 on view are not shown. {words.roomWord} order is not a walking route; check on
+            the day.
           </p>
         </>
       )}

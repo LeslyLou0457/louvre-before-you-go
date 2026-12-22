@@ -20,18 +20,20 @@ import TabBar from "./TabBar";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { BackDoodle, CheckDoodle, NextDoodle, PictureDoodle, PlayDoodle, ZoomDoodle } from "@/doodles";
 import { GalleryRoomScene, SCENE, type SceneItem } from "@/doodles/gallery";
-import { galleryStyle, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
+import { galleryStyle, type GalleryStyle, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
 import { OFF_LABEL, roundState, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import type { BookWork } from "@/lib/catalogue";
 import { readChapterOrigin, type ChapterOrigin } from "@/lib/chapter-origin";
 import type { GalleryChapter, GalleryWork } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
 
 const S = SCENE;
-const storeKey = (id: string) => `louvre-before-you-go:gallery:${id}`;
-const fromKey = (id: string) => `louvre-before-you-go:gallery-from:${id}`;
+// Session keys per corridor; another museum's chapters carry its id ("nga-01"), the Louvre's stay as they were.
+const scoped = (base: string, id: string) => (base === "/louvre" ? id : `${base.slice(1)}-${id}`);
+const storeKey = (base: string, id: string) => `louvre-before-you-go:gallery:${scoped(base, id)}`;
+const fromKey = (base: string, id: string) => `louvre-before-you-go:gallery-from:${scoped(base, id)}`;
 
 /** Fit a photo of w×h inside a box, keeping its proportions. */
 function fit(photo: { w: number; h: number } | null, maxW: number, maxH: number, ghost: { w: number; h: number }) {
@@ -56,9 +58,7 @@ type Layout = {
   flat: { g: GalleryWork; room: number; x: number }[];
 };
 
-const style = galleryStyle();
-
-function layout(data: GalleryChapter): Layout {
+function layout(data: GalleryChapter, style: GalleryStyle): Layout {
   let index = 0;
   let offset = 0;
   const flat: Layout["flat"] = [];
@@ -72,13 +72,13 @@ function layout(data: GalleryChapter): Layout {
       flat.push({ g, room: ri, x: offset + cx });
       return { g, index: index++, cx, ...box };
     });
-    const look = style.look(room.offView ? "off" : room.key, ri);
+    const look = style.look(room.offView ? "off" : room.key, ri, { wing: room.wing, floor: room.floor });
     const featureX = look.feature === "caryatids" ? S.door + S.bay * room.works.length : undefined;
     const width = S.door + S.bay * room.works.length + (featureX !== undefined ? S.featureW : 0) + S.end;
     const benches = room.offView ? [] : room.works.slice(1).map((_, i) => S.door + S.bay * (i + 1));
     const left = offset;
     offset += width;
-    return { room, width, left, items, benches, look, note: room.offView ? null : style.note(room.key), featureX };
+    return { room, width, left, items, benches, look, note: room.offView ? null : style.note(room.key, { wing: room.wing, floor: room.floor }), featureX };
   });
   return { rooms, flat };
 }
@@ -88,7 +88,8 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
   const { chapter } = data;
   const name = chapter.appendix ? "Appendix" : `Chapter ${chapter.id}`;
   const progress = useProgress(data.works);
-  const { rooms, flat } = useMemo(() => layout(data), [data]);
+  const { architecture } = useMuseum();
+  const { rooms, flat } = useMemo(() => layout(data, galleryStyle(architecture)), [data, architecture]);
   const scroller = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [open, setOpen] = useState<BookWork | null>(null);
@@ -116,10 +117,10 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       // Where the walk was entered (cover, map or chapter) is kept for the session,
       // so coming back from a level still takes the back arrow there.
       const given = q.get("from");
-      if (given) sessionStorage.setItem(fromKey(chapter.id), JSON.stringify([given, q.get("floor")]));
+      if (given) sessionStorage.setItem(fromKey(base, chapter.id), JSON.stringify([given, q.get("floor")]));
       const [from, floor] = given
         ? [given, q.get("floor")]
-        : ((JSON.parse(sessionStorage.getItem(fromKey(chapter.id)) ?? "null") as [string, string | null] | null) ?? ["", null]);
+        : ((JSON.parse(sessionStorage.getItem(fromKey(base, chapter.id)) ?? "null") as [string, string | null] | null) ?? ["", null]);
       if (from === "cover" || /^map/.test(from)) setOrigin(readChapterOrigin(base, from, floor));
       if (given && /^map-/.test(given)) {
         const wing = given.slice(4);
@@ -127,7 +128,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
         const r = rooms.findIndex((x) => x.room.wing === wing && x.room.floor === floor);
         if (r >= 0) start = flat.findIndex((f) => f.room === r);
       } else {
-        const saved = sessionStorage.getItem(storeKey(chapter.id));
+        const saved = sessionStorage.getItem(storeKey(base, chapter.id));
         const i = flat.findIndex((f) => f.g.work.id === saved);
         if (i >= 0) start = i;
       }
@@ -136,7 +137,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
     }
     setCurrent(start);
     scrollToWork(start, false);
-  }, [chapter.id, flat, rooms, scrollToWork]);
+  }, [base, chapter.id, flat, rooms, scrollToWork]);
 
   // Track the work nearest the middle of the corridor.
   useEffect(() => {
@@ -153,7 +154,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
         });
         setCurrent(best);
         try {
-          sessionStorage.setItem(storeKey(chapter.id), flat[best].g.work.id);
+          sessionStorage.setItem(storeKey(base, chapter.id), flat[best].g.work.id);
         } catch {
           /* ignore */
         }
@@ -164,7 +165,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       el.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, [chapter.id, flat]);
+  }, [base, chapter.id, flat]);
 
   const here = flat[current];
   const hereRoom = here ? rooms[here.room].room : null;

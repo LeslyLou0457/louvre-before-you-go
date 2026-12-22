@@ -10,6 +10,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { CloseDoodle } from "@/doodles";
 import { DISPLAY_TEXT, floorLabel, formatDate, isOffView } from "@/lib/book";
 import type { BookWork } from "@/lib/catalogue";
+import { useMuseum } from "@/lib/museum-context";
 
 type Props = {
   work: BookWork | null;
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export default function LabelSheet({ work, eyebrow, onClose, top, children }: Props) {
+  const { callName } = useMuseum();
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -91,10 +93,10 @@ export default function LabelSheet({ work, eyebrow, onClose, top, children }: Pr
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex min-h-11 items-center text-ultramarine underline"
               >
-                View at the Louvre&nbsp;→
+                View at the {callName}&nbsp;→
               </a>
             ) : (
-              <p className="mt-2 text-muted">No Louvre collections record for this work.</p>
+              <p className="mt-2 text-muted">No {callName} collections record for this work.</p>
             )}
           </div>
 
@@ -125,7 +127,7 @@ function Where({ work }: { work: BookWork }) {
   if (!l) return <>Not on view right now</>;
   return (
     <>
-      {l.wingName} · Floor {floorLabel(l.floor)} · {l.room ? `Room ${l.room}` : l.place}
+      {l.wingName} · {l.floorName} · {l.roomLabel ?? l.place}
       {l.room && l.roomName && (
         <>
           {" ("}

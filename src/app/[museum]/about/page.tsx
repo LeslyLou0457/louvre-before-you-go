@@ -4,7 +4,9 @@ import { BackDoodle, UnderlineDoodle } from "@/doodles";
 import { closeUpSources, getRounds } from "@/lib/challenge";
 import { getLevels, museumLink } from "@/lib/content";
 import { IMAGE_SOURCE } from "@/lib/image-sources";
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, bookParams } from "@/lib/museum-registry";
+
+export const generateStaticParams = bookParams;
 
 type MuseumParams = { params: Promise<{ museum: string }> };
 
@@ -15,6 +17,7 @@ export async function generateMetadata({ params }: MuseumParams): Promise<Metada
 
 export default async function AboutPage({ params }: MuseumParams) {
   const { museum } = await params;
+  const reg = getMuseum(museum);
   const levels = getLevels(museum);
   const rounds = getRounds(museum);
   return (
@@ -28,7 +31,7 @@ export default async function AboutPage({ params }: MuseumParams) {
 
       <div className="mt-5 flex flex-col gap-3">
         <p>
-          Louvre Before You Go tells one small story a day about one Louvre masterpiece, so you recognise it when
+          {reg.bookTitle} tells one small story a day about one {reg.callName} masterpiece, so you recognise it when
           you&apos;re standing in front of it.
         </p>
         <p>
@@ -76,7 +79,9 @@ export default async function AboutPage({ params }: MuseumParams) {
                       ? "Photo from the Louvre's record (educational re-use)"
                       : photoSource.startsWith("https://commons.wikimedia.org/")
                         ? "Photo on Wikimedia Commons"
-                        : "Photo source"}
+                        : photoSource.startsWith("https://www.nga.gov/")
+                          ? "Photo from the National Gallery of Art (open access, CC0)"
+                          : "Photo source"}
                   </a>
                 </p>
               )}
@@ -106,7 +111,7 @@ export default async function AboutPage({ params }: MuseumParams) {
               {louvre && (
                 <p className="text-sm">
                   <a href={louvre} className="font-hand text-base text-ultramarine underline" target="_blank" rel="noopener noreferrer">
-                    View at the Louvre →
+                    View at the {reg.callName} →
                   </a>
                 </p>
               )}

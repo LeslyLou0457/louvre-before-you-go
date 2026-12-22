@@ -1,4 +1,4 @@
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, getBookMuseums } from "@/lib/museum-registry";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LessonPlayer from "@/components/LessonPlayer";
@@ -7,8 +7,9 @@ import { getLevel, getLevels, museumLink } from "@/lib/content";
 // Static export: one page per level, generated at build time.
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  return getLevels(params.museum).map((l) => ({ id: l.lesson.id }));
+// Every museum's pages at once ("bottom up"), so a museum with none adds nothing.
+export function generateStaticParams() {
+  return getBookMuseums().flatMap((m) => getLevels(m.id).map((l) => ({ museum: m.id, id: l.lesson.id })));
 }
 
 type Params = { params: Promise<{ museum: string; id: string }> };

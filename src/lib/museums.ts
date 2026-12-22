@@ -17,6 +17,10 @@ export type Museum = {
   shortName: string;
   /** The book's title on its cover and in page titles: "Louvre Before You Go". */
   bookTitle: string;
+  /** The museum's name in running text, after "the" where it reads so: "Louvre" ("days to the Louvre"), "National Gallery". */
+  callName: string;
+  /** The cover's copy; required once the museum has a catalogue. */
+  cover: MuseumCover | null;
   city: string;
   country: string;
   /** IANA zone, so each museum's visit countdown counts in local days. */
@@ -27,6 +31,8 @@ export type Museum = {
   bar: Bar;
   /** The building's look in the gallery walk. */
   architecture: string;
+  /** The word narrators say hello with, in the museum's country: "Bonjour!", "Hello!". */
+  greeting: string;
   status: MuseumStatus;
   /** Catalogue file in content/, or null before the museum is built in. */
   catalogue: string | null;
@@ -34,11 +40,20 @@ export type Museum = {
   recordUrlPrefix: string | null;
 };
 
+export type MuseumCover = {
+  /** "The Louvre · Paris": the line above the title. */
+  eyebrow: string;
+  /** The paragraph under the title; every fact in it sourced (PRODUCT.md "05 · Five museums"). */
+  blurb: string;
+  /** Where rooms and display status come from, for the cover's footer: "collections.louvre.fr". */
+  recordSite: string;
+};
+
 export type MuseumRegistry = { museums: Museum[] };
 
 const KEYS = new Set([
-  "id", "name", "shortName", "bookTitle", "city", "country", "timeZone", "pin", "bar",
-  "architecture", "status", "catalogue", "recordUrlPrefix",
+  "id", "name", "shortName", "bookTitle", "callName", "cover", "city", "country", "timeZone", "pin", "bar",
+  "architecture", "greeting", "status", "catalogue", "recordUrlPrefix",
 ]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
@@ -79,7 +94,7 @@ export function validateMuseums(
     if (!isText(m.id) || !SLUG.test(m.id)) err(`${at}: id must be a lowercase slug`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
     else ids.add(m.id);
-    for (const k of ["name", "shortName", "bookTitle", "city", "country", "architecture"] as const) {
+    for (const k of ["name", "shortName", "bookTitle", "callName", "city", "country", "architecture", "greeting"] as const) {
       if (!isText(m[k])) err(`${at}: ${k} must be text`);
     }
     if (isText(m.architecture) && !SLUG.test(m.architecture)) err(`${at}: architecture must be a slug`);
@@ -93,6 +108,12 @@ export function validateMuseums(
     if (m.recordUrlPrefix !== null && !(isText(m.recordUrlPrefix) && m.recordUrlPrefix.startsWith("https://"))) {
       err(`${at}: recordUrlPrefix must be an https link or null`);
     }
+    if (m.cover !== null) {
+      const c = m.cover as Partial<MuseumCover> | undefined;
+      if (!c || typeof c !== "object" || !isText(c.eyebrow) || !isText(c.blurb) || !isText(c.recordSite)) {
+        err(`${at}: cover needs eyebrow, blurb and recordSite (or null)`);
+      } else if (Object.keys(c).some((k) => !["eyebrow", "blurb", "recordSite"].includes(k))) err(`${at}: cover has an unknown key`);
+    } else if (m.catalogue !== null) err(`${at}: a museum with a catalogue needs its cover copy`);
     if (m.catalogue === null) {
       if (m.status === "live") err(`${at}: a live museum needs a catalogue`);
     } else if (!isText(m.catalogue) || !m.catalogue.endsWith(".json")) {

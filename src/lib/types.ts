@@ -221,13 +221,16 @@ export type Round = {
  * file"): content/modules.json, with the wings, the 15 modules, the
  * "Beyond the 15" appendix and every work's place and display status.
  */
-export type WingId = "denon" | "sully" | "richelieu";
+/** "denon", "sully", "richelieu" at the Louvre; "west", "east" at the NGA. */
+export type WingId = string;
 
 export type Wing = {
   id: WingId;
   name: string;
-  /** The Louvre's levels (−1 to 2) that the catalogue uses in this wing. */
+  /** The levels (−1 to 2) that the catalogue uses in this wing. */
   floors: number[];
+  /** The museum's own name for each listed floor ("1": "Main Floor"); without it a floor reads "Floor 1". */
+  floorNames?: Record<string, string>;
 };
 
 /** PRODUCT.md "Status": the last four count as "not on view" and are listed last in a module. */
@@ -243,7 +246,7 @@ export type DisplayStatus =
 export type WorkLocation = {
   wing: WingId;
   floor: number;
-  /** The Louvre's room number as a string ("711"), or null for a spot with no number. */
+  /** The room number as a string ("711", "50A"), or null for a spot with no number. */
   room: string | null;
   /** The room's name, when it has one ("Salle des États"). */
   roomName?: string;
@@ -273,7 +276,7 @@ export type CatalogueWork = {
   rowNote?: string;
   /** When the record was checked, YYYY-MM-DD. */
   checkedOn: string;
-  /** The collections.louvre.fr record, or null when there is none. */
+  /** The museum's online record (starts with the registry's recordUrlPrefix), or null when there is none. */
   museumUrl: string | null;
   /** Lesson id of the work's level. Missing means "Coming soon". */
   levelId?: string;
@@ -296,7 +299,10 @@ export type CatalogueModule = {
 
 export type Catalogue = {
   museum: string;
+  /** What the museum calls a room: "Gallery"/"Galleries" at the NGA. Default "Room"/"Rooms". */
+  roomWord?: { one: string; many: string };
   wings: Wing[];
   modules: CatalogueModule[];
-  appendix: { id: "beyond"; slug: string; title: string; works: CatalogueWork[] };
+  /** "Beyond the 15": the Louvre's; optional for other museums. */
+  appendix?: { id: "beyond"; slug: string; title: string; works: CatalogueWork[] };
 };

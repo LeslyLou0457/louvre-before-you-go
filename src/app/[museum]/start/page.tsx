@@ -7,7 +7,9 @@ import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { StarDoodle, UnderlineDoodle } from "@/doodles";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, bookParams } from "@/lib/museum-registry";
+
+export const generateStaticParams = bookParams;
 
 type MuseumParams = { params: Promise<{ museum: string }> };
 
@@ -37,9 +39,18 @@ export default async function StartHere({ params }: MuseumParams) {
         </p>
       </header>
 
-      <Journey items={journey} />
-
-      <ChallengeRoute items={getChallenge(museum)} levelIds={journey.map((j) => j.id)} />
+      {journey.length > 0 ? (
+        <>
+          <Journey items={journey} />
+          <ChallengeRoute items={getChallenge(museum)} levelIds={journey.map((j) => j.id)} />
+        </>
+      ) : (
+        // A museum's five come once its levels are built ("05 · Five museums", build order).
+        <p className="wobbly-alt border-2 border-ink bg-mat px-5 py-4">
+          The five starter masterpieces come once this museum&apos;s first levels are ready. Until then, open the
+          contents and pick any work.
+        </p>
+      )}
 
       <footer className="mt-12 flex flex-wrap items-center gap-x-6 border-t border-line pt-4 text-sm">
         <Link href={`/${museum}/about/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
