@@ -1,0 +1,199 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-plum-brandy",
+    "title": "Plum Brandy",
+    "artist": "Edouard Manet",
+    "year": "c. 1877",
+    "image": "/images/nga-plum-brandy.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "73.6 × 50.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/53034-plum-brandy"
+  },
+  "speakers": {
+    "manet": {
+      "name": "Edouard Manet",
+      "kind": "artist",
+      "avatar": "manet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-plum-brandy-1",
+      "order": 1,
+      "title": "Alone in a café",
+      "start": "n1",
+      "narrator": "manet",
+      "takeaway": "Manet painted a young woman alone at a marble café table, cheek on her hand, a cigarette in the other hand. The collector Charles Deudon bought it from him around 1881.",
+      "sources": [
+        "https://www.nga.gov/artworks/53034-plum-brandy",
+        "https://archive.org/details/in.ernet.dli.2015.179836",
+        "https://en.wikipedia.org/wiki/Plum_Brandy"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a pink dress and a black lace hat sits at a café table, leaning her cheek on her hand. She gazes past us.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "Paris, a café, one quiet moment."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the table made of?",
+          "choices": [
+            {
+              "label": "Dark wood",
+              "next": "b1a"
+            },
+            {
+              "label": "White marble",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Iron",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The wood is the wall behind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There's wood panelling behind her.",
+            "truth": "The tabletop is white marble.",
+            "evidence": "National Gallery record; Duret (1910); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A white café table, streaked with grey. Manet signed his name on its front edge, as if written on the marble.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Only the grille is metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A metal grate frames her head.",
+            "truth": "The tabletop is white marble.",
+            "evidence": "National Gallery record; Duret (1910); the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she hold in her other hand?",
+          "choices": [
+            {
+              "label": "A fan",
+              "next": "b2a"
+            },
+            {
+              "label": "A letter",
+              "next": "b2b"
+            },
+            {
+              "label": "A cigarette",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a fan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fashionable women carried fans.",
+            "truth": "She holds a cigarette.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No paper here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks lost in thought.",
+            "truth": "She holds a cigarette.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Her hand rests on the marble with the cigarette between her fingers. She seems lost in thought.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought it from Manet?",
+          "choices": [
+            {
+              "label": "Charles Deudon, a collector",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Louvre",
+              "next": "b3b"
+            },
+            {
+              "label": "Edgar Degas",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Deudon bought it around 1881 and kept it until his death; his widow sold it. Paul Mellon gave it to the National Gallery in 1971.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No museum bought it then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Manet hoped for official success.",
+            "truth": "The collector Charles Deudon bought it.",
+            "evidence": "National Gallery record; Duret (1910); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Degas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Degas collected his friends' work.",
+            "truth": "The collector Charles Deudon bought it.",
+            "evidence": "National Gallery record; Duret (1910); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 89, look at her left hand and the plum in its glass: just a few dabs of colour each.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "A few strokes. Enough."
+          }
+        }
+      }
+    }
+  ]
+}
