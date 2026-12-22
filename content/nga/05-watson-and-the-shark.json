@@ -1,0 +1,297 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-watson-and-the-shark",
+    "title": "Watson and the Shark",
+    "artist": "John Singleton Copley",
+    "year": "1778",
+    "image": "/images/nga-watson-and-the-shark.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "182.1 × 229.7 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46471-watson-and-shark"
+  },
+  "speakers": {
+    "copley": {
+      "name": "John Singleton Copley",
+      "kind": "artist",
+      "avatar": "copley"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-watson-and-the-shark-1",
+      "order": 1,
+      "title": "A true story",
+      "start": "n1",
+      "narrator": "copley",
+      "takeaway": "Copley painted a real accident: 14-year-old Brook Watson attacked by a shark in Havana harbour, rescued by a boat crew with a Black sailor holding the rope; Watson, later Lord Mayor of London, ordered the picture himself and left it to a London charity school.",
+      "sources": [
+        "https://www.nga.gov/artworks/46471-watson-and-shark",
+        "https://en.wikisource.org/wiki/Dictionary_of_National_Biography,_1885-1900/Watson,_Brook",
+        "https://archive.org/details/domesticartistic00amor",
+        "https://archive.org/details/ahistoryroyalfo01trolgoog"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy floats on his back, arms flung out. A shark rolls up out of the water toward him. Nine men crowd a rowing boat; at the top, a Black sailor holds the rope looped round the boy's arm.",
+          "voice": {
+            "speaker": "copley",
+            "kind": "imagined",
+            "text": "This is no legend. It really happened."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did it happen?",
+          "choices": [
+            {
+              "label": "Boston harbour",
+              "next": "b1a"
+            },
+            {
+              "label": "Havana harbour, in Cuba",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The River Thames in London",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Boston.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copley was an American painter.",
+            "truth": "The harbour of Havana, in Cuba.",
+            "evidence": "NGA object page; Dictionary of National Biography (1899); Amory (1882)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The towers and masts on the skyline are the port of Havana.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copley painted it in London.",
+            "truth": "It happened in the harbour of Havana, Cuba.",
+            "evidence": "NGA object page; Dictionary of National Biography (1899); Amory (1882)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How old was Brook Watson?",
+          "choices": [
+            {
+              "label": "Fourteen",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Twenty-five",
+              "next": "b2b"
+            },
+            {
+              "label": "Eight",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, a boy of fourteen working at sea. He lost his leg to the shark but lived.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Younger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks like a grown man in the picture.",
+            "truth": "He was fourteen.",
+            "evidence": "NGA object page; Dictionary of National Biography (1899); Amory (1882)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Boy\" can mean a small child.",
+            "truth": "He was fourteen.",
+            "evidence": "NGA object page; Dictionary of National Biography (1899); Amory (1882)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the shark: it is turning back for another bite while the sailors haul him in.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who ordered this painting?",
+          "choices": [
+            {
+              "label": "King George III",
+              "next": "b3a"
+            },
+            {
+              "label": "The Royal Navy",
+              "next": "b3b"
+            },
+            {
+              "label": "Watson himself",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A big, dramatic canvas sounds royal.",
+            "truth": "Brook Watson himself ordered it.",
+            "evidence": "NGA object page; Amory (1882)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the navy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a sea rescue.",
+            "truth": "Watson himself ordered it from Copley.",
+            "evidence": "NGA object page; Amory (1882)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The survivor had Copley paint his own accident.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The boy in the water did well in life. What did he become?",
+          "choices": [
+            {
+              "label": "Lord Mayor of London",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "An admiral",
+              "next": "b4b"
+            },
+            {
+              "label": "A famous shark hunter",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A London merchant, he sat in Parliament for the City from 1784 and was Lord Mayor in 1796, long after the painting.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He left the sea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He started out as a sailor.",
+            "truth": "He became a London merchant, a Member of Parliament and Lord Mayor of London.",
+            "evidence": "Dictionary of National Biography (1899); Amory (1882); NGA object page."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Revenge makes a good story.",
+            "truth": "He became a merchant, an MP and Lord Mayor of London.",
+            "evidence": "Dictionary of National Biography (1899); Amory (1882); NGA object page."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "When he died, Watson left the painting to...?",
+          "choices": [
+            {
+              "label": "His family, to keep it private",
+              "next": "b5a"
+            },
+            {
+              "label": "A school, to hang in its Hall",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "The Royal Academy",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "He wanted it seen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Family seems the natural choice.",
+            "truth": "He left it to Christ's Hospital, a London charity school, to hang in its Hall.",
+            "evidence": "Watson's will (in the NGA's records); Trollope (1834)."
+          },
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. He left it to Christ's Hospital, a London charity school, and by 1834 it hung in the great Hall.",
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not the Academy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like the obvious home for a painting.",
+            "truth": "He left it to Christ's Hospital, a charity school.",
+            "evidence": "Watson's will (in the NGA's records); Trollope (1834)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The school kept it for many years before it came to Washington.",
+          "voice": {
+            "speaker": "copley",
+            "kind": "imagined",
+            "text": "Look up at the rope. Everything hangs on it."
+          }
+        }
+      }
+    }
+  ]
+}
