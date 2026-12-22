@@ -1,0 +1,297 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-holding-a-balance",
+    "title": "Woman Holding a Balance",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1664",
+    "image": "/images/nga-woman-holding-a-balance.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "39.7 × 35.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1236-woman-holding-balance"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-holding-a-balance-1",
+      "order": 1,
+      "title": "Weighing nothing",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Her balance is empty. For centuries the picture was named for gold or pearls she was never weighing, while the Last Judgment hangs behind her. It even vanished for fifty years in a French house.",
+      "sources": [
+        "https://www.nga.gov/artworks/1236-woman-holding-balance",
+        "https://www.nga.gov/research/publications/online-editions/dutch-paintings-seventeenth-century-woman-holding-balance-c",
+        "https://archive.org/details/janvermeerofdelf00hale",
+        "https://en.wikipedia.org/wiki/Woman_Holding_a_Balance"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A quiet corner in Delft light. A woman in a blue jacket lifts a tiny balance over a table of pearls and gold.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh. Let's not disturb her. Look at the wall behind her first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What hangs on the wall behind her?",
+          "choices": [
+            {
+              "label": "A map of the Dutch coast",
+              "next": "b1a"
+            },
+            {
+              "label": "A painting of the Last Judgment",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A mirror",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a map.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's dark and hard to read from a distance.",
+            "truth": "It's a painting of the Last Judgment, framed in black.",
+            "evidence": "National Gallery record; Hale (1913)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. At the top a figure sits in a golden glow; below, people rise and twist. Weighing on the table, judgment on the wall.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There is a mirror, but it's by the window.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch rooms often had one, and this one does.",
+            "truth": "The mirror hangs near the window; behind her is a Last Judgment.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look closely at the pans. What is she weighing?",
+          "choices": [
+            {
+              "label": "Nothing: both pans are empty",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Pearls from the box",
+              "next": "b2b"
+            },
+            {
+              "label": "Gold coins",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right. The tiny lights in the pans are reflections of the window, not pearls or coins.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The pearls stay on the table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Writers long called her the pearl-weigher.",
+            "truth": "The pans are empty; the pearls lie on the table.",
+            "evidence": "National Gallery catalogue; Hale (1913); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No coins in the pans.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold lies on the table, and an old title said gold.",
+            "truth": "The pans are empty; the lights are window reflections.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Twenty-one years after Vermeer died, an Amsterdam sale of 1696 put this picture first on its list.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the 1696 sale call it?",
+          "choices": [
+            {
+              "label": "\"A Lady at Prayer\"",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Woman Holding a Balance\"",
+              "next": "b3b"
+            },
+            {
+              "label": "\"A Woman Weighing Gold\"",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No prayer in the title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks calm and thoughtful.",
+            "truth": "The 1696 list called it \"A Woman Weighing Gold\".",
+            "evidence": "Hale (1913); National Gallery provenance and bibliography."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That's today's name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It's the name on the label.",
+            "truth": "In 1696 it was \"A Woman Weighing Gold\", a name it kept into the 1940s.",
+            "evidence": "Hale (1913); National Gallery bibliography."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The list praised it as painted in an extraordinarily skilful and strong manner, and it sold for 155 florins.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "After an 1848 London sale, what happened to the picture?",
+          "choices": [
+            {
+              "label": "It hung in a Dutch town hall",
+              "next": "b4a"
+            },
+            {
+              "label": "It sat unknown in a French house for 50 years",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was stolen and later found",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It left Holland.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a Dutch picture.",
+            "truth": "It rested unknown in a French family's house for over fifty years.",
+            "evidence": "Hale (1913); National Gallery provenance."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. In 1910 the scholar Hofstede de Groot found it at the house of the comtesse de Ségur and announced a \"newly discovered\" Vermeer.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not stolen, just forgotten.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lost-masterpiece stories often involve thieves.",
+            "truth": "It stayed with the family that bought it back in 1848.",
+            "evidence": "Hale (1913); National Gallery provenance."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Is the woman pregnant?",
+          "choices": [
+            {
+              "label": "Scholars disagree: it may be the fashion",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes: Vermeer's notes say so",
+              "next": "b5b"
+            },
+            {
+              "label": "No: she is a nun",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. Some see a pregnant woman; others see the full jackets and skirts women wore in the 1660s. The painting doesn't settle it.",
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No such notes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like the kind of answer a museum would know.",
+            "truth": "Scholars still argue whether she is pregnant or in 1660s fashion.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not a nun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The white hood looks a little like a veil.",
+            "truth": "She wears a fur-trimmed jacket; whether she is pregnant is debated.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 50A, step close to the pans. Then step back and see the balance hang against the bare wall.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nothing in the pans. All that care, and she weighs nothing at all."
+          }
+        }
+      }
+    }
+  ]
+}
