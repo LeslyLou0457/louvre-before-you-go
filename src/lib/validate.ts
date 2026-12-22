@@ -62,6 +62,7 @@ export function validateContent(data: unknown, file: string): Report {
         err(`speakers.${id}.avatar "${sp.avatar}" has no drawing in src/doodles/avatars.tsx (known: ${AVATAR_IDS.join(", ")})`);
       }
       if (!SPEAKER_KINDS.includes(sp?.kind)) err(`speakers.${id}.kind must be one of ${SPEAKER_KINDS.join(", ")}`);
+      if (sp?.pronoun !== undefined && sp.pronoun !== "his" && sp.pronoun !== "her") err(`speakers.${id}.pronoun must be "his" or "her"`);
     }
   }
 
