@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-wivenhoe-park-essex",
+    "title": "Wivenhoe Park, Essex",
+    "artist": "John Constable",
+    "year": "1816",
+    "image": "/images/nga-wivenhoe-park-essex.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "56.1 × 101.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1147-wivenhoe-park-essex"
+  },
+  "speakers": {
+    "constable": {
+      "name": "John Constable",
+      "kind": "artist",
+      "avatar": "constable"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-wivenhoe-park-essex-1",
+      "order": 1,
+      "title": "A park for an old friend",
+      "start": "n1",
+      "narrator": "constable",
+      "takeaway": "Constable painted Wivenhoe Park for General Rebow, an old friend of his father. The general's young daughter rides in the donkey cart; the same autumn, Constable married Maria Bicknell.",
+      "sources": [
+        "https://www.nga.gov/artworks/1147-wivenhoe-park-essex",
+        "https://archive.org/details/memoirsoflifeofj00lesluoft",
+        "https://en.wikipedia.org/wiki/Wivenhoe_Park_(painting)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Sunlight and cloud shadow over a lake. Cows graze behind a wooden fence; swans drift; the house peeks through the trees.",
+          "voice": {
+            "speaker": "constable",
+            "kind": "imagined",
+            "text": "I grew up just north of here, in Suffolk. I know these clouds."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who asked Constable to paint this park?",
+          "choices": [
+            {
+              "label": "Its owner, General Rebow, an old family friend",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The King, for a royal palace",
+              "next": "b1b"
+            },
+            {
+              "label": "No one: Constable painted it to sell",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Major-General Francis Slater Rebow was a close friend of Constable's father, and one of the painter's first important patrons.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not royalty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Grand parks often belonged to kings.",
+            "truth": "The park's owner, General Rebow, ordered it.",
+            "evidence": "National Gallery record; Leslie (1845)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was ordered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He often painted views for himself.",
+            "truth": "General Rebow commissioned it for his own house.",
+            "evidence": "National Gallery record; Leslie (1845)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who rides in the little donkey cart?",
+          "choices": [
+            {
+              "label": "Constable himself",
+              "next": "b2a"
+            },
+            {
+              "label": "The family's cook, going to market",
+              "next": "b2b"
+            },
+            {
+              "label": "The general's young daughter",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes slipped themselves in.",
+            "truth": "It's the general's young daughter, Mary.",
+            "evidence": "National Gallery record; Wikipedia; Leslie (1845)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at who it is.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Carts usually meant chores.",
+            "truth": "It's the Rebows' daughter, whom Constable had painted at seven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Constable had painted her portrait in 1812, when she was seven.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the two men in the boat doing?",
+          "choices": [
+            {
+              "label": "Racing the swans",
+              "next": "b3a"
+            },
+            {
+              "label": "Pulling in a net",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Rowing guests to the house",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at their hands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The swans are right beside them.",
+            "truth": "They are pulling in a fishing net.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Two fishermen haul a net on the lake, near a pair of swans.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No guests aboard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big estates had pleasure boats.",
+            "truth": "Two men are bringing in a net.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened in Constable's life that autumn?",
+          "choices": [
+            {
+              "label": "He married Maria Bicknell",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He became the King's painter",
+              "next": "b4b"
+            },
+            {
+              "label": "He moved to Italy",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. They married on 2 October 1816, a few weeks after he finished his stay at Wivenhoe.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No royal post.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some landscape painters won royal favour.",
+            "truth": "He married Maria Bicknell in October 1816.",
+            "evidence": "Leslie (1845); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not that autumn.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many British painters studied there.",
+            "truth": "He married Maria Bicknell in October 1816.",
+            "evidence": "Leslie (1845); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 57, follow the fence from the corner down to the water. Constable showed this painting at the Royal Academy in 1817.",
+          "voice": {
+            "speaker": "constable",
+            "kind": "imagined",
+            "text": "Cows, swans, a net, a little cart. Small things make a place feel alive."
+          }
+        }
+      }
+    }
+  ]
+}
