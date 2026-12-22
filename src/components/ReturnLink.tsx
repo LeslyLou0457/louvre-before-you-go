@@ -6,13 +6,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useMuseumBase } from "@/lib/museum-context";
 import { originHref, originLabel, readOrigin, TRAIL, type Origin } from "@/lib/origin";
 
 export default function ReturnLink({ className }: { className?: string }) {
+  const base = useMuseumBase();
   const [origin, setOrigin] = useState<Origin>(TRAIL);
   useEffect(() => setOrigin(readOrigin()), []);
   return (
-    <Link href={originHref(origin)} className={className}>
+    <Link href={originHref(origin, base)} className={className}>
       {originLabel(origin)}
     </Link>
   );

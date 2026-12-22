@@ -1,8 +1,7 @@
 // The museum registry, content/museums.json (PRODUCT.md "05 · Five museums"):
 // one entry per museum, with the parts that differ between museums (food bar,
 // gallery architecture, time zone for the countdown, record links). Checked by
-// `npm run check-content`. Nothing in the app reads it yet: routes stay as they
-// are until the per-museum paths land.
+// `npm run check-content`. The pages of every museum with a catalogue are built under /<id>/.
 // Keep this file free of runtime imports so Node can run it directly.
 
 export const BARS = ["baguette", "spaghetti", "hot-dog", "tanghulu"] as const;
@@ -16,6 +15,8 @@ export type Museum = {
   id: string;
   name: string;
   shortName: string;
+  /** The book's title on its cover and in page titles: "Louvre Before You Go". */
+  bookTitle: string;
   city: string;
   country: string;
   /** IANA zone, so each museum's visit countdown counts in local days. */
@@ -36,7 +37,7 @@ export type Museum = {
 export type MuseumRegistry = { museums: Museum[] };
 
 const KEYS = new Set([
-  "id", "name", "shortName", "city", "country", "timeZone", "pin", "bar",
+  "id", "name", "shortName", "bookTitle", "city", "country", "timeZone", "pin", "bar",
   "architecture", "status", "catalogue", "recordUrlPrefix",
 ]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -78,7 +79,7 @@ export function validateMuseums(
     if (!isText(m.id) || !SLUG.test(m.id)) err(`${at}: id must be a lowercase slug`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
     else ids.add(m.id);
-    for (const k of ["name", "shortName", "city", "country", "architecture"] as const) {
+    for (const k of ["name", "shortName", "bookTitle", "city", "country", "architecture"] as const) {
       if (!isText(m[k])) err(`${at}: ${k} must be text`);
     }
     if (isText(m.architecture) && !SLUG.test(m.architecture)) err(`${at}: architecture must be a slug`);

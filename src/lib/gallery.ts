@@ -78,8 +78,8 @@ function toGalleryWork(w: BookWork): GalleryWork {
   };
 }
 
-export function getGallery(id: string): GalleryChapter | null {
-  const c = getBook().chapters.find((x) => x.id === id);
+export function getGallery(id: string, museum = "louvre"): GalleryChapter | null {
+  const c = getBook(museum).chapters.find((x) => x.id === id);
   if (!c) return null;
   const rooms: GalleryRoom[] = [];
   for (const w of c.works.filter((x) => !isOffView(x) && x.location)) {
@@ -109,10 +109,10 @@ export function getGallery(id: string): GalleryChapter | null {
 }
 
 /** Chapters that have at least one work on view to walk past. */
-export function galleryIds(): string[] {
-  return getBook()
+export function galleryIds(museum = "louvre"): string[] {
+  return getBook(museum)
     .chapters.map((c) => c.id)
-    .filter((id) => getGallery(id) !== null);
+    .filter((id) => getGallery(id, museum) !== null);
 }
 
 /**
@@ -135,9 +135,9 @@ export type GalleryDoor = {
 };
 
 /** Every walkable chapter as a doorway, in book order. */
-export function galleryDoors(): GalleryDoor[] {
-  return galleryIds().map((id) => {
-    const g = getGallery(id)!;
+export function galleryDoors(museum = "louvre"): GalleryDoor[] {
+  return galleryIds(museum).map((id) => {
+    const g = getGallery(id, museum)!;
     const c = g.chapter;
     const shown = g.rooms.filter((r) => !r.offView);
     const first = shown.flatMap((r) => r.works).find((x) => x.photo && x.work.level?.image);

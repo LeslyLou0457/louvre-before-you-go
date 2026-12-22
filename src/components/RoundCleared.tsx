@@ -16,6 +16,7 @@ import { originHref, originLabel, readOrigin, TRAIL, type Origin } from "@/lib/o
 import { getPlays } from "@/lib/progress";
 import { roundPair } from "@/lib/rotation";
 import type { Artwork, Speaker } from "@/lib/types";
+import { useMuseumBase } from "@/lib/museum-context";
 
 type Props = {
   id: string;
@@ -33,6 +34,7 @@ type Props = {
 };
 
 export default function RoundCleared({ id, pool, roundSize, merges, artwork, museumUrl, next, narrator, onTrail }: Props) {
+  const base = useMuseumBase();
   const [pair, setPair] = useState<string[] | null>(null);
   const [origin, setOrigin] = useState<Origin>(TRAIL);
 
@@ -89,11 +91,11 @@ export default function RoundCleared({ id, pool, roundSize, merges, artwork, mus
           ) : (
             <p className="text-center font-hand text-xl">That was the last close-up. You&apos;ve looked hard at all five.</p>
           ))}
-        <Link href={originHref(origin)} className="btn-primary w-full">
+        <Link href={originHref(origin, base)} className="btn-primary w-full">
           {originLabel(origin)}
         </Link>
         {trailView && next && (
-          <Link href={`/louvre/challenge/${next.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+          <Link href={`${base}/challenge/${next.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
             Start the next close-up now
           </Link>
         )}

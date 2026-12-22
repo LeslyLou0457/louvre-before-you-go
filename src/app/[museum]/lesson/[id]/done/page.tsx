@@ -10,29 +10,33 @@ import { getBook } from "@/lib/catalogue";
 import { getRoundForLevel } from "@/lib/challenge";
 import { getLevel, getLevels, museumLink, narratorOf, nextTrailLevel } from "@/lib/content";
 import { isTrailLevel } from "@/lib/trail";
+import { getMuseum } from "@/lib/museum-registry";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getLevels().map((l) => ({ id: l.lesson.id }));
+export async function generateStaticParams({ params }: { params: { museum: string } }) {
+  return getLevels(params.museum).map((l) => ({ id: l.lesson.id }));
 }
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ museum: string; id: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const level = getLevel((await params).id);
-  return { title: level ? `Level cleared: ${level.artwork.title} · Louvre Before You Go` : "Louvre Before You Go" };
+  const { museum, id } = await params;
+  const t = getMuseum(museum).bookTitle;
+  const level = getLevel(id, museum);
+  return { title: level ? `Level cleared: ${level.artwork.title} · ${t}` : t };
 }
 
 export default async function DonePage({ params }: Params) {
-  const level = getLevel((await params).id);
+  const { museum, id } = await params;
+  const level = getLevel(id, museum);
   if (!level) notFound();
   // The next trail level, used when the level is played on the trail; the
   // chapter's levels, used for chapter levels and for trail levels opened
   // from a chapter (ClearedNext picks by the URL's `?from` and progress).
   const trail = isTrailLevel(level.lesson.id);
-  const nextTrail = nextTrailLevel(level);
-  const chapters: ChapterLevels[] = getBook()
+  const nextTrail = nextTrailLevel(level, museum);
+  const chapters: ChapterLevels[] = getBook(museum)
     .chapters.map((c) => ({
       id: c.id,
       levels: c.works.flatMap((w) => (w.level ? [{ levelId: w.level.id, title: w.title }] : [])),
@@ -76,10 +80,10 @@ export default async function DonePage({ params }: Params) {
       <ClearedNext
         levelId={level.lesson.id}
         trail={trail}
-        trailNext={nextTrail ? { title: nextTrail.artwork.title, href: `/louvre/lesson/${nextTrail.lesson.id}/` } : undefined}
+        trailNext={nextTrail ? { title: nextTrail.artwork.title, href: `/${museum}/lesson/${nextTrail.lesson.id}/` } : undefined}
         chapter={chapter}
         chapters={chapters}
-        hasRound={!!getRoundForLevel(level.lesson.id)}
+        hasRound={!!getRoundForLevel(level.lesson.id, museum)}
       />
     </main>
   );

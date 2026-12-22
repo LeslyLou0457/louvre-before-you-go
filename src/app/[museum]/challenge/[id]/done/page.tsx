@@ -3,28 +3,32 @@ import { notFound } from "next/navigation";
 import RoundCleared from "@/components/RoundCleared";
 import { getRound, getRounds, getTrailRounds, mergeLines } from "@/lib/challenge";
 import { museumLink, getLevel } from "@/lib/content";
+import { getMuseum } from "@/lib/museum-registry";
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getRounds().map((r) => ({ id: r.lesson.id }));
+export async function generateStaticParams({ params }: { params: { museum: string } }) {
+  return getRounds(params.museum).map((r) => ({ id: r.lesson.id }));
 }
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ museum: string; id: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const round = getRound((await params).id);
-  return { title: round ? `Close-up cleared: ${round.artwork.title} · Louvre Before You Go` : "Louvre Before You Go" };
+  const { museum, id } = await params;
+  const t = getMuseum(museum).bookTitle;
+  const round = getRound(id, museum);
+  return { title: round ? `Close-up cleared: ${round.artwork.title} · ${t}` : t };
 }
 
 export default async function ChallengeDonePage({ params }: Params) {
-  const round = getRound((await params).id);
+  const { museum, id } = await params;
+  const round = getRound(id, museum);
   if (!round) notFound();
   // The trail's rounds go on to the next trail round; a chapter's round returns to its chapter.
-  const trail = getTrailRounds();
+  const trail = getTrailRounds(museum);
   const at = trail.findIndex((r) => r.lesson.id === round.lesson.id);
   const next = at >= 0 ? trail[at + 1] : undefined;
-  const level = getLevel(round.levelId);
+  const level = getLevel(round.levelId, museum);
   return (
     <RoundCleared
       id={round.lesson.id}

@@ -16,7 +16,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GalleryCats from "./GalleryCats";
 import LabelSheet from "./LabelSheet";
-import TabBar, { TAB_BAR_SPACE } from "./TabBar";
+import TabBar from "./TabBar";
+import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { BackDoodle, CheckDoodle, NextDoodle, PictureDoodle, PlayDoodle, ZoomDoodle } from "@/doodles";
 import { GalleryRoomScene, SCENE, type SceneItem } from "@/doodles/gallery";
 import { galleryStyle, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
@@ -26,6 +27,7 @@ import type { BookWork } from "@/lib/catalogue";
 import { readChapterOrigin, type ChapterOrigin } from "@/lib/chapter-origin";
 import type { GalleryChapter, GalleryWork } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
+import { useMuseumBase } from "@/lib/museum-context";
 
 const S = SCENE;
 const storeKey = (id: string) => `louvre-before-you-go:gallery:${id}`;
@@ -82,6 +84,7 @@ function layout(data: GalleryChapter): Layout {
 }
 
 export default function GalleryWalk({ data }: { data: GalleryChapter }) {
+  const base = useMuseumBase();
   const { chapter } = data;
   const name = chapter.appendix ? "Appendix" : `Chapter ${chapter.id}`;
   const progress = useProgress(data.works);
@@ -89,7 +92,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [open, setOpen] = useState<BookWork | null>(null);
-  const [origin, setOrigin] = useState<ChapterOrigin>({ href: `/louvre/chapter/${chapter.id}/`, label: `Back to ${name}`, tab: "contents" });
+  const [origin, setOrigin] = useState<ChapterOrigin>({ href: `${base}/chapter/${chapter.id}/`, label: `Back to ${name}`, tab: "contents" });
 
   const scrollToWork = useCallback(
     (i: number, smooth: boolean) => {
@@ -117,7 +120,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       const [from, floor] = given
         ? [given, q.get("floor")]
         : ((JSON.parse(sessionStorage.getItem(fromKey(chapter.id)) ?? "null") as [string, string | null] | null) ?? ["", null]);
-      if (from === "cover" || /^map/.test(from)) setOrigin(readChapterOrigin(from, floor));
+      if (from === "cover" || /^map/.test(from)) setOrigin(readChapterOrigin(base, from, floor));
       if (given && /^map-/.test(given)) {
         const wing = given.slice(4);
         const floor = Number(q.get("floor"));
@@ -260,7 +263,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       </div>
 
       <p className="mt-3 text-center">
-        <Link href={`/louvre/chapter/${chapter.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        <Link href={`${base}/chapter/${chapter.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           See {name} as a list
         </Link>
       </p>
@@ -382,6 +385,7 @@ function SheetPhoto({ work }: { work: BookWork }) {
 
 /** The level's button and, once the level is met, its close-up round. */
 function SheetActions({ work, chapterId, progress }: { work: BookWork; chapterId: string; progress: Progress }) {
+  const base = useMuseumBase();
   const level = work.level!;
   const state = workState(work, progress);
   const place = progress.places[level.id];
@@ -391,7 +395,7 @@ function SheetActions({ work, chapterId, progress }: { work: BookWork; chapterId
   const rs = roundState(work, progress);
   return (
     <div className="mt-3.5 flex flex-col items-stretch gap-2">
-      <Link href={`/louvre/lesson/${level.id}/${from}`} className="btn-primary w-full">
+      <Link href={`${base}/lesson/${level.id}/${from}`} className="btn-primary w-full">
         {label}
       </Link>
       {work.round && rs === "locked" && (
@@ -399,7 +403,7 @@ function SheetActions({ work, chapterId, progress }: { work: BookWork; chapterId
       )}
       {work.round && rs && rs !== "locked" && (
         <Link
-          href={`/louvre/challenge/${work.round.id}/${from}`}
+          href={`${base}/challenge/${work.round.id}/${from}`}
           className="inline-flex min-h-11 items-center justify-center gap-1.5 font-hand text-lg text-ultramarine underline"
         >
           <ZoomDoodle className="h-5 w-5" />

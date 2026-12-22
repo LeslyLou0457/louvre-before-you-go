@@ -11,15 +11,17 @@ import { isTrailLevel } from "./trail";
 import type { ChallengeFile, Round, SourceRef, Speaker, StoryNode } from "./types";
 import { sortContentFiles } from "./validate";
 import { validateChallenge, type BaseInfo } from "./validate-challenge";
+import { contentDir } from "./museum-registry";
 
-const CHALLENGE_DIR = path.join(process.cwd(), "content", "challenge");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
-let cache: Round[] | null = null;
+const cache = new Map<string, Round[]>();
 
-export function getRounds(): Round[] {
-  if (cache) return cache;
-  const levels = getLevels();
+export function getRounds(museum = "louvre"): Round[] {
+  const hit = cache.get(museum);
+  if (hit) return hit;
+  const CHALLENGE_DIR = path.join(contentDir(museum), "challenge");
+  const levels = getLevels(museum);
   const base = new Map<string, BaseInfo>(
     levels.map((l) => [
       l.artwork.id,
@@ -60,22 +62,23 @@ export function getRounds(): Round[] {
   }
 
   const order = (r: Omit<Round, "index">) => levels.findIndex((l) => l.lesson.id === r.levelId);
-  cache = found.sort((a, b) => order(a) - order(b)).map((r, index) => ({ ...r, index }));
-  return cache;
+  const rounds = found.sort((a, b) => order(a) - order(b)).map((r, index) => ({ ...r, index }));
+  cache.set(museum, rounds);
+  return rounds;
 }
 
-export function getRound(id: string): Round | undefined {
-  return getRounds().find((r) => r.lesson.id === id);
+export function getRound(id: string, museum = "louvre"): Round | undefined {
+  return getRounds(museum).find((r) => r.lesson.id === id);
 }
 
 /** The round of a level's artwork, if it has one. */
-export function getRoundForLevel(levelId: string): Round | undefined {
-  return getRounds().find((r) => r.levelId === levelId);
+export function getRoundForLevel(levelId: string, museum = "louvre"): Round | undefined {
+  return getRounds(museum).find((r) => r.levelId === levelId);
 }
 
 /** The trail's Close-Up Challenge: the rounds of the five trail levels, in route order. */
-export function getTrailRounds(): Round[] {
-  return getRounds().filter((r) => isTrailLevel(r.levelId));
+export function getTrailRounds(museum = "louvre"): Round[] {
+  return getRounds(museum).filter((r) => isTrailLevel(r.levelId));
 }
 
 /** Challenge summary passed to the home page (no node text). */
@@ -91,8 +94,8 @@ export type ChallengeItem = {
   roundSize: number;
 };
 
-export function getChallenge(): ChallengeItem[] {
-  return getTrailRounds().map((r) => ({
+export function getChallenge(museum = "louvre"): ChallengeItem[] {
+  return getTrailRounds(museum).map((r) => ({
     id: r.lesson.id,
     title: r.lesson.title,
     artworkTitle: r.artwork.title,

@@ -14,6 +14,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import ReturnLink from "./ReturnLink";
 import { readOrigin, TRAIL, type Origin } from "@/lib/origin";
 import { getCompleted } from "@/lib/progress";
+import { useMuseumBase } from "@/lib/museum-context";
 
 export type ChapterLevels = { id: string; levels: { levelId: string; title: string }[] };
 
@@ -36,6 +37,7 @@ function chapterName(id: string): string {
 }
 
 export default function ClearedNext({ levelId, trailNext, trail, chapter, chapters, hasRound }: Props) {
+  const base = useMuseumBase();
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -58,14 +60,14 @@ export default function ClearedNext({ levelId, trailNext, trail, chapter, chapte
           Next in {chapterName(chapter.id)}: <span className="font-bold">{up.title}</span>
         </>
       );
-      next = { label: "Start the next level now", href: `/louvre/lesson/${up.levelId}/?from=${chapter.id}` };
+      next = { label: "Start the next level now", href: `${base}/lesson/${up.levelId}/?from=${chapter.id}` };
     } else {
       line = `That's every level in ${chapterName(chapter.id)} met for now.${
         hasRound ? " Its close-up round is open now, at the bottom of the chapter." : ""
       }`;
       const i = chapters.findIndex((c) => c.id === chapter.id);
       const after = [...chapters.slice(i + 1), ...chapters.slice(0, Math.max(i, 0))].find((c) => c.id !== chapter.id && unmet(c));
-      if (after) next = { label: `Go on to ${chapterName(after.id)}`, href: `/louvre/chapter/${after.id}/` };
+      if (after) next = { label: `Go on to ${chapterName(after.id)}`, href: `${base}/chapter/${after.id}/` };
     }
   } else if (trailNext) {
     line = (

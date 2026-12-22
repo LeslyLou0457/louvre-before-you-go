@@ -2,7 +2,8 @@ import Link from "next/link";
 import CoverContinue, { type ChapterLevel } from "@/components/CoverContinue";
 import GalleryHall from "@/components/GalleryHall";
 import StickerBook from "@/components/StickerBook";
-import TabBar, { TAB_BAR_SPACE } from "@/components/TabBar";
+import TabBar from "@/components/TabBar";
+import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import TrailCard from "@/components/TrailCard";
 import VisitCountdown from "@/components/VisitCountdown";
 import { LouvreDoodle, UnderlineDoodle } from "@/doodles";
@@ -18,9 +19,10 @@ import { isTrailLevel } from "@/lib/trail";
 // "Start here" card, the gallery hall (the way into the gallery walk) and the
 // sticker book. The 0.5 level route moved to
 // /start/ unchanged.
-export default function Cover() {
-  const journey = getJourney();
-  const book = getBook();
+export default async function Cover({ params }: { params: Promise<{ museum: string }> }) {
+  const { museum } = await params;
+  const journey = getJourney(museum);
+  const book = getBook(museum);
   const works = book.chapters.flatMap((c) => c.works);
 
   // "04, 09 and 10": the chapters holding one of the five trail levels.
@@ -70,18 +72,18 @@ export default function Cover() {
       <VisitCountdown />
 
       <div className="mt-5 grid gap-2.5">
-        <Link href="/louvre/map/" className="btn-primary w-full">
+        <Link href={`/${museum}/map/`} className="btn-primary w-full">
           Open the map
         </Link>
-        <Link href="/louvre/contents/" className="btn-option justify-center font-bold">
+        <Link href={`/${museum}/contents/`} className="btn-option justify-center font-bold">
           Contents
         </Link>
         <CoverContinue levels={chapterLevels} />
       </div>
 
-      <TrailCard items={journey} roundIds={getChallenge().map((r) => r.id)} chapters={chapters} />
+      <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} />
 
-      <GalleryHall doors={galleryDoors()} />
+      <GalleryHall doors={galleryDoors(museum)} />
 
       <StickerBook chapters={book.chapters} />
 
@@ -90,7 +92,7 @@ export default function Cover() {
           Rooms and display status from each work&apos;s collections.louvre.fr record, {checked}. Rooms change; check
           before you go.
         </p>
-        <Link href="/louvre/about/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        <Link href={`/${museum}/about/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           About &amp; sources
         </Link>
       </footer>

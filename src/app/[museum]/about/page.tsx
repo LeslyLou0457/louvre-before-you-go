@@ -4,15 +4,22 @@ import { BackDoodle, UnderlineDoodle } from "@/doodles";
 import { closeUpSources, getRounds } from "@/lib/challenge";
 import { getLevels, museumLink } from "@/lib/content";
 import { IMAGE_SOURCE } from "@/lib/image-sources";
+import { getMuseum } from "@/lib/museum-registry";
 
-export const metadata: Metadata = { title: "About & sources · Louvre Before You Go" };
+type MuseumParams = { params: Promise<{ museum: string }> };
 
-export default function AboutPage() {
-  const levels = getLevels();
-  const rounds = getRounds();
+export async function generateMetadata({ params }: MuseumParams): Promise<Metadata> {
+  const t = getMuseum((await params).museum).bookTitle;
+  return { title: `About & sources · ${t}` };
+}
+
+export default async function AboutPage({ params }: MuseumParams) {
+  const { museum } = await params;
+  const levels = getLevels(museum);
+  const rounds = getRounds(museum);
   return (
     <main className="soft-fade py-6">
-      <Link href="/louvre/" className="inline-flex min-h-12 items-center gap-2 font-hand text-lg">
+      <Link href={`/${museum}/`} className="inline-flex min-h-12 items-center gap-2 font-hand text-lg">
         <BackDoodle className="h-6 w-6" /> Back to the cover
       </Link>
 

@@ -9,20 +9,23 @@ import path from "node:path";
 import type { ContentFile, Level, Speaker } from "./types";
 import { isTrailLevel, TRAIL_LEVEL_IDS } from "./trail";
 import { sortContentFiles, validateContent } from "./validate";
+import { contentDir } from "./museum-registry";
 
-const CONTENT_DIR = path.join(process.cwd(), "content");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
-let cache: Level[] | null = null;
+const cache = new Map<string, Level[]>();
 
-export function getLevels(): Level[] {
-  if (cache) return cache;
+/** Every level of one museum (the Louvre by default), in file order. */
+export function getLevels(museum = "louvre"): Level[] {
+  const hit = cache.get(museum);
+  if (hit) return hit;
+  const dir = contentDir(museum);
 
   const levels: Level[] = [];
   const problems: string[] = [];
 
-  for (const file of sortContentFiles(fs.readdirSync(CONTENT_DIR))) {
-    const data = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8")) as ContentFile;
+  for (const file of sortContentFiles(fs.existsSync(dir) ? fs.readdirSync(dir) : [])) {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as ContentFile;
     const { errors } = validateContent(data, file);
     if (errors.length) {
       problems.push(...errors);
@@ -51,12 +54,12 @@ export function getLevels(): Level[] {
     throw new Error(`Content problems (run \`npm run check-content\`):\n${problems.join("\n")}`);
   }
 
-  cache = levels;
+  cache.set(museum, levels);
   return levels;
 }
 
-export function getLevel(id: string): Level | undefined {
-  return getLevels().find((l) => l.lesson.id === id);
+export function getLevel(id: string, museum = "louvre"): Level | undefined {
+  return getLevels(museum).find((l) => l.lesson.id === id);
 }
 
 /** Journey summary passed to client components (no node text). */
@@ -72,19 +75,19 @@ export type JourneyItem = {
 };
 
 /** The "Start here" trail: the five 0.5 levels in route order (lib/trail). */
-export function getTrailLevels(): Level[] {
-  return TRAIL_LEVEL_IDS.flatMap((id) => getLevels().filter((l) => l.lesson.id === id));
+export function getTrailLevels(museum = "louvre"): Level[] {
+  return TRAIL_LEVEL_IDS.flatMap((id) => getLevels(museum).filter((l) => l.lesson.id === id));
 }
 
 /** The level after this one: on the trail, the next trail level; otherwise none. */
-export function nextTrailLevel(level: Level): Level | undefined {
+export function nextTrailLevel(level: Level, museum = "louvre"): Level | undefined {
   if (!isTrailLevel(level.lesson.id)) return undefined;
-  const trail = getTrailLevels();
+  const trail = getTrailLevels(museum);
   return trail[trail.findIndex((l) => l.lesson.id === level.lesson.id) + 1];
 }
 
-export function getJourney(): JourneyItem[] {
-  return getTrailLevels().map((l) => ({
+export function getJourney(museum = "louvre"): JourneyItem[] {
+  return getTrailLevels(museum).map((l) => ({
     id: l.lesson.id,
     title: l.lesson.title,
     artworkTitle: l.artwork.title,
