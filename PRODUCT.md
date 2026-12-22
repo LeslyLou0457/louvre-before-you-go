@@ -1,6 +1,6 @@
 # Louvre Before You Go · Product Spec
 
-> Product spec · version 0.6 (Museum framework) · last revised 19 Oct 2026
+> Product spec · version 0.6 (Museum framework), with the five-museum plan for 0.7 · last revised 22 Dec 2026
 > Taopai Studio · live at https://leslylou0457.github.io/louvre-before-you-go/
 >
 > This file is the source of truth for what the product is and how it is built. It describes the product as it is now and the road ahead; how each rule was reached is in git and, in short, in "Decision log" at the end. When a requirement changes, this file changes first, then the code.
@@ -14,10 +14,11 @@ One level, one small story about one artwork, a few minutes a day.
 |---|---|---|
 | 01 | Mission | An educational product: players learn real, sourced art history while they play. Accuracy and depth come before charm, and every fact has two independent sources |
 | 02 | Version | 0.6, "Museum framework": a cover, a contents page, 15 chapters and an appendix holding 100 Louvre works, a schematic map, and the 0.5 "Start here" trail |
-| 03 | Content today | 28 playable works, each with one level and one close-up round (see "Content status"); the other 72 works show as "Coming soon" or "Not on view" |
+| 03 | Content today | 93 playable works, each with one level and one close-up round (see "Content status"); the other 7 works show as "Coming soon" or "Not on view" |
 | 04 | How it grows | In research batches, one work at a time: reviewed research, a rights-checked photo, a level and a close-up round (see "Content pipeline") |
 | 05 | Limits | No AI calls at runtime, no database, no audio, no sign-up; progress lives in the browser |
-| 06 | Done when | The acceptance lists under "Done and scope" are ticked |
+| 06 | What's next | Five museums on a world map: the Louvre, the Uffizi, the National Gallery of Art, MoMA and the Palace Museum, 100 works each, the same product everywhere except the progress bar's food. A plan waiting for the product owner's "go" (see "05 · Five museums") |
+| 07 | Done when | The acceptance lists under "Done and scope" are ticked |
 
 ---
 
@@ -64,6 +65,7 @@ People with no interest in art history, who won't do homework before a trip; sch
 |---|---|---|
 | 0.5 | 5 Louvre masterpieces, 1 level each, 25 questions, on one route; the Close-Up Challenge after all five; restrained motion | Built and live. It lives on as the "Start here" trail |
 | 0.6 | The Louvre as a book: cover, contents, 15 chapters and an appendix (100 works), a schematic map, close-up rounds per work, and new levels added in batches | Live since 14 Oct 2026; content (build step 8) in progress, 28 of 100 works playable |
+| 0.7 | Five museums on a world map, 100 works each (see "05 · Five museums") | Planned, waiting for the product owner's "go" |
 | 1.0 | Audio, login and progress across devices, Vercel and Supabase | Not started (see "Next") |
 
 ### The "Start here" trail: the five 0.5 levels
@@ -79,6 +81,8 @@ The trail is the five 0.5 levels in a fixed route order, with the Close-Up Chall
 | 5 | The Raft of the Medusa | Théodore Géricault | A real political scandal, the moment the painter chose, two pyramids, heroic bodies from Michelangelo, the darkening, and how readings still divide | You're Géricault. Which moment do you paint? |
 
 ### Content status (19 Oct 2026)
+
+Update, 22 Dec 2026: 93 of the 100 works have a level and a close-up round (`content/modules.json`); the table below is the 19 Oct snapshot.
 
 28 works have a level and a close-up round. `content/modules.json` is the live list (a work with a `levelId` is playable), and `npm run check-content` prints the counts and every level's timing. Twenty-six levels have 5 or 6 questions and two (La Belle Ferronnière, Pastoral Concert) have 4; built levels are not re-cut for their question count ("Rules for one level").
 
@@ -742,7 +746,7 @@ One principle covers most boundaries: content is written in advance and checked 
 | Real-time AI-generated content or audio | Every use calls an API, which is costly, and the content can't be checked in advance |
 | Talking with the artist (AI playing Leonardo) | Uses lots of tokens and easily invents things that never happened; to be tested separately later. Scripted artist voices, written and source-checked in advance, are fine (see "Narrators and voices") |
 | 3D walk-throughs, turn-by-turn routes, live open-room data | The product is for before the trip. A schematic map for finding modules and a schematic 2D gallery walk for meeting the works room by room are in scope (see "The map" and "Gallery walk"); on-site guiding is not |
-| Museums other than the Louvre | Coming, but the Louvre is done thoroughly first |
+| Museums other than the Louvre, before the plan in "05 · Five museums" gets its go | The Louvre was done thoroughly first; four more museums are planned, not built |
 | An in-depth academic edition | Target users are beginners, not scholars. Professional depth in plain language is in scope (see "Depth standard"); footnotes, jargon and exhaustive coverage are not |
 | App, payments, comments and community | Not needed now |
 
@@ -760,7 +764,7 @@ One principle covers most boundaries: content is written in advance and checked 
 
 | | Now (0.6) | 1.0 | Later |
 |---|---|---|---|
-| Museums | The Louvre | The Louvre | Add as needed, e.g. the Uffizi, the Musée d'Orsay |
+| Museums | The Louvre | The Louvre | Five museums on a world map (see "05 · Five museums") |
 | Artworks | 100 in the book, 28 playable, growing | The trail's 5, each deeper; the book keeps growing | More museums |
 | Levels | 1 per playable work | 5 per trail artwork, 25 in all | — |
 | Entry point | Cover, contents, map, chapters, the "Start here" trail | The same, with the trail in sections by artwork, 5 levels each | Choose a museum, set a departure date, countdown route |
@@ -785,7 +789,7 @@ Five levels are five angles on the same work. Mona Lisa as an example (sample on
 
 ### Open questions: the default in brackets is what ships until the product owner decides
 
-- What is the official name? (For now: Louvre Before You Go; an umbrella name when other museums are added)
+- What is the official name? (For now: Louvre Before You Go; with five museums, "Museum Before You Go" as the umbrella, see "05 · Five museums")
 - How far does the 1.0 "five levels per work" plan reach beyond the five trail works? (Default: the trail works only, as written)
 - Mona Lisa's date: the level label says "c. 1503–1519", the catalogue keeps the record's "1503–1519". (Default: both as they are)
 - "BCE" still appears inside some Venus de Milo and Winged Victory story and option text, while labels use BC. (Default: unchanged until decided)
@@ -799,12 +803,114 @@ Five levels are five angles on the same work. Mona Lisa as an example (sample on
 
 ---
 
+## 05 · FIVE MUSEUMS — the plan beyond the Louvre (0.7, waiting for "go")
+
+Added 22 Dec 2026 from the product owner's brief of the same day. **This section is a plan, not built.** Nothing here is coded until the product owner reads it and says "go" (project rule 2); the decisions he has not made yet are listed at the end with the default that ships until he does.
+
+### What the product owner asked for
+
+- A **simple world map** with five museums marked where they are: the **Louvre** (Paris), the **Uffizi** (Florence), the **National Gallery of Art** (Washington, DC; "NGA" read as the Washington museum because the brief pairs the US with the hot dog), **MoMA** (New York) and the **Palace Museum** (Beijing).
+- For each museum, **its 100 most outstanding works**, split into **topics that follow the museum's own official site** (its areas, themes, rooms and galleries), with a level and a close-up round per work, researched and written to exactly the same rules as the Louvre.
+- **Everything else identical** across museums: the book (cover, contents, topics, map), the gallery walk, the painted artist heads, TT and Lulu, Lesly, the visit countdown, the art style.
+- **The one difference: the progress bar is a food from the museum's country.** France a baguette, Italy a long strand of pasta, the US a hot dog, China a tanghulu (candied hawthorn skewer).
+
+### The museums at a glance
+
+What each museum's own site and terms mean for building it (checked 22 Dec 2026):
+
+| | Museum | Bar | How its works are placed | Photos for levels and close-ups | What it means for 100 works |
+|---|---|---|---|---|---|
+| 1 | Louvre, Paris | Baguette | Wing, floor, room (collections.louvre.fr records) | Public domain or CC0 from Wikimedia Commons; the Louvre's own record photo as the approved last resort | Built: 93 of 100 works playable |
+| 2 | Uffizi, Florence | Long pasta | Floor and room ("sala"), from uffizi.it work pages; the museum is in the middle of a rehang (the Botticelli rooms reopened in 2026), so every room is rechecked before its level ships | Paintings: faithful photos of public-domain paintings are on Commons. Italian law (Codice dei beni culturali, art. 106–108, and Ministerial Decree 108/2024) requires authorisation and fees for commercial reproduction but leaves non-profit use for the knowledge of cultural heritage free; this product is free, with no ads or payments. Sculpture photos need a CC0 or public-domain photographer's licence | 100 reachable. Before launch, write to the Uffizi rights office to confirm the non-profit use (needs the product owner's go: it is a message outside the project) |
+| 3 | National Gallery of Art, Washington | Hot dog | Building, floor, gallery and even wall: the NGA's CC0 open data on GitHub gives every object a location ("West Main Floor Gallery 6", wall "CENTER" for *Ginevra de' Benci*) | The NGA's own open-access images are **CC0, for any use**, over 50,000 of them, high resolution, so close-up crops come straight from the museum | 100 reachable with the cleanest rights and data of the five. Only 20th-century works still in copyright (East Building) are out |
+| 4 | MoMA, New York | Hot dog | Floor and gallery (collection galleries on floors 5, 4 and 2 by period); MoMA rotates its galleries, so "on view" changes often | MoMA releases its collection data as CC0 but **not its images**: image licensing goes through Scala / Art Resource, plus the artists' rights societies for works in copyright. Public-domain photos exist only for works out of copyright (in the US, roughly works published before 1931, and artists who died long enough ago) | **100 is not reachable under the current image rule.** Most of MoMA's best-known works are in copyright. Needs a product owner decision before any work (see "Open decisions") |
+| 5 | Palace Museum, Beijing | Tanghulu | Hall and gallery (permanent galleries in named halls, plus the palace's own buildings, which are works in their own right); paintings and calligraphy are shown only in short rotations, so most of the top paintings will usually read "Not on view" | The museum's own site and digital collection forbid download and reuse without written consent; non-commercial and educational use can be requested by email. Faithful photos of old paintings and calligraphy (public domain) are on Commons; photos of objects (ceramics, bronzes, jade) and buildings need a CC0 or public-domain photographer's licence, which many Commons photos don't have | 100 reachable only with a mix: Commons for paintings and buildings, and either CC0 object photos or written permission from the museum. Ask the museum (needs the product owner's go) |
+
+Sources for the table: nga.gov open-access policy and the NationalGalleryOfArt/opendata repository (`data/objects.csv`, `data/locations.csv`, read 22 Dec 2026); uffizi.it "Rights & Reproductions"; MoMA's press FAQ and API pages; digicol.dpm.org.cn copyright statement and dpm.org.cn terms of use. Each is checked again, and quoted in the catalogue notes, at that museum's catalogue step.
+
+### What stays the same in every museum
+
+All of "02 · How a level plays", "Close-up rounds", "CONTENT", "CONTENT PIPELINE" and "03 · DESIGN" apply to every museum word for word. In short:
+
+- **Same book.** Each museum gets a cover (with our own small drawing of its building), a contents page, its topics, an appendix if needed, a schematic map of its building, a sticker book and a "Start here" trail of five levels with its Close-Up Challenge.
+- **Same gallery walk.** One painted corridor per topic, the works hung room by room, the same honest line about the schematic hang, TT and Lulu walking along. Where a museum's data gives the wall (the NGA does), works can hang on their real wall; the line then says so.
+- **Same characters.** The painted gouache artist heads (reused when the artist already has one: Leonardo, Titian, Caravaggio, Veronese and the rest), Lesly for unknown makers, contested attributions and makers with no documented likeness, TT on the countdown, Lulu on the progress bar and the cleared page. Lesly's one-time welcome names the museum: "…your guide through the Uffizi's world of art!".
+- **Same rules.** Two independent sources for every fact; all of one museum's own outlets count as one source group; "TBD" for what can't be sourced; contested points taught as "scholars disagree"; imagined voices tagged and sourced; no runtime AI; no database; progress in the browser.
+- **Same art style.** Everything new (the world map, each museum's building drawing and map, the four foods) is drawn in the approved gouache style of `design/STYLE_GUIDE.md`, by the same generator as the heads and cats, and shown to the product owner as a mockup before it is built in.
+- **English everywhere.** The Palace Museum's works get English titles as their labels; the original Chinese title sits beside them on the label sheet with `lang="zh"`, as French titles do today. The Chinese names of TT and Lulu wait for a future Chinese version.
+
+### The only difference: the progress bar
+
+Each museum uses its country's food, drawn in the baguette v1 style, with Lulu eating it from the left; everything else about the bar (pinned to the bottom, one equal share per answered question, the accessible "n of N questions answered" label, the bite on right and wrong alike) stays as in "Visit countdown and baguette progress".
+
+| Country | Museums | Food | How Lulu eats it |
+|---|---|---|---|
+| France | Louvre | Baguette | As today |
+| Italy | Uffizi | One long strand of pasta (spaghetti) | Slurps it in from the left end |
+| USA | NGA, MoMA | Hot dog, a long one in its bun | Bites along it from the left end |
+| China | Palace Museum | Tanghulu, a skewer of candied hawthorns | Eats the end piece; the skewer holds as many hawthorns as the level has questions, so each answer is one whole hawthorn |
+
+### How the product changes to hold five museums
+
+- **New home: the world map.** `/` becomes a simple flat world map in the gouache style with five pins: Paris, Florence, Washington, New York and Beijing (Washington and New York sit close together, so their labels fan out with short leader lines). Each pin is a real button with the museum's name, city and an honest count ("93 of 100 works ready"); a museum with no levels yet reads "Coming soon" and opens its cover anyway. Like the Louvre map, it has a list version underneath and is never the only way in. It is labelled "Schematic, not to scale"; it shows countries only roughly and draws no borders that could be argued over.
+- **Each museum is its own book under its own path:** `/louvre/`, `/uffizi/`, `/nga/`, `/moma/`, `/palace-museum/`, each with the same pages as today's Louvre (`/<museum>/map/`, `/<museum>/contents/`, `/<museum>/chapter/<n>/`, `/<museum>/gallery/<n>/`, `/<museum>/start/`). Every Louvre link that exists today keeps working: the old paths become static redirect pages to the new ones.
+- **Data:** one registry, `content/museums.json` (id, name, city, country, map pin, food, the words the museum uses for its places, and the link pattern of its online records), and one catalogue per museum, `content/<museum>/modules.json`, in today's format. Level and challenge files stay as they are; new lesson ids start with the museum id (`nga-ginevra-de-benci-1`) so they never clash. Progress keeps the existing localStorage keys and adds no new ones, so every Louvre player keeps every tick.
+- **Places in each museum's own words:** the location fields generalise from the Louvre's wing, floor and room to what each museum uses (Uffizi: floor and room; NGA: building, floor, gallery; MoMA: floor and gallery; Palace Museum: hall and gallery). The label always says it the museum's way, and the link reads "View at the <museum> →".
+- **Visit countdown per museum:** TT's sign asks for that museum's day ("When's your Uffizi day?"); each museum keeps its own date.
+- **The content check** learns each museum's record links and place words, and keeps every existing rule.
+- **The product's name:** the umbrella becomes "Museum Before You Go" (the name this project already uses), and each museum's cover keeps its own title ("Louvre Before You Go", "Uffizi Before You Go"…). The repository and its address stay as they are, since renaming them would break every shared link.
+
+### The workflow, restated for every museum
+
+The same steps that built the Louvre, in order. Steps 1–3 happen once per museum; steps 4–12 once per work.
+
+1. **Read the museum's official site and pick its 100.** From the museum's own signals (its highlights and masterpiece pages, visitor trails, its own publications), as `catalogue/top-100.csv` was built for the Louvre: every row with the record link, the reason it matters and the source of that reason. A work enters only from a verified row.
+2. **Split the 100 into topics by the museum's own structure.** Topics follow the museum's areas, themes, rooms and galleries as its official site presents them, ordered by the museum's own room numbers, never a walking route. Each topic lists its works and its count; works that fit no topic go in an appendix. Short topics fill later, one checked candidate at a time. The museum's catalogue becomes `content/<museum>/modules.json`.
+3. **Check rights for the whole list first.** For each of the 100: is there a public-domain or CC0 photo good enough for a level and close-ups? Works with no usable photo are flagged before any research is spent on them.
+4. **Research in.** The product owner sends a research file per work, written to the research brief: bilingual memos, sources and a claims ledger.
+5. **Review.** Every claim checked against two independent sources that were actually opened (the museum's own record first); errors fixed, the unverifiable marked "TBD"; a change log (`REVIEW.md`) and a checked ledger per work.
+6. **Batch PDF.** The batch in one bilingual PDF with every edit highlighted, for the product owner.
+7. **Question plan.** `content-plans/<slug>/QUESTIONS.md`: as many questions as the sourced content holds (7 or 8 for a rich work, fewer when the sources hold less, never padded, never fewer than 3), within the 10-minute limit for level plus close-up round, every screen tied to its ledger claims. It does not wait for approval.
+8. **Narrator.** A known maker with a documented likeness gets a painted head (reused if it exists); otherwise Lesly.
+9. **Photos.** Fetched and rights-checked for the whole batch before building, with a credit file per work.
+10. **Build.** One pull request per work: level, close-up round and crops, photo, the work's `levelId`. It passes the content check, the type check and the build, and is played at 390 and 320 px; narrator lines, alt text and round titles never leak an answer, and the right answer's position varies.
+11. **Merge and verify.** The product owner merges; each level is played on the live site.
+12. **Recheck.** Room and display status are rechecked before each release; a work checked more than 90 days ago gets a warning.
+
+### Build order
+
+1. **Framework first, with the Louvre only** (one PR each, nothing visible changes for Louvre players except the new home): the museum registry and per-museum paths with redirects; the world map home; the food progress bar as a swappable part; the per-museum countdown. The world map and the three new foods are shown to the product owner as mockups before they are built in.
+2. **The next museum's catalogue:** its 100, its topics, its building drawing and map, its rights check, for the product owner to approve.
+3. **Its content in batches**, as for the Louvre, then its "Start here" five.
+4. Then the next museum, in the order below.
+
+### Recommended order: NGA next, then the Uffizi, the Palace Museum, MoMA last
+
+- **NGA next.** It is the cleanest test of "a museum is a set of content, not a change to the product": the museum itself gives CC0 high-resolution images (close-ups need no search on Commons), CC0 open data with every work's gallery and wall (the gallery walk can hang works on their real wall), and a large body of English scholarship. It also brings the hot dog, which MoMA reuses.
+- **Then the Uffizi.** It reuses the most from the Louvre (Leonardo, Titian, Caravaggio and Veronese already have heads, and the Italian Renaissance research is close to Chapters 08 and 09), but its rooms are being rehung now and its rights position needs a letter first; both are easier to settle while the NGA is being built.
+- **Then the Palace Museum,** after its image question is answered (permission from the museum, or enough CC0 object photos), and with research sources in Chinese that need their own source groups.
+- **MoMA last,** because most of its top works can't be shown under the current image rule; it waits for the product owner's decision below.
+
+### Open decisions: the default in brackets ships until the product owner decides
+
+- **Go on this plan.** (Nothing is built until he says go.)
+- **Which museum next.** (NGA.)
+- **MoMA's images:** (a) build only from MoMA works whose photos are public domain or CC0, so fewer than 100 works, (b) pay to license images through Art Resource and the rights societies, or (c) another museum instead. (Default: (a), decided when MoMA's turn comes.)
+- **Writing to the Uffizi and the Palace Museum** about non-profit educational use. (Ask the product owner before sending anything.)
+- **Name:** "Museum Before You Go" as the umbrella, each museum's cover keeping its own title. (As written.)
+- **NGA scope:** the West and East Buildings and the Sculpture Garden all count. (As written.)
+- **Uffizi scope:** the Uffizi Gallery building only, not the Pitti Palace or the Boboli Gardens, which belong to the same institution. (As written.)
+- **Palace Museum scope:** objects in its galleries and the palace's own buildings both count as works. (As written.)
+
+---
+
 ## Decision log
 
 The decisions behind this spec, newest first. The details live in the sections named.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Five museums planned on a world map (Louvre, Uffizi, National Gallery of Art in Washington, MoMA, Palace Museum), 100 works each, topics from each museum's own site, the same features and art everywhere, and a country food as the progress bar (baguette, long pasta, hot dog, tanghulu). Written as a plan; nothing built before the product owner's go. Product owner, "05 · Five museums" |
 | 2026-12-21 | The Louvre's own record photo may be used, credited and linked as its terms require, when no public-domain or CC0 photo of a work exists; first used for the Palissy basin. Product owner's choice on 21 Dec 2026 ("Image rights") |
 | 2026-12-15 | TT and Lulu in the gallery walk: they run to keep up as you move and play when you stop; the second approved exception to "one loop per screen" ("Gallery walk") |
 | 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
