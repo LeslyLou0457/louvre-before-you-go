@@ -39,6 +39,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-skater": "https://www.nga.gov/artworks/39729-skater-portrait-william-grant",
   "nga-la-mousme": "https://www.nga.gov/artworks/46626-la-mousme",
   "nga-lucretia": "https://www.nga.gov/artworks/83-lucretia",
+  "nga-breezing-up": "https://www.nga.gov/artworks/30228-breezing-fair-wind",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
