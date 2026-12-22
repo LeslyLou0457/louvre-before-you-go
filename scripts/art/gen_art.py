@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, two for the NGA)
+#    (three in October, eight more in heads v2, December 2026, five for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -178,6 +178,54 @@ for d in ["M58,92 q6,-6 12,0", "M58,104 q6,-6 12,0", "M130,92 q6,-6 12,0", "M130
 g += E(83, 118, 6, 4, "#EBA59A") + E(117, 118, 6, 4, "#EBA59A")
 g += nose(115, "#D5967C")
 NEW["copley"] = (g, eyes(104, c="#3A3A40"), mouth(128, "#C8483A"))
+
+# --- Gilbert Stuart: Self-Portrait, 1778, Redwood Library and Athenaeum, Newport (Commons
+# "Gilbert Stuart Selfportrait.jpg"). Broad dark hat pulled low, dark tousled hair over the ears,
+# pale face with a long straight nose, white stock, black coat.
+g = P(SH, "#1C1A1C") + P("M84,150 Q100,162 116,150 L112,140 Q100,150 88,140Z", "#F4F0E8") + P(NECK, "#F0CDB4")
+g += P(blob(70, 98, 11, 17, 301, .14, 8), "#2E2420") + P(blob(130, 100, 10, 15, 302, .14, 8), "#2E2420")
+g += P(FACE, "#F3D2BA")
+g += P("M70,92 C72,80 84,74 100,76 C114,74 128,80 130,92 C120,86 110,84 100,86 C90,84 80,86 70,92Z", "#2E2420")
+g += P(blob(82, 88, 8, 4, 303, .2, 7), "#2E2420")
+# the hat: wide brim tipped down over the brow, round crown
+g += P("M42,82 C54,70 80,66 100,66 C122,66 148,70 158,80 C150,86 130,84 100,82 C72,82 50,88 42,82Z", "#151315")
+g += P("M70,70 C68,44 86,28 104,28 C124,28 136,46 132,70 C120,64 84,64 70,70Z", "#1F1C1F")
+g += S("M52,80 C76,74 126,74 150,80", "#3A3538", 1.6, .6)
+g += E(84, 118, 6, 4, "#EDA79A") + E(116, 118, 6, 4, "#EDA79A")
+g += nose(116, "#D4977E")
+NEW["stuart"] = (g, eyes(104, c="#3A3430"), mouth(129, "#C8483A"))
+
+# --- Edgar Degas: Self-Portrait with White Collar, c. 1857, oil on paper on canvas, National
+# Gallery of Art 1995.47.7. Thick brown hair swept back, heavy-lidded eyes, short brown beard and
+# moustache, white collar, dark coat.
+g = P(SH, "#2A2622") + P("M82,150 Q100,164 118,150 L114,140 Q100,152 86,140Z", "#F2EEE4") + P(NECK, "#E8C2A4")
+g += P(blob(68, 92, 12, 18, 311, .14, 8), "#5A3E2A") + P(blob(132, 92, 12, 18, 312, .14, 8), "#5A3E2A")
+g += P(FACE, "#EBC4A4")
+g += P("M66,90 C64,66 82,52 100,52 C120,52 138,66 134,90 C126,76 114,70 100,72 C86,70 74,76 66,90Z", "#5A3E2A")
+g += P(blob(92, 60, 14, 7, 313, .2, 8), "#6E4E36")
+# beard along the jaw and chin, moustache
+g += P("M72,118 C74,132 86,146 100,148 C114,146 126,132 128,118 C122,128 112,136 100,137 C88,136 78,128 72,118Z", "#5E4230")
+g += P("M88,124 C94,120 106,120 112,124 C106,123 94,123 88,124Z", "#5E4230")
+g += P("M80,100 C84,98 90,98 93,100", "none") + S("M80,99 C84,97 90,97 94,99", "#6A4A36", 2, .7) + S("M106,99 C110,97 116,97 120,99", "#6A4A36", 2, .7)
+g += nose(114, "#C98C70")
+NEW["degas"] = (g, eyes(104, s=2.4, c="#2E2620"), mouth(129, "#B8483C"))
+
+# --- Frederic Edwin Church: cabinet photograph by Napoleon Sarony, New York (Commons
+# "Frederic Edwin Church by Napoleon Sarony.jpg"). High forehead, hair receding and brushed back,
+# big bushy side-whiskers joined to a drooping moustache, clean chin; bow tie, dark coat.
+# The photo is black and white: hair drawn mid-brown (colour not documented in the source).
+g = P(SH, "#3A3430") + P("M86,148 Q100,158 114,148 L112,140 Q100,148 88,140Z", "#F4F0E8")
+g += P("M90,150 L100,156 L110,150 L110,160 L100,154 L90,160Z", "#1E1C1E") + P(NECK, "#F0CBB0")
+g += P(FACE, "#F1CDB2")
+g += P(blob(70, 86, 6, 9, 321, .14, 8), "#7A5A40") + P(blob(130, 86, 6, 9, 322, .14, 8), "#7A5A40")
+g += P("M76,74 C82,64 92,60 100,60 C108,60 118,64 124,74 C116,70 108,68 100,68 C92,68 84,70 76,74Z", "#7A5A40", ".85")
+# side-whiskers from the temples down the cheeks, joined to a drooping moustache
+g += P("M70,92 C62,106 62,124 70,132 C76,136 84,134 88,128 C82,124 78,116 77,106 C76,100 74,96 70,92Z", "#7A5A40")
+g += P("M130,92 C138,106 138,124 130,132 C124,136 116,134 112,128 C118,124 122,116 123,106 C124,100 126,96 130,92Z", "#7A5A40")
+g += P("M84,128 C90,120 97,121 100,123 C103,121 110,120 116,128 C112,132 106,128 100,127 C94,128 88,132 84,128Z", "#7A5A40")
+g += E(84, 114, 5, 3.6, "#EBA295") + E(116, 114, 5, 3.6, "#EBA295")
+g += nose(114, "#D2927A")
+NEW["church"] = (g, eyes(102, c="#3A3A40"), mouth(132, "#C8483A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

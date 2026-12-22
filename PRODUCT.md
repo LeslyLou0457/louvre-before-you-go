@@ -928,6 +928,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Heads for three more NGA artists, Gilbert Stuart (self-portrait, 1778, Redwood Library), Edgar Degas (Self-Portrait with White Collar, c. 1857, NGA) and Frederic Edwin Church (cabinet photograph by Napoleon Sarony; his hair colour is not documented), shown to the product owner, who said "continue"; their levels switch from Lesly to the artists ("Character layer") |
 | 2026-12-22 | The NGA catalogue lists Degas's *Little Dancer Aged Fourteen* as the original wax (1999.80.28) instead of the plaster cast made from it about 1920 (1985.64.62): the original is the work the museum's own story is about, and both stand in the same gallery. Coordinator's call, for the product owner to confirm ("Content pipeline") |
 | 2026-12-22 | Local flavour for every museum, in pictures and words: at the NGA the helper cats wear baseball caps and TT, Lulu and Lesly talk American English (registry `cats`, per-museum line pools). Product owner, 22 Dec 2026 ("05 · Five museums") |
 | 2026-12-22 | The NGA opens on the world map (status `live`) with its first 5 levels, and its narrators say "Hello!" instead of "Bonjour!": a `greeting` per museum in the registry. Product owner's choice on 22 Dec 2026 ("05 · Five museums") |
