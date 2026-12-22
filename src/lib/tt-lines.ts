@@ -5,7 +5,9 @@
 
 export type CountdownState = "none" | "days" | "today" | "passed";
 
-export const TT_LINES: Record<CountdownState, readonly string[]> = {
+type Lines = Record<CountdownState, readonly string[]>;
+
+export const TT_LINES: Lines = {
   none: ["Pick a day and I'll count down with you!", "My paws are ready to hold the sign. Just tell me when!"],
   days: [
     "One level a day, and you'll walk in among old friends.",
@@ -18,8 +20,24 @@ export const TT_LINES: Record<CountdownState, readonly string[]> = {
   passed: ["Welcome back! I hope it was wonderful.", "I missed you! Where shall we count down to next?"],
 };
 
+/** TT at the NGA, in American English (PRODUCT.md "05 · Five museums", local flavour). */
+export const TT_LINES_USA: Lines = {
+  none: ["Pick a day and I'll count down with you!", "Tell me the day and I'll hold the sign. Deal?"],
+  days: [
+    "One level a day, and you'll walk in among old friends.",
+    "Every story you learn brings the {museum} a little closer.",
+    "Counting on my paws. You're doing awesome!",
+    "A small story today, a big trip to D.C. soon.",
+    "Come back tomorrow and I'll flip the sign for you.",
+  ],
+  today: ["Today's the day! Go say hi to your new old friends.", "Have an awesome day. I'll be right here!"],
+  passed: ["Welcome back! I hope it was awesome.", "Missed you! Where to next?"],
+};
+
+const BY_MUSEUM: Record<string, Lines> = { nga: TT_LINES_USA };
+
 /** `callName` fills "{museum}": "Louvre", "National Gallery". */
-export function ttLine(state: CountdownState, days = 0, callName = "Louvre"): string {
-  const pool = TT_LINES[state];
+export function ttLine(state: CountdownState, days = 0, callName = "Louvre", museum = "louvre"): string {
+  const pool = (BY_MUSEUM[museum] ?? TT_LINES)[state];
   return pool[Math.abs(days) % pool.length].replace("{museum}", callName);
 }

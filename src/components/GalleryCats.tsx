@@ -14,6 +14,7 @@
 
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { luluSideSvg, ttSideSvg } from "@/doodles/gallery-cats";
+import { useMuseum } from "@/lib/museum-context";
 
 type Cat = {
   el: HTMLDivElement | null;
@@ -40,7 +41,8 @@ export default function GalleryCats({
   const lulu = useRef<Cat>({ el: null, x: 0, width: LULU_W, maxV: 7, dir: 1, running: false });
   const tt = useRef<Cat>({ el: null, x: 0, width: TT_W, maxV: 8.5, dir: 1, running: false });
   const layer = useRef<HTMLDivElement>(null);
-  const svgs = useMemo(() => ({ lulu: luluSideSvg("gcl"), tt: ttSideSvg("gct") }), []);
+  const { cats } = useMuseum();
+  const svgs = useMemo(() => ({ lulu: luluSideSvg("gcl", cats), tt: ttSideSvg("gct", cats) }), [cats]);
 
   useEffect(() => {
     const sc = scroller.current;

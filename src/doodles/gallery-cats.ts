@@ -12,7 +12,7 @@
 //
 // viewBox 0 0 180 120, facing right, paws on y = 112.
 
-import { INK, PINK, beret, blob, eyes, filters, mouthW, muzzle, nose, stripe, whiskers } from "./cats3";
+import { INK, PINK, LULU_CAP, TT_CAP, beret, blob, cap, type CatLook, eyes, filters, mouthW, muzzle, nose, stripe, whiskers } from "./cats3";
 
 type Side = {
   fur: string;
@@ -84,12 +84,12 @@ ${leg(u, "gc-leg-bn", 54, 82, 50, c.fur, c.legW)}${leg(u, "gc-leg-fn", 106, 82, 
 </svg>`;
 }
 
-/** Lulu side-on, in her red beret. */
-export function luluSideSvg(u: string): string {
-  return side(u, LULU, beret(141, 26, 0.6, u));
+/** Lulu side-on, in her red beret (a red cap at the NGA). */
+export function luluSideSvg(u: string, look: CatLook = "paris"): string {
+  return side(u, LULU, look === "usa" ? cap(139, 30, 0.62, u, { ...LULU_CAP, side: true, rot: -4 }) : beret(141, 26, 0.6, u));
 }
 
-/** TT side-on, in his necktie. */
-export function ttSideSvg(u: string): string {
-  return side(u, TT, `<g filter="url(#p${u})" transform="translate(${137 - 100 * 0.42} ${70 - 110 * 0.42}) scale(.42)">${TIE}</g>`);
+/** TT side-on, in his necktie (and his navy cap at the NGA). */
+export function ttSideSvg(u: string, look: CatLook = "paris"): string {
+  return side(u, TT, `<g filter="url(#p${u})" transform="translate(${137 - 100 * 0.42} ${70 - 110 * 0.42}) scale(.42)">${TIE}</g>` + (look === "usa" ? cap(137, 30, 0.6, u, TT_CAP) : ""));
 }

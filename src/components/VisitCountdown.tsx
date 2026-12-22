@@ -21,7 +21,7 @@ export default function VisitCountdown() {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState(false);
   const inputId = useId();
-  const { id: museum, callName } = useMuseum();
+  const { id: museum, callName, cats } = useMuseum();
 
   useEffect(() => {
     setState({ visit: getVisit(museum), editing: false });
@@ -62,11 +62,11 @@ export default function VisitCountdown() {
       <div
         aria-hidden="true"
         className="w-full max-w-[360px]"
-        dangerouslySetInnerHTML={{ __html: ttYarnSvg(big, small, "") }}
+        dangerouslySetInnerHTML={{ __html: ttYarnSvg(big, small, "", cats) }}
       />
       <p className="mt-1 max-w-[300px] text-center font-hand text-xl leading-snug">
         <span className="sr-only">TT says: </span>
-        {ttLine(days === null ? "none" : passed ? "passed" : days === 0 ? "today" : "days", days ?? 0, callName)}
+        {ttLine(days === null ? "none" : passed ? "passed" : days === 0 ? "today" : "days", days ?? 0, callName, museum)}
       </p>
 
       <div className="mt-2 w-full text-center">

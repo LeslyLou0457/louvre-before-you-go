@@ -2,7 +2,11 @@
 // progress"). Warm thanks only: no art facts, nothing about the work, so a
 // line can never leak an answer or need a source. One line per level, picked
 // from this small pool by the level id, so the same level always says the
-// same thing and neighbouring levels usually differ.
+// same thing and neighbouring levels usually differ. Each food has its own
+// pool, in the museum country's own way of talking (PRODUCT.md "05 · Five
+// museums", local flavour); a food with no pool yet uses the baguette's.
+
+import type { Bar } from "./museums";
 
 export const FULL_CAT_LINES = [
   "Thank you for learning something new today. That filled me right up!",
@@ -13,8 +17,21 @@ export const FULL_CAT_LINES = [
   "Full belly, happy cat. Thanks for sharing the learning with me.",
 ] as const;
 
-export function fullCatLine(levelId: string): string {
+/** The NGA's hot dog, said the American way. */
+export const HOT_DOG_CAT_LINES = [
+  "Thanks for learning something new today. That hit the spot!",
+  "Every answer was one more bite. I'm stuffed, and you're a little wiser.",
+  "That was the whole hot dog, bun and all! Come back tomorrow and I'll be hungry again.",
+  "Crumbs everywhere and a new story in your pocket. Not bad for a day's work!",
+  "You learned, I munched. Talk about a great deal.",
+  "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
+] as const;
+
+const POOLS: Partial<Record<Bar, readonly string[]>> = { baguette: FULL_CAT_LINES, "hot-dog": HOT_DOG_CAT_LINES };
+
+export function fullCatLine(levelId: string, food: Bar = "baguette"): string {
+  const pool = POOLS[food] ?? FULL_CAT_LINES;
   let h = 0;
   for (const ch of levelId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return FULL_CAT_LINES[h % FULL_CAT_LINES.length];
+  return pool[h % pool.length];
 }

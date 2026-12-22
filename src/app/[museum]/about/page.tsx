@@ -51,7 +51,7 @@ export default async function AboutPage({ params }: MuseumParams) {
         </p>
         <p>
           Artwork images are photographs of the real works, never redrawn or filtered. The artist heads, the cats and
-          the baguette are our own hand-coded drawings, each head based on a well-known portrait of that person.
+          the {reg.bar === "hot-dog" ? "hot dog" : reg.bar} are our own hand-coded drawings, each head based on a well-known portrait of that person.
         </p>
       </div>
 

@@ -3,13 +3,13 @@
 // silhouette, crayon stripes, paper grain; no AI images). The baguette keeps
 // the approved baguette v1 art, whose shapes live in ./art-data.ts.
 //
-// - LuluBite: Lulu, the silver tabby in her red beret, biting the baguette bar.
+// - LuluBite: Lulu, the silver tabby in her red beret (a red cap at the NGA), biting the food bar.
 // - LuluFull: Lulu sitting, belly round and full, for the cleared pages.
 // - Baguette: the loaf the progress bar is made of (baguette v1 crust).
 
 import type { CSSProperties } from "react";
 import { BAGUETTE } from "./art-data";
-import { luluBiteSvg, luluFullSvg } from "./cats3";
+import { luluBiteSvg, luluFullSvg, type CatLook } from "./cats3";
 
 type DoodleProps = { className?: string; style?: CSSProperties; title?: string };
 
@@ -21,13 +21,13 @@ function Drawn({ svg, className, style, title }: DoodleProps & { svg: string }) 
 }
 
 /** Lulu's head, mouth open on the end of the baguette. */
-export function LuluBite(p: DoodleProps) {
-  return <Drawn svg={luluBiteSvg("lulubite")} {...p} />;
+export function LuluBite({ look = "paris", ...p }: DoodleProps & { look?: CatLook }) {
+  return <Drawn svg={luluBiteSvg(`lulubite${look}`, "", look)} {...p} />;
 }
 
 /** Lulu sitting, belly round and full, eyes shut happily. */
-export function LuluFull(p: DoodleProps) {
-  return <Drawn svg={luluFullSvg("lulufull")} {...p} />;
+export function LuluFull({ look = "paris", ...p }: DoodleProps & { look?: CatLook }) {
+  return <Drawn svg={luluFullSvg(`lulufull${look}`, "", look)} {...p} />;
 }
 
 /**

@@ -27,8 +27,10 @@ import { useMuseum, useMuseumBase } from "@/lib/museum-context";
  * Lesly's one-time introduction. The costume is our own drawing of our
  * character, not a claim about any artwork.
  */
-const leslyIntro = (callName: string) =>
-  `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
+const leslyIntro = (callName: string, museum: string) =>
+  museum === "nga"
+    ? `Hi there, friend! I'm Lesly, a student at UVA in Virginia, and today I'll be your guide through the ${callName}'s world of art!`
+    : `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
 
 type Props = {
   lesson: Lesson;
@@ -43,7 +45,7 @@ type Props = {
 
 export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable, museumUrl, questionCount, food = "baguette" }: Props) {
   const base = useMuseumBase();
-  const { callName } = useMuseum();
+  const { callName, id: museumId } = useMuseum();
   const router = useRouter();
   const [nodeId, setNodeId] = useState(lesson.start);
   const [answered, setAnswered] = useState(0);
@@ -124,7 +126,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
     setIntroAt(nodeId);
     markLeslyMet();
   }, [ready, guideOnStage, introAt, nodeId]);
-  const intro = introAt === nodeId && stageSpeaker ? leslyIntro(callName) : undefined;
+  const intro = introAt === nodeId && stageSpeaker ? leslyIntro(callName, museumId) : undefined;
 
   return (
     <main className="flex min-h-dvh flex-col pb-6">
