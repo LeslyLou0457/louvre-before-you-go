@@ -168,10 +168,12 @@ export type Level = {
  * files"): one file per artwork in content/challenge/.
  */
 export type ZoomImage = {
-  /** Commons file name of the high-resolution reference image. */
+  /** File name of the high-resolution reference image (Commons file name, or the museum's image id). */
   file: string;
-  /** Its Commons file page. */
-  commons: string;
+  /** Its Wikimedia Commons file page, for a Commons image. */
+  commons?: string;
+  /** For a museum's own open-access image (the NGA's, CC0): the work's page on the museum's site. */
+  source?: string;
   width: number;
   height: number;
   licence: string;
