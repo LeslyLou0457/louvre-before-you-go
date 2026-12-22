@@ -103,8 +103,8 @@ export default async function AboutPage({ params }: MuseumParams) {
               {round && (
                 <p className="text-sm">
                   Close-ups: {round.zoomImage.credit} ·{" "}
-                  <a href={round.zoomImage.commons} className="text-ultramarine underline" target="_blank" rel="noopener noreferrer">
-                    full-resolution file on Wikimedia Commons
+                  <a href={round.zoomImage.commons ?? round.zoomImage.source} className="text-ultramarine underline" target="_blank" rel="noopener noreferrer">
+                    {round.zoomImage.commons ? "full-resolution file on Wikimedia Commons" : `full-resolution image from the ${reg.callName} (open access)`}
                   </a>
                 </p>
               )}
