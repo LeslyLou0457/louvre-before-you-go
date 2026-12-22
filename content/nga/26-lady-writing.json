@@ -1,0 +1,249 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lady-writing",
+    "title": "A Lady Writing",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1665",
+    "image": "/images/nga-lady-writing.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "45 × 39.9 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46437-lady-writing"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lady-writing-1",
+      "order": 1,
+      "title": "She looks up",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Vermeer's lady pauses over her letter and looks straight at us, in a yellow jacket trimmed with ermine. Her open gaze makes some think this is a portrait. The picture on the wall behind her is so dark that one writer saw a map, and the Gallery now sees a cello.",
+      "sources": [
+        "https://www.nga.gov/artworks/46437-lady-writing",
+        "https://archive.org/details/janvermeerofdelf00hale"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman writes at a table. She stops, quill in hand, and turns to look at us.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Oh! We interrupted her. She looks right at us."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What trims her yellow jacket?",
+          "choices": [
+            {
+              "label": "Gold lace",
+              "next": "b1a"
+            },
+            {
+              "label": "Blue velvet",
+              "next": "b1b"
+            },
+            {
+              "label": "Ermine fur, white with black spots",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look closer at the edges.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The jacket is a rich yellow.",
+            "truth": "It is ermine: white fur with black spots.",
+            "evidence": "National Gallery record; Hale (1913); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not velvet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue cloth covers the table.",
+            "truth": "White ermine with black spots edges the jacket.",
+            "evidence": "National Gallery record; Hale (1913); the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Hale called it a \"yellow morning jacket trimmed with ermine.\"",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is carved on the back of her chair?",
+          "choices": [
+            {
+              "label": "Lions' heads",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Angels' faces",
+              "next": "b2b"
+            },
+            {
+              "label": "Tulips",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Two gilded lions' heads top the chair, mouths open. Hale noticed them in 1913 too.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not angels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Carved faces were common on furniture.",
+            "truth": "The finials are gilded lions' heads.",
+            "evidence": "National Gallery record; Hale (1913); the photo."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not flowers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tulips are the famous Dutch flower.",
+            "truth": "Two gilded lions' heads.",
+            "evidence": "National Gallery record; Hale (1913); the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "On the table: a strand of pearls, a yellow ribbon, and a small box studded with pearls. She wears pearl earrings too.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What hangs on the dark wall behind her?",
+          "choices": [
+            {
+              "label": "A mirror",
+              "next": "b3a"
+            },
+            {
+              "label": "A dark picture: a map, or a cello?",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A window",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It's a picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mirrors often hang near writing tables.",
+            "truth": "A dark framed picture; readings differ: a map (Hale) or a still life with a cello (the Gallery).",
+            "evidence": "National Gallery record; Hale (1913)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Both readings exist. Hale saw a map in 1913. The Gallery now sees a painting with a cello. It is very dark, so look for yourself.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The light comes from the left.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer's rooms often show windows.",
+            "truth": "It's a framed dark picture, read as a map or a cello still life.",
+            "evidence": "National Gallery record; Hale (1913)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which American banker owned it in the early 1900s?",
+          "choices": [
+            {
+              "label": "Andrew Mellon",
+              "next": "b4a"
+            },
+            {
+              "label": "John D. Rockefeller",
+              "next": "b4b"
+            },
+            {
+              "label": "J. Pierpont Morgan",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Mellon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He founded the National Gallery.",
+            "truth": "J. Pierpont Morgan bought it in 1907.",
+            "evidence": "National Gallery record; Hale (1913)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Rockefeller.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the richest American of the day.",
+            "truth": "It belonged to J. Pierpont Morgan.",
+            "evidence": "National Gallery record; Hale (1913)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He bought it in 1907 and lent it to the Metropolitan Museum in New York. It came to Washington in 1962.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 50A, look at her hair: white bows hold it back, and the light catches her pearl earring.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Is she writing to someone? Vermeer never tells us."
+          }
+        }
+      }
+    }
+  ]
+}
