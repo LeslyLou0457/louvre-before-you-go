@@ -28,6 +28,11 @@ export function getBookMuseums(): Museum[] {
   return getMuseums().filter((m) => m.catalogue !== null);
 }
 
+/** Params for a page under /<museum>/ with no other dynamic segment. */
+export function bookParams(): { museum: string }[] {
+  return getBookMuseums().map((m) => ({ museum: m.id }));
+}
+
 /**
  * Where a museum's level files live: the Louvre's in content/ itself (as
  * before five museums), every other museum's in content/<id>/. Close-up
@@ -47,5 +52,5 @@ export function catalogueFile(id: string): string {
 /** What client components need to know about the museum (see museum-context.tsx). */
 export function museumInfo(id: string): MuseumInfo {
   const m = getMuseum(id);
-  return { id: m.id, name: m.id === "louvre" ? "The Louvre" : m.name, shortName: m.shortName, bookTitle: m.bookTitle, bar: m.bar };
+  return { id: m.id, name: m.id === "louvre" ? "The Louvre" : m.name, shortName: m.shortName, bookTitle: m.bookTitle, callName: m.callName, bar: m.bar };
 }

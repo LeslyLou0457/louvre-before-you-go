@@ -13,8 +13,8 @@ import { getRoundForLevel } from "./challenge";
 import { getLevels, narratorOf } from "./content";
 import type { Catalogue, CatalogueWork, DisplayStatus, Speaker, WingId } from "./types";
 import { floorLabel, isOffView } from "./book";
-import { validateCatalogue } from "./validate-modules";
-import { catalogueFile } from "./museum-registry";
+import { LOUVRE_RULES, validateCatalogue, type CatalogueRules } from "./validate-modules";
+import { catalogueFile, getMuseum } from "./museum-registry";
 
 
 /** What a work's row and label sheet need. Plain data, safe to pass to client components. */
@@ -31,7 +31,11 @@ export type BookWork = {
     wing: WingId;
     wingName: string;
     floor: number;
+    /** "Floor 1" at the Louvre, the museum's own name elsewhere ("Main Floor"). */
+    floorName: string;
     room: string | null;
+    /** "Room 711", "Gallery 6", or null when there is no number. */
+    roomLabel: string | null;
     roomName?: string;
     place?: string;
   } | null;
@@ -73,16 +77,20 @@ export type BookChapter = {
   status: "open" | "rooms-closed";
   closedNote?: string;
   checkedOn?: string;
-  /** "Denon · Floor 1", "Denon · Floors −1, 0, 1; Sully · Floor 0" (works on view only). */
+  /** "Denon · Floor 1", "Denon · Floors −1, 0, 1; Sully · Floor 0", "West Building · Main Floor" (works on view only). */
   wingsFloors: string;
   /** Wing ids with a work placed in them, for the contents filter. */
   wings: WingId[];
   /** Lowest to highest numbered room ("710–712", "501"), or "" when there is none. */
   roomRange: string;
+  /** roomRange with the museum's word: "Rooms 710–712", "Gallery 6", or "". */
+  roomRangeLabel: string;
   works: BookWork[];
 };
 
 export type Book = {
+  /** What the museum calls a room ("Room"/"Rooms", "Gallery"/"Galleries"). */
+  roomWord: { one: string; many: string };
   wings: { id: WingId; name: string }[];
   chapters: BookChapter[];
 };
@@ -97,12 +105,19 @@ export function getBook(museum = "louvre"): Book {
   const levels = getLevels(museum);
   const file = catalogueFile(museum);
   const data = JSON.parse(fs.readFileSync(file, "utf8")) as Catalogue;
-  const { errors } = validateCatalogue(data, path.relative(path.join(process.cwd(), "content"), file), new Map(levels.map((l) => [l.lesson.id, l.artwork.id])));
+  const reg = getMuseum(museum);
+  const rules: CatalogueRules =
+    museum === "louvre" ? LOUVRE_RULES : { moduleCount: null, appendixRequired: false, urlPrefix: reg.recordUrlPrefix ?? "https://" };
+  const { errors } = validateCatalogue(data, path.relative(path.join(process.cwd(), "content"), file), new Map(levels.map((l) => [l.lesson.id, l.artwork.id])), new Date(), rules);
   if (errors.length) {
     throw new Error(`Catalogue problems (run \`npm run check-content\`):\n${errors.join("\n")}`);
   }
 
   const wingName = new Map(data.wings.map((w) => [w.id, w.name]));
+  const roomWord = data.roomWord ?? { one: "Room", many: "Rooms" };
+  const floorName = (wing: string, floor: number): string =>
+    data.wings.find((w) => w.id === wing)?.floorNames?.[String(floor)] ?? `Floor ${floorLabel(floor)}`;
+  const floorNamed = data.wings.some((w) => w.floorNames);
 
   const toWork = (w: CatalogueWork): BookWork => {
     const level = w.levelId ? levels.find((l) => l.lesson.id === w.levelId) : undefined;
@@ -121,7 +136,9 @@ export function getBook(museum = "louvre"): Book {
             wing: w.location.wing,
             wingName: wingName.get(w.location.wing) ?? w.location.wing,
             floor: w.location.floor,
+            floorName: floorName(w.location.wing, w.location.floor),
             room: w.location.room,
+            roomLabel: w.location.room ? `${roomWord.one} ${w.location.room}` : null,
             ...(w.location.roomName ? { roomName: w.location.roomName } : {}),
             ...(w.location.place ? { place: w.location.place } : {}),
           }
@@ -161,6 +178,7 @@ export function getBook(museum = "louvre"): Book {
     appendix: boolean,
   ): BookChapter => {
     const works = m.works.map(toWork);
+    const range = roomRange(works);
     return {
       id: m.id,
       number: appendix ? "+" : m.id,
@@ -169,16 +187,18 @@ export function getBook(museum = "louvre"): Book {
       status: m.status ?? "open",
       ...(m.closedNote ? { closedNote: m.closedNote } : {}),
       ...(m.checkedOn ? { checkedOn: m.checkedOn } : {}),
-      wingsFloors: wingsFloors(works),
+      wingsFloors: wingsFloors(works, floorNamed),
       wings: [...new Set(works.flatMap((w) => (w.location ? [w.location.wing] : [])))],
-      roomRange: roomRange(works),
+      roomRange: range,
+      roomRangeLabel: range ? `${range.includes("–") ? roomWord.many : roomWord.one} ${range}` : "",
       works,
     };
   };
 
   const book: Book = {
+    roomWord,
     wings: data.wings.map((w) => ({ id: w.id, name: w.name })),
-    chapters: [...data.modules.map((m) => chapter(m, false)), chapter(data.appendix, true)],
+    chapters: [...data.modules.map((m) => chapter(m, false)), ...(data.appendix ? [chapter(data.appendix, true)] : [])],
   };
   cache.set(museum, book);
   return book;
@@ -197,25 +217,30 @@ export function nextInChapter(workId: string, museum = "louvre"): { chapterId: s
   return undefined;
 }
 
-/** Wings in order of first appearance in the chapter, each with its floors, low to high. */
-function wingsFloors(works: BookWork[]): string {
-  const byWing = new Map<string, Set<number>>();
+/**
+ * Wings in order of first appearance in the chapter, each with its floors, low
+ * to high: "Denon · Floors 0, 1", or with named floors "West Building · Ground Floor, Main Floor".
+ */
+function wingsFloors(works: BookWork[], named: boolean): string {
+  const byWing = new Map<string, Map<number, string>>();
   for (const w of works) {
     if (!w.location || isOffView(w)) continue;
-    const floors = byWing.get(w.location.wingName) ?? new Set<number>();
-    floors.add(w.location.floor);
+    const floors = byWing.get(w.location.wingName) ?? new Map<number, string>();
+    floors.set(w.location.floor, w.location.floorName);
     byWing.set(w.location.wingName, floors);
   }
   return [...byWing]
     .map(([name, floors]) => {
-      const list = [...floors].sort((a, b) => a - b).map(floorLabel);
+      const sorted = [...floors].sort((a, b) => a[0] - b[0]);
+      if (named) return `${name} · ${sorted.map(([, n]) => n).join(", ")}`;
+      const list = sorted.map(([f]) => floorLabel(f));
       return `${name} · ${list.length > 1 ? "Floors" : "Floor"} ${list.join(", ")}`;
     })
     .join("; ");
 }
 
 function roomRange(works: BookWork[]): string {
-  const rooms = works.flatMap((w) => (w.location?.room && /^\d+$/.test(w.location.room) ? [Number(w.location.room)] : []));
+  const rooms = works.flatMap((w) => (w.location?.room && /^\d+/.test(w.location.room) ? [parseInt(w.location.room, 10)] : []));
   if (!rooms.length) return "";
   const lo = Math.min(...rooms);
   const hi = Math.max(...rooms);

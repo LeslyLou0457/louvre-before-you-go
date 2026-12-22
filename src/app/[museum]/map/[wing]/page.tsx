@@ -12,9 +12,9 @@ import { getMuseum } from "@/lib/museum-registry";
 export const dynamicParams = false;
 
 // The map is the Louvre's for now; other museums get theirs with their own map data.
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  if (params.museum !== "louvre") return [];
-  return getMapData().wings.map((w) => ({ wing: w.id }));
+// Only the Louvre has a wing map so far ("05 · Five museums").
+export function generateStaticParams() {
+  return getMapData().wings.map((w) => ({ museum: "louvre", wing: w.id }));
 }
 
 type Params = { params: Promise<{ museum: string; wing: string }> };

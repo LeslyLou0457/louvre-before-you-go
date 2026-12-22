@@ -17,6 +17,8 @@ export type MuseumInfo = {
   shortName: string;
   /** Title on the cover and in page titles: "Louvre Before You Go". */
   bookTitle: string;
+  /** In running text, after "the": "Louvre", "National Gallery". */
+  callName: string;
   bar: Bar;
 };
 
@@ -25,6 +27,7 @@ export const LOUVRE_INFO: MuseumInfo = {
   name: "The Louvre",
   shortName: "Louvre",
   bookTitle: "Louvre Before You Go",
+  callName: "Louvre",
   bar: "baguette",
 };
 

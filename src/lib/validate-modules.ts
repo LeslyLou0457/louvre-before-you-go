@@ -21,6 +21,7 @@ export const OFF_VIEW: readonly DisplayStatus[] = ["room-closed", "not-on-displa
 /** Off-view states whose work has no location in the record. */
 const NO_LOCATION: readonly DisplayStatus[] = ["not-on-display", "on-loan", "appointment-only"];
 
+/** The Louvre's module count; other museums have as many topics as their site gives. */
 export const MODULE_COUNT = 15;
 /** A record checked longer ago than this gets a warning. */
 export const RECHECK_DAYS = 90;
@@ -32,6 +33,25 @@ const WORK_KEYS = new Set([
 const LOCATION_KEYS = new Set(["wing", "floor", "room", "roomName", "place"]);
 const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "checkedOn", "works"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** A room number: digits, optionally one capital letter ("711", "50A"). */
+const ROOM = /^(\d{1,4})([A-Z]?)$/;
+
+/** A room number as a sortable number: "50" → 50, "50A" → 50.01. */
+export function roomOrder(room: string): number {
+  const m = ROOM.exec(room);
+  return m ? Number(m[1]) + (m[2] ? (m[2].charCodeAt(0) - 64) / 100 : 0) : 0;
+}
+
+/** Per-museum rules: the Louvre's defaults unless given. */
+export type CatalogueRules = {
+  /** Exactly this many modules; null allows any number from 1. */
+  moduleCount: number | null;
+  /** Whether the "Beyond" appendix must be there. */
+  appendixRequired: boolean;
+  /** Every museumUrl starts with this. */
+  urlPrefix: string;
+};
+export const LOUVRE_RULES: CatalogueRules = { moduleCount: MODULE_COUNT, appendixRequired: true, urlPrefix: "https://collections.louvre.fr/" };
 
 export type CatalogueSummary = {
   modules: number;
@@ -84,6 +104,7 @@ export function validateCatalogue(
   file: string,
   levels: Map<string, string>,
   today: Date = new Date(),
+  rules: CatalogueRules = LOUVRE_RULES,
 ): CatalogueReport {
   const errors: string[] = [];
   const warnings: string[] = [];
@@ -114,19 +135,26 @@ export function validateCatalogue(
       err(`${at} (${w.id}): floors must be whole numbers from -1 to 2`);
     }
     if (new Set(floors).size !== floors.length) err(`${at} (${w.id}): a floor is listed twice`);
+    if (w.floorNames !== undefined) {
+      const names = w.floorNames && typeof w.floorNames === "object" ? w.floorNames : {};
+      for (const f of floors) if (!isText(names[String(f)])) err(`${at} (${w.id}): floorNames has no name for floor ${f}`);
+      for (const k of Object.keys(names)) if (!floors.includes(Number(k))) err(`${at} (${w.id}): floorNames names floor ${k}, which is not listed`);
+    }
     floorsOf.set(w.id, new Set(floors));
   }
 
   // Modules, in number order, then the appendix.
   const modules = Array.isArray(d.modules) ? d.modules : [];
   if (!Array.isArray(d.modules)) err("modules is missing");
-  if (modules.length !== MODULE_COUNT) err(`${modules.length} modules, expected ${MODULE_COUNT}`);
+  const count = rules.moduleCount ?? modules.length;
+  if (!modules.length || modules.length !== count) err(`${modules.length} modules, expected ${rules.moduleCount ?? "at least 1"}`);
+  if (d.roomWord !== undefined && !(isText(d.roomWord?.one) && isText(d.roomWord?.many))) err("roomWord needs one and many");
   const slugs = new Set<string>();
   const groups: { at: string; works: unknown }[] = [];
   modules.forEach((m: Partial<CatalogueModule>, i) => {
     const want = String(i + 1).padStart(2, "0");
     const at = `module ${isText(m?.id) ? m.id : `#${i + 1}`}`;
-    if (m?.id !== want) err(`modules[${i}]: id should be "${want}" (modules are numbered 01–${MODULE_COUNT}, in order)`);
+    if (m?.id !== want) err(`modules[${i}]: id should be "${want}" (modules are numbered 01–${String(count).padStart(2, "0")}, in order)`);
     for (const k of Object.keys(m ?? {})) if (!MODULE_KEYS.has(k)) err(`${at}: unknown field "${k}"`);
     if (!isText(m?.title)) err(`${at}: title is missing`);
     if (!isText(m?.slug) || !SLUG.test(m.slug)) err(`${at}: slug is missing or not URL-safe`);
@@ -143,7 +171,9 @@ export function validateCatalogue(
     groups.push({ at, works: m?.works });
   });
   const ap = d.appendix;
-  if (!ap || typeof ap !== "object") err("appendix is missing");
+  if (ap === undefined && !rules.appendixRequired) {
+    // No appendix: allowed outside the Louvre.
+  } else if (!ap || typeof ap !== "object") err("appendix is missing");
   else {
     if (ap.id !== "beyond") err('appendix: id should be "beyond"');
     if (!isText(ap.title)) err("appendix: title is missing");
@@ -195,8 +225,8 @@ export function validateCatalogue(
         if (days < -1) err(`${at}: checkedOn ${w.checkedOn} is in the future`);
         else if (days > RECHECK_DAYS) warn(`${at}: record checked ${days} days ago (${w.checkedOn}); recheck it`);
       }
-      if (w.museumUrl !== null && !(isText(w.museumUrl) && w.museumUrl.startsWith("https://collections.louvre.fr/"))) {
-        err(`${at}: museumUrl must be a collections.louvre.fr link or null`);
+      if (w.museumUrl !== null && !(isText(w.museumUrl) && w.museumUrl.startsWith(rules.urlPrefix))) {
+        err(`${at}: museumUrl must start with ${rules.urlPrefix}, or be null`);
       }
       if (w.note !== undefined && !isText(w.note)) err(`${at}: note is empty`);
 
@@ -214,15 +244,15 @@ export function validateCatalogue(
         if (loc.room === null) {
           if (!isText(loc.place)) err(`${at}: a location without a room number needs a place`);
           if (loc.roomName !== undefined) err(`${at}: roomName needs a room number; use place`);
-        } else if (typeof loc.room !== "string" || !/^\d{2,4}$/.test(loc.room)) {
-          err(`${at}: room must be a room number written as a string ("711"), or null with a place`);
+        } else if (typeof loc.room !== "string" || !ROOM.test(loc.room)) {
+          err(`${at}: room must be a room number written as a string ("711", "50A"), or null with a place`);
         }
         if (loc.roomName !== undefined && !isText(loc.roomName)) err(`${at}: roomName is empty`);
       }
 
       // Order: on view by room number, then on view without a number, then not on view.
       const group = orderGroup(w);
-      const room = group === 0 ? Number(w.location!.room) : 0;
+      const room = group === 0 ? roomOrder(w.location!.room!) : 0;
       if (prev && (group < prev.group || (group === 0 && prev.group === 0 && room < prev.room))) {
         const why = group < prev.group
           ? "not-on-view works come last, after works on view without a room number"

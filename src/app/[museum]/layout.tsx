@@ -5,11 +5,9 @@ import { getBookMuseums, museumInfo } from "@/lib/museum-registry";
 
 // One book per museum under /<id>/ (PRODUCT.md "05 · Five museums"): every
 // museum in content/museums.json with a catalogue gets the same pages.
+// Each page lists its own params, museum included (lib/museum-registry
+// bookParams), so a museum with no levels yet simply has no level pages.
 export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return getBookMuseums().map((m) => ({ museum: m.id }));
-}
 
 export default async function MuseumLayout({ children, params }: { children: ReactNode; params: Promise<{ museum: string }> }) {
   const { museum } = await params;
