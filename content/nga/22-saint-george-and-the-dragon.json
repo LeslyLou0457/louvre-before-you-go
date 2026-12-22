@@ -1,0 +1,249 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-saint-george-and-the-dragon",
+    "title": "Saint George and the Dragon",
+    "artist": "Raphael",
+    "year": "c. 1506",
+    "image": "/images/nga-saint-george-and-the-dragon.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "28.5 × 21.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/28-saint-george-and-dragon"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-saint-george-and-the-dragon-1",
+      "order": 1,
+      "title": "A knight of the Garter",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael painted this small Saint George for the court of Urbino. The word HONI on the saint's garter points to England's Order of the Garter; whether it was meant for King Henry VII or his envoy is debated.",
+      "sources": [
+        "https://www.nga.gov/artworks/28-saint-george-and-dragon",
+        "https://archive.org/details/gri_33125012902389"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A knight on a white horse drives his lance into a dragon. Behind them, the princess he is saving kneels in prayer.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Small enough to hold in two hands. Every strap and leaf, painted with a fine brush."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which word is written on the saint's garter?",
+          "choices": [
+            {
+              "label": "HONI",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "AMOR",
+              "next": "b1b"
+            },
+            {
+              "label": "VINCIT",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It begins \"Honi soit qui mal y pense\", the motto of England's Order of the Garter. Saint George is the order's patron saint.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Look at his left leg.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Love mottos were common on armour.",
+            "truth": "The blue band reads HONI, from the Garter motto.",
+            "evidence": "National Gallery record; Passavant (1872); the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a Latin victory word.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is winning the fight.",
+            "truth": "It reads HONI, the first word of the Garter motto.",
+            "evidence": "National Gallery record; Passavant (1872); the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Raphael sign his name?",
+          "choices": [
+            {
+              "label": "On the dragon's wing",
+              "next": "b2a"
+            },
+            {
+              "label": "On a rock in the corner",
+              "next": "b2b"
+            },
+            {
+              "label": "On the horse's breast strap",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not on the dragon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The wing is a broad, open space.",
+            "truth": "His name is on the strap across the horse's chest.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the horse.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters signed in a corner.",
+            "truth": "RAPHELLO is painted in gold on the horse's breast strap.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. RAPHELLO is painted in gold on the strap across the horse's chest.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1504 England's King Henry VII made the Duke of Urbino a Knight of the Garter. Raphael's panel belongs to that story.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was this panel painted for?",
+          "choices": [
+            {
+              "label": "The Pope in Rome",
+              "next": "b3a"
+            },
+            {
+              "label": "Scholars disagree: Henry VII or his envoy",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Raphael kept it for himself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Raphael later worked for popes.",
+            "truth": "It is tied to the Garter and England: for Henry VII, or his envoy.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. Older writers, like Passavant in 1872, say it was the duke's gift to King Henry VII. The National Gallery says it was made for the king's envoy, Gilbert Talbot.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was made for someone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Young painters kept small showpieces.",
+            "truth": "It was meant for England: the king, or his envoy Talbot.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which English king owned it in the 1600s?",
+          "choices": [
+            {
+              "label": "Charles I",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Henry VIII",
+              "next": "b4b"
+            },
+            {
+              "label": "George III",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It passed from the Earls of Pembroke to Charles I. After his execution, it was sold with his collection.",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Wrong Henry, wrong century.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a Tudor, like Henry VII.",
+            "truth": "Charles I owned it in the 1600s.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a great royal collector.",
+            "truth": "Charles I owned it; it was sold after his death.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 20, find the garter below his knee. The panel later hung in Russia's Hermitage, then came to Washington.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "A blue band, one word in gold. Look for it."
+          }
+        }
+      }
+    }
+  ]
+}
