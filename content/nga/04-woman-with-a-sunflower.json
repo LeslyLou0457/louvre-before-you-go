@@ -1,0 +1,263 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-with-a-sunflower",
+    "title": "Woman with a Sunflower",
+    "artist": "Mary Cassatt",
+    "year": "c. 1905",
+    "image": "/images/nga-woman-with-a-sunflower.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "92.1 × 73.7 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46573-woman-sunflower"
+  },
+  "speakers": {
+    "cassatt": {
+      "name": "Mary Cassatt",
+      "kind": "artist",
+      "avatar": "cassatt",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-with-a-sunflower-1",
+      "order": 1,
+      "title": "Look in the mirror",
+      "start": "n1",
+      "narrator": "cassatt",
+      "takeaway": "Cassatt, an American in Paris whom Degas brought into the Impressionist shows, painted a woman showing a child her own face in a mirror; the woman wears a sunflower, the flower American suffragists had taken as their badge.",
+      "sources": [
+        "https://www.nga.gov/artworks/46573-woman-sunflower",
+        "https://www.nga.gov/stories/articles/mary-cassatt-brings-girls-and-women-museum",
+        "https://archive.org/details/unpeintredesenfa00sega",
+        "https://archive.org/details/historyofwomansu0004unse",
+        "https://archive.org/details/ost-history-history_of_woman_suffrage_1900_1920"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a green-gold dress holds a little child on her lap. They are not looking at each other.",
+          "voice": {
+            "speaker": "cassatt",
+            "kind": "imagined",
+            "text": "Follow their eyes. What are they both looking at?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the woman and the child looking at?",
+          "choices": [
+            {
+              "label": "A hand mirror, with the child's face in it",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A picture book",
+              "next": "b1b"
+            },
+            {
+              "label": "A window onto the garden",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The child's face looks back at us from the little mirror, and a bigger mirror on the wall behind repeats them both.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No book here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sharing a book is a classic lap moment.",
+            "truth": "They look into a hand mirror that shows the child's face.",
+            "evidence": "NGA object page; the photo."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a window.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The light seems to come from outside.",
+            "truth": "They look into a small hand mirror.",
+            "evidence": "NGA object page; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Pinned to the woman's dress is a sunflower bigger than her face.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Around 1905, the sunflower was the badge of an American cause. Which?",
+          "choices": [
+            {
+              "label": "Saving the prairies",
+              "next": "b2a"
+            },
+            {
+              "label": "Mourning for the dead",
+              "next": "b2b"
+            },
+            {
+              "label": "Votes for women",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a nature cause.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A big wild flower suggests a nature cause.",
+            "truth": "Kansas suffragists took the sunflower's yellow as the badge of votes for women, and the national movement followed.",
+            "evidence": "History of Woman Suffrage, vol. 4 (1902); NGA audio guide."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A flower pinned to a dress could mean many things.",
+            "truth": "It was the badge of the women's suffrage movement.",
+            "evidence": "History of Woman Suffrage, vol. 4 (1902); NGA audio guide."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In 1887 Kansas suffragists adopted the yellow ribbon \"in honor of the sunflower\", and the national association took it up (History of Woman Suffrage, 1902). The National Gallery calls it the movement's main symbol by about 1905.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Did Cassatt mean the flower that way? She never said, and the National Gallery says only that it \"may have\" pointed to the vote. What we do know is how she found her place in Paris.",
+          "voice": {
+            "speaker": "cassatt",
+            "kind": "imagined",
+            "text": "I was an American, and I made my career in France."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1877 a French painter invited her to show with the Impressionists. Who?",
+          "choices": [
+            {
+              "label": "Édouard Manet",
+              "next": "b3a"
+            },
+            {
+              "label": "Edgar Degas",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She admired him, but it wasn't Manet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She named him among her true masters.",
+            "truth": "It was Edgar Degas.",
+            "evidence": "Segard (1913), from Cassatt's own account; NGA article (2023)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Degas urged her to stop sending work to the official Salon and to exhibit with his friends instead.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Monet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He's the most famous Impressionist.",
+            "truth": "The invitation came from Edgar Degas.",
+            "evidence": "Segard (1913); NGA article (2023)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did leaving the Salon give her, in her own words?",
+          "choices": [
+            {
+              "label": "Freedom from the jury",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A steady income",
+              "next": "b4b"
+            },
+            {
+              "label": "Fame back home in America",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. \"At last I could work with absolute independence without considering the opinion of a jury,\" she told her biographer (Segard, 1913; tr. National Gallery of Art, 2023).",
+          "next": "n4"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "She didn't say that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like the practical answer.",
+            "truth": "What she valued was independence from the Salon's jury.",
+            "evidence": "Segard (1913); NGA article (2023)."
+          },
+          "next": "n4"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not what she said.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was proud to be American.",
+            "truth": "She talked about independence from the jury.",
+            "evidence": "Segard (1913); NGA article (2023)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Look once more at the little mirror: the child's own face, held up by the woman beside them.",
+          "voice": {
+            "speaker": "cassatt",
+            "kind": "imagined",
+            "text": "A mirror, a flower, a child's own face. Look closely."
+          }
+        }
+      }
+    }
+  ]
+}
