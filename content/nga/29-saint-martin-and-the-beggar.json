@@ -1,0 +1,249 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-saint-martin-and-the-beggar",
+    "title": "Saint Martin and the Beggar",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "year": "1597/1599",
+    "image": "/images/nga-saint-martin-and-the-beggar.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "193.5 × 103 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1164-saint-martin-and-beggar"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-saint-martin-and-the-beggar-1",
+      "order": 1,
+      "title": "Half a cloak",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "El Greco shows Saint Martin cutting his green cloak in two with his sword to share it with a beggar, with Toledo far below. The painting was made for a chapel in Toledo and stayed there for three centuries, until it was sold out of Spain in 1906.",
+      "sources": [
+        "https://www.nga.gov/artworks/1164-saint-martin-and-beggar",
+        "https://archive.org/details/elgrecoaccountof00calv"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young soldier on a white horse cuts his green cloak with his sword. A nearly naked beggar takes hold of it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Half for you, half for me. One of the oldest kind deeds in art."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Martin using to share his cloak?",
+          "choices": [
+            {
+              "label": "His sword",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "His teeth",
+              "next": "b1b"
+            },
+            {
+              "label": "A dagger from the beggar",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He cuts the cloak in two with his sword, so the beggar can have half.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Look at his right hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He has no scissors on a horse.",
+            "truth": "He cuts it with his sword.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The beggar has nothing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone had to bring a blade.",
+            "truth": "Martin uses his own sword.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What city lies in the distance, low behind them?",
+          "choices": [
+            {
+              "label": "Madrid",
+              "next": "b2a"
+            },
+            {
+              "label": "Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "Toledo",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the capital.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Madrid was Spain's court city.",
+            "truth": "It's Toledo, El Greco's home, by its river.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "El Greco had left Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked in Rome before Spain.",
+            "truth": "The view is of Toledo.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. El Greco lived and worked there.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the two bodies. The rider looks natural; the beggar is strangely long and thin, \"a strange, shadowy figure, very tall,\" as Calvert put it in 1909.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the painting first hang?",
+          "choices": [
+            {
+              "label": "In the king's palace in Madrid",
+              "next": "b3a"
+            },
+            {
+              "label": "In the Chapel of San José, Toledo",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In Toledo Cathedral",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Great paintings often went to kings.",
+            "truth": "It was painted for the Chapel of San José in Toledo.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. El Greco painted a set of pictures for that newly built chapel, starting in 1597.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A smaller church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "El Greco did paint for the cathedral.",
+            "truth": "It hung in the Chapel of San José.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did it leave Spain?",
+          "choices": [
+            {
+              "label": "The chapel sold it in 1906",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon's army took it",
+              "next": "b4b"
+            },
+            {
+              "label": "El Greco sent it to Italy",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The chapel's directors sold it to a Paris dealer, and an American collector, Peter Widener, bought it. Calvert called the sale a \"spoliation.\"",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not looted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "French troops took much Spanish art.",
+            "truth": "The chapel sold it in 1906.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It stayed in Toledo for centuries.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had worked in Venice and Rome.",
+            "truth": "It hung in Toledo until the 1906 sale.",
+            "evidence": "National Gallery record; Calvert (1909)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 28, find his signature in Greek letters at lower right: Domenikos Theotokopoulos made this.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He signed most of his pictures like this, in Greek letters."
+          }
+        }
+      }
+    }
+  ]
+}
