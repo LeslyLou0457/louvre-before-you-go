@@ -67,10 +67,10 @@ export default function Cover() {
       <VisitCountdown />
 
       <div className="mt-5 grid gap-2.5">
-        <Link href="/map/" className="btn-primary w-full">
+        <Link href="/louvre/map/" className="btn-primary w-full">
           Open the map
         </Link>
-        <Link href="/contents/" className="btn-option justify-center font-bold">
+        <Link href="/louvre/contents/" className="btn-option justify-center font-bold">
           Contents
         </Link>
         <CoverContinue levels={chapterLevels} />
@@ -87,7 +87,7 @@ export default function Cover() {
           Rooms and display status from each work&apos;s collections.louvre.fr record, {checked}. Rooms change; check
           before you go.
         </p>
-        <Link href="/about/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        <Link href="/louvre/about/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           About &amp; sources
         </Link>
       </footer>

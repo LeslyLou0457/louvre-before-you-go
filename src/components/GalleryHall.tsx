@@ -89,7 +89,7 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
               {placed.map(({ d, cx, box }, i) => (
                 <li key={d.id}>
                   <Link
-                    href={`/gallery/${d.id}/?from=cover`}
+                    href={`/louvre/gallery/${d.id}/?from=cover`}
                     aria-label={`${d.name}, ${d.title}: walk the gallery, ${d.rooms} room${d.rooms > 1 ? "s" : ""}, ${d.works} work${d.works > 1 ? "s" : ""}`}
                     data-current={i === current || undefined}
                     className="gw-door group absolute block focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"

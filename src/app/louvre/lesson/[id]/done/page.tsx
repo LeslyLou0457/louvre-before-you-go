@@ -76,7 +76,7 @@ export default async function DonePage({ params }: Params) {
       <ClearedNext
         levelId={level.lesson.id}
         trail={trail}
-        trailNext={nextTrail ? { title: nextTrail.artwork.title, href: `/lesson/${nextTrail.lesson.id}/` } : undefined}
+        trailNext={nextTrail ? { title: nextTrail.artwork.title, href: `/louvre/lesson/${nextTrail.lesson.id}/` } : undefined}
         chapter={chapter}
         chapters={chapters}
         hasRound={!!getRoundForLevel(level.lesson.id)}

@@ -188,7 +188,7 @@ export default function ChallengeRoute({ items, levelIds }: { items: ChallengeIt
           return (
             <li key={item.id}>
               {open ? (
-                <Link href={`/challenge/${item.id}/`} className="flex items-center gap-3">
+                <Link href={`/louvre/challenge/${item.id}/`} className="flex items-center gap-3">
                   <Face
                     item={item}
                     index={i}
@@ -212,7 +212,7 @@ export default function ChallengeRoute({ items, levelIds }: { items: ChallengeIt
               )}
               {place ? (
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 pl-[64px]">
-                  <Link href={`/challenge/${item.id}/`} className="btn-primary">
+                  <Link href={`/louvre/challenge/${item.id}/`} className="btn-primary">
                     Continue
                   </Link>
                   <span className="font-hand text-lg text-muted">{place.answered} of {item.roundSize} answered</span>
@@ -220,7 +220,7 @@ export default function ChallengeRoute({ items, levelIds }: { items: ChallengeIt
               ) : s === "current" ? (
                 <div className="mt-2 pl-[64px]">
                   <Link
-                    href={`/challenge/${item.id}/`}
+                    href={`/louvre/challenge/${item.id}/`}
                     className={`btn-primary ${(unlockMoment && i === 0) || i === justOpenedIndex ? "m-rise" : ""}`}
                     style={unlockMoment && i === 0 ? ({ "--i": 6 } as CSSProperties) : undefined}
                   >

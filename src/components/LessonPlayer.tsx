@@ -92,7 +92,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
       return;
     }
     markComplete(lesson.id);
-    router.push(`/lesson/${lesson.id}/done/${originQuery(origin)}`);
+    router.push(`/louvre/lesson/${lesson.id}/done/${originQuery(origin)}`);
   }
 
   function choose(label: string, next: string) {

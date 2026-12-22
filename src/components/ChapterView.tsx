@@ -91,7 +91,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
         {chapter.works.some((w) => !isOffView(w) && w.location) && (
           // The chapter's painted corridor (PRODUCT.md "Gallery walk").
           <Link
-            href={`/gallery/${chapter.id}/?from=chapter`}
+            href={`/louvre/gallery/${chapter.id}/?from=chapter`}
             className="wobbly mt-3 flex min-h-12 items-center justify-center gap-2 border-2 border-ink bg-mat px-3 py-2 font-hand text-[1.3rem] font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
           >
             <PictureDoodle className="h-6 w-6" /> Walk the gallery
@@ -205,7 +205,7 @@ function WorkRow({ chapterId, work, progress, nextUp, onOpen }: RowProps) {
     <li className="border-b-[1.5px] border-line">
       {work.level ? (
         // The level returns here when it is finished or left (lib/origin).
-        <Link href={`/lesson/${work.level.id}/?from=${chapterId}`} className={cls}>
+        <Link href={`/louvre/lesson/${work.level.id}/?from=${chapterId}`} className={cls}>
           {body}
         </Link>
       ) : (
@@ -285,7 +285,7 @@ function CloseUps({ chapterId, works, progress }: { chapterId: string; works: Bo
                 </button>
               ) : (
                 // The round returns here when it is finished or left (lib/origin).
-                <Link href={`/challenge/${r.id}/?from=${chapterId}`} className={cls}>
+                <Link href={`/louvre/challenge/${r.id}/?from=${chapterId}`} className={cls}>
                   {body}
                 </Link>
               )}

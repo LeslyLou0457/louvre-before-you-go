@@ -46,7 +46,7 @@ export default function ContentsList({ book }: { book: Book }) {
           return (
             <li key={c.id} className="border-t-[1.5px] border-line first:border-t-0">
               <Link
-                href={`/chapter/${c.id}/`}
+                href={`/louvre/chapter/${c.id}/`}
                 className="grid min-h-16 w-full grid-cols-[40px_1fr] gap-2.5 py-3 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
               >
                 <span

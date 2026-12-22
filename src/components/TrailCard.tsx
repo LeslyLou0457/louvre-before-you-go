@@ -45,10 +45,10 @@ export default function TrailCard({ items, roundIds, chapters }: Props) {
   const action =
     target >= 0
       ? {
-          href: `/lesson/${items[target].id}/?from=cover`,
+          href: `/louvre/lesson/${items[target].id}/?from=cover`,
           text: `${resumeAt >= 0 ? "Continue" : "Start"} · ${items[target].artworkTitle}`,
         }
-      : { href: "/start/", text: roundsDone < roundIds.length ? "Close-ups on the trail" : "Open the trail" };
+      : { href: "/louvre/start/", text: roundsDone < roundIds.length ? "Close-ups on the trail" : "Open the trail" };
 
   const closeUps =
     met < items.length && roundsDone === 0
@@ -63,7 +63,7 @@ export default function TrailCard({ items, roundIds, chapters }: Props) {
       </h2>
 
       <Link
-        href="/start/"
+        href="/louvre/start/"
         aria-label={`Open the Start here trail: ${met} of ${items.length} met`}
         className="my-2.5 flex flex-wrap gap-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
       >

@@ -11,9 +11,9 @@ import { ContentsDoodle, CoverDoodle, MapDoodle } from "@/doodles";
 export type Tab = "cover" | "map" | "contents";
 
 const TABS: { id: Tab; href: string; label: string; Icon: typeof CoverDoodle }[] = [
-  { id: "cover", href: "/", label: "Cover", Icon: CoverDoodle },
-  { id: "map", href: "/map/", label: "Map", Icon: MapDoodle },
-  { id: "contents", href: "/contents/", label: "Contents", Icon: ContentsDoodle },
+  { id: "cover", href: "/louvre/", label: "Cover", Icon: CoverDoodle },
+  { id: "map", href: "/louvre/map/", label: "Map", Icon: MapDoodle },
+  { id: "contents", href: "/louvre/contents/", label: "Contents", Icon: ContentsDoodle },
 ];
 
 /** Room to leave at the bottom of a page so the fixed bar never covers its last line. */

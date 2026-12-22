@@ -126,7 +126,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
       });
       try {
         const anchor = w?.floors.find((x) => x.floor === f)?.anchor;
-        window.history.replaceState(window.history.state, "", withBase(w ? `/map/${w.id}/#${anchor}` : "/map/"));
+        window.history.replaceState(window.history.state, "", withBase(w ? `/louvre/map/${w.id}/#${anchor}` : "/louvre/map/"));
       } catch {
         // The map still works; the address just doesn't follow.
       }
@@ -232,7 +232,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
             {data.offMap} works aren&apos;t on the map: not on view right now (storage, loan, appointment, a closed room) or
             their room isn&apos;t confirmed. They keep their place in their chapters and the appendix.
           </p>
-          <Link href="/contents/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+          <Link href="/louvre/contents/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
             All 100 in Contents
           </Link>
         </>
@@ -278,7 +278,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
                 return (
                   <li key={`${shown.floor}-${ch.id}`}>
                     <Link
-                      href={`/chapter/${ch.id}/?from=map-${current.id}&floor=${shown.floor}`}
+                      href={`/louvre/chapter/${ch.id}/?from=map-${current.id}&floor=${shown.floor}`}
                       className="wobbly-alt grid min-h-[72px] w-full grid-cols-[46px_1fr_auto] items-center gap-2.5 border-2 border-ink bg-mat px-3 py-2.5 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
                     >
                       <span className="text-center font-hand text-[1.9rem] font-bold leading-none tabular-nums">
@@ -299,7 +299,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
                     </Link>
                     {/* Walk this chapter's corridor, starting at this wing and floor (PRODUCT.md "Gallery walk"). */}
                     <Link
-                      href={`/gallery/${ch.id}/?from=map-${current.id}&floor=${shown.floor}`}
+                      href={`/louvre/gallery/${ch.id}/?from=map-${current.id}&floor=${shown.floor}`}
                       className="ml-[58px] inline-flex min-h-11 items-center gap-1.5 font-hand text-lg text-ultramarine underline"
                     >
                       <PictureDoodle className="h-5 w-5" /> Walk the rooms

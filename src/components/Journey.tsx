@@ -130,14 +130,14 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
                   {label}
                 </button>
               ) : (
-                <Link href={`/lesson/${item.id}/`} className="flex items-center gap-4">
+                <Link href={`/louvre/lesson/${item.id}/`} className="flex items-center gap-4">
                   <Node item={item} index={i} status={s} justDone={item.id === justDone} justOpened={i === justOpenedIndex} />
                   {label}
                 </Link>
               )}
               {place ? (
                 <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 pl-[84px]">
-                  <Link href={`/lesson/${item.id}/`} className="btn-primary">
+                  <Link href={`/louvre/lesson/${item.id}/`} className="btn-primary">
                     Continue
                   </Link>
                   <span className="font-hand text-lg text-muted">
@@ -147,7 +147,7 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
               ) : (
                 s === "current" && (
                   <div className="mt-3 pl-[84px]">
-                    <Link href={`/lesson/${item.id}/`} className={`btn-primary ${i === justOpenedIndex ? "m-rise" : ""}`}>
+                    <Link href={`/louvre/lesson/${item.id}/`} className={`btn-primary ${i === justOpenedIndex ? "m-rise" : ""}`}>
                       Start
                     </Link>
                   </div>
