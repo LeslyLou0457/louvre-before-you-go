@@ -13,7 +13,8 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Artwork from "./Artwork";
 import Correction from "./Correction";
 import MuseumLabel from "./MuseumLabel";
-import BaguetteBar from "./BaguetteBar";
+import FoodBar from "./FoodBar";
+import type { Bar } from "@/lib/museums";
 import Stage, { stageSpeakerId } from "./Stage";
 import { CloseDoodle } from "@/doodles";
 import { moodFor, useScreenMotion } from "@/lib/motion";
@@ -35,9 +36,11 @@ type Props = {
   imageAvailable: boolean;
   museumUrl?: string;
   questionCount: number;
+  /** The museum's country food on the progress bar. */
+  food?: Bar;
 };
 
-export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable, museumUrl, questionCount }: Props) {
+export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable, museumUrl, questionCount, food = "baguette" }: Props) {
   const router = useRouter();
   const [nodeId, setNodeId] = useState(lesson.start);
   const [answered, setAnswered] = useState(0);
@@ -202,7 +205,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
       {/* The baguette progress bar (PRODUCT.md "Baguette progress"), levels only. */}
       {/* Pinned to the bottom edge so it is always in view; the Continue band sits just above it. */}
       <div className={`sticky bottom-0 z-10 -mx-4 -mb-6 bg-paper px-4 pb-[env(safe-area-inset-bottom)] ${ready ? "" : "invisible"}`}>
-        <BaguetteBar answered={answered} total={questionCount} chomp={motion.filled !== undefined} />
+        <FoodBar food={food} answered={answered} total={questionCount} chomp={motion.filled !== undefined} />
       </div>
     </main>
   );

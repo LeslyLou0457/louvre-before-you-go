@@ -1,3 +1,4 @@
+import { getMuseum } from "@/lib/museum-registry";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LessonPlayer from "@/components/LessonPlayer";
@@ -22,6 +23,7 @@ export default async function LessonPage({ params }: Params) {
   if (!level) notFound();
   return (
     <LessonPlayer
+      food={getMuseum("louvre").bar}
       lesson={level.lesson}
       artwork={level.artwork}
       speakers={level.speakers}

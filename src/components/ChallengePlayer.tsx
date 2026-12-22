@@ -13,7 +13,8 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import Artwork from "./Artwork";
 import Correction from "./Correction";
 import Locator from "./Locator";
-import BaguetteBar from "./BaguetteBar";
+import FoodBar from "./FoodBar";
+import type { Bar } from "@/lib/museums";
 import Stage from "./Stage";
 import { CloseDoodle } from "@/doodles";
 import { moodFor, useScreenMotion } from "@/lib/motion";
@@ -27,6 +28,8 @@ type Props = {
   artwork: ArtworkT;
   speakers: Record<string, Speaker>;
   zoomImage: ZoomImage;
+  /** The museum's country food on the progress bar. */
+  food?: Bar;
 };
 
 /** Every node id of one question: intro, question, its branches, merge line. */
@@ -36,7 +39,7 @@ function family(nodes: Record<string, LessonNode>, start: string): string[] {
   return [start, `${start}q`, ...branches, `${start}m`];
 }
 
-export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage }: Props) {
+export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage, food = "baguette" }: Props) {
   const router = useRouter();
   const [pair, setPair] = useState<string[]>(() => roundPair(lesson.pool, 0, lesson.roundSize));
   const [nodeId, setNodeId] = useState(lesson.pool[0]);
@@ -267,7 +270,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage }
 
       {/* The baguette progress bar, as in the level player (PRODUCT.md "Visit countdown and baguette progress"). */}
       <div className={`sticky bottom-0 z-10 -mx-4 -mb-6 bg-paper px-4 pb-[env(safe-area-inset-bottom)] ${ready ? "" : "invisible"}`}>
-        <BaguetteBar answered={answered} total={total} chomp={motion.filled !== undefined} />
+        <FoodBar food={food} answered={answered} total={total} chomp={motion.filled !== undefined} />
       </div>
     </main>
   );
