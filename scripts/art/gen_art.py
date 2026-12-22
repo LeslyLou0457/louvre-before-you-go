@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026)
+#    (three in October, eight more in heads v2, December 2026, two for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -143,6 +143,41 @@ g+=P(FACE,"#F4D5C0")+P(blob(100,66,24,8,85,.1,8),"#C7C3BC")
 g+=nose(116,"#DDA790")
 NEW["watteau"]=(g,eyes(104,s=2.5),mouth(129))
 
+# ---- NGA heads, batch 1 (December 2026; sheet in museums/nga/design/heads/) ----
+
+# --- Mary Cassatt: Self-Portrait, c. 1880, gouache and watercolour, National Portrait Gallery,
+# Smithsonian, NPG.76.33. Tall ochre-brown bonnet with a pale lilac-white band, reddish-brown hair
+# curling at the forehead, dark blue-green dress with a white collar.
+g = P(SH, "#1F4A4C") + P("M80,150 Q100,166 120,150 L114,142 Q100,152 86,142Z", "#F4F1EA") + P(NECK, "#F0CDB6")
+g += P(blob(76, 104, 10, 18, 201, .1, 8), "#8C4A2C") + P(blob(124, 104, 10, 18, 202, .1, 8), "#8C4A2C")
+g += P(FACE, "#F2D0BA")
+# hair at the forehead
+g += P("M72,92 C74,80 86,74 100,74 C114,74 126,80 128,92 C120,86 110,84 100,85 C90,84 80,86 72,92Z", "#8C4A2C")
+for d in ["M80,86 q4,-5 8,0", "M96,82 q4,-5 8,0", "M112,84 q4,-5 8,0"]:
+    g += S(d, "#B06A40")
+# bonnet: tall crown, then the pale band across the brow
+g += P("M60,84 C52,60 66,30 96,24 C126,18 148,38 144,62 C144,72 140,80 136,84Z", "#B07A3A")
+g += P(blob(98, 44, 26, 12, 203, .12, 9), "#C9924A", ".75")
+g += P("M58,84 C68,70 132,68 144,82 C146,90 130,92 100,90 C72,92 56,92 58,84Z", "#E8E2EC")
+g += S("M66,82 C82,74 120,74 138,82", "#B9A9C6", 2.4, .8)
+g += nose(116, "#D49A80")
+NEW["cassatt"] = (g, eyes(104, c="#2E3A4E"), mouth(129, "#C8483A"))
+
+# --- John Singleton Copley: Self-Portrait, 1769, pastel, Winterthur Museum. Powdered grey wig rolled
+# at the sides, tied queue behind; open white shirt, gold-embroidered waistcoat, blue-green silk banyan.
+g = P(SH, "#3E7A7A") + P("M80,150 C86,146 92,148 100,158 C108,148 114,146 120,150 L114,182 L86,182Z", "#C99A3E")
+g += P("M84,150 Q100,170 116,150 L112,140 Q100,152 88,140Z", "#F6F2EA") + P(NECK, "#F0CDB4")
+for i, (x, y) in enumerate([(90, 162), (100, 168), (110, 162), (94, 174), (106, 174)]):
+    g += E(x, y, 1.6, 1.6, "#8A6424")
+g += P(blob(100, 70, 34, 16, 212, .07, 9), "#C9C6C0")
+g += P(blob(64, 98, 12, 16, 213, .1, 8), "#C9C6C0") + P(blob(136, 98, 12, 16, 214, .1, 8), "#C9C6C0")
+g += P(FACE, "#F3D0B6")
+g += P("M70,90 C70,74 84,62 100,62 C116,62 130,74 130,90 C122,80 112,76 100,76 C88,76 78,80 70,90Z", "#C9C6C0")
+for d in ["M58,92 q6,-6 12,0", "M58,104 q6,-6 12,0", "M130,92 q6,-6 12,0", "M130,104 q6,-6 12,0"]:
+    g += S(d, "#9C9892")
+g += E(83, 118, 6, 4, "#EBA59A") + E(117, 118, 6, 4, "#EBA59A")
+g += nose(115, "#D5967C")
+NEW["copley"] = (g, eyes(104, c="#3A3A40"), mouth(128, "#C8483A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
