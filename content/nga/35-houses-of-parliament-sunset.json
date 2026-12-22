@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-houses-of-parliament-sunset",
+    "title": "The Houses of Parliament, Sunset",
+    "artist": "Claude Monet",
+    "year": "1903",
+    "image": "/images/nga-houses-of-parliament-sunset.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "81.3 × 92.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46523-houses-parliament-sunset"
+  },
+  "speakers": {
+    "monet": {
+      "name": "Claude Monet",
+      "kind": "artist",
+      "avatar": "monet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-houses-of-parliament-sunset-1",
+      "order": 1,
+      "title": "London on fire",
+      "start": "n1",
+      "narrator": "monet",
+      "takeaway": "Monet painted the Houses of Parliament again and again from the same spot across the Thames, in different light and weather. The towers turn blue against the sunset. He showed his London pictures in Paris in 1904.",
+      "sources": [
+        "https://www.nga.gov/artworks/46523-houses-parliament-sunset",
+        "https://archive.org/details/claudemonetsavie00geff",
+        "https://en.wikipedia.org/wiki/Houses_of_Parliament_(Monet_series)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The towers of Parliament stand dark against a pink and orange sky. Their reflections break into short strokes on the river.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "In London the sun has to fight the fog."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do the stone towers look blue?",
+          "choices": [
+            {
+              "label": "Monet painted them from memory",
+              "next": "b1a"
+            },
+            {
+              "label": "They were painted blue then",
+              "next": "b1b"
+            },
+            {
+              "label": "The sun is behind them",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He worked from life too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours look dreamlike.",
+            "truth": "They are silhouettes against the setting sun.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet's blue is so strong.",
+            "truth": "Against the sun, the towers fall into blue shadow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Monet looks into the sunset, so the towers become blue silhouettes, painted in upright strokes.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How often did Monet paint this view?",
+          "choices": [
+            {
+              "label": "Again and again",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Just once",
+              "next": "b2b"
+            },
+            {
+              "label": "Twice, morning and evening",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He painted the Parliament many times from the same spot, in fog, sun and sunset. It was one of three London motifs, with two bridges.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "This is one of a series.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Each one looks unique.",
+            "truth": "He painted the same view many times.",
+            "evidence": "Geffroy (1922); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far more often.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pairs of views were common.",
+            "truth": "He made a whole series of this view.",
+            "evidence": "Geffroy (1922); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where were Monet's London pictures first shown together?",
+          "choices": [
+            {
+              "label": "At the Royal Academy in London",
+              "next": "b3a"
+            },
+            {
+              "label": "In Paris, at a dealer's gallery",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "At the 1900 World's Fair",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not in London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They show London.",
+            "truth": "They were shown in Paris, at Durand-Ruel's gallery, in 1904.",
+            "evidence": "National Gallery record; Geffroy (1922)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In 1904 the dealer Durand-Ruel showed them as \"Views of the Thames in London\". This picture was number 29.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet was in London around 1900.",
+            "truth": "They were shown at Durand-Ruel's in Paris in 1904.",
+            "evidence": "National Gallery record; Geffroy (1922)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which English painter of London light had dazzled Monet?",
+          "choices": [
+            {
+              "label": "J. M. W. Turner",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "John Constable",
+              "next": "b4b"
+            },
+            {
+              "label": "Thomas Gainsborough",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Monet admired Turner's blazing light in the pictures he saw in London. Turner's Keelmen hangs in this museum too.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Constable's skies here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Constable painted famous English skies.",
+            "truth": "Turner's blazing light struck Monet.",
+            "evidence": "Geffroy (1922); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A portrait painter, mostly.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a great English name.",
+            "truth": "It was Turner.",
+            "evidence": "Geffroy (1922); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Monet first saw London around 1870. He came back about thirty years later to paint it again and again. In Gallery 217B, find the green smudge on the water: a man in a boat.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "One stroke of green. That's a boatman."
+          }
+        }
+      }
+    }
+  ]
+}
