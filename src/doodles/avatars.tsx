@@ -61,6 +61,11 @@
 //                grey hood, long white beard, red robe.
 //   watteau      Rosalba Carriera, Portrait of Watteau, 1720-21, Museo civico,
 //                Treviso: powdered grey wig, white cravat, brown coat.
+//   cassatt      Self-Portrait, c. 1880, National Portrait Gallery, Smithsonian,
+//                NPG.76.33: tall ochre bonnet with a pale band, reddish-brown
+//                hair, dark blue-green dress, white collar.
+//   copley       Self-Portrait, 1769, pastel, Winterthur Museum: powdered grey
+//                wig rolled at the sides, gold waistcoat, blue-green banyan.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
