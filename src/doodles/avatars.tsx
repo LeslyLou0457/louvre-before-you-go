@@ -25,8 +25,8 @@
 //   gericault    Alexandre-Marie Colin, Portrait of Théodore Géricault, 1816,
 //                Musée des Beaux-Arts, Rouen: auburn curls, long side whiskers,
 //                pale, high white collar.
-//   veronese     presumed Self-Portrait, c. 1558-63, Hermitage: dark hair,
-//                big dark beard, black clothes, small white collar.
+//   veronese     presumed Self-Portrait, c. 1558-63, Hermitage: short chestnut
+//                hair, trimmed red-brown beard, black doublet, gold buttons, small ruff.
 //   castiglione  Raphael's portrait of him, c. 1514-15, Louvre: huge black
 //                beret, full brown beard, blue-grey eyes, grey fur.
 //   michelangelo Daniele da Volterra (attr.), Portrait of Michelangelo, c. 1544,
