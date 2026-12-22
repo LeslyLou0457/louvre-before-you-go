@@ -1,0 +1,251 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-little-dancer-aged-fourteen",
+    "title": "Little Dancer Aged Fourteen",
+    "artist": "Edgar Degas",
+    "year": "1878–1881",
+    "image": "/images/nga-little-dancer-aged-fourteen.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Pigmented beeswax, clay, metal armature, rope, paintbrushes, human hair, silk and linen ribbon, cotton faille bodice, cotton and silk tutu, linen slippers, on wooden base",
+    "dimensions": "98.9 × 34.7 × 35.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/110292-little-dancer-aged-fourteen"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-little-dancer-aged-fourteen-1",
+      "order": 1,
+      "title": "Too real for 1881",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Degas showed this wax girl, dressed in real clothes and real hair, at the impressionists' show in Paris in 1881. The public was unsettled and many critics called her ugly, while Huysmans called her the first truly modern sculpture. The bronze copies were cast from her after Degas died.",
+      "sources": [
+        "https://www.nga.gov/artworks/110292-little-dancer-aged-fourteen",
+        "https://www.nga.gov/artworks/66460-little-dancer-aged-fourteen",
+        "https://archive.org/details/lartmodern00huys",
+        "https://archive.org/details/degaslaf02lafouoft"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl of fourteen in a ballet tutu, chin up, eyes nearly shut, hands clasped behind her back. Walk around her: the bodice, the skirt and the hair ribbon are real cloth.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Paris met her in 1881. Paris was not ready."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Degas first show her?",
+          "choices": [
+            {
+              "label": "At the Paris Opera",
+              "next": "b1a"
+            },
+            {
+              "label": "At a waxworks show",
+              "next": "b1b"
+            },
+            {
+              "label": "At the impressionists' exhibition",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not at the Opera.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a ballet dancer.",
+            "truth": "She was shown at the impressionists' exhibition in Paris, 1881.",
+            "evidence": "NGA object page; Huysmans (1881 review); Lafond (1919)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a waxworks.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Wax figures were a popular entertainment then.",
+            "truth": "Degas put her in an art show, the impressionists' exhibition of 1881.",
+            "evidence": "NGA object page; Huysmans (1881 review); Lafond (1919)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes, their show in Paris in spring 1881, among the paintings.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did the visitors of 1881 react?",
+          "choices": [
+            {
+              "label": "Uneasy: many backed away",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "They cheered and bought copies",
+              "next": "b2b"
+            },
+            {
+              "label": "Nobody noticed her",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Huysmans saw people stare, squirm and hurry off. Lafond says she frightened the public.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No copies yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is world-famous today.",
+            "truth": "In 1881 she unsettled people. Fame came much later.",
+            "evidence": "Huysmans (1881 review); Lafond (1919); NGA object page."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Everybody noticed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is small next to the paintings.",
+            "truth": "She caused a sensation and alarmed the public.",
+            "evidence": "Huysmans (1881 review); Lafond (1919); NGA audio."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The critics wrote more bad than good. Many said she was ugly; even they admitted she was startlingly real.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One critic, Huysmans, disagreed. What did he call her?",
+          "choices": [
+            {
+              "label": "A good copy of Greek statues",
+              "next": "b3a"
+            },
+            {
+              "label": "Truly modern sculpture",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A doll for children",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sculpture then usually copied the ancients.",
+            "truth": "He said she broke with those old habits: the only truly modern sculpture he knew.",
+            "evidence": "Huysmans (1881 review); Lafond (1919)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He called her the only truly modern attempt in sculpture he knew, and compared her to painted church statues dressed in real cloth.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a toy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is small and dressed up.",
+            "truth": "Huysmans took her very seriously: the only truly modern sculpture he knew.",
+            "evidence": "Huysmans (1881 review); Lafond (1919)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Other museums show bronze Little Dancers. Where do they come from?",
+          "choices": [
+            {
+              "label": "Degas cast them for the 1881 show",
+              "next": "b4a"
+            },
+            {
+              "label": "They are fakes",
+              "next": "b4b"
+            },
+            {
+              "label": "Cast from this wax, after he died",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Later than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronze is the usual material for statues.",
+            "truth": "He showed only this wax. The bronzes were cast after his death.",
+            "evidence": "NGA object page and provenance; Lafond (1919)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not fakes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many copies of one work sounds suspicious.",
+            "truth": "They were cast from this wax, legally, after Degas died.",
+            "evidence": "NGA object page and provenance; Lafond (1919)."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Degas let many of his wax models crumble. After his death the heirs had them cast in bronze, this dancer among them.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "This is the one Degas made with his own hands. In the same room stands a plaster cast the foundry made from her.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Find both in Gallery 3. One has real hair. Guess which."
+          }
+        }
+      }
+    }
+  ]
+}
