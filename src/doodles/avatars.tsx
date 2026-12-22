@@ -107,6 +107,12 @@
 //                frilled shirt, grey-green coat.
 //   morse        Photograph, Mathew Brady's studio, c. 1866-1872: white hair
 //                swept back, long full white beard, dark coat with medals.
+//   murillo      Self-Portrait, c. 1670-1673, National Gallery, London: long
+//                dark brown hair, high receding forehead, thin moustache,
+//                white lace collar, black clothes.
+//   bingham      Self-Portrait of the Artist, c. 1834-1835, Saint Louis Art
+//                Museum: short dark hair with a curl over the brow, ruddy
+//                cheeks, high white collar, black coat and stock.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -928,6 +928,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 22 Dec 2026 | Heads for Bartolomé Esteban Murillo (Self-Portrait, c. 1670-1673, National Gallery, London) and George Caleb Bingham (Self-Portrait, c. 1834-1835, Saint Louis Art Museum), drawn for NGA batch 8 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 22 Dec 2026 | Heads for Francisco Goya (portrait by Vicente López, 1826, Prado) and Samuel F. B. Morse (Brady studio photograph), drawn for NGA batch 7 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 22 Dec 2026 | A head for J. M. W. Turner (Self-Portrait, c. 1799, Tate), drawn for NGA batch 6 and built straight into his level at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 22 Dec 2026 | Heads for three more NGA artists, Edouard Manet (photograph by Nadar; his hair colour is a reading of a sepia print), Thomas Cole (Frederic Edwin Church, Portrait of Thomas Cole, c. 1845, NGA 2025.89.17; pencil, so his hair colour is a reading) and John Constable (Ramsay Richard Reinagle, c. 1799, National Portrait Gallery, London), drawn for NGA batch 5 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |

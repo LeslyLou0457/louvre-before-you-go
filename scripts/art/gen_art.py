@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, seventeen for the NGA)
+#    (three in October, eight more in heads v2, December 2026, nineteen for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -433,6 +433,37 @@ g += S("M81,98 C85,95 90,95 93,98", "#8A847A", 2.6, .9) + S("M107,98 C110,95 115
 g += E(84, 114, 5, 3.4, "#E8A090") + E(116, 114, 5, 3.4, "#E8A090")
 g += nose(115, "#D09078")
 NEW["morse"] = (g, eyes(104, c="#4A5A68"), mouth(136, "#B8483C"))
+
+# ---- NGA heads, batch 8 (December 2026; sheet in museums/nga/design/heads8/) ----
+# --- Bartolomé Esteban Murillo: Self-Portrait, c. 1670-1673, National Gallery, London (Commons
+# "Autorretrato de Murillo.jpg"). Long dark brown hair falling to the shoulders, high receding
+# forehead, thin moustache, heavy-lidded eyes, wide white lace collar, black clothes.
+g = P(SH, "#1E1C1E") + P(NECK, "#EEC6A8")
+g += P(blob(66, 116, 13, 30, 801, .25, 10), "#4A3628") + P(blob(134, 116, 13, 30, 802, .25, 10), "#4A3628")
+g += P("M62,150 C74,140 90,146 100,152 C110,146 126,140 138,150 C142,162 132,170 120,168 C112,170 106,166 100,162 C94,166 88,170 80,168 C68,170 58,162 62,150Z", "#F2EEE4")
+g += S("M70,156 C76,160 82,160 86,158", "#D6D0C2", 1.2, .8) + S("M114,158 C118,160 124,160 130,156", "#D6D0C2", 1.2, .8) + S("M92,160 C96,164 104,164 108,160", "#D6D0C2", 1.2, .8)
+g += P(FACE, "#EFC6A6")
+g += P("M68,100 C64,76 78,58 92,56 C86,64 82,74 80,86 C76,90 72,94 68,100Z", "#4A3628") + P("M132,100 C136,76 122,58 108,56 C114,64 118,74 120,86 C124,90 128,94 132,100Z", "#4A3628")
+g += S("M81,99 C85,97 90,97 93,99", "#4A3628", 2.2, .9) + S("M107,99 C110,97 115,97 119,99", "#4A3628", 2.2, .9)
+g += S("M83,103 C86,101 90,101 92,103", "#C89A80", 1.2, .6) + S("M108,103 C110,101 114,101 117,103", "#C89A80", 1.2, .6)
+g += P("M90,124 C94,121 98,122 100,123 C102,122 106,121 110,124 C106,125 102,125 100,125 C98,125 94,125 90,124Z", "#4A3628", .85)
+g += E(84, 116, 6, 3.6, "#E8A090") + E(116, 116, 6, 3.6, "#E8A090")
+g += nose(116, "#D09078")
+NEW["murillo"] = (g, eyes(105, c="#3A2C24"), mouth(130, "#B04A40"))
+
+# --- George Caleb Bingham: Self-Portrait of the Artist, c. 1834-1835, Saint Louis Art Museum (Commons
+# "George Caleb Bingham - Self-Portrait of the Artist.jpg"). Short dark hair brushed up and to the
+# side with a curl over the brow, clean-shaven, ruddy cheeks, high white collar, black coat and stock.
+g = P(SH, "#1A1A1E") + P(NECK, "#F0C8A6")
+g += P("M84,140 L90,158 L100,148 L110,158 L116,140 C110,146 90,146 84,140Z", "#F4F0E8") + P("M94,150 L100,160 L106,150 C102,148 98,148 94,150Z", "#1A1A1E")
+g += P(blob(70, 96, 7, 11, 811, .3, 8), "#2A2220") + P(blob(130, 96, 7, 11, 812, .3, 8), "#2A2220")
+g += P(FACE, "#F2C6A2")
+g += P("M68,94 C64,70 80,52 102,52 C122,52 138,64 134,92 C130,80 122,72 112,70 C104,76 92,74 84,74 C76,78 72,86 68,94Z", "#2A2220")
+g += P(blob(108, 60, 12, 8, 813, .35, 8), "#2A2220") + P("M84,74 C90,82 98,84 104,80 C98,78 92,76 84,74Z", "#2A2220")
+g += S("M81,98 C85,96 90,96 93,98", "#2A2220", 2.4, .9) + S("M107,98 C110,96 115,96 119,98", "#2A2220", 2.4, .9)
+g += E(82, 118, 7, 4.4, "#E8907C") + E(118, 118, 7, 4.4, "#E8907C")
+g += nose(116, "#D08468")
+NEW["bingham"] = (g, eyes(104, c="#3A3430"), mouth(130, "#B8483C"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
