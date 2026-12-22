@@ -9,7 +9,7 @@ export const TT_LINES: Record<CountdownState, readonly string[]> = {
   none: ["Pick a day and I'll count down with you!", "My paws are ready to hold the sign. Just tell me when!"],
   days: [
     "One level a day, and you'll walk in among old friends.",
-    "Every story you learn brings the Louvre a little closer.",
+    "Every story you learn brings the {museum} a little closer.",
     "I'm counting on my paws. You're doing great!",
     "A small story today, a big trip soon.",
     "Come back tomorrow and I'll flip the sign for you.",
@@ -18,7 +18,8 @@ export const TT_LINES: Record<CountdownState, readonly string[]> = {
   passed: ["Welcome back! I hope it was wonderful.", "I missed you! Where shall we count down to next?"],
 };
 
-export function ttLine(state: CountdownState, days = 0): string {
+/** `callName` fills "{museum}": "Louvre", "National Gallery". */
+export function ttLine(state: CountdownState, days = 0, callName = "Louvre"): string {
   const pool = TT_LINES[state];
-  return pool[Math.abs(days) % pool.length];
+  return pool[Math.abs(days) % pool.length].replace("{museum}", callName);
 }

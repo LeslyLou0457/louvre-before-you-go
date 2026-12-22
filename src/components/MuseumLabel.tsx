@@ -1,12 +1,13 @@
 // The museum layer's label: printed type, straight edges, like a wall label.
-// Artist, title, year, medium, size and a link to the work on the Louvre's
-// site. Missing facts are shown as "TBD". No heads or doodles here.
+// Artist, title, year, medium, size and a link to the work on the museum's
+// site ("View at the Louvre"). Missing facts are shown as "TBD". No heads or doodles here.
 
 import type { Artwork } from "@/lib/types";
 
-type Props = { artwork: Artwork; museumUrl?: string; small?: boolean };
+/** `callName`: the museum in running text, "Louvre" (museum-context). */
+type Props = { artwork: Artwork; museumUrl?: string; callName: string; small?: boolean };
 
-export default function MuseumLabel({ artwork, museumUrl, small = false }: Props) {
+export default function MuseumLabel({ artwork, museumUrl, callName, small = false }: Props) {
   return (
     <div className={`min-w-0 flex-1 border border-line bg-mat leading-snug ${small ? "px-2.5 py-2 text-[13px]" : "px-3 py-2 text-sm"}`}>
       <p className="font-bold">{artwork.artist === "Unknown" ? "Unknown artist" : artwork.artist}</p>
@@ -17,10 +18,10 @@ export default function MuseumLabel({ artwork, museumUrl, small = false }: Props
       <p className="text-muted">{artwork.dimensions ?? "Size TBD"}</p>
       {museumUrl ? (
         <a href={museumUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ultramarine underline">
-          View at the Louvre&nbsp;→
+          View at the {callName}&nbsp;→
         </a>
       ) : (
-        <p className="text-muted">Louvre link TBD</p>
+        <p className="text-muted">{callName} link TBD</p>
       )}
     </div>
   );

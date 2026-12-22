@@ -1,8 +1,10 @@
 // The visit day (PRODUCT.md "Visit countdown"): the one day the player plans
-// to be at the Louvre, stored only in this browser's localStorage as a plain
-// local date, "YYYY-MM-DD". Losing it only asks for the day again.
+// to be at a museum, stored only in this browser's localStorage as a plain
+// local date, "YYYY-MM-DD". Losing it only asks for the day again. Each museum
+// keeps its own day ("05 · Five museums"): the Louvre's key is unchanged, the
+// others add their id.
 
-const VISIT_KEY = "louvre-before-you-go:visit:v1";
+const visitKey = (museum: string) => `louvre-before-you-go:visit:v1${museum === "louvre" ? "" : `:${museum}`}`;
 const DAY_MS = 86_400_000;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -28,9 +30,9 @@ export function daysUntil(visit: string, now = new Date()): number {
   return Math.round((utc(visit) - utc(todayIso(now))) / DAY_MS);
 }
 
-export function getVisit(): string | null {
+export function getVisit(museum = "louvre"): string | null {
   try {
-    const raw = window.localStorage.getItem(VISIT_KEY);
+    const raw = window.localStorage.getItem(visitKey(museum));
     return raw && ISO.test(raw) ? raw : null;
   } catch {
     return null;
@@ -38,10 +40,10 @@ export function getVisit(): string | null {
 }
 
 /** Saves a visit day; only a future date is accepted (returns false otherwise). */
-export function setVisit(visit: string): boolean {
+export function setVisit(visit: string, museum = "louvre"): boolean {
   if (!ISO.test(visit) || daysUntil(visit) < 1) return false;
   try {
-    window.localStorage.setItem(VISIT_KEY, visit);
+    window.localStorage.setItem(visitKey(museum), visit);
   } catch {
     // Storage blocked: the countdown simply isn't remembered.
   }

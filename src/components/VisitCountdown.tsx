@@ -12,6 +12,7 @@ import { useEffect, useId, useState } from "react";
 import { ttYarnSvg } from "@/doodles/tt-yarn";
 import { ttLine } from "@/lib/tt-lines";
 import { daysUntil, formatVisit, getVisit, setVisit, tomorrowIso } from "@/lib/visit";
+import { useMuseum } from "@/lib/museum-context";
 
 type State = { visit: string | null; editing: boolean };
 
@@ -20,10 +21,11 @@ export default function VisitCountdown() {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState(false);
   const inputId = useId();
+  const { id: museum, callName } = useMuseum();
 
   useEffect(() => {
-    setState({ visit: getVisit(), editing: false });
-  }, []);
+    setState({ visit: getVisit(museum), editing: false });
+  }, [museum]);
 
   if (!state) return <div className="mt-5 min-h-[188px]" aria-hidden="true" />;
 
@@ -33,20 +35,20 @@ export default function VisitCountdown() {
   const min = tomorrowIso();
 
   let sign: string;
-  if (days === null) sign = "When's your Louvre day?";
-  else if (passed) sign = "Hope the Louvre was lovely!";
-  else if (days === 0) sign = "Louvre day is today!";
-  else sign = `${days} ${days === 1 ? "day" : "days"} to the Louvre`;
+  if (days === null) sign = `When's your ${callName} day?`;
+  else if (passed) sign = `Hope the ${callName} was lovely!`;
+  else if (days === 0) sign = `${callName} day is today!`;
+  else sign = `${days} ${days === 1 ? "day" : "days"} to the ${callName}`;
 
   let big: string;
   let small: string;
-  if (days === null) { big = "?"; small = "pick your Louvre day"; }
+  if (days === null) { big = "?"; small = `pick your ${callName} day`; }
   else if (passed) { big = "♥"; small = "hope it was lovely"; }
-  else if (days === 0) { big = "Today!"; small = "Louvre day"; }
+  else if (days === 0) { big = "Today!"; small = `${callName} day`; }
   else { big = String(days); small = `${days === 1 ? "day" : "days"} to go`; }
 
   function save() {
-    if (!draft || !setVisit(draft)) {
+    if (!draft || !setVisit(draft, museum)) {
       setError(true);
       return;
     }
@@ -64,7 +66,7 @@ export default function VisitCountdown() {
       />
       <p className="mt-1 max-w-[300px] text-center font-hand text-xl leading-snug">
         <span className="sr-only">TT says: </span>
-        {ttLine(days === null ? "none" : passed ? "passed" : days === 0 ? "today" : "days", days ?? 0)}
+        {ttLine(days === null ? "none" : passed ? "passed" : days === 0 ? "today" : "days", days ?? 0, callName)}
       </p>
 
       <div className="mt-2 w-full text-center">

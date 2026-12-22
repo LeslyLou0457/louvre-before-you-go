@@ -92,9 +92,9 @@ export function getGallery(id: string, museum = "louvre"): GalleryChapter | null
     }
     rooms.push({
       key,
-      title: l.room ? `Room ${l.room}` : key,
+      title: l.roomLabel ?? key,
       ...(l.room && l.roomName ? { roomName: l.roomName } : {}),
-      where: `${l.wingName} · Floor ${floorLabel(l.floor)}`,
+      where: `${l.wingName} · ${l.floorName}`,
       wing: l.wing,
       floor: l.floor,
       offView: false,

@@ -14,7 +14,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import ReturnLink from "./ReturnLink";
 import { readOrigin, TRAIL, type Origin } from "@/lib/origin";
 import { getCompleted } from "@/lib/progress";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
 
 export type ChapterLevels = { id: string; levels: { levelId: string; title: string }[] };
 
@@ -38,6 +38,7 @@ function chapterName(id: string): string {
 
 export default function ClearedNext({ levelId, trailNext, trail, chapter, chapters, hasRound }: Props) {
   const base = useMuseumBase();
+  const { callName } = useMuseum();
   const [origin, setOrigin] = useState<Origin | null>(null);
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   useEffect(() => {
@@ -77,7 +78,7 @@ export default function ClearedNext({ levelId, trailNext, trail, chapter, chapte
     );
     next = { label: "Start the next level now", href: trailNext.href };
   } else if (trail) {
-    line = "That was the last one. You're ready for the Louvre.";
+    line = `That was the last one. You're ready for the ${callName}.`;
   } else {
     line = "That's the last level for now.";
   }

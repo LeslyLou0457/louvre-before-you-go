@@ -16,7 +16,7 @@ import { originHref, originLabel, readOrigin, TRAIL, type Origin } from "@/lib/o
 import { getPlays } from "@/lib/progress";
 import { roundPair } from "@/lib/rotation";
 import type { Artwork, Speaker } from "@/lib/types";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
 
 type Props = {
   id: string;
@@ -35,6 +35,7 @@ type Props = {
 
 export default function RoundCleared({ id, pool, roundSize, merges, artwork, museumUrl, next, narrator, onTrail }: Props) {
   const base = useMuseumBase();
+  const { callName } = useMuseum();
   const [pair, setPair] = useState<string[] | null>(null);
   const [origin, setOrigin] = useState<Origin>(TRAIL);
 
@@ -79,7 +80,7 @@ export default function RoundCleared({ id, pool, roundSize, merges, artwork, mus
       </section>
 
       <div>
-        <MuseumLabel artwork={artwork} museumUrl={museumUrl} />
+        <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} />
       </div>
 
       <div className="mt-auto flex flex-col items-center gap-3">

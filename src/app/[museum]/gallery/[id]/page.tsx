@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GalleryWalk from "@/components/GalleryWalk";
 import { galleryIds, getGallery } from "@/lib/gallery";
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, getBookMuseums } from "@/lib/museum-registry";
 
 // Static export: /gallery/01/ … /gallery/15/ and /gallery/beyond/, one painted
 // corridor per chapter with a work on view (PRODUCT.md "Gallery walk").
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  return galleryIds(params.museum).map((id) => ({ id }));
+// Every museum's pages at once ("bottom up"), so a museum with none adds nothing.
+export function generateStaticParams() {
+  return getBookMuseums().flatMap((m) => galleryIds(m.id).map((id) => ({ museum: m.id, id })));
 }
 
 type Params = { params: Promise<{ museum: string; id: string }> };

@@ -10,12 +10,13 @@ import { getBook } from "@/lib/catalogue";
 import { getRoundForLevel } from "@/lib/challenge";
 import { getLevel, getLevels, museumLink, narratorOf, nextTrailLevel } from "@/lib/content";
 import { isTrailLevel } from "@/lib/trail";
-import { getMuseum } from "@/lib/museum-registry";
+import { getMuseum, getBookMuseums } from "@/lib/museum-registry";
 
 export const dynamicParams = false;
 
-export async function generateStaticParams({ params }: { params: { museum: string } }) {
-  return getLevels(params.museum).map((l) => ({ id: l.lesson.id }));
+// Every museum's pages at once ("bottom up"), so a museum with none adds nothing.
+export function generateStaticParams() {
+  return getBookMuseums().flatMap((m) => getLevels(m.id).map((l) => ({ museum: m.id, id: l.lesson.id })));
 }
 
 type Params = { params: Promise<{ museum: string; id: string }> };
@@ -74,7 +75,7 @@ export default async function DonePage({ params }: Params) {
 
       {/* Wrapped so the label keeps its own height instead of stretching to fill the column. */}
       <div>
-        <MuseumLabel artwork={level.artwork} museumUrl={museumLink(level)} />
+        <MuseumLabel artwork={level.artwork} museumUrl={museumLink(level)} callName={getMuseum(museum).callName} />
       </div>
 
       <ClearedNext

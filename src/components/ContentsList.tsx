@@ -64,7 +64,7 @@ export default function ContentsList({ book }: { book: Book }) {
                     </span>
                     <span aria-hidden="true" className="min-w-3 flex-1 -translate-y-1 border-b-2 border-dotted border-[#a8a091]" />
                     <span className="whitespace-nowrap font-hand text-[1.2rem] font-bold tabular-nums">
-                      <span className="sr-only">{closed ? ", rooms " : c.roomRange ? ", rooms " : ""}</span>
+                      <span className="sr-only">{closed || c.roomRange ? `, ${book.roomWord.many.toLowerCase()} ` : ""}</span>
                       {page === "—" ? <span aria-hidden="true">—</span> : page}
                     </span>
                   </span>

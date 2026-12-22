@@ -13,6 +13,9 @@ import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
 import { galleryDoors } from "@/lib/gallery";
 import { isTrailLevel } from "@/lib/trail";
+import { bookParams, getMuseum } from "@/lib/museum-registry";
+
+export const generateStaticParams = bookParams;
 
 // The cover, home since 0.6 build step 3 (PRODUCT.md "Structure and
 // navigation"): the title, the cover copy, the way into the book, the
@@ -21,6 +24,10 @@ import { isTrailLevel } from "@/lib/trail";
 // /start/ unchanged.
 export default async function Cover({ params }: { params: Promise<{ museum: string }> }) {
   const { museum } = await params;
+  const reg = getMuseum(museum);
+  const cover = reg.cover!;
+  // "Louvre Before You Go" → "Louvre" / "Before You Go", on two lines.
+  const titleTop = reg.bookTitle.replace(/\s*Before You Go$/, "");
   const journey = getJourney(museum);
   const book = getBook(museum);
   const works = book.chapters.flatMap((c) => c.works);
@@ -50,23 +57,20 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
         All museums
       </Link>
       <header className="mt-1">
-        {/* The Louvre drawing floats top right, beside the eyebrow and the first title line only. */}
+        {/* The building drawing floats top right, beside the eyebrow and the first title line only. */}
         <div className="flow-root">
-          <LouvreDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />
+          {museum === "louvre" && <LouvreDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted">The Louvre · Paris</p>
+            <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted">{cover.eyebrow}</p>
             <h1 className="mt-1.5 font-hand text-[2.75rem] font-bold leading-[0.95]">
-              Louvre
+              {titleTop}
               <br />
               Before You Go
             </h1>
           </div>
         </div>
         <UnderlineDoodle className="mt-1 h-3 w-48" />
-        <p className="mt-3 text-[16.5px] leading-[1.6] text-[#3d3a35]">
-          The Louvre is home to treasures from across the world and across thousands of years. Meet 100 of its
-          masterpieces, and the stories behind them, before you go.
-        </p>
+        <p className="mt-3 text-[16.5px] leading-[1.6] text-[#3d3a35]">{cover.blurb}</p>
       </header>
 
       <VisitCountdown />
@@ -81,7 +85,8 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
         <CoverContinue levels={chapterLevels} />
       </div>
 
-      <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} />
+      {/* A museum's "Start here" five come once its levels are built ("05 · Five museums", build order). */}
+      {journey.length > 0 && <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} />}
 
       <GalleryHall doors={galleryDoors(museum)} />
 
@@ -89,8 +94,8 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
 
       <footer className="mt-7 border-t-[1.5px] border-line pt-3 text-[13px] leading-normal text-muted">
         <p>
-          Rooms and display status from each work&apos;s collections.louvre.fr record, {checked}. Rooms change; check
-          before you go.
+          {book.roomWord.many} and display status from each work&apos;s {cover.recordSite} record, {checked}.{" "}
+          {book.roomWord.many} change; check before you go.
         </p>
         <Link href={`/${museum}/about/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           About &amp; sources

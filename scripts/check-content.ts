@@ -14,40 +14,49 @@ import fs from "node:fs";
 import path from "node:path";
 import { sortContentFiles, validateContent } from "../src/lib/validate.ts";
 import { validateChallenge, type BaseInfo } from "../src/lib/validate-challenge.ts";
-import { validateCatalogue } from "../src/lib/validate-modules.ts";
-import { validateMuseums } from "../src/lib/museums.ts";
+import { LOUVRE_RULES, validateCatalogue, type CatalogueRules } from "../src/lib/validate-modules.ts";
+import { validateMuseums, type Museum } from "../src/lib/museums.ts";
 import { LEVEL_TIME_MODEL, levelTime } from "../src/lib/level-time.ts";
 import type { LessonNode } from "../src/lib/types.ts";
 import { isTrailLevel } from "../src/lib/trail.ts";
 
 const root = process.cwd();
 const contentDir = path.join(root, "content");
-const files = sortContentFiles(fs.readdirSync(contentDir));
 
 let errors = 0;
 let warnings = 0;
+let fileCount = 0;
+/** Lesson ids across every museum: they must never clash. */
 const ids = new Set<string>();
-const base = new Map<string, BaseInfo>();
-/** Level lesson id -> its file's artwork.id, for the catalogue's levelId links. */
-const levelArtwork = new Map<string, string>();
-/** Artwork id -> its level's slowest path in seconds, for the per-work budget. */
-const levelWorst = new Map<string, number>();
 // Round to whole seconds first, so 419.6 s reads 7:00, never 6:60.
 const fmt = (s: number) => {
   const t = Math.round(s);
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 };
 
+/**
+ * One museum's levels, close-up rounds and catalogue: the Louvre's in content/,
+ * every other museum's in content/<id>/ (PRODUCT.md "05 · Five museums").
+ */
+function checkMuseum(museum: string, dir: string, catalogueName: string | null, rules: CatalogueRules): void {
+const label = (f: string) => (museum === "louvre" ? f : `${museum}/${f}`);
+const files = sortContentFiles(fs.existsSync(dir) ? fs.readdirSync(dir) : []);
+fileCount += files.length;
+const base = new Map<string, BaseInfo>();
+/** Level lesson id -> its file's artwork.id, for the catalogue's levelId links. */
+const levelArtwork = new Map<string, string>();
+/** Artwork id -> its level's slowest path in seconds, for the per-work budget. */
+const levelWorst = new Map<string, number>();
 for (const file of files) {
   let data: unknown;
   try {
-    data = JSON.parse(fs.readFileSync(path.join(contentDir, file), "utf8"));
+    data = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
   } catch (e) {
-    console.log(`ERROR ${file}: invalid JSON (${(e as Error).message})`);
+    console.log(`ERROR ${label(file)}: invalid JSON (${(e as Error).message})`);
     errors++;
     continue;
   }
-  const report = validateContent(data, file);
+  const report = validateContent(data, label(file));
   const d = data as {
     artwork?: { id?: string; image?: string };
     speakers?: Record<string, unknown>;
@@ -92,14 +101,15 @@ for (const file of files) {
 }
 
 // Close-Up Challenge files.
-const challengeDir = path.join(contentDir, "challenge");
+const challengeDir = path.join(dir, "challenge");
 const challengeFiles = fs.existsSync(challengeDir) ? sortContentFiles(fs.readdirSync(challengeDir)) : [];
 const exists = (p: string) => fs.existsSync(path.join(root, "public", p));
 const artworks = new Set<string>();
 let allWorst = 0;
 let allRight = 0;
 for (const file of challengeFiles) {
-  const name = `challenge/${file}`;
+  const name = label(`challenge/${file}`);
+  fileCount++;
   let data: unknown;
   try {
     data = JSON.parse(fs.readFileSync(path.join(challengeDir, file), "utf8"));
@@ -153,10 +163,9 @@ if (challengeFiles.length) {
 }
 
 // The 0.6 catalogue.
-const catalogueFile = "modules.json";
-let catalogueCount = 0;
-if (fs.existsSync(path.join(contentDir, catalogueFile))) {
-  catalogueCount = 1;
+const catalogueFile = catalogueName ?? "";
+if (catalogueName && fs.existsSync(path.join(contentDir, catalogueFile))) {
+  fileCount++;
   let data: unknown;
   try {
     data = JSON.parse(fs.readFileSync(path.join(contentDir, catalogueFile), "utf8"));
@@ -165,7 +174,7 @@ if (fs.existsSync(path.join(contentDir, catalogueFile))) {
     errors++;
   }
   if (data !== undefined) {
-    const report = validateCatalogue(data, catalogueFile, levelArtwork);
+    const report = validateCatalogue(data, catalogueFile, levelArtwork, new Date(), rules);
     report.errors.forEach((m) => console.log(`ERROR ${m}`));
     report.warnings.forEach((m) => console.log(`warn  ${m}`));
     errors += report.errors.length;
@@ -173,16 +182,18 @@ if (fs.existsSync(path.join(contentDir, catalogueFile))) {
     if (!report.errors.length) console.log(`\nok    ${catalogueFile}`);
     const s = report.summary;
     console.log(
-      `        ${s.modules} modules + appendix, ${s.works} works (${s.appendix} in the appendix), ${s.withLevel} with a level, ${s.notOnView} not on view`,
+      `        ${s.modules} modules${s.appendix || rules.appendixRequired ? " + appendix" : ""}, ${s.works} works (${s.appendix} in the appendix), ${s.withLevel} with a level, ${s.notOnView} not on view`,
     );
   }
 }
 
+}
+
 // The museum registry (PRODUCT.md "05 · Five museums").
 const registryFile = "museums.json";
-let registryCount = 0;
+let museums: Museum[] = [];
 if (fs.existsSync(path.join(contentDir, registryFile))) {
-  registryCount = 1;
+  fileCount++;
   let data: unknown;
   try {
     data = JSON.parse(fs.readFileSync(path.join(contentDir, registryFile), "utf8"));
@@ -195,10 +206,22 @@ if (fs.existsSync(path.join(contentDir, registryFile))) {
     report.errors.forEach((m) => console.log(`ERROR ${m}`));
     errors += report.errors.length;
     if (!report.errors.length) console.log(`\nok    ${registryFile}`);
+    museums = report.museums;
     const byStatus = (s: string) => report.museums.filter((m) => m.status === s).length;
     console.log(`        ${report.museums.length} museums: ${byStatus("live")} live, ${byStatus("next")} next, ${byStatus("planned")} planned`);
   }
 }
 
-console.log(`\n${files.length + challengeFiles.length + catalogueCount + registryCount} files, ${errors} errors, ${warnings} warnings`);
+
+// Each museum: the Louvre first (content/ itself), then every museum with a folder.
+checkMuseum("louvre", contentDir, "modules.json", LOUVRE_RULES);
+for (const m of museums) {
+  if (m.id === "louvre") continue;
+  const dir = path.join(contentDir, m.id);
+  if (!fs.existsSync(dir) && !m.catalogue) continue;
+  console.log(`\n== ${m.name} (content/${m.id}/)`);
+  checkMuseum(m.id, dir, m.catalogue, { moduleCount: null, appendixRequired: false, urlPrefix: m.recordUrlPrefix ?? "https://" });
+}
+
+console.log(`\n${fileCount} files, ${errors} errors, ${warnings} warnings`);
 process.exit(errors ? 1 : 0);
