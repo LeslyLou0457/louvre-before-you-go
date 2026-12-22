@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HOME_FOOD_SVG, WORLD_MAP_BOX, WORLD_MAP_SVG, projectPin } from "@/doodles/home-art";
-import { getBook } from "@/lib/catalogue";
 import { getMuseums } from "@/lib/museum-registry";
 import type { Museum } from "@/lib/museums";
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 
 // The world map home (PRODUCT.md "05 · Five museums"): a schematic map with a
 // pin per museum, and the museums listed below it in the registry's order.
-// Only a live museum opens; the others say when they come.
+// Only a live museum opens ("Start your journey"); the others say when they come.
 
 /** Where each pin's name sits beside its dot, so close pins don't collide. */
 const LABEL_OFFSET: Record<string, { dx: string; dy: string }> = {
@@ -26,17 +25,8 @@ const LABEL_OFFSET: Record<string, { dx: string; dy: string }> = {
 /** The row titles from the approved mockup: the short name, spelled out where it is only initials. */
 const rowTitle = (m: Museum) => (m.id === "nga" ? m.name : m.shortName);
 
-function statusLine(m: Museum, ready: Record<string, string>): string {
-  if (m.status === "live") return ready[m.id] ?? "Open";
-  return m.status === "next" ? "Coming next" : "Coming soon";
-}
-
 export default function Home() {
   const museums = getMuseums();
-  const works = getBook().chapters.flatMap((c) => c.works);
-  const ready: Record<string, string> = {
-    louvre: `${works.filter((w) => w.level).length} of ${works.length} works ready`,
-  };
 
   return (
     <main className="soft-fade pb-10 pt-7">
@@ -92,7 +82,7 @@ export default function Home() {
         {museums.map((m) => {
           const live = m.status === "live";
           const chip = live ? (
-            <span className="rounded-full bg-[#E3C98F] px-2.5 py-[3px] text-[13px] font-bold text-[#1f1f1f]">{statusLine(m, ready)}</span>
+            <span className="btn-primary mt-1 !min-h-10 !px-4 !py-1 !text-lg">Start your journey</span>
           ) : m.status === "next" ? (
             <span className="rounded-full bg-ultramarine px-2.5 py-[3px] text-[13px] font-bold text-[#FFFDF8]">Coming next</span>
           ) : (
