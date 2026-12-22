@@ -15,6 +15,7 @@ import path from "node:path";
 import { sortContentFiles, validateContent } from "../src/lib/validate.ts";
 import { validateChallenge, type BaseInfo } from "../src/lib/validate-challenge.ts";
 import { validateCatalogue } from "../src/lib/validate-modules.ts";
+import { validateMuseums } from "../src/lib/museums.ts";
 import { LEVEL_TIME_MODEL, levelTime } from "../src/lib/level-time.ts";
 import type { LessonNode } from "../src/lib/types.ts";
 import { isTrailLevel } from "../src/lib/trail.ts";
@@ -177,5 +178,27 @@ if (fs.existsSync(path.join(contentDir, catalogueFile))) {
   }
 }
 
-console.log(`\n${files.length + challengeFiles.length + catalogueCount} files, ${errors} errors, ${warnings} warnings`);
+// The museum registry (PRODUCT.md "05 · Five museums").
+const registryFile = "museums.json";
+let registryCount = 0;
+if (fs.existsSync(path.join(contentDir, registryFile))) {
+  registryCount = 1;
+  let data: unknown;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(contentDir, registryFile), "utf8"));
+  } catch (e) {
+    console.log(`ERROR ${registryFile}: invalid JSON (${(e as Error).message})`);
+    errors++;
+  }
+  if (data !== undefined) {
+    const report = validateMuseums(data, registryFile, (name) => fs.existsSync(path.join(contentDir, name)));
+    report.errors.forEach((m) => console.log(`ERROR ${m}`));
+    errors += report.errors.length;
+    if (!report.errors.length) console.log(`\nok    ${registryFile}`);
+    const byStatus = (s: string) => report.museums.filter((m) => m.status === s).length;
+    console.log(`        ${report.museums.length} museums: ${byStatus("live")} live, ${byStatus("next")} next, ${byStatus("planned")} planned`);
+  }
+}
+
+console.log(`\n${files.length + challengeFiles.length + catalogueCount + registryCount} files, ${errors} errors, ${warnings} warnings`);
 process.exit(errors ? 1 : 0);
