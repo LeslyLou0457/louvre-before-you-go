@@ -38,6 +38,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-symphony-in-white-no-1-the-white-girl": "https://www.nga.gov/artworks/12198-symphony-white-no-1-white-girl",
   "nga-skater": "https://www.nga.gov/artworks/39729-skater-portrait-william-grant",
   "nga-la-mousme": "https://www.nga.gov/artworks/46626-la-mousme",
+  "nga-lucretia": "https://www.nga.gov/artworks/83-lucretia",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
