@@ -22,6 +22,7 @@
 export const IMAGE_SOURCE: Record<string, string> = {
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
+  "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

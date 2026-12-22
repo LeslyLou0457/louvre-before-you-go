@@ -1,0 +1,314 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-feast-of-the-gods",
+    "title": "The Feast of the Gods",
+    "artist": "Giovanni Bellini and Titian",
+    "year": "1514/1529",
+    "image": "/images/nga-feast-of-the-gods.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "170.2 × 188 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1138-feast-gods"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-feast-of-the-gods-1",
+      "order": 1,
+      "title": "Two painters, one party",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Bellini painted this feast for Duke Alfonso d'Este's private rooms and signed it 1514 on the wine tub; Titian later reworked it, above all the landscape behind, and the old sources still disagree about why.",
+      "sources": [
+        "https://www.nga.gov/artworks/1138-feast-gods",
+        "https://www.nga.gov/stories/articles/layers-power-feast-gods",
+        "https://archive.org/details/livesofmostemine09vasauoft",
+        "https://archive.org/details/paintingnorthitaly01crow",
+        "https://archive.org/details/lifetimesoftitia01crowuoft",
+        "https://archive.org/details/fastitristiapont00ovid"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Gods and nymphs picnic in a wood: wine, fruit, glass jugs, a sleepy nymph, a donkey. Mercury sits among them with his snake-twined staff.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Old Bellini started this party. I arrived later. Look for his name first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Bellini signed and dated it 1514. Where?",
+          "choices": [
+            {
+              "label": "On a rock in the corner",
+              "next": "b1a"
+            },
+            {
+              "label": "On a paper stuck to the wine tub",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the back of the canvas",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not on a rock.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Corners are a natural place for a name.",
+            "truth": "On a slip of paper stuck to the wooden wine tub, lower right.",
+            "evidence": "NGA object page; Vasari (1568); Crowe and Cavalcaselle (1871)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It reads JOANNES BELLINUS VENETUS P. MDXIIII. Vasari saw it there too: \"On that vat Gian Bellini wrote these words\" (tr. de Vere).",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not on the back.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "You can't spot a name at first glance.",
+            "truth": "It's in the picture, on a slip of paper on the wine tub.",
+            "evidence": "NGA object page; Vasari (1568); Crowe and Cavalcaselle (1871)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The canvas was the first of a set of bacchanals, wine-soaked scenes of gods and their followers.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was this tipsy party painted for?",
+          "choices": [
+            {
+              "label": "A duke, for his private rooms",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A church, for its altar",
+              "next": "b2b"
+            },
+            {
+              "label": "A city hall, for all to see",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Alfonso d'Este, Duke of Ferrara, wanted his \"alabaster chambers\" in the castle hung with the best painters of his time.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not with this subject.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Big painted canvases make you think of churches.",
+            "truth": "It was made for the private rooms of Alfonso d'Este, Duke of Ferrara.",
+            "evidence": "NGA object page; Crowe and Cavalcaselle (1881); Vasari (1568)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not for the public.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A painting this big seems made for a crowd.",
+            "truth": "It hung in the duke's own rooms in his castle at Ferrara.",
+            "evidence": "NGA object page; Crowe and Cavalcaselle (1881); Vasari (1568)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Titian later reworked Bellini's canvas. What did he change most?",
+          "choices": [
+            {
+              "label": "The gods' faces",
+              "next": "b3a"
+            },
+            {
+              "label": "He added the sleeping nymph",
+              "next": "b3b"
+            },
+            {
+              "label": "The landscape behind them",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the faces.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Faces are where a great painter would want to show off.",
+            "truth": "The landscape behind, above all the rocky hill.",
+            "evidence": "NGA article (2025); Crowe and Cavalcaselle (1881)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "She was already there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She's the most daring figure in the picture.",
+            "truth": "Titian's hand shows in the background landscape.",
+            "evidence": "NGA article (2025); Crowe and Cavalcaselle (1881)."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Crowe and Cavalcaselle \"distinctly\" recognised his hand in the background in the 1870s, and the National Gallery's own study names the big rocky landscape.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Titian went on to paint more bacchanals for the same rooms: the Bacchanal of the Andrians, now in Madrid, and Bacchus and Ariadne, now in London.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Same duke, same rooms. My pictures had to live beside his."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "So why did a second painter work on Bellini's picture?",
+          "choices": [
+            {
+              "label": "Bellini asked Titian to help",
+              "next": "b4a"
+            },
+            {
+              "label": "The sources disagree",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Bellini died halfway through",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No source says that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a friendly handover.",
+            "truth": "The sources give different reasons, and none says Bellini asked.",
+            "evidence": "Vasari (1568); Crowe and Cavalcaselle (1881); NGA article (2025)."
+          },
+          "next": "n4"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. Vasari says Bellini was too old to finish. Crowe and Cavalcaselle doubted he left it unfinished and wondered about damage. The National Gallery suggests the changes matched it to Titian's paintings in the room.",
+          "next": "n4"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not what the evidence shows.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was old, and he did die soon after.",
+            "truth": "Bellini signed and dated it 1514, so he saw it through to a signed picture. The reason for the later changes is debated.",
+            "evidence": "NGA inscription; Vasari (1568); Crowe and Cavalcaselle (1871)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "At the party itself, look right: a man lifts the dress of a sleeping nymph, and a donkey stands to the left. The Roman poet Ovid tells a similar tale in his Fasti.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In Ovid's tale, a god creeps up on a sleeping nymph. What spoils it?",
+          "choices": [
+            {
+              "label": "Jupiter throws a thunderbolt",
+              "next": "b5a"
+            },
+            {
+              "label": "The nymph only pretends to sleep",
+              "next": "b5b"
+            },
+            {
+              "label": "A donkey brays and wakes her",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No thunder in this tale.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Thunder is the classic way a god steps in.",
+            "truth": "Silenus's donkey brays, the nymph wakes and runs, and everyone laughs at the god.",
+            "evidence": "Ovid, Fasti I (tr. Riley, 1851); NGA article (2025)."
+          },
+          "next": "n5"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "She really is asleep.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It would make a neat twist.",
+            "truth": "She sleeps deeply until a donkey's bray wakes her.",
+            "evidence": "Ovid, Fasti I (tr. Riley, 1851); NGA article (2025)."
+          },
+          "next": "n5"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. In Ovid, \"braying with hoarse throat, the ass that bore Silenus\" wakes the nymph, who flees, and the god is laughed at by all (tr. H. T. Riley, 1851).",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The canvas later went to Rome, then to Alnwick Castle in England, and finally to Washington.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Two painters, one feast. Can you see where he stops and I begin?"
+          }
+        }
+      }
+    }
+  ]
+}
