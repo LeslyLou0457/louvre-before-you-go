@@ -812,7 +812,7 @@ Added 22 Dec 2026 from the product owner's brief of the same day. **The product 
 - A **simple world map** with five museums marked where they are: the **Louvre** (Paris), the **Uffizi** (Florence), the **National Gallery of Art** (Washington, DC; "NGA" read as the Washington museum because the brief pairs the US with the hot dog), **MoMA** (New York) and the **Palace Museum** (Beijing).
 - For each museum, **its 100 most outstanding works**, split into **topics that follow the museum's own official site** (its areas, themes, rooms and galleries), with a level and a close-up round per work, researched and written to exactly the same rules as the Louvre.
 - **Everything else identical** across museums: the book (cover, contents, topics, map), the gallery walk, the painted artist heads, TT and Lulu, Lesly, the visit countdown, the art style.
-- **The one difference: the progress bar is a food from the museum's country.** France a baguette, Italy a long strand of pasta, the US a hot dog, China a tanghulu (candied hawthorn skewer).
+- **Two things differ by museum.** The progress bar is a food from the museum's country: France a baguette, Italy a long strand of pasta, the US a hot dog, China a tanghulu (candied hawthorn skewer). And each museum's gallery walk carries **its own architecture**: walls, ornament and wall labels in the character of that building, the Louvre's palace rooms for the Louvre, modernist white rooms for MoMA (added 22 Dec 2026, product owner).
 
 ### The museums at a glance
 
@@ -839,8 +839,9 @@ All of "02 · How a level plays", "Close-up rounds", "CONTENT", "CONTENT PIPELIN
 - **Same art style.** Everything new (the world map, each museum's building drawing and map, the four foods) is drawn in the approved gouache style of `design/STYLE_GUIDE.md`, by the same generator as the heads and cats, and shown to the product owner as a mockup before it is built in.
 - **English everywhere.** The Palace Museum's works get English titles as their labels; the original Chinese title sits beside them on the label sheet with `lang="zh"`, as French titles do today. The Chinese names of TT and Lulu wait for a future Chinese version.
 
-### The only difference: the progress bar
+### What differs: the progress bar and the building
 
+**The progress bar.** 
 Each museum uses its country's food, drawn in the baguette v1 style, with Lulu eating it from the left; everything else about the bar (pinned to the bottom, one equal share per answered question, the accessible "n of N questions answered" label, the bite on right and wrong alike) stays as in "Visit countdown and baguette progress".
 
 | Country | Museums | Food | How Lulu eats it |
@@ -850,11 +851,13 @@ Each museum uses its country's food, drawn in the baguette v1 style, with Lulu e
 | USA | NGA, MoMA | Hot dog, a long one in its bun | Bites along it from the left end |
 | China | Palace Museum | Tanghulu, a skewer of candied hawthorns | Eats the end piece; the skewer holds as many hawthorns as the level has questions, so each answer is one whole hawthorn |
 
+**The building in the gallery walk** (product owner, 22 Dec 2026: every museum keeps its own architectural character; the walk is about art history, so the rooms can't be generic). The corridor, its ornament and its wall labels are drawn per museum, in the same gouache style, from the building's documented architecture, never a copy of a photo: for the Louvre its palace rooms (painted and gilded ceilings, mouldings, the Grande Galerie's skylit vault); for MoMA a modernist white cube in the Bauhaus and International Style line; for the NGA, the Uffizi and the Palace Museum their own documented features, researched with each museum's catalogue step (no detail drawn without a source that the building has it). Each museum's corridor art is one swappable set of drawings, like the map, and is shown to the product owner as a mockup before it is built. The motion and accessibility rules of "Gallery walk" hold for every museum.
+
 ### How the product changes to hold five museums
 
 - **New home: the world map.** `/` becomes a simple flat world map in the gouache style with five pins: Paris, Florence, Washington, New York and Beijing (Washington and New York sit close together, so their labels fan out with short leader lines). Each pin is a real button with the museum's name, city and an honest count ("93 of 100 works ready"); a museum with no levels yet reads "Coming soon" and opens its cover anyway. Like the Louvre map, it has a list version underneath and is never the only way in. It is labelled "Schematic, not to scale"; it shows countries only roughly and draws no borders that could be argued over.
 - **Each museum is its own book under its own path:** `/louvre/`, `/uffizi/`, `/nga/`, `/moma/`, `/palace-museum/`, each with the same pages as today's Louvre (`/<museum>/map/`, `/<museum>/contents/`, `/<museum>/chapter/<n>/`, `/<museum>/gallery/<n>/`, `/<museum>/start/`). Every Louvre link that exists today keeps working: the old paths become static redirect pages to the new ones.
-- **Data:** one registry, `content/museums.json` (id, name, city, country, map pin, food, the words the museum uses for its places, and the link pattern of its online records), and one catalogue per museum, `content/<museum>/modules.json`, in today's format. Level and challenge files stay as they are; new lesson ids start with the museum id (`nga-ginevra-de-benci-1`) so they never clash. Progress keeps the existing localStorage keys and adds no new ones, so every Louvre player keeps every tick.
+- **Data:** one registry, `content/museums.json` (id, name, city, country, map pin, food, gallery architecture set, the words the museum uses for its places, and the link pattern of its online records), and one catalogue per museum, `content/<museum>/modules.json`, in today's format. Level and challenge files stay as they are; new lesson ids start with the museum id (`nga-ginevra-de-benci-1`) so they never clash. Progress keeps the existing localStorage keys and adds no new ones, so every Louvre player keeps every tick.
 - **Places in each museum's own words:** the location fields generalise from the Louvre's wing, floor and room to what each museum uses (Uffizi: floor and room; NGA: building, floor, gallery; MoMA: floor and gallery; Palace Museum: hall and gallery). The label always says it the museum's way, and the link reads "View at the <museum> →".
 - **Visit countdown per museum:** TT's sign asks for that museum's day ("When's your Uffizi day?"); each museum keeps its own date.
 - **The content check** learns each museum's record links and place words, and keeps every existing rule.
@@ -879,8 +882,8 @@ The same steps that built the Louvre, in order. Steps 1–3 happen once per muse
 
 ### Build order
 
-1. **Framework first, with the Louvre only** (one PR each, nothing visible changes for Louvre players except the new home): the museum registry and per-museum paths with redirects; the world map home; the food progress bar as a swappable part; the per-museum countdown. The world map and the three new foods are shown to the product owner as mockups before they are built in.
-2. **The next museum's catalogue:** its 100, its topics, its building drawing and map, its rights check, for the product owner to approve.
+1. **Framework first, with the Louvre only** (one PR each, nothing visible changes for Louvre players except the new home): the museum registry and per-museum paths with redirects; the world map home; the food progress bar and the gallery walk's architecture as swappable parts; the per-museum countdown. The world map and the three new foods are shown to the product owner as mockups before they are built in.
+2. **The next museum's catalogue:** its 100, its topics, its building drawing and map, its gallery architecture, its rights check, for the product owner to approve.
 3. **Its content in batches**, as for the Louvre, then its "Start here" five.
 4. Then the next museum, in the order below.
 
@@ -909,7 +912,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
-| 2026-12-22 | Five museums planned on a world map (Louvre, Uffizi, National Gallery of Art in Washington, MoMA, Palace Museum), 100 works each, topics from each museum's own site, the same features and art everywhere, and a country food as the progress bar (baguette, long pasta, hot dog, tanghulu). The product owner said go the same day and chose the NGA next. Product owner, "05 · Five museums" |
+| 2026-12-22 | Five museums planned on a world map (Louvre, Uffizi, National Gallery of Art in Washington, MoMA, Palace Museum), 100 works each, topics from each museum's own site, the same features and art everywhere, and a country food as the progress bar (baguette, long pasta, hot dog, tanghulu). Same day: each museum's gallery walk also gets its own architecture (Louvre palace ornament, MoMA modernist), drawn from documented features. The product owner said go the same day and chose the NGA next. Product owner, "05 · Five museums" |
 | 2026-12-21 | The Louvre's own record photo may be used, credited and linked as its terms require, when no public-domain or CC0 photo of a work exists; first used for the Palissy basin. Product owner's choice on 21 Dec 2026 ("Image rights") |
 | 2026-12-15 | TT and Lulu in the gallery walk: they run to keep up as you move and play when you stop; the second approved exception to "one loop per screen" ("Gallery walk") |
 | 2026-12-15 | Gallery walk: one 2D painted corridor per module, works hung room by room with a schematic-hang note, tap for the work sheet and its level; the product owner chose 2D over 3D. "Boundaries" now excludes only 3D walk-throughs ("Gallery walk") |
