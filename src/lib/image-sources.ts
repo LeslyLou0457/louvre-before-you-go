@@ -12,10 +12,16 @@
 // allow in digital educational publications with the record's credit and a
 // permalink. Its entry here is that record's URL, not a Commons page.
 //
+// The National Gallery of Art's photos (PRODUCT.md "05 · Five museums") come
+// from its open-access images, CC0, at 1920 px on the long edge through the
+// NGA's IIIF service, recompressed only; their entry is the work's nga.gov page.
+//
 // The credit shown on the site comes from the content JSON
 // (artwork.imageCredit); the About page links each photo to this page.
 
 export const IMAGE_SOURCE: Record<string, string> = {
+  // National Gallery of Art, open access (CC0).
+  "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
