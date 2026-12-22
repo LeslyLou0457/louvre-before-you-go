@@ -31,6 +31,8 @@ export type Museum = {
   bar: Bar;
   /** The building's look in the gallery walk. */
   architecture: string;
+  /** The word narrators say hello with, in the museum's country: "Bonjour!", "Hello!". */
+  greeting: string;
   status: MuseumStatus;
   /** Catalogue file in content/, or null before the museum is built in. */
   catalogue: string | null;
@@ -51,7 +53,7 @@ export type MuseumRegistry = { museums: Museum[] };
 
 const KEYS = new Set([
   "id", "name", "shortName", "bookTitle", "callName", "cover", "city", "country", "timeZone", "pin", "bar",
-  "architecture", "status", "catalogue", "recordUrlPrefix",
+  "architecture", "greeting", "status", "catalogue", "recordUrlPrefix",
 ]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
@@ -92,7 +94,7 @@ export function validateMuseums(
     if (!isText(m.id) || !SLUG.test(m.id)) err(`${at}: id must be a lowercase slug`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
     else ids.add(m.id);
-    for (const k of ["name", "shortName", "bookTitle", "callName", "city", "country", "architecture"] as const) {
+    for (const k of ["name", "shortName", "bookTitle", "callName", "city", "country", "architecture", "greeting"] as const) {
       if (!isText(m[k])) err(`${at}: ${k} must be text`);
     }
     if (isText(m.architecture) && !SLUG.test(m.architecture)) err(`${at}: architecture must be a slug`);

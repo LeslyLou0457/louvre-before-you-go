@@ -22,6 +22,8 @@ export type MuseumInfo = {
   bar: Bar;
   /** The gallery walk's architecture (doodles/gallery-style): "louvre-palace", "nga-classical". */
   architecture: string;
+  /** What narrators say hello with: "Bonjour!" at the Louvre, "Hello!" at the NGA. */
+  greeting: string;
 };
 
 export const LOUVRE_INFO: MuseumInfo = {
@@ -32,6 +34,7 @@ export const LOUVRE_INFO: MuseumInfo = {
   callName: "Louvre",
   bar: "baguette",
   architecture: "louvre-palace",
+  greeting: "Bonjour!",
 };
 
 const Ctx = createContext<MuseumInfo>(LOUVRE_INFO);
