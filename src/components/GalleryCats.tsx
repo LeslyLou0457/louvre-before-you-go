@@ -5,8 +5,8 @@
 // place in the corridor, so when you swipe they slide away with the floor,
 // turn the way you are going and run to catch up, Lulu just ahead of the
 // middle and TT chasing her. They never leave the window. Once both have
-// caught up and the corridor is still, they play (CSS loops in globals.css,
-// "gallery cats"), and the loop pauses while the work sheet is open.
+// caught up and the corridor is still, they play one of four scenes in turn
+// (CSS loops in globals.css, "gallery cats"), paused while the work sheet is open.
 //
 // Decoration only: hidden from screen readers, never takes a tap. The frame
 // loop runs only while something moves. Reduced motion: no loop, no play;
@@ -32,13 +32,10 @@ export default function GalleryCats({
   scroller,
   height,
   paused,
-  calm = false,
 }: {
   scroller: RefObject<HTMLDivElement | null>;
   height: number;
   paused: boolean;
-  /** Calm (the cover's hall): the cats only run to keep up, with no play or tail loop when still. */
-  calm?: boolean;
 }) {
   const lulu = useRef<Cat>({ el: null, x: 0, width: LULU_W, maxV: 7, dir: 1, running: false });
   const tt = useRef<Cat>({ el: null, x: 0, width: TT_W, maxV: 8.5, dir: 1, running: false });
@@ -85,7 +82,21 @@ export default function GalleryCats({
     T.x = L.x - GAP - 10;
     draw(L, lastSl);
     draw(T, lastSl);
-    if (!calm) root.classList.add("is-play");
+    // Four play scenes (globals.css, "gallery cats"): each stop starts the next one,
+    // and a long stop moves on to the next every two loops.
+    let scene = 0;
+    let sceneTimer = 0;
+    const play = () => {
+      root.dataset.scene = String(scene);
+      scene = (scene + 1) % 4;
+      root.classList.add("is-play");
+      window.clearInterval(sceneTimer);
+      sceneTimer = window.setInterval(() => {
+        root.dataset.scene = String(scene);
+        scene = (scene + 1) % 4;
+      }, 12800);
+    };
+    play();
 
     const step = (c: Cat, target: number, sl: number, w: number) => {
       const dx = target - c.x;
@@ -122,13 +133,14 @@ export default function GalleryCats({
           L.dir = T.dir = way;
           draw(L, sl);
           draw(T, sl);
-          if (!calm) playTimer = window.setTimeout(() => root.classList.add("is-play"), 500);
+          playTimer = window.setTimeout(play, 500);
         }
       }
     };
 
     const onScroll = () => {
       window.clearTimeout(playTimer);
+      window.clearInterval(sceneTimer);
       root.classList.remove("is-play");
       if (!raf) raf = requestAnimationFrame(tick);
     };
@@ -140,14 +152,15 @@ export default function GalleryCats({
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);
       window.clearTimeout(playTimer);
+      window.clearInterval(sceneTimer);
     };
-  }, [scroller, calm]);
+  }, [scroller]);
 
   return (
     <div
       ref={layer}
       aria-hidden="true"
-      className={`gc-layer pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${paused ? "is-paused" : ""} ${calm ? "is-calm" : ""}`}
+      className={`gc-layer pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${paused ? "is-paused" : ""}`}
       style={{ height }}
     >
       <div ref={(el) => void (tt.current.el = el)} className="gc gc-tt" style={{ width: TT_W }}>

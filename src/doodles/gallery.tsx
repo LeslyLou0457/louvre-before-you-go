@@ -1,13 +1,17 @@
 // The painted corridor of the gallery walk (PRODUCT.md "Gallery walk"), in the
 // gouache mode of the artist heads (design/STYLE_GUIDE.md): no outlines, flat,
 // slightly irregular painted shapes and the shared gouache texture. One SVG per
-// room: ceiling with skylights, cornice, wall, dado, parquet, a doorway, a bench,
-// and the empty frames and plinths the photos sit in. Pure decoration: it says
-// nothing about the real rooms. The artwork photos are never drawn here; the
-// gallery component lays them on top as plain images.
+// room: ceiling, cornice, wall dressing, dado, floor, a doorway, benches, a
+// room's own feature, and the empty frames and plinths the photos sit in. The
+// architecture comes from the museum's style (./gallery-style): named rooms
+// follow published descriptions, the rest is the palace's shared decoration.
+// The artwork photos are never drawn here; the gallery lays them on top as
+// plain images.
 //
 // Shapes wobble by a seeded generator, so server and client draw the same.
 
+import type { ReactNode } from "react";
+import type { RoomLook } from "./gallery-style/types";
 
 /**
  * The shared gouache texture (./gouache) with the same painted edges but half
@@ -31,41 +35,39 @@ function SceneFilter({ id }: { id: string }) {
 
 /** Scene geometry, in CSS pixels (the SVG's viewBox matches its box, so nothing scales). */
 export const SCENE = {
-  height: 400,
-  door: 104,
-  bay: 232,
+  height: 470,
+  door: 150,
+  bay: 260,
   end: 48,
-  ceiling: 22,
-  cornice: 36,
-  dado: 290,
-  wainscot: 300,
-  floor: 336,
+  /** The extra stretch of wall a room's feature takes (the caryatids). */
+  featureW: 250,
+  ceiling: 70,
+  cornice: 88,
+  dado: 344,
+  wainscot: 354,
+  floor: 396,
+  doorTop: 246,
+  doorW: 70,
   /** Photo boxes: a painting's frame centre, and the plinth's top. */
-  frameCentreY: 160,
-  frameMaxW: 172,
-  frameMaxH: 176,
+  frameCentreY: 212,
+  frameMaxW: 200,
+  frameMaxH: 196,
   frameBorder: 12,
-  plinthTop: 218,
-  plinthCapW: 150,
-  plinthBodyW: 124,
-  plinthBottom: 360,
-  objectMaxW: 142,
-  objectMaxH: 132,
+  plinthTop: 276,
+  plinthCapW: 176,
+  plinthBodyW: 146,
+  plinthBottom: 432,
+  objectMaxW: 170,
+  objectMaxH: 158,
   /** Placeholder sizes when a work has no photo yet. */
-  ghostFrame: { w: 128, h: 156 },
-  ghostObject: { w: 112, h: 112 },
+  ghostFrame: { w: 140, h: 172 },
+  ghostObject: { w: 124, h: 124 },
   /** The white mat around every photo. */
   mat: 4,
 };
 
-/** Four wall tones in the style-guide palette, picked per room; decoration only. */
-const WALLS = [
-  { wall: "#e8d9bf", wain: "#d2bd98", cornice: "#d8c6a5" },
-  { wall: "#d9dfcb", wain: "#b8c2a4", cornice: "#c7cfb4" },
-  { wall: "#ecd3c3", wain: "#d6ad97", cornice: "#dfbea9" },
-  { wall: "#d8dde3", wain: "#b3bccb", cornice: "#c4cbd5" },
-];
-const OFF_WALL = { wall: "#e6e1d8", wain: "#cfc7b9", cornice: "#d9d2c6" };
+/** The bands of a wall, top to bottom: shared by a room and the cover's hall. */
+type Bands = { height: number; ceiling: number; cornice: number; dado: number; wainscot: number; floor: number };
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -91,6 +93,143 @@ function blob(x: number, y: number, w: number, h: number, r: () => number, amp =
   return `M${pts.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join("L")}Z`;
 }
 
+
+/** Ceiling, cornice, wall dressing, rails and floor for one stretch of wall. */
+function Architecture({
+  width,
+  g,
+  look,
+  r,
+  posts,
+  panels = true,
+}: {
+  width: number;
+  g: Bands;
+  look: RoomLook;
+  r: () => number;
+  /** Where pilasters or columns stand, between the bays. */
+  posts: number[];
+  /** Moulded panels between the posts (off in the hall, where doors fill the bays). */
+  panels?: boolean;
+}) {
+  const out: ReactNode[] = [];
+  const k = (n: string) => `${n}${out.length}`;
+  const W = width + 12;
+  const add = (d: string, fill: string, opacity?: number) => out.push(<path key={k("p")} d={d} fill={fill} opacity={opacity} />);
+
+  // Wall.
+  add(blob(-6, -6, W, g.floor + 12, r, 1), look.wall);
+
+  // Ceiling band.
+  const cb = g.ceiling;
+  if (look.ceiling === "flat") {
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#f4ecdc");
+    for (let x = 60; x < width - 40; x += 180) add(blob(x, cb * 0.3, 96, cb * 0.35, r, 1.2), "#fbf6ea");
+  } else if (look.ceiling === "skylight") {
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#efe6d2");
+    add(blob(-6, cb * 0.18, W, cb * 0.62, r, 1), "#dce6ea");
+    for (let x = 8; x < width; x += 24) add(blob(x, cb * 0.18, 3, cb * 0.62, r, 0.4), "#bfcad0");
+    add(blob(-6, cb * 0.12, W, 4, r, 0.6), look.trim);
+    add(blob(-6, cb * 0.8, W, 4, r, 0.6), look.trim);
+  } else if (look.ceiling === "vault") {
+    add(blob(-6, -6, W, cb + 6, r, 1.2), look.cornice);
+    const rows = 2;
+    const h = (cb - 12) / rows;
+    for (let row = 0; row < rows; row++)
+      for (let x = 6 + (row % 2) * 17; x < width; x += 34) {
+        add(blob(x, 6 + row * h, 26, h - 6, r, 0.8), look.wain);
+        add(blob(x + 10, 6 + row * h + (h - 6) / 2 - 3, 6, 6, r, 0.5), look.wall);
+      }
+  } else if (look.ceiling === "gilt") {
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#e7d49c");
+    for (let x = 20; x < width; x += 150) {
+      add(blob(x, 8, 110, cb - 16, r, 1), "#b98e35");
+      add(blob(x + 6, 13, 98, cb - 26, r, 1), "#e9dcb4");
+      add(blob(x + 34, 15, 42, cb - 30, r, 1.2), "#a9c0d0");
+    }
+  } else {
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#e3edf1");
+    for (let x = 4; x < width; x += 28) add(blob(x, 0, 3, cb, r, 0.4), "#b8c2c7");
+    add(blob(-6, cb * 0.45, W, 3, r, 0.4), "#b8c2c7");
+  }
+
+  // Cornice: dentils over an egg-and-dart band.
+  const ch = g.cornice - g.ceiling;
+  add(blob(-6, cb, W, ch, r, 1.2), look.cornice);
+  for (let x = 2; x < width; x += 11) add(blob(x, cb + 2, 6, ch * 0.32, r, 0.5), look.wain);
+  for (let x = 4; x < width; x += 14) add(blob(x, cb + ch * 0.48, 8, ch * 0.42, r, 0.6), look.trim);
+
+  // Wall dressing.
+  const top = g.cornice + 6;
+  const bottom = g.dado - 6;
+  if (look.walls === "red-gold") {
+    add(blob(-6, g.cornice, W, 9, r, 0.6), look.trim);
+    for (let x = 6; x < width; x += 22) add(blob(x, g.cornice + 12, 10, 6, r, 0.5), look.trim, 0.8);
+  }
+  if (look.walls === "stone") {
+    for (let y = top + 28; y < g.dado; y += 34) add(blob(-6, y, W, 2.5, r, 0.4), look.wain);
+    let row = 0;
+    for (let y = top; y < g.dado - 20; y += 34, row++)
+      for (let x = (row % 2) * 36 + 10; x < width; x += 72) add(blob(x, y + 2, 2.5, 26, r, 0.4), look.wain);
+  }
+  if (panels && (look.walls === "panels" || look.walls === "red-gold" || look.walls === "gilt-panels")) {
+    const edges = [0, ...posts, width];
+    const trim = look.walls === "panels" ? look.wain : look.trim;
+    for (let i = 0; i + 1 < edges.length; i++) {
+      const x0 = edges[i] + 22, x1 = edges[i + 1] - 22;
+      if (x1 - x0 < 40) continue;
+      add(blob(x0, top + 14, x1 - x0, bottom - top - 28, r, 0.8), trim, look.walls === "panels" ? 0.55 : 1);
+      add(blob(x0 + 4, top + 18, x1 - x0 - 8, bottom - top - 36, r, 0.8), look.wall);
+    }
+  }
+  for (const x of posts) {
+    if (look.walls === "columns") {
+      for (const dx of [-12, 12]) {
+        add(blob(x + dx - 7, top + 10, 14, bottom - top - 10, r, 0.6), "#d8c3bb");
+        add(blob(x + dx + 2, top + 10, 4, bottom - top - 10, r, 0.4), "#bfa79e");
+        add(blob(x + dx - 10, top, 20, 12, r, 0.6), look.trim);
+        add(blob(x + dx - 10, bottom - 6, 20, 10, r, 0.6), look.cornice);
+      }
+    } else if (look.walls !== "stone" && look.feature !== "windows") {
+      const pil = look.walls === "gilt-panels" ? look.trim : look.cornice;
+      add(blob(x - 9, top + 10, 18, bottom - top - 10, r, 0.6), pil);
+      add(blob(x - 14, top, 28, 12, r, 0.6), look.trim);
+      add(blob(x - 13, bottom - 6, 26, 10, r, 0.6), look.wain);
+    }
+  }
+
+  // Dado rail and wainscot.
+  add(blob(-6, g.dado, W, g.wainscot - g.dado, r, 1), look.trim === look.cornice ? look.cornice : look.trim);
+  add(blob(-6, g.wainscot, W, g.floor - g.wainscot + 4, r, 1.2), look.wain);
+
+  // Floor.
+  if (look.floor === "parquet") {
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#c99d6a");
+    for (let x = -20, i = 0; x < width + 20; x += 26, i++)
+      if (i % 2)
+        add(
+          `M${(x + (r() - 0.5) * 2).toFixed(1)} ${g.floor + 2}L${x + 24} ${g.floor + 2}L${x + 10} ${g.height}L${x - 14} ${g.height}Z`,
+          "#b88a58",
+        );
+  } else if (look.floor === "marble") {
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#d9cbbd");
+    const fh = g.height - g.floor;
+    for (let x = -10, i = 0; x < width + 10; x += 30, i++) {
+      add(blob(x, g.floor + 2 + (i % 2) * (fh / 2), 30, fh / 2, r, 0.6), "#9c6e5e");
+    }
+  } else {
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cbbfa8");
+    for (let y = g.floor + 22; y < g.height; y += 24) add(blob(-6, y, W, 2, r, 0.4), "#b0a389");
+    for (let x = 30; x < width; x += 90) add(blob(x, g.floor + 2, 2, g.height - g.floor, r, 0.4), "#b0a389");
+  }
+  return <>{out}</>;
+}
+
+/** The arched doorway at a room's start. */
+function doorway(x: number, w: number, top: number, floor: number) {
+  return `M${x} ${floor + 2}L${x} ${top + 24}Q${x + 1} ${top - 6} ${x + w / 2} ${top - 8}Q${x + w - 1} ${top - 6} ${x + w} ${top + 24}L${x + w} ${floor + 2}Z`;
+}
+
 export type SceneItem =
   | { kind: "frame"; cx: number; w: number; h: number; ghost: boolean }
   | { kind: "plinth"; cx: number; w: number; h: number; ghost: boolean };
@@ -99,36 +238,21 @@ type RoomProps = {
   /** Unique per page: used for the filter id and the wobble seed. */
   index: number;
   width: number;
-  offView: boolean;
+  look: RoomLook;
   items: SceneItem[];
   /** Bench positions (centre x), between bays. */
   benches: number[];
+  /** Where the room's feature starts (its extra stretch of wall), when it has one. */
+  featureX?: number;
 };
 
 /** One room of the corridor. Decorative: the room's name and works are real HTML on top. */
-export function GalleryRoomScene({ index, width, offView, items, benches }: RoomProps) {
+export function GalleryRoomScene({ index, width, look, items, benches, featureX }: RoomProps) {
   const S = SCENE;
-  const c = offView ? OFF_WALL : WALLS[index % WALLS.length];
   const r = rng(9137 + index * 101);
   const fid = `gw-${index}`;
-
-  // Parquet: slanted planks in two tones across the floor band.
-  const planks: string[] = [];
-  for (let x = -20, i = 0; x < width + 20; x += 26, i++) {
-    const top = S.floor + 2;
-    const bottom = S.height;
-    planks.push(
-      `M${(x + (r() - 0.5) * 2).toFixed(1)} ${top}L${(x + 24).toFixed(1)} ${top}L${(x + 10).toFixed(1)} ${bottom}L${(x - 14).toFixed(1)} ${bottom}Z`,
-    );
-  }
-
-  // Skylights in the ceiling band, one every ~180 px.
-  const lights: number[] = [];
-  for (let x = 60; x < width - 40; x += 180) lights.push(x);
-
-  const doorW = 62;
-  const doorX = (S.door - doorW) / 2;
-  const doorTop = 124;
+  const g: Bands = { height: S.height, ceiling: S.ceiling, cornice: S.cornice, dado: S.dado, wainscot: S.wainscot, floor: S.floor };
+  const doorX = (S.door - S.doorW) / 2;
 
   return (
     <svg aria-hidden="true" focusable="false" width={width} height={S.height} viewBox={`0 0 ${width} ${S.height}`} className="absolute inset-0 block">
@@ -136,28 +260,21 @@ export function GalleryRoomScene({ index, width, offView, items, benches }: Room
         <SceneFilter id={fid} />
       </defs>
       <g filter={`url(#${fid})`}>
-        {/* Wall, cornice, ceiling. */}
-        <path d={blob(-6, -6, width + 12, S.floor + 12, r, 1)} fill={c.wall} />
-        <path d={blob(-6, -6, width + 12, S.ceiling + 6, r, 1.2)} fill="#f4ecdc" />
-        <path d={blob(-6, S.ceiling, width + 12, S.cornice - S.ceiling, r, 1.4)} fill={c.cornice} />
-        {lights.map((x, i) => (
-          <path key={i} d={blob(x, 4, 96, 12, r, 1.2)} fill="#fbf6ea" />
-        ))}
-        {/* Dado rail and wainscot. */}
-        <path d={blob(-6, S.dado, width + 12, S.wainscot - S.dado, r, 1)} fill={c.cornice} />
-        <path d={blob(-6, S.wainscot, width + 12, S.floor - S.wainscot + 4, r, 1.2)} fill={c.wain} />
-        {/* Parquet. */}
-        <path d={blob(-6, S.floor, width + 12, S.height - S.floor + 6, r, 1)} fill="#c99d6a" />
-        {planks.map((d, i) => (i % 2 ? <path key={i} d={d} fill="#b88a58" /> : null))}
+        <Architecture width={width} g={g} look={look} r={r} posts={benches} />
         {/* The doorway into this room. */}
-        <path
-          d={`M${doorX} ${S.floor + 2}L${doorX} ${doorTop + 24}Q${doorX + 1} ${doorTop - 6} ${doorX + doorW / 2} ${doorTop - 8}Q${doorX + doorW - 1} ${doorTop - 6} ${doorX + doorW} ${doorTop + 24}L${doorX + doorW} ${S.floor + 2}Z`}
-          fill={c.cornice}
-        />
-        <path
-          d={`M${doorX + 8} ${S.floor + 2}L${doorX + 8} ${doorTop + 28}Q${doorX + 9} ${doorTop + 4} ${doorX + doorW / 2} ${doorTop + 2}Q${doorX + doorW - 9} ${doorTop + 4} ${doorX + doorW - 8} ${doorTop + 28}L${doorX + doorW - 8} ${S.floor + 2}Z`}
-          fill="#9c876b"
-        />
+        <path d={doorway(doorX, S.doorW, S.doorTop, S.floor)} fill={look.cornice} />
+        <path d={doorway(doorX + 8, S.doorW - 16, S.doorTop + 8, S.floor)} fill="#9c876b" />
+        {look.feature === "windows" &&
+          benches.map((x, i) => (
+            <g key={`w${i}`}>
+              <path d={doorway(x - 24, 48, 130, S.dado - 30)} fill={look.cornice} />
+              <path d={doorway(x - 18, 36, 136, S.dado - 36)} fill="#cfe0ea" />
+              <path d={blob(x - 1.5, 128, 3, S.dado - 164, r, 0.3)} fill={look.cornice} />
+            </g>
+          ))}
+        {look.feature === "stair" &&
+          [0, 1, 2].map((i) => <path key={`s${i}`} d={blob(-6, S.floor + 18 + i * 20, width + 12, 5, r, 0.6)} fill="#a99c82" />)}
+        {look.feature === "caryatids" && featureX !== undefined && <Caryatids x={featureX} r={r} look={look} />}
         {/* Frames and plinths. */}
         {items.map((it, i) => {
           if (it.kind === "frame") {
@@ -167,7 +284,7 @@ export function GalleryRoomScene({ index, width, offView, items, benches }: Room
               <g key={i} opacity={it.ghost ? 0.5 : 1}>
                 <path d={blob(x, y, it.w + 2 * b, it.h + 2 * b, r, 1.2)} fill="#d4a94f" />
                 <path d={blob(x + b - 4, y + b - 4, it.w + 8, it.h + 8, r, 0.8)} fill="#a9782f" />
-                {it.ghost && <path d={blob(x + b, y + b, it.w, it.h, r, 0.6)} fill={c.wall} />}
+                {it.ghost && <path d={blob(x + b, y + b, it.w, it.h, r, 0.6)} fill={look.wall} />}
               </g>
             );
           }
@@ -178,11 +295,11 @@ export function GalleryRoomScene({ index, width, offView, items, benches }: Room
               <path d={blob(bodyX, S.plinthTop + 10, S.plinthBodyW, S.plinthBottom - S.plinthTop - 10, r, 1.2)} fill="#efe8da" />
               <path d={blob(bodyX + S.plinthBodyW - 18, S.plinthTop + 12, 16, S.plinthBottom - S.plinthTop - 14, r, 1)} fill="#dfd5c3" />
               <path d={blob(capX, S.plinthTop, S.plinthCapW, 14, r, 1.2)} fill="#e0d6c4" />
-              {it.ghost && <path d={blob(it.cx - it.w / 2, S.plinthTop - it.h, it.w, it.h, r, 1.2)} fill={c.cornice} opacity={0.55} />}
+              {it.ghost && <path d={blob(it.cx - it.w / 2, S.plinthTop - it.h, it.w, it.h, r, 1.2)} fill={look.cornice} opacity={0.55} />}
             </g>
           );
         })}
-        {/* Benches on the parquet, between bays. */}
+        {/* Benches on the floor, between bays. */}
         {benches.map((x, i) => (
           <g key={`b${i}`}>
             <path d={blob(x - 40, S.floor + 16, 80, 10, r, 1)} fill="#7f9a6a" />
@@ -195,48 +312,70 @@ export function GalleryRoomScene({ index, width, offView, items, benches }: Room
   );
 }
 
+/**
+ * Four caryatids holding up a gallery: the Salle des Caryatides' own feature
+ * (Jean Goujon, 1550). Simplified painted figures in the room's stone, not a
+ * portrait of the sculptures.
+ */
+function Caryatids({ x, r, look }: { x: number; r: () => number; look: RoomLook }) {
+  const S = SCENE;
+  const stone = "#efe6d6", shade = "#d3c6ad";
+  const beamY = 132;
+  const figs = [0, 1, 2, 3].map((i) => x + 40 + i * 56);
+  return (
+    <g>
+      {/* The musicians' gallery on their heads. */}
+      <path d={blob(x + 14, beamY - 26, S.featureW - 28, 26, r, 1)} fill={look.cornice} />
+      <path d={blob(x + 10, beamY, S.featureW - 20, 10, r, 0.8)} fill={shade} />
+      {figs.map((cx, i) => (
+        <g key={i}>
+          <path d={blob(cx - 13, beamY + 10, 26, 10, r, 0.6)} fill={shade} />
+          <ellipse cx={cx} cy={beamY + 30} rx={10} ry={11} fill={stone} />
+          <path d={`M${cx - 12} ${beamY + 42}Q${cx} ${beamY + 36} ${cx + 12} ${beamY + 42}L${cx + 15} ${beamY + 110}L${cx + 10} ${S.dado - 30}L${cx - 10} ${S.dado - 30}L${cx - 15} ${beamY + 110}Z`} fill={stone} />
+          <path d={`M${cx + 3} ${beamY + 46}L${cx + 6} ${S.dado - 32}L${cx + 9} ${S.dado - 32}L${cx + 11} ${beamY + 60}Z`} fill={shade} />
+          <path d={blob(cx - 14, S.dado - 30, 28, S.floor - S.dado + 30, r, 0.8)} fill={shade} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 /** Geometry of the cover's gallery hall: a row of doorways, one per chapter. */
 export const HALL = {
-  height: 280,
+  height: 300,
   lead: 20,
-  bay: 176,
+  bay: 184,
   end: 28,
-  ceiling: 16,
-  cornice: 30,
-  dado: 214,
-  wainscot: 222,
-  floor: 240,
-  doorW: 112,
-  doorTop: 104,
+  ceiling: 34,
+  cornice: 48,
+  dado: 232,
+  wainscot: 240,
+  floor: 258,
+  doorW: 120,
+  doorTop: 120,
   /** The opening inside the door frame, where the chapter's first room shows. */
   inset: 9,
   /** The glimpsed photo's box on the far wall, and its centre. */
-  glimpseMaxW: 66,
-  glimpseMaxH: 76,
-  glimpseCentreY: 160,
+  glimpseMaxW: 76,
+  glimpseMaxH: 84,
+  glimpseCentreY: 184,
   glimpseBorder: 5,
 };
 
-export type HallDoor = { cx: number; tone: number; glimpse: { w: number; h: number } | null };
+export type HallDoor = { cx: number; look: RoomLook; glimpse: { w: number; h: number } | null };
 
 /**
- * The hall the doorways open off: the corridor's own wall, cornice, skylights
- * and parquet, and in each doorway a glimpse of that chapter's first room in
- * its own wall tone, with an empty frame where the real photo sits on top.
- * Decorative: the chapter names and photos are HTML laid over it.
+ * The hall the doorways open off, in the museum's own architecture, and in
+ * each doorway a glimpse of that chapter's first room in its own wall tone,
+ * with an empty frame where the real photo sits on top. Decorative: the
+ * chapter names and photos are HTML laid over it.
  */
-export function GalleryHallScene({ width, doors }: { width: number; doors: HallDoor[] }) {
+export function GalleryHallScene({ width, look, doors }: { width: number; look: RoomLook; doors: HallDoor[] }) {
   const H = HALL;
   const r = rng(4021);
   const fid = "gw-hall";
-  const planks: string[] = [];
-  for (let x = -20; x < width + 20; x += 26) {
-    planks.push(`M${(x + (r() - 0.5) * 2).toFixed(1)} ${H.floor + 2}L${x + 24} ${H.floor + 2}L${x + 10} ${H.height}L${x - 14} ${H.height}Z`);
-  }
-  const lights: number[] = [];
-  for (let x = 40; x < width - 40; x += 176) lights.push(x);
-  const arch = (x: number, w: number, top: number) =>
-    `M${x} ${H.floor + 2}L${x} ${top + 30}Q${x + 1} ${top - 4} ${x + w / 2} ${top - 6}Q${x + w - 1} ${top - 4} ${x + w} ${top + 30}L${x + w} ${H.floor + 2}Z`;
+  const g: Bands = { height: H.height, ceiling: H.ceiling, cornice: H.cornice, dado: H.dado, wainscot: H.wainscot, floor: H.floor };
+  const posts = doors.slice(1).map((d) => d.cx - H.bay / 2);
 
   return (
     <svg aria-hidden="true" focusable="false" width={width} height={H.height} viewBox={`0 0 ${width} ${H.height}`} className="absolute inset-0 block">
@@ -244,39 +383,29 @@ export function GalleryHallScene({ width, doors }: { width: number; doors: HallD
         <SceneFilter id={fid} />
         {doors.map((d, i) => (
           <clipPath key={i} id={`${fid}-c${i}`}>
-            <path d={arch(d.cx - H.doorW / 2 + H.inset, H.doorW - 2 * H.inset, H.doorTop + H.inset)} />
+            <path d={doorway(d.cx - H.doorW / 2 + H.inset, H.doorW - 2 * H.inset, H.doorTop + H.inset, H.floor)} />
           </clipPath>
         ))}
       </defs>
       <g filter={`url(#${fid})`}>
-        <path d={blob(-6, -6, width + 12, H.floor + 12, r, 1)} fill={OFF_WALL.wall} />
-        <path d={blob(-6, -6, width + 12, H.ceiling + 6, r, 1.2)} fill="#f4ecdc" />
-        <path d={blob(-6, H.ceiling, width + 12, H.cornice - H.ceiling, r, 1.4)} fill={OFF_WALL.cornice} />
-        {lights.map((x, i) => (
-          <path key={i} d={blob(x, 3, 96, 10, r, 1.2)} fill="#fbf6ea" />
-        ))}
-        <path d={blob(-6, H.dado, width + 12, H.wainscot - H.dado, r, 1)} fill={OFF_WALL.cornice} />
-        <path d={blob(-6, H.wainscot, width + 12, H.floor - H.wainscot + 4, r, 1.2)} fill={OFF_WALL.wain} />
-        <path d={blob(-6, H.floor, width + 12, H.height - H.floor + 6, r, 1)} fill="#c99d6a" />
-        {planks.map((d, i) => (i % 2 ? <path key={i} d={d} fill="#b88a58" /> : null))}
+        <Architecture width={width} g={g} look={look} r={r} posts={posts} panels={false} />
         {doors.map((d, i) => {
-          const c = WALLS[d.tone % WALLS.length];
           const x = d.cx - H.doorW / 2;
-          const g = d.glimpse;
+          const gl = d.glimpse;
           const b = H.glimpseBorder;
           return (
             <g key={i}>
               {/* The door frame, then the room beyond, seen through it. */}
-              <path d={arch(x, H.doorW, H.doorTop)} fill="#9c876b" />
+              <path d={doorway(x, H.doorW, H.doorTop, H.floor)} fill="#9c876b" />
               <g clipPath={`url(#${fid}-c${i})`}>
-                <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={c.wall} />
-                <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={c.cornice} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill="#b88a58" />
+                <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
+                <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : "#b0a389"} />
               </g>
-              {g ? (
-                <path d={blob(d.cx - g.w / 2 - b, H.glimpseCentreY - g.h / 2 - b, g.w + 2 * b, g.h + 2 * b, r, 0.8)} fill="#d4a94f" />
+              {gl ? (
+                <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />
               ) : (
-                <path d={blob(d.cx - 20, H.glimpseCentreY - 24, 40, 48, r, 0.8)} fill="#d4a94f" opacity={0.5} />
+                <path d={blob(d.cx - 22, H.glimpseCentreY - 26, 44, 52, r, 0.8)} fill="#d4a94f" opacity={0.5} />
               )}
             </g>
           );

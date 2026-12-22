@@ -19,6 +19,7 @@ import LabelSheet from "./LabelSheet";
 import TabBar, { TAB_BAR_SPACE } from "./TabBar";
 import { BackDoodle, CheckDoodle, NextDoodle, PictureDoodle, PlayDoodle, ZoomDoodle } from "@/doodles";
 import { GalleryRoomScene, SCENE, type SceneItem } from "@/doodles/gallery";
+import { galleryStyle, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
 import { OFF_LABEL, roundState, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import type { BookWork } from "@/lib/catalogue";
@@ -40,9 +41,20 @@ function fit(photo: { w: number; h: number } | null, maxW: number, maxH: number,
 type Placed = { g: GalleryWork; index: number; cx: number; w: number; h: number; ghost: boolean };
 
 type Layout = {
-  rooms: { room: GalleryChapter["rooms"][number]; width: number; left: number; items: Placed[]; benches: number[] }[];
+  rooms: {
+    room: GalleryChapter["rooms"][number];
+    width: number;
+    left: number;
+    items: Placed[];
+    benches: number[];
+    look: RoomLook;
+    note: PlaqueNote | null;
+    featureX?: number;
+  }[];
   flat: { g: GalleryWork; room: number; x: number }[];
 };
+
+const style = galleryStyle();
 
 function layout(data: GalleryChapter): Layout {
   let index = 0;
@@ -58,11 +70,13 @@ function layout(data: GalleryChapter): Layout {
       flat.push({ g, room: ri, x: offset + cx });
       return { g, index: index++, cx, ...box };
     });
-    const width = S.door + S.bay * room.works.length + S.end;
+    const look = style.look(room.offView ? "off" : room.key, ri);
+    const featureX = look.feature === "caryatids" ? S.door + S.bay * room.works.length : undefined;
+    const width = S.door + S.bay * room.works.length + (featureX !== undefined ? S.featureW : 0) + S.end;
     const benches = room.offView ? [] : room.works.slice(1).map((_, i) => S.door + S.bay * (i + 1));
     const left = offset;
     offset += width;
-    return { room, width, left, items, benches };
+    return { room, width, left, items, benches, look, note: room.offView ? null : style.note(room.key), featureX };
   });
   return { rooms, flat };
 }
@@ -184,7 +198,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
           tabIndex={0}
           aria-label="Scroll sideways to walk through the rooms"
         >
-          {rooms.map(({ room, width, items, benches }, ri) => {
+          {rooms.map(({ room, width, items, benches, look, note, featureX }, ri) => {
             const scene: SceneItem[] = items.map((it) => ({ kind: it.g.kind, cx: it.cx, w: it.w, h: it.h, ghost: it.ghost }));
             return (
               <div
@@ -194,10 +208,16 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
                 className="relative shrink-0"
                 style={{ width, height: S.height, scrollSnapAlign: "start" }}
               >
-                <GalleryRoomScene index={ri} width={width} offView={room.offView} items={scene} benches={benches} />
-                <Plaque title={room.title} roomName={room.roomName} where={room.where} />
+                <GalleryRoomScene index={ri} width={width} look={look} items={scene} benches={benches} featureX={featureX} />
+                <Plaque title={room.title} roomName={room.roomName} where={room.where} note={note?.text} />
                 {items.map((it) => (
-                  <Bay key={it.g.work.id} placed={it} progress={progress} onOpen={() => setOpen(it.g.work)} />
+                  <Bay
+                    key={it.g.work.id}
+                    placed={it}
+                    progress={progress}
+                    current={flat[current]?.g.work.id === it.g.work.id}
+                    onOpen={() => setOpen(it.g.work)}
+                  />
                 ))}
               </div>
             );
@@ -258,26 +278,31 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
   );
 }
 
-/** The room's plaque above its doorway: museum layer, print type. */
-function Plaque({ title, roomName, where }: { title: string; roomName?: string; where: string }) {
+/**
+ * The room's plaque above its doorway, an engraved stone cartouche with a gilt
+ * rule (museum layer, print type), with one sourced line about the room's
+ * architecture when the museum's style has one.
+ */
+function Plaque({ title, roomName, where, note }: { title: string; roomName?: string; where: string; note?: string }) {
   return (
     <div
-      className="absolute flex flex-col items-center justify-center border border-line bg-mat px-1.5 py-1 text-center leading-tight"
-      style={{ left: 8, width: S.door - 16, top: S.cornice + 10, minHeight: 64 }}
+      className="gw-plaque absolute flex flex-col items-center justify-center px-2 py-1.5 text-center leading-tight"
+      style={{ left: 8, width: S.door - 16, top: S.cornice + 8, minHeight: 64 }}
     >
-      <span className="text-[13px] font-extrabold">{title}</span>
+      <span className="text-[13px] font-extrabold tracking-[0.04em]">{title}</span>
       {roomName && (
-        <span lang="fr" className="mt-0.5 line-clamp-2 text-[10.5px] text-muted">
+        <span lang="fr" className="mt-0.5 line-clamp-2 shrink-0 text-[10.5px] text-muted">
           {roomName}
         </span>
       )}
       {where && <span className="mt-0.5 text-[10.5px] text-muted">{where}</span>}
+      {note && <span className="mt-1 border-t border-[#c9a24a] pt-1 text-[10px] leading-snug text-[#4f4b45]">{note}</span>}
     </div>
   );
 }
 
 /** One work: its photo in its frame or on its plinth, and its wall label. The whole bay is one button. */
-function Bay({ placed, progress, onOpen }: { placed: Placed; progress: Progress; onOpen: () => void }) {
+function Bay({ placed, progress, current, onOpen }: { placed: Placed; progress: Progress; current: boolean; onOpen: () => void }) {
   const { g, cx, w, h, ghost } = placed;
   const work = g.work;
   const state = workState(work, progress);
@@ -295,7 +320,8 @@ function Bay({ placed, progress, onOpen }: { placed: Placed; progress: Progress;
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={spoken}
-      className="absolute focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"
+      data-current={current || undefined}
+      className="gw-bay absolute focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"
       style={{ left, top: S.cornice, width: S.bay, height: S.floor + 20 - S.cornice, scrollSnapAlign: "center" }}
     >
       {ghost ? (
@@ -313,7 +339,7 @@ function Bay({ placed, progress, onOpen }: { placed: Placed; progress: Progress;
         </span>
       ) : (
         <span
-          className="absolute block bg-white"
+          className="gw-photo absolute z-10 block origin-bottom bg-white"
           style={{ left: cx - left - w / 2 - S.mat, top: photoTop - S.cornice - S.mat, width: w + 2 * S.mat, height: h + 2 * S.mat, padding: S.mat }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -321,8 +347,8 @@ function Bay({ placed, progress, onOpen }: { placed: Placed; progress: Progress;
         </span>
       )}
       <span
-        className="absolute block border border-line bg-mat px-2 py-1 text-left leading-tight"
-        style={{ left: (S.bay - 156) / 2, top: labelTop - S.cornice, width: 156 }}
+        className="gw-label absolute block px-2 py-1 text-left leading-tight"
+        style={{ left: (S.bay - 168) / 2, top: labelTop - S.cornice, width: 168 }}
         aria-hidden="true"
       >
         <span className="line-clamp-2 block text-[11.5px] font-extrabold italic">{work.title}</span>
