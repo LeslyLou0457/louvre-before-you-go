@@ -1,0 +1,296 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-symphony-in-white-no-1-the-white-girl",
+    "title": "Symphony in White, No. 1: The White Girl",
+    "artist": "James McNeill Whistler",
+    "year": "1861–1863, 1872",
+    "image": "/images/nga-symphony-in-white-no-1-the-white-girl.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "213 × 107.9 cm",
+    "museumUrl": "https://www.nga.gov/artworks/12198-symphony-white-no-1-white-girl"
+  },
+  "speakers": {
+    "whistler": {
+      "name": "James McNeill Whistler",
+      "kind": "artist",
+      "avatar": "whistler"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-symphony-in-white-no-1-the-white-girl-1",
+      "order": 1,
+      "title": "The girl nobody wanted",
+      "start": "n1",
+      "narrator": "whistler",
+      "takeaway": "Joanna Hiffernan posed. London's Royal Academy refused it, a critic tied it to a novel Whistler hadn't read, and Paris crowds laughed at it. Whistler later called it a symphony: about colour, like music.",
+      "sources": [
+        "https://www.nga.gov/artworks/12198-symphony-white-no-1-white-girl",
+        "https://archive.org/details/lifeofjamesmcnei01penn",
+        "https://en.wikipedia.org/wiki/Symphony_in_White,_No._1:_The_White_Girl"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "White dress, white curtain, a white lily. Only her red hair, the flowers and an animal skin break the white.",
+          "voice": {
+            "speaker": "whistler",
+            "kind": "imagined",
+            "text": "White on white. Try finding the story. There isn't one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who posed for it?",
+          "choices": [
+            {
+              "label": "A duchess from London society",
+              "next": "b1a"
+            },
+            {
+              "label": "Joanna Hiffernan, his Irish model",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A heroine from a novel",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a grand lady.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A life-size full-length portrait looks grand.",
+            "truth": "The model was Joanna Hiffernan, an Irish woman with little standing in society.",
+            "evidence": "National Gallery record; Pennell (1908)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. \"Jo\" was Whistler's main model and companion in the early 1860s. He painted her in white more than once.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She was a real woman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A gallery showed it as \"The Woman in White\", a novel's title.",
+            "truth": "Joanna Hiffernan posed for it.",
+            "evidence": "National Gallery record; Pennell (1908); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did London's Royal Academy do with it in 1862?",
+          "choices": [
+            {
+              "label": "It refused to show it",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It hung it in the best spot",
+              "next": "b2b"
+            },
+            {
+              "label": "It gave Whistler a medal",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A small gallery in Berners Street showed it instead, and said in its catalogue that the Academy had refused it.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's big and striking.",
+            "truth": "The Academy refused it; another gallery took it.",
+            "evidence": "Pennell (1908); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No medal for this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Whistler was already winning praise for his etchings.",
+            "truth": "The Academy turned the painting down.",
+            "evidence": "Pennell (1908); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The gallery called it \"The Woman in White\", like a popular novel by Wilkie Collins. A critic took the bait.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The critic said her face was wrong. How did Whistler answer?",
+          "choices": [
+            {
+              "label": "He changed the face",
+              "next": "b3a"
+            },
+            {
+              "label": "He thanked the critic",
+              "next": "b3b"
+            },
+            {
+              "label": "He had never read the novel",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He didn't repaint it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes did please critics.",
+            "truth": "He wrote that he'd never meant to illustrate the novel.",
+            "evidence": "Pennell (1908); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not thanks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was young and needed good reviews.",
+            "truth": "He wrote back that it was simply a girl in white before a white curtain.",
+            "evidence": "Pennell (1908); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He wrote that he had no intention of illustrating it: the picture was simply a girl in white before a white curtain. It was his first letter to the press.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In Paris in 1863, what happened at the show of refused pictures?",
+          "choices": [
+            {
+              "label": "It was bought by the Emperor",
+              "next": "b4a"
+            },
+            {
+              "label": "Crowds stared at it and laughed",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nobody noticed it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not bought.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Emperor ordered that show held.",
+            "truth": "Crowds stopped, stared and laughed at it.",
+            "evidence": "Pennell (1908); National Gallery exhibition history."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. One English critic watched people stop, look at each other and laugh. A few French writers called it the most original picture there.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Everyone noticed it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Refused pictures are often ignored.",
+            "truth": "It drew crowds, mostly laughing, at the Salon des Refusés.",
+            "evidence": "Pennell (1908); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why did Whistler later call it a \"Symphony\"?",
+          "choices": [
+            {
+              "label": "Like music, it's about colour, not a story",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "It was painted to music at a concert",
+              "next": "b5b"
+            },
+            {
+              "label": "The model was a famous singer",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. He grouped it with two more pictures of Jo in white and said they were about line and colour, like music.",
+          "next": "n3"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No concert.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The word sounds like it.",
+            "truth": "The music word means: look at colour and line, not a story.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not a singer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Symphonies and singers go together.",
+            "truth": "Jo Hiffernan was his model; the music word is about colour.",
+            "evidence": "National Gallery record; Pennell (1908)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 69, look down: the animal's head gapes at your feet. Then up to the lily in her hand.",
+          "voice": {
+            "speaker": "whistler",
+            "kind": "imagined",
+            "text": "Wolf or bear? Let them argue. Look at the whites."
+          }
+        }
+      }
+    }
+  ]
+}
