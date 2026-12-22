@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-breezing-up",
+    "title": "Breezing Up (A Fair Wind)",
+    "artist": "Winslow Homer",
+    "year": "1873–1876",
+    "image": "/images/nga-breezing-up.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "61.5 × 97 cm",
+    "museumUrl": "https://www.nga.gov/artworks/30228-breezing-fair-wind"
+  },
+  "speakers": {
+    "homer": {
+      "name": "Winslow Homer",
+      "kind": "artist",
+      "avatar": "homer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-breezing-up-1",
+      "order": 1,
+      "title": "Sailing toward the horizon",
+      "start": "n1",
+      "narrator": "homer",
+      "takeaway": "A man and three boys heel over in a fresh wind. The youngest steers and looks to the horizon, which critics in the 1870s read as a symbol of the country's courage and good cheer.",
+      "sources": [
+        "https://www.nga.gov/artworks/30228-breezing-fair-wind",
+        "https://archive.org/details/lifeworksofwinsl00down",
+        "https://en.wikipedia.org/wiki/Breezing_Up_(A_Fair_Wind)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Choppy green water, a big sail, a small boat tipping in the wind. Count the crew.",
+          "voice": {
+            "speaker": "homer",
+            "kind": "imagined",
+            "text": "Hold on. When the wind is fair, the boat leans."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is in the boat?",
+          "choices": [
+            {
+              "label": "Four boys, no grown-up",
+              "next": "b1a"
+            },
+            {
+              "label": "A young man and three boys",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Two fishermen and a dog",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "One is older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They all wear hats and look young.",
+            "truth": "A young man in a red shirt and three boys.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The young man works the sail; the boys lean, cling and steer.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No dog aboard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fishing boats often had dogs.",
+            "truth": "A young man and three boys.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is steering?",
+          "choices": [
+            {
+              "label": "The young man in red",
+              "next": "b2a"
+            },
+            {
+              "label": "Nobody: the boat drifts",
+              "next": "b2b"
+            },
+            {
+              "label": "The youngest boy, at the back",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He has the sail rope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The oldest usually steers.",
+            "truth": "The youngest boy, at the back, holds the tiller.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Someone's steering.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyone seems relaxed.",
+            "truth": "The youngest boy at the back has the tiller.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Bare feet together, he holds the tiller and looks off over his shoulder.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Homer first showed it in New York in 1876. A New York collector, Charles Stewart Smith, bought it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did 1870s critics see in the boy gazing at the horizon?",
+          "choices": [
+            {
+              "label": "A symbol of the country's courage and hope",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A warning about storms at sea",
+              "next": "b3b"
+            },
+            {
+              "label": "A lost boy looking for home",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. One wrote of \"our country's quiet valor, hearty cheer\". The National Gallery reads his gaze the same way.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The mood is bright.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sea is choppy.",
+            "truth": "Critics saw hope and courage in his gaze.",
+            "evidence": "Downes (1911, quoting Strachan 1879); National Gallery record."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He's steering, not lost.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks far away.",
+            "truth": "Critics read his gaze as the country's hopeful spirit.",
+            "evidence": "Downes (1911); National Gallery record."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Smith rate it in his collection?",
+          "choices": [
+            {
+              "label": "His least favourite picture",
+              "next": "b4a"
+            },
+            {
+              "label": "The best American picture he owned",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A sketch he kept in storage",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Quite the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Homer's rough, quick style puzzled some critics.",
+            "truth": "It was counted the best American picture in his collection.",
+            "evidence": "Downes (1911, quoting Strachan 1879); National Gallery provenance."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. An 1879 guide to American art collections said so. The National Gallery bought it in 1943.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was the star.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its loose brushwork looks like a sketch.",
+            "truth": "It was praised as the best American picture in his collection.",
+            "evidence": "Downes (1911); National Gallery provenance."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 68, find the signature at lower right: \"HOMER 1876\". Then follow the boy's gaze off the canvas.",
+          "voice": {
+            "speaker": "homer",
+            "kind": "imagined",
+            "text": "Where's he looking? Somewhere good, I'd say."
+          }
+        }
+      }
+    }
+  ]
+}
