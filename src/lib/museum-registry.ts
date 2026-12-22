@@ -15,3 +15,9 @@ export function getMuseums(): Museum[] {
   if (report.errors.length) throw new Error(report.errors.join("\n"));
   return report.museums;
 }
+
+export function getMuseum(id: string): Museum {
+  const m = getMuseums().find((x) => x.id === id);
+  if (!m) throw new Error(`content/museums.json has no museum "${id}"`);
+  return m;
+}

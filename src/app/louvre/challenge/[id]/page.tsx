@@ -1,3 +1,4 @@
+import { getMuseum } from "@/lib/museum-registry";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ChallengePlayer from "@/components/ChallengePlayer";
@@ -21,6 +22,6 @@ export default async function ChallengePage({ params }: Params) {
   const round = getRound((await params).id);
   if (!round) notFound();
   return (
-    <ChallengePlayer lesson={round.lesson} artwork={round.artwork} speakers={round.speakers} zoomImage={round.zoomImage} />
+    <ChallengePlayer food={getMuseum("louvre").bar} lesson={round.lesson} artwork={round.artwork} speakers={round.speakers} zoomImage={round.zoomImage} />
   );
 }
