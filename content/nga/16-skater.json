@@ -1,0 +1,249 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-skater",
+    "title": "The Skater (Portrait of William Grant)",
+    "artist": "Gilbert Stuart",
+    "year": "1782",
+    "image": "/images/nga-skater.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "245.5 × 147.4 cm",
+    "museumUrl": "https://www.nga.gov/artworks/39729-skater-portrait-william-grant"
+  },
+  "speakers": {
+    "stuart": {
+      "name": "Gilbert Stuart",
+      "kind": "artist",
+      "avatar": "stuart"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-skater-1",
+      "order": 1,
+      "title": "Too cold to sit still",
+      "start": "n1",
+      "narrator": "stuart",
+      "takeaway": "A freezing day sent painter and sitter skating, and Stuart painted Grant on the ice: his first full-length portrait, which made his name in London. A century later it was shown as a Gainsborough.",
+      "sources": [
+        "https://www.nga.gov/artworks/39729-skater-portrait-william-grant",
+        "https://archive.org/details/lifeworksofgilbe00maso"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "London, a winter day. A Scottish gentleman comes to a young American painter for a life-size portrait.",
+          "voice": {
+            "speaker": "stuart",
+            "kind": "imagined",
+            "text": "Life-size, head to toe. I had never painted one of those."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is Grant on skates?",
+          "choices": [
+            {
+              "label": "He was a famous skating champion",
+              "next": "b1a"
+            },
+            {
+              "label": "It was too cold to sit, so they went skating",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The painter made it up to look modern",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a champion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He skates so smoothly.",
+            "truth": "It was too cold to sit, so they went skating first.",
+            "evidence": "National Gallery record; Mason (1879)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Grant said the day was better for skating than sitting for a portrait. They skated on the Serpentine, and Stuart had his idea.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There's a true story behind it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A skating portrait was a bold new idea.",
+            "truth": "They really went skating first, on a freezing day.",
+            "evidence": "National Gallery record; Mason (1879)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was Stuart nervous about this picture?",
+          "choices": [
+            {
+              "label": "It was his first full-length portrait",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He had never been on ice",
+              "next": "b2b"
+            },
+            {
+              "label": "Grant was a member of the royal family",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He said he felt great doubt about a whole length, \"but there must be a beginning\".",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He could skate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters aren't known as athletes.",
+            "truth": "He went skating with Grant; the worry was painting his first full length.",
+            "evidence": "Mason (1879); National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not royal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Life-size portraits were for grand people.",
+            "truth": "Grant was a Scottish gentleman; it was Stuart's first full length.",
+            "evidence": "National Gallery record; Mason (1879)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Stuart was living in the house of his teacher, the painter Benjamin West, in London.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1878 the Royal Academy showed it again. Under whose name?",
+          "choices": [
+            {
+              "label": "Benjamin West's",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Artist unknown\"",
+              "next": "b3b"
+            },
+            {
+              "label": "Thomas Gainsborough's, with a \"?\"",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not West.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stuart painted it in West's house.",
+            "truth": "The 1878 catalogue said Gainsborough, with a question mark.",
+            "evidence": "National Gallery exhibition history; Mason (1879)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They named someone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its painter had been forgotten.",
+            "truth": "The catalogue gave it to Gainsborough, but with a question mark.",
+            "evidence": "National Gallery exhibition history; Mason (1879)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The papers soon argued about it, and Stuart's name came back. In 1782 it had made him famous.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What are Grant's arms doing?",
+          "choices": [
+            {
+              "label": "Swinging wide for balance",
+              "next": "b4a"
+            },
+            {
+              "label": "Crossed over his chest",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Holding his hat on",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That's how beginners skate.",
+            "truth": "They're crossed over his chest as he glides.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Calm and upright on one skate, he glides toward us. Look for the lines his blades cut in the ice.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The hat stays on by itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's windy on the ice.",
+            "truth": "His arms are crossed; only a curl of hair lifts in the breeze.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 59, find the tiny skaters far behind him, and the curved marks his blades leave on the ice.",
+          "voice": {
+            "speaker": "stuart",
+            "kind": "imagined",
+            "text": "Cold toes, warm reputation. Worth it."
+          }
+        }
+      }
+    }
+  ]
+}
