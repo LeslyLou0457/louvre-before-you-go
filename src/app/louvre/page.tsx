@@ -43,8 +43,11 @@ export default function Cover() {
     dates[0] === dates.at(-1) ? `checked ${formatDate(dates[0])}` : `checked ${formatDate(dates[0])} to ${formatDate(dates.at(-1)!)}`;
 
   return (
-    <main className={`soft-fade pt-6 ${TAB_BAR_SPACE}`}>
-      <header>
+    <main className={`soft-fade pt-3 ${TAB_BAR_SPACE}`}>
+      <Link href="/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        All museums
+      </Link>
+      <header className="mt-1">
         {/* The Louvre drawing floats top right, beside the eyebrow and the first title line only. */}
         <div className="flow-root">
           <LouvreDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />
