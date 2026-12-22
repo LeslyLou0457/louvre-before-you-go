@@ -1,0 +1,304 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-george-washington",
+    "title": "George Washington",
+    "artist": "Gilbert Stuart",
+    "year": "c. 1821",
+    "image": "/images/nga-george-washington.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on wood",
+    "dimensions": "67 × 55 cm",
+    "museumUrl": "https://www.nga.gov/artworks/56916-george-washington"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-george-washington-1",
+      "order": 1,
+      "title": "The face in your wallet",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Stuart's Washington is the face on the one-dollar bill. He kept his 1796 head from life and copied it for buyers; this panel was painted for Colonel George Gibbs in a set of the first five presidents, and the whole set is now at the National Gallery.",
+      "sources": [
+        "https://www.nga.gov/artworks/56916-george-washington",
+        "https://www.nga.gov/stories/articles/george-washington-pictured",
+        "https://npg.si.edu/object/npg_NPG.80.115",
+        "https://archive.org/details/lifeworksofgilbe00maso",
+        "https://archive.org/details/bookofartistsame00tuck",
+        "https://en.wikipedia.org/wiki/Athenaeum_Portrait"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Grey hair tied back with a black ribbon, a white ruffled shirt, a dark coat on a golden-brown ground. You have almost certainly seen this face before, though not in a museum.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Check your wallet before you answer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where have most Americans seen this face?",
+          "choices": [
+            {
+              "label": "On the one-dollar bill",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On the twenty-dollar bill",
+              "next": "b1b"
+            },
+            {
+              "label": "On the hundred-dollar bill",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The dollar's engraving was made from Stuart's 1796 head of Washington, flipped left to right.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Smaller change.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Several bills carry presidents.",
+            "truth": "Stuart's head of Washington is on the one-dollar bill, in reverse.",
+            "evidence": "NGA object page and article; Wikipedia, \"Athenaeum Portrait\"."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Much smaller change.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous face seems to belong on a big bill.",
+            "truth": "Stuart's head of Washington is on the one-dollar bill, in reverse.",
+            "evidence": "NGA object page and article; Wikipedia, \"Athenaeum Portrait\"."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Stuart painted Washington from life in 1796. That head, never finished, stayed in his own studio until he died.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did Stuart keep that 1796 head for himself?",
+          "choices": [
+            {
+              "label": "Washington refused to pay for it",
+              "next": "b2a"
+            },
+            {
+              "label": "It was damaged in a fire",
+              "next": "b2b"
+            },
+            {
+              "label": "To paint copy after copy from it",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An unfinished, undelivered picture sounds like a quarrel.",
+            "truth": "Stuart kept it as his model and painted copies from it for buyers.",
+            "evidence": "Mason (1879); NGA object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It survived fine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings often have rough stories.",
+            "truth": "It survives, owned today by the National Portrait Gallery and the Museum of Fine Arts, Boston. Stuart kept it to copy.",
+            "evidence": "National Portrait Gallery record; Mason (1879)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Buyers wanted Washingtons, and Stuart's copies were made from that head. This panel is one of them.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "This panel was painted as one of a set. A set of what?",
+          "choices": [
+            {
+              "label": "Washington's generals",
+              "next": "b3a"
+            },
+            {
+              "label": "The first five presidents",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Washington's family",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Washington was a general first.",
+            "truth": "It was one of the first five presidents, painted for Colonel George Gibbs.",
+            "evidence": "Mason (1879); NGA provenance."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes: Washington, Adams, Jefferson, Madison and Monroe, painted for Colonel George Gibbs. All five are at the National Gallery now.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not his family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portrait sets often show a family.",
+            "truth": "It was one of the first five presidents, painted for Colonel George Gibbs.",
+            "evidence": "Mason (1879); NGA provenance."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Look at the mouth: tight, the lower face a little heavy. Stuart himself explained why.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why does Washington's mouth look so stiff?",
+          "choices": [
+            {
+              "label": "He had new false teeth",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He was trying not to laugh",
+              "next": "b4b"
+            },
+            {
+              "label": "He was angry at the painter",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Stuart said Washington had just had false teeth fitted. Tuckerman wrote in 1867 that they fitted badly.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a joke.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A pressed mouth can look like a held-back smile.",
+            "truth": "Stuart said Washington had just had false teeth fitted.",
+            "evidence": "Mason (1879), quoting Stuart; Tuckerman (1867)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not anger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Sitters do get impatient.",
+            "truth": "Stuart blamed a new set of false teeth for the strained mouth.",
+            "evidence": "Mason (1879), quoting Stuart; Tuckerman (1867)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How many times did Washington pose for Stuart?",
+          "choices": [
+            {
+              "label": "Just once",
+              "next": "b5a"
+            },
+            {
+              "label": "More than a hundred times",
+              "next": "b5b"
+            },
+            {
+              "label": "The sources disagree",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "More than once.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "One famous head suggests one sitting.",
+            "truth": "Stuart painted him more than once from life; the sources give two or three.",
+            "evidence": "NGA object page and article; Mason (1879)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "That's the copies.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Stuart painted Washington over and over.",
+            "truth": "Most of those were copies. Washington posed only a few times; the sources say two or three.",
+            "evidence": "NGA object page and article; Mason (1879)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Right. The National Gallery's own pages say two sittings and three portraits from life. Stuart wrote that he destroyed his first.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Five presidents, one painter, one set. In Gallery 60 they hang close together again.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Bring a dollar bill to Gallery 60 and compare. Flip it in your head."
+          }
+        }
+      }
+    }
+  ]
+}
