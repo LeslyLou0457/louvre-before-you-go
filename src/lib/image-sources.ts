@@ -32,6 +32,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-chalice-of-the-abbot-suger-of-saint-denis": "https://www.nga.gov/artworks/1437-chalice-abbot-suger-saint-denis",
   "nga-niagara": "https://www.nga.gov/artworks/166436-niagara",
   "nga-woman-holding-a-balance": "https://www.nga.gov/artworks/1236-woman-holding-balance",
+  "nga-daniel-in-the-lions-den": "https://www.nga.gov/artworks/50298-daniel-lions-den",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

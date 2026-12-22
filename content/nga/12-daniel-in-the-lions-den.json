@@ -1,0 +1,251 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-daniel-in-the-lions-den",
+    "title": "Daniel in the Lions' Den",
+    "artist": "Sir Peter Paul Rubens",
+    "year": "c. 1614/1616",
+    "image": "/images/nga-daniel-in-the-lions-den.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "224.2 × 330.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/50298-daniel-lions-den"
+  },
+  "speakers": {
+    "rubens": {
+      "name": "Peter Paul Rubens",
+      "kind": "artist",
+      "avatar": "rubens"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-daniel-in-the-lions-den-1",
+      "order": 1,
+      "title": "Nine cats and a prophet",
+      "start": "n1",
+      "narrator": "rubens",
+      "takeaway": "Daniel prays among seven lions and two lionesses. Rubens sold the picture in 1618 as \"taken from the life\" and all his own work, and the English ambassador paid with ancient sculptures.",
+      "sources": [
+        "https://www.nga.gov/artworks/50298-daniel-lions-den",
+        "https://archive.org/details/originalunpublis0000wnoe",
+        "https://archive.org/details/loeuvredeppruben01roos_0",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Deep in a rock pit, a man sits on a red cloak, hands clasped, looking up at a hole of sky. All around him, big cats.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Count my cats before you count your blessings."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many big cats share the den?",
+          "choices": [
+            {
+              "label": "Five lions",
+              "next": "b1a"
+            },
+            {
+              "label": "Nine: seven lions and two lionesses",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Twelve, counting the cubs",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again in the shadows.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some hide in the dark at the left.",
+            "truth": "Nine: seven lions and two lionesses.",
+            "evidence": "National Gallery record; Rooses (1886); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. They stalk, yawn, snarl and sleep. Not one touches him.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No cubs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The heads overlap and are hard to count.",
+            "truth": "Nine adults: seven lions and two lionesses.",
+            "evidence": "National Gallery record; Rooses (1886)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was Daniel thrown to the lions?",
+          "choices": [
+            {
+              "label": "He tried to tame the king's lions",
+              "next": "b2a"
+            },
+            {
+              "label": "He stole from the royal palace",
+              "next": "b2b"
+            },
+            {
+              "label": "He kept praying to his God",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a lion tamer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sits so calmly among them.",
+            "truth": "He was punished for praying to his God against the king's decree.",
+            "evidence": "Book of Daniel, chapter 6; National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No theft.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thrown to lions sounds like a punishment for crime.",
+            "truth": "His \"crime\" was praying to his God when a decree forbade it.",
+            "evidence": "Book of Daniel, chapter 6; National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. King Darius had signed a decree, and Daniel prayed anyway. In the Bible he says God \"shut the lions' mouths\".",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1618 Rubens wrote to Sir Dudley Carleton, England's ambassador at The Hague, with a list of pictures in his house for sale.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Rubens describe this picture on his list?",
+          "choices": [
+            {
+              "label": "\"Taken from the life\", all by his hand",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Lions painted by his helper Snyders",
+              "next": "b3b"
+            },
+            {
+              "label": "Copied from an older Italian painting",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. \"Daniel amidst many Lions, taken from the life. Original, the whole by my hand.\" Price: 600 florins.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That was another picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "On the same list, the eagle in his Prometheus was by Snyders.",
+            "truth": "For Daniel, Rubens wrote \"the whole by my hand\".",
+            "evidence": "Rubens's 1618 list (Sainsbury 1859; Rooses 1886)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a copy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rubens had just spent years in Italy.",
+            "truth": "He called it an original, with lions taken from life.",
+            "evidence": "Rubens's 1618 list (Sainsbury 1859; Rooses 1886)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Carleton pay for it?",
+          "choices": [
+            {
+              "label": "With a royal title for Rubens",
+              "next": "b4a"
+            },
+            {
+              "label": "With ancient sculptures from his collection",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "600 florins in cash",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a title.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rubens did work for kings.",
+            "truth": "Carleton swapped ancient sculptures for a group of paintings, this one included.",
+            "evidence": "National Gallery provenance; Sainsbury (1859)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Rubens wanted antique marbles; Carleton traded them for paintings. Later Carleton gave this one to King Charles I of England.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That was the price, not the payment.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "600 florins was the figure on the list.",
+            "truth": "Carleton paid with ancient sculptures instead of money.",
+            "evidence": "Sainsbury (1859); National Gallery provenance."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 45, find the lion with his head thrown back. Then look down at the skull and bones by your feet.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Mind the bones. Others were not so lucky down here."
+          }
+        }
+      }
+    }
+  ]
+}
