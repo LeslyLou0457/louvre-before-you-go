@@ -27,6 +27,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-woman-with-a-sunflower": "https://www.nga.gov/artworks/46573-woman-sunflower",
   "nga-watson-and-the-shark": "https://www.nga.gov/artworks/46471-watson-and-shark",
   "nga-george-washington": "https://www.nga.gov/artworks/56916-george-washington",
+  "nga-emperor-napoleon-in-his-study-at-the-tuileries": "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

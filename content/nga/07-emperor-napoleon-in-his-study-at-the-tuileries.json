@@ -1,0 +1,307 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-emperor-napoleon-in-his-study-at-the-tuileries",
+    "title": "The Emperor Napoleon in His Study at the Tuileries",
+    "artist": "Jacques-Louis David",
+    "year": "1812",
+    "image": "/images/nga-emperor-napoleon-in-his-study-at-the-tuileries.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "203.9 × 125.1 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries"
+  },
+  "speakers": {
+    "david": {
+      "name": "Jacques-Louis David",
+      "kind": "artist",
+      "avatar": "david"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-emperor-napoleon-in-his-study-at-the-tuileries-1",
+      "order": 1,
+      "title": "A night at the desk",
+      "start": "n1",
+      "narrator": "david",
+      "takeaway": "A British nobleman, the marquis of Douglas, ordered this Napoleon at work: burned-down candles, a clock at about four in the morning, the sword on a chair David himself designed. Whether it is a true likeness, and whether Napoleon ever posed, people disagreed then and now.",
+      "sources": [
+        "https://www.nga.gov/artworks/46114-emperor-napoleon-his-study-tuileries",
+        "https://www.nga.gov/stories/articles/art-close-jacques-louis-davids-mythical-napoleon",
+        "https://archive.org/details/gri_33125007941194",
+        "https://archive.org/details/louisdavidsoncol00delc"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Napoleon stands by his desk, hand tucked into his waistcoat. Papers marked \"COD.\" are stacked beside him; his sword lies on the armchair.",
+          "voice": {
+            "speaker": "david",
+            "kind": "imagined",
+            "text": "Not a throne room this time. Just a man who has not slept."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered this portrait of the French emperor?",
+          "choices": [
+            {
+              "label": "Napoleon himself",
+              "next": "b1a"
+            },
+            {
+              "label": "A British nobleman",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The city of Paris",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Emperors usually order their own portraits.",
+            "truth": "A British nobleman, the marquis of Douglas, ordered it.",
+            "evidence": "NGA provenance (David's own list); David's grandson (1880); Delécluze (1855)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Alexander, marquis of Douglas, later Duke of Hamilton, ordered it from England for his own palace.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris did honour Napoleon with art.",
+            "truth": "The marquis of Douglas ordered it from England.",
+            "evidence": "NGA provenance (David's own list); David's grandson (1880); Delécluze (1855)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Read the clock and the candles. What time is it?",
+          "choices": [
+            {
+              "label": "About four in the morning",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Noon",
+              "next": "b2b"
+            },
+            {
+              "label": "Just before midnight",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The clock shows just after four and the candles have burned down: he has worked all night, and day is breaking.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the candles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The room is full of light.",
+            "truth": "The clock shows about four, and the burned-down candles mean night work.",
+            "evidence": "NGA visual description; David's grandson (1880); the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Later than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Candles suggest the evening.",
+            "truth": "It is about four in the morning, after a whole night's work.",
+            "evidence": "NGA visual description; David's grandson (1880); Delécluze (1855)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who designed the armchair with the sword on it?",
+          "choices": [
+            {
+              "label": "Napoleon",
+              "next": "b3a"
+            },
+            {
+              "label": "A London furniture maker",
+              "next": "b3b"
+            },
+            {
+              "label": "David, the painter",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's his chair, marked for him.",
+            "truth": "David designed the furniture of the emperor's study.",
+            "evidence": "NGA article; David's grandson (1880)."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not English.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture was going to England.",
+            "truth": "David designed the furniture of the emperor's study.",
+            "evidence": "NGA article; David's grandson (1880)."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. David was asked to design the furniture of Napoleon's study, so he painted a chair he knew very well.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the face: tousled hair, puffy eyes, a heavy chin. David boasted about the likeness.",
+          "voice": {
+            "speaker": "david",
+            "kind": "imagined",
+            "text": "Nobody has painted him better. Ask anyone. Well, almost anyone."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did people agree it looked like Napoleon?",
+          "choices": [
+            {
+              "label": "Yes, everyone called it perfect",
+              "next": "b4a"
+            },
+            {
+              "label": "Opinions differed",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No, it is someone else",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not everyone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "David himself said so.",
+            "truth": "His own pupil, Delécluze, called the head only fairly like him and too idealized.",
+            "evidence": "Delécluze (1855); NGA Look Closer."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. David said nobody had painted a better likeness. His pupil Delécluze found the head only fairly like, and too idealized.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is Napoleon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Stand-ins did pose for famous people.",
+            "truth": "It is Napoleon; only how good the likeness is was debated.",
+            "evidence": "NGA object page; David's grandson (1880); Delécluze (1855)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The National Gallery thinks Napoleon probably never posed for it. Still, two writers close to David tell a story about the emperor seeing it.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In that story, what did Napoleon praise?",
+          "choices": [
+            {
+              "label": "Showing him working through the night",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Making him look taller",
+              "next": "b5b"
+            },
+            {
+              "label": "The fine English frame",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. As the story goes, he said David understood him: he worked by night for his people's happiness, by day for their glory. Both tellers call it a report.",
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not his height.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Jokes about Napoleon's height are everywhere.",
+            "truth": "In the story he praised being shown at work through the night.",
+            "evidence": "Delécluze (1855); David's grandson (1880)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not the frame.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture was going to England.",
+            "truth": "In the story he praised being shown at work through the night.",
+            "evidence": "Delécluze (1855); David's grandson (1880)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "David painted a second version too. This one went to the marquis in Britain, and later crossed the ocean to Washington.",
+          "voice": {
+            "speaker": "david",
+            "kind": "imagined",
+            "text": "Four in the morning. Look at the candles before you go."
+          }
+        }
+      }
+    }
+  ]
+}
