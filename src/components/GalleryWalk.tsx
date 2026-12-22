@@ -28,6 +28,7 @@ import { withBase } from "@/lib/paths";
 
 const S = SCENE;
 const storeKey = (id: string) => `louvre-before-you-go:gallery:${id}`;
+const fromKey = (id: string) => `louvre-before-you-go:gallery-from:${id}`;
 
 /** Fit a photo of w×h inside a box, keeping its proportions. */
 function fit(photo: { w: number; h: number } | null, maxW: number, maxH: number, ghost: { w: number; h: number }) {
@@ -95,9 +96,16 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
     let start = 0;
     try {
       const q = new URLSearchParams(window.location.search);
-      if (/^map-/.test(q.get("from") ?? "")) {
-        setOrigin(readChapterOrigin());
-        const wing = q.get("from")!.slice(4);
+      // Where the walk was entered (cover, map or chapter) is kept for the session,
+      // so coming back from a level still takes the back arrow there.
+      const given = q.get("from");
+      if (given) sessionStorage.setItem(fromKey(chapter.id), JSON.stringify([given, q.get("floor")]));
+      const [from, floor] = given
+        ? [given, q.get("floor")]
+        : ((JSON.parse(sessionStorage.getItem(fromKey(chapter.id)) ?? "null") as [string, string | null] | null) ?? ["", null]);
+      if (from === "cover" || /^map/.test(from)) setOrigin(readChapterOrigin(from, floor));
+      if (given && /^map-/.test(given)) {
+        const wing = given.slice(4);
         const floor = Number(q.get("floor"));
         const r = rooms.findIndex((x) => x.room.wing === wing && x.room.floor === floor);
         if (r >= 0) start = flat.findIndex((f) => f.room === r);

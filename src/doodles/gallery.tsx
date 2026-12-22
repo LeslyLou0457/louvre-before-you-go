@@ -194,3 +194,94 @@ export function GalleryRoomScene({ index, width, offView, items, benches }: Room
     </svg>
   );
 }
+
+/** Geometry of the cover's gallery hall: a row of doorways, one per chapter. */
+export const HALL = {
+  height: 280,
+  lead: 20,
+  bay: 176,
+  end: 28,
+  ceiling: 16,
+  cornice: 30,
+  dado: 214,
+  wainscot: 222,
+  floor: 240,
+  doorW: 112,
+  doorTop: 104,
+  /** The opening inside the door frame, where the chapter's first room shows. */
+  inset: 9,
+  /** The glimpsed photo's box on the far wall, and its centre. */
+  glimpseMaxW: 66,
+  glimpseMaxH: 76,
+  glimpseCentreY: 160,
+  glimpseBorder: 5,
+};
+
+export type HallDoor = { cx: number; tone: number; glimpse: { w: number; h: number } | null };
+
+/**
+ * The hall the doorways open off: the corridor's own wall, cornice, skylights
+ * and parquet, and in each doorway a glimpse of that chapter's first room in
+ * its own wall tone, with an empty frame where the real photo sits on top.
+ * Decorative: the chapter names and photos are HTML laid over it.
+ */
+export function GalleryHallScene({ width, doors }: { width: number; doors: HallDoor[] }) {
+  const H = HALL;
+  const r = rng(4021);
+  const fid = "gw-hall";
+  const planks: string[] = [];
+  for (let x = -20; x < width + 20; x += 26) {
+    planks.push(`M${(x + (r() - 0.5) * 2).toFixed(1)} ${H.floor + 2}L${x + 24} ${H.floor + 2}L${x + 10} ${H.height}L${x - 14} ${H.height}Z`);
+  }
+  const lights: number[] = [];
+  for (let x = 40; x < width - 40; x += 176) lights.push(x);
+  const arch = (x: number, w: number, top: number) =>
+    `M${x} ${H.floor + 2}L${x} ${top + 30}Q${x + 1} ${top - 4} ${x + w / 2} ${top - 6}Q${x + w - 1} ${top - 4} ${x + w} ${top + 30}L${x + w} ${H.floor + 2}Z`;
+
+  return (
+    <svg aria-hidden="true" focusable="false" width={width} height={H.height} viewBox={`0 0 ${width} ${H.height}`} className="absolute inset-0 block">
+      <defs>
+        <SceneFilter id={fid} />
+        {doors.map((d, i) => (
+          <clipPath key={i} id={`${fid}-c${i}`}>
+            <path d={arch(d.cx - H.doorW / 2 + H.inset, H.doorW - 2 * H.inset, H.doorTop + H.inset)} />
+          </clipPath>
+        ))}
+      </defs>
+      <g filter={`url(#${fid})`}>
+        <path d={blob(-6, -6, width + 12, H.floor + 12, r, 1)} fill={OFF_WALL.wall} />
+        <path d={blob(-6, -6, width + 12, H.ceiling + 6, r, 1.2)} fill="#f4ecdc" />
+        <path d={blob(-6, H.ceiling, width + 12, H.cornice - H.ceiling, r, 1.4)} fill={OFF_WALL.cornice} />
+        {lights.map((x, i) => (
+          <path key={i} d={blob(x, 3, 96, 10, r, 1.2)} fill="#fbf6ea" />
+        ))}
+        <path d={blob(-6, H.dado, width + 12, H.wainscot - H.dado, r, 1)} fill={OFF_WALL.cornice} />
+        <path d={blob(-6, H.wainscot, width + 12, H.floor - H.wainscot + 4, r, 1.2)} fill={OFF_WALL.wain} />
+        <path d={blob(-6, H.floor, width + 12, H.height - H.floor + 6, r, 1)} fill="#c99d6a" />
+        {planks.map((d, i) => (i % 2 ? <path key={i} d={d} fill="#b88a58" /> : null))}
+        {doors.map((d, i) => {
+          const c = WALLS[d.tone % WALLS.length];
+          const x = d.cx - H.doorW / 2;
+          const g = d.glimpse;
+          const b = H.glimpseBorder;
+          return (
+            <g key={i}>
+              {/* The door frame, then the room beyond, seen through it. */}
+              <path d={arch(x, H.doorW, H.doorTop)} fill="#9c876b" />
+              <g clipPath={`url(#${fid}-c${i})`}>
+                <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={c.wall} />
+                <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={c.cornice} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill="#b88a58" />
+              </g>
+              {g ? (
+                <path d={blob(d.cx - g.w / 2 - b, H.glimpseCentreY - g.h / 2 - b, g.w + 2 * b, g.h + 2 * b, r, 0.8)} fill="#d4a94f" />
+              ) : (
+                <path d={blob(d.cx - 20, H.glimpseCentreY - 24, 40, 48, r, 0.8)} fill="#d4a94f" opacity={0.5} />
+              )}
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}

@@ -249,6 +249,8 @@ body {
 }
 
 .gc-layer.is-paused * { animation-play-state: paused !important; }
+/* The cover's hall: the cats move only while catching up, so the cover keeps one loop. */
+.gc-layer.is-calm .gc:not(.is-run) .gc-tail { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .gc, .gc * { animation: none !important; transition: none !important; }
