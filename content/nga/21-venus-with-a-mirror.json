@@ -1,0 +1,250 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-venus-with-a-mirror",
+    "title": "Venus with a Mirror",
+    "artist": "Titian",
+    "year": "c. 1555",
+    "image": "/images/nga-venus-with-a-mirror.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "124.5 × 105.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/41-venus-mirror"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-venus-with-a-mirror-1",
+      "order": 1,
+      "title": "The Venus he kept",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Titian kept this Venus in his house until he died, and his workshop made many copies of it. He painted it over an older double portrait, and later it hung in Russia's Hermitage before coming to Washington.",
+      "sources": [
+        "https://www.nga.gov/artworks/41-venus-mirror",
+        "https://archive.org/details/lifetimesoftitia02crowuoft",
+        "https://en.wikipedia.org/wiki/Venus_with_a_Mirror"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Venus turns to a mirror held up by a Cupid. A second Cupid reaches in with a wreath. Look at the red velvet lined with fur.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Velvet, fur, pearls and skin. I wanted you to almost feel them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How long did Titian keep this painting?",
+          "choices": [
+            {
+              "label": "He sold it the same year",
+              "next": "b1a"
+            },
+            {
+              "label": "Until he died, more than twenty years later",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It was taken from him in a war",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He held on to it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters usually sold what they finished.",
+            "truth": "It stayed in his house until he died in 1576.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1881)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It stayed in his house in Venice. His son sold it with the house's contents to the Barbarigo family.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No war took it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venice saw wars in his lifetime.",
+            "truth": "It stayed with him; his son sold it to the Barbarigo family.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1881)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Titian paint this Venus on top of?",
+          "choices": [
+            {
+              "label": "An abandoned double portrait",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A map of Venice",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing: it was a fresh canvas",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. X-rays show two standing figures under her. He turned the canvas and kept a man's red jacket as her fur-lined velvet.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a map.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice made famous maps then.",
+            "truth": "Under her lies an abandoned portrait of two figures.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "There's a picture underneath.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A painting this fine looks planned from scratch.",
+            "truth": "X-rays show an abandoned double portrait under it.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which king received a version of this Venus?",
+          "choices": [
+            {
+              "label": "Henry VIII of England",
+              "next": "b3a"
+            },
+            {
+              "label": "Francis I of France",
+              "next": "b3b"
+            },
+            {
+              "label": "Philip II of Spain",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Henry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He collected Italian art too.",
+            "truth": "Titian sent a version to Philip II of Spain.",
+            "evidence": "Crowe and Cavalcaselle (1881); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Francis.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He brought Leonardo to France.",
+            "truth": "Philip II of Spain got a version, now lost.",
+            "evidence": "Crowe and Cavalcaselle (1881); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Titian sent the king a repeat of this composition. That version is lost. The one in Washington is the original he kept.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Titian's workshop made many copies from this canvas. Visitors to his house could see it and order one for themselves.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did this Venus hang before Washington?",
+          "choices": [
+            {
+              "label": "In the Louvre in Paris",
+              "next": "b4a"
+            },
+            {
+              "label": "In the Hermitage in Saint Petersburg",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In the Doge's Palace in Venice",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many great Titians are there.",
+            "truth": "It was in the Hermitage in Saint Petersburg until 1931.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1881)."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Russia bought it from the Barbarigo heirs in 1850. In 1931 the Soviet government sold it, and Andrew Mellon bought it.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It left Venice in 1850.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was painted in Venice.",
+            "truth": "It went to the Hermitage in Saint Petersburg.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1881)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In Gallery 11, look at the mirror. Venus seems not to see herself, but perhaps the person looking at her: you.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Look closely at the mirror. Who is she really watching?"
+          }
+        }
+      }
+    }
+  ]
+}

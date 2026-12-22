@@ -41,6 +41,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-lucretia": "https://www.nga.gov/artworks/83-lucretia",
   "nga-breezing-up": "https://www.nga.gov/artworks/30228-breezing-fair-wind",
   "nga-mrs-richard-brinsley-sheridan": "https://www.nga.gov/artworks/99-mrs-richard-brinsley-sheridan",
+  "nga-venus-with-a-mirror": "https://www.nga.gov/artworks/41-venus-mirror",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
