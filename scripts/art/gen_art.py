@@ -43,17 +43,24 @@ g += P(blob(100,70,30,9,7,.1,8),"#8A4A2E")+P(blob(84,74,9,8,8,.15,7),"#8A4A2E")+
 for d in ["M70,70 q5,-6 10,0","M92,52 q5,-6 10,0","M116,56 q5,-6 10,0","M132,82 q5,-6 6,2"]: g += S(d,"#B4683F")
 g += nose()
 NEW["gericault"] = (g, eyes(), mouth())
-# Paolo Veronese, after his presumed Self-Portrait (c. 1558-63, State Hermitage Museum, St Petersburg):
-# dark short hair high on the brow, big full dark beard, black clothes with a small white collar.
-g = P(SH,"#1B1918") + P("M86,150 Q100,160 114,150 L110,144 Q100,150 90,144Z","#F2EEE6") + P(NECK,"#D8A27D")
-g += P(blob(100,84,36,30,11,.05),"#2A2422")
-g += P(FACE,"#DDA982")
-g += P("M70,90 C72,76 84,66 100,66 C116,66 128,76 130,90 C124,82 114,78 100,78 C86,78 76,82 70,90Z","#2A2422")
-g += P("M66.5,110 C68,106 76,121 84,125 C92,129 108,129 116,125 C124,121 132,106 133.5,110 C136,124 134,146 126,158 C118,170 108,176 100,176 C92,176 82,170 74,158 C66,146 64,124 66.5,110Z","#2E2420")
-g += P("M84,122 C88,118 112,118 116,122 C112,126 106,125 100,125 C94,125 88,126 84,122Z","#2E2420")
-for d in ["M80,140 q2,10 6,18","M100,138 l0,26","M120,140 q-2,10 -6,18"]: g += S(d,"#4E403A",1.6,.7)
+# Paolo Veronese, after his presumed Self-Portrait (c. 1558-63, State Hermitage Museum, St Petersburg),
+# redrawn 2026-12-22 to match it: short chestnut hair off a high brow, trimmed red-brown beard,
+# black doublet with gold buttons, small white ruff with a red edge.
+HR="#74462B"; BD="#7E4A2E"
+g = P(SH,"#1B1918") + P(NECK,"#DDA982") + P("M82,158 C92,156 108,156 118,158 L122,188 L78,188Z","#1B1918")
+g += P("M80,154 q5,-6 10,-1 q5,-6 10,-1 q5,-6 10,-1 q5,-6 10,1 L120,161 Q100,167 80,161Z","#F2EEE6")
+g += S("M81,162 Q100,168 119,162","#B8322A",1.8,.9)
+for y in (172,180): g += E(100,y,1.8,1.8,"#C9A23A")
+g += S("M100,156 L100,186","#2C2826",1.4,.8)
+g += P(blob(100,80,34,24,11,.05),HR)
+g += P(FACE,"#E2B08C")
+g += P("M70,88 C72,72 84,62 100,62 C116,62 128,72 130,88 C126,80 120,76 112,76 C106,72 94,72 88,76 C80,76 74,80 70,88Z",HR)
+for d in ["M80,70 q5,-4 10,-2","M104,66 q6,-3 12,1"]: g += S(d,"#9A6440",1.6,.8)
+g += P("M67,106 C69,102 76,119 84,123 C92,127 108,127 116,123 C124,119 131,102 133,106 C135,120 132,136 125,146 C118,154 108,158 100,158 C92,158 82,154 75,146 C68,136 65,120 67,106Z",BD)
+g += P("M85,121 C89,116 111,116 115,121 C111,125 106,124 100,124 C94,124 89,125 85,121Z",BD)
+for d in ["M82,134 q2,6 6,10","M100,134 l0,18","M118,134 q-2,6 -6,10"]: g += S(d,"#A0684A",1.6,.7)
 g += nose(114,"#B97E5C")
-NEW["veronese"] = (g, eyes(), mouth(130,"#C8372D"))
+NEW["veronese"]=(g,eyes(c="#3E3A36"),mouth(130,"#C8372D"))
 # Baldassare Castiglione, after Raphael's portrait of him (c. 1514-15, Musée du Louvre, INV 611):
 # huge soft black beret with a notch over a dark headcloth, big full brown beard, blue eyes,
 # grey squirrel fur and black velvet, white shirt at the chest.
