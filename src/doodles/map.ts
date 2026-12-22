@@ -36,8 +36,8 @@ export type MapDrawing = {
   labels: string;
   /** x, y, width, height. */
   viewBox: [number, number, number, number];
-  /** Each wing's box in view-box units (with its banner), for the zoom. */
-  boxes: Record<WingName, Box>;
+  /** Each wing's box in view-box units (with its banner), for the zoom, by the wing's name. */
+  boxes: Record<string, Box>;
 };
 
 /** What the drawing says about each wing: its spoken name and the "Floors −1 to 1" tag under its banner. */

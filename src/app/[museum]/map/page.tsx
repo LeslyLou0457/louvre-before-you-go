@@ -3,7 +3,7 @@ import Link from "next/link";
 import MuseumMap from "@/components/MuseumMap";
 import TabBar from "@/components/TabBar";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
-import { getMapData } from "@/lib/map-data";
+import { getMapData, mappedMuseums } from "@/lib/map-data";
 import { getMuseum, bookParams } from "@/lib/museum-registry";
 
 export const generateStaticParams = bookParams;
@@ -15,12 +15,12 @@ export async function generateMetadata({ params }: MuseumParams): Promise<Metada
   return { title: `The map · ${t}` };
 }
 
-// The map (PRODUCT.md "The map"): the three wings, tappable. Only the Louvre
-// has its drawing so far; another museum's map comes with its own building
-// ("05 · Five museums", build order), and until then this page says so.
+// The map (PRODUCT.md "The map"): the Louvre's three wings or the NGA's two
+// buildings, tappable. A museum without its drawing yet ("05 · Five museums",
+// build order) gets a note pointing to the contents.
 export default async function MapPage({ params }: MuseumParams) {
   const { museum } = await params;
-  if (museum !== "louvre") {
+  if (!mappedMuseums().includes(museum)) {
     return (
       <main className={`soft-fade pt-8 ${TAB_BAR_SPACE}`}>
         <h1 className="font-hand text-[2.25rem] font-bold leading-none">The map</h1>
@@ -37,7 +37,7 @@ export default async function MapPage({ params }: MuseumParams) {
   }
   return (
     <main className={`soft-fade ${TAB_BAR_SPACE}`}>
-      <MuseumMap data={getMapData()} initialWing={null} />
+      <MuseumMap data={getMapData(museum)} initialWing={null} />
       <TabBar active="map" />
     </main>
   );

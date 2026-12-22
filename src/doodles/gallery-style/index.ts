@@ -4,12 +4,13 @@
 // one line here.
 
 import { louvreStyle } from "./louvre";
+import { ngaStyle } from "./nga";
 import type { GalleryStyle } from "./types";
 
-const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle };
+const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle, "nga-classical": ngaStyle };
 
 export function galleryStyle(architecture = "louvre-palace"): GalleryStyle {
   return STYLES[architecture] ?? louvreStyle;
 }
 
-export type { GalleryStyle, PlaqueNote, RoomLook } from "./types";
+export type { GalleryStyle, PlaqueNote, RoomLook, RoomWhere } from "./types";
