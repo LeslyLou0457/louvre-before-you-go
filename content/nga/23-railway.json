@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-railway",
+    "title": "The Railway",
+    "artist": "Edouard Manet",
+    "year": "1873",
+    "image": "/images/nga-railway.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "93.3 × 111.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/43624-railway"
+  },
+  "speakers": {
+    "manet": {
+      "name": "Edouard Manet",
+      "kind": "artist",
+      "avatar": "manet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-railway-1",
+      "order": 1,
+      "title": "Two backs, one gaze",
+      "start": "n1",
+      "narrator": "manet",
+      "takeaway": "Manet's favourite model, Victorine Meurent, looks straight at us while the girl beside her turns to the steam rising from the tracks. He showed it at the official Salon of 1874; it later belonged to the Havemeyers of New York.",
+      "sources": [
+        "https://www.nga.gov/artworks/43624-railway",
+        "https://archive.org/details/in.ernet.dli.2015.179836"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in blue sits by an iron fence with a book and a sleeping puppy. A girl in white stands with her back to us.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "One looks at you, one looks away. Who are they? You decide."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who posed for the woman in blue?",
+          "choices": [
+            {
+              "label": "Manet's wife, Suzanne",
+              "next": "b1a"
+            },
+            {
+              "label": "A professional actress",
+              "next": "b1b"
+            },
+            {
+              "label": "Victorine Meurent, his favourite model",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used their families as models.",
+            "truth": "It's Victorine Meurent, his favourite model.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not an actress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She poses with such confidence.",
+            "truth": "It's Victorine Meurent, who sat for Manet for years.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She also posed for his Olympia and Luncheon on the Grass.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What hides the railway tracks behind the fence?",
+          "choices": [
+            {
+              "label": "A cloud of steam",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A crowd of people",
+              "next": "b2b"
+            },
+            {
+              "label": "A row of trees",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Steam from a train below fills the space beyond the bars. You never see a train, only its breath.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No crowd here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stations are busy places.",
+            "truth": "White steam billows up from the tracks.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Look again: it's not green.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fences often border gardens.",
+            "truth": "A plume of white steam fills the background.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Manet show it in 1874?",
+          "choices": [
+            {
+              "label": "At the first Impressionist exhibition",
+              "next": "b3a"
+            },
+            {
+              "label": "At the official Salon in Paris",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "At a world's fair in London",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That show also opened in Paris in 1874.",
+            "truth": "Manet sent it to the official Salon of 1874.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It hung at the Salon of 1874, the big official exhibition in Paris.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Railways were a favourite fair subject.",
+            "truth": "It was shown at the Paris Salon of 1874.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which American family later owned it?",
+          "choices": [
+            {
+              "label": "The Vanderbilts of New York",
+              "next": "b4a"
+            },
+            {
+              "label": "The Mellons of Pittsburgh",
+              "next": "b4b"
+            },
+            {
+              "label": "The Havemeyers of New York",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Another New York family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were famous collectors.",
+            "truth": "It belonged to Henry and Louisine Havemeyer.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the Mellons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Andrew Mellon founded the National Gallery.",
+            "truth": "The Havemeyers owned it; their son left it to the Gallery in 1956.",
+            "evidence": "National Gallery record; Duret (1910)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Henry and Louisine Havemeyer bought it in 1898. Their son left it to the Gallery in 1956.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 89, look at the grapes on the wall and the puppy asleep in her lap. Then compare the two figures: blue with white trim, white with a blue bow.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "Opposites, side by side. That is the game of this picture."
+          }
+        }
+      }
+    }
+  ]
+}
