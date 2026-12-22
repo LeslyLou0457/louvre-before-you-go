@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-mrs-richard-brinsley-sheridan",
+    "title": "Mrs. Richard Brinsley Sheridan",
+    "artist": "Thomas Gainsborough",
+    "year": "1785–1787",
+    "image": "/images/nga-mrs-richard-brinsley-sheridan.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "219.7 × 153.7 cm",
+    "museumUrl": "https://www.nga.gov/artworks/99-mrs-richard-brinsley-sheridan"
+  },
+  "speakers": {
+    "gainsborough": {
+      "name": "Thomas Gainsborough",
+      "kind": "artist",
+      "avatar": "gainsborough"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-mrs-richard-brinsley-sheridan-1",
+      "order": 1,
+      "title": "The singer who stopped singing",
+      "start": "n1",
+      "narrator": "gainsborough",
+      "takeaway": "Elizabeth Linley was a famous singer who eloped to France with young Sheridan. After they married he stopped her singing in public. Gainsborough painted her in a stormy landscape with a gentle sadness.",
+      "sources": [
+        "https://www.nga.gov/artworks/99-mrs-richard-brinsley-sheridan",
+        "https://archive.org/details/thomasgainsbor1907boul",
+        "https://en.wikipedia.org/wiki/Elizabeth_Ann_Linley"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in pink sits on a rock as the wind stirs the trees. She looks straight at you.",
+          "voice": {
+            "speaker": "gainsborough",
+            "kind": "imagined",
+            "text": "Look at her face first. Then listen: she was a singer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Elizabeth Linley famous for?",
+          "choices": [
+            {
+              "label": "Acting on the London stage",
+              "next": "b1a"
+            },
+            {
+              "label": "Writing novels",
+              "next": "b1b"
+            },
+            {
+              "label": "Her singing voice",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close: her husband wrote plays.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sheridan was a famous playwright.",
+            "truth": "She was a celebrated singer.",
+            "evidence": "National Gallery record; Boulton (1907)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a writer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her husband was a writer.",
+            "truth": "She was one of the best-known singers of her day.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She sang at concerts and oratorios as a young woman and was one of the most admired sopranos of her day.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did her marriage to Sheridan begin?",
+          "choices": [
+            {
+              "label": "They eloped to France",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Her father arranged it",
+              "next": "b2b"
+            },
+            {
+              "label": "They met when he hired her to sing",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Against both families' wishes, young Sheridan took her to France, and they married.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Her father was against it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marriages were often arranged then.",
+            "truth": "They eloped to France against both families' wishes.",
+            "evidence": "Boulton (1907); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They met as young neighbours.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was a professional singer.",
+            "truth": "They met as young people in Bath and eloped to France.",
+            "evidence": "Boulton (1907); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What changed for her after the wedding?",
+          "choices": [
+            {
+              "label": "She became a court painter",
+              "next": "b3a"
+            },
+            {
+              "label": "She stopped singing in public",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "She sang more than ever",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No painting career.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She sat for great painters.",
+            "truth": "Her husband stopped her singing in public.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her husband would not let her perform professionally. She lived much of the time in the country, and died at 38.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was at the height of her fame.",
+            "truth": "Sheridan stopped her singing in public.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What mood did Gainsborough give the picture?",
+          "choices": [
+            {
+              "label": "Cheerful, like a summer party",
+              "next": "b4a"
+            },
+            {
+              "label": "Angry and fierce",
+              "next": "b4b"
+            },
+            {
+              "label": "Quiet longing and sadness",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The sky is darker than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her gown is a bright pink.",
+            "truth": "A gentle sadness, in her face and the stormy landscape.",
+            "evidence": "National Gallery record; Boulton (1907)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not angry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The wind is strong.",
+            "truth": "Her look and the landscape suggest longing and gentle sadness.",
+            "evidence": "National Gallery record; Boulton (1907)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. His biographer called it \"gentle melancholy\". Wind lifts her hair; the trees sway.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 59, step close to her scarf and the leaves: quick, fluttering strokes. Then step back to her face.",
+          "voice": {
+            "speaker": "gainsborough",
+            "kind": "imagined",
+            "text": "Quick strokes for the wind. Watch the leaves flutter."
+          }
+        }
+      }
+    }
+  ]
+}
