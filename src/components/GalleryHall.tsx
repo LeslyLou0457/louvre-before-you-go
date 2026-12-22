@@ -17,6 +17,7 @@ import { GalleryHallScene, HALL, type HallDoor } from "@/doodles/gallery";
 import { galleryStyle } from "@/doodles/gallery-style";
 import type { GalleryDoor } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
+import { useMuseumBase } from "@/lib/museum-context";
 
 const H = HALL;
 const style = galleryStyle();
@@ -28,6 +29,7 @@ function glimpseBox(g: GalleryDoor["glimpse"]) {
 }
 
 export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
+  const base = useMuseumBase();
   const scroller = useRef<HTMLDivElement>(null);
   const width = H.lead + H.bay * doors.length + H.end;
   const placed = doors.map((d, i) => ({ d, cx: H.lead + H.bay * i + H.bay / 2, box: glimpseBox(d.glimpse) }));
@@ -89,7 +91,7 @@ export default function GalleryHall({ doors }: { doors: GalleryDoor[] }) {
               {placed.map(({ d, cx, box }, i) => (
                 <li key={d.id}>
                   <Link
-                    href={`/louvre/gallery/${d.id}/?from=cover`}
+                    href={`${base}/gallery/${d.id}/?from=cover`}
                     aria-label={`${d.name}, ${d.title}: walk the gallery, ${d.rooms} room${d.rooms > 1 ? "s" : ""}, ${d.works} work${d.works > 1 ? "s" : ""}`}
                     data-current={i === current || undefined}
                     className="gw-door group absolute block focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ultramarine"

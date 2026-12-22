@@ -16,14 +16,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import LabelSheet from "./LabelSheet";
-import TabBar, { TAB_BAR_SPACE } from "./TabBar";
+import TabBar from "./TabBar";
+import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { PhotoTile, ProgressDots, StatusChip } from "./WorkBits";
 import { BackDoodle, CheckDoodle, LockDoodle, NextDoodle, PictureDoodle, ZoomDoodle } from "@/doodles";
 import { Avatar } from "@/doodles/avatars";
 import { floorLabel, formatDate, isOffView, nextUpId, roundState, summary, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
-import { FROM_CONTENTS, readChapterOrigin } from "@/lib/chapter-origin";
+import { fromContents, readChapterOrigin } from "@/lib/chapter-origin";
 import type { BookChapter, BookWork } from "@/lib/catalogue";
+import { useMuseumBase } from "@/lib/museum-context";
 
 type Group = { key: string; works: BookWork[] };
 
@@ -40,11 +42,12 @@ function roomGroups(works: BookWork[]): Group[] {
 }
 
 export default function ChapterView({ chapter }: { chapter: BookChapter }) {
+  const base = useMuseumBase();
   const progress = useProgress(chapter.works);
   const [open, setOpen] = useState<BookWork | null>(null);
   // Back returns to where the chapter was opened from: the contents, or a wing and floor of the map.
-  const [origin, setOrigin] = useState(FROM_CONTENTS);
-  useEffect(() => setOrigin(readChapterOrigin()), []);
+  const [origin, setOrigin] = useState(() => fromContents(base));
+  useEffect(() => setOrigin(readChapterOrigin(base)), [base]);
 
   const states = chapter.works.map((w) => workState(w, progress));
   const nextUp = nextUpId(chapter.works, states);
@@ -91,7 +94,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
         {chapter.works.some((w) => !isOffView(w) && w.location) && (
           // The chapter's painted corridor (PRODUCT.md "Gallery walk").
           <Link
-            href={`/louvre/gallery/${chapter.id}/?from=chapter`}
+            href={`${base}/gallery/${chapter.id}/?from=chapter`}
             className="wobbly mt-3 flex min-h-12 items-center justify-center gap-2 border-2 border-ink bg-mat px-3 py-2 font-hand text-[1.3rem] font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
           >
             <PictureDoodle className="h-6 w-6" /> Walk the gallery
@@ -165,6 +168,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
 type RowProps = { chapterId: string; work: BookWork; progress: Progress; nextUp: boolean; onOpen: () => void };
 
 function WorkRow({ chapterId, work, progress, nextUp, onOpen }: RowProps) {
+  const base = useMuseumBase();
   const state = workState(work, progress);
   const narrator = work.level?.narrator;
   const body = (
@@ -205,7 +209,7 @@ function WorkRow({ chapterId, work, progress, nextUp, onOpen }: RowProps) {
     <li className="border-b-[1.5px] border-line">
       {work.level ? (
         // The level returns here when it is finished or left (lib/origin).
-        <Link href={`/louvre/lesson/${work.level.id}/?from=${chapterId}`} className={cls}>
+        <Link href={`${base}/lesson/${work.level.id}/?from=${chapterId}`} className={cls}>
           {body}
         </Link>
       ) : (
@@ -219,6 +223,7 @@ function WorkRow({ chapterId, work, progress, nextUp, onOpen }: RowProps) {
 
 /** The chapter's close-up rounds, one per work that has one, in module order. */
 function CloseUps({ chapterId, works, progress }: { chapterId: string; works: BookWork[]; progress: Progress }) {
+  const base = useMuseumBase();
   const [hint, setHint] = useState<{ id: string; n: number } | null>(null);
   if (works.length === 0) return null;
   return (
@@ -285,7 +290,7 @@ function CloseUps({ chapterId, works, progress }: { chapterId: string; works: Bo
                 </button>
               ) : (
                 // The round returns here when it is finished or left (lib/origin).
-                <Link href={`/louvre/challenge/${r.id}/?from=${chapterId}`} className={cls}>
+                <Link href={`${base}/challenge/${r.id}/?from=${chapterId}`} className={cls}>
                   {body}
                 </Link>
               )}

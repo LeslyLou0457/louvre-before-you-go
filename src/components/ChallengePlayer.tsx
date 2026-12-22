@@ -22,6 +22,7 @@ import { originHref, originQuery, readOrigin, TRAIL, type Origin } from "@/lib/o
 import { clearPlace, finishRound, getPlace, getPlays, savePlace } from "@/lib/progress";
 import { roundPair } from "@/lib/rotation";
 import type { Artwork as ArtworkT, ChallengeLesson, LessonNode, Speaker, StoryNode, ZoomImage } from "@/lib/types";
+import { useMuseumBase } from "@/lib/museum-context";
 
 type Props = {
   lesson: ChallengeLesson;
@@ -40,6 +41,7 @@ function family(nodes: Record<string, LessonNode>, start: string): string[] {
 }
 
 export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage, food = "baguette" }: Props) {
+  const base = useMuseumBase();
   const router = useRouter();
   const [pair, setPair] = useState<string[]>(() => roundPair(lesson.pool, 0, lesson.roundSize));
   const [nodeId, setNodeId] = useState(lesson.pool[0]);
@@ -122,7 +124,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage, 
       return;
     }
     finishRound(lesson.id);
-    router.push(`/louvre/challenge/${lesson.id}/done/${originQuery(origin)}`);
+    router.push(`${base}/challenge/${lesson.id}/done/${originQuery(origin)}`);
   }
 
   function choose(label: string, next: string) {
@@ -165,7 +167,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage, 
     <main className="flex min-h-dvh flex-col pb-6">
       <header className="sticky top-0 z-10 flex items-center gap-3 bg-paper py-3">
         <Link
-          href={originHref(origin)}
+          href={originHref(origin, base)}
           aria-label="Exit round"
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-mat"
         >

@@ -12,6 +12,7 @@ import { useMemo } from "react";
 import { workState, type WorkState } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import type { BookChapter } from "@/lib/catalogue";
+import { useMuseumBase } from "@/lib/museum-context";
 
 const WORDS: [WorkState, string][] = [
   ["met", "met"],
@@ -22,6 +23,7 @@ const WORDS: [WorkState, string][] = [
 ];
 
 export default function StickerBook({ chapters }: { chapters: BookChapter[] }) {
+  const base = useMuseumBase();
   const all = useMemo(() => chapters.flatMap((c) => c.works), [chapters]);
   const progress = useProgress(all);
   const rows = chapters.map((c) => ({ chapter: c, states: c.works.map((w) => workState(w, progress)) }));
@@ -36,7 +38,7 @@ export default function StickerBook({ chapters }: { chapters: BookChapter[] }) {
       </h2>
       <p className="mt-1 text-sm text-muted">One mark per work, chapter by chapter.</p>
       <Link
-        href="/louvre/contents/"
+        href={`${base}/contents/`}
         aria-label={`Your sticker book, all ${all.length} works: ${spoken}. Open the contents.`}
         className="mt-2 block py-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ultramarine"
       >

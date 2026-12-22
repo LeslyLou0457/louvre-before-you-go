@@ -14,6 +14,7 @@ import { CheckDoodle } from "@/doodles";
 import { Avatar } from "@/doodles/avatars";
 import type { JourneyItem } from "@/lib/content";
 import { getCompleted, getPlace, statuses, type SavedPlace } from "@/lib/progress";
+import { useMuseumBase } from "@/lib/museum-context";
 
 type Props = {
   items: JourneyItem[];
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export default function TrailCard({ items, roundIds, chapters }: Props) {
+  const base = useMuseumBase();
   const [completed, setCompleted] = useState<string[] | null>(null);
   const [places, setPlaces] = useState<Record<string, SavedPlace | null>>({});
 
@@ -45,10 +47,10 @@ export default function TrailCard({ items, roundIds, chapters }: Props) {
   const action =
     target >= 0
       ? {
-          href: `/louvre/lesson/${items[target].id}/?from=cover`,
+          href: `${base}/lesson/${items[target].id}/?from=cover`,
           text: `${resumeAt >= 0 ? "Continue" : "Start"} · ${items[target].artworkTitle}`,
         }
-      : { href: "/louvre/start/", text: roundsDone < roundIds.length ? "Close-ups on the trail" : "Open the trail" };
+      : { href: `${base}/start/`, text: roundsDone < roundIds.length ? "Close-ups on the trail" : "Open the trail" };
 
   const closeUps =
     met < items.length && roundsDone === 0
@@ -63,7 +65,7 @@ export default function TrailCard({ items, roundIds, chapters }: Props) {
       </h2>
 
       <Link
-        href="/louvre/start/"
+        href={`${base}/start/`}
         aria-label={`Open the Start here trail: ${met} of ${items.length} met`}
         className="my-2.5 flex flex-wrap gap-0.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
       >

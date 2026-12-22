@@ -9,10 +9,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getCompleted, getPlace, placedByRecency } from "@/lib/progress";
+import { useMuseumBase } from "@/lib/museum-context";
 
 export type ChapterLevel = { levelId: string; title: string; chapterId: string; nodeIds: string[]; questionCount: number };
 
 export default function CoverContinue({ levels }: { levels: ChapterLevel[] }) {
+  const base = useMuseumBase();
   const [resume, setResume] = useState<{ level: ChapterLevel; answered: number } | null>(null);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function CoverContinue({ levels }: { levels: ChapterLevel[] }) {
   const { level, answered } = resume;
   return (
     <Link
-      href={`/louvre/lesson/${level.levelId}/?from=${level.chapterId}`}
+      href={`${base}/lesson/${level.levelId}/?from=${level.chapterId}`}
       aria-label={`Continue ${level.title}, Chapter ${level.chapterId}, ${answered} of ${level.questionCount} answered`}
       className="btn-option justify-center text-center font-bold"
     >

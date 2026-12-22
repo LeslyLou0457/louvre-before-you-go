@@ -21,6 +21,7 @@ import { moodFor, useScreenMotion } from "@/lib/motion";
 import { originHref, originLabel, originQuery, readOrigin, TRAIL, type Origin } from "@/lib/origin";
 import { clearPlace, getPlace, leslyMet, markComplete, markLeslyMet, savePlace } from "@/lib/progress";
 import type { Artwork as ArtworkT, Lesson, Speaker } from "@/lib/types";
+import { useMuseumBase } from "@/lib/museum-context";
 
 /**
  * Lesly's one-time introduction. The costume is our own drawing of our
@@ -41,6 +42,7 @@ type Props = {
 };
 
 export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable, museumUrl, questionCount, food = "baguette" }: Props) {
+  const base = useMuseumBase();
   const router = useRouter();
   const [nodeId, setNodeId] = useState(lesson.start);
   const [answered, setAnswered] = useState(0);
@@ -95,7 +97,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
       return;
     }
     markComplete(lesson.id);
-    router.push(`/louvre/lesson/${lesson.id}/done/${originQuery(origin)}`);
+    router.push(`${base}/lesson/${lesson.id}/done/${originQuery(origin)}`);
   }
 
   function choose(label: string, next: string) {
@@ -127,7 +129,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
     <main className="flex min-h-dvh flex-col pb-6">
       <header className="sticky top-0 z-10 flex items-center gap-3 bg-paper py-3">
         <Link
-          href={originHref(origin)}
+          href={originHref(origin, base)}
           aria-label={`Exit level: ${originLabel(origin).toLowerCase()}`}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-mat"
         >

@@ -14,8 +14,8 @@ import { getLevels, narratorOf } from "./content";
 import type { Catalogue, CatalogueWork, DisplayStatus, Speaker, WingId } from "./types";
 import { floorLabel, isOffView } from "./book";
 import { validateCatalogue } from "./validate-modules";
+import { catalogueFile } from "./museum-registry";
 
-const CATALOGUE_FILE = path.join(process.cwd(), "content", "modules.json");
 
 /** What a work's row and label sheet need. Plain data, safe to pass to client components. */
 export type BookWork = {
@@ -87,14 +87,17 @@ export type Book = {
   chapters: BookChapter[];
 };
 
-let cache: Book | null = null;
+const cache = new Map<string, Book>();
 
-export function getBook(): Book {
-  if (cache) return cache;
+/** One museum's book (the Louvre by default). */
+export function getBook(museum = "louvre"): Book {
+  const hit = cache.get(museum);
+  if (hit) return hit;
 
-  const levels = getLevels();
-  const data = JSON.parse(fs.readFileSync(CATALOGUE_FILE, "utf8")) as Catalogue;
-  const { errors } = validateCatalogue(data, "modules.json", new Map(levels.map((l) => [l.lesson.id, l.artwork.id])));
+  const levels = getLevels(museum);
+  const file = catalogueFile(museum);
+  const data = JSON.parse(fs.readFileSync(file, "utf8")) as Catalogue;
+  const { errors } = validateCatalogue(data, path.relative(path.join(process.cwd(), "content"), file), new Map(levels.map((l) => [l.lesson.id, l.artwork.id])));
   if (errors.length) {
     throw new Error(`Catalogue problems (run \`npm run check-content\`):\n${errors.join("\n")}`);
   }
@@ -103,7 +106,7 @@ export function getBook(): Book {
 
   const toWork = (w: CatalogueWork): BookWork => {
     const level = w.levelId ? levels.find((l) => l.lesson.id === w.levelId) : undefined;
-    const round = level ? getRoundForLevel(level.lesson.id) : undefined;
+    const round = level ? getRoundForLevel(level.lesson.id, museum) : undefined;
     return {
       id: w.id,
       title: w.title,
@@ -173,20 +176,21 @@ export function getBook(): Book {
     };
   };
 
-  cache = {
+  const book: Book = {
     wings: data.wings.map((w) => ({ id: w.id, name: w.name })),
     chapters: [...data.modules.map((m) => chapter(m, false)), chapter(data.appendix, true)],
   };
-  return cache;
+  cache.set(museum, book);
+  return book;
 }
 
-export function getChapter(id: string): BookChapter | undefined {
-  return getBook().chapters.find((c) => c.id === id);
+export function getChapter(id: string, museum = "louvre"): BookChapter | undefined {
+  return getBook(museum).chapters.find((c) => c.id === id);
 }
 
 /** The chapter holding a work, and the next work after it (in module order) that has a level. */
-export function nextInChapter(workId: string): { chapterId: string; next?: BookWork } | undefined {
-  for (const c of getBook().chapters) {
+export function nextInChapter(workId: string, museum = "louvre"): { chapterId: string; next?: BookWork } | undefined {
+  for (const c of getBook(museum).chapters) {
     const i = c.works.findIndex((w) => w.id === workId);
     if (i >= 0) return { chapterId: c.id, next: c.works.slice(i + 1).find((w) => w.level) };
   }

@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import MuseumMap from "@/components/MuseumMap";
-import TabBar, { TAB_BAR_SPACE } from "@/components/TabBar";
+import TabBar from "@/components/TabBar";
+import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { getMapData } from "@/lib/map-data";
+import { getMuseum } from "@/lib/museum-registry";
 
-export const metadata: Metadata = { title: "The map · Louvre Before You Go" };
+type MuseumParams = { params: Promise<{ museum: string }> };
+
+export async function generateMetadata({ params }: MuseumParams): Promise<Metadata> {
+  const t = getMuseum((await params).museum).bookTitle;
+  return { title: `The map · ${t}` };
+}
 
 // The map (PRODUCT.md "The map"): the three wings, tappable.
 export default function MapPage() {

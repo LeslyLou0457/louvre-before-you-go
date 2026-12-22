@@ -12,8 +12,10 @@ import { summary, workState } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import type { Book } from "@/lib/catalogue";
 import type { WingId } from "@/lib/types";
+import { useMuseumBase } from "@/lib/museum-context";
 
 export default function ContentsList({ book }: { book: Book }) {
+  const base = useMuseumBase();
   const all = useMemo(() => book.chapters.flatMap((c) => c.works), [book]);
   const progress = useProgress(all);
   const [wing, setWing] = useState<WingId | null>(null);
@@ -46,7 +48,7 @@ export default function ContentsList({ book }: { book: Book }) {
           return (
             <li key={c.id} className="border-t-[1.5px] border-line first:border-t-0">
               <Link
-                href={`/louvre/chapter/${c.id}/`}
+                href={`${base}/chapter/${c.id}/`}
                 className="grid min-h-16 w-full grid-cols-[40px_1fr] gap-2.5 py-3 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
               >
                 <span

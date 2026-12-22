@@ -7,23 +7,26 @@ import { getLevel, getLevels, museumLink } from "@/lib/content";
 // Static export: one page per level, generated at build time.
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getLevels().map((l) => ({ id: l.lesson.id }));
+export async function generateStaticParams({ params }: { params: { museum: string } }) {
+  return getLevels(params.museum).map((l) => ({ id: l.lesson.id }));
 }
 
-type Params = { params: Promise<{ id: string }> };
+type Params = { params: Promise<{ museum: string; id: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const level = getLevel((await params).id);
-  return { title: level ? `${level.artwork.title} · Louvre Before You Go` : "Louvre Before You Go" };
+  const { museum, id } = await params;
+  const t = getMuseum(museum).bookTitle;
+  const level = getLevel(id, museum);
+  return { title: level ? `${level.artwork.title} · ${t}` : t };
 }
 
 export default async function LessonPage({ params }: Params) {
-  const level = getLevel((await params).id);
+  const { museum, id } = await params;
+  const level = getLevel(id, museum);
   if (!level) notFound();
   return (
     <LessonPlayer
-      food={getMuseum("louvre").bar}
+      food={getMuseum(museum).bar}
       lesson={level.lesson}
       artwork={level.artwork}
       speakers={level.speakers}
