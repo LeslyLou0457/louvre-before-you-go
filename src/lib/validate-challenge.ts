@@ -82,9 +82,14 @@ export function validateChallenge(
   const zi = d.zoomImage;
   if (!zi || typeof zi !== "object") err("zoomImage is missing");
   else {
-    for (const k of ["file", "commons", "licence", "credit", "overview"] as const) {
+    for (const k of ["file", "licence", "credit", "overview"] as const) {
       if (!isText(zi[k])) err(`zoomImage.${k} is missing`);
     }
+    // Where the full image can be checked: its Commons page, or (a museum's own
+    // open-access image) the work's page on the museum's site. Exactly one.
+    const where = [zi.commons, zi.source].filter((v) => v !== undefined);
+    if (where.length !== 1) err("zoomImage needs exactly one of commons and source");
+    else if (!isText(where[0]) || !where[0].startsWith("https://")) err("zoomImage.commons/source must be an https link");
     for (const k of ["width", "height"] as const) {
       if (typeof zi[k] !== "number" || !(zi[k] > 0)) err(`zoomImage.${k} must be a positive number of pixels`);
     }

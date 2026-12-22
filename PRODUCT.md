@@ -498,7 +498,7 @@ One file per artwork in `content/challenge/`, named like the level files (`01-mo
 | Where | Field | What it holds |
 |---|---|---|
 | top level | `artworkId` | The level file's `artwork.id`; title, museum label, credit and speakers come from that file |
-| top level | `zoomImage` | The reference image: `file` (Commons file name), `commons` (its file page), `width` and `height` in pixels, `licence`, `credit`, and `overview` (path of the "see where" image under `public/`) |
+| top level | `zoomImage` | The reference image: `file` (Commons file name, or the museum's image id), `commons` (its Commons file page) or, for a museum's own open-access image such as the NGA's CC0 images, `source` (the work's page on the museum's site), exactly one of the two; `width` and `height` in pixels, `licence`, `credit`, and `overview` (path of the "see where" image under `public/`) |
 | `lessons[]` | `kind`, `unlock` | `"challenge"` and `"all-base-levels"` |
 | `lessons[]` | `roundSize` | Questions per play, 1 to 4 |
 | `lessons[]` | `pool` | Ordered intro-node ids of the questions in the rotation. Replaces `start` |
