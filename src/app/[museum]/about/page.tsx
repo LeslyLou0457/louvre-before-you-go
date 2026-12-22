@@ -79,7 +79,9 @@ export default async function AboutPage({ params }: MuseumParams) {
                       ? "Photo from the Louvre's record (educational re-use)"
                       : photoSource.startsWith("https://commons.wikimedia.org/")
                         ? "Photo on Wikimedia Commons"
-                        : "Photo source"}
+                        : photoSource.startsWith("https://www.nga.gov/")
+                          ? "Photo from the National Gallery of Art (open access, CC0)"
+                          : "Photo source"}
                   </a>
                 </p>
               )}

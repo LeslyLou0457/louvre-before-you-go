@@ -1,0 +1,308 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-ginevra-de-benci",
+    "title": "Ginevra de' Benci",
+    "artist": "Leonardo da Vinci",
+    "year": "c. 1474/1478",
+    "image": "/images/nga-ginevra-de-benci.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "38.1 × 37 cm",
+    "museumUrl": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse"
+  },
+  "speakers": {
+    "leonardo": {
+      "name": "Leonardo da Vinci",
+      "kind": "artist",
+      "avatar": "leonardo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-ginevra-de-benci-1",
+      "order": 1,
+      "title": "A pun in paint",
+      "start": "n1",
+      "narrator": "leonardo",
+      "takeaway": "Leonardo hid Ginevra's name in the juniper (ginepro) behind her and again on the painted back, under the motto \"beauty adorns virtue\"; the panel was later cut down, losing her hands, and it took scholars like Bode, reading Vasari, to argue it back to Leonardo.",
+      "sources": [
+        "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
+        "https://www.nga.gov/artworks/50725-wreath-laurel-palm-and-juniper-scroll-inscribed-virtutem-forma-decorat-reverse",
+        "https://www.nga.gov/stories/articles/10-surprising-facts-about-leonardo-da-vincis-ginevra-de-benci",
+        "https://archive.org/details/studienuberleona00bode",
+        "https://www.gutenberg.org/ebooks/28420"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pale, serious young woman, painted small, against a dark spiky bush and a hazy landscape. Vasari, writing in 1568, recorded that Leonardo \"made a portrait of Ginevra d' Amerigo Benci, a very beautiful work\" (tr. G. du C. de Vere).",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "Look behind her, not at her. The answer to her name is growing there."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the dark, spiky bush behind her head?",
+          "choices": [
+            {
+              "label": "Juniper, a pun on her name",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Laurel, the crown of poets",
+              "next": "b1b"
+            },
+            {
+              "label": "Cypress, a sign of mourning",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Juniper in Italian is ginepro, a play on Ginevra. Bode called it a \"speaking\" hint at her name.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close, laurel does appear, but on the back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Laurel is the classic plant of fame and learning.",
+            "truth": "The bush is juniper, ginepro, for Ginevra. Laurel frames the emblem on the back.",
+            "evidence": "NGA object pages; Bode (1921)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not cypress.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dark, pointed leaves are easy to mistake from a distance.",
+            "truth": "The leaves are juniper, ginepro, a pun on her name.",
+            "evidence": "NGA object page; Bode (1921)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The portrait is painted on a wooden panel, and the panel is painted on both sides.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Turn it over. What did Leonardo paint on the back?",
+          "choices": [
+            {
+              "label": "Her family's coat of arms",
+              "next": "b2a"
+            },
+            {
+              "label": "A second portrait of her, in profile",
+              "next": "b2b"
+            },
+            {
+              "label": "A juniper sprig inside a wreath, with a motto",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A fair guess, but no arms.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It would be an obvious way to say whose portrait this is.",
+            "truth": "A juniper sprig in a wreath of laurel and palm, wrapped by a scroll reading VIRTUTEM FORMA DECORAT.",
+            "evidence": "NGA reverse page; Bode (1921)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No second face.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Two faces, one panel: it sounds like a neat trick.",
+            "truth": "An emblem, not a face: juniper, laurel, palm and a Latin motto.",
+            "evidence": "NGA reverse page; Bode (1921)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Laurel and palm circle a sprig of juniper, her name again, and a scroll reads VIRTUTEM FORMA DECORAT: beauty adorns virtue.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "On the back, the wreath stops short at the bottom edge. Why?",
+          "choices": [
+            {
+              "label": "Leonardo left it unfinished",
+              "next": "b3a"
+            },
+            {
+              "label": "The panel was cut down",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The paint flaked away",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not this time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo did leave paintings unfinished.",
+            "truth": "Someone later sawed a strip off the bottom of the panel.",
+            "evidence": "NGA article (2024); Bode (1921)."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A strip was sawn off the bottom, taking part of the wreath and, on the front, her hands. Bode in 1921 judged the wreath was missing almost a third.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not damage of that kind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings can look worn at the edges.",
+            "truth": "The panel itself was cut down along the bottom.",
+            "evidence": "NGA article (2024); Bode (1921)."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "It is one of Leonardo's early paintings in oil, laid on in thin, softly blended layers. Yet for a long time, experts could not agree it was his.",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "Thin layers, blended smooth. Few in Florence painted like that then."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did experts always agree this was Leonardo's?",
+          "choices": [
+            {
+              "label": "Yes, it was always known as his",
+              "next": "b4a"
+            },
+            {
+              "label": "No, it was given to other painters",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No, it was thought to be a copy",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not always.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Today it hangs as one of his.",
+            "truth": "It was long credited to other painters; the case for Leonardo was argued later.",
+            "evidence": "NGA provenance; Bode (1921)."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. Its owners, the princes of Liechtenstein, once catalogued it under another painter's name, and later scholars proposed others too. Bode argued for Leonardo in 1921, pointing to Vasari and to the oil technique.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a copy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A later painting in Florence does repeat its juniper bush.",
+            "truth": "The doubt was about which painter made it, not whether it was an original.",
+            "evidence": "NGA provenance; Bode (1921)."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Vasari tied the Benci family to Leonardo. What was in her father's house?",
+          "choices": [
+            {
+              "label": "A ceiling Leonardo painted",
+              "next": "b5a"
+            },
+            {
+              "label": "Leonardo's workshop",
+              "next": "b5b"
+            },
+            {
+              "label": "His unfinished Adoration of the Magi",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No such ceiling is recorded.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like the grandest way to know an artist.",
+            "truth": "Leonardo's unfinished Adoration of the Magi was there.",
+            "evidence": "Vasari (1568); Bode (1921)."
+          },
+          "next": "n4"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He didn't work there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It would explain how well the family knew him.",
+            "truth": "The house held his unfinished Adoration of the Magi.",
+            "evidence": "Vasari (1568); Bode (1921)."
+          },
+          "next": "n4"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Vasari says the panel \"was in the house of Amerigo Benci, opposite the Loggia de' Peruzzi\" and that it \"remained unfinished, like his other works\".",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The portrait stayed with the princes of Liechtenstein in Vienna until it came to the National Gallery of Art.",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "Next time you meet her, say her name to the juniper."
+          }
+        }
+      }
+    }
+  ]
+}
