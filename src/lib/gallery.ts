@@ -114,3 +114,40 @@ export function galleryIds(): string[] {
     .chapters.map((c) => c.id)
     .filter((id) => getGallery(id) !== null);
 }
+
+/**
+ * One doorway in the cover's gallery hall: a chapter you can walk, with a real
+ * photo glimpsed through the door (the first work on view with a photo).
+ */
+export type GalleryDoor = {
+  id: string;
+  /** "Chapter 09" or "Appendix". */
+  name: string;
+  /** "09", or "+" for the appendix. */
+  number: string;
+  title: string;
+  wingsFloors: string;
+  rooms: number;
+  works: number;
+  glimpse: { src: string; w: number; h: number; title: string } | null;
+};
+
+/** Every walkable chapter as a doorway, in book order. */
+export function galleryDoors(): GalleryDoor[] {
+  return galleryIds().map((id) => {
+    const g = getGallery(id)!;
+    const c = g.chapter;
+    const shown = g.rooms.filter((r) => !r.offView);
+    const first = shown.flatMap((r) => r.works).find((x) => x.photo && x.work.level?.image);
+    return {
+      id,
+      name: c.appendix ? "Appendix" : `Chapter ${c.id}`,
+      number: c.number,
+      title: c.title,
+      wingsFloors: c.wingsFloors,
+      rooms: shown.length,
+      works: g.works.length,
+      glimpse: first ? { src: first.work.level!.image!, w: first.photo!.w, h: first.photo!.h, title: first.work.title } : null,
+    };
+  });
+}

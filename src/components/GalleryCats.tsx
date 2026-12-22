@@ -32,10 +32,13 @@ export default function GalleryCats({
   scroller,
   height,
   paused,
+  calm = false,
 }: {
   scroller: RefObject<HTMLDivElement | null>;
   height: number;
   paused: boolean;
+  /** Calm (the cover's hall): the cats only run to keep up, with no play or tail loop when still. */
+  calm?: boolean;
 }) {
   const lulu = useRef<Cat>({ el: null, x: 0, width: LULU_W, maxV: 7, dir: 1, running: false });
   const tt = useRef<Cat>({ el: null, x: 0, width: TT_W, maxV: 8.5, dir: 1, running: false });
@@ -82,7 +85,7 @@ export default function GalleryCats({
     T.x = L.x - GAP - 10;
     draw(L, lastSl);
     draw(T, lastSl);
-    root.classList.add("is-play");
+    if (!calm) root.classList.add("is-play");
 
     const step = (c: Cat, target: number, sl: number, w: number) => {
       const dx = target - c.x;
@@ -119,7 +122,7 @@ export default function GalleryCats({
           L.dir = T.dir = way;
           draw(L, sl);
           draw(T, sl);
-          playTimer = window.setTimeout(() => root.classList.add("is-play"), 500);
+          if (!calm) playTimer = window.setTimeout(() => root.classList.add("is-play"), 500);
         }
       }
     };
@@ -138,13 +141,13 @@ export default function GalleryCats({
       cancelAnimationFrame(raf);
       window.clearTimeout(playTimer);
     };
-  }, [scroller]);
+  }, [scroller, calm]);
 
   return (
     <div
       ref={layer}
       aria-hidden="true"
-      className={`gc-layer pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${paused ? "is-paused" : ""}`}
+      className={`gc-layer pointer-events-none absolute inset-x-0 top-0 overflow-hidden ${paused ? "is-paused" : ""} ${calm ? "is-calm" : ""}`}
       style={{ height }}
     >
       <div ref={(el) => void (tt.current.el = el)} className="gc gc-tt" style={{ width: TT_W }}>
