@@ -89,7 +89,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [open, setOpen] = useState<BookWork | null>(null);
-  const [origin, setOrigin] = useState<ChapterOrigin>({ href: `/chapter/${chapter.id}/`, label: `Back to ${name}`, tab: "contents" });
+  const [origin, setOrigin] = useState<ChapterOrigin>({ href: `/louvre/chapter/${chapter.id}/`, label: `Back to ${name}`, tab: "contents" });
 
   const scrollToWork = useCallback(
     (i: number, smooth: boolean) => {
@@ -260,7 +260,7 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       </div>
 
       <p className="mt-3 text-center">
-        <Link href={`/chapter/${chapter.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        <Link href={`/louvre/chapter/${chapter.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           See {name} as a list
         </Link>
       </p>
@@ -391,7 +391,7 @@ function SheetActions({ work, chapterId, progress }: { work: BookWork; chapterId
   const rs = roundState(work, progress);
   return (
     <div className="mt-3.5 flex flex-col items-stretch gap-2">
-      <Link href={`/lesson/${level.id}/${from}`} className="btn-primary w-full">
+      <Link href={`/louvre/lesson/${level.id}/${from}`} className="btn-primary w-full">
         {label}
       </Link>
       {work.round && rs === "locked" && (
@@ -399,7 +399,7 @@ function SheetActions({ work, chapterId, progress }: { work: BookWork; chapterId
       )}
       {work.round && rs && rs !== "locked" && (
         <Link
-          href={`/challenge/${work.round.id}/${from}`}
+          href={`/louvre/challenge/${work.round.id}/${from}`}
           className="inline-flex min-h-11 items-center justify-center gap-1.5 font-hand text-lg text-ultramarine underline"
         >
           <ZoomDoodle className="h-5 w-5" />

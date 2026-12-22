@@ -18,10 +18,10 @@ export default function NotFound() {
       <UnderlineDoodle className="mt-1 h-3 w-44" />
       <p className="mt-4">This page isn&apos;t here, but every work in the book still is.</p>
       <div className="mt-5 grid gap-2.5">
-        <Link href="/" className="btn-primary w-full">
+        <Link href="/louvre/" className="btn-primary w-full">
           Back to the cover
         </Link>
-        <Link href="/contents/" className="btn-option justify-center font-bold">
+        <Link href="/louvre/contents/" className="btn-option justify-center font-bold">
           Contents
         </Link>
       </div>

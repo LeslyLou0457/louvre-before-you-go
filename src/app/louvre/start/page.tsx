@@ -33,7 +33,7 @@ export default function StartHere() {
       <ChallengeRoute items={getChallenge()} levelIds={journey.map((j) => j.id)} />
 
       <footer className="mt-12 flex flex-wrap items-center gap-x-6 border-t border-line pt-4 text-sm">
-        <Link href="/about/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+        <Link href="/louvre/about/" className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
           About &amp; sources
         </Link>
       </footer>

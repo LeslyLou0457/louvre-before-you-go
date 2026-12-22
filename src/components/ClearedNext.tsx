@@ -58,14 +58,14 @@ export default function ClearedNext({ levelId, trailNext, trail, chapter, chapte
           Next in {chapterName(chapter.id)}: <span className="font-bold">{up.title}</span>
         </>
       );
-      next = { label: "Start the next level now", href: `/lesson/${up.levelId}/?from=${chapter.id}` };
+      next = { label: "Start the next level now", href: `/louvre/lesson/${up.levelId}/?from=${chapter.id}` };
     } else {
       line = `That's every level in ${chapterName(chapter.id)} met for now.${
         hasRound ? " Its close-up round is open now, at the bottom of the chapter." : ""
       }`;
       const i = chapters.findIndex((c) => c.id === chapter.id);
       const after = [...chapters.slice(i + 1), ...chapters.slice(0, Math.max(i, 0))].find((c) => c.id !== chapter.id && unmet(c));
-      if (after) next = { label: `Go on to ${chapterName(after.id)}`, href: `/chapter/${after.id}/` };
+      if (after) next = { label: `Go on to ${chapterName(after.id)}`, href: `/louvre/chapter/${after.id}/` };
     }
   } else if (trailNext) {
     line = (

@@ -93,7 +93,7 @@ export default function RoundCleared({ id, pool, roundSize, merges, artwork, mus
           {originLabel(origin)}
         </Link>
         {trailView && next && (
-          <Link href={`/challenge/${next.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
+          <Link href={`/louvre/challenge/${next.id}/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
             Start the next close-up now
           </Link>
         )}

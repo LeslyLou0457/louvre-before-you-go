@@ -31,7 +31,7 @@ export default function CoverContinue({ levels }: { levels: ChapterLevel[] }) {
   const { level, answered } = resume;
   return (
     <Link
-      href={`/lesson/${level.levelId}/?from=${level.chapterId}`}
+      href={`/louvre/lesson/${level.levelId}/?from=${level.chapterId}`}
       aria-label={`Continue ${level.title}, Chapter ${level.chapterId}, ${answered} of ${level.questionCount} answered`}
       className="btn-option justify-center text-center font-bold"
     >

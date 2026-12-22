@@ -36,7 +36,7 @@ export default function StickerBook({ chapters }: { chapters: BookChapter[] }) {
       </h2>
       <p className="mt-1 text-sm text-muted">One mark per work, chapter by chapter.</p>
       <Link
-        href="/contents/"
+        href="/louvre/contents/"
         aria-label={`Your sticker book, all ${all.length} works: ${spoken}. Open the contents.`}
         className="mt-2 block py-1 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-ultramarine"
       >

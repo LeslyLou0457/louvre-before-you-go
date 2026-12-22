@@ -32,9 +32,9 @@ export function readOrigin(): Origin {
 
 /** The page to go back to. */
 export function originHref(o: Origin): string {
-  if (o.kind === "cover") return "/";
-  if (o.kind === "chapter") return o.gallery ? `/gallery/${o.id}/` : `/chapter/${o.id}/`;
-  return "/start/";
+  if (o.kind === "cover") return "/louvre/";
+  if (o.kind === "chapter") return o.gallery ? `/louvre/gallery/${o.id}/` : `/louvre/chapter/${o.id}/`;
+  return "/louvre/start/";
 }
 
 /** "Back to Chapter 09", "Back to the appendix", "Back to the cover", "Back to the gallery", "Back to the journey". */

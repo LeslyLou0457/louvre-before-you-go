@@ -119,7 +119,7 @@ export default function ChallengePlayer({ lesson, artwork, speakers, zoomImage }
       return;
     }
     finishRound(lesson.id);
-    router.push(`/challenge/${lesson.id}/done/${originQuery(origin)}`);
+    router.push(`/louvre/challenge/${lesson.id}/done/${originQuery(origin)}`);
   }
 
   function choose(label: string, next: string) {
