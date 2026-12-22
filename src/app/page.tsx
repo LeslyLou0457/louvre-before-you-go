@@ -23,8 +23,10 @@ export default function Cover() {
   const book = getBook();
   const works = book.chapters.flatMap((c) => c.works);
 
-  // "04, 09 and 10": the chapters holding a work with a level.
-  const withLevel = book.chapters.filter((c) => !c.appendix && c.works.some((w) => w.level)).map((c) => c.id);
+  // "04, 09 and 10": the chapters holding one of the five trail levels.
+  const withLevel = book.chapters
+    .filter((c) => !c.appendix && c.works.some((w) => w.level && isTrailLevel(w.level.id)))
+    .map((c) => c.id);
   const chapters = withLevel.length > 1 ? `${withLevel.slice(0, -1).join(", ")} and ${withLevel.at(-1)}` : withLevel.join("");
 
   // Chapter levels (not the five trail levels, which the "Start here" card resumes), for "Continue".
