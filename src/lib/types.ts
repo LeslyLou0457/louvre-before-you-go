@@ -33,6 +33,8 @@ export type Speaker = {
   kind: "artist" | "person" | "guide";
   /** Id of the drawing in src/doodles/avatars.tsx (listed in src/lib/avatar-ids.ts). */
   avatar: string;
+  /** "her" for a woman speaker: her imagined lines say "not her own words". Default "his". */
+  pronoun?: "his" | "her";
 };
 
 /**
