@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-portrait-of-a-lady",
+    "title": "Portrait of a Lady",
+    "artist": "Rogier van der Weyden",
+    "year": "c. 1460",
+    "image": "/images/nga-portrait-of-a-lady.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "34 × 25.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/51-portrait-lady"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-portrait-of-a-lady-1",
+      "order": 1,
+      "title": "A lady without a name",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Nobody recorded who she was, but her costume shows a lady of high rank at the Burgundian court. At Bruges in 1902 the panel hung as the work of an unknown painter; today it is given to Rogier van der Weyden.",
+      "sources": [
+        "https://www.nga.gov/artworks/51-portrait-lady",
+        "https://archive.org/details/expositiondesprimi00expo",
+        "https://archive.org/details/lexpositiondespr00hyma",
+        "https://en.wikipedia.org/wiki/Portrait_of_a_Lady_(van_der_Weyden)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a black dress and a wide, see-through veil looks down. Her hands are folded at the very bottom of the panel, as if resting on its edge.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She sits so close, she could lean out of the frame."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was she?",
+          "choices": [
+            {
+              "label": "A duchess, named in a letter",
+              "next": "b1a"
+            },
+            {
+              "label": "The painter's wife",
+              "next": "b1b"
+            },
+            {
+              "label": "Nobody knows her name",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No letter names her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many court portraits were sent to relatives.",
+            "truth": "Her name was never recorded.",
+            "evidence": "National Gallery record; Hymans (1902); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No record says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "Nobody knows who she was.",
+            "evidence": "National Gallery record; Hymans (1902); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Right. But her clothes and bearing point to a lady of high rank. Hymans said so in 1902; the National Gallery says so today.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is her forehead so high?",
+          "choices": [
+            {
+              "label": "She plucked her hairline and eyebrows",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The painter stretched her face",
+              "next": "b2b"
+            },
+            {
+              "label": "She is going bald",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Plucked brows and a shaved-back hairline were the fashion for ladies at the Burgundian court.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Her face is not distorted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters lengthened faces.",
+            "truth": "She followed a court fashion of plucked hair and brows.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She is young.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There's hardly any hair in sight.",
+            "truth": "The high forehead was a fashion, made by plucking.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What colour is her belt?",
+          "choices": [
+            {
+              "label": "Gold",
+              "next": "b3a"
+            },
+            {
+              "label": "Scarlet, with a gold buckle",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Black, like her dress",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Only the buckle is gold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The buckle shines.",
+            "truth": "The belt is scarlet, with a gold buckle.",
+            "evidence": "National Gallery record; Bruges catalogue (1902); the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The red belt is the brightest colour in the picture and frames her folded hands.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It stands out.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most of her clothes are black.",
+            "truth": "The belt is scarlet with a gold buckle.",
+            "evidence": "National Gallery record; Bruges catalogue (1902); the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When it was shown at Bruges in 1902, who was named as painter?",
+          "choices": [
+            {
+              "label": "Rogier van der Weyden",
+              "next": "b4a"
+            },
+            {
+              "label": "Hans Memling",
+              "next": "b4b"
+            },
+            {
+              "label": "Nobody",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The label names him today.",
+            "truth": "In 1902 the catalogue listed it as \"unknown\".",
+            "evidence": "Bruges catalogue (1902); Hymans (1902)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Hymans said it was not a Memling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its calm face can look like a Memling.",
+            "truth": "It hung as the work of an unknown painter.",
+            "evidence": "Hymans (1902); Bruges catalogue (1902)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. It hung as \"unknown\", and the critic Hymans would risk no name. Today the National Gallery gives it to Rogier van der Weyden.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It came from the Gothic House at Wörlitz, owned by the princes of Anhalt. Andrew Mellon bought it in 1926. In Gallery 39, look at her fingers.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Tight fingers. She's thinking hard."
+          }
+        }
+      }
+    }
+  ]
+}
