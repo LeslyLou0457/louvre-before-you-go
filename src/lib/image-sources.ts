@@ -69,6 +69,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-adoration-of-the-magi": "https://www.nga.gov/artworks/41581-adoration-magi",
   "nga-bindo-altoviti": "https://www.nga.gov/artworks/12131-bindo-altoviti",
   "nga-laocoon": "https://www.nga.gov/artworks/33253-laocoon",
+  "nga-fall-of-phaeton": "https://www.nga.gov/artworks/71349-fall-phaeton",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
