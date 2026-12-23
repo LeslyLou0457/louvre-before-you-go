@@ -17,7 +17,12 @@
 // museums", local flavour): `CatLook` "paris" is the look above; "usa" (the
 // NGA) swaps the beret and the turban for baseball caps: Lulu a red cap with
 // a white star, TT a navy cap worn sideways (tie kept), Lesly a baby-blue cap
-// (pearl kept).
+// (pearl kept). "florence" (the Uffizi) gives Lulu a Florentine straw hat
+// with a red band and a white badge carrying the red lily (the city's
+// emblem), TT a violet knitted scarf in place of his tie (violet is the
+// colour of the city's football club) and Lesly a red-and-white headscarf with
+// the lily (pearl kept). Drawn for the approved Uffizi mockup (project files,
+// museums/uffizi/design/cats-it/sheet.ts, 23 Dec 2026).
 
 export const INK = "#1e1a18";
 export const PINK = "#ef8fa0";
@@ -210,8 +215,38 @@ export function cap(x: number, y: number, s: number, u: string, o: CapStyle): st
   return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(${o.rot}) scale(${s})"><path d="M-34,2 Q-35,-30 0,-33 Q35,-30 34,2 Q0,-4 -34,2Z" fill="${o.crown}"/><path d="M0,-33 Q-9,-16 -12,0 M0,-33 Q9,-16 12,0" fill="none" stroke="${o.seam}" stroke-width="2" opacity=".7"/><circle cx="0" cy="-33" r="3.6" fill="${o.seam}"/>${star}${brim}</g>`;
 }
 
+/** The red Florentine lily on a white disc, centred on (0, 0), about 24 units across. */
+const LILY = `<circle r="11" fill="#fbf9f5"/><path d="M0,-8 C3,-4 3,0 0,3 C-3,0 -3,-4 0,-8Z M-2,2 C-6,-2 -9,-1 -9,2 C-7,1 -5,2 -3,5Z M2,2 C6,-2 9,-1 9,2 C7,1 5,2 3,5Z M-5,5 L5,5 L4,7 L-4,7Z M0,7 L-3,11 M0,7 L3,11" fill="#c8302a" stroke="#c8302a" stroke-width="1"/>`;
+
+/** Florentine straw hat: wide soft brim, red band, white badge with the red lily. Centred on (x, y) on a head whose top is near (100, 50). */
+export function strawHat(x: number, y: number, s: number, u: string, rot = -8): string {
+  return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+<ellipse cx="0" cy="2" rx="56" ry="13" fill="#e6c57e"/>
+<path d="M-50,0 Q0,12 50,0" fill="none" stroke="#c9a35c" stroke-width="2" opacity=".8"/>
+<path d="M-44,4 Q0,16 44,4" fill="none" stroke="#c9a35c" stroke-width="1.6" opacity=".6"/>
+<path d="M-28,0 Q-30,-30 0,-32 Q30,-30 28,0 Q0,6 -28,0Z" fill="#ecd08f"/>
+<path d="M-22,-24 Q0,-30 22,-24 M-26,-14 Q0,-20 26,-14" fill="none" stroke="#c9a35c" stroke-width="1.6" opacity=".7"/>
+<path d="M-28,-6 Q0,0 28,-6 L28,0 Q0,6 -28,0Z" fill="#c8302a"/>
+<g transform="translate(16 -8) scale(.55)">${LILY}</g></g>`;
+}
+
+/** TT's violet knitted scarf, knotted at the neck with two tails (in place of his tie, Florence). Same space as TIE. */
+export const VIOLA_SCARF = `<path d="M58,104 Q100,124 142,104 L144,118 Q100,138 56,118Z" fill="#6a3a9a"/>
+<path d="M64,110 Q100,128 136,110" fill="none" stroke="#8a5cbc" stroke-width="2.4" opacity=".8"/>
+<path d="M112,120 L120,166 L104,168 L100,124Z" fill="#6a3a9a"/><path d="M104,160 L120,158 M105,152 L118,150" stroke="#fbf9f5" stroke-width="3"/>
+<path d="M118,166 l2,8 M112,167 l0,8 M106,168 l-1,7" stroke="#6a3a9a" stroke-width="2.4" stroke-linecap="round"/>`;
+
+/** Lesly's Florentine headscarf: red with white dots and the lily, a tail at the back. Body-drawing space (head top near (100, 20)). */
+export function headscarf(u: string): string {
+  return `<g filter="url(#p${u})"><path d="M44,64 Q44,20 100,18 Q156,20 156,64 Q128,48 100,50 Q72,48 44,64Z" fill="#c8302a"/>
+<path d="M150,52 Q170,70 166,100 Q156,92 152,74Z" fill="#c8302a"/><path d="M160,90 Q172,108 162,124 Q156,110 154,98Z" fill="#a82620"/>
+${[60, 80, 100, 120, 140].map((x) => `<circle cx="${x}" cy="${40 - Math.abs(100 - x) / 6}" r="3.2" fill="#fbf9f5"/>`).join("")}
+<g transform="translate(100 30) scale(.6)">${LILY.replace('r="11"', 'r="12"')}</g></g>`;
+}
+
 /** Lulu's hat in each look, on the sitting body or the head (top near (100, 50)). */
-const luluHat = (u: string, look: CatLook, y = 44) => (look === "usa" ? cap(100, y, 1.22, u, LULU_CAP) : beret(104, 34, 1, u));
+const luluHat = (u: string, look: CatLook, y = 44) =>
+  look === "usa" ? cap(100, y, 1.22, u, LULU_CAP) : look === "florence" ? strawHat(100, y - 6, 1, u) : beret(104, 34, 1, u);
 
 const svgOpen = (vb: string, title: string, extra = "") =>
   `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'} ${extra}>`;
@@ -247,7 +282,8 @@ export function luluSvg(u: string, title = ""): string {
 /**
  * Lulu as the "Start here" tour guide: sitting, one paw up holding a guide's
  * pennant on a stick, in the museum's look (Paris: beret and a blue, white
- * and red pennant; USA: cap and a striped pennant with a star). No background.
+ * and red pennant; USA: cap and a striped pennant with a star; Florence:
+ * straw hat and a white pennant with the red lily). No background.
  */
 export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): string {
   const pennant =
@@ -255,6 +291,8 @@ export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): st
       ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="40" height="26" fill="#fbf9f5"/>` +
         [0, 2, 4].map((i) => `<rect x="0" y="${i * 4.4}" width="40" height="4.4" fill="#cf3a2c"/>`).join("") +
         `<rect x="0" y="0" width="15" height="13" fill="#23305e"/><path transform="translate(7.5 6.5) scale(.55)" d="M0,-8 L2.3,-2.5 8,-2.5 3.5,1.2 5,7 0,3.6 -5,7 -3.5,1.2 -8,-2.5 -2.3,-2.5Z" fill="#fbf9f5"/></g>`
+      : look === "florence"
+      ? `<path d="M0,0 L40,13 L0,26Z" fill="#fbf9f5"/><g transform="translate(12 13) scale(.62)">${LILY.replace('<circle r="11" fill="#fbf9f5"/>', "")}</g>`
       : `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="14" height="26" fill="#2a3f8f"/><rect x="14" y="0" width="13" height="26" fill="#fbf9f5"/><rect x="27" y="0" width="13" height="26" fill="#cf3a2c"/></g>`;
   return `${svgOpen("0 -34 252 270", title)}<defs>${filters(u)}</defs>
 <g transform="translate(6 14)">
@@ -298,17 +336,20 @@ export function leslySvg(u: string, title = ""): string {
  */
 export function leslyAvatar(u: string, look: CatLook = "paris") {
   const usa = look === "usa";
+  const florence = look === "florence";
   const s = 1.5, x = 100, y = 98;
   const head = "M30,124 L28,40 Q50,48 74,72 Q100,66 126,72 Q150,48 172,40 L170,124 Q184,186 100,190 Q16,186 30,124Z";
   const body =
     `<defs>${filters(u)}<clipPath id="h${u}"><path d="${head}"/></clipPath></defs>` +
     `<g filter="url(#p${u})"><rect x="-20" y="-20" width="240" height="240" fill="#d8402e"/>` +
-    (usa ? "" : `<path d="M150,60 Q190,90 186,150 Q182,190 166,200 Q160,150 150,110Z" fill="#f2c14e"/>`) +
+    (usa || florence ? "" : `<path d="M150,60 Q190,90 186,150 Q182,190 166,200 Q160,150 150,110Z" fill="#f2c14e"/>`) +
     `<path d="M10,240 Q14,176 100,170 Q186,176 190,240Z" fill="#2f55b0"/>` +
     `<path d="${head}" fill="#f8efdc"/></g>` +
     `<g clip-path="url(#h${u})">${patch(u, 46, 150, 30, 26, 2, "#e98a3a", 0.4)}${patch(u, 160, 150, 22, 26, 5, INK, -0.2)}${patch(u, 70, 58, 22, 14, 6, INK, 0.3)}</g>` +
     (usa
       ? cap(100, 66, 1.7, u, LESLY_CAP)
+      : florence
+      ? `<g transform="translate(100 38) scale(1.07 1.29) translate(-100 -20)">${headscarf(u)}</g>`
       : `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
         `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
         `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/></g>`) +
@@ -394,7 +435,7 @@ ${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18,
 <g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
 <g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
 <g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
-<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${TIE}</g></g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : TIE}</g></g>
 ${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
 ${look === "usa" ? cap(96, 52, 1.3, u, TT_CAP) : ""}
 </g></g>

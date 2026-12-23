@@ -11,9 +11,11 @@
 
 import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/doodles/map";
 import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
+import { buildUffiziMap, UFFIZI_BUILDINGS } from "@/doodles/map-uffizi";
 import { floorLabel, isOffView } from "./book";
 import { getBook, type BookChapter, type BookWork } from "./catalogue";
 import type { WingId } from "./types";
+import { roomSpan } from "./validate-modules";
 
 export type MapChapterRow = {
   id: string;
@@ -89,6 +91,12 @@ const WORDS: Record<string, Omit<MapWords, "namedFloors" | "roomWord">> = {
     start: "the Rotunda",
     aria: "Schematic map of the National Gallery's two buildings on the National Mall. Each building is a button.",
   },
+  uffizi: {
+    heading: "A U by the Arno",
+    unit: "building",
+    start: "the Grand Ducal Staircase",
+    aria: "Schematic map of the Uffizi, a long U-shaped building between the Piazza della Signoria and the Arno. The building is a button.",
+  },
 };
 
 /** The museums whose map is drawn, for the map pages. */
@@ -100,17 +108,8 @@ export function floorAnchor(floor: number): string {
   return floor < 0 ? `level-minus-${-floor}` : `level-${floor}`;
 }
 
-function range(nums: number[]): string {
-  if (!nums.length) return "";
-  const lo = Math.min(...nums), hi = Math.max(...nums);
-  return lo === hi ? String(lo) : `${lo}–${hi}`;
-}
-
-const roomNum = (room: string) => parseInt(room, 10);
-
 function roomsText(works: BookWork[], word: { one: string; many: string }): string {
-  const nums = works.flatMap((w) => (w.location?.room ? [roomNum(w.location.room)] : []));
-  const r = range(nums);
+  const r = roomSpan(works.flatMap((w) => (w.location?.room ? [w.location.room] : [])));
   if (r) return `${r.includes("–") ? word.many : word.one} ${r}`;
   return works.find((w) => w.location?.place)?.location?.place ?? "";
 }
@@ -140,7 +139,7 @@ export function getMapData(museum = "louvre"): MapData {
         label: here[0].w.location!.floorName,
         anchor: floorAnchor(floor),
         works: here.length,
-        rooms: range(here.flatMap((x) => (x.w.location!.room ? [roomNum(x.w.location!.room)] : []))),
+        rooms: roomSpan(here.flatMap((x) => (x.w.location!.room ? [x.w.location!.room] : []))),
         chapters: ids.map((id) => {
           const chapter = chapters.find((c) => c.id === id)!;
           const works = here.filter((x) => x.chapter.id === id).map((x) => x.w);
@@ -167,7 +166,7 @@ export function getMapData(museum = "louvre"): MapData {
     };
   });
 
-  const names: readonly string[] = museum === "louvre" ? WING_NAMES : NGA_BUILDINGS;
+  const names: readonly string[] = museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : NGA_BUILDINGS;
   const text = Object.fromEntries(
     names.map((n) => {
       const w = wings.find((x) => x.name === n)!;
@@ -179,7 +178,12 @@ export function getMapData(museum = "louvre"): MapData {
 
   const data: MapData = {
     words: { ...words0, namedFloors: wings.some((w) => w.floors.some((f) => !/^Floor /.test(f.label))), roomWord: book.roomWord.one },
-    drawing: museum === "louvre" ? buildLouvreMap(text as Record<WingName, { ariaLabel: string; levels: string }>) : buildNgaMap(text),
+    drawing:
+      museum === "louvre"
+        ? buildLouvreMap(text as Record<WingName, { ariaLabel: string; levels: string }>)
+        : museum === "uffizi"
+          ? buildUffiziMap(text)
+          : buildNgaMap(text),
     wings,
     chapters,
     offMap: book.chapters.reduce((n, c) => n + c.works.length, 0) - onMap.length,

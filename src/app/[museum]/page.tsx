@@ -6,7 +6,7 @@ import TabBar from "@/components/TabBar";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import TrailCard from "@/components/TrailCard";
 import VisitCountdown from "@/components/VisitCountdown";
-import { LouvreDoodle, NgaDoodle, UnderlineDoodle } from "@/doodles";
+import { LouvreDoodle, NgaDoodle, UffiziDoodle, UnderlineDoodle } from "@/doodles";
 import { formatDate } from "@/lib/book";
 import { getBook, trailStops } from "@/lib/catalogue";
 import { getChallenge } from "@/lib/challenge";
@@ -61,6 +61,7 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
         <div className="flow-root">
           {museum === "louvre" && <LouvreDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           {museum === "nga" && <NgaDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
+          {museum === "uffizi" && <UffiziDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted">{cover.eyebrow}</p>
             <h1 className="mt-1.5 font-hand text-[2.75rem] font-bold leading-[0.95]">

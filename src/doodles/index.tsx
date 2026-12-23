@@ -229,6 +229,67 @@ export function NgaDoodle(p: DoodleProps) {
   );
 }
 
+/**
+ * The Uffizi from the Arno: the short river front with its great central
+ * arch, the two long wings running back towards the Piazza della Signoria,
+ * and Palazzo Vecchio's tower behind. Plaster and grey pietra serena.
+ */
+export function UffiziDoodle(p: DoodleProps) {
+  const wall = "#efe4cf";
+  const stone = "#a39c8c";
+  const tower = "#d9b77e";
+  const roof = "#d99a80";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 18 C9 10 23 7 37 7.6 C48 8 58 10.4 59.8 15.2 C57 16.6 51 15.2 46 16.2 C39 17.6 32 16 25 17.2 C17 18.6 9 21.2 4 18 Z" fill="#c4dcf2" />
+      <path d="M11 12.4 C19 10.4 29 9.8 36 10.4 M40 11.8 C46 11.6 52 12.4 55.6 13.8" fill="none" stroke="#fffdf8" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Palazzo Vecchio's tower, far behind */}
+      <rect x="42" y="6.4" width="4.6" height="14" fill={tower} />
+      <rect x="41" y="4.6" width="6.6" height="2.6" fill={tower} />
+      <path d="M42.6 4.6 L44.3 1.6 L46 4.6 Z" fill={roof} />
+      {/* the two long wings, going back */}
+      <path d="M4 20.6 L18 17.6 L18 38.4 L4 38.4 Z" fill={wall} />
+      <path d="M60 20.6 L46 17.6 L46 38.4 L60 38.4 Z" fill={wall} />
+      <path d="M3.4 20.8 L18.2 17.4 L18.2 16 L3.4 19.2 Z M60.6 20.8 L45.8 17.4 L45.8 16 L60.6 19.2 Z" fill={roof} />
+      <g fill={stone}>
+        {[6.6, 10.4, 14.2].map((x) => (
+          <rect key={`l${x}`} x={x} y={24.4 - (x - 4) * 0.12} width="2" height="4" />
+        ))}
+        {[55.4, 51.6, 47.8].map((x) => (
+          <rect key={`r${x}`} x={x} y={24.4 - (60 - x) * 0.12} width="2" height="4" />
+        ))}
+      </g>
+      {/* the loggia on the ground floor of each wing */}
+      <path d="M4 32 L18 31 L18 38.4 L4 38.4 Z M60 32 L46 31 L46 38.4 L60 38.4 Z" fill="#ddd2bc" />
+      <g fill={stone}>
+        {[4.6, 9, 13.4, 17.4, 46, 50.6, 55, 59.2].map((x) => (
+          <rect key={x} x={x} y="31.2" width="1.2" height="7.2" />
+        ))}
+      </g>
+      {/* the short river front, with its great arch and the window over it */}
+      <rect x="18" y="17" width="28" height="21.4" fill={wall} />
+      <path d="M17.4 17.2 L46.6 17.2 L46.6 15.4 L17.4 15.4 Z" fill={roof} />
+      <path d="M26.6 38.4 L26.6 27.4 Q32 21.4 37.4 27.4 L37.4 38.4 Z" fill="#9db7c4" />
+      <path d="M26.6 38.4 L26.6 27.4 Q32 21.4 37.4 27.4 L37.4 38.4" fill="none" stroke={stone} strokeWidth="1.4" />
+      <g fill={stone}>
+        <rect x="20.4" y="28.4" width="4" height="10" />
+        <rect x="39.6" y="28.4" width="4" height="10" />
+        <rect x="29.2" y="18.8" width="5.6" height="3.8" />
+      </g>
+      {/* the ground band with the name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#b5d0d5" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="0.8" fill="#fffdf8" style={{ fontFamily: "var(--font-hand)" }}>
+        UFFIZI
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        FLORENCE
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;

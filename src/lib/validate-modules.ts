@@ -33,13 +33,30 @@ const WORK_KEYS = new Set([
 const LOCATION_KEYS = new Set(["wing", "floor", "room", "roomName", "place"]);
 const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "checkedOn", "works"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-/** A room number: digits, optionally one capital letter ("711", "50A"). */
-const ROOM = /^(\d{1,4})([A-Z]?)$/;
+/**
+ * A room number: digits, optionally one capital letter after ("711", "50A"),
+ * or one capital letter before, as the Uffizi numbers its rooms ("A12", "D23").
+ */
+const ROOM = /^([A-Z]?)(\d{1,4})([A-Z]?)$/;
 
-/** A room number as a sortable number: "50" → 50, "50A" → 50.01. */
+/** A room number as a sortable number: "50" → 50, "50A" → 50.01, "A12" → 1012, "D23" → 4023. */
 export function roomOrder(room: string): number {
   const m = ROOM.exec(room);
-  return m ? Number(m[1]) + (m[2] ? (m[2].charCodeAt(0) - 64) / 100 : 0) : 0;
+  if (!m || (m[1] && m[3])) return 0;
+  return (m[1] ? (m[1].charCodeAt(0) - 64) * 1000 : 0) + Number(m[2]) + (m[3] ? (m[3].charCodeAt(0) - 64) / 100 : 0);
+}
+
+/**
+ * The span of rooms for a chapter or a floor: "703", "700–702", "A4–A12".
+ * Plain numbers keep only their digits ("50A" counts as 50); letter-first
+ * rooms keep their letter.
+ */
+export function roomSpan(rooms: string[]): string {
+  const keys = rooms.flatMap((r) => (/^[A-Z]\d/.test(r) ? [{ o: roomOrder(r), t: r }] : /^\d+/.test(r) ? [{ o: parseInt(r, 10), t: String(parseInt(r, 10)) }] : []));
+  if (!keys.length) return "";
+  keys.sort((a, b) => a.o - b.o);
+  const lo = keys[0], hi = keys[keys.length - 1];
+  return lo.t === hi.t ? lo.t : `${lo.t}–${hi.t}`;
 }
 
 /** Per-museum rules: the Louvre's defaults unless given. */
@@ -244,8 +261,8 @@ export function validateCatalogue(
         if (loc.room === null) {
           if (!isText(loc.place)) err(`${at}: a location without a room number needs a place`);
           if (loc.roomName !== undefined) err(`${at}: roomName needs a room number; use place`);
-        } else if (typeof loc.room !== "string" || !ROOM.test(loc.room)) {
-          err(`${at}: room must be a room number written as a string ("711", "50A"), or null with a place`);
+        } else if (typeof loc.room !== "string" || !ROOM.test(loc.room) || /^[A-Z]\d+[A-Z]$/.test(loc.room)) {
+          err(`${at}: room must be a room number written as a string ("711", "50A", "A12"), or null with a place`);
         }
         if (loc.roomName !== undefined && !isText(loc.roomName)) err(`${at}: roomName is empty`);
       }

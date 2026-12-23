@@ -27,7 +27,17 @@ export const HOT_DOG_CAT_LINES = [
   "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
 ] as const;
 
-const POOLS: Partial<Record<Bar, readonly string[]>> = { baguette: FULL_CAT_LINES, "hot-dog": HOT_DOG_CAT_LINES };
+/** The Uffizi's spaghetti, with a little Italian. */
+export const SPAGHETTI_CAT_LINES = [
+  "Grazie! That pasta was molto buona, and so were your answers.",
+  "Every answer was one more strand. I'm stuffed, and you're a little wiser.",
+  "That was the whole plate of spaghetti! Come back domani and I'll be hungry again.",
+  "Sauce on my whiskers and a new story in your pocket. Che bella giornata!",
+  "You learned, I slurped. A very good deal for both of us.",
+  "Full belly, happy cat. Grazie mille for sharing the learning with me!",
+] as const;
+
+const POOLS: Partial<Record<Bar, readonly string[]>> = { baguette: FULL_CAT_LINES, "hot-dog": HOT_DOG_CAT_LINES, spaghetti: SPAGHETTI_CAT_LINES };
 
 export function fullCatLine(levelId: string, food: Bar = "baguette"): string {
   const pool = POOLS[food] ?? FULL_CAT_LINES;
