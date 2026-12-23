@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-two-girls-under-an-umbrella",
+    "title": "Two Girls under an Umbrella",
+    "artist": "Ernst Ludwig Kirchner",
+    "year": "1910",
+    "image": "/images/nga-two-girls-under-an-umbrella.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1992.58.1",
+    "museumUrl": "https://www.nga.gov/artworks/76206-two-girls-under-umbrella"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-two-girls-under-an-umbrella-1",
+      "order": 1,
+      "title": "Colour set free",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Kirchner co-founded German Expressionism with the Dresden group Die Brücke, whose manifesto demanded freedom from old rules. Here two nude women in shocking pinks stroll under a red umbrella, one still in her hat.",
+      "sources": [
+        "https://www.nga.gov/artworks/76206-two-girls-under-umbrella",
+        "https://en.wikipedia.org/wiki/Ernst_Ludwig_Kirchner",
+        "https://en.wikipedia.org/wiki/Die_Br%C3%BCcke"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two women stroll arm in arm under a red umbrella. Their skin is hot pink, the grass acid green, the trees blue.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No one is pink like that. That is the point."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the woman on the right still wear?",
+          "choices": [
+            {
+              "label": "Shoes",
+              "next": "b1a"
+            },
+            {
+              "label": "A hat",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A necklace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look higher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "People walk outdoors in shoes.",
+            "truth": "A hat.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She wears nothing but a hat, painted in bands of black, red and brown.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Look at her head.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jewellery is common in nudes.",
+            "truth": "A hat.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which style did Kirchner help found?",
+          "choices": [
+            {
+              "label": "Cubism",
+              "next": "b2a"
+            },
+            {
+              "label": "Surrealism",
+              "next": "b2b"
+            },
+            {
+              "label": "German Expressionism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A German style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is from the same years.",
+            "truth": "German Expressionism.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Earlier, and German.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours feel dreamlike.",
+            "truth": "German Expressionism.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. With friends he founded Die Brücke, The Bridge, in 1905: a start of German Expressionism.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In which city did his group begin?",
+          "choices": [
+            {
+              "label": "Dresden",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Vienna",
+              "next": "b3b"
+            },
+            {
+              "label": "Munich",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Die Brücke began in Dresden.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A German city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Not quite.",
+            "truth": "Dresden.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Another German city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A big German city.",
+            "truth": "Dresden.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did their manifesto demand?",
+          "choices": [
+            {
+              "label": "A return to classical rules",
+              "next": "b4a"
+            },
+            {
+              "label": "Freedom from older, established forces",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Only painting landscapes",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many groups wanted order.",
+            "truth": "Freedom from older, established forces.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Kirchner wrote of a generation wanting freedom in life and work, against the old, established powers.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Bigger than a subject.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is a landscape here.",
+            "truth": "Freedom from older, established forces.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 217A, look at the red outlines around their bodies: quick, slashing strokes.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Fast lines, loud colour."
+          }
+        }
+      }
+    }
+  ]
+}

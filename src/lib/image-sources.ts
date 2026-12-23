@@ -115,6 +115,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-american-landscape": "https://www.nga.gov/artworks/230998-american-landscape",
   "nga-girl-with-a-watering-can": "https://www.nga.gov/artworks/46681-girl-watering-can",
   "nga-head-of-a-woman": "https://www.nga.gov/artworks/46716-head-woman",
+  "nga-two-girls-under-an-umbrella": "https://www.nga.gov/artworks/76206-two-girls-under-umbrella",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
