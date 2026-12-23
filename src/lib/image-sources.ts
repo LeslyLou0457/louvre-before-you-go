@@ -55,6 +55,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-portrait-of-a-lady": "https://www.nga.gov/artworks/51-portrait-lady",
   "nga-marquesa-de-pontejos": "https://www.nga.gov/artworks/92-marquesa-de-pontejos",
   "nga-house-of-representatives": "https://www.nga.gov/artworks/166463-house-representatives",
+  "nga-houses-of-parliament-sunset": "https://www.nga.gov/artworks/46523-houses-parliament-sunset",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
