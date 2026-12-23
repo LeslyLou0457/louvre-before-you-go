@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-small-cowper-madonna",
+    "title": "The Small Cowper Madonna",
+    "artist": "Raphael",
+    "year": "c. 1505",
+    "image": "/images/nga-small-cowper-madonna.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "59.5 × 44 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1196-small-cowper-madonna"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-small-cowper-madonna-1",
+      "order": 1,
+      "title": "A foot on her hand",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael painted this small Madonna around 1505. The child stands with one foot on his mother's hand and hugs her neck. It is named after Earl Cowper, an English lord who bought it in Florence around 1780.",
+      "sources": [
+        "https://www.nga.gov/artworks/1196-small-cowper-madonna",
+        "https://archive.org/details/gri_33125012902389",
+        "https://en.wikipedia.org/wiki/Small_Cowper_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young mother sits in a wide green landscape, holding her baby on her lap. He throws his arms around her neck and looks out past us.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "A small panel, for a home, not a church."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where does the baby rest his foot?",
+          "choices": [
+            {
+              "label": "On a cushion",
+              "next": "b1a"
+            },
+            {
+              "label": "On his mother's hand",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On a stone ledge",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look lower.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Madonnas seat the child on a cushion.",
+            "truth": "His foot rests on her open hand in her lap.",
+            "evidence": "National Gallery record; Passavant (1872); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Her right hand lies open in her lap, and his foot stands on her palm while her other hand holds him.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There's no ledge.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often put a parapet in front.",
+            "truth": "His foot is on her open hand.",
+            "evidence": "National Gallery record; Passavant (1872); the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What stands on the hill at the right?",
+          "choices": [
+            {
+              "label": "A church",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A castle",
+              "next": "b2b"
+            },
+            {
+              "label": "A windmill",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Passavant called the background \"a landscape with a church\". It stands on a distant hill, beyond the meadow.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No towers or walls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Italian hills are full of castles.",
+            "truth": "It is a church.",
+            "evidence": "Passavant (1872); Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No sails.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small and far away.",
+            "truth": "It is a church.",
+            "evidence": "Passavant (1872); Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was \"Cowper\"?",
+          "choices": [
+            {
+              "label": "The painter's assistant",
+              "next": "b3a"
+            },
+            {
+              "label": "The woman who posed",
+              "next": "b3b"
+            },
+            {
+              "label": "An English earl who bought it",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not one of Raphael's team.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Workshop names sometimes stick to pictures.",
+            "truth": "Earl Cowper, an English lord, bought it.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Nobody knows who posed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many pictures are named after sitters.",
+            "truth": "The name comes from the English earl who bought it.",
+            "evidence": "National Gallery record; Passavant (1872)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The 3rd Earl Cowper, living in Florence, bought it around 1780. His family kept it at Panshanger, near Hertford, for over a century.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why \"Small\"?",
+          "choices": [
+            {
+              "label": "Raphael painted it as a sketch",
+              "next": "b4a"
+            },
+            {
+              "label": "Earl Cowper owned a bigger one too",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was cut down later",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It's a finished picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small.",
+            "truth": "Earl Cowper also owned a larger Raphael Madonna.",
+            "evidence": "National Gallery records; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He also bought a larger Madonna from the Niccolini family of Florence, now called the Niccolini-Cowper Madonna. It is in this museum too.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No sign of that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old panels were sometimes trimmed.",
+            "truth": "The name sets it apart from Cowper's larger Raphael Madonna.",
+            "evidence": "National Gallery records; Passavant (1872)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 20, look for the thin gold halos, almost lost against the pale sky. Then find the larger Cowper Madonna in the same room.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Two Madonnas, one English collector."
+          }
+        }
+      }
+    }
+  ]
+}
