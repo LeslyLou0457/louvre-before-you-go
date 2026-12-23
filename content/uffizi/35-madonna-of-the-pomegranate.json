@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-of-the-pomegranate",
+    "title": "Virgin and Child with Angels ('Madonna of the Pomegranate')",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1487",
+    "image": "/images/uffizi-madonna-of-the-pomegranate.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "diameter 143.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/pomegrante_madonna_botticelli"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-of-the-pomegranate-1",
+      "order": 1,
+      "title": "A sad fruit",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli's great round Madonna holds a pomegranate, a sign of the suffering ahead, which is why mother and Child look so sad; it was probably painted in 1487 for a Florentine government office, by a painter trained under Filippo Lippi.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/pomegrante_madonna_botticelli",
+        "https://en.wikipedia.org/wiki/Madonna_of_the_Pomegranate"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge round panel. Mary holds the Child, who rests his hand on a pomegranate. Angels crowd round with lilies and roses, and a shower of golden light falls from above.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Look at their faces. No one in this circle is smiling."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do Mary and the Child look so sad?",
+          "choices": [
+            {
+              "label": "The painter was in mourning",
+              "next": "b1a"
+            },
+            {
+              "label": "They foresee the suffering to come",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It was the fashion for Madonnas to look sad",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Nothing links it to his life.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Sad faces invite a personal story.",
+            "truth": "The sadness looks ahead to Christ's suffering.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The pomegranate, with its blood-red seeds, was read as a sign of Christ's Passion, and their sad faces look ahead to the pain he will endure.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The sadness has a meaning here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Madonnas of the time look solemn.",
+            "truth": "Here it foreshadows the Passion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it probably meant to hang?",
+          "choices": [
+            {
+              "label": "Over a church altar",
+              "next": "b2a"
+            },
+            {
+              "label": "In Botticelli's own house",
+              "next": "b2b"
+            },
+            {
+              "label": "In the audience hall of a Florentine government office",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Probably not a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most big Madonnas were for altars.",
+            "truth": "It is probably the tondo paid for by a Florentine government office.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists kept some works for themselves.",
+            "truth": "It was probably made for the audience hall of the Massai di Camera.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Probably. A payment of 1487 to Botticelli for a round Madonna for the audience hall of the Massai di Camera, an office of the Republic, is usually linked to it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who taught Botticelli to paint?",
+          "choices": [
+            {
+              "label": "Fra Filippo Lippi",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b3b"
+            },
+            {
+              "label": "Giotto",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Botticelli trained under Filippo Lippi, whose Madonnas he took as models."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not his teacher.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both are great names of Florence.",
+            "truth": "His teacher was Filippo Lippi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not his teacher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Giotto founded Florentine painting.",
+            "truth": "Botticelli trained under Filippo Lippi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

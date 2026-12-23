@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-coronation-of-the-virgin-lippi",
+    "title": "Coronation of the Virgin",
+    "artist": "Filippo Lippi",
+    "year": "c. 1439–1447",
+    "image": "/images/uffizi-coronation-of-the-virgin-lippi.jpg",
+    "imageCredit": "The Yorck Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "200 × 287 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/lippi-coronation-virgin"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-coronation-of-the-virgin-lippi-1",
+      "order": 1,
+      "title": "The friar in the crowd",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Filippo Lippi, a Carmelite friar, painted this crowded Heaven for the high altar of the nuns' church of Sant'Ambrogio, slipped himself in among the saints, labelled the patron \"he did the work\", and shaped the figures for the nuns' view from their choir.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/lippi-coronation-virgin",
+        "https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_(Filippo_Lippi)",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "God crowns Mary in a Heaven of blue stripes instead of gold. Angels carry white lilies, saints crowd in from both sides, and at the front a whole family of martyrs kneels.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A crowded Heaven. And at least one face in it belongs to someone who was alive."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was this altarpiece made to stand?",
+          "choices": [
+            {
+              "label": "On the high altar of a nuns' church",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In the Medici palace chapel",
+              "next": "b1b"
+            },
+            {
+              "label": "In Lippi's own friary, the Carmine",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was painted for the high altar of Sant'Ambrogio in Florence, the church of a convent of nuns.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Lippi did paint for the Medici, but not this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici were Lippi's great patrons.",
+            "truth": "It was made for the high altar of Sant'Ambrogio.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his own church.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lippi was a friar of the Carmine.",
+            "truth": "It was made for the nuns of Sant'Ambrogio.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the friar in white at the left, looking out at us?",
+          "choices": [
+            {
+              "label": "The patron who paid for it",
+              "next": "b2a"
+            },
+            {
+              "label": "Saint Ambrose as a young monk",
+              "next": "b2b"
+            },
+            {
+              "label": "Filippo Lippi himself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The patron kneels on the other side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons often kneel in their altarpieces.",
+            "truth": "The friar is taken to be Lippi himself.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Ambrose is the bishop standing at the left.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The church was Ambrose's.",
+            "truth": "The friar is taken to be Lippi's self-portrait.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Lippi, a Carmelite friar, seems to have painted himself kneeling in his habit, looking out toward us.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "A kneeling man faces a scroll saying \"he did the work\". Who is he?",
+          "choices": [
+            {
+              "label": "Lippi, signing his painting",
+              "next": "b3a"
+            },
+            {
+              "label": "The patron, Francesco Maringhi",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The carpenter of the frame",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The words point to someone else.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"He did the work\" sounds like a painter's signature.",
+            "truth": "The scroll faces the patron, Francesco Maringhi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The scroll faces the man who paid for it, Maringhi, the church's procurator, whose bequest after his death in 1441 funded the work.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a craftsman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Frames were sometimes credited.",
+            "truth": "He is the patron, Francesco Maringhi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why do the figures in front look short and squat?",
+          "choices": [
+            {
+              "label": "They were shaped for the nuns' view from their choir",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Lippi could not draw tall figures",
+              "next": "b4b"
+            },
+            {
+              "label": "The panel was cut down later",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Lippi bent the figures for where the nuns watched from, their own separate choir. The sources disagree on the angle: the Uffizi puts the choir higher up, Wikipedia says the figures were meant to be seen from below."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He did it on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Squat figures can look like a mistake.",
+            "truth": "They were adjusted for the nuns' point of view.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old panels were trimmed.",
+            "truth": "The short figures were meant for the nuns' view from their choir.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-lippi-madonna-and-child-with-two-angels",
+    "title": "Madonna and Child with Two Angels",
+    "artist": "Filippo Lippi",
+    "year": "c. 1460–1465",
+    "image": "/images/uffizi-lippi-madonna-and-child-with-two-angels.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "95 × 62 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/lippi-madonna-and-child-with-two-angels"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-lippi-madonna-and-child-with-two-angels-1",
+      "order": 1,
+      "title": "A Madonna at the window",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Lippi's most famous Madonna sits at a window over a wide landscape, dressed like a Florentine noblewoman; tradition says her face is Lucrezia Buti's, though nothing confirms it, and his pupil Botticelli took it as a model.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/lippi-madonna-and-child-with-two-angels",
+        "https://en.wikipedia.org/wiki/Madonna_and_Child_(Lippi)",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits by a window, hands joined in prayer. Two angels lift the Child toward her, and he reaches out with both arms. One angel grins straight at us.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "That angel knows we are watching. Everyone else is busy loving each other."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Is Mary's face a portrait of Lucrezia Buti, the nun Lippi loved?",
+          "choices": [
+            {
+              "label": "Yes, Lippi signed her name on it",
+              "next": "b1a"
+            },
+            {
+              "label": "Tradition says so, but nothing confirms it",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "No, it is a portrait of a Medici lady",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No name is on it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The story of Lippi and Lucrezia is famous.",
+            "truth": "Tradition links her to it, but nothing confirms it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Right. Lippi fell in love with Lucrezia Buti, a young nun at Prato, who became his wife. Tradition links most of his Madonnas to her face, but nothing confirms it here.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No sitter is recorded.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici were Lippi's great patrons.",
+            "truth": "The face is traditionally, not certainly, Lucrezia's.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do we see through the window behind Mary?",
+          "choices": [
+            {
+              "label": "A walled garden of lilies",
+              "next": "b2a"
+            },
+            {
+              "label": "Florence and its cathedral dome",
+              "next": "b2b"
+            },
+            {
+              "label": "A wide landscape running down to the sea",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not in this painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Walled gardens are a common sign of Mary.",
+            "truth": "The window shows a wide landscape running to the sea.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No recognisable city view.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florentine painters sometimes show their city.",
+            "truth": "It is a wide imagined landscape with rocks, buildings and the sea.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A vast landscape of rocks, plains, buildings and a bay stretches out behind her.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which painter later used this Madonna as a model?",
+          "choices": [
+            {
+              "label": "Lippi's pupil, the young Botticelli",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b3b"
+            },
+            {
+              "label": "Giotto",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The composition was a model for many, above all Sandro Botticelli, who trained under Lippi.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not named by the sources.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo also painted Madonnas in Florence.",
+            "truth": "The pupil named is Botticelli.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not named by the sources.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Giotto is the great Florentine name.",
+            "truth": "It was Lippi's pupil Botticelli.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Mary wears pearls and veils woven into her hair. Why?",
+          "choices": [
+            {
+              "label": "She is dressed as a queen of Heaven",
+              "next": "b4a"
+            },
+            {
+              "label": "It was the fashion of Florentine noblewomen",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Pearls were a sign of mourning",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No crown or royal robe.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mary is often shown as a queen.",
+            "truth": "Her hair and dress follow Florentine noblewomen's fashion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Her pearls, veil and hairstyle follow the elegant fashion of Lippi's own time, and other Florentine painters copied them."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not what the sources say.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her face looks sad.",
+            "truth": "The pearls follow the fashion of the day.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
