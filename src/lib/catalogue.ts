@@ -13,7 +13,7 @@ import { getRoundForLevel } from "./challenge";
 import { getLevels, narratorOf } from "./content";
 import type { Catalogue, CatalogueWork, DisplayStatus, Speaker, WingId } from "./types";
 import { floorLabel, isOffView } from "./book";
-import { LOUVRE_RULES, validateCatalogue, type CatalogueRules } from "./validate-modules";
+import { LOUVRE_RULES, roomSpan, validateCatalogue, type CatalogueRules } from "./validate-modules";
 import { catalogueFile, getMuseum } from "./museum-registry";
 
 
@@ -240,11 +240,7 @@ function wingsFloors(works: BookWork[], named: boolean): string {
 }
 
 function roomRange(works: BookWork[]): string {
-  const rooms = works.flatMap((w) => (w.location?.room && /^\d+/.test(w.location.room) ? [parseInt(w.location.room, 10)] : []));
-  if (!rooms.length) return "";
-  const lo = Math.min(...rooms);
-  const hi = Math.max(...rooms);
-  return lo === hi ? String(lo) : `${lo}–${hi}`;
+  return roomSpan(works.flatMap((w) => (w.location?.room ? [w.location.room] : [])));
 }
 
 /** The "Start here" five as Lulu names them: each work's title and room label, in trail order. */

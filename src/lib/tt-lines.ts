@@ -34,7 +34,21 @@ export const TT_LINES_USA: Lines = {
   passed: ["Welcome back! I hope it was awesome.", "Missed you! Where to next?"],
 };
 
-const BY_MUSEUM: Record<string, Lines> = { nga: TT_LINES_USA };
+/** TT at the Uffizi, with a little Italian. */
+export const TT_LINES_ITALY: Lines = {
+  none: ["Ciao! When's your Uffizi day? I'll save you a gelato.", "Pick a day and I'll count down with you. Va bene?"],
+  days: [
+    "One level a day, and you'll walk in among old friends.",
+    "Every story you learn brings the {museum} a little closer.",
+    "Counting on my paws. Bravissimo!",
+    "A small story today, a big trip to Florence soon.",
+    "Come back domani and I'll flip the sign for you.",
+  ],
+  today: ["Oggi! Today's the day. Go say ciao to your new old friends.", "Have a bellissima day. I'll wait right here!"],
+  passed: ["Bentornato! Welcome back. I hope it was wonderful.", "I missed you! Where shall we count down to next?"],
+};
+
+const BY_MUSEUM: Record<string, Lines> = { nga: TT_LINES_USA, uffizi: TT_LINES_ITALY };
 
 /** `callName` fills "{museum}": "Louvre", "National Gallery". */
 export function ttLine(state: CountdownState, days = 0, callName = "Louvre", museum = "louvre"): string {

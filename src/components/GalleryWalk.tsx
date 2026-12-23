@@ -79,7 +79,7 @@ function layout(data: GalleryChapter, style: GalleryStyle): Layout {
       return { g, index: index++, cx, ...box };
     });
     const look = room.passage?.look ?? style.look(room.offView ? "off" : room.key, ri, { wing: room.wing, floor: room.floor });
-    const featureX = look.feature === "caryatids" || room.passage ? S.door + S.bay * room.works.length : undefined;
+    const featureX = look.feature === "caryatids" || look.feature === "tribune" || look.feature === "niobe" || room.passage ? S.door + S.bay * room.works.length : undefined;
     const width = S.door + S.bay * room.works.length + (featureX !== undefined ? S.featureW : 0) + S.end;
     const benches = room.offView ? [] : room.works.slice(1).map((_, i) => S.door + S.bay * (i + 1));
     const left = offset;

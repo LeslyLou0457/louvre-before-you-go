@@ -159,6 +159,31 @@ function Architecture({
       );
     }
     add(blob(-6, cb * 0.92, W, 3, r, 0.4), "#aab7bd");
+  } else if (look.ceiling === "grotesque") {
+    // Painted bays: pale ground, a thin red frame, green scrolls either side of a small blue medallion.
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#f4ecda");
+    for (let x = 0; x < width; x += 72) {
+      add(blob(x + 2, 3, 68, cb - 8, r, 0.6), "#b4553c");
+      add(blob(x + 5, 6, 62, cb - 14, r, 0.6), "#f4ecda");
+      const cx = x + 36, cy = (cb - 2) / 2;
+      add(blob(cx - 8, cy - 7, 16, 13, r, 1.2), "#9db7c4");
+      for (const dx of [-1, 1]) {
+        out.push(
+          <path key={k("s")} d={`M${cx + dx * 10} ${cy}q${dx * 6} -8 ${dx * 11} 0q${dx * 5} 8 ${dx * 11} 0`} fill="none" stroke="#6e8b4e" strokeWidth={1.6} />,
+        );
+        add(blob(cx + dx * 24 - 2, cy - 14, 4, 4, r, 0.4), "#c9a24a");
+      }
+    }
+    add(blob(-6, cb - 4, W, 4, r, 0.4), look.trim);
+  } else if (look.ceiling === "lacquer") {
+    // Scarlet dome, scattered with shells, on gold ribs.
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#a3302b");
+    for (let i = 0; i < width / 6; i++) {
+      const x = r() * width, y = 4 + r() * (cb - 10);
+      out.push(<ellipse key={k("m")} cx={x.toFixed(1)} cy={y.toFixed(1)} rx={2.4} ry={1.6} fill="#f6f1e8" opacity={0.9} />);
+    }
+    for (let x = 60; x < width; x += 120) add(blob(x - 2, -6, 4, cb + 6, r, 0.4), "#d9b45a");
+    add(blob(-6, cb - 6, W, 6, r, 0.4), "#d9b45a");
   } else {
     add(blob(-6, -6, W, cb + 6, r, 1.2), "#e3edf1");
     for (let x = 4; x < width; x += 28) add(blob(x, 0, 3, cb, r, 0.4), "#b8c2c7");
@@ -250,6 +275,15 @@ function Architecture({
     for (let x = -30, i = 0; x < width + 30; x += 40, i++)
       add(`M${x} ${g.height}L${x + 40} ${g.height}L${x + 20} ${g.floor + 2}Z`, i % 2 ? "#d8c2b6" : "#ecdfd6");
     add(blob(-6, g.floor + fh / 2 - 1, W, 2, r, 0.4), "#c9b2a5", 0.6);
+  } else if (look.floor === "inlaid") {
+    // A pale floor with ovals of green, red and yellow marble set in it.
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#e8dcc2");
+    const fh = g.height - g.floor;
+    for (let x = 70; x < width; x += 140) {
+      out.push(<ellipse key={k("f")} cx={x} cy={g.floor + fh / 2} rx={52} ry={fh / 2 - 6} fill="#3f6e5a" />);
+      out.push(<ellipse key={k("f")} cx={x} cy={g.floor + fh / 2} rx={34} ry={fh / 2 - 14} fill="#9e3b33" />);
+      out.push(<ellipse key={k("f")} cx={x} cy={g.floor + fh / 2} rx={14} ry={Math.max(3, fh / 2 - 22)} fill="#e9d8a8" />);
+    }
   } else {
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cbbfa8");
     for (let y = g.floor + 22; y < g.height; y += 24) add(blob(-6, y, W, 2, r, 0.4), "#b0a389");
@@ -310,6 +344,10 @@ export function GalleryRoomScene({ index, width, look, items, benches, featureX 
         {look.feature === "caryatids" && featureX !== undefined && <Caryatids x={featureX} r={r} look={look} />}
         {look.feature === "rotunda" && featureX !== undefined && <Rotunda x={featureX} r={r} look={look} />}
         {look.feature === "garden-court" && featureX !== undefined && <GardenCourt x={featureX} r={r} look={look} />}
+        {look.feature === "corridor-statues" && featureX !== undefined && <CorridorStatues x={featureX} r={r} look={look} />}
+        {look.feature === "loggia" && featureX !== undefined && <Loggia x={featureX} r={r} look={look} />}
+        {look.feature === "tribune" && featureX !== undefined && <TribuneMiddle x={featureX} r={r} />}
+        {look.feature === "niobe" && featureX !== undefined && <NiobeHorse x={featureX} r={r} />}
         {/* Frames and plinths. */}
         {items.map((it, i) => {
           if (it.kind === "frame") {
@@ -453,6 +491,129 @@ function GardenCourt({ x, r, look }: { x: number; r: () => number; look: RoomLoo
   );
 }
 
+/** A standing marble figure on a low base: a simple painted shape, not a portrait of any statue. */
+function marbleFigure(cx: number, base: number, s: number, r: () => number, pose: number, fill = "#fbf8f2", shade = "#c4b9a6") {
+  const h = 150 * s;
+  const top = base - h;
+  const lean = pose % 2 ? 4 : -4;
+  return (
+    <g>
+      <path d={blob(cx - 22 * s, base, 44 * s, 18, r, 0.6)} fill={shade} />
+      <ellipse cx={cx + lean * s} cy={top + 12 * s} rx={10 * s} ry={11 * s} fill={fill} />
+      <path
+        d={`M${cx - 14 * s + lean * s} ${top + 26 * s}Q${cx} ${top + 20 * s} ${cx + 14 * s + lean * s} ${top + 26 * s}L${cx + 16 * s} ${top + 86 * s}L${cx + 11 * s} ${base}L${cx - 11 * s} ${base}L${cx - 16 * s} ${top + 86 * s}Z`}
+        fill={fill}
+      />
+      <path d={`M${cx + 4 * s} ${top + 30 * s}L${cx + 8 * s} ${base - 2}L${cx + 11 * s} ${base - 2}L${cx + 14 * s} ${top + 40 * s}Z`} fill={shade} />
+      <path
+        d={pose % 3 === 0 ? `M${cx - 13 * s} ${top + 30 * s}L${cx - 26 * s} ${top + 6 * s}` : `M${cx + 13 * s} ${top + 30 * s}L${cx + 22 * s} ${top + 70 * s}`}
+        stroke={fill}
+        strokeWidth={7 * s}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+/** A marble bust on a narrow pedestal. */
+function marbleBust(cx: number, base: number, r: () => number) {
+  return (
+    <g>
+      <path d={blob(cx - 10, base - 92, 20, 92, r, 0.6)} fill="#a39c8c" />
+      <path d={blob(cx - 16, base - 98, 32, 10, r, 0.6)} fill="#8f887a" />
+      <path d={`M${cx - 20} ${base - 98}Q${cx} ${base - 128} ${cx + 20} ${base - 98}Z`} fill="#fbf8f2" />
+      <ellipse cx={cx} cy={base - 132} rx={11} ry={13} fill="#fbf8f2" />
+      <path d={`M${cx + 3} ${base - 142}Q${cx + 12} ${base - 132} ${cx + 4} ${base - 120}Q${cx + 9} ${base - 132} ${cx + 3} ${base - 142}Z`} fill="#d7cebf" />
+    </g>
+  );
+}
+
+/**
+ * The Uffizi's corridors (a passage): windows on the courtyard in grey
+ * pietra serena surrounds, ancient marble busts on pedestals and a standing
+ * figure. Decoration only; the plaque carries the sourced line.
+ */
+function CorridorStatues({ x, r, look }: { x: number; r: () => number; look: RoomLook }) {
+  const S = SCENE;
+  const stone = "#9d9686";
+  return (
+    <g>
+      {[x + 36, x + S.featureW - 36].map((cx, i) => (
+        <g key={i}>
+          <path d={blob(cx - 24, 120, 48, 92, r, 0.6)} fill={stone} />
+          <path d={blob(cx - 18, 126, 36, 80, r, 0.6)} fill="#c9dce0" />
+          <path d={blob(cx - 1.5, 126, 3, 80, r, 0.3)} fill={stone} />
+        </g>
+      ))}
+      {marbleBust(x + 82, S.dado, r)}
+      {marbleBust(x + S.featureW - 82, S.dado, r)}
+      {marbleFigure(x + S.featureW / 2, S.floor - 4, 1.2, r, 1)}
+      <path d={blob(x - 6, S.cornice - 2, S.featureW + 12, 8, r, 0.4)} fill={look.trim} opacity={0.5} />
+    </g>
+  );
+}
+
+/**
+ * The Uffizi's courtyard loggia (a passage): grey pietra serena columns with
+ * marble figures in arched niches. Decoration only.
+ */
+function Loggia({ x, r, look }: { x: number; r: () => number; look: RoomLook }) {
+  const S = SCENE;
+  const stone = "#9d9686", shade = "#7d7668";
+  return (
+    <g>
+      {[x + 62, x + S.featureW - 62].map((cx, i) => (
+        <g key={i}>
+          <path d={doorway(cx - 30, 60, 150, S.dado - 4)} fill={stone} />
+          <path d={doorway(cx - 24, 48, 156, S.dado - 10)} fill="#dcd1bb" />
+          {marbleFigure(cx, S.dado - 14, 1.05, r, i + 1, "#f2eee6")}
+          <path d={blob(cx - 32, S.dado - 14, 64, 10, r, 0.6)} fill={stone} />
+        </g>
+      ))}
+      {[x + 4, x + S.featureW / 2, x + S.featureW - 4].map((cx, i) => (
+        <g key={`c${i}`}>{column(cx, S.cornice + 6, S.floor, r, stone, shade, look.cornice)}</g>
+      ))}
+    </g>
+  );
+}
+
+/**
+ * The middle of the Uffizi's Tribune: the octagon's corners as pale
+ * pilasters, and marble figures on a round inlay. Decoration only.
+ */
+function TribuneMiddle({ x, r }: { x: number; r: () => number }) {
+  const S = SCENE;
+  const mid = x + S.featureW / 2;
+  return (
+    <g>
+      {[x + 10, x + S.featureW - 10].map((cx, i) => <path key={i} d={blob(cx - 8, S.cornice + 6, 16, S.dado - S.cornice - 6, r, 0.5)} fill="#e3d3b4" />)}
+      <ellipse cx={mid} cy={S.floor + 22} rx={96} ry={20} fill="#3f6e5a" />
+      <ellipse cx={mid} cy={S.floor + 22} rx={62} ry={12} fill="#9e3b33" />
+      {marbleFigure(mid - 52, S.floor + 8, 1.05, r, 2)}
+      {marbleFigure(mid + 50, S.floor + 8, 1.15, r, 3)}
+    </g>
+  );
+}
+
+/**
+ * The ancient marble horse in the middle of the Uffizi's Niobe Room, on a
+ * plinth. A simple painted shape, decoration only.
+ */
+function NiobeHorse({ x, r }: { x: number; r: () => number }) {
+  const S = SCENE;
+  const cx = x + S.featureW / 2 - 60, b = S.floor + 4;
+  return (
+    <g>
+      <path d={blob(cx - 4, b - 22, 136, 30, r, 0.8)} fill="#d9d2c4" />
+      <path
+        d={`M${cx + 12} ${b - 22}L${cx + 16} ${b - 66}C${cx + 4} ${b - 94} ${cx + 20} ${b - 118} ${cx + 44} ${b - 118}L${cx + 92} ${b - 118}C${cx + 104} ${b - 134} ${cx + 108} ${b - 154} ${cx + 120} ${b - 162}L${cx + 134} ${b - 154}C${cx + 130} ${b - 142} ${cx + 124} ${b - 130} ${cx + 120} ${b - 116}C${cx + 124} ${b - 96} ${cx + 116} ${b - 76} ${cx + 108} ${b - 68}L${cx + 112} ${b - 22}L${cx + 100} ${b - 22}L${cx + 96} ${b - 64}L${cx + 36} ${b - 64}L${cx + 30} ${b - 22}Z`}
+        fill="#ece7dd"
+      />
+      <path d={`M${cx + 92} ${b - 118}C${cx + 100} ${b - 128} ${cx + 106} ${b - 146} ${cx + 118} ${b - 158}`} fill="none" stroke="#d6cdbd" strokeWidth={5} />
+    </g>
+  );
+}
+
 /** Geometry of the cover's gallery hall: a row of doorways, one per chapter. */
 export const HALL = {
   height: 300,
@@ -513,7 +674,7 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
               <g clipPath={`url(#${fid}-c${i})`}>
                 <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
                 <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : "#b0a389"} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : "#b0a389"} />
               </g>
               {gl ? (
                 <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />

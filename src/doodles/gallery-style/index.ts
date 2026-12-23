@@ -5,9 +5,10 @@
 
 import { louvreStyle } from "./louvre";
 import { ngaStyle } from "./nga";
+import { uffiziStyle } from "./uffizi";
 import type { GalleryStyle } from "./types";
 
-const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle, "nga-classical": ngaStyle };
+const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle, "nga-classical": ngaStyle, "uffizi-corridor": uffiziStyle };
 
 export function galleryStyle(architecture = "louvre-palace"): GalleryStyle {
   return STYLES[architecture] ?? louvreStyle;

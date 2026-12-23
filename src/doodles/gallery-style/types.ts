@@ -11,7 +11,9 @@ export type Ceiling =
   | "vault" // a coffered barrel vault
   | "gilt" // gilded stucco with painted medallions
   | "glass" // a glass roof on light metal bars
-  | "pyramids"; // a ceiling of glass pyramids in a triangle grid (the NGA's East Building)
+  | "pyramids" // a ceiling of glass pyramids in a triangle grid (the NGA's East Building)
+  | "grotesque" // small painted bays with thin red frames, scrolls and a medallion (the Uffizi's corridors)
+  | "lacquer"; // a red dome set with mother-of-pearl shells, on gold ribs (the Uffizi's Tribune)
 
 /** How the wall between the cornice and the dado is dressed. */
 export type Walls =
@@ -22,7 +24,8 @@ export type Walls =
   | "stone" // dressed stone courses
   | "plain"; // smooth white walls, no mouldings (a modern gallery)
 
-export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey"; // green-grey: the NGA Rotunda's green and grey marble
+// green-grey: the NGA Rotunda's green and grey marble; inlaid: coloured marble set in a pale floor (the Uffizi's Tribune)
+export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid";
 
 /** One feature a single room is known for, drawn once in that room. */
 export type Feature =
@@ -30,7 +33,11 @@ export type Feature =
   | "windows"
   | "stair"
   | "rotunda" // a ring of columns round a fountain under the dome (the NGA's Rotunda)
-  | "garden-court"; // columns, planting beds and a fountain under glass (the NGA's garden courts)
+  | "garden-court" // columns, planting beds and a fountain under glass (the NGA's garden courts)
+  | "corridor-statues" // windows on a courtyard with marble busts and a statue between them (the Uffizi's corridors)
+  | "loggia" // grey stone columns with marble figures in niches (the Uffizi's courtyard)
+  | "tribune" // marble figures in the middle of an eight-sided room (the Uffizi's Tribune)
+  | "niobe"; // an ancient marble horse in the middle of a white and gold hall (the Uffizi's Niobe Room)
 
 export type RoomLook = {
   wall: string;

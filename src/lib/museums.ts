@@ -11,7 +11,7 @@ export const MUSEUM_STATUSES = ["live", "next", "planned"] as const;
 export type MuseumStatus = (typeof MUSEUM_STATUSES)[number];
 
 /** How the helper cats dress in a museum (doodles/cats3 `CatLook`): local flavour. */
-export const CAT_LOOKS = ["paris", "usa"] as const;
+export const CAT_LOOKS = ["paris", "usa", "florence"] as const;
 export type CatLook = (typeof CAT_LOOKS)[number];
 
 export type Museum = {
@@ -37,7 +37,7 @@ export type Museum = {
   architecture: string;
   /** The word narrators say hello with, in the museum's country: "Bonjour!", "Hello!". */
   greeting: string;
-  /** How Lesly, TT and Lulu dress here: "paris" (beret, turban) or "usa" (baseball caps). Null until the museum is built. */
+  /** How Lesly, TT and Lulu dress here: "paris" (beret, turban), "usa" (baseball caps) or "florence" (straw hat, violet scarf, red headscarf). Null until the museum is built. */
   cats: CatLook | null;
   status: MuseumStatus;
   /** Catalogue file in content/, or null before the museum is built in. */
