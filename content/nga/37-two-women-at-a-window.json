@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-two-women-at-a-window",
+    "title": "Two Women at a Window",
+    "artist": "Bartolomé Esteban Murillo",
+    "year": "c. 1655/1660",
+    "image": "/images/nga-two-women-at-a-window.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "125.1 × 104.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/1185-two-women-window"
+  },
+  "speakers": {
+    "murillo": {
+      "name": "Bartolomé Esteban Murillo",
+      "kind": "artist",
+      "avatar": "murillo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-two-women-at-a-window-1",
+      "order": 1,
+      "title": "Who are they smiling at?",
+      "start": "n1",
+      "narrator": "murillo",
+      "takeaway": "Murillo of Seville painted two women at a window, one leaning on the sill, the older one hiding her smile behind her shawl. An old title calls them a girl and her duenna, or chaperone, but nobody knows for sure. Lord Heytesbury bought it in Madrid in 1823.",
+      "sources": [
+        "https://www.nga.gov/artworks/1185-two-women-window",
+        "https://archive.org/details/velazquezmurillo00curt",
+        "https://en.wikipedia.org/wiki/Two_Women_at_a_Window"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman leans on a window sill, chin on her hand, smiling right at us. Beside her, an older woman peeks round the shutter.",
+          "voice": {
+            "speaker": "murillo",
+            "kind": "imagined",
+            "text": "Two smiles, one window."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the older woman doing?",
+          "choices": [
+            {
+              "label": "Closing the shutter on us",
+              "next": "b1a"
+            },
+            {
+              "label": "Calling down to the street",
+              "next": "b1b"
+            },
+            {
+              "label": "Hiding a smile behind her shawl",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She's holding it open.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her hand is on the shutter.",
+            "truth": "She hides her smile behind her shawl.",
+            "evidence": "National Gallery record; Curtis (1883); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Her mouth is covered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She leans toward the opening.",
+            "truth": "She hides her smile behind her shawl.",
+            "evidence": "National Gallery record; Curtis (1883); the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She holds the shawl over the lower half of her face, but her eyes crinkle. She is laughing too.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who might the older woman be?",
+          "choices": [
+            {
+              "label": "Her chaperone",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Her twin sister",
+              "next": "b2b"
+            },
+            {
+              "label": "The painter's wife",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Maybe. An old title calls them a girl and her duenna, a chaperone. The National Gallery agrees that is possible, but says nobody really knows who they are.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They're different ages.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They share the window and the joke.",
+            "truth": "She is older; she may be a chaperone.",
+            "evidence": "National Gallery record; Curtis (1883)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No record says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "Nobody knows; an old title calls her a duenna.",
+            "evidence": "National Gallery record; Curtis (1883)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In which Spanish city did Murillo work?",
+          "choices": [
+            {
+              "label": "Madrid",
+              "next": "b3a"
+            },
+            {
+              "label": "Seville",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Barcelona",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the capital.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The royal painters worked there.",
+            "truth": "Murillo was Seville's favourite painter.",
+            "evidence": "National Gallery record; Curtis (1883)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Murillo was the most popular painter in Seville in the later 1600s, famous for religious pictures and for scenes of everyday life like this.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Wrong coast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a great Spanish city.",
+            "truth": "Murillo worked in Seville.",
+            "evidence": "National Gallery record; Curtis (1883)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the painting reach England?",
+          "choices": [
+            {
+              "label": "Napoleon's soldiers took it",
+              "next": "b4a"
+            },
+            {
+              "label": "Murillo sent it to London",
+              "next": "b4b"
+            },
+            {
+              "label": "A British diplomat bought it",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was bought.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Spanish paintings were looted then.",
+            "truth": "A British diplomat bought it in 1823.",
+            "evidence": "National Gallery record; Curtis (1883); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It was still in Madrid in 1823.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters sold abroad.",
+            "truth": "Lord Heytesbury bought it in 1823.",
+            "evidence": "National Gallery record; Curtis (1883); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. William A'Court, later Lord Heytesbury, Britain's man in Madrid, bought it in 1823 from the heirs of the Duke of Almodóvar.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It stayed with Heytesbury's family in Wiltshire until 1894, when Peter Widener of Pennsylvania bought it. In Gallery 34, meet their eyes. Who are they laughing at? Maybe you.",
+          "voice": {
+            "speaker": "murillo",
+            "kind": "imagined",
+            "text": "Don't ask me who they are. Ask them."
+          }
+        }
+      }
+    }
+  ]
+}
