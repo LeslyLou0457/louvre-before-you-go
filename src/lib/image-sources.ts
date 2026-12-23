@@ -69,6 +69,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-farmhouse-in-provence": "https://www.nga.gov/artworks/52178-farmhouse-provence",
   "nga-cardinal-pietro-bembo": "https://www.nga.gov/artworks/41638-cardinal-pietro-bembo",
   "nga-approach-to-venice": "https://www.nga.gov/artworks/117-approach-venice",
+  "nga-young-girl-reading": "https://www.nga.gov/artworks/46303-young-girl-reading",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
