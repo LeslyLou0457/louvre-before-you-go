@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-greek-slave",
+    "title": "The Greek Slave",
+    "artist": "Hiram Powers",
+    "year": "model 1841–1843, carved 1846",
+    "image": "/images/nga-greek-slave.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Seravezza marble",
+    "dimensions": "167.5 × 51.4 × 47 cm",
+    "museumUrl": "https://www.nga.gov/artworks/166484-greek-slave"
+  },
+  "speakers": {
+    "powers": {
+      "name": "Hiram Powers",
+      "kind": "artist",
+      "avatar": "powers"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-greek-slave-1",
+      "order": 1,
+      "title": "Chains of marble",
+      "start": "n1",
+      "narrator": "powers",
+      "takeaway": "Powers modelled a young Greek captive of the Turks, in chains, with a cross and locket. Her nudity shocked Americans until her story made her a figure of purity; abolitionists saw American slavery in her chains. She became the most famous American sculpture of her century.",
+      "sources": [
+        "https://www.nga.gov/artworks/166484-greek-slave",
+        "https://archive.org/details/historyofameri00taft",
+        "https://archive.org/details/bookofartistsame00tuck",
+        "https://en.wikipedia.org/wiki/The_Greek_Slave"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman of white marble stands in chains, head turned away, eyes lowered. In the 1840s, crowds lined up to see her.",
+          "voice": {
+            "speaker": "powers",
+            "kind": "imagined",
+            "text": "I made her in Florence. America made her famous."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In Powers's story, who has captured her?",
+          "choices": [
+            {
+              "label": "Turks, in the Greek war",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Roman soldiers",
+              "next": "b1b"
+            },
+            {
+              "label": "Pirates of the Caribbean",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Powers wrote that the Turks took her from a Greek island during the Greek revolution of the 1820s, and now offer her for sale.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Her story is modern.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks like an ancient statue.",
+            "truth": "Turks, during the Greek war of independence.",
+            "evidence": "Powers, printed by Tuckerman (1867); Taft (1903); National Gallery record."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Wrong sea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pirates did take captives.",
+            "truth": "Turks, during the Greek war of independence.",
+            "evidence": "Powers, printed by Tuckerman (1867); Taft (1903); National Gallery record."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the cross and locket tell us?",
+          "choices": [
+            {
+              "label": "She is a princess",
+              "next": "b2a"
+            },
+            {
+              "label": "She stole them",
+              "next": "b2b"
+            },
+            {
+              "label": "She is Christian, and loved",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They speak of faith and love.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jewellery can mean rank.",
+            "truth": "She is a Christian, and someone loves her.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They are her own.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They sit on the cloth beside her.",
+            "truth": "She is a Christian, and she is loved.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The pamphlet handed out on her American tour said the cross and locket show she is a Christian, and beloved. Both hang on the fringed cloth draped over the post.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did a nude statue win over shocked Americans?",
+          "choices": [
+            {
+              "label": "The marble was tinted",
+              "next": "b3a"
+            },
+            {
+              "label": "Her story made her innocent",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was shown only to artists",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She is pure white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some sculptors tinted marble.",
+            "truth": "Her story cast her as an innocent victim.",
+            "evidence": "National Gallery record; Taft (1903); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her captors had stripped her, so the shame was theirs, not hers. Clergymen came round too, and some even urged their flocks to go and see her.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Crowds came in droves.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nudes were often kept from the public.",
+            "truth": "Her story cast her as an innocent victim.",
+            "evidence": "National Gallery record; Taft (1903); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did American abolitionists see in her chains?",
+          "choices": [
+            {
+              "label": "Slavery in the United States",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The fight for a free Greece",
+              "next": "b4b"
+            },
+            {
+              "label": "Prisoners of the Civil War",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Many viewers linked her chains to enslaved people in America, and abolitionists took the statue up as a symbol against slavery.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That was Powers's story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a Greek captive.",
+            "truth": "Abolitionists saw American slavery in her.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "She came before that war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Chains suggest prisoners.",
+            "truth": "Abolitionists saw American slavery in her.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which famous ancient statue does her pose echo?",
+          "choices": [
+            {
+              "label": "The Venus de Milo",
+              "next": "b5a"
+            },
+            {
+              "label": "The Winged Victory",
+              "next": "b5b"
+            },
+            {
+              "label": "The Venus de' Medici",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "That one's in the Louvre, and armless.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the most famous Venus.",
+            "truth": "The Venus de' Medici in Florence's Uffizi.",
+            "evidence": "Taft (1903); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Victory strides; she stands still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous marble woman.",
+            "truth": "The Venus de' Medici.",
+            "evidence": "Taft (1903); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Her shielding left hand repeats the gesture of the Venus de' Medici in the Uffizi, Florence, the city where Powers worked.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 71, walk all the way round her. Find the chain between her wrists and the cross and locket on the draped post.",
+          "voice": {
+            "speaker": "powers",
+            "kind": "imagined",
+            "text": "Look closely at the chain. People marvelled at it."
+          }
+        }
+      }
+    }
+  ]
+}
