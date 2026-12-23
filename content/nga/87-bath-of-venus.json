@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-bath-of-venus",
+    "title": "The Bath of Venus",
+    "artist": "François Boucher",
+    "year": "1751",
+    "image": "/images/nga-bath-of-venus.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1943.7.2",
+    "museumUrl": "https://www.nga.gov/artworks/12200-bath-venus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-bath-of-venus-1",
+      "order": 1,
+      "title": "A goddess for Madame de Pompadour",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Boucher painted Venus with Cupid, her doves and two winged children for Madame de Pompadour, the king's mistress and his great patron. He became First Painter to Louis XV, and his name and hers came to stand for the Rococo.",
+      "sources": [
+        "https://www.nga.gov/artworks/12200-bath-venus",
+        "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Boucher",
+        "https://en.wikipedia.org/wiki/Madame_de_Pompadour",
+        "https://en.wikipedia.org/wiki/Rococo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "By a pool in a green garden, a goddess lounges on pink and blue silk. A plump winged boy squirms in her arm. Two more peek out from the leaves.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everything here is soft: the silk, the skin, the sky."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which birds rest at Venus's feet?",
+          "choices": [
+            {
+              "label": "Two peacocks",
+              "next": "b1a"
+            },
+            {
+              "label": "Two white doves",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A pair of swans",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Smaller, and white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fancy birds suit a goddess.",
+            "truth": "Two white doves.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Two white doves sit by her foot at the water's edge.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Smaller birds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Swans live by water.",
+            "truth": "Two white doves.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we know the little boy she holds is Cupid?",
+          "choices": [
+            {
+              "label": "He carries a quiver of arrows",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He wears a crown",
+              "next": "b2b"
+            },
+            {
+              "label": "He holds a lyre",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A quiver of arrows hangs from a blue ribbon at his side: Cupid's sign.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No crown: look at his side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods often wear crowns.",
+            "truth": "He carries a quiver of arrows.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Look at his side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Music suits the gods.",
+            "truth": "He carries a quiver of arrows.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "For whom did Boucher paint it?",
+          "choices": [
+            {
+              "label": "The Queen of France",
+              "next": "b3a"
+            },
+            {
+              "label": "A Paris church",
+              "next": "b3b"
+            },
+            {
+              "label": "Madame de Pompadour, the king's mistress",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Another woman at court.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Queens commissioned art.",
+            "truth": "Madame de Pompadour, the king's mistress.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not for a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Churches bought many paintings.",
+            "truth": "Madame de Pompadour, the king's mistress.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It was painted for Madame de Pompadour, mistress of Louis XV and Boucher's great patron.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What title did Boucher reach at court?",
+          "choices": [
+            {
+              "label": "First Painter to the King",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Keeper of the Louvre",
+              "next": "b4b"
+            },
+            {
+              "label": "Royal Gardener",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He became First Painter to King Louis XV.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "A painter's title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists did work at the Louvre.",
+            "truth": "First Painter to the King.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He only painted gardens.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His gardens look so real.",
+            "truth": "First Painter to the King.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which style do Boucher and Madame de Pompadour stand for?",
+          "choices": [
+            {
+              "label": "Baroque",
+              "next": "b5a"
+            },
+            {
+              "label": "Rococo",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Neoclassical",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not quite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is also full of curves.",
+            "truth": "Rococo.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Rococo: graceful curves, soft colours and pleasure. Their two names came to stand for it.",
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "A sterner style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is also French.",
+            "truth": "Rococo.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 55, follow the curves: her arm, the silk, the trees. Almost nothing runs straight.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Rococo hates a straight line."
+          }
+        }
+      }
+    }
+  ]
+}
