@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, fifteen for the NGA)
+#    (three in October, eight more in heads v2, December 2026, seventeen for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -395,6 +395,44 @@ g += S("M81,99 C85,97 90,97 93,99", "#9A8460", 2.2, .9) + S("M107,99 C110,97 115
 g += E(84, 118, 6, 3.8, "#E89A86") + E(116, 118, 6, 3.8, "#E89A86")
 g += nose(118, "#D08C70")
 NEW["turner"] = (g, eyes(104, c="#5A7A8A"), mouth(133, "#B8483C"))
+
+# ---- NGA heads, batch 7 (December 2026; sheet in museums/nga/design/heads7/) ----
+# --- Francisco Goya: portrait by Vicente López Portaña, 1826, Prado (Commons "Vicente López Portaña -
+# el pintor Francisco de Goya.jpg"). Heavy, broad face with jowls, bald crown, grey hair in tufts over
+# the ears, a set frown, white shirt with a frilled front, grey-green coat.
+g = P(SH, "#5E6A5C") + P("M80,146 C84,158 92,164 96,162 L94,146Z", "#4C584C") + P("M120,146 C116,158 108,164 104,162 L106,146Z", "#4C584C")
+g += P(NECK, "#E8BFA0")
+g += P("M86,142 C92,152 108,152 114,142 L112,160 C106,168 94,168 88,160Z", "#F4F0E6")
+g += P(blob(100, 160, 8, 9, 701, .4, 9), "#F4F0E6") + S("M96,152 C99,156 101,156 104,152", "#D8D2C4", 1.2, .8) + S("M95,160 C99,164 101,164 105,160", "#D8D2C4", 1.2, .8)
+g += P(blob(66, 98, 9, 12, 702, .35, 9), "#C9C4BA") + P(blob(134, 98, 9, 12, 703, .35, 9), "#C9C4BA")
+g += P(FACE, "#E9BC9C")
+# jowls: the lower cheeks fill out past the jaw
+g += P(blob(76, 124, 9, 12, 704, .12, 8), "#E9BC9C") + P(blob(124, 124, 9, 12, 705, .12, 8), "#E9BC9C")
+g += P(blob(100, 64, 7, 4, 706, .4, 7), "#C9C4BA", .8) + P(blob(76, 80, 7, 9, 707, .3, 7), "#C9C4BA") + P(blob(124, 80, 7, 9, 708, .3, 7), "#C9C4BA")
+g += S("M80,98 C85,95 90,95 94,98", "#6A6058", 2.8, .9) + S("M106,98 C110,95 115,95 120,98", "#6A6058", 2.8, .9)
+g += S("M96,93 L98,99", "#C08E70", 1.2, .7) + S("M104,93 L102,99", "#C08E70", 1.2, .7)
+g += S("M90,134 C96,132 104,132 110,134", "#C08E70", 1.2, .5)
+g += E(82, 118, 7, 4.4, "#E0907C") + E(118, 118, 7, 4.4, "#E0907C")
+g += nose(117, "#C88468")
+NEW["goya"] = (g, eyes(104, c="#3A3028"), mouth(130, "#A8483C"))
+
+# --- Samuel F. B. Morse: photograph by Mathew Brady's studio, c. 1866-1872 (Commons "Samuel Morse.jpg").
+# White hair swept back and over the ears, a long full white beard falling over the chest,
+# light eyes under strong brows, dark coat with a row of medals.
+g = P(SH, "#262428") + P(NECK, "#EECDB4")
+g += P(blob(68, 96, 10, 15, 711, .3, 9), "#F2F0EA") + P(blob(132, 96, 10, 15, 712, .3, 9), "#F2F0EA")
+g += P(FACE, "#F0CDB2")
+g += P("M68,96 C62,66 82,52 100,52 C120,52 138,66 132,96 C126,80 116,72 100,72 C86,72 74,80 68,96Z", "#F2F0EA")
+g += S("M80,62 C90,58 110,58 122,64", "#D8D4CA", 1.4, .7)
+# the beard: from the cheeks to well below the chin
+g += P("M72,112 C70,134 78,170 100,186 C122,170 130,134 128,112 C122,124 116,132 112,130 C106,126 94,126 88,130 C84,132 78,124 72,112Z", "#F4F2EC")
+g += P("M84,126 C90,120 96,120 100,123 C104,120 110,120 116,126 C110,130 104,128 100,128 C96,128 90,130 84,126Z", "#E4E0D6")
+g += S("M90,150 C94,160 96,168 98,176", "#D8D4CA", 1.2, .6) + S("M110,150 C106,160 104,168 102,176", "#D8D4CA", 1.2, .6)
+g += E(72, 178, 2.6, 2.6, "#D8B450") + E(64, 176, 2.4, 2.4, "#D0D0D4") + E(136, 178, 2.6, 2.6, "#D8B450")
+g += S("M81,98 C85,95 90,95 93,98", "#8A847A", 2.6, .9) + S("M107,98 C110,95 115,95 119,98", "#8A847A", 2.6, .9)
+g += E(84, 114, 5, 3.4, "#E8A090") + E(116, 114, 5, 3.4, "#E8A090")
+g += nose(115, "#D09078")
+NEW["morse"] = (g, eyes(104, c="#4A5A68"), mouth(136, "#B8483C"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
