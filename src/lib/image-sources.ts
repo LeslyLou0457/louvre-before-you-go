@@ -62,6 +62,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-washington-family": "https://www.nga.gov/artworks/561-washington-family",
   "nga-jolly-flatboatmen": "https://www.nga.gov/artworks/75206-jolly-flatboatmen",
   "nga-girl-with-the-red-hat": "https://www.nga.gov/artworks/60-girl-red-hat",
+  "nga-death-and-the-miser": "https://www.nga.gov/artworks/41645-death-and-miser",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
