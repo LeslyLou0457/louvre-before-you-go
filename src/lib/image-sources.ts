@@ -60,6 +60,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-two-women-at-a-window": "https://www.nga.gov/artworks/1185-two-women-window",
   "nga-plum-brandy": "https://www.nga.gov/artworks/53034-plum-brandy",
   "nga-washington-family": "https://www.nga.gov/artworks/561-washington-family",
+  "nga-jolly-flatboatmen": "https://www.nga.gov/artworks/75206-jolly-flatboatmen",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

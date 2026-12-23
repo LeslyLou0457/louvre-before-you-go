@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-jolly-flatboatmen",
+    "title": "The Jolly Flatboatmen",
+    "artist": "George Caleb Bingham",
+    "year": "1846",
+    "image": "/images/nga-jolly-flatboatmen.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "96.8 × 123.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/75206-jolly-flatboatmen"
+  },
+  "speakers": {
+    "bingham": {
+      "name": "George Caleb Bingham",
+      "kind": "artist",
+      "avatar": "bingham"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-jolly-flatboatmen-1",
+      "order": 1,
+      "title": "Dance on the flatboat",
+      "start": "n1",
+      "narrator": "bingham",
+      "takeaway": "Bingham, \"the Missouri artist\", painted boatmen drifting down a western river, one dancing on the cabin roof while friends play fiddle and tin pan. The American Art-Union bought it, made it into a print for thousands of members and gave the painting away by lot in 1847.",
+      "sources": [
+        "https://www.nga.gov/artworks/75206-jolly-flatboatmen",
+        "https://archive.org/details/georgecalebbingh00rusk"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A flatboat drifts toward us on a wide, calm river. On its low cabin roof a young man dances, arms up, while his friends make music.",
+          "voice": {
+            "speaker": "bingham",
+            "kind": "imagined",
+            "text": "Life on the Missouri, as I knew it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What instruments make the music?",
+          "choices": [
+            {
+              "label": "A fiddle and a tin pan",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A banjo and a drum",
+              "next": "b1b"
+            },
+            {
+              "label": "A trumpet and a flute",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. One man plays the fiddle; another drums on the bottom of a metal pan with his fingers.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No drum, just a pan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "River songs often had banjos.",
+            "truth": "A fiddle and a tin pan.",
+            "evidence": "National Gallery record; Rusk (1917); the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Nothing to blow here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bands play at dances.",
+            "truth": "A fiddle and a tin pan.",
+            "evidence": "National Gallery record; Rusk (1917); the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What shape do the figures make?",
+          "choices": [
+            {
+              "label": "A straight line",
+              "next": "b2a"
+            },
+            {
+              "label": "A circle round the dancer",
+              "next": "b2b"
+            },
+            {
+              "label": "A pyramid",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They rise to a point.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boat is long and flat.",
+            "truth": "They build a pyramid, with the dancer at the top.",
+            "evidence": "Rusk (1917); the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the heights.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The men gather round him.",
+            "truth": "They make a pyramid, with the dancer at the peak.",
+            "evidence": "Rusk (1917); the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. From the men at the edges, the eye climbs past the fiddler and the drummer to the dancer at the top. Rusk pointed this out in 1917.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did so many Americans come to know this picture?",
+          "choices": [
+            {
+              "label": "It toured every state",
+              "next": "b3a"
+            },
+            {
+              "label": "As a print sent to thousands",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From a newspaper cartoon",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It stayed with one owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big paintings did tour then.",
+            "truth": "The American Art-Union turned it into a print for its members.",
+            "evidence": "National Gallery record; Rusk (1917)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The American Art-Union bought it and had it engraved. Every member got a print, and the image spread across the country.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was a fine print.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Newspapers spread pictures.",
+            "truth": "The Art-Union sent engraved prints to its members.",
+            "evidence": "National Gallery record; Rusk (1917)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did its first owner get the painting?",
+          "choices": [
+            {
+              "label": "He won it in a lottery",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He bought it at auction",
+              "next": "b4b"
+            },
+            {
+              "label": "Bingham gave it to a friend",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The Art-Union gave its paintings out to members by lot. In 1847 this one went to Benjamin van Schaick of New York.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No bidding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings are often sold at auction.",
+            "truth": "He won it in the Art-Union's draw.",
+            "evidence": "National Gallery record; Rusk (1917)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Bingham sold it to the Art-Union.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes gave pictures away.",
+            "truth": "The Art-Union gave it out by lot.",
+            "evidence": "National Gallery record; Rusk (1917)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 65, hunt for the details of river life: a coiled rope, a shirt hung to dry, a raccoon skin and a turkey peeking from a crate.",
+          "voice": {
+            "speaker": "bingham",
+            "kind": "imagined",
+            "text": "Find the turkey. He's watching too."
+          }
+        }
+      }
+    }
+  ]
+}
