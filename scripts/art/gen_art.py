@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, twenty-one for the NGA)
+#    (three in October, eight more in heads v2, December 2026, twenty-two for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -507,6 +507,23 @@ g += S("M80,97 C85,94 90,94 94,97", "#6A6460", 2.8, .9) + S("M106,97 C110,94 115
 g += E(84, 116, 5, 3.2, "#E4A090") + E(116, 116, 5, 3.2, "#E4A090")
 g += nose(117, "#CC8C74")
 NEW["powers"] = (g, eyes(105, c="#3A3A40"), mouth(134, "#B05048"))
+
+# ---- NGA heads, batch 10 (December 2026; sheet in museums/nga/design/heads10/) ----
+# --- Robert S. Duncanson: photograph, c. 1860s, unknown photographer (Commons "Robert S. Duncanson
+# (1821-1872).jpg", public domain). Warm brown skin, high bald crown with thick dark curly hair
+# at the sides, heavy dark moustache, strong brows, dark coat, white collar and light tie.
+g = P(SH, "#24222A") + P("M84,142 L90,158 L100,148 L110,158 L116,142 C110,148 90,148 84,142Z", "#F2EEE6")
+g += P("M94,148 L100,160 L106,148 C102,146 98,146 94,148Z", "#C8C0B0") + P(NECK, "#B07A58")
+g += P(blob(66, 96, 11, 17, 1001, .4, 10), "#241C18") + P(blob(134, 96, 11, 17, 1002, .4, 10), "#241C18")
+g += P(FACE, "#B98262")
+g += P("M70,84 C70,64 84,54 100,54 C116,54 130,64 130,84 C126,74 118,68 112,66 C104,64 96,64 88,66 C80,68 74,74 70,84Z", "#241C18", ".9")
+g += P("M78,74 C84,64 94,60 104,60 C112,60 120,64 124,72 C114,66 90,66 78,74Z", "#B98262")
+g += P(blob(70, 80, 6, 8, 1003, .4, 8), "#241C18") + P(blob(130, 80, 6, 8, 1004, .4, 8), "#241C18")
+g += P("M80,128 C84,118 94,118 100,122 C106,118 116,118 120,128 C114,126 108,126 100,127 C92,126 86,126 80,128Z", "#241C18")
+g += S("M80,96 C85,93 90,93 94,96", "#241C18", 3, .9) + S("M106,96 C110,93 115,93 120,96", "#241C18", 3, .9)
+g += E(83, 116, 5, 3.2, "#C8705C") + E(117, 116, 5, 3.2, "#C8705C")
+g += nose(116, "#9A6448")
+NEW["duncanson"] = (g, eyes(105, c="#2A201A"), mouth(136, "#8A4A3C"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

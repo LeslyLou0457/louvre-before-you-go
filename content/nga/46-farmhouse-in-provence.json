@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-farmhouse-in-provence",
+    "title": "Farmhouse in Provence",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "image": "/images/nga-farmhouse-in-provence.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "46.1 × 60.9 cm",
+    "museumUrl": "https://www.nga.gov/artworks/52178-farmhouse-provence"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-farmhouse-in-provence-1",
+      "order": 1,
+      "title": "The Japan of the South",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Van Gogh went to Arles for the southern sun, which he compared to Japan and its prints. Here he set complementary colours side by side, red against green, orange against blue, pink against turquoise, so they seem to vibrate. In about 444 days he painted more than 200 pictures.",
+      "sources": [
+        "https://www.nga.gov/artworks/52178-farmhouse-provence",
+        "https://archive.org/details/lettersofpostimp00goghuoft",
+        "https://en.wikipedia.org/wiki/Farmhouse_in_Provence"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white road, a stone wall, golden fields, three haystacks and a yellow farmhouse under a turquoise sky. Everything shimmers.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Arles in summer. I painted as fast as the harvesters worked."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was van Gogh hoping to find in the south?",
+          "choices": [
+            {
+              "label": "Bright sun, like Japan's prints",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Cheap rent",
+              "next": "b1b"
+            },
+            {
+              "label": "A teaching job",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He wanted a blazing light that simplified shapes into flat patterns, like the Japanese woodblock prints he loved. He wrote that the country looked just as beautiful as Japan.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That wasn't what drew him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Money was always tight for him.",
+            "truth": "He came for the southern light.",
+            "evidence": "National Gallery record; his letters; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He came to paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists often taught to earn money.",
+            "truth": "He came for the southern light.",
+            "evidence": "National Gallery record; his letters; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why do the colours seem to vibrate?",
+          "choices": [
+            {
+              "label": "He mixed sand into the paint",
+              "next": "b2a"
+            },
+            {
+              "label": "He used metallic paint",
+              "next": "b2b"
+            },
+            {
+              "label": "Opposite colours sit side by side",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The effect is in the colours.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The paint is thick and textured.",
+            "truth": "He placed complementary colours side by side.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No metal, just colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The fields glow like gold.",
+            "truth": "He placed complementary colours side by side.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Red flowers against green leaves, orange and blue in the wall, pink clouds in a turquoise sky. Each pair makes the other look brighter.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How much did he paint in his Arles months?",
+          "choices": [
+            {
+              "label": "About 20 pictures",
+              "next": "b3a"
+            },
+            {
+              "label": "More than 200 paintings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Just this one",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Careful painters work slowly.",
+            "truth": "More than 200 paintings in about 444 days.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In about 444 days he made more than 200 paintings, about 100 drawings, and still wrote more than 200 letters.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was one of many.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists spend months on one canvas.",
+            "truth": "More than 200 paintings in about 444 days.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who sold this painting first, after van Gogh died?",
+          "choices": [
+            {
+              "label": "His sister-in-law, Jo",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Vincent himself, at a fair",
+              "next": "b4b"
+            },
+            {
+              "label": "The farmer who owned the house",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Johanna van Gogh-Bonger, the widow of his brother Theo, sold it in November 1890, only months after Vincent's death.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It sold after his death.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sold at local fairs.",
+            "truth": "Jo van Gogh-Bonger sold it in 1890.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It stayed in the family until 1890.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He might have wanted his farm painted.",
+            "truth": "Jo van Gogh-Bonger sold it in 1890.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 83, step close to the stone wall: lilac, salmon pink and periwinkle blue dashes. Then find the walker in a peacock-blue shirt.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A grey wall? Look again. It's full of colour."
+          }
+        }
+      }
+    }
+  ]
+}
