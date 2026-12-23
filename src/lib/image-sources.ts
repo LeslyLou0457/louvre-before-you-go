@@ -83,6 +83,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-girl-in-white": "https://www.nga.gov/artworks/46505-girl-white",
   "nga-annunciation-masolino": "https://www.nga.gov/artworks/18-annunciation",
   "nga-tobias-and-the-angel": "https://www.nga.gov/artworks/370-tobias-and-angel",
+  "nga-lute-player": "https://www.nga.gov/artworks/46434-lute-player",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

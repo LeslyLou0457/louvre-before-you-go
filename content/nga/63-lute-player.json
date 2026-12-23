@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lute-player",
+    "title": "The Lute Player",
+    "artist": "Orazio Gentileschi",
+    "year": "c. 1612/1620",
+    "image": "/images/nga-lute-player.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1962.8.1",
+    "museumUrl": "https://www.nga.gov/artworks/46434-lute-player"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lute-player-1",
+      "order": 1,
+      "title": "Listening to one note",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Inspired by Caravaggio's Lute Player, Gentileschi turned his musician away from us, her ear to the strings as she tunes before a concert. Gold silk, red velvet and green cloth show off his skill with fabric. Liechtenstein's princes owned it for 265 years, believing it a Caravaggio.",
+      "sources": [
+        "https://www.nga.gov/artworks/46434-lute-player",
+        "https://en.wikipedia.org/wiki/The_Lute_Player_(Orazio_Gentileschi)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a gold dress sits with her back half turned, her head bent close to the instrument. A beam of light cuts across the dark wall.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh. She is listening to one note."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose paintings inspired Gentileschi here?",
+          "choices": [
+            {
+              "label": "Caravaggio's",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Vermeer's",
+              "next": "b1b"
+            },
+            {
+              "label": "Raphael's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Gentileschi was one of the first in Rome to follow Caravaggio's everyday scenes, and Caravaggio had painted his own famous Lute Player.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He followed a painter working in Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Women with music suggest Vermeer.",
+            "truth": "Caravaggio's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "This follows a newer, darker style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Raphael shaped many Italian painters.",
+            "truth": "Caravaggio's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we see the musician?",
+          "choices": [
+            {
+              "label": "Face on, smiling at us",
+              "next": "b2a"
+            },
+            {
+              "label": "From high above",
+              "next": "b2b"
+            },
+            {
+              "label": "From behind, turned three-quarters away",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Her face turns away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Musicians in portraits often face us.",
+            "truth": "From behind, turned three-quarters away.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "We are at her level.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ceiling paintings look down like that.",
+            "truth": "From behind, turned three-quarters away.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Surprisingly, we see her from the back, so we follow her attention into the lute instead of meeting her eyes.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is she most likely doing?",
+          "choices": [
+            {
+              "label": "Singing a love song",
+              "next": "b3a"
+            },
+            {
+              "label": "Listening to a note as she tunes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Packing the lute away",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Her lips are closed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lute players often sang.",
+            "truth": "Listening to a note as she tunes.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her ear is close to the strings, listening to a note ring in the lute's pear-shaped body. She may be tuning before a concert.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She holds it up, fingers on the strings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The table looks like a store of instruments.",
+            "truth": "Listening to a note as she tunes.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What waits on the table for the concert?",
+          "choices": [
+            {
+              "label": "Recorders, a violin and open songbooks",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A harp and a drum",
+              "next": "b4b"
+            },
+            {
+              "label": "Fruit and a jug of wine",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. There are recorders, a cornetto, a violin with its bow, and songbooks lying open, all ready for music with others.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Look again: wind instruments and a violin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both were common in concerts.",
+            "truth": "Recorders, a violin and open songbooks.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Here the still life is musical.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Caravaggio often painted fruit.",
+            "truth": "Recorders, a violin and open songbooks.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "For 265 years, the princes who owned it thought it was by whom?",
+          "choices": [
+            {
+              "label": "Orazio's daughter, Artemisia",
+              "next": "b5a"
+            },
+            {
+              "label": "Caravaggio",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Titian",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Their catalogues named another painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A family name seems likely.",
+            "truth": "Caravaggio.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Bought in 1697 for Prince Johann Adam Andreas of Liechtenstein, it stayed with his family until 1962, always listed as a Caravaggio.",
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Their catalogues named Caravaggio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Titian was a famous collector's prize.",
+            "truth": "Caravaggio.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 29, compare three fabrics: the sharp gold of her dress, the dull red velvet of the stool, the soft green tablecloth.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Three cloths, three different shines."
+          }
+        }
+      }
+    }
+  ]
+}
