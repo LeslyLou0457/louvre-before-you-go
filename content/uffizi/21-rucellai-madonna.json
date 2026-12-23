@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-rucellai-madonna",
+    "title": "Rucellai Madonna",
+    "artist": "Duccio di Buoninsegna",
+    "year": "c. 1285",
+    "image": "/images/uffizi-rucellai-madonna.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood, gold background",
+    "dimensions": "450 × 290 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-known-as-the-rucellai-madonna"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-rucellai-madonna-1",
+      "order": 1,
+      "title": "The Madonna with the wrong name tag",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A Florentine confraternity that met to sing praises to Mary ordered this huge Madonna from Duccio of Siena in 1285; Vasari later gave it to Cimabue, a mistake that lasted for centuries, and its name comes from the Rucellai chapel in Santa Maria Novella.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-known-as-the-rucellai-madonna",
+        "https://www.gutenberg.org/ebooks/25326",
+        "https://en.wikipedia.org/wiki/Rucellai_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A giant Mary sits on a carved wooden throne against a gold sky, the Child on her knees, with angels around her. It is the largest panel painting left from the 1200s.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand back. In the 1280s, nobody in Florence had seen a painting this big."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A Florentine group ordered it in 1285. What did they meet to do?",
+          "choices": [
+            {
+              "label": "Run the city's banks",
+              "next": "b1a"
+            },
+            {
+              "label": "Train young painters",
+              "next": "b1b"
+            },
+            {
+              "label": "Sing hymns in praise of Mary",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not bankers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florence's rich bankers paid for many famous paintings.",
+            "truth": "They were a confraternity, the Laudesi, who met to sing praises to Mary.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a painters' guild.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A painting this good sounds like a workshop's showpiece.",
+            "truth": "They met in a chapel to sing hymns to the Virgin.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Compagnia dei Laudesi met in the Dominican church of Santa Maria Novella to sing lauds to the Virgin, and the painting gave them an image of Mary to sing to.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Duccio wasn't from Florence. Where was he from?",
+          "choices": [
+            {
+              "label": "Siena, Florence's rival",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "Venice",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Duccio was Sienese, and Florence and Siena were bitter enemies, which makes a Florentine group's choice of him striking.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many great artists worked in Rome.",
+            "truth": "Duccio came from Siena.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Venice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The gold sky looks like the mosaics in Venice.",
+            "truth": "He was a painter from Siena.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "For centuries, who was believed to have painted it?",
+          "choices": [
+            {
+              "label": "Giotto",
+              "next": "b3a"
+            },
+            {
+              "label": "Cimabue",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nobody: it was always known as Duccio's",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A famous name, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Giotto's Madonna hangs in the same room.",
+            "truth": "Vasari gave it to Cimabue.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Vasari, writing in the 1500s, said Cimabue painted it and that it was carried to the church in a joyful procession with trumpets. The mistake lasted until the 19th century, when scholars compared it with Duccio's work.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It wasn't.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The 1285 contract names Duccio.",
+            "truth": "The contract was forgotten, and Vasari's credit to Cimabue stood for centuries.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why is it called the \"Rucellai\" Madonna?",
+          "choices": [
+            {
+              "label": "A Rucellai paid for it",
+              "next": "b4a"
+            },
+            {
+              "label": "Duccio's wife was a Rucellai",
+              "next": "b4b"
+            },
+            {
+              "label": "It hung at the Rucellai chapel",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not the family's order.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings are often named after their patrons.",
+            "truth": "The Laudesi confraternity ordered it; the name comes from the chapel where it hung.",
+            "evidence": "Wikipedia; Vasari, Lives."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A family name sounds like a personal link.",
+            "truth": "Rucellai is the chapel's name, not the painter's family.",
+            "evidence": "Wikipedia; Vasari, Lives."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Vasari saw it beside the Rucellai family's chapel in Santa Maria Novella, and in 1591 it was moved into that chapel; the name stuck. It came to the Uffizi in the 19th century."
+        }
+      }
+    }
+  ]
+}

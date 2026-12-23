@@ -41,6 +41,9 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-calumny-of-apelles": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
   "uffizi-raphael-self-portrait": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio.jpg",
   "uffizi-flora": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Flora_-_Google_Art_Project.jpg",
+  "uffizi-rucellai-madonna": "https://commons.wikimedia.org/wiki/File:Duccio_-_Rucellai_Madonna.jpg",
+  "uffizi-madonna-of-the-magnificat": "https://commons.wikimedia.org/wiki/File:Magnificat_Madonna_-_Botticelli_(uffici)_b.jpg",
+  "uffizi-adoration-of-the-shepherds-van-der-goes": "https://commons.wikimedia.org/wiki/File:Hugo_van_der_Goes_-_Portinari_Triptych_(c._1477).jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
