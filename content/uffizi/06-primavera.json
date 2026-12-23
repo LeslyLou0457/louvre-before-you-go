@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-primavera",
+    "title": "Spring (Primavera)",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1480",
+    "image": "/images/uffizi-primavera.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "207 × 319 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/botticelli-spring"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-primavera-1",
+      "order": 1,
+      "title": "A garden full of gods",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "In Botticelli's Spring the west wind Zephyr seizes the nymph Chloris, flowers spill from her mouth and she becomes Flora; Mercury pokes the clouds with his staff; the meadow holds dozens of real plants, and the panel first hung over a lettuccio in a Medici town house.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/botticelli-spring",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://archive.org/details/alessandrofilipe00horn",
+        "https://en.wikipedia.org/wiki/Primavera_(Botticelli)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Nine figures from ancient myth move through a dark orange grove over a flowery lawn. In the middle stands Venus, with a blindfolded Cupid above her aiming his arrow.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Take your time in my garden. Every figure here has a story, and every flower too."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Far right, a bluish figure grabs a nymph. Who is he?",
+          "choices": [
+            {
+              "label": "Zephyr, the west wind",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Mercury, the messenger god",
+              "next": "b1b"
+            },
+            {
+              "label": "Pluto, carrying off Proserpina",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Zephyr seizes the nymph Chloris; Horne notes his faint bluish colour, the airy body of the wind.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Mercury is here, but at the other end.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the other male god in the picture.",
+            "truth": "The blue figure is Zephyr, the west wind; Mercury stands at the far left.",
+            "evidence": "Uffizi object page; Horne (1908); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A famous kidnap, but not this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pluto snatching Proserpina is the best-known springtime abduction in myth.",
+            "truth": "It is Zephyr, the wind, seizing the nymph Chloris.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the nymph's mouth as Zephyr reaches her. What is coming out of it?",
+          "choices": [
+            {
+              "label": "A cry for help, written in gold letters",
+              "next": "b2a"
+            },
+            {
+              "label": "Her breath, painted as a mist",
+              "next": "b2b"
+            },
+            {
+              "label": "Flowers",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No words.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Older paintings did sometimes write speech in the air.",
+            "truth": "Flowers spill from her mouth.",
+            "evidence": "Horne (1908); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Breath, nearly, but made of flowers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the wind's breath that touches her.",
+            "truth": "As he breathes on her, flowers fall from her mouth.",
+            "evidence": "Horne (1908); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. As Zephyr breathes on her, flowers fall from her mouth: Chloris is turning into Flora, the goddess of spring beside her.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At the far left, Mercury raises his staff. What is he doing with it?",
+          "choices": [
+            {
+              "label": "Picking an orange",
+              "next": "b3a"
+            },
+            {
+              "label": "Touching the clouds",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pointing the way to Venus",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close to the fruit, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The grove is full of oranges right above him.",
+            "truth": "He reaches up to touch the clouds with his staff.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Mercury, known by his helmet and winged sandals, turns his back on the others and touches the clouds with his staff.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He isn't even looking at her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Messengers point the way.",
+            "truth": "He looks up and touches the clouds.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many different plants did Botticelli paint in the meadow and grove?",
+          "choices": [
+            {
+              "label": "Two or three, repeated over and over",
+              "next": "b4a"
+            },
+            {
+              "label": "Exactly 100, one for each day of spring",
+              "next": "b4b"
+            },
+            {
+              "label": "Dozens: counts differ, from 42 species up",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From a distance the lawn looks like a pattern.",
+            "truth": "Botticelli painted many real plants; counts run from at least 42 species to about 190 kinds of flower.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "A tidy number, but invented.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Neat numbers make good stories.",
+            "truth": "Counts differ: the Uffizi says at least 42 identifiable species; Wikipedia's sources count about 190 different flowers.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The Uffizi counts at least 42 identifiable species; scholars cited on Wikipedia count about 190 different flowers. Either way, they are real plants, carefully painted.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did this huge panel hang at first?",
+          "choices": [
+            {
+              "label": "Over a lettuccio in a Medici town house",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Over a church altar",
+              "next": "b5b"
+            },
+            {
+              "label": "In the Uffizi's Tribune",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Around 1499 it hung over a lettuccio, a large bench with a high back, in the Florence house of Lorenzo di Pierfrancesco de' Medici, cousin of Lorenzo the Magnificent."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not in a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most big panels of the time were altarpieces.",
+            "truth": "It was made for a Medici home, hung over a lettuccio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is one of the Uffizi's stars today.",
+            "truth": "It hung in a Medici house first, then at the villa of Castello.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

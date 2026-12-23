@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-baptism-of-christ",
+    "title": "The Baptism of Christ",
+    "artist": "Andrea del Verrocchio and Leonardo da Vinci",
+    "year": "c. 1470–1475",
+    "image": "/images/uffizi-baptism-of-christ.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera and oil on panel",
+    "dimensions": "177 × 151 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ"
+  },
+  "speakers": {
+    "leonardo": {
+      "name": "Leonardo da Vinci",
+      "kind": "artist",
+      "avatar": "leonardo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-baptism-of-christ-1",
+      "order": 1,
+      "title": "The pupil's angel",
+      "start": "n1",
+      "narrator": "leonardo",
+      "takeaway": "The Baptism of Christ came out of Verrocchio's workshop, where the young Leonardo painted the angel on the left holding Christ's clothes; Vasari tells that the master then gave up painting, a story no one can prove, and scholars now give Leonardo the river landscape too.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/verrocchio-leonardo-baptism-of-christ",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/The_Baptism_of_Christ_(Verrocchio_and_Leonardo)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On the bank of the River Jordan, John the Baptist pours water over the head of Jesus. Two angels kneel at the left, and above them God's hands and a dove appear in the sky.",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "I was still a boy in the workshop. My master gave me a corner of his picture, and I put my whole heart into it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Leonardo, still a pupil, painted one figure here. Which one?",
+          "choices": [
+            {
+              "label": "John the Baptist",
+              "next": "b1a"
+            },
+            {
+              "label": "The angel on the left, holding Christ's clothes",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The dove of the Holy Spirit",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "John is the master's, as far as anyone knows.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the tallest, most striking figure.",
+            "truth": "Leonardo's figure is the angel on the far left, holding Christ's clothes.",
+            "evidence": "Vasari, Life of Leonardo; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Vasari says the boy Leonardo painted an angel holding some garments; the Uffizi and Wikipedia name the angel on the left.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No, the dove is one of the weaker parts.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A small, tricky detail seems a fair job for a pupil.",
+            "truth": "Leonardo painted the angel on the left; the dove looks less developed.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "According to Vasari, what did Verrocchio do after seeing his pupil's angel?",
+          "choices": [
+            {
+              "label": "He never painted again",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He fired Leonardo from the workshop",
+              "next": "b2b"
+            },
+            {
+              "label": "He painted over the angel",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is Vasari's story: the angel was so much better that Verrocchio would never touch colour again. Vasari never met Leonardo, so no one can prove it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Vasari tells it the other way round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A jealous master is a classic story.",
+            "truth": "In Vasari's tale it is the master who gives up painting.",
+            "evidence": "Vasari, Life of Leonardo; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The angel is still there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A master could repaint a pupil's work.",
+            "truth": "The angel survives; Vasari says Verrocchio stopped painting.",
+            "evidence": "Vasari, Life of Leonardo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Experts now think Leonardo painted more than the angel. What else?",
+          "choices": [
+            {
+              "label": "The figure of God at the top",
+              "next": "b3a"
+            },
+            {
+              "label": "The frame",
+              "next": "b3b"
+            },
+            {
+              "label": "The river landscape behind the figures",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Only God's hands show, and they look weaker.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The top of the picture is a natural place to look.",
+            "truth": "Studies give Leonardo the river landscape; the hands and dove look less developed.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No, it's about the painting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Workshops made frames too.",
+            "truth": "Studies give Leonardo much of the landscape behind the figures.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Current studies credit Leonardo with much of the landscape in the background, and some give him the figure of Christ too.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Some parts look clumsier, like God's hands and the dove. Why?",
+          "choices": [
+            {
+              "label": "Another painter in the workshop did them",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "They were damaged and repainted in 1900",
+              "next": "b4b"
+            },
+            {
+              "label": "Leonardo did them on purpose, as a joke",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Workshops shared out big panels, and some parts point to another, less skilled hand besides Verrocchio and Leonardo.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No such story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings are often restored.",
+            "truth": "The weaker parts are thought to be by another painter of the workshop.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A genius might seem to play games.",
+            "truth": "Scholars see the hand of another member of the workshop.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did this panel come from?",
+          "choices": [
+            {
+              "label": "The Medici chapel",
+              "next": "b5a"
+            },
+            {
+              "label": "The church of San Salvi in Florence",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Leonardo's birthplace, Vinci",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "So much of the Uffizi was Medici property.",
+            "truth": "It came from the monastery church of San Salvi in Florence.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. It comes from the church of the monastery of San Salvi."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Leonardo's name sticks to it.",
+            "truth": "It was made for San Salvi, a monastery in Florence.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

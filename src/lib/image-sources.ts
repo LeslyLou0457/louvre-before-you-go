@@ -26,6 +26,11 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-doni-tondo": "https://commons.wikimedia.org/wiki/File:Michelangelo_Buonarroti_-_Tondo_Doni_-_Google_Art_Project.jpg",
   "uffizi-madonna-of-the-goldfinch": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
   "uffizi-venus-of-urbino": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Venere_di_Urbino_-_Google_Art_Project.jpg",
+  "uffizi-primavera": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_Primavera_-_Google_Art_Project.jpg",
+  "uffizi-baptism-of-christ": "https://commons.wikimedia.org/wiki/File:Verrocchio,_Leonardo_da_Vinci_-_Battesimo_di_Cristo_-_Google_Art_Project.jpg",
+  "uffizi-adoration-of-the-magi-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+  "uffizi-adoration-of-the-magi-filippino": "https://commons.wikimedia.org/wiki/File:Filippino_Lippi_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+  "uffizi-ognissanti-maesta": "https://commons.wikimedia.org/wiki/File:Giotto,_1267_Around-1337_-_Maestà_-_Google_Art_Project.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
