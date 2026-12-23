@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lorenzo-de-medici",
+    "title": "Lorenzo de' Medici",
+    "artist": "Florentine 16th Century, probably after a model by Andrea del Verrocchio and Orsino Benintendi",
+    "year": "possibly 1513/1520",
+    "image": "/images/nga-lorenzo-de-medici.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Painted terracotta",
+    "dimensions": "1943.4.92",
+    "museumUrl": "https://www.nga.gov/artworks/12189-lorenzo-de-medici"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lorenzo-de-medici-1",
+      "order": 1,
+      "title": "The man who survived",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Lorenzo de' Medici ruled Florence. In 1478 conspirators stabbed him in the cathedral and killed his brother; to give thanks, life-size wax figures of him were set up, and this painted clay bust may copy one, down to his famous strong nose.",
+      "sources": [
+        "https://www.nga.gov/artworks/12189-lorenzo-de-medici",
+        "https://en.wikipedia.org/wiki/Lorenzo_de%27_Medici",
+        "https://en.wikipedia.org/wiki/Pazzi_conspiracy",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a red hat and red scarf looks down at you, unsmiling. His brows are heavy, his hair hangs straight, his nose is strong and crooked. He is made of painted clay.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Meet the man who ran Florence. He does not look pleased to see us."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which event may this bust remember?",
+          "choices": [
+            {
+              "label": "His wedding",
+              "next": "b1a"
+            },
+            {
+              "label": "His election as Pope",
+              "next": "b1b"
+            },
+            {
+              "label": "He survived a murder plot",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A darker day lies behind it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Weddings were often celebrated in art.",
+            "truth": "He survived a murder plot.",
+            "evidence": "National Gallery record; Vasari's Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Lorenzo was never Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici were powerful enough.",
+            "truth": "He survived a murder plot.",
+            "evidence": "National Gallery record; Vasari's Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. In 1478 conspirators attacked Lorenzo and his younger brother Giuliano. Giuliano was killed; Lorenzo lived, and figures were made to give thanks.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where were the brothers attacked?",
+          "choices": [
+            {
+              "label": "In Florence Cathedral, during Mass",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "On a hunting trip",
+              "next": "b2b"
+            },
+            {
+              "label": "At a banquet in their palace",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The attack came in the cathedral of Santa Maria del Fiore. Lorenzo escaped with a wound to his neck.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It happened in the heart of the city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The brothers loved hunting.",
+            "truth": "In Florence Cathedral, during Mass.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not at home: in church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Poison at feasts was a famous danger.",
+            "truth": "In Florence Cathedral, during Mass.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What were the life-size thank-you figures made of?",
+          "choices": [
+            {
+              "label": "Marble",
+              "next": "b3a"
+            },
+            {
+              "label": "Wax, dressed in his clothes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Bronze",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Something softer and quicker.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marble was the noblest material.",
+            "truth": "Wax, dressed in his clothes.",
+            "evidence": "National Gallery record; Vasari's Lives."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Vasari says three life-size wax figures were made, one dressed as Lorenzo was when he showed himself at his window with his throat bandaged.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Bronze took too long to cast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronze was used for great men.",
+            "truth": "Wax, dressed in his clothes.",
+            "evidence": "National Gallery record; Vasari's Lives."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which feature of Lorenzo's face did people remember most?",
+          "choices": [
+            {
+              "label": "His bright blue eyes",
+              "next": "b4a"
+            },
+            {
+              "label": "His long golden hair",
+              "next": "b4b"
+            },
+            {
+              "label": "His strong, flattened nose",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "His eyes and hair were dark.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue eyes stand out in portraits.",
+            "truth": "His strong, flattened nose.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "His hair is dark and straight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Golden curls were a Renaissance ideal.",
+            "truth": "His strong, flattened nose.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Writers described a squashed nose, and the bust shows it, crooked and strong, under heavy brows.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 7, look up at him from below, as a citizen of Florence might have: brooding brows, firm mouth, that nose.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He survived. And he wants you to know it."
+          }
+        }
+      }
+    }
+  ]
+}
