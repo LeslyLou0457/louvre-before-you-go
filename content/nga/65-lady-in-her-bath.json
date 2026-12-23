@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lady-in-her-bath",
+    "title": "A Lady in Her Bath",
+    "artist": "François Clouet",
+    "year": "c. 1571",
+    "image": "/images/nga-lady-in-her-bath.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on oak",
+    "dimensions": "1961.9.13",
+    "museumUrl": "https://www.nga.gov/artworks/46112-lady-her-bath"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lady-in-her-bath-1",
+      "order": 1,
+      "title": "Who is in the bath?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Court painter to three French kings, Clouet signed this picture on the tub itself, as Janet, his family nickname. Behind the bather, children, a nurse and a maid make a busy, happy home. Who she was is still unknown: perhaps a royal mistress like Diane de Poitiers, perhaps an ideal Venus.",
+      "sources": [
+        "https://www.nga.gov/artworks/46112-lady-her-bath",
+        "https://en.wikipedia.org/wiki/A_Lady_in_Her_Bath",
+        "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Clouet"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Red curtains open on a woman in a cloth-lined tub, a carnation in her fingers. Behind her, a nurse feeds a baby and a boy grabs at the fruit.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone in this room is busy, except her."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where, and under what name, did Clouet sign the picture?",
+          "choices": [
+            {
+              "label": "On the curtain, as François Clouet",
+              "next": "b1a"
+            },
+            {
+              "label": "On the fireplace, with his initials",
+              "next": "b1b"
+            },
+            {
+              "label": "On the tub's edge, as \"Janet\"",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The curtains carry no writing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes signed on fabric.",
+            "truth": "On the tub's edge, as \"Janet\".",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Look lower, at the tub.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mantels make good signboards.",
+            "truth": "On the tub's edge, as \"Janet\".",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. As she pulls back the bath sheet she uncovers FR. IANETII OPVS, \"the work of François Janet\". Clouet inherited the nickname Janet from his father.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the woman in the bath?",
+          "choices": [
+            {
+              "label": "No one knows for sure",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Certainly the queen of France",
+              "next": "b2b"
+            },
+            {
+              "label": "Clouet's own wife",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right. Her masklike face makes her hard to name. Some suggest a royal mistress, above all Diane de Poitiers, as an 1874 sale claimed. Others think she is an ideal Venus.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No record names a queen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Clouet painted the royal family.",
+            "truth": "No one knows for sure.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Nothing links her to his family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used relatives as models.",
+            "truth": "No one knows for sure.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the little boy reaching for?",
+          "choices": [
+            {
+              "label": "The baby's toy",
+              "next": "b3a"
+            },
+            {
+              "label": "Grapes on the board across the tub",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The bather's necklace",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He reaches toward the tub, not the baby.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often grab toys.",
+            "truth": "Grapes on the board across the tub.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A cloth-covered board across the tub holds fruit and flowers, and the boy stretches for the grapes.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look at the fruit bowl.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her jewels catch the light.",
+            "truth": "Grapes on the board across the tub.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Clouet was court painter to which French kings?",
+          "choices": [
+            {
+              "label": "Francis I, Henry II and Charles IX",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Louis XIII and Louis XIV",
+              "next": "b4b"
+            },
+            {
+              "label": "Charlemagne and his sons",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The son of a Netherlandish painter, he held the post of painter to the king and drew and painted the French royal family.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They reigned in the next century.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are famous art patrons.",
+            "truth": "Francis I, Henry II and Charles IX.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That was 700 years earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Charlemagne is France's most famous king.",
+            "truth": "Francis I, Henry II and Charles IX.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 41, look past her shoulder: a maid lifts a pitcher while more bath water heats in the fireplace.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hot water, carried by hand."
+          }
+        }
+      }
+    }
+  ]
+}
