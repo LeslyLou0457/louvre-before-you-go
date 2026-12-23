@@ -91,6 +91,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-portrait-of-lorenzo-di-credi": "https://www.nga.gov/artworks/1177-portrait-lorenzo-di-credi",
   "nga-monsignor-francesco-barberini": "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini",
   "nga-lady-elizabeth-delme-and-her-children": "https://www.nga.gov/artworks/102-lady-elizabeth-delme-and-her-children",
+  "nga-episode-from-the-life-of-publius-cornelius-scipio": "https://www.nga.gov/artworks/41589-episode-life-publius-cornelius-scipio",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
