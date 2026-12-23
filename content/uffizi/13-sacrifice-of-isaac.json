@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-sacrifice-of-isaac",
+    "title": "Sacrifice of Isaac",
+    "artist": "Caravaggio",
+    "year": "c. 1603",
+    "image": "/images/uffizi-sacrifice-of-isaac.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "104 × 135 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/sacrifice-of-isaac"
+  },
+  "speakers": {
+    "caravaggio": {
+      "name": "Caravaggio",
+      "kind": "artist",
+      "avatar": "caravaggio"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-sacrifice-of-isaac-1",
+      "order": 1,
+      "title": "A hand on the wrist",
+      "start": "n1",
+      "narrator": "caravaggio",
+      "takeaway": "Caravaggio painted the moment an angel stops Abraham's knife and points to the ram to sacrifice instead of Isaac; Maffeo Barberini, the future Pope Urban VIII, ordered it, and his payments to the painter are what prove Caravaggio's hand.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/sacrifice-of-isaac",
+        "https://en.wikipedia.org/wiki/Sacrifice_of_Isaac_(Caravaggio)",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Old Abraham presses his son Isaac down on a stone and lifts the knife. Isaac screams. At the last moment an angel leans in from the left.",
+          "voice": {
+            "speaker": "caravaggio",
+            "kind": "imagined",
+            "text": "I like the moment just before. One more second and it would be too late."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How does Caravaggio's angel stop Abraham?",
+          "choices": [
+            {
+              "label": "He grabs Abraham's wrist",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He knocks the knife away with a sword",
+              "next": "b1b"
+            },
+            {
+              "label": "He only calls out from the clouds",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In Genesis the angel only calls out from heaven; Caravaggio makes him a solid body standing beside Abraham, gripping the wrist that holds the knife.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No sword.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Angels often carry swords in paintings.",
+            "truth": "The angel holds Abraham's wrist with a tight grip.",
+            "evidence": "Uffizi object page; the painting itself."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That is the Bible's version, not Caravaggio's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In Genesis the angel calls out of heaven.",
+            "truth": "Caravaggio puts the angel right beside Abraham, holding his wrist.",
+            "evidence": "Genesis 22; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "With his other hand the angel points somewhere. At what?",
+          "choices": [
+            {
+              "label": "At the sky, where God is",
+              "next": "b2a"
+            },
+            {
+              "label": "At the village on the hill",
+              "next": "b2b"
+            },
+            {
+              "label": "At a ram, to sacrifice instead",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He points down, not up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Angels in paintings often point to heaven.",
+            "truth": "He points to a ram, to be sacrificed in Isaac's place.",
+            "evidence": "Uffizi object page; Genesis 22."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the village.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The landscape behind is full of detail.",
+            "truth": "He points to the ram beside Isaac.",
+            "evidence": "Uffizi object page; Genesis 22."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The angel points to a ram, and in Genesis Abraham offers the ram in place of his son.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who ordered this painting from Caravaggio?",
+          "choices": [
+            {
+              "label": "A Medici Grand Duke",
+              "next": "b3a"
+            },
+            {
+              "label": "Maffeo Barberini, a future pope",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Abraham's church in Jerusalem",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a Medici.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "So many Uffizi pictures were Medici orders.",
+            "truth": "Maffeo Barberini, who would later become Pope Urban VIII, ordered it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Maffeo Barberini, an important churchman in Rome, ordered it; years later he became Pope Urban VIII.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No such order.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The subject is biblical.",
+            "truth": "The patron was Maffeo Barberini in Rome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How do we know Caravaggio really painted it?",
+          "choices": [
+            {
+              "label": "Barberini's payments to him survive",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "His signature is in Isaac's blood",
+              "next": "b4b"
+            },
+            {
+              "label": "A scan found his fingerprint",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Records show Barberini paid Caravaggio for it in a series of payments, about 1603 to 1604."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A dramatic signature would fit a dramatic picture.",
+            "truth": "Here the proof is in Barberini's payment records.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No fingerprint evidence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Science does help with attributions today.",
+            "truth": "The payments from Barberini are the evidence.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

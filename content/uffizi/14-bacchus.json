@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-bacchus",
+    "title": "Bacchus",
+    "artist": "Caravaggio",
+    "year": "c. 1598",
+    "image": "/images/uffizi-bacchus.jpg",
+    "imageCredit": "Photo: Commonists via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Oil on canvas",
+    "dimensions": "95 × 85 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/caravaggio-bacchus"
+  },
+  "speakers": {
+    "caravaggio": {
+      "name": "Caravaggio",
+      "kind": "artist",
+      "avatar": "caravaggio"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-bacchus-1",
+      "order": 1,
+      "title": "A god who offers you a drink",
+      "start": "n1",
+      "narrator": "caravaggio",
+      "takeaway": "Caravaggio painted his young Bacchus with grapes in his hair, a bowl of fruit and a glass of red wine held out to you, for his first great patron, Cardinal del Monte, who later gave it, together with the Medusa, to the Medici in Florence.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/caravaggio-bacchus",
+        "https://en.wikipedia.org/wiki/Bacchus_(Caravaggio)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with vine leaves and grapes in his hair leans on a cushion, loosely wrapped in a white sheet. On the table in front of him sit a bowl of fruit and a carafe of red wine.",
+          "voice": {
+            "speaker": "caravaggio",
+            "kind": "imagined",
+            "text": "Everything on that table, I painted from the real thing in front of me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Bacchus doing with the glass of wine?",
+          "choices": [
+            {
+              "label": "Drinking it in one gulp",
+              "next": "b1a"
+            },
+            {
+              "label": "Holding it out to you",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Pouring it on the floor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He hasn't drunk it yet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is the god of wine, after all.",
+            "truth": "He holds the glass out towards you, as an invitation.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He holds out a shallow glass of red wine towards the viewer, inviting you to join him.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The glass is full and level.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient people did pour wine as an offering.",
+            "truth": "He offers the glass to the viewer.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Caravaggio working for when he painted this?",
+          "choices": [
+            {
+              "label": "The Pope",
+              "next": "b2a"
+            },
+            {
+              "label": "The Medici in Florence",
+              "next": "b2b"
+            },
+            {
+              "label": "Cardinal del Monte, in Rome",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A churchman, but not the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Caravaggio was working in Rome.",
+            "truth": "His patron was Cardinal Francesco Maria del Monte.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They got it later, as a gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in the Medici's old gallery today.",
+            "truth": "He painted it in Rome for Cardinal del Monte.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Caravaggio painted it early in his Roman career, under the protection of Cardinal Francesco Maria del Monte.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So how did it end up in Florence?",
+          "choices": [
+            {
+              "label": "The cardinal gave it to the Medici",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon's armies brought it",
+              "next": "b3b"
+            },
+            {
+              "label": "Caravaggio sold it there himself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Cardinal del Monte gave it to the Medici, together with Caravaggio's Medusa, and it has stayed in Florence ever since."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No, it was a gift long before.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Armies moved a lot of art around.",
+            "truth": "Cardinal del Monte gave it to the Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not by him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did sell their own work.",
+            "truth": "The cardinal gave it to the Medici, with the Medusa.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

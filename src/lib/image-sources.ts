@@ -31,6 +31,11 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-adoration-of-the-magi-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
   "uffizi-adoration-of-the-magi-filippino": "https://commons.wikimedia.org/wiki/File:Filippino_Lippi_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
   "uffizi-ognissanti-maesta": "https://commons.wikimedia.org/wiki/File:Giotto,_1267_Around-1337_-_Maestà_-_Google_Art_Project.jpg",
+  "uffizi-santa-trinita-maesta": "https://commons.wikimedia.org/wiki/File:Cimabue_-_Maestà_di_Santa_Trinita_-_Google_Art_Project.jpg",
+  "uffizi-adoration-of-the-magi-gentile": "https://commons.wikimedia.org/wiki/File:Gentile_da_Fabriano_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+  "uffizi-sacrifice-of-isaac": "https://commons.wikimedia.org/wiki/File:Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg",
+  "uffizi-bacchus": "https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg",
+  "uffizi-madonna-with-the-long-neck": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_and_Child_with_Angels,_known_as_the_Madonna_with_the_Long_Neck.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",

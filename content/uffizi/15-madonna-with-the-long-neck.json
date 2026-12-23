@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-with-the-long-neck",
+    "title": "Madonna with the Long Neck",
+    "artist": "Parmigianino",
+    "year": "1534–1540",
+    "image": "/images/uffizi-madonna-with-the-long-neck.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "216.5 × 132.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck"
+  },
+  "speakers": {
+    "parmigianino": {
+      "name": "Parmigianino",
+      "kind": "artist",
+      "avatar": "parmigianino"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-with-the-long-neck-1",
+      "order": 1,
+      "title": "Too long, on purpose",
+      "start": "n1",
+      "narrator": "parmigianino",
+      "takeaway": "Parmigianino began this altarpiece in 1534 for the Tagliaferri family's chapel in Parma and was still working on it when he died in 1540; its stretched Virgin and giant sleeping Child are Mannerism on purpose, Saint Jerome stands tiny in the corner, and Grand Prince Ferdinando de' Medici bought it in 1698.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/parmigianino-madonna-long-neck",
+        "https://en.wikipedia.org/wiki/Madonna_with_the_Long_Neck"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A very tall Virgin, with long fingers and a long neck, looks down at a big baby asleep across her lap. A crowd of angels presses in at the left, and far below, a row of columns rises into the sky.",
+          "voice": {
+            "speaker": "parmigianino",
+            "kind": "imagined",
+            "text": "Measure her with your eyes. She would tower over every angel beside her."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The painting isn't finished. Why not?",
+          "choices": [
+            {
+              "label": "The patron refused to pay",
+              "next": "b1a"
+            },
+            {
+              "label": "He thought it looked better unfinished",
+              "next": "b1b"
+            },
+            {
+              "label": "Parmigianino died before finishing it",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No quarrel over money in the sources.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Unpaid bills stopped many paintings.",
+            "truth": "Parmigianino died in 1540 with the altarpiece still unfinished.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He had promised to finish it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists did leave work rough on purpose.",
+            "truth": "He died before he could complete it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He began it in 1534 and died in 1540 with the altarpiece still unfinished in his studio.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the altarpiece made for?",
+          "choices": [
+            {
+              "label": "A family chapel in Parma",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Pope's private chapel",
+              "next": "b2b"
+            },
+            {
+              "label": "The Medici in Florence",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was ordered in 1534 for the Tagliaferri family. The Uffizi names Elena Baiardi Tagliaferri and the church of Santa Maria dei Servi; Wikipedia calls it the funerary chapel of Francesco Tagliaferri.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pope's.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Parmigianino studied in Rome.",
+            "truth": "It was for the Tagliaferri chapel in Parma.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The Medici bought it much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hangs in the Uffizi now.",
+            "truth": "It was made for a chapel in Parma, and the Medici bought it in 1698.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Bottom right, a tiny man unrolls a scroll by the columns. Who is he?",
+          "choices": [
+            {
+              "label": "Parmigianino himself",
+              "next": "b3a"
+            },
+            {
+              "label": "Saint Jerome",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The prophet Isaiah",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a self-portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did hide themselves in corners.",
+            "truth": "It is Saint Jerome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The small figure is Saint Jerome, unrolling his scroll.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A prophet with a scroll is a fair guess, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Prophets often carry scrolls about Mary.",
+            "truth": "The sources name him as Saint Jerome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did it come to Florence?",
+          "choices": [
+            {
+              "label": "As war booty",
+              "next": "b4a"
+            },
+            {
+              "label": "Parma sent it as a wedding gift",
+              "next": "b4b"
+            },
+            {
+              "label": "A Medici prince bought it in 1698",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No war involved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Armies did carry off altarpieces.",
+            "truth": "Grand Prince Ferdinando de' Medici bought it in 1698.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a gift.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings were often diplomatic gifts.",
+            "truth": "Grand Prince Ferdinando de' Medici bought it in 1698.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Grand Prince Ferdinando de' Medici acquired it in 1698."
+        }
+      }
+    }
+  ]
+}
