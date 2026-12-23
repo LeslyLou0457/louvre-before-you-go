@@ -142,6 +142,30 @@
 //                wavy hair, clean-shaven, heavy brows, brown corduroy jacket.
 //   lautrec      Photograph by Paul Sescau, 1894: black bowler hat, round
 //                pince-nez, thick black beard, dark coat, white collar.
+//   canaletto    Engraving by Antonio Visentini after G.B. Piazzetta, 1735:
+//                curled shoulder-length wig, clean-shaven, soft cravat.
+//   netscher     Self-portrait, c. 1668, Rijksmuseum: long dark-brown hair,
+//                thin moustache, white tasselled cravat, brown gown.
+//   boucher      Pastel by Gustav Lundberg, 1741, Louvre: powdered wig with
+//                side rolls, rosy cheeks, blue-grey coat, white lace jabot.
+//   carpeaux     Engraving after a photograph, Illustrated London News,
+//                1875: dark brimless cap, full dark beard, dark coat.
+//   vuillard     Self-Portrait, Aged 21, 1889: short reddish-brown hair and
+//                beard, dark jacket, pale collar.
+//   kirchner     Photographic self-portrait, Berlin studio, 1913-15: dark
+//                hair parted in the middle, long clean-shaven face, high
+//                white collar, dark tie.
+//   redon        Photograph, c. 1880: grey beret worn tilted, greying pointed
+//                beard, white collar, black bow tie.
+//   marc         Photograph, c. 1910: dark fur cap, clean-shaven long face,
+//                high white collar, dark tweed jacket.
+//   klimt        Photograph by Moriz Naehr, c. 1914: bald crown, wild grey
+//                hair at the sides, greying beard, painter's smock in blue.
+//   gentileschi  Engraving by Lucas Vorsterman after Van Dyck, c. 1626-41:
+//                thin white hair, white pointed beard, plain white collar.
+//   jerome       Self Portrait at 35, 1859, New Haven Museum: dark hair
+//                parted and drawn back, drop earrings, black dress, lace
+//                collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

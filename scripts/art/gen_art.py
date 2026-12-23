@@ -677,6 +677,156 @@ g += S("M80,93 C86,90 92,90 96,93", "#1A1716", 3, .9) + S("M104,93 C108,90 114,9
 g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DCA88A")
 GL = S("M80,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0", "#2A2220", 1.8, .9) + S("M106,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0", "#2A2220", 1.8, .9) + S("M94,107 C97,104 103,104 106,107", "#2A2220", 1.8, .9)
 NEW["lautrec"] = (g, eyes(108, c="#2A2220"), mouth(134, "#B06A5A") + GL)
+
+# --- Canaletto (Giovanni Antonio Canal): engraved portrait by Antonio Visentini after G.B. Piazzetta,
+# frontispiece of Prospectus Magni Canalis Venetiarum, 1735 (Commons "Giovanni Antonio Canal.jpg", PD).
+# Shoulder-length curled wig, clean-shaven, round face, soft cravat, buttoned coat.
+g = P(SH, "#5A4A3E") + P("M86,142 L100,158 L114,142 L110,152 L100,162 L90,152Z", "#F2EEE6")
+g += P(blob(70, 118, 12, 26, 2001, .12, 10), "#BDB6AC") + P(blob(130, 118, 12, 26, 2002, .12, 10), "#BDB6AC")
+g += P(NECK, "#E8C2A2") + P(FACE, "#F0CCAE")
+g += P("M66,100 C60,64 78,46 100,46 C122,46 140,64 134,100 C130,84 124,74 116,70 C108,67 92,67 84,70 C76,74 70,84 66,100Z", "#C9C2B8")
+for x, y in [(70, 92), (68, 108), (70, 124), (130, 92), (132, 108), (130, 124)]:
+    g += S(f"M{x-5},{y} q5,-6 10,0", "#9E968C", 2, .8)
+g += S("M80,93 C86,90 92,90 96,93", "#8A7A6A", 2.4, .9) + S("M104,93 C108,90 114,90 120,93", "#8A7A6A", 2.4, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DCA88A")
+g += P(blob(84, 120, 6, 4, 2003, .1, 8), "#E8A898", ".5") + P(blob(116, 120, 6, 4, 2004, .1, 8), "#E8A898", ".5")
+NEW["canaletto"] = (g, eyes(108, c="#3A3028"), mouth(134, "#B8645A"))
+
+# --- Caspar Netscher: Self-portrait, c. 1668, Rijksmuseum SK-A-2666 (Commons "Zelfportret Caspar Netscher
+# - Rijksmuseum SK-A-2666.jpg", PD). Long dark-brown hair falling past the shoulders, thin moustache,
+# white cravat with tasselled ends, brown silk gown.
+g = P(SH, "#5E3A24") + S("M72,170 C80,160 86,154 90,150", "#7A5034", 2.4, .6)
+g += P("M88,140 L100,150 L112,140 L114,156 L100,162 L86,156Z", "#F2EEE6") + S("M96,156 L94,170 M104,156 L106,170", "#E2DCD0", 3, .9)
+g += P(blob(70, 124, 13, 34, 2011, .12, 10), "#3E2A1C") + P(blob(130, 124, 13, 34, 2012, .12, 10), "#3E2A1C")
+g += P(NECK, "#E6BC9C") + P(FACE, "#EEC8A8")
+g += P("M66,104 C58,62 78,42 100,42 C122,42 142,62 134,104 C130,84 122,72 110,68 C104,70 96,70 90,68 C78,72 70,84 66,104Z", "#3E2A1C")
+g += S("M82,58 C92,50 108,50 120,58", "#5A402C", 2.2, .6)
+g += S("M80,93 C86,90 92,90 96,93", "#3E2A1C", 2.6, .9) + S("M104,93 C108,90 114,90 120,93", "#3E2A1C", 2.6, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D8A688")
+g += S("M91,126 C95,124 99,125 100,126 C101,125 105,124 109,126", "#4A3222", 1.6, .8)
+NEW["netscher"] = (g, eyes(108, c="#2E241C"), mouth(134, "#B0645A"))
+
+# --- François Boucher: pastel by Gustav Lundberg, 1741, Louvre (Commons "Boucher par Gustav Lundberg
+# 1741.jpg", PD). Powdered white wig with side rolls and long curls, rosy cheeks and nose, arched brows,
+# blue-grey coat, white lace jabot.
+g = P(SH, "#5E7488") + P("M84,142 C92,150 108,150 116,142 L118,160 C110,170 90,170 82,160Z", "#F4F1EA")
+g += S("M88,152 q6,4 12,0 q6,4 12,0", "#D8D2C6", 2, .8)
+g += P(blob(70, 128, 12, 34, 2021, .14, 10), "#ECE8E2") + P(blob(130, 128, 12, 34, 2022, .14, 10), "#ECE8E2")
+g += P(NECK, "#F0C8B0") + P(FACE, "#F6D2BA")
+g += P("M66,98 C60,62 78,44 100,44 C122,44 140,62 134,98 C130,82 122,72 112,68 C104,66 96,66 88,68 C78,72 70,82 66,98Z", "#F2EFEA")
+for y in (84, 96, 108):
+    g += P(blob(66, y, 7, 5, 2023 + y, .1, 8), "#E2DED6") + P(blob(134, y, 7, 5, 2030 + y, .1, 8), "#E2DED6")
+g += S("M80,91 C86,86 92,86 96,90", "#8C6E5A", 2.4, .9) + S("M104,90 C108,86 114,86 120,91", "#8C6E5A", 2.4, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#E6A090")
+g += P(blob(83, 120, 8, 6, 2024, .1, 8), "#EE9A8C", ".6") + P(blob(117, 120, 8, 6, 2025, .1, 8), "#EE9A8C", ".6")
+NEW["boucher"] = (g, eyes(108, c="#3A3028"), mouth(134, "#C8505A"))
+
+# --- Jean-Baptiste Carpeaux: engraved portrait after a photograph, Illustrated London News, 1875
+# (Commons "Jean-Baptiste Carpeaux.png", PD). Dark brimless cap, dark hair at the temples, full dark
+# beard and moustache, dark coat over a pale shirt.
+g = P(SH, "#2E2A2A") + P("M88,142 L100,150 L112,142 L110,150 L100,156 L90,150Z", "#E8E2D8")
+g += P(NECK, "#E2B898") + P(FACE, "#EAC4A4")
+g += P(blob(70, 100, 5, 10, 2031, .3, 8), "#2A2220") + P(blob(130, 100, 5, 10, 2032, .3, 8), "#2A2220")
+g += P("M72,112 C70,140 84,162 100,166 C116,162 130,140 128,112 C122,124 112,128 100,128 C88,128 78,124 72,112Z", "#2A2220")
+g += P("M82,122 C90,117 96,117 100,120 C104,117 110,117 118,122 C110,126 104,125 100,125 C96,125 90,126 82,122Z", "#2A2220")
+g += P("M64,82 C62,56 80,40 100,40 C120,40 138,56 136,82 C126,76 114,74 100,74 C86,74 74,76 64,82Z", "#1E1C22")
+g += S("M70,78 C86,72 114,72 130,78", "#3A3640", 2.4, .8)
+g += S("M80,93 C86,90 92,90 96,93", "#2A2220", 3, .9) + S("M104,93 C108,90 114,90 120,93", "#2A2220", 3, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D4A080")
+NEW["carpeaux"] = (g, eyes(108, c="#2A2220"), mouth(134, "#A85A50"))
+
+# --- Edouard Vuillard: Self-Portrait, Aged 21, 1889 (Commons "Self-Portrait, Aged 21 A21192.jpg", PD).
+# Short reddish-brown hair, full short reddish-brown beard and moustache, dark jacket, pale collar.
+g = P(SH, "#3A3630") + P("M88,142 L100,150 L112,142 L110,150 L100,156 L90,150Z", "#D8D2C4")
+g += P(NECK, "#E0B496") + P(FACE, "#E8C0A0")
+g += P("M66,98 C60,62 78,44 100,44 C124,44 140,62 134,98 C130,84 124,74 114,70 C106,68 94,68 86,70 C76,74 70,84 66,98Z", "#7A4A2C")
+g += P(blob(69, 102, 4, 9, 2041, .3, 8), "#7A4A2C") + P(blob(131, 102, 4, 9, 2042, .3, 8), "#7A4A2C")
+g += P("M72,112 C72,136 86,152 100,154 C114,152 128,136 128,112 C122,124 112,128 100,128 C88,128 78,124 72,112Z", "#8A5634")
+g += P("M84,122 C90,118 96,118 100,121 C104,118 110,118 116,122 C110,125 104,124 100,124 C96,124 90,125 84,122Z", "#7A4A2C")
+g += S("M80,93 C86,90 92,90 96,93", "#6A4028", 2.6, .9) + S("M104,93 C108,90 114,90 120,93", "#6A4028", 2.6, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D4A080")
+NEW["vuillard"] = (g, eyes(108, c="#2E2620"), mouth(134, "#A85A50"))
+
+# --- Ernst Ludwig Kirchner: photographic self-portrait in his Berlin-Friedenau studio flat, 1913-15
+# (Commons, PD). Dark hair parted in the middle, long clean-shaven face, high stiff white collar,
+# dark tie and jacket.
+g = P(SH, "#24222A") + P("M84,140 L100,148 L116,140 L118,152 L100,156 L82,152Z", "#F4F2EC")
+g += P("M96,150 L104,150 L106,170 L100,174 L94,170Z", "#18161C")
+g += P(NECK, "#E8C4A6") + P(FACE, "#F0CEB0")
+g += P("M66,96 C60,60 78,42 100,42 C122,42 140,60 134,96 C130,80 122,70 106,68 L100,74 L94,68 C78,70 70,80 66,96Z", "#1C1A1C")
+g += S("M100,46 L100,72", "#3A3638", 1.6, .6)
+g += S("M80,94 C86,92 92,92 96,94", "#1C1A1C", 2.4, .9) + S("M104,94 C108,92 114,92 120,94", "#1C1A1C", 2.4, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DCAA8C")
+g += S("M84,112 C86,118 88,124 90,128 M116,112 C114,118 112,124 110,128", "#D8AC90", 1.8, .6)
+NEW["kirchner"] = (g, eyes(108, c="#22202A"), mouth(134, "#B06A62"))
+
+# --- Odilon Redon: photograph, c. 1880 (Commons "Odilon Redon vers 1880.jpg", PD). Grey beret worn
+# tilted, receding hair, greying pointed beard and moustache, white collar, black bow tie, dark jacket.
+g = P(SH, "#2E2C30") + P("M86,140 L100,150 L114,140 L112,148 L100,154 L88,148Z", "#F2EEE6")
+g += P("M90,150 L100,154 L110,150 L108,158 L100,155 L92,158Z", "#141214")
+g += P(NECK, "#E6BE9E") + P(FACE, "#EEC8A8")
+g += P(blob(70, 98, 4, 8, 2051, .3, 8), "#6E625A") + P(blob(130, 98, 4, 8, 2052, .3, 8), "#6E625A")
+g += P("M74,114 C72,138 86,160 100,166 C114,160 128,138 126,114 C120,124 112,128 100,128 C88,128 80,124 74,114Z", "#8A7E74")
+g += P("M84,122 C90,118 96,118 100,121 C104,118 110,118 116,122 C110,125 104,124 100,124 C96,124 90,125 84,122Z", "#7A6E64")
+g += P("M58,74 C58,46 84,32 108,34 C134,36 150,52 142,70 C128,64 112,64 100,66 C84,66 70,70 58,74Z", "#5C5A5E")
+g += P(blob(100, 72, 42, 6, 2053, .08, 10), "#4C4A4E")
+g += S("M80,93 C86,90 92,90 96,93", "#5E544E", 2.6, .9) + S("M104,93 C108,90 114,90 120,93", "#5E544E", 2.6, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D8A688")
+NEW["redon"] = (g, eyes(108, c="#2E2826"), mouth(134, "#A8645A"))
+
+# --- Franz Marc: photograph, c. 1910 (Commons "FranzMarc.jpg", PD). Dark fur cap, clean-shaven long
+# face, high white collar, dark tie, dark tweed jacket and waistcoat.
+g = P(SH, "#3E3A36") + S("M72,172 C80,162 84,156 88,150", "#56504A", 2.2, .6)
+g += P("M86,140 L100,148 L114,140 L114,152 L100,156 L86,152Z", "#F2EEE6") + P("M96,150 L104,150 L105,168 L100,172 L95,168Z", "#22201E")
+g += P(NECK, "#E6BE9E") + P(FACE, "#EEC8A8")
+g += P(blob(70, 100, 4, 8, 2061, .3, 8), "#3A2C22") + P(blob(130, 100, 4, 8, 2062, .3, 8), "#3A2C22")
+g += P(blob(100, 58, 40, 22, 2063, .14, 14), "#2A2420") + P(blob(100, 74, 38, 8, 2064, .1, 12), "#3A322C")
+for x in range(70, 132, 8):
+    g += S(f"M{x},50 q3,-4 6,0", "#4A403A", 1.8, .6)
+g += S("M80,94 C86,91 92,91 96,94", "#3A2C22", 2.6, .9) + S("M104,94 C108,91 114,91 120,94", "#3A2C22", 2.6, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D8A688")
+NEW["marc"] = (g, eyes(108, c="#2E2620"), mouth(134, "#B06A5E"))
+
+# --- Gustav Klimt: photograph by Moriz Nähr, c. 1914 (Commons "Klimt.jpg", PD). Bald crown with wild
+# dark-grey hair standing out at the sides, full greying beard and moustache, loose painter's smock
+# (worn in blue).
+g = P(SH, "#6E86A8") + S("M80,150 C90,160 110,160 120,150", "#566C8C", 2.4, .7)
+g += P(NECK, "#DEB090") + P(FACE, "#E8BC9C")
+g += P(blob(66, 86, 12, 16, 2071, .25, 12), "#4A4440") + P(blob(134, 86, 12, 16, 2072, .25, 12), "#4A4440")
+g += S("M76,66 C84,60 90,62 92,66 M124,66 C116,60 110,62 108,66", "#4A4440", 2.4, .8)
+g += P("M72,112 C70,140 84,160 100,164 C116,160 130,140 128,112 C122,124 112,128 100,128 C88,128 78,124 72,112Z", "#5A524C")
+g += P("M82,122 C90,117 96,117 100,120 C104,117 110,117 118,122 C110,126 104,125 100,125 C96,125 90,126 82,122Z", "#4A4440")
+g += S("M80,91 C86,87 92,87 96,91", "#3E3834", 3, .9) + S("M104,91 C108,87 114,87 120,91", "#3E3834", 3, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D4A080")
+NEW["klimt"] = (g, eyes(108, c="#2E2826"), mouth(134, "#A85A50"))
+
+# --- Orazio Gentileschi: engraving by Lucas Vorsterman after Anthony van Dyck (Iconography), c. 1626-41,
+# NGA 10780 (Commons, PD). Elderly; thin white hair, high forehead, white pointed beard and moustache,
+# broad plain white falling collar, dark cloak.
+g = P(SH, "#2E2A2C") + P("M70,150 C80,138 120,138 130,150 C126,162 112,166 100,166 C88,166 74,162 70,150Z", "#F4F1EA")
+g += P(NECK, "#E2B896") + P(FACE, "#E8C2A2")
+g += P(blob(70, 92, 5, 10, 2081, .3, 8), "#D8D4CE") + P(blob(130, 92, 5, 10, 2082, .3, 8), "#D8D4CE")
+g += S("M78,70 C88,62 112,62 122,70", "#D8D4CE", 2.4, .7)
+g += P("M80,116 C80,136 90,154 100,160 C110,154 120,136 120,116 C114,124 108,127 100,127 C92,127 86,124 80,116Z", "#E8E4DE")
+g += P("M84,122 C90,117 96,117 100,120 C104,117 110,117 116,122 C110,126 104,125 100,125 C96,125 90,126 84,122Z", "#DCD8D2")
+g += S("M80,92 C86,88 92,88 96,92", "#8A8078", 2.6, .9) + S("M104,92 C108,88 114,88 120,92", "#8A8078", 2.6, .9)
+g += S("M84,84 C90,82 94,83 96,85 M104,85 C106,83 110,82 116,84", "#C8A088", 1.4, .6)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D0A080")
+NEW["gentileschi"] = (g, eyes(108, c="#2E2826"), mouth(134, "#A86A5E"))
+
+# --- Elizabeth Gilbert Jerome: Self Portrait at 35, 1859, New Haven Museum 2017.180 (Commons, via
+# en.wikipedia). Dark hair parted in the middle and drawn back over the ears into a bun, drop earrings,
+# black dress, wide lace collar with a dark ribbon at the throat.
+g = P(SH, "#1E1C20") + P("M70,150 C80,140 120,140 130,150 C126,160 112,164 100,164 C88,164 74,160 70,150Z", "#E6DCC4")
+g += S("M76,150 q4,4 8,0 q4,4 8,0 q4,4 8,0 q4,4 8,0 q4,4 8,0 q4,4 8,0", "#C8BCA0", 1.6, .8)
+g += P("M94,140 L106,140 L104,146 L96,146Z", "#1A1A1E")
+g += P(NECK, "#EEC8AC") + P(FACE, "#F4D2B8")
+g += P(blob(100, 50, 18, 12, 2091, .1, 10), "#2A201C")
+g += P("M66,108 C60,70 78,52 100,52 C122,52 140,70 134,108 C130,92 124,80 112,76 C106,76 102,78 100,80 C98,78 94,76 88,76 C76,80 70,92 66,108Z", "#2A201C")
+g += E(70, 120, 1.8, 4, "#C8A040") + E(130, 120, 1.8, 4, "#C8A040")
+g += S("M82,94 C86,92 92,92 96,94", "#3A2C24", 2, .9) + S("M104,94 C108,92 114,92 118,94", "#3A2C24", 2, .9)
+g += nose(116, "#D49A80")
+NEW["jerome"] = (g, eyes(108, c="#2E2620"), mouth(132, "#B85A54"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
