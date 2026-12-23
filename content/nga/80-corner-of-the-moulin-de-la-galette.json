@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-corner-of-the-moulin-de-la-galette",
+    "title": "A Corner of the Moulin de la Galette",
+    "artist": "Henri de Toulouse-Lautrec",
+    "year": "1892",
+    "image": "/images/nga-corner-of-the-moulin-de-la-galette.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on cardboard",
+    "dimensions": "1963.10.67",
+    "museumUrl": "https://www.nga.gov/artworks/46542-corner-moulin-de-la-galette"
+  },
+  "speakers": {
+    "lautrec": {
+      "name": "Henri de Toulouse-Lautrec",
+      "kind": "artist",
+      "avatar": "lautrec"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-corner-of-the-moulin-de-la-galette-1",
+      "order": 1,
+      "title": "A crowded corner",
+      "start": "n1",
+      "narrator": "lautrec",
+      "takeaway": "Toulouse-Lautrec painted a corner of a Montmartre dance hall, outlining every figure like the posters and colour lithographs he made for the cabarets. He admired Degas; in 1906 the picture was sold as \"Interior of a Cabaret\".",
+      "sources": [
+        "https://www.nga.gov/artworks/46542-corner-moulin-de-la-galette",
+        "https://en.wikipedia.org/wiki/Henri_de_Toulouse-Lautrec",
+        "https://en.wikipedia.org/wiki/Moulin_de_la_Galette",
+        "https://archive.org/details/parisenvironswi00karl"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A couple sits at a yellow table in a crowded room. A tall woman in a black coat stands behind them. Two women turn their backs to us. Everyone seems to look somewhere else.",
+          "voice": {
+            "speaker": "lautrec",
+            "kind": "imagined",
+            "text": "A corner of the dance hall. Nobody is dancing in it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the Moulin de la Galette?",
+          "choices": [
+            {
+              "label": "A bakery",
+              "next": "b1a"
+            },
+            {
+              "label": "A theatre for opera",
+              "next": "b1b"
+            },
+            {
+              "label": "A dance hall in Montmartre",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was a place to dance, not to bake.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A galette is a kind of flat cake.",
+            "truth": "A Montmartre dance hall named after a windmill.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not opera: dancing and drinks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris had grand opera houses.",
+            "truth": "A Montmartre dance hall named after a windmill.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was a public dance hall on the Montmartre hill, the district of cafés and nightclubs that Lautrec painted all his life.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How is every figure drawn?",
+          "choices": [
+            {
+              "label": "With a strong grey outline",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "With no lines, only soft blurs",
+              "next": "b2b"
+            },
+            {
+              "label": "In tiny dots of colour",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Each face and coat is outlined in charcoal grey, giving the picture the sharp, linear look of a print.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the edges again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Impressionists blurred their edges.",
+            "truth": "With a strong grey outline.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Those were another painter's dots.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dots were the fashion in 1890s Paris.",
+            "truth": "With a strong grey outline.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What else was Lautrec famous for making?",
+          "choices": [
+            {
+              "label": "Marble statues",
+              "next": "b3a"
+            },
+            {
+              "label": "Posters and colour lithographs",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Stained-glass windows",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He worked on paper, not stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists also sculpted.",
+            "truth": "Posters and colour lithographs.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He mastered colour lithography and made posters for the Moulin Rouge and other cabarets. This painting shares their bold lines.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not glass: prints.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bold outlines recall stained glass.",
+            "truth": "Posters and colour lithographs.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which older painter did Lautrec especially admire?",
+          "choices": [
+            {
+              "label": "Claude Monet",
+              "next": "b4a"
+            },
+            {
+              "label": "Paul Cézanne",
+              "next": "b4b"
+            },
+            {
+              "label": "Edgar Degas",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He looked to another painter of city life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet led the Impressionists.",
+            "truth": "Edgar Degas.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Cézanne painted apples and mountains.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cézanne influenced many younger painters.",
+            "truth": "Edgar Degas.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He admired Degas, with his unusual viewpoints and scenes of everyday Paris life behind the scenes.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "When it was sold in 1906, what was the picture called?",
+          "choices": [
+            {
+              "label": "Interior of a Cabaret",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Dance at the Moulin Rouge",
+              "next": "b5b"
+            },
+            {
+              "label": "Sunday Afternoon",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The 1906 sale listed it as \"Intérieur de cabaret\", Interior of a Cabaret.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Another place, another title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Moulin Rouge is the better-known name.",
+            "truth": "Interior of a Cabaret.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No day in the title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dance halls filled on weekends.",
+            "truth": "Interior of a Cabaret.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 217, find his signature at the top right: the letters H, T and L locked together in one monogram.",
+          "voice": {
+            "speaker": "lautrec",
+            "kind": "imagined",
+            "text": "Three letters, one knot. That is me."
+          }
+        }
+      }
+    }
+  ]
+}
