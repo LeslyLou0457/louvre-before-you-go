@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-monsignor-francesco-barberini",
+    "title": "Monsignor Francesco Barberini",
+    "artist": "Gian Lorenzo Bernini",
+    "year": "c. 1623",
+    "image": "/images/nga-monsignor-francesco-barberini.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Marble",
+    "dimensions": "1961.9.102",
+    "museumUrl": "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini"
+  },
+  "speakers": {
+    "bernini": {
+      "name": "Gian Lorenzo Bernini",
+      "kind": "artist",
+      "avatar": "bernini"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-monsignor-francesco-barberini-1",
+      "order": 1,
+      "title": "A face he never saw",
+      "start": "n1",
+      "narrator": "bernini",
+      "takeaway": "Francesco Barberini had been dead for over twenty years when his nephew, newly elected Pope Urban VIII, asked young Bernini for his bust. Bernini worked from a painting and brought the face to life with shadow and drilled holes in the beard. The Barberini family kept it until about 1948.",
+      "sources": [
+        "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini",
+        "https://en.wikipedia.org/wiki/Bust_of_Francesco_Barberini"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white marble bust of an old man with a full beard, sunken temples and bushy brows. His robe falls open over a crinkled shirt.",
+          "voice": {
+            "speaker": "bernini",
+            "kind": "imagined",
+            "text": "I never met him. Yet here he is."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Francesco had died years before. How did Bernini know his face?",
+          "choices": [
+            {
+              "label": "From his skull, dug up for the job",
+              "next": "b1a"
+            },
+            {
+              "label": "From an existing painted portrait",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "From memories of meeting him as a boy",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No grave was opened.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds dramatic.",
+            "truth": "From an existing painted portrait.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Francesco died in 1600, so Bernini worked from a painting and turned it into a bust of a man he never saw alive.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He never saw him in life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bernini was born in 1598.",
+            "truth": "From an existing painted portrait.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered the bust?",
+          "choices": [
+            {
+              "label": "Francesco's nephew, the new Pope Urban VIII",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The king of Spain",
+              "next": "b2b"
+            },
+            {
+              "label": "Francesco himself, in his will",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Elected in 1623, the new pope was Bernini's friend and wanted a portrait of his beloved uncle.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a family commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings ordered many busts.",
+            "truth": "Francesco's nephew, the new Pope Urban VIII.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "His nephew ordered it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some people planned their own tombs.",
+            "truth": "Francesco's nephew, the new Pope Urban VIII.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Bernini make the beard look deep and dark?",
+          "choices": [
+            {
+              "label": "He painted it black",
+              "next": "b3a"
+            },
+            {
+              "label": "He used a darker stone",
+              "next": "b3b"
+            },
+            {
+              "label": "He drilled small dark holes into it",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The marble stays white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient statues were often painted.",
+            "truth": "He drilled small dark holes into it.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is all one white marble.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some busts mix stones.",
+            "truth": "He drilled small dark holes into it.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The drill pierced dark wells into the beard, so shadow does the work of colour.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was the bust until the late 1940s?",
+          "choices": [
+            {
+              "label": "In Saint Peter's Basilica",
+              "next": "b4a"
+            },
+            {
+              "label": "With the Barberini family in Rome",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In a Paris museum",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was a family piece.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A papal link suggests the Vatican.",
+            "truth": "With the Barberini family in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It stayed in the family's Roman palaces until at least 1948. The Kress Foundation bought it in 1950.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It stayed in Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris collected much Italian art.",
+            "truth": "With the Barberini family in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 29, walk around the bust: shadows gather in the sunken temples and under the bushy eyebrows.",
+          "voice": {
+            "speaker": "bernini",
+            "kind": "imagined",
+            "text": "Light carves the face as much as my chisel."
+          }
+        }
+      }
+    }
+  ]
+}
