@@ -111,6 +111,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-neapolitan-fisherboy": "https://www.nga.gov/artworks/12187-neapolitan-fisherboy-pecheur-napolitain-la-coquille",
   "nga-woman-in-a-striped-dress": "https://www.nga.gov/artworks/61388-woman-striped-dress",
   "nga-veiled-bust": "https://www.nga.gov/artworks/176446-veiled-bust-veiled-nun",
+  "nga-bartolome-sureda-y-miserol": "https://www.nga.gov/artworks/985-bartolome-sureda-y-miserol",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
