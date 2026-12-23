@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-laocoon-bandinelli",
+    "title": "Laocoön",
+    "artist": "Baccio Bandinelli",
+    "year": "1520–1525",
+    "image": "/images/uffizi-laocoon-bandinelli.jpg",
+    "imageCredit": "Wikimedia Commons · CC0",
+    "medium": "Luni marble",
+    "dimensions": "height 213 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/laocoon-bandinelli"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-laocoon-bandinelli-1",
+      "order": 1,
+      "title": "A copy that wanted to win",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bandinelli copied the ancient Laocoön in the Vatican as a papal gift for King Francis I of France, boasted he would surpass the original, gave the figures the right arms the ancient group had lost, and saw his copy kept back for the Medici palace in Florence.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/laocoon-bandinelli",
+        "https://www.gutenberg.org/ebooks/31845",
+        "https://www.gutenberg.org/ebooks/228"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A father and his two sons struggle in the coils of two huge snakes. The father's body twists in agony; the boys at his sides are already caught. It is a marble copy of a famous ancient group.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely. This is not the ancient statue: it is a Florentine sculptor's answer to it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Laocoön, in the old story?",
+          "choices": [
+            {
+              "label": "A king of the Greeks",
+              "next": "b1a"
+            },
+            {
+              "label": "A Trojan priest who warned against the wooden horse",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A sailor attacked by sea monsters on a voyage",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He wasn't Greek.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many statues show Greek heroes.",
+            "truth": "He was a Trojan priest, on the other side.",
+            "evidence": "Uffizi object page; Virgil, Aeneid book 2."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Laocoön told the Trojans not to trust the Greeks' wooden horse, and serpents from the sea killed him and his sons.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The snakes came from the sea, but he was on land.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sea serpents sound like a sailor's danger.",
+            "truth": "He was a priest of Troy, attacked on the shore with his sons.",
+            "evidence": "Uffizi object page; Virgil, Aeneid book 2."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This is a copy. Where is the ancient original?",
+          "choices": [
+            {
+              "label": "In the Vatican, in Rome",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In Athens",
+              "next": "b2b"
+            },
+            {
+              "label": "Lost for ever",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The ancient group stands in the Belvedere of the Vatican, and Bandinelli carved his copy right there.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Athens.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous Greek sculpture feels like it belongs in Greece.",
+            "truth": "The original stands in the Vatican, in Rome.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Bits were missing, but the statue survives.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient masterpieces are known only from copies.",
+            "truth": "The original is still in the Vatican.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was Bandinelli's copy meant for?",
+          "choices": [
+            {
+              "label": "The emperor Charles V",
+              "next": "b3a"
+            },
+            {
+              "label": "The Medici, for their palace",
+              "next": "b3b"
+            },
+            {
+              "label": "King Francis I of France",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Wrong king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bandinelli was later honoured by Charles V.",
+            "truth": "It was promised to King Francis I of France.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is where it ended up, not where it was meant to go.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It did go to the Medici palace.",
+            "truth": "It was meant as a gift for the King of France.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Pope planned it as a gift for the French king, who had no marble statue. But the Medici pope Clement VII liked it so much that he sent it to the Medici palace in Florence instead.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Was Bandinelli content to make an exact copy?",
+          "choices": [
+            {
+              "label": "Yes, he copied it stone for stone",
+              "next": "b4a"
+            },
+            {
+              "label": "No: he said he would surpass the original",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No: he wanted it smaller, to save marble",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not quite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is what a copy usually means.",
+            "truth": "He set out to beat the original.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Asked if he could make one equal to it, he boasted he could even surpass it; the Uffizi says he thought the ancient group could be improved.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Marble was costly.",
+            "truth": "His ambition was to outdo the ancient sculptors.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did he add that the ancient statue lacked?",
+          "choices": [
+            {
+              "label": "The missing right arm",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A third son",
+              "next": "b5b"
+            },
+            {
+              "label": "Paint and gilding",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The ancient group had lost its right arm. Bandinelli modelled a new one in wax and carved the full arm on his copy."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No, still two sons.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some stories give the priest more children.",
+            "truth": "He added the missing right arm.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient statues were once painted.",
+            "truth": "He supplied the right arm that was lost from the original.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}

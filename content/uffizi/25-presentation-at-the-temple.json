@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-presentation-at-the-temple",
+    "title": "Presentation at the Temple",
+    "artist": "Ambrogio Lorenzetti",
+    "year": "1342",
+    "image": "/images/uffizi-presentation-at-the-temple.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood, gold background",
+    "dimensions": "257 × 168 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/presentation-at-the-temple"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-presentation-at-the-temple-1",
+      "order": 1,
+      "title": "Two old people who knew",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Ambrogio Lorenzetti of Siena painted Luke's story of Jesus brought to the Temple: old Simeon holds the Child and knows him as the Messiah, the prophetess Anna holds a scroll with Luke's words, and the priest offers the sacrifice the Law asked of the parents.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/presentation-at-the-temple",
+        "https://www.gutenberg.org/ebooks/10",
+        "https://www.gutenberg.org/ebooks/25326"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Inside a temple drawn like a great church, a white-bearded old man holds a baby. Mary stands at the left with Joseph and another woman; behind the altar waits a priest, and at the right an old woman unrolls a scroll.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone here is waiting for something. Two of them already know what it is."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The old man holding the baby is Simeon. Why is he so moved?",
+          "choices": [
+            {
+              "label": "He is the baby's grandfather",
+              "next": "b1a"
+            },
+            {
+              "label": "He knows this child is the promised Messiah",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He is the priest who will bless him",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No family tie.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He holds the baby like a proud grandparent.",
+            "truth": "He is a devout old man who knows the Child as the promised Christ.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In Luke's Gospel, Simeon had been told he would not die before seeing the Christ; holding Jesus, he thanks God.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The priest is the man behind the altar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Simeon stands right at the altar with the Child.",
+            "truth": "Simeon is a devout old man of Jerusalem, not the officiating priest.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the old woman at the right with the long scroll?",
+          "choices": [
+            {
+              "label": "Saint Elizabeth, Mary's cousin",
+              "next": "b2a"
+            },
+            {
+              "label": "Saint Anne, Mary's mother",
+              "next": "b2b"
+            },
+            {
+              "label": "Anna the prophetess",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Elizabeth is the older woman in many scenes with Mary.",
+            "truth": "She is Anna, a prophetess who lived in the Temple.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Similar name, different woman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Anna and Anne sound alike.",
+            "truth": "This is Anna the prophetess from Luke's story.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Luke tells of Anna, a very old widow who never left the Temple; she too recognises the Child.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why have Mary and Joseph come to the Temple?",
+          "choices": [
+            {
+              "label": "To make the offering the Law asked after a birth",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "To have the baby named",
+              "next": "b3b"
+            },
+            {
+              "label": "To hide from King Herod",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Luke says that after Mary's days of purification they brought Jesus to present him to the Lord and offered a sacrifice, as the Law of Moses required; the priest at the altar is making it.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Close: that came first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Luke tells of the naming just before.",
+            "truth": "Jesus was named on the eighth day; this visit is for the presentation and the offering.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That is a different story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The family does flee Herod, in Matthew's Gospel.",
+            "truth": "They came to present Jesus and make the offering.",
+            "evidence": "Luke 2; Uffizi object page."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which city was Ambrogio Lorenzetti from?",
+          "choices": [
+            {
+              "label": "Florence",
+              "next": "b4a"
+            },
+            {
+              "label": "Siena",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Pisa",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Florence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting is in a Florentine museum.",
+            "truth": "He was a painter of Siena.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He was a painter of Siena, documented there from 1319 to 1348."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pisa is another old Tuscan city full of painting.",
+            "truth": "Lorenzetti was Sienese.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}

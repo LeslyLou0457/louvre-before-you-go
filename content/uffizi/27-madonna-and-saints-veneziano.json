@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-and-saints-veneziano",
+    "title": "Madonna and Child Enthroned with Saints Francis, John the Baptist, Zenobius and Lucy",
+    "artist": "Domenico Veneziano",
+    "year": "c. 1445",
+    "image": "/images/uffizi-madonna-and-saints-veneziano.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "209 × 213 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/veneziano-madonna-and-child-enthroned"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-and-saints-veneziano-1",
+      "order": 1,
+      "title": "A Venetian in Florence",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Domenico, called \"the Venetian\", painted this altarpiece for the high altar of Santa Lucia de' Magnoli in Florence; the Uffizi names the bishop Saint Zenobius, while Vasari's list of the saints has Saint Nicholas instead.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/veneziano-madonna-and-child-enthroned",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Under a bright pink-and-green arcade, with orange trees peeping over the top, Mary sits with the Child. Two saints stand at the left and two at the right, as if they were all quietly talking.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No gold sky here. Just daylight, marble and a few oranges."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this altarpiece first stand?",
+          "choices": [
+            {
+              "label": "On the high altar of Santa Lucia's church in Florence",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In a palace in Venice",
+              "next": "b1b"
+            },
+            {
+              "label": "In Florence Cathedral",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was painted for the high altar of Santa Lucia de' Magnoli, which Vasari calls Santa Lucia de' Bardi.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Venice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painter is called \"the Venetian\".",
+            "truth": "It was made for a church in Florence.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A Florentine church, but not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Zenobius and John the Baptist are Florence's patron saints.",
+            "truth": "It stood on the high altar of Santa Lucia de' Magnoli.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The bishop at the right: who is he?",
+          "choices": [
+            {
+              "label": "Saint Augustine",
+              "next": "b2a"
+            },
+            {
+              "label": "The pope",
+              "next": "b2b"
+            },
+            {
+              "label": "The sources disagree: Zenobius or Nicholas",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Neither source names him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Augustine is the most famous bishop saint.",
+            "truth": "The Uffizi says Zenobius; Vasari's list has Nicholas.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tall mitre, rich robes.",
+            "truth": "He is a bishop saint, named differently by the Uffizi and by Vasari.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Uffizi names him Zenobius, a bishop and patron saint of Florence; Vasari, listing the saints, has Saint Nicholas instead.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why was Domenico called \"Veneziano\"?",
+          "choices": [
+            {
+              "label": "He painted only views of Venice",
+              "next": "b3a"
+            },
+            {
+              "label": "He was known as a man from Venice",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He trained in a Venetian workshop in Florence",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Later Venetian painters were famous for city views.",
+            "truth": "The name says where he came from: Venice.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. \"Veneziano\" means \"the Venetian\": the records call him a native of Venice, and Vasari calls him Domenico da Venezia, a foreigner welcomed in Florence."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not quite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters were often named after their teachers.",
+            "truth": "The name comes from Venice, his home town in the records.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}
