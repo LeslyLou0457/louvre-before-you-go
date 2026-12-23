@@ -103,6 +103,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-corner-of-the-moulin-de-la-galette": "https://www.nga.gov/artworks/46542-corner-moulin-de-la-galette",
   "nga-madonna-and-child-giotto": "https://www.nga.gov/artworks/397-madonna-and-child",
   "nga-still-life-with-peacock-pie": "https://www.nga.gov/artworks/132271-still-life-peacock-pie",
+  "nga-woman-feeding-a-parrot-with-a-page": "https://www.nga.gov/artworks/163917-woman-feeding-parrot-page",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

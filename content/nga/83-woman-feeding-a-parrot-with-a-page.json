@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-feeding-a-parrot-with-a-page",
+    "title": "A Woman Feeding a Parrot, with a Page",
+    "artist": "Caspar Netscher",
+    "year": "1666",
+    "image": "/images/nga-woman-feeding-a-parrot-with-a-page.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "2016.118.1",
+    "museumUrl": "https://www.nga.gov/artworks/163917-woman-feeding-parrot-page"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-feeding-a-parrot-with-a-page-1",
+      "order": 1,
+      "title": "A parrot, a page and a long journey",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Netscher, Ter Borch's best pupil, married in France on his way to Italy and settled in The Hague, where he painted this polished scene of a lady, a parrot and a page. Seized by the Nazis in 1942, it was returned to the owners' heirs before coming to Washington.",
+      "sources": [
+        "https://www.nga.gov/artworks/163917-woman-feeding-parrot-page",
+        "https://en.wikipedia.org/wiki/Caspar_Netscher",
+        "https://en.wikipedia.org/wiki/Gerard_ter_Borch"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a golden dress leans in a stone window. A parrot perches on her finger and lifts a claw. Behind her, in the dark, a boy watches.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Three characters: a lady, a bird, and the one nobody looks at."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who taught Netscher to paint like this?",
+          "choices": [
+            {
+              "label": "Gerard ter Borch",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b1b"
+            },
+            {
+              "label": "Johannes Vermeer",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He trained with Ter Borch in Deventer in the 1650s and was his most gifted pupil.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Another teacher, another city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous Dutch name.",
+            "truth": "Gerard ter Borch.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Vermeer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They painted similar scenes.",
+            "truth": "Gerard ter Borch.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Netscher set out for Italy. What happened on the way?",
+          "choices": [
+            {
+              "label": "He was shipwrecked",
+              "next": "b2a"
+            },
+            {
+              "label": "He joined an army",
+              "next": "b2b"
+            },
+            {
+              "label": "He married in France and stopped there",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "His trip ended more happily.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sea voyages were dangerous.",
+            "truth": "He married in France and stopped there.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Love, not war, stopped him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many young men did enlist.",
+            "truth": "He married in France and stopped there.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In Bordeaux he met and married a local woman, and never reached Rome.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Netscher settle around 1662?",
+          "choices": [
+            {
+              "label": "Amsterdam",
+              "next": "b3a"
+            },
+            {
+              "label": "The Hague",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Paris",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He chose a courtly city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Amsterdam was the richest city.",
+            "truth": "The Hague.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He settled in The Hague, a city of courtiers, and turned more and more to portraits.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He went back north.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had married in France.",
+            "truth": "The Hague.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the page boy hold?",
+          "choices": [
+            {
+              "label": "A silver tray",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A birdcage",
+              "next": "b4b"
+            },
+            {
+              "label": "A letter",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Half hidden in the shadows, he looks up at her holding a silver tray.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The cage stands on its own at the left.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is a cage in the picture.",
+            "truth": "A silver tray.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No letter here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Letters appear in many Dutch scenes.",
+            "truth": "A silver tray.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What happened to this painting in 1942?",
+          "choices": [
+            {
+              "label": "It was sold to a museum in Paris",
+              "next": "b5a"
+            },
+            {
+              "label": "It was damaged by a bomb",
+              "next": "b5b"
+            },
+            {
+              "label": "The Nazis seized it from a Belgian family",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It was taken, not sold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris bought many Dutch pictures.",
+            "truth": "The Nazis seized it from a Belgian family.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It is in excellent condition.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artworks were bombed.",
+            "truth": "The Nazis seized it from a Belgian family.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It was confiscated in 1942. Decades later it was returned to the family's heirs, sold in 2014, and bought for the National Gallery.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 50, look at the patterned carpet spilling over the stone ledge.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Even the carpet wants to come out of the picture."
+          }
+        }
+      }
+    }
+  ]
+}
