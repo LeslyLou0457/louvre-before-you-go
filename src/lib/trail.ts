@@ -12,6 +12,26 @@ export const TRAIL_LEVEL_IDS = [
   "raft-of-the-medusa-1",
 ] as const;
 
+/**
+ * Each museum's five, in walking order (PRODUCT.md "05 · Five museums").
+ * Lesson ids carry the museum's prefix, so one id is on one trail at most.
+ */
+export const TRAILS: Record<string, readonly string[]> = {
+  louvre: TRAIL_LEVEL_IDS,
+  // DRAFT for Steven: five of nga.gov's own "Must-sees", Main Floor, in gallery order (6, 17, 39, 60B, 86).
+  nga: [
+    "nga-ginevra-de-benci-1",
+    "nga-feast-of-the-gods-1",
+    "nga-annunciation-van-eyck-1",
+    "nga-watson-and-the-shark-1",
+    "nga-woman-with-a-sunflower-1",
+  ],
+};
+
+export function trailIds(museum = "louvre"): readonly string[] {
+  return TRAILS[museum] ?? [];
+}
+
 export function isTrailLevel(lessonId: string): boolean {
-  return (TRAIL_LEVEL_IDS as readonly string[]).includes(lessonId);
+  return Object.values(TRAILS).some((ids) => ids.includes(lessonId));
 }
