@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-david-with-the-head-of-goliath",
+    "title": "David with the Head of Goliath",
+    "artist": "Andrea del Castagno",
+    "year": "c. 1450/1455",
+    "image": "/images/nga-david-with-the-head-of-goliath.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Tempera on leather on wood",
+    "dimensions": "1942.9.8",
+    "museumUrl": "https://www.nga.gov/artworks/1145-david-head-goliath"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-david-with-the-head-of-goliath-1",
+      "order": 1,
+      "title": "A hero on a shield",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Castagno painted David on a parade shield for ceremonies, a hero for Florence, the small republic facing bigger enemies. The stone is still in Goliath's forehead. Vasari later called Castagno a murderer, but his supposed victim outlived him by four years.",
+      "sources": [
+        "https://www.nga.gov/artworks/1145-david-head-goliath",
+        "https://en.wikipedia.org/wiki/David_with_the_Head_of_Goliath_(Castagno)",
+        "https://en.wikipedia.org/wiki/Andrea_del_Castagno",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy in a red tunic swings a sling, hair and clothes blowing. At his feet lies a giant's head. The picture is oddly shaped: wide at the top, narrow at the bottom.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This painting was made to be carried, not hung."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was this painted shield made for?",
+          "choices": [
+            {
+              "label": "Parades and ceremonies, not battle",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Fighting in battle",
+              "next": "b1b"
+            },
+            {
+              "label": "Covering a church window",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It is a parade shield of leather on wood, carried in ceremonies. A single biblical hero on such a shield is rare.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Too precious to fight with.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shields were weapons of war.",
+            "truth": "Parades and ceremonies, not battle.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It is a shield, not a shutter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The shape is unusual.",
+            "truth": "Parades and ceremonies, not battle.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was David such a favourite hero in Florence?",
+          "choices": [
+            {
+              "label": "He founded the city",
+              "next": "b2a"
+            },
+            {
+              "label": "He was its patron saint",
+              "next": "b2b"
+            },
+            {
+              "label": "Florence was small and faced bigger enemies",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Florence did not claim him as founder.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cities love founding heroes.",
+            "truth": "Florence was small and faced bigger enemies.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Florence's patron is another figure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patron saints fill Florentine art.",
+            "truth": "Florence was small and faced bigger enemies.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Like the shepherd boy against the giant, the Florentine republic often had to stand up to larger, more powerful neighbours.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is stuck in Goliath's forehead?",
+          "choices": [
+            {
+              "label": "An arrow",
+              "next": "b3a"
+            },
+            {
+              "label": "The stone from David's sling",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A crown",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "David used a sling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Arrows kill giants in many tales.",
+            "truth": "The stone from David's sling.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The palm-sized stone is still lodged in the forehead, while David swings the sling that threw it.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No crown: a stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goliath was a champion.",
+            "truth": "The stone from David's sling.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Vasari said Castagno murdered a fellow painter. Why can't it be true?",
+          "choices": [
+            {
+              "label": "The victim outlived him by four years",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "They never met",
+              "next": "b4b"
+            },
+            {
+              "label": "Castagno was in prison then",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Right. Vasari told how Castagno ambushed Domenico Veneziano in the street. But Domenico died in 1461, four years after Castagno.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They worked in Florence together.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many rumours join strangers.",
+            "truth": "The victim outlived him by four years.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No prison record is the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Murder stories often mention prison.",
+            "truth": "The victim outlived him by four years.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did an English collector pay for the shield in 1852?",
+          "choices": [
+            {
+              "label": "A fortune in gold",
+              "next": "b5a"
+            },
+            {
+              "label": "Nothing: it was a gift",
+              "next": "b5b"
+            },
+            {
+              "label": "About 6 pounds",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It went cheaply.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a Renaissance treasure.",
+            "truth": "About 6 pounds.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many paintings were gifts.",
+            "truth": "About 6 pounds.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. William Drury-Lowe bought it, probably in Italy, for 6 pounds 13 shillings. It reached Washington in 1942.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 4, see how the panel narrows toward the bottom, like a shield: David fills the wide top, the giant's head the narrow foot.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small hero up top, giant at the bottom."
+          }
+        }
+      }
+    }
+  ]
+}
