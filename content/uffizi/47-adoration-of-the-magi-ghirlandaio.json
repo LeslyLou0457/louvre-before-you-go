@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-ghirlandaio",
+    "title": "Adoration of the Magi",
+    "artist": "Domenico Ghirlandaio",
+    "year": "1487",
+    "image": "/images/uffizi-adoration-of-the-magi-ghirlandaio.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on panel",
+    "dimensions": "171.5 cm (diameter)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-ghirlandaio"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-ghirlandaio-1",
+      "order": 1,
+      "title": "Kings among the ruins",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Ghirlandaio painted the kings from the East kneeling before the Child among Roman ruins, in a great round picture for the Tornabuoni family's house; he had studied ancient carvings in Rome, where he painted in the Pope's chapel.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/adoration-of-the-magi-ghirlandaio",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge round picture: the kings kneel before Mary and the Child, their crowns set down at his feet. Behind them stands a ruined ancient building, and a marble block in front carries the year, 1487.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the people. Ghirlandaio fitted a whole crowd into one circle."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A servant lifts a crown from the youngest king. What does his dark skin stress?",
+          "choices": [
+            {
+              "label": "That he is a king too",
+              "next": "b1a"
+            },
+            {
+              "label": "That the scene happens at night",
+              "next": "b1b"
+            },
+            {
+              "label": "That the kings came from far in the East",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He is a servant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He stands among the kings.",
+            "truth": "He stresses that the kings came from the East.",
+            "evidence": "Uffizi object page; Bible, Matthew 2."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the time of day.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nativity scenes are often set at night.",
+            "truth": "He stresses the kings' journey from the East.",
+            "evidence": "Uffizi object page; Bible, Matthew 2."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Gospel says the wise men came \"from the east\", and the servant shows how far their company had travelled.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In whose house did this round picture hang?",
+          "choices": [
+            {
+              "label": "The Tornabuoni family's",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Medici palace",
+              "next": "b2b"
+            },
+            {
+              "label": "A monastery",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Vasari saw it in the house of Giovanni Tornabuoni; the Uffizi links it to the Palazzo Tornabuoni, in the room of Lorenzo Tornabuoni.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici owned many Adorations.",
+            "truth": "It was in the Tornabuoni house.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a church or monastery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Religious pictures often hung in monasteries.",
+            "truth": "It hung in a family palace.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where had Ghirlandaio studied the Roman carvings on the ruins?",
+          "choices": [
+            {
+              "label": "In Athens",
+              "next": "b3a"
+            },
+            {
+              "label": "In Rome, where he painted in the Pope's chapel",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Only in books, never in person",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Greece.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many ancient ruins are Greek.",
+            "truth": "He saw Roman art in Rome.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He had worked in Rome on the Sistine Chapel for Pope Sixtus IV, and admired the ancient Roman carvings there."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He went himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Few painters travelled far.",
+            "truth": "He worked in Rome and saw the ruins.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}
