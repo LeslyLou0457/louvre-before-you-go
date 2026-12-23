@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, twenty-eight for the NGA)
+#    (three in October, eight more in heads v2, December 2026, thirty-one for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -631,6 +631,52 @@ g += S("M82,103 C86,101 92,101 96,103", "#C8A08A", 2, .8) + S("M104,103 C108,101
 g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DDAA8C")
 g += E(82, 116, 6, 4, "#EA9A8C") + E(118, 116, 6, 4, "#EA9A8C")
 NEW["reynolds"] = (g, eyes(108, c="#4A3A2C"), mouth(134, "#B8645A"))
+
+# ---- NGA heads, batch 16 (December 2026; sheet in museums/nga/design/heads16/) ----
+# --- Pierre-Auguste Renoir: photograph, c. 1875 (Commons "Pierre Auguste Renoir, uncropped image.jpg",
+# Musée d'Orsay, public domain). Lean face, brown hair swept back from a high forehead, pointed brown
+# beard and moustache, white stand collar, black bow tie, dark jacket.
+g = P(SH, "#2C2A2C") + P("M84,140 L100,150 L116,140 L114,148 L100,156 L86,148Z", "#F2EEE6")
+g += P("M90,148 L100,152 L110,148 L108,156 L100,153 L92,156Z", "#141214")
+g += P(NECK, "#E6BC9C") + P(FACE, "#EEC8A8")
+g += P("M66,98 C60,66 76,46 100,45 C124,45 140,64 134,98 C131,86 126,78 118,73 C110,69 92,69 84,73 C76,78 70,86 66,98Z", "#6E4E34")
+g += S("M78,62 C88,54 112,52 126,60", "#5A3E28", 2.2, .6) + P(blob(69, 102, 4, 9, 1601, .3, 8), "#6E4E34") + P(blob(131, 102, 4, 9, 1602, .3, 8), "#6E4E34")
+g += P("M76,118 C78,140 90,156 100,160 C110,156 122,140 124,118 C118,126 110,128 100,128 C90,128 82,126 76,118Z", "#7A5638")
+g += P("M84,122 C90,118 96,118 100,121 C104,118 110,118 116,122 C110,125 104,124 100,124 C96,124 90,125 84,122Z", "#6A4A30")
+g += S("M80,92 C86,89 92,89 96,92", "#5E4430", 2.5, .9) + S("M104,92 C108,89 114,89 120,92", "#5E4430", 2.5, .9)
+g += S("M82,103 C86,101 92,101 96,103", "#C49A80", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#C49A80", 2, .8)
+g += P("M99,96 C98,104 96,110 94,116 C97,119 103,120 106,117 C105,111 103,104 101,96Z", "#D8A688")
+NEW["renoir"] = (g, eyes(108, c="#3E3428"), mouth(134, "#A8645A"))
+
+# --- Amedeo Modigliani: photograph by Paul Guillaume in the studio, 1915 (Commons "Amedeo Modigliani in
+# his studio.jpg", public domain). Square jaw, clean-shaven, thick dark wavy hair, heavy brows, white
+# shirt open at the neck, brown corduroy jacket.
+g = P(SH, "#6A5038") + S("M70,170 C76,160 78,152 82,146", "#54402C", 2.2, .6) + S("M130,170 C124,160 122,152 118,146", "#54402C", 2.2, .6)
+g += P("M84,140 L100,156 L116,140 L112,150 L100,162 L88,150Z", "#F2EEE6")
+g += P(NECK, "#DDB08C") + P(FACE, "#E6BC98") + P(blob(100, 124, 30, 18, 1611, .1, 12), "#E6BC98")
+g += P("M64,100 C56,62 76,40 100,40 C126,40 146,62 136,100 C132,86 126,78 116,73 C110,79 92,79 86,73 C76,78 68,88 64,100Z", "#1C1816")
+g += S("M76,56 C86,48 96,50 104,46 C112,50 120,48 128,56", "#3A322C", 2.2, .6) + P(blob(68, 102, 5, 9, 1614, .3, 8), "#1C1816") + P(blob(132, 102, 5, 9, 1615, .3, 8), "#1C1816")
+g += S("M79,93 C85,90 92,90 97,92", "#1C1816", 3, .9) + S("M103,92 C108,90 115,90 121,93", "#1C1816", 3, .9)
+g += S("M82,103 C86,101 92,101 96,103", "#B88A6C", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#B88A6C", 2, .8)
+g += P("M99,96 C97,106 95,112 93,118 C96,122 104,123 107,119 C105,112 103,104 101,96Z", "#CC9A78")
+g += S("M80,136 C88,146 112,146 120,136", "#C9A080", 2, .5)
+NEW["modigliani"] = (g, eyes(108, c="#2A221C"), mouth(134, "#A85E52"))
+
+# --- Henri de Toulouse-Lautrec: photograph by Paul Sescau, 1894 (Commons "Photolautrec.jpg", public
+# domain). Black bowler hat, small round pince-nez, thick black beard and moustache, dark coat, white
+# collar and dark tie.
+g = P(SH, "#232026") + P("M86,140 L100,150 L114,140 L112,148 L100,154 L88,148Z", "#F2EEE6")
+g += P("M96,150 L104,150 L106,168 L100,172 L94,168Z", "#4A3E44")
+g += P(NECK, "#E8C2A2") + P(FACE, "#F0CCAE")
+g += P(blob(69, 98, 4, 8, 1621, .3, 8), "#1A1716") + P(blob(131, 98, 4, 8, 1622, .3, 8), "#1A1716")
+g += P("M72,114 C70,138 84,160 100,164 C116,160 130,138 128,114 C122,124 112,128 100,128 C88,128 78,124 72,114Z", "#1A1716")
+g += P("M82,122 C90,117 96,117 100,120 C104,117 110,117 118,122 C110,126 104,125 100,125 C96,125 90,126 82,122Z", "#1A1716")
+g += P("M56,74 C62,72 70,71 74,70 C74,48 86,34 100,34 C114,34 126,48 126,70 C130,71 138,72 144,74 C142,80 130,82 100,82 C70,82 58,80 56,74Z", "#141214")
+g += S("M74,68 C90,64 110,64 126,68", "#3A3438", 3, .8)
+g += S("M80,93 C86,90 92,90 96,93", "#1A1716", 3, .9) + S("M104,93 C108,90 114,90 120,93", "#1A1716", 3, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DCA88A")
+GL = S("M80,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0", "#2A2220", 1.8, .9) + S("M106,108 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0", "#2A2220", 1.8, .9) + S("M94,107 C97,104 103,104 106,107", "#2A2220", 1.8, .9)
+NEW["lautrec"] = (g, eyes(108, c="#2A2220"), mouth(134, "#B06A5A") + GL)
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
