@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-still-life-with-peacock-pie",
+    "title": "Still Life with Peacock Pie",
+    "artist": "Pieter Claesz",
+    "year": "1627",
+    "image": "/images/nga-still-life-with-peacock-pie.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "2013.141.1",
+    "museumUrl": "https://www.nga.gov/artworks/132271-still-life-peacock-pie"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-still-life-with-peacock-pie-1",
+      "order": 1,
+      "title": "A pie in costume",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Claesz of Haarlem painted a banquet crowned by a peacock pie wearing the bird's own head and feathers, among luxuries like Chinese blue-and-white porcelain. A half-peeled lemon and a crumpled napkin show the meal has begun.",
+      "sources": [
+        "https://www.nga.gov/artworks/132271-still-life-peacock-pie",
+        "https://en.wikipedia.org/wiki/Pieter_Claesz",
+        "https://en.wikipedia.org/wiki/Kraak_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A long table is laid with white cloth, pewter plates, fruit and a roast bird. At the back rises a golden pie, and out of it a peacock looks at you.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "That is not a live bird. Look again at the pie."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How is the pie dressed up?",
+          "choices": [
+            {
+              "label": "With sugar flowers",
+              "next": "b1a"
+            },
+            {
+              "label": "With a silver crown",
+              "next": "b1b"
+            },
+            {
+              "label": "With the peacock's own head and feathers",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look higher: real feathers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fancy pies often had sugar work.",
+            "truth": "With the peacock's own head and feathers.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No crown: a bird.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Feasts loved crowns.",
+            "truth": "With the peacock's own head and feathers.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The peacock's head, wings and tail stick out of the crust, and it holds a pink rose in its beak.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In which Dutch city did Claesz work?",
+          "choices": [
+            {
+              "label": "Haarlem",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Delft",
+              "next": "b2b"
+            },
+            {
+              "label": "Utrecht",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He moved to Haarlem in 1620 and became one of its most important still-life painters.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Another city near by.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Delft is famous for Vermeer.",
+            "truth": "Haarlem.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Utrecht.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Utrecht had many painters.",
+            "truth": "Haarlem.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the blue-and-white bowls come from?",
+          "choices": [
+            {
+              "label": "From Delft, made locally",
+              "next": "b3a"
+            },
+            {
+              "label": "From China, a costly import",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From Italy",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They came much farther.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds close to home.",
+            "truth": "From China, a costly import.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. They are Chinese export porcelain, called Kraak ware, among the first Chinese wares to reach Europe in great numbers.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They came from the East.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Italy made fine pottery.",
+            "truth": "From China, a costly import.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What shows that someone has already started eating?",
+          "choices": [
+            {
+              "label": "A spilled glass of wine",
+              "next": "b4a"
+            },
+            {
+              "label": "A dog under the table",
+              "next": "b4b"
+            },
+            {
+              "label": "A half-peeled lemon and a crumpled napkin",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look at the plates instead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Spills are common in still lifes.",
+            "truth": "A half-peeled lemon and a crumpled napkin.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No dog here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dogs beg in many feasts.",
+            "truth": "A half-peeled lemon and a crumpled napkin.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The lemon's rind curls off the plate and a napkin lies bunched up: someone has been here.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 50, look for the lemon at the front: its pebbly peel spills over the edge of the plate.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Every surface here is a little showing off."
+          }
+        }
+      }
+    }
+  ]
+}
