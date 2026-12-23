@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-marchesa-brigida-spinola-doria",
+    "title": "Marchesa Brigida Spinola Doria",
+    "artist": "Sir Peter Paul Rubens",
+    "year": "1606",
+    "image": "/images/nga-marchesa-brigida-spinola-doria.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "152.5 × 99 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46159-marchesa-brigida-spinola-doria"
+  },
+  "speakers": {
+    "rubens": {
+      "name": "Peter Paul Rubens",
+      "kind": "artist",
+      "avatar": "rubens"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-marchesa-brigida-spinola-doria-1",
+      "order": 1,
+      "title": "A bride in Genoa",
+      "start": "n1",
+      "narrator": "rubens",
+      "takeaway": "In 1606, during his Italian years, Rubens painted a 22-year-old Genoese bride in shining satin and a huge ruff, made to hang high on a palace wall. In the 1800s the full-length canvas was cut down; a Rubens drawing in New York shows what was lost.",
+      "sources": [
+        "https://www.nga.gov/artworks/46159-marchesa-brigida-spinola-doria",
+        "https://en.wikipedia.org/wiki/Marchesa_Brigida_Spinola-Doria",
+        "https://archive.org/details/rubenshislifehis00mich"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Satin glows, a vast lace ruff frames her face, a red curtain billows behind. She glances down at us with a small smile.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Genoa's palaces dazzled me. I gave her one to stand in."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does she seem to look down at us?",
+          "choices": [
+            {
+              "label": "It was made to hang high",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "She was very tall",
+              "next": "b1b"
+            },
+            {
+              "label": "Rubens painted from a ladder",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Her gaze and the slant of the architecture show it was meant to hang well above the viewer, high on a palace wall.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It's the hanging height.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She does look grand.",
+            "truth": "Rubens painted it to be seen from below.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The viewpoint was a choice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The view comes from below her.",
+            "truth": "It was planned for a high spot on the wall.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What happened to the canvas in the 1800s?",
+          "choices": [
+            {
+              "label": "It was painted over",
+              "next": "b2a"
+            },
+            {
+              "label": "It was split into two",
+              "next": "b2b"
+            },
+            {
+              "label": "It was cut down in size",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Nothing was covered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old pictures were often repainted.",
+            "truth": "It was cut down from full length.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No second piece is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some big canvases were divided.",
+            "truth": "It was trimmed down.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Rubens had painted her full length, standing on a terrace with a landscape view. In the 19th century the canvas was cut to just below her knees.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do we know what the full picture looked like?",
+          "choices": [
+            {
+              "label": "An old photograph survives",
+              "next": "b3a"
+            },
+            {
+              "label": "From a Rubens drawing",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From a copy in Genoa",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The proof is a drawing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Photography existed in the 1800s.",
+            "truth": "A Rubens drawing shows the full design.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A pen-and-ink drawing by Rubens, now in the Morgan Library & Museum in New York, shows her full length on a terrace.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The key is in New York.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She lived in Genoa.",
+            "truth": "A Rubens drawing at the Morgan Library.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Whom had she married in 1605?",
+          "choices": [
+            {
+              "label": "A Spanish prince",
+              "next": "b4a"
+            },
+            {
+              "label": "Her cousin, a Doria",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Rubens's own patron",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "She married within Genoa.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Spain ruled much of Italy.",
+            "truth": "Her cousin, Giacomo Massimiliano Doria.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Brigida, of the great Spinola family, married her cousin Giacomo Massimiliano Doria in 1605. The portrait shows her soon after the wedding.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Her husband was a Genoese noble.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rubens worked for princes.",
+            "truth": "Her cousin, Giacomo Massimiliano Doria.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 42, watch the light flood her heavy satin into bold folds. Then find the fan in her hand.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Follow the light down her gown to the fan."
+          }
+        }
+      }
+    }
+  ]
+}
