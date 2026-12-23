@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { getLevels } from "./content";
 import { levelTime } from "./level-time";
-import { isTrailLevel } from "./trail";
+import { isTrailLevel, trailIds } from "./trail";
 import type { ChallengeFile, Round, SourceRef, Speaker, StoryNode } from "./types";
 import { sortContentFiles } from "./validate";
 import { validateChallenge, type BaseInfo } from "./validate-challenge";
@@ -78,7 +78,11 @@ export function getRoundForLevel(levelId: string, museum = "louvre"): Round | un
 
 /** The trail's Close-Up Challenge: the rounds of the five trail levels, in route order. */
 export function getTrailRounds(museum = "louvre"): Round[] {
-  return getRounds(museum).filter((r) => isTrailLevel(r.levelId));
+  // In route order, which need not be the order of the level files (the NGA's five aren't).
+  const route = trailIds(museum);
+  return getRounds(museum)
+    .filter((r) => isTrailLevel(r.levelId))
+    .sort((a, b) => route.indexOf(a.levelId) - route.indexOf(b.levelId));
 }
 
 /** Challenge summary passed to the home page (no node text). */
