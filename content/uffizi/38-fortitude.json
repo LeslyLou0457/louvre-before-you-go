@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-fortitude",
+    "title": "Fortitude",
+    "artist": "Sandro Botticelli",
+    "year": "1470",
+    "image": "/images/uffizi-fortitude.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "167 × 87 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/fortitude"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-fortitude-1",
+      "order": 1,
+      "title": "Strength, but gentle",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "The young Botticelli painted Fortitude, in armour but with a dreamy, downcast face, as the one Virtue he did in a set ordered from Piero del Pollaiolo for the Mercanzia, the merchants' court of Florence.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/fortitude",
+        "https://en.wikipedia.org/wiki/Fortitude_(Botticelli)",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman sits on a carved marble throne, armour over her dress, a sceptre across her lap. She is Strength, but she does not look ready for a fight.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Strength does not need to shout. She only needs to stay."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "For which building was this Virtue painted?",
+          "choices": [
+            {
+              "label": "Florence cathedral",
+              "next": "b1a"
+            },
+            {
+              "label": "The Medici palace",
+              "next": "b1b"
+            },
+            {
+              "label": "The merchants' court of Florence",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Virtues often decorate churches.",
+            "truth": "It was for the merchants' court, the Mercanzia.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the Medici's house.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Botticelli worked a great deal for the Medici.",
+            "truth": "It was for the hall of the merchants' court.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It hung with the other Virtues in the hall of the Mercanzia, the court that settled disputes between Florentine merchants and guilds.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who painted the other Virtues in the set?",
+          "choices": [
+            {
+              "label": "Piero del Pollaiolo and his workshop",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Fra Filippo Lippi, Botticelli's teacher",
+              "next": "b2b"
+            },
+            {
+              "label": "Botticelli painted all seven",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The set was ordered from Piero del Pollaiolo; Fortitude is the only one Botticelli painted.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Lippi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Botticelli trained with him.",
+            "truth": "The others were by Piero del Pollaiolo's workshop.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Only this one is his.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They hang together as a set.",
+            "truth": "Six are by Piero del Pollaiolo's workshop.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "She is Strength. How does her face look?",
+          "choices": [
+            {
+              "label": "Fierce, ready for battle",
+              "next": "b3a"
+            },
+            {
+              "label": "Dreamy and downcast",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Laughing",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not fierce at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears armour.",
+            "truth": "Her face is soft, downcast and a little sad.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. She looks down and away with the gentle, melancholy face that became typical of Botticelli's women."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No smile here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Virtues are shown cheerful.",
+            "truth": "Her face is quiet and melancholy.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

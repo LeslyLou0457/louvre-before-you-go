@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-botticelli",
+    "title": "Adoration of the Magi",
+    "artist": "Sandro Botticelli",
+    "year": "1470–1475",
+    "image": "/images/uffizi-adoration-of-the-magi-botticelli.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "111 × 137 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/boticelli-adoration-lami"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-botticelli-1",
+      "order": 1,
+      "title": "The Medici as Magi",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli turned the Adoration into a gathering of Florence's ruling family for a chapel in Santa Maria Novella; the old king at the Child's feet is Cosimo de' Medici, but Vasari and the Uffizi name the other two kings differently.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/boticelli-adoration-lami",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The kings and their followers crowd round a ruined shed where Mary holds the Child. An old king kneels at his feet, two more kneel and stand nearby, and the courtiers turn their heads every way.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Some of these faces walked the streets of Florence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this panel first hang?",
+          "choices": [
+            {
+              "label": "In the Medici palace chapel",
+              "next": "b1a"
+            },
+            {
+              "label": "In the church of Santa Maria Novella",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In Florence's town hall",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not in their palace.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is full of Medici faces.",
+            "truth": "It hung in a chapel of Santa Maria Novella.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It stood in a chapel just inside the main façade of Santa Maria Novella, which had been founded in honour of the Magi.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a government room.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its faces are the city's rulers.",
+            "truth": "It was for a chapel in Santa Maria Novella.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The old king at the Child's feet is a portrait of whom?",
+          "choices": [
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b2a"
+            },
+            {
+              "label": "The Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "Cosimo de' Medici, the elder",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Lorenzo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous Medici.",
+            "truth": "The old king is Cosimo the Elder.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No pope here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old men in rich robes suggest a pope.",
+            "truth": "He is Cosimo de' Medici.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Vasari called this king the most lifelike portrait of Cosimo the Elder he knew, and the Uffizi agrees.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the other two kings? Do the sources agree?",
+          "choices": [
+            {
+              "label": "No: Vasari and the Uffizi name them differently",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes: two Medici popes",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes: both are Lorenzo the Magnificent",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Right. Vasari names Cosimo's son Giovanni and Giuliano de' Medici. The Uffizi reads them as Cosimo's two sons, Piero in red and Giovanni in white, and sees Giuliano as the young man with a sword at the left."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No popes are proposed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici later had popes.",
+            "truth": "Both sources name Medici men, but not the same ones.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Neither source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lorenzo is the best-known Medici.",
+            "truth": "Vasari says Giuliano and Giovanni; the Uffizi says Piero and Giovanni.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}

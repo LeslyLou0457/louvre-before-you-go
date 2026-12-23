@@ -57,6 +57,10 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-lippi-madonna-and-child-with-two-angels": "https://commons.wikimedia.org/wiki/File:Madonna_and_Child_with_two_Angels_%28by_Filippo_Lippi%29_%E2%80%93_Galleria_degli_Uffizi%2C_Florence.jpg",
   "uffizi-madonna-of-the-pomegranate": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
   "uffizi-annunciation-botticelli": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Annunciazione_di_Cestello.jpg",
+  "uffizi-hercules-and-antaeus": "https://commons.wikimedia.org/wiki/File:Antonio_del_Pollaiolo,_Ercole_e_Anteo,_1470-75_ca._(Uffizi).jpg",
+  "uffizi-fortitude": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Fortitudo_-_Uffizi.jpg",
+  "uffizi-adoration-of-the-magi-durer": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
+  "uffizi-adoration-of-the-magi-botticelli": "https://commons.wikimedia.org/wiki/File:Zanobi-Altar.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
