@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-niccolini-cowper-madonna",
+    "title": "The Niccolini-Cowper Madonna",
+    "artist": "Raphael",
+    "year": "1508",
+    "image": "/images/nga-niccolini-cowper-madonna.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1937.1.25",
+    "museumUrl": "https://www.nga.gov/artworks/27-niccolini-cowper-madonna"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-niccolini-cowper-madonna-1",
+      "order": 1,
+      "title": "Signed on her neckline",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael signed and dated this Madonna, 1508, in the gold border of Mary's neckline. It is named for two owners, the Niccolini of Florence and the Earls Cowper of England, who bought it through the painter Zoffany. Andrew Mellon bought it in 1928 and it came to the National Gallery in 1937.",
+      "sources": [
+        "https://www.nga.gov/artworks/27-niccolini-cowper-madonna",
+        "https://en.wikipedia.org/wiki/Niccolini-Cowper_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A smiling baby turns from his mother's lap to look straight at you. Behind them, nothing but clear blue sky.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "I left you a note on this one. Find it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Raphael write his name and the date?",
+          "choices": [
+            {
+              "label": "On the back of the panel",
+              "next": "b1a"
+            },
+            {
+              "label": "In the gold border of Mary's neckline",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the pillow under the child",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at the front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters wrote on the back.",
+            "truth": "In the gold border of Mary's neckline.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It reads MDVIII.R.V.PIN: in 1508, Raphael of Urbino painted it.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The pillow is plain white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ledges and cushions often carry signatures.",
+            "truth": "In the gold border of Mary's neckline.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the child doing?",
+          "choices": [
+            {
+              "label": "Gripping her neckline and smiling at us",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Blessing us with two fingers",
+              "next": "b2b"
+            },
+            {
+              "label": "Sleeping in her arms",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He holds the edge of her dress and turns to smile at us, while Mary looks down at him.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "His hands are busy elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Christ Childs bless.",
+            "truth": "Gripping her neckline and smiling at us.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "His eyes are wide open.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Madonnas show the child asleep.",
+            "truth": "Gripping her neckline and smiling at us.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought it from the Niccolini family and sold it to Earl Cowper?",
+          "choices": [
+            {
+              "label": "Napoleon's agents",
+              "next": "b3a"
+            },
+            {
+              "label": "The Medici grand duke",
+              "next": "b3b"
+            },
+            {
+              "label": "The painter Johann Zoffany",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It left Florence by sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon took many Italian works.",
+            "truth": "The painter Johann Zoffany.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It went to an Englishman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici ruled Florence.",
+            "truth": "The painter Johann Zoffany.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The painter Zoffany bought it and sold it to George, 3rd Earl Cowper. It stayed with the Cowper family into the 20th century.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who bought it in 1928 and later gave it to this museum?",
+          "choices": [
+            {
+              "label": "J. P. Morgan",
+              "next": "b4a"
+            },
+            {
+              "label": "Andrew W. Mellon",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Samuel H. Kress",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Another American banker.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Morgan collected old masters.",
+            "truth": "Andrew W. Mellon.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Mellon bought it from the dealer Duveen in 1928. It came to the National Gallery of Art in 1937.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Kress gave many other Italian paintings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is on many labels here.",
+            "truth": "Andrew W. Mellon.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 20, find the gold letters on Mary's neckline. Then compare the child's smile with Bindo Altoviti's look in the same room.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Two faces, both turned to you."
+          }
+        }
+      }
+    }
+  ]
+}

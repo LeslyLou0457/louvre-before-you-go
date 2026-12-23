@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-annunciation-masolino",
+    "title": "The Annunciation",
+    "artist": "Masolino da Panicale",
+    "year": "c. 1423/1424",
+    "image": "/images/nga-annunciation-masolino.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Tempera (and possibly oil glazes) on panel",
+    "dimensions": "1937.1.16",
+    "museumUrl": "https://www.nga.gov/artworks/18-annunciation"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-annunciation-masolino-1",
+      "order": 1,
+      "title": "A room for an angel",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Masolino painted this Annunciation for a family chapel in a Florentine church, swapping the old gold background for a room of arches split by a slender column. The angel crosses his arms in reverence and Mary's book foretells the birth. In 1576 a newer altarpiece replaced it.",
+      "sources": [
+        "https://www.nga.gov/artworks/18-annunciation",
+        "https://en.wikipedia.org/wiki/Annunciation_(Masolino)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An angel in a red-and-gold robe kneels on the left. Across a thin white column, Mary sits with a small book. Above them, arches, painted panels and a ceiling of coloured squares.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No gold sky here. Masolino built them a room."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this panel first hang?",
+          "choices": [
+            {
+              "label": "In the Medici family palace",
+              "next": "b1a"
+            },
+            {
+              "label": "Over a family chapel altar in a Florence church",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In Siena Cathedral",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was made for a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici sound likely.",
+            "truth": "Over a family chapel altar in a Florence church.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was the altarpiece of the Guardini family chapel in San Niccolò Oltrarno, Florence, probably in place by 1426.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It stayed in Florence for centuries.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A cathedral seems likely.",
+            "truth": "Over a family chapel altar in a Florence church.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Masolino paint behind the figures instead of plain gold?",
+          "choices": [
+            {
+              "label": "A room of arches, split by a slender column",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A garden with a fence",
+              "next": "b2b"
+            },
+            {
+              "label": "A wide hilly landscape",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A furnished room with arches, coloured panels and a starry alcove. The thin column divides angel from Mary, like the separate panels of older altarpieces.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the walls and ceiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Annunciations happen in gardens.",
+            "truth": "A room of arches, split by a slender column.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No hills: only an indoor room.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later Renaissance painters loved landscapes.",
+            "truth": "A room of arches, split by a slender column.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How does the angel greet Mary?",
+          "choices": [
+            {
+              "label": "By pointing up to heaven",
+              "next": "b3a"
+            },
+            {
+              "label": "By holding out a lily",
+              "next": "b3b"
+            },
+            {
+              "label": "Kneeling, with arms crossed on his chest",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at his hands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some angels point upward.",
+            "truth": "Kneeling, with arms crossed on his chest.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "His hands hold nothing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Annunciation angels carry lilies.",
+            "truth": "Kneeling, with arms crossed on his chest.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The crossed arms are a sign of reverence toward the Virgin.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What do the Latin words in Mary's open book foretell?",
+          "choices": [
+            {
+              "label": "The fall of Rome",
+              "next": "b4a"
+            },
+            {
+              "label": "That a virgin will bear a son",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The name of the painter",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The words are about a birth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Latin suggests Roman history.",
+            "truth": "That a virgin will bear a son.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. They read \"virgo concipiet et pariet filium\": a virgin shall conceive and bear a son, called Emmanuel. Her book holds the scripture that is about to come true.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The words come from scripture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes hid signatures in books.",
+            "truth": "That a virgin will bear a son.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why was it moved to the sacristy in 1576?",
+          "choices": [
+            {
+              "label": "A newer Annunciation took its place",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A fire damaged the chapel",
+              "next": "b5b"
+            },
+            {
+              "label": "The church was sold",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A new altarpiece by Alessandro Fei replaced it. Masolino's panel stayed in the church until about 1800, then reached Scotland and, in 1937, Washington.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No fire is recorded.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fires often moved old paintings.",
+            "truth": "A newer Annunciation took its place.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "The church stayed in use.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sales moved many church paintings later.",
+            "truth": "A newer Annunciation took its place.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 4, look up: thin gold rays slant from the ceiling toward Mary, the light that marks the moment.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Follow the gold lines down to her."
+          }
+        }
+      }
+    }
+  ]
+}

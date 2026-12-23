@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-fall-of-phaeton",
+    "title": "The Fall of Phaeton",
+    "artist": "Sir Peter Paul Rubens",
+    "year": "c. 1604/1605, probably reworked c. 1606/1608",
+    "image": "/images/nga-fall-of-phaeton.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1990.1.1",
+    "museumUrl": "https://www.nga.gov/artworks/71349-fall-phaeton"
+  },
+  "speakers": {
+    "rubens": {
+      "name": "Peter Paul Rubens",
+      "kind": "artist",
+      "avatar": "rubens"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-fall-of-phaeton-1",
+      "order": 1,
+      "title": "A crash in the sky",
+      "start": "n1",
+      "narrator": "rubens",
+      "takeaway": "Young Rubens, in Rome, painted Phaeton, son of the Sun, losing control of his father's chariot after ignoring the advice to keep the middle course. The butterfly-winged Hours recoil as the earth burns. In 1939 it was sold as the work of a Rubens follower.",
+      "sources": [
+        "https://www.nga.gov/artworks/71349-fall-phaeton",
+        "https://en.wikipedia.org/wiki/The_Fall_of_Phaeton_(Rubens)",
+        "https://www.gutenberg.org/ebooks/21765"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man tumbles headfirst from a golden chariot. Horses scatter, winged women recoil, and far below the earth catches fire.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "I painted this young, in Rome."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Phaeton?",
+          "choices": [
+            {
+              "label": "A boy with wings of wax",
+              "next": "b1a"
+            },
+            {
+              "label": "Son of the Sun, who begged to drive his chariot",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A Trojan prince",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is Icarus, another falling boy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both stories end with a fall.",
+            "truth": "Son of the Sun, who drove his father's chariot.",
+            "evidence": "National Gallery record; Ovid."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. His father, the Sun god, finally let him drive the Sun's chariot across the sky. He could not control the horses.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "His story is in Ovid's myths.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many myths are set at Troy.",
+            "truth": "Son of the Sun, who drove his father's chariot.",
+            "evidence": "National Gallery record; Ovid."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What advice did his father give him?",
+          "choices": [
+            {
+              "label": "Keep to the middle course",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Fly as high as you can",
+              "next": "b2b"
+            },
+            {
+              "label": "Use the whip often",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In Ovid, his father warns: too high and the sky burns, too low and the earth burns. The middle way is safest.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too high would burn the sky.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The chariot rides the heavens.",
+            "truth": "Keep to the middle course.",
+            "evidence": "Ovid; National Gallery record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He said to spare the whip.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The horses look wild.",
+            "truth": "Keep to the middle course.",
+            "evidence": "Ovid; National Gallery record."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the women with butterfly wings?",
+          "choices": [
+            {
+              "label": "The Muses",
+              "next": "b3a"
+            },
+            {
+              "label": "Angels",
+              "next": "b3b"
+            },
+            {
+              "label": "The Hours, the seasons",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The Muses are goddesses of the arts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They often come in groups.",
+            "truth": "The Hours, the seasons.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "This is a pagan myth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They have wings.",
+            "truth": "The Hours, the seasons.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Horae stand for the hours and seasons, the order of time. They recoil as that order breaks apart.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was young Rubens living when he painted this?",
+          "choices": [
+            {
+              "label": "Antwerp, his home city",
+              "next": "b4a"
+            },
+            {
+              "label": "Rome",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Madrid",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He painted it abroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He came from Antwerp.",
+            "truth": "Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Rubens painted it as a young artist in Rome, during a long stay in Italy.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Italy, not Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rubens travelled widely.",
+            "truth": "Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In 1939, a London sale catalogue gave it to whom?",
+          "choices": [
+            {
+              "label": "A Rubens follower, Van Diepenbeeck",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Titian",
+              "next": "b5b"
+            },
+            {
+              "label": "Rubens, as today",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It was sold as the work of Abraham van Diepenbeeck. In 1857 a scholar had even called it a copy. Today it is an early Rubens.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No one gave it to Titian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a grand Italian-style myth.",
+            "truth": "A Rubens follower, Van Diepenbeeck.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "His name came back later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is his work.",
+            "truth": "A Rubens follower, Van Diepenbeeck.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 45, look for reins that stop in midair. Rubens painted over them when he changed his mind.",
+          "voice": {
+            "speaker": "rubens",
+            "kind": "imagined",
+            "text": "Find the reins I let go."
+          }
+        }
+      }
+    }
+  ]
+}

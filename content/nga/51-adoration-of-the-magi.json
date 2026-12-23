@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-adoration-of-the-magi",
+    "title": "The Adoration of the Magi",
+    "artist": "Fra Angelico and Fra Filippo Lippi",
+    "year": "c. 1440/1460",
+    "image": "/images/nga-adoration-of-the-magi.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Tempera on poplar panel",
+    "dimensions": "1952.2.2",
+    "museumUrl": "https://www.nga.gov/artworks/41581-adoration-magi"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-adoration-of-the-magi-1",
+      "order": 1,
+      "title": "Two friars, one round picture",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fra Angelico began this round Adoration and left it unfinished; Filippo Lippi completed it. The ruins stand for the end of the pagan world. It is probably the Magi tondo prized in the 1492 Medici inventory, though the proof is slender, and it was once sold as a Botticelli.",
+      "sources": [
+        "https://www.nga.gov/artworks/41581-adoration-magi",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Fra_Angelico_and_Filippo_Lippi)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Kings, horses and camels wind down a hill and through an old arch to kneel before the Holy Family. The whole crowd fits inside a circle.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two famous friars painted this. Not at the same time."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do two painters' names share this label?",
+          "choices": [
+            {
+              "label": "They painted it side by side",
+              "next": "b1a"
+            },
+            {
+              "label": "Angelico began it; Lippi finished it",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Lippi began it; Angelico finished it",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They worked at different times.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both names stand together.",
+            "truth": "Angelico began it; Lippi finished it.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Fra Angelico began this round picture and left it unfinished. Filippo Lippi completed it, and workshop assistants joined in over many years.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The other way round, most scholars say.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lippi's name is on the label too.",
+            "truth": "Angelico began it; Lippi finished it.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the ruins and the nearly nude boys probably stand for?",
+          "choices": [
+            {
+              "label": "The end of the pagan world",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A real building in Bethlehem",
+              "next": "b2b"
+            },
+            {
+              "label": "The Medici family palace",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The crumbling ancient building, with boys standing on it, is read as the old pagan world passing away as Christ is born.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is a symbol, not a record.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is set in Bethlehem.",
+            "truth": "The end of the pagan world.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A ruin would flatter no patron.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici loved grand buildings.",
+            "truth": "The end of the pagan world.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which bird perches on the stable roof?",
+          "choices": [
+            {
+              "label": "An eagle",
+              "next": "b3a"
+            },
+            {
+              "label": "A white dove",
+              "next": "b3b"
+            },
+            {
+              "label": "A peacock",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look for a long tail.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Eagles suit kings.",
+            "truth": "A peacock.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Look for a long tail.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Doves are common in holy scenes.",
+            "truth": "A peacock.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A big peacock grips a roof beam and looks over its shoulder. Compare it with the tiny figures below: it is far too large.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is this the Magi tondo in the 1492 Medici inventory?",
+          "choices": [
+            {
+              "label": "Probably, but the proof is slender",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Yes, the list describes it exactly",
+              "next": "b4b"
+            },
+            {
+              "label": "No, the Medici never owned one",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Most scholars think so. The list prizes a large Magi tondo by Fra Angelico at 100 florins, above Uccello's San Romano battle panels. The museum calls the evidence slender.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The entry is very short.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The subject and painter match.",
+            "truth": "Probable, but not proven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They did own a Magi tondo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its early history is patchy.",
+            "truth": "Probable, but not proven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In 1810, a buyer took it home as whose work?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci's",
+              "next": "b5a"
+            },
+            {
+              "label": "Botticelli's",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Fra Angelico's",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Another Florentine got the credit.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo was Florentine too.",
+            "truth": "Botticelli's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. In 1810 it sold as a Botticelli. Later owners called it Fra Angelico, Filippo Lippi, then Filippino Lippi, before scholars settled on two hands.",
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "That name came in 1826.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is on the label.",
+            "truth": "Botticelli's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 4, follow the crowd from the hilltop, along the city wall, through the arch, to the kneeling kings. Then look up at the peacock.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Start at the top of the hill and walk down with them."
+          }
+        }
+      }
+    }
+  ]
+}

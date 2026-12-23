@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-adoration-of-the-shepherds",
+    "title": "The Adoration of the Shepherds",
+    "artist": "Giorgione",
+    "year": "1505/1510",
+    "image": "/images/nga-adoration-of-the-shepherds.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1939.1.289",
+    "museumUrl": "https://www.nga.gov/artworks/432-adoration-shepherds"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-adoration-of-the-shepherds-1",
+      "order": 1,
+      "title": "A Christmas mystery",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Giorgione set the Nativity half in a dark cave and half in a bright Venetian landscape, with ragged shepherds kneeling as the first to know Christ. Nicknamed after Lord Allendale, a former owner, it is now almost always given to Giorgione, though some experts have called it an early Titian.",
+      "sources": [
+        "https://www.nga.gov/artworks/432-adoration-shepherds",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Shepherds_(Giorgione)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two ragged shepherds kneel before a baby on a white cloth. On the right, a dark cave. On the left, a bright land of river, hills and houses.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Half dark, half light. And a puzzle over who painted it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do many people call it the Allendale Nativity?",
+          "choices": [
+            {
+              "label": "It was painted in Allendale",
+              "next": "b1a"
+            },
+            {
+              "label": "A former owner was Lord Allendale",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Allendale was Giorgione's nickname",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is a Venetian painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many nicknames name a place.",
+            "truth": "A former owner was Lord Allendale.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Allendale family of Bretton Hall in Yorkshire owned it for about 90 years, until 1937.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Giorgione itself is the nickname.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old painters often had nicknames.",
+            "truth": "A former owner was Lord Allendale.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What fills the right side, behind Mary and Joseph?",
+          "choices": [
+            {
+              "label": "A wooden stable",
+              "next": "b2a"
+            },
+            {
+              "label": "A ruined temple",
+              "next": "b2b"
+            },
+            {
+              "label": "A dark cave in the rock",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look at the rock.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most Nativities have a stable.",
+            "truth": "A dark cave in the rock.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No columns here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Nativities show ruins.",
+            "truth": "A dark cave in the rock.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The dark cave sets off the shining robes of Mary and Joseph, while the left side opens into a bright landscape.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why do the shepherds kneel at the very centre?",
+          "choices": [
+            {
+              "label": "They are the first to know Christ",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "They are the patrons who paid",
+              "next": "b3b"
+            },
+            {
+              "label": "They are kings in disguise",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Rustic in torn clothes, yet dignified, the shepherds are the first to recognise who the child is, and they kneel.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "These are figures from the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons sometimes knelt in paintings.",
+            "truth": "They are the first to know Christ.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The kings come in other scenes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings also visit the child.",
+            "truth": "They are the first to know Christ.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which other painter have some experts named as its maker?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b4a"
+            },
+            {
+              "label": "A young Titian",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Giovanni Bellini",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a Venetian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Giorgione may have learned from him.",
+            "truth": "A young Titian.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Most scholars now say Giorgione, almost all of them, the museum says. The main other view has been that it is an early Titian.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He was Giorgione's teacher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His Venetian style is close.",
+            "truth": "A young Titian.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 10, look high in the trees at upper left: a tiny angel in white peers down at the scene.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Found him? He is smaller than a fingernail."
+          }
+        }
+      }
+    }
+  ]
+}
