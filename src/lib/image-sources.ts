@@ -79,6 +79,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-adoration-of-the-shepherds": "https://www.nga.gov/artworks/432-adoration-shepherds",
   "nga-madonna-and-child-durer": "https://www.nga.gov/artworks/41598-madonna-and-child-obverse",
   "nga-girl-with-a-flute": "https://www.nga.gov/artworks/1237-girl-flute",
+  "nga-niccolini-cowper-madonna": "https://www.nga.gov/artworks/27-niccolini-cowper-madonna",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
