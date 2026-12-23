@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-baby",
+    "title": "Baby (Cradle)",
+    "artist": "Gustav Klimt",
+    "year": "1917/1918",
+    "image": "/images/nga-baby.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1978.41.1",
+    "museumUrl": "https://www.nga.gov/artworks/56662-baby-cradle"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-baby-1",
+      "order": 1,
+      "title": "A mountain of quilts",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In the last year of his life, Klimt of Vienna painted a tiny baby peeking out from a towering, mosaic-like heap of patterned quilts.",
+      "sources": [
+        "https://www.nga.gov/artworks/56662-baby-cradle",
+        "https://en.wikipedia.org/wiki/Gustav_Klimt"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge pile of colour fills the square: blue, green, yellow, pink. Somewhere in it, someone small is watching you.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Found the face yet?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is the baby?",
+          "choices": [
+            {
+              "label": "Asleep at the bottom",
+              "next": "b1a"
+            },
+            {
+              "label": "In its mother's arms",
+              "next": "b1b"
+            },
+            {
+              "label": "Peeking out at the very top",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look higher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cradles sit low.",
+            "truth": "Peeking out at the very top.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No mother here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Babies are often held.",
+            "truth": "Peeking out at the very top.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Only the face and one hand peek out from the top of the mountain of fabric.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the quilts look like?",
+          "choices": [
+            {
+              "label": "A mosaic of patterns and colours",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Plain white sheets",
+              "next": "b2b"
+            },
+            {
+              "label": "Gold leaf",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Blues, greens, yellows and pinks, some outlined in black, others swirling together like a mosaic.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Full of colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Babies sleep in white.",
+            "truth": "A mosaic of patterns and colours.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Paint, not metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks rich.",
+            "truth": "A mosaic of patterns and colours.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When in Klimt's life did he paint it?",
+          "choices": [
+            {
+              "label": "As a young student",
+              "next": "b3a"
+            },
+            {
+              "label": "In his last year: he died in 1918",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In his golden middle years",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters start with small subjects.",
+            "truth": "In his last year: he died in 1918.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He painted it in 1917–1918 and died in February 1918, after a stroke and pneumonia.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Later than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Not quite.",
+            "truth": "In his last year: he died in 1918.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 415A, step close: some patches have black outlines, others are loose swirls of paint.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A painting that ends with a beginning."
+          }
+        }
+      }
+    }
+  ]
+}
