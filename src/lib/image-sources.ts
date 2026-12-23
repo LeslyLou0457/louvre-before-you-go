@@ -89,6 +89,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-nativity": "https://www.nga.gov/artworks/47-nativity",
   "nga-david-with-the-head-of-goliath": "https://www.nga.gov/artworks/1145-david-head-goliath",
   "nga-portrait-of-lorenzo-di-credi": "https://www.nga.gov/artworks/1177-portrait-lorenzo-di-credi",
+  "nga-monsignor-francesco-barberini": "https://www.nga.gov/artworks/46201-monsignor-francesco-barberini",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
