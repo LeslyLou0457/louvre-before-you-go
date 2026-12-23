@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-cardinal-pietro-bembo",
+    "title": "Cardinal Pietro Bembo",
+    "artist": "Titian",
+    "year": "1539/1540",
+    "image": "/images/nga-cardinal-pietro-bembo.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "94.5 × 76.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/41638-cardinal-pietro-bembo"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-cardinal-pietro-bembo-1",
+      "order": 1,
+      "title": "A scholar in red",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Titian painted his friend Pietro Bembo, poet, scholar and newly made cardinal, at about seventy, turning as if in mid-argument. Bembo's editions of Dante and Petrarch helped make Tuscan the language of Italian literature. The picture hung for centuries in the Barberini palace in Rome.",
+      "sources": [
+        "https://www.nga.gov/artworks/41638-cardinal-pietro-bembo",
+        "https://archive.org/details/titianhislifetim02crowuoft",
+        "https://en.wikipedia.org/wiki/Portrait_of_Cardinal_Pietro_Bembo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A thin old man in a red cape and four-cornered red hat turns away, one hand raised. His long grey beard is soft as smoke.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Bembo, scholar and debater. I caught him mid-sentence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How old was Bembo when Titian painted him?",
+          "choices": [
+            {
+              "label": "About forty",
+              "next": "b1a"
+            },
+            {
+              "label": "About seventy",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Over ninety",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He was much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His eyes are lively.",
+            "truth": "About seventy; the Gallery says 69.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Bembo was 69, but alert and full of energy. Crowe and Cavalcaselle wrote that he wore his seventy years lightly.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not quite that old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His face is gaunt and his beard grey.",
+            "truth": "About seventy.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is his raised hand doing?",
+          "choices": [
+            {
+              "label": "Making a point in debate",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Giving a blessing",
+              "next": "b2b"
+            },
+            {
+              "label": "Holding a book",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Half pointing, half gesturing, his hand seems to push home words he has just spoken, a pose of a man made for argument.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It's a speaker's gesture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cardinals do give blessings.",
+            "truth": "He gestures as if arguing.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877); the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The hand is empty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a scholar.",
+            "truth": "He gestures as if arguing.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877); the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why was Bembo famous before he became a cardinal?",
+          "choices": [
+            {
+              "label": "As an army general",
+              "next": "b3a"
+            },
+            {
+              "label": "As a painter",
+              "next": "b3b"
+            },
+            {
+              "label": "As a writer and scholar",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "His fame was in books.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His pose is commanding.",
+            "truth": "As a writer and scholar.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He collected art; he didn't paint it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was Titian's friend.",
+            "truth": "As a writer and scholar.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He edited Dante and Petrarch for the Aldine press in Venice, and set Tuscan as the model language for Italian literature.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did the portrait hang for centuries?",
+          "choices": [
+            {
+              "label": "In the Vatican",
+              "next": "b4a"
+            },
+            {
+              "label": "In the Barberini palace, Rome",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In Titian's own house",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A Roman family palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a cardinal in Rome.",
+            "truth": "In the Barberini collection in Rome.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Cardinal Antonio Barberini acquired it in 1636, and it stayed with the Barberini family in Rome for more than 250 years. Later it crossed to New York.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Titian didn't keep it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes kept favourite works.",
+            "truth": "In the Barberini collection in Rome.",
+            "evidence": "National Gallery record; Crowe and Cavalcaselle (1877); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 23, look at the beard: Titian blended its strokes so softly it looks like smoke. Then find the red cuff at his wrist.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "I painted my friend more than once. Find the red cuff."
+          }
+        }
+      }
+    }
+  ]
+}

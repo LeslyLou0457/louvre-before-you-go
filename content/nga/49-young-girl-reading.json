@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-young-girl-reading",
+    "title": "Young Girl Reading",
+    "artist": "Jean Honoré Fragonard",
+    "year": "c. 1769",
+    "image": "/images/nga-young-girl-reading.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "81.1 × 64.8 cm",
+    "museumUrl": "https://www.nga.gov/artworks/46303-young-girl-reading"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-young-girl-reading-1",
+      "order": 1,
+      "title": "She turned to her book",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fragonard painted this girl in fast, fluid strokes as one of his \"fantasy figures\", costumed studies rather than portraits of a named sitter. X-rays show that she first looked out at us; he later repainted her head, lost in her book.",
+      "sources": [
+        "https://www.nga.gov/artworks/46303-young-girl-reading",
+        "https://en.wikipedia.org/wiki/A_Young_Girl_Reading"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl in a lemon-yellow dress leans on a big pink cushion, lost in a small book. Every stroke of paint still looks wet.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh. She's at the good part."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did X-rays find under her face?",
+          "choices": [
+            {
+              "label": "A cat on her lap",
+              "next": "b1a"
+            },
+            {
+              "label": "A head looking at us",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A different book title",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The change is in her head.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cats sit on many cushions.",
+            "truth": "A first head, looking out at the viewer.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Fragonard first painted her facing the viewer, like the others in the series. Later he painted over it so she turns away, absorbed in her book.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The book was not the change.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The book is the focus now.",
+            "truth": "A first head, looking out at the viewer.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What kind of painting is it?",
+          "choices": [
+            {
+              "label": "A royal portrait",
+              "next": "b2a"
+            },
+            {
+              "label": "A scene from a novel",
+              "next": "b2b"
+            },
+            {
+              "label": "A \"fantasy figure\"",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Her name isn't known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is finely dressed.",
+            "truth": "One of his \"fantasy figures\".",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No story is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is reading one.",
+            "truth": "One of his \"fantasy figures\".",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It belongs to a quickly painted series Fragonard called fantasy figures: people in costume rather than formal portraits. This girl's name is not known.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the real star of this picture, besides the girl?",
+          "choices": [
+            {
+              "label": "The brushwork",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The landscape behind her",
+              "next": "b3b"
+            },
+            {
+              "label": "The gold frame",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Loose, energetic strokes of unblended colour make the dress, the ribbons and the cushion. You can follow almost every movement of his brush.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There's only a plain wall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits have a view.",
+            "truth": "The lively brushwork.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look at the paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Frames can be dazzling.",
+            "truth": "The lively brushwork.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 54, look at her collar and ribbons: quick, fluid strokes, a mauve bow at her chest and another in her hair.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the purple bows and ribbons."
+          }
+        }
+      }
+    }
+  ]
+}

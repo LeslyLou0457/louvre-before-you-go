@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-approach-to-venice",
+    "title": "Approach to Venice",
+    "artist": "Joseph Mallord William Turner",
+    "year": "1844",
+    "image": "/images/nga-approach-to-venice.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "62 × 94 cm",
+    "museumUrl": "https://www.nga.gov/artworks/117-approach-venice"
+  },
+  "speakers": {
+    "turner": {
+      "name": "J. M. W. Turner",
+      "kind": "artist",
+      "avatar": "turner"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-approach-to-venice-1",
+      "order": 1,
+      "title": "Sun and moon over the lagoon",
+      "start": "n1",
+      "narrator": "turner",
+      "takeaway": "Late in life Turner painted Venice again and again, dissolving the city into air, light and water. Here boats cross the lagoon at the hour when the moon rises while the sun still lingers, a moment he took from Byron's poem.",
+      "sources": [
+        "https://www.nga.gov/artworks/117-approach-venice",
+        "https://www.gutenberg.org/ebooks/5131",
+        "https://en.wikipedia.org/wiki/Approach_to_Venice"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Pale pink buildings float on a golden haze. Boats glide toward a city that seems made of light, not stone.",
+          "voice": {
+            "speaker": "turner",
+            "kind": "imagined",
+            "text": "Venice is mostly air and water. I painted both."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who else shares the sky with the setting sun?",
+          "choices": [
+            {
+              "label": "A comet",
+              "next": "b1a"
+            },
+            {
+              "label": "A thunderstorm",
+              "next": "b1b"
+            },
+            {
+              "label": "The rising full moon",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Turner's line names another light.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Something glows near the sun.",
+            "truth": "The full moon is rising.",
+            "evidence": "National Gallery record; Byron's poem; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The air is calm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Turner's skies are often dramatic.",
+            "truth": "The full moon is rising.",
+            "evidence": "National Gallery record; Byron's poem; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Turner painted the in-between hour when a full moon is up but the sun has not yet left the sky.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose words did Turner print beside it in 1844?",
+          "choices": [
+            {
+              "label": "The poet Lord Byron's",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Shakespeare's",
+              "next": "b2b"
+            },
+            {
+              "label": "His own diary's",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In the exhibition catalogue he quoted Byron's Childe Harold: the moon is up, and yet it is not night.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Wrong poet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shakespeare is the most quoted poet.",
+            "truth": "Lord Byron's Childe Harold.",
+            "evidence": "National Gallery record; Wikipedia; Byron's poem."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He borrowed a poet's lines.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes wrote their own lines.",
+            "truth": "Lord Byron's Childe Harold.",
+            "evidence": "National Gallery record; Wikipedia; Byron's poem."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How are we arriving in Venice?",
+          "choices": [
+            {
+              "label": "Down a road through hills",
+              "next": "b3a"
+            },
+            {
+              "label": "Across the lagoon by boat",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Over a long bridge",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Venice sits in water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most cities are reached by road.",
+            "truth": "Across the lagoon, by boat.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. We look across the lagoon as barges and gondolas carry people and goods toward the city.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No bridge in sight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice is famous for bridges.",
+            "truth": "Across the lagoon, by boat.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What fascinated Turner in his late Venice pictures?",
+          "choices": [
+            {
+              "label": "Every brick and window",
+              "next": "b4a"
+            },
+            {
+              "label": "Crowds at carnival",
+              "next": "b4b"
+            },
+            {
+              "label": "Air, light and water",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The buildings melt away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters showed Venice in sharp detail.",
+            "truth": "Air, light and water.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Only small boats and figures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Carnival is Venice's famous festival.",
+            "truth": "Air, light and water.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He made dozens of Venice watercolours and oils in the 1830s and 1840s, letting air, light and water melt the city's buildings into colour.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 57, look at the top of the sky: the paint is thick, almost sculpted. Then find the small white sun, low on the left.",
+          "voice": {
+            "speaker": "turner",
+            "kind": "imagined",
+            "text": "Find the sun. The moon will follow."
+          }
+        }
+      }
+    }
+  ]
+}
