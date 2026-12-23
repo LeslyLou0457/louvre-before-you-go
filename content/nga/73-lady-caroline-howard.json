@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lady-caroline-howard",
+    "title": "Lady Caroline Howard",
+    "artist": "Sir Joshua Reynolds",
+    "year": "1778",
+    "image": "/images/nga-lady-caroline-howard.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1937.1.106",
+    "museumUrl": "https://www.nga.gov/artworks/113-lady-caroline-howard"
+  },
+  "speakers": {
+    "reynolds": {
+      "name": "Sir Joshua Reynolds",
+      "kind": "artist",
+      "avatar": "reynolds"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lady-caroline-howard-1",
+      "order": 1,
+      "title": "A girl and a rose",
+      "start": "n1",
+      "narrator": "reynolds",
+      "takeaway": "Reynolds painted seven-year-old Lady Caroline Howard for her father, the Earl of Carlisle, reaching for a rose that may point to Venus and the Three Graces. The gold inscription adds \"Lady Cawdor\", her name after her marriage in 1789, and her aunt Lady Delmé hangs nearby.",
+      "sources": [
+        "https://www.nga.gov/artworks/113-lady-caroline-howard",
+        "https://en.wikipedia.org/wiki/Lady_Caroline_Howard",
+        "https://en.wikipedia.org/wiki/John_Campbell,_1st_Baron_Cawdor",
+        "https://en.wikipedia.org/wiki/Lady_Elizabeth_Delm%C3%A9_and_Her_Children"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small girl in a white dress and black lace cape kneels in a green landscape. With a yellow-gloved hand she reaches for a pink rose in a tall urn.",
+          "voice": {
+            "speaker": "reynolds",
+            "kind": "imagined",
+            "text": "She would not smile for me. I painted her serious."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How old was Lady Caroline when Reynolds painted her?",
+          "choices": [
+            {
+              "label": "Three",
+              "next": "b1a"
+            },
+            {
+              "label": "Twelve",
+              "next": "b1b"
+            },
+            {
+              "label": "Seven",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She is older than a toddler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks small in the landscape.",
+            "truth": "Seven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "She was younger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her serious face looks grown-up.",
+            "truth": "Seven.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She was seven, painted for her father, Frederick Howard, the fifth Earl of Carlisle.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The rose may link her to which figures of myth?",
+          "choices": [
+            {
+              "label": "Venus and the Three Graces",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Nine Muses",
+              "next": "b2b"
+            },
+            {
+              "label": "The Three Fates",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Roses belonged to Venus and the Graces. Reynolds may have meant their gifts, Chastity, Beauty and Love, as ideals for the girl.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The Muses stand for the arts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Muses appear in many portraits.",
+            "truth": "Venus and the Three Graces.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The Fates spin life, not roses.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They also come in threes.",
+            "truth": "Venus and the Three Graces.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Gold letters add a second name, \"Lady Cawdor\". Why?",
+          "choices": [
+            {
+              "label": "It was the painter's nickname for her",
+              "next": "b3a"
+            },
+            {
+              "label": "Her title after she married",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The name of the house where it hung",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It is a real title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did tease sitters.",
+            "truth": "Her title after she married.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In 1789 she married John Campbell, later Lord Cawdor, so the girl in the picture grew up to be Lady Cawdor.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It hung at Castle Howard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Houses gave names to titles.",
+            "truth": "Her title after she married.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Her aunt's portrait by Reynolds also hangs in this museum. Who is she?",
+          "choices": [
+            {
+              "label": "Mrs. Richard Brinsley Sheridan",
+              "next": "b4a"
+            },
+            {
+              "label": "Lady Caroline's mother",
+              "next": "b4b"
+            },
+            {
+              "label": "Lady Elizabeth Delmé",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Another painter, another family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her portrait is also here.",
+            "truth": "Lady Elizabeth Delmé.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Her aunt, not her mother.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mothers often had portraits made.",
+            "truth": "Lady Elizabeth Delmé.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Lady Delmé, born a Howard, was her father's sister. Reynolds painted her with her two children in 1777.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 58, look at her yellow gloves: the fingers are folded back so she can touch the rose.",
+          "voice": {
+            "speaker": "reynolds",
+            "kind": "imagined",
+            "text": "Gloves on, fingers free. A child's compromise."
+          }
+        }
+      }
+    }
+  ]
+}
