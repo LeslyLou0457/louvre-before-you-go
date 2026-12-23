@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-annunciation-simone-martini",
+    "title": "Annunciation with St. Maxima and St. Ansanus",
+    "artist": "Simone Martini and Lippo Memmi",
+    "year": "1333",
+    "image": "/images/uffizi-annunciation-simone-martini.jpg",
+    "imageCredit": "Gleb Simonov via Wikimedia Commons · CC0",
+    "medium": "Tempera on wood, gold background",
+    "dimensions": "184 × 168 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/annunciation-with-st-margaret-and-st-ansanus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-annunciation-simone-martini-1",
+      "order": 1,
+      "title": "Hail, full of grace",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Simone Martini and his brother-in-law Lippo Memmi signed this altarpiece in 1333 for the altar of Saint Ansanus in Siena cathedral; Gabriel's greeting runs across the gold toward Mary, who draws back from her book, and no one knows for sure who painted which part, or which saint stands at the right.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/annunciation-with-st-margaret-and-st-ansanus",
+        "https://en.wikipedia.org/wiki/Annunciation_with_Saint_Margaret_and_Saint_Ansanus"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a field of gold, the angel Gabriel arrives, cloak still fluttering. Mary shrinks back on her throne, holding the book she was reading. Between them stands a vase of lilies, a sign of her purity.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He arrived so fast his cloak is still flying. She was in the middle of a page."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this altarpiece first stand?",
+          "choices": [
+            {
+              "label": "In Florence cathedral",
+              "next": "b1a"
+            },
+            {
+              "label": "In the pope's palace at Avignon",
+              "next": "b1b"
+            },
+            {
+              "label": "At an altar in Siena cathedral",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Wrong city.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in Florence today.",
+            "truth": "It was made for Siena cathedral, at the altar of Saint Ansanus.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Simone worked for the popes later, but not for this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Simone is famous for his work in Avignon.",
+            "truth": "It was painted for the altar of Saint Ansanus in Siena cathedral.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was made for the altar of Saint Ansanus, one of Siena's patron saints, in the city's cathedral.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the raised gold letters between Gabriel and Mary say?",
+          "choices": [
+            {
+              "label": "Hail, full of grace, the Lord is with thee",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The names of the two painters",
+              "next": "b2b"
+            },
+            {
+              "label": "A prayer for the city of Siena",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Gabriel's greeting, in Latin, runs across the gold toward Mary: AVE GRATIA PLENA DOMINUS TECUM.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Their names are on the frame.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is signed somewhere.",
+            "truth": "These letters are Gabriel's greeting; the signature is on the frame.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a city prayer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made for Siena's cathedral.",
+            "truth": "The letters are the angel's words to Mary.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label names the saint at the right Maxima. Is that certain?",
+          "choices": [
+            {
+              "label": "Yes, every source agrees",
+              "next": "b3a"
+            },
+            {
+              "label": "No: she may be Saint Margaret",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No: she is Mary Magdalene",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not every source.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A museum label looks final.",
+            "truth": "She is read as Maxima or as Margaret.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. The Uffizi calls her a holy martyr, possibly Maxima, the mother of Ansanus, or Margaret; Wikipedia says she is generally identified as Maxima or Margaret.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not proposed by either source.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mary Magdalene is a favourite saint in altarpieces.",
+            "truth": "The two names proposed are Maxima and Margaret.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Two brothers-in-law signed it. Who painted which part?",
+          "choices": [
+            {
+              "label": "No one knows for sure; Simone is thought to have done most",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Lippo Memmi painted the central scene",
+              "next": "b4b"
+            },
+            {
+              "label": "They split it exactly in half",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Right. The signature names both, but which parts are whose is not known. Critics give most of it to Simone; one idea is that Memmi did the side saints and the prophets."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That is not the usual view.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name is on it too.",
+            "truth": "Most of it is usually given to Simone; the split is not known.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No record says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Two names suggest two equal shares.",
+            "truth": "It is not known which parts each painted.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
