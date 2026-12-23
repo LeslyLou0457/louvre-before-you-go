@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lady-elizabeth-delme-and-her-children",
+    "title": "Lady Elizabeth Delmé and Her Children",
+    "artist": "Sir Joshua Reynolds",
+    "year": "1777–1779",
+    "image": "/images/nga-lady-elizabeth-delme-and-her-children.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1937.1.95",
+    "museumUrl": "https://www.nga.gov/artworks/102-lady-elizabeth-delme-and-her-children"
+  },
+  "speakers": {
+    "reynolds": {
+      "name": "Sir Joshua Reynolds",
+      "kind": "artist",
+      "avatar": "reynolds"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lady-elizabeth-delme-and-her-children-1",
+      "order": 1,
+      "title": "A Madonna in a ball gown",
+      "start": "n1",
+      "narrator": "reynolds",
+      "takeaway": "Reynolds painted Lady Delmé and her two children for her husband, arranged in a triangle borrowed from Raphael's Madonnas. Her towering hair, white gown and rose cloak show off her rank. Around 1900 the American banker J. Pierpont Morgan bought it.",
+      "sources": [
+        "https://www.nga.gov/artworks/102-lady-elizabeth-delme-and-her-children",
+        "https://en.wikipedia.org/wiki/Lady_Elizabeth_Delm%C3%A9_and_Her_Children"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall lady in a white gown and a sweep of rose-pink silk sits on a terrace, her arms around a boy and a girl. A shaggy little dog looks up at them.",
+          "voice": {
+            "speaker": "reynolds",
+            "kind": "imagined",
+            "text": "A mother, two children, a dog. And a borrowed shape."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose paintings inspired the triangle of mother and children?",
+          "choices": [
+            {
+              "label": "Raphael's Madonnas",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Vermeer's interiors",
+              "next": "b1b"
+            },
+            {
+              "label": "Gainsborough's landscapes",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The triangular group and the mother's tender touch borrow from Raphael's Madonnas, such as the Alba Madonna, which hangs in this museum too.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The model is a Renaissance Madonna.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer painted women at home.",
+            "truth": "Raphael's Madonnas.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The model is a Renaissance Madonna.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another great English painter.",
+            "truth": "Raphael's Madonnas.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the portrait painted for?",
+          "choices": [
+            {
+              "label": "King George III",
+              "next": "b2a"
+            },
+            {
+              "label": "Her father",
+              "next": "b2b"
+            },
+            {
+              "label": "Her husband, Peter Delmé",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It was a family portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal patrons ordered many portraits.",
+            "truth": "Her husband, Peter Delmé.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Her husband ordered it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fathers sometimes ordered family pictures.",
+            "truth": "Her husband, Peter Delmé.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It was painted for Peter Delmé, her husband, and passed down in the Delmé family.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How is Lady Delmé's hair arranged?",
+          "choices": [
+            {
+              "label": "Short and loose",
+              "next": "b3a"
+            },
+            {
+              "label": "Piled high, tied with a scarf",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Hidden under a bonnet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look how tall it is.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some sitters wore loose hair.",
+            "truth": "Piled high, tied with a scarf.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Her hair towers above her head, tied with a red scarf, while one long ringlet falls over her shoulder.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Her hair is on show.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bonnets were common outdoors.",
+            "truth": "Piled high, tied with a scarf.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which American banker bought the painting around 1900?",
+          "choices": [
+            {
+              "label": "J. Pierpont Morgan",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Andrew Carnegie",
+              "next": "b4b"
+            },
+            {
+              "label": "John D. Rockefeller",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Morgan bought it around 1900–1901. Later Andrew Mellon's trust acquired it, and it came to the National Gallery in 1937.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He did not own it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous American fortune.",
+            "truth": "J. Pierpont Morgan.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He did not own it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous American fortune.",
+            "truth": "J. Pierpont Morgan.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 59, find the shaggy little dog at the bottom right, looking up at the family.",
+          "voice": {
+            "speaker": "reynolds",
+            "kind": "imagined",
+            "text": "Someone had to keep an eye on the children."
+          }
+        }
+      }
+    }
+  ]
+}
