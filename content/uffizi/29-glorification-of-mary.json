@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-glorification-of-mary",
+    "title": "Glorification of Mary",
+    "artist": "Fra Angelico",
+    "year": "1431–1435",
+    "image": "/images/uffizi-glorification-of-mary.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood, gold background",
+    "dimensions": "112 × 114 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/angelico-glorification"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-glorification-of-mary-1",
+      "order": 1,
+      "title": "A crowd in a golden heaven",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fra Angelico, a friar of San Marco, painted this heavenly crowd for the church of Sant'Egidio in the hospital of Santa Maria Nuova, the same church as the Portinari altarpiece; Saint Giles kneels at the front because the church was his, and the rays of light are cut into the gold.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/angelico-glorification",
+        "https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_(Fra_Angelico,_Uffizi)",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In a blaze of gold, Christ and Mary sit high in the centre. Angels play music around them, and crowds of saints fill both sides, men at the left and women at the right, with Mary Magdalene kneeling at the front right.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Try counting the faces. Every one is different."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "\"Fra\" means friar. Which Florentine convent did Fra Angelico belong to?",
+          "choices": [
+            {
+              "label": "San Marco",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Santa Maria degli Angeli",
+              "next": "b1b"
+            },
+            {
+              "label": "The Vatican",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He was a friar of the Order of Preachers, the Dominicans, at the convent of San Marco in Florence, where he also painted.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That was Lorenzo Monaco's monastery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another painter-monk of Florence lived there.",
+            "truth": "Fra Angelico belonged to San Marco.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He worked for a pope later, but he wasn't a friar there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous religious painters often worked in Rome.",
+            "truth": "His convent was San Marco in Florence.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was this painting made to hang?",
+          "choices": [
+            {
+              "label": "In Fra Angelico's own convent",
+              "next": "b2a"
+            },
+            {
+              "label": "In Florence Cathedral",
+              "next": "b2b"
+            },
+            {
+              "label": "In a hospital church",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not his convent.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Friars often painted for their own houses.",
+            "truth": "It was for the church of Sant'Egidio in the hospital of Santa Maria Nuova.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A golden heaven suits a cathedral.",
+            "truth": "It hung in a hospital church, Sant'Egidio at Santa Maria Nuova.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It stood in Sant'Egidio, the church of the hospital of Santa Maria Nuova: the same church as the Portinari altarpiece (level 23).",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Saint Giles stands among the saints at the front left. Why there?",
+          "choices": [
+            {
+              "label": "He paid for the painting",
+              "next": "b3a"
+            },
+            {
+              "label": "It was his church",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He was Fra Angelico's patron saint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A saint, not a patron.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons often appear at the front.",
+            "truth": "The church it was made for was his: Sant'Egidio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The church was dedicated to Saint Giles (Egidio in Italian), so Angelico gave him a front-row place.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes honour their own saint.",
+            "truth": "Giles was the saint of the church, Sant'Egidio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Angelico make the rays of light around Christ and Mary?",
+          "choices": [
+            {
+              "label": "He cut lines into the gold",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He painted them in yellow paint",
+              "next": "b4b"
+            },
+            {
+              "label": "He glued on strips of glass",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The rays are engraved into the gold ground, so the real light catches them."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most light in paintings is painted.",
+            "truth": "The rays are engraved in the gold.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No glass.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The rays seem to sparkle.",
+            "truth": "They are lines engraved in the gold ground.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

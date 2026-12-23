@@ -48,6 +48,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-presentation-at-the-temple": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Presentazione_di_Gesù_al_tempio_-_Google_Art_Project.jpg",
   "uffizi-coronation-of-the-virgin-lorenzo-monaco": "https://commons.wikimedia.org/wiki/File:Lorenzo_Monaco_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg",
   "uffizi-madonna-and-saints-veneziano": "https://commons.wikimedia.org/wiki/File:Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg",
+  "uffizi-pazzi-madonna-castagno": "https://commons.wikimedia.org/wiki/File:Andrea_del_Castagno_-_Madonna_and_Child_with_Saints_-_WGA00325.jpg",
+  "uffizi-glorification-of-mary": "https://commons.wikimedia.org/wiki/File:Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
