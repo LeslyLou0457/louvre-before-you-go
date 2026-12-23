@@ -1,0 +1,199 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-evocation-of-roussel",
+    "title": "Evocation of Roussel",
+    "artist": "Odilon Redon",
+    "year": "c. 1912",
+    "image": "/images/nga-evocation-of-roussel.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.203",
+    "museumUrl": "https://www.nga.gov/artworks/46678-evocation-roussel"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-evocation-of-roussel-1",
+      "order": 1,
+      "title": "A friend among flowers",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Redon set his friend Roussel in a dream of floating flowers, with a golden glow around his head, and let bare canvas stand in for the clouds.",
+      "sources": [
+        "https://www.nga.gov/artworks/46678-evocation-roussel",
+        "https://en.wikipedia.org/wiki/Odilon_Redon",
+        "https://en.wikipedia.org/wiki/Ker-Xavier_Roussel"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A quiet man with a white moustache looks down. Around him, in a blue sky, flowers drift like balloons.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Is this a portrait, or a daydream?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which big flower floats at the lower left?",
+          "choices": [
+            {
+              "label": "A red rose",
+              "next": "b1a"
+            },
+            {
+              "label": "A white lily",
+              "next": "b1b"
+            },
+            {
+              "label": "A sunflower",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Bigger and yellow.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Roses are classic.",
+            "truth": "A sunflower.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Bigger and yellow.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lilies are common in symbols.",
+            "truth": "A sunflower.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A sunflower floats beside him, with orange blooms and a cluster of white and red flowers.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What surrounds his head?",
+          "choices": [
+            {
+              "label": "A halo-like glow of brownish gold",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A crown of leaves",
+              "next": "b2b"
+            },
+            {
+              "label": "A wide straw hat",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A patch of brownish gold rings his head like a halo.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A glow, not leaves.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Poets wore laurel crowns.",
+            "truth": "A halo-like glow of brownish gold.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He is bareheaded.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters wore hats outdoors.",
+            "truth": "A halo-like glow of brownish gold.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the peach clouds. What are they made of?",
+          "choices": [
+            {
+              "label": "Thick peach paint",
+              "next": "b3a"
+            },
+            {
+              "label": "Bare canvas, left unpainted",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Gold leaf",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Less than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look painted.",
+            "truth": "Bare canvas, left unpainted.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Up close the peach clouds turn out to be bare canvas showing through.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings used gold.",
+            "truth": "Bare canvas, left unpainted.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 103D, step close to a cloud: you will see the weave of the canvas itself.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Sometimes the best paint is no paint."
+          }
+        }
+      }
+    }
+  ]
+}
