@@ -18,6 +18,7 @@ import { Head } from "@/doodles/avatars";
 import type { JourneyItem } from "@/lib/content";
 import { getCompleted, getPlace, statuses, takeJustCompleted, type LevelStatus, type SavedPlace } from "@/lib/progress";
 import { useMuseumBase } from "@/lib/museum-context";
+import LuluGuide from "./LuluGuide";
 
 type NodeProps = {
   item: JourneyItem;
@@ -75,7 +76,7 @@ function Node({ item, index, status, justDone, justOpened, wiggle }: NodeProps) 
   );
 }
 
-export default function Journey({ items }: { items: JourneyItem[] }) {
+export default function Journey({ items, stops }: { items: JourneyItem[]; stops: { title: string; where: string | null }[] }) {
   const base = useMuseumBase();
   const [completed, setCompleted] = useState<string[]>([]);
   const [places, setPlaces] = useState<Record<string, SavedPlace | null>>({});
@@ -96,6 +97,8 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
   const justOpenedIndex = justIndex >= 0 && state[justIndex + 1] === "current" ? justIndex + 1 : -1;
 
   return (
+    <>
+    <div className="mb-5"><LuluGuide next={state.indexOf("current")} met={state.filter((x) => x === "done").length} stops={stops} /></div>
     <ol className="flex flex-col">
       {items.map((item, i) => {
         const s = state[i];
@@ -107,6 +110,7 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
             </span>
             <span className="block text-sm text-muted">
               {item.title}
+              {stops[i]?.where && <span className="block text-xs font-bold uppercase tracking-[0.06em]">{stops[i].where}</span>}
               {s === "done" && !place && <span className="sr-only"> (finished, tap to play again)</span>}
               {place && <span className="sr-only"> (in progress, tap to continue)</span>}
               {s === "locked" && <span className="sr-only"> (locked)</span>}
@@ -172,5 +176,6 @@ export default function Journey({ items }: { items: JourneyItem[] }) {
         </li>
       )}
     </ol>
+    </>
   );
 }

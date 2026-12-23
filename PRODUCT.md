@@ -70,7 +70,11 @@ People with no interest in art history, who won't do homework before a trip; sch
 
 ### The "Start here" trail: the five 0.5 levels
 
-The trail is the five 0.5 levels in a fixed route order, with the Close-Up Challenge unlocked after all five. Its five lesson ids are fixed in code (`src/lib/trail.ts`); levels added later never join it.
+The trail is the five 0.5 levels in a fixed route order, with the Close-Up Challenge unlocked after all five. Its five lesson ids are fixed in code (`src/lib/trail.ts`, one list per museum); levels added later never join it.
+
+**Lulu, the tour guide** (product owner, 23 Dec 2026: "start here可以增加一个露露导游"). On the cover's "Start here" card and at the top of the trail page, Lulu sits with one paw up holding a guide's pennant, in the museum's own look (Louvre: red beret and a blue, white and red pennant; NGA: red cap and a striped pennant with a star), and says one line in a speech bubble that follows the trail: a welcome before the first level, then "Next stop: <work>, <room>", then a cheer once all five are met. Her lines are warm and fact-free, in the museum's local way (`src/lib/guide-lines.ts`); the only fact is the room, read from the museum's record of the work. Each stop on the trail page also shows its room.
+
+**The NGA's five** (product owner's pick, 23 Dec 2026): five works on nga.gov's own "Must-sees" list, all on the West Building's Main Floor, in gallery order: Ginevra de' Benci (Gallery 6), The Feast of the Gods (17), van Eyck's Annunciation (39), Watson and the Shark (60B) and Woman with a Sunflower (86).
 
 | | Artwork | Artist | What the level is about | A sample question |
 |---|---|---|---|---|
@@ -929,6 +933,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 | Date | Decision |
 |---|---|
 | 23 Dec 2026 | The NGA's cover gets its own small building drawing, approved by the product owner: John Russell Pope's West Building in pink marble, its pillared portico and low dome, with "NGA" on the ground and "WASHINGTON" below ("05 · Five museums") |
+| 23 Dec 2026 | "Start here" gets Lulu as tour guide, in each museum's look and wording; the trail becomes one list per museum, and the NGA's five are Ginevra de' Benci, The Feast of the Gods, van Eyck's Annunciation, Watson and the Shark and Woman with a Sunflower, picked by the product owner from nga.gov's Must-sees ("The 'Start here' trail") |
 | 23 Dec 2026 | Eleven NGA levels that Lesly narrated now have their artist as narrator, because each artist has a reliable likeness: Canaletto (Visentini engraving after Piazzetta, 1735), Caspar Netscher (self-portrait, c. 1668, Rijksmuseum), François Boucher (pastel by Gustav Lundberg, 1741, Louvre), Jean-Baptiste Carpeaux (engraving after a photograph, 1875), Edouard Vuillard (Self-Portrait, Aged 21, 1889; two levels), Ernst Ludwig Kirchner (photographic self-portrait, 1913–15), Odilon Redon (photograph, c. 1880), Franz Marc (photograph, c. 1910), Gustav Klimt (photograph by Moriz Nähr, c. 1914), Orazio Gentileschi (Vorsterman engraving after Van Dyck) and Elizabeth Gilbert Jerome (Self Portrait at 35, 1859; speaker pronoun "her"). Lesly keeps unknown makers, contested attributions and artists with no reliable likeness; Ribera, Fragonard, Clouet, Bellini and Savage stay with Lesly until the product owner decides ("Character layer") |
 | 23 Dec 2026 | Heads for Auguste Renoir (photograph, c. 1875, Musée d'Orsay), Amedeo Modigliani (photograph by Paul Guillaume, 1915) and Henri de Toulouse-Lautrec (photograph by Paul Sescau, 1894), drawn for NGA batch 16 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 23 Dec 2026 | Heads for Pietro Perugino (self-portrait fresco, Collegio del Cambio, Perugia, c. 1500), Gian Lorenzo Bernini (self-portrait, c. 1623, Galleria Borghese) and Sir Joshua Reynolds (self-portrait, c. 1750, Yale Center for British Art), drawn for NGA batch 14 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
