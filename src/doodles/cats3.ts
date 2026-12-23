@@ -244,6 +244,27 @@ export function luluSvg(u: string, title = ""): string {
 <g transform="translate(10 14)">${body(u, LULU)}${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}${beret(104, 34, 1, u)}</g></svg>`;
 }
 
+/**
+ * Lulu as the "Start here" tour guide: sitting, one paw up holding a guide's
+ * pennant on a stick, in the museum's look (Paris: beret and a blue, white
+ * and red pennant; USA: cap and a striped pennant with a star). No background.
+ */
+export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): string {
+  const pennant =
+    look === "usa"
+      ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="40" height="26" fill="#fbf9f5"/>` +
+        [0, 2, 4].map((i) => `<rect x="0" y="${i * 4.4}" width="40" height="4.4" fill="#cf3a2c"/>`).join("") +
+        `<rect x="0" y="0" width="15" height="13" fill="#23305e"/><path transform="translate(7.5 6.5) scale(.55)" d="M0,-8 L2.3,-2.5 8,-2.5 3.5,1.2 5,7 0,3.6 -5,7 -3.5,1.2 -8,-2.5 -2.3,-2.5Z" fill="#fbf9f5"/></g>`
+      : `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="14" height="26" fill="#2a3f8f"/><rect x="14" y="0" width="13" height="26" fill="#fbf9f5"/><rect x="27" y="0" width="13" height="26" fill="#cf3a2c"/></g>`;
+  return `${svgOpen("0 -34 252 270", title)}<defs>${filters(u)}</defs>
+<g transform="translate(6 14)">
+<g filter="url(#p${u})"><path d="M184,150 L194,-30" stroke="#7a5532" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(194 -30) rotate(6) scale(1.45)">${pennant}</g></g>
+${body(u, LULU)}${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}${luluHat(u, look)}
+<g filter="url(#p${u})"><path d="M150,140 Q170,128 184,98" fill="none" stroke="#e4e2df" stroke-width="24" stroke-linecap="round"/>
+<path d="M162,132 q8,-6 12,-14" fill="none" stroke="#9a9794" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="187" cy="92" rx="15" ry="13" fill="#e4e2df"/><path d="M179,84 v6 M187,81 v7 M195,84 v6" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"/></g></g></svg>`;
+}
+
 /** TT's necktie, under his chin. */
 const TIE = `<path d="M94,110 L106,110 L103,117 L108,146 L100,156 L92,146 L97,117Z" fill="#d6452f"/><path d="M94,110 L106,110 L103,117 L97,117Z" fill="#a8301f"/><path d="M95,126 l9,4 M94,136 l11,4" stroke="#f2c14e" stroke-width="2.2" stroke-linecap="round"/>`;
 

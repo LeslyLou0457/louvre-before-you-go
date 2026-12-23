@@ -246,3 +246,12 @@ function roomRange(works: BookWork[]): string {
   const hi = Math.max(...rooms);
   return lo === hi ? String(lo) : `${lo}–${hi}`;
 }
+
+/** The "Start here" five as Lulu names them: each work's title and room label, in trail order. */
+export function trailStops(museum: string, levelIds: string[]): { title: string; where: string | null }[] {
+  const works = getBook(museum).chapters.flatMap((c) => c.works);
+  return levelIds.map((id) => {
+    const w = works.find((x) => x.level?.id === id);
+    return { title: w?.title ?? "", where: w?.location?.roomLabel ?? null };
+  });
+}

@@ -8,7 +8,7 @@ import TrailCard from "@/components/TrailCard";
 import VisitCountdown from "@/components/VisitCountdown";
 import { LouvreDoodle, UnderlineDoodle } from "@/doodles";
 import { formatDate } from "@/lib/book";
-import { getBook } from "@/lib/catalogue";
+import { getBook, trailStops } from "@/lib/catalogue";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
 import { galleryDoors } from "@/lib/gallery";
@@ -86,7 +86,7 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
       </div>
 
       {/* A museum's "Start here" five come once its levels are built ("05 · Five museums", build order). */}
-      {journey.length > 0 && <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} />}
+      {journey.length > 0 && <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} stops={trailStops(museum, journey.map((j) => j.id))} />}
 
       <GalleryHall doors={galleryDoors(museum)} />
 
