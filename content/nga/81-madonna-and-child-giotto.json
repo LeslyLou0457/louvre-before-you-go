@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-madonna-and-child-giotto",
+    "title": "Madonna and Child",
+    "artist": "Giotto",
+    "year": "c. 1310/1315",
+    "image": "/images/nga-madonna-and-child-giotto.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Tempera on poplar panel",
+    "dimensions": "1939.1.256",
+    "museumUrl": "https://www.nga.gov/artworks/397-madonna-and-child"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-madonna-and-child-giotto-1",
+      "order": 1,
+      "title": "A real baby on gold",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Giotto painted the Christ Child as a real baby, gripping his mother's finger and reaching for a flower, and gave his figures a solid weight new in his time. His most famous frescoes are in the Arena Chapel in Padua; the story of Cimabue finding him drawing sheep is Vasari's, and may be legend.",
+      "sources": [
+        "https://www.nga.gov/artworks/397-madonna-and-child",
+        "https://en.wikipedia.org/wiki/Giotto",
+        "https://www.gutenberg.org/ebooks/25326"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a shining gold ground, a mother in a deep blue mantle holds her baby. She offers him a flower. He looks up at her and holds on tight.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Watch the baby's hands. Seven hundred years old, and still so familiar."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the baby doing with his hands?",
+          "choices": [
+            {
+              "label": "Raising two fingers to bless us",
+              "next": "b1a"
+            },
+            {
+              "label": "Gripping her finger and reaching for the flower",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Holding a book",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No grown-up blessing here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Holy babies often bless in old paintings.",
+            "truth": "Gripping her finger and reaching for the flower.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He holds his mother's finger the way a real baby does and grabs for the flower she holds.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "His hands are busy with her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Christ Childs hold books.",
+            "truth": "Gripping her finger and reaching for the flower.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where are Giotto's most famous frescoes?",
+          "choices": [
+            {
+              "label": "The Arena Chapel in Padua",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Sistine Chapel in Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "Saint Mark's in Venice",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His wall paintings in the Arena, or Scrovegni, Chapel in Padua, finished around 1305, are his masterpiece.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the most famous chapel of all.",
+            "truth": "The Arena Chapel in Padua.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wrong city, wrong church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice is full of old pictures.",
+            "truth": "The Arena Chapel in Padua.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In Vasari's story, what was young Giotto doing when Cimabue found him?",
+          "choices": [
+            {
+              "label": "Painting a church wall",
+              "next": "b3a"
+            },
+            {
+              "label": "Carving wood",
+              "next": "b3b"
+            },
+            {
+              "label": "Drawing one of his sheep on a stone",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He was out in the fields.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters started in churches.",
+            "truth": "Drawing one of his sheep on a stone.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was drawing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many boys learned a craft.",
+            "truth": "Drawing one of his sheep on a stone.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Vasari says the shepherd boy was scratching a sheep onto a smooth stone. Many scholars now think the story is a legend.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was new about Giotto's figures?",
+          "choices": [
+            {
+              "label": "They were painted on canvas",
+              "next": "b4a"
+            },
+            {
+              "label": "They look solid and three-dimensional",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They have no halos",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It is painted on a poplar panel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many paintings are on canvas.",
+            "truth": "They look solid and three-dimensional.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Giotto gave bodies weight and volume, unlike the flatter line and pattern of his Sienese contemporary Duccio.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Look: punched gold halos.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later painters dropped halos.",
+            "truth": "They look solid and three-dimensional.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 1, look closely at the halos: tiny dots punched into the gold.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Gold above, a real baby below."
+          }
+        }
+      }
+    }
+  ]
+}
