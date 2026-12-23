@@ -258,7 +258,7 @@ export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): st
       : `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="14" height="26" fill="#2a3f8f"/><rect x="14" y="0" width="13" height="26" fill="#fbf9f5"/><rect x="27" y="0" width="13" height="26" fill="#cf3a2c"/></g>`;
   return `${svgOpen("0 -34 252 270", title)}<defs>${filters(u)}</defs>
 <g transform="translate(6 14)">
-<g filter="url(#p${u})"><path d="M184,150 L194,-30" stroke="#7a5532" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(194 -30) rotate(6) scale(1.45)">${pennant}</g></g>
+<g filter="url(#p${u})"><path d="M184,150 L194,-30" stroke="#7a5532" stroke-width="5.5" stroke-linecap="round"/><g transform="translate(194 -30) rotate(6) scale(1.45)">${pennant}<path d="M0,0 L40,13 L0,26Z" fill="none" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/></g></g>
 ${body(u, LULU)}${eyes(100, 74, 1, "#5d8fd0")}${nose(100, 78, 1)}${mouthW(100, 78, 1)}${whiskers(100, 78, 1)}${luluHat(u, look)}
 <g filter="url(#p${u})"><path d="M150,140 Q170,128 184,98" fill="none" stroke="#e4e2df" stroke-width="24" stroke-linecap="round"/>
 <path d="M162,132 q8,-6 12,-14" fill="none" stroke="#9a9794" stroke-width="5" stroke-linecap="round"/>
