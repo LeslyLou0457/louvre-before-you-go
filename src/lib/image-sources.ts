@@ -112,6 +112,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-woman-in-a-striped-dress": "https://www.nga.gov/artworks/61388-woman-striped-dress",
   "nga-veiled-bust": "https://www.nga.gov/artworks/176446-veiled-bust-veiled-nun",
   "nga-bartolome-sureda-y-miserol": "https://www.nga.gov/artworks/985-bartolome-sureda-y-miserol",
+  "nga-american-landscape": "https://www.nga.gov/artworks/230998-american-landscape",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

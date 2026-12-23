@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-american-landscape",
+    "title": "American Landscape",
+    "artist": "Elizabeth Gilbert Jerome",
+    "year": "1872",
+    "image": "/images/nga-american-landscape.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "2025.25.1",
+    "museumUrl": "https://www.nga.gov/artworks/230998-american-landscape"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-american-landscape-1",
+      "order": 1,
+      "title": "She painted anyway",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Elizabeth Gilbert Jerome's stepmother destroyed her early drawings, but she returned to painting as a young woman and made landscapes in the spirit of the Hudson River School, like this glowing lake of 1872.",
+      "sources": [
+        "https://www.nga.gov/artworks/230998-american-landscape",
+        "https://en.wikipedia.org/wiki/Elizabeth_Gilbert_Jerome",
+        "https://en.wikipedia.org/wiki/Hudson_River_School"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A quiet lake, purple mountains, a sky turning gold. Tree trunks and rocks crowd the shore in front.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look for the one sign of people here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What floats on the lake?",
+          "choices": [
+            {
+              "label": "A steamboat",
+              "next": "b1a"
+            },
+            {
+              "label": "A small rowboat",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A flock of swans",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Much smaller.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Steamboats ran on American rivers.",
+            "truth": "A small rowboat.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A tiny rowboat sits on the still water, almost lost in the reflections.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A boat, not birds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Swans suit a calm lake.",
+            "truth": "A small rowboat.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Jerome's stepmother do to discourage her?",
+          "choices": [
+            {
+              "label": "Sent her away to school",
+              "next": "b2a"
+            },
+            {
+              "label": "Sold her paints",
+              "next": "b2b"
+            },
+            {
+              "label": "She destroyed her early drawings",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Something harsher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Families did send girls away.",
+            "truth": "She destroyed her early drawings.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Something harsher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paints were costly.",
+            "truth": "She destroyed her early drawings.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Her stepmother destroyed her drawings when she was a girl. Jerome persisted anyway.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did Jerome begin to paint seriously?",
+          "choices": [
+            {
+              "label": "Years later, as a young woman",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "As a small child, with lessons",
+              "next": "b3b"
+            },
+            {
+              "label": "Only in old age",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Around the age of twenty-seven she took up painting again, and kept going.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Her start was blocked.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters start young.",
+            "truth": "Years later, as a young woman.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Earlier than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters start late.",
+            "truth": "Years later, as a young woman.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which American landscape tradition inspired her?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b4a"
+            },
+            {
+              "label": "The Hudson River School",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Ashcan School",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "An earlier, American tradition.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is famous for landscapes.",
+            "truth": "The Hudson River School.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Like the Hudson River School painters, she made glowing views of America's wild nature.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not that one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is an American school too.",
+            "truth": "The Hudson River School.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 64, look at the lower right corner: she signed it G. Jerome, 1872.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Signed and dated. She wanted it known."
+          }
+        }
+      }
+    }
+  ]
+}
