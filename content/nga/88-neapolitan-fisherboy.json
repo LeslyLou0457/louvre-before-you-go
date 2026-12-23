@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-neapolitan-fisherboy",
+    "title": "Neapolitan Fisherboy (Pêcheur napolitain à la coquille)",
+    "artist": "Jean-Baptiste Carpeaux",
+    "year": "1857–after 1861",
+    "image": "/images/nga-neapolitan-fisherboy.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Marble",
+    "dimensions": "1943.4.89",
+    "museumUrl": "https://www.nga.gov/artworks/12187-neapolitan-fisherboy-pecheur-napolitain-la-coquille"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-neapolitan-fisherboy-1",
+      "order": 1,
+      "title": "Listening to the sea",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Carpeaux made this grinning boy as a prize-winning student in Rome, then showed the marble at the Paris Salon of 1863. A shell to his ear, he listens to the sea. The Empress Eugénie owned it.",
+      "sources": [
+        "https://www.nga.gov/artworks/12187-neapolitan-fisherboy-pecheur-napolitain-la-coquille",
+        "https://en.wikipedia.org/wiki/Jean-Baptiste_Carpeaux",
+        "https://en.wikipedia.org/wiki/Eug%C3%A9nie_de_Montijo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy kneels on a rock, grinning. A long knit cap flops over his curls. He presses something to his ear and holds very still.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh. He is listening to something."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the boy doing with the shell?",
+          "choices": [
+            {
+              "label": "Holding it to his ear to listen",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Blowing it like a horn",
+              "next": "b1b"
+            },
+            {
+              "label": "Hiding it from us",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He presses the shell to his ear, smiling, as if he hears the sea.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is at his ear, not his mouth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shells can be blown like horns.",
+            "truth": "Holding it to his ear to listen.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He holds it up, smiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children hide their treasures.",
+            "truth": "Holding it to his ear to listen.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was Carpeaux when he made the first version?",
+          "choices": [
+            {
+              "label": "In Naples, by the sea",
+              "next": "b2a"
+            },
+            {
+              "label": "In his Paris studio",
+              "next": "b2b"
+            },
+            {
+              "label": "In Rome, as a prize-winning student",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another Italian city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boy is from Naples.",
+            "truth": "In Rome, as a prize-winning student.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was abroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many sculptors worked in Paris.",
+            "truth": "In Rome, as a prize-winning student.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. After winning the Prix de Rome he studied in Rome, and the marble is even signed \"Roma\".",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was the marble shown in 1863?",
+          "choices": [
+            {
+              "label": "At a world's fair in London",
+              "next": "b3a"
+            },
+            {
+              "label": "At the Paris Salon",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In a church in Rome",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "In Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "World fairs showed sculpture.",
+            "truth": "At the Paris Salon.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He showed it at the Paris Salon of 1863, the great annual art show.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It went to Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome is full of marble.",
+            "truth": "At the Paris Salon.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who owned the statue first?",
+          "choices": [
+            {
+              "label": "The Empress Eugénie",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A fishing family in Naples",
+              "next": "b4b"
+            },
+            {
+              "label": "The city of Rome",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It was bought for the Empress Eugénie, wife of Napoleon III, and stood in the Tuileries palace in Paris.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Royalty bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boy is a fisherman.",
+            "truth": "The Empress Eugénie.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "An empress bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He made it in Rome.",
+            "truth": "The Empress Eugénie.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the East Sculpture Hall, walk around him: his long cap flops to one side and his knee rests on a rippled base.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Marble, but he still looks ready to run off."
+          }
+        }
+      }
+    }
+  ]
+}
