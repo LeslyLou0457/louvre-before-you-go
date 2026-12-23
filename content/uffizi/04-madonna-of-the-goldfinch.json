@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-of-the-goldfinch",
+    "title": "Madonna of the Goldfinch",
+    "artist": "Raphael",
+    "year": "Before February 1506",
+    "image": "/images/uffizi-madonna-of-the-goldfinch.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "107 × 77.2 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-of-the-goldfinch-1",
+      "order": 1,
+      "title": "Seventeen pieces",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael painted the Madonna of the Goldfinch in Florence for his friend Lorenzo Nasi's wedding; when a landslide brought down Nasi's house the panel broke into seventeen pieces, which were found and put back together.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/mary-christ-and-the-young-john-the-baptist-known-as-the-madonna-of-the-goldfinch",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Madonna_del_Cardellino"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In a meadow, Mary looks down at two children: the little John the Baptist holds out a goldfinch, and the Christ Child reaches to stroke it.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Two boys and a bird, and their mother watching. I wanted it to feel as easy as a summer afternoon."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Raphael painted it during his years in Florence, as a wedding picture for his friend Lorenzo Nasi.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What happened to Lorenzo Nasi's house, and the painting in it?",
+          "choices": [
+            {
+              "label": "A landslide brought the house down, and the panel broke",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "It burned in a fire",
+              "next": "b1b"
+            },
+            {
+              "label": "Soldiers looted it in a siege",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The hill above collapsed and the house fell; the painting was found in pieces among the ruins.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A disaster, but not fire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fire destroyed many old paintings.",
+            "truth": "A landslide brought the house down and broke the panel.",
+            "evidence": "Vasari, Life of Raphael; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No soldiers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "War is a common fate for old treasures.",
+            "truth": "The house fell in a landslide, with the painting inside.",
+            "evidence": "Vasari, Life of Raphael; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "When did the landslide happen?",
+          "choices": [
+            {
+              "label": "In 1547",
+              "next": "b2a"
+            },
+            {
+              "label": "In 1548",
+              "next": "b2b"
+            },
+            {
+              "label": "The sources disagree: 1547 or 1548",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That's one answer, but not the only one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Uffizi's own page gives 1547.",
+            "truth": "The sources disagree: the Uffizi says 1547, Vasari 9 August 1548, Wikipedia 17 November 1548.",
+            "evidence": "Uffizi object page; Vasari, Life of Raphael; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That's one answer, but not the only one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari, who lived in Florence then, gives 1548.",
+            "truth": "The sources disagree: the Uffizi says 1547, Vasari 9 August 1548, Wikipedia 17 November 1548.",
+            "evidence": "Uffizi object page; Vasari, Life of Raphael; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right. The Uffizi gives 1547; Vasari gives 9 August 1548, and Wikipedia 17 November 1548. All agree it was in the 1540s, some forty years after Raphael painted it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Into how many pieces did the panel break?",
+          "choices": [
+            {
+              "label": "Two halves",
+              "next": "b3a"
+            },
+            {
+              "label": "Seventeen pieces",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Hundreds of tiny fragments",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Many more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A clean split down the middle is how we imagine a panel breaking.",
+            "truth": "It broke into seventeen pieces.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, seventeen. They were found and put back together, and for centuries the joins showed.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Fewer than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A house falling on a painting sounds like it would shatter it to dust.",
+            "truth": "The panel broke into seventeen pieces that could be pieced together.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Vasari says Lorenzo Nasi treasured this painting all his life. Why?",
+          "choices": [
+            {
+              "label": "For Raphael's sake, and for the painting itself",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Because the Medici had ordered it",
+              "next": "b4b"
+            },
+            {
+              "label": "Because it showed his own children",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Vasari says Nasi held it in great veneration as long as he lived, in memory of his friend Raphael and for the excellence of the work."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So many Uffizi paintings began as Medici commissions.",
+            "truth": "It was Nasi's own wedding picture, kept in memory of his friend Raphael; it reached the Medici only later.",
+            "evidence": "Vasari, Life of Raphael; Uffizi object page."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The children are holy figures, not portraits.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons sometimes had their families painted into religious scenes.",
+            "truth": "The children are Christ and the young John the Baptist; Nasi treasured the picture for Raphael's sake.",
+            "evidence": "Vasari, Life of Raphael; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}

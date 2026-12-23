@@ -1,0 +1,284 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-annunciation-leonardo",
+    "title": "Annunciation",
+    "artist": "Leonardo da Vinci",
+    "year": "c. 1472",
+    "image": "/images/uffizi-annunciation-leonardo.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "90 × 222 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/annunciation"
+  },
+  "speakers": {
+    "leonardo": {
+      "name": "Leonardo da Vinci",
+      "kind": "artist",
+      "avatar": "leonardo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-annunciation-leonardo-1",
+      "order": 1,
+      "title": "An angel with real wings",
+      "start": "n1",
+      "narrator": "leonardo",
+      "takeaway": "Leonardo painted the Annunciation young, in Verrocchio's workshop, with an angel's wings studied from a real bird, a lectern copied from Verrocchio's Medici tomb and a Virgin's arm drawn to be seen from the side; it came to the Uffizi from a country church in 1867.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/annunciation",
+        "https://en.wikipedia.org/wiki/Annunciation_(Leonardo)",
+        "https://archive.org/details/northernitalyi00karl"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The angel Gabriel kneels on a lawn in front of a house, holding up a lily. Mary, reading at a marble lectern, raises her hand in reply.",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "I was young and eager. Every leaf, every fold, every feather, I wanted it true."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was this painting before it came to the Uffizi?",
+          "choices": [
+            {
+              "label": "In the Medici palace",
+              "next": "b1a"
+            },
+            {
+              "label": "In Leonardo's own studio in Milan",
+              "next": "b1b"
+            },
+            {
+              "label": "In a small church outside Florence",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So much of the Uffizi came from the Medici that it is easy to assume this did too.",
+            "truth": "It came in 1867 from a church just outside Florence, San Bartolomeo a Monteoliveto.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No, it stayed near Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo did later work in Milan for many years.",
+            "truth": "It hung in a church outside Florence until 1867.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It came to the Uffizi in 1867 from San Bartolomeo a Monteoliveto, just outside the city gate of San Frediano.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at Gabriel's wings. What did Leonardo base them on?",
+          "choices": [
+            {
+              "label": "The wings of a real bird",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Wooden wings from a church play",
+              "next": "b2b"
+            },
+            {
+              "label": "Drawings of his flying machine",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Leonardo painted them like a living bird's: the Uffizi says a mighty bird of prey.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A fun guess, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florentine festivals did dress actors as angels.",
+            "truth": "The wings follow a real bird's wings.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Those came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo is famous for studying flight.",
+            "truth": "Here he simply painted the angel's wings like a real bird's.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Gabriel casts a shadow on the grass, and the folds of his clothes look studied from life.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Mary's right arm looks oddly long. Why might that be?",
+          "choices": [
+            {
+              "label": "Leonardo couldn't draw arms yet",
+              "next": "b3a"
+            },
+            {
+              "label": "It was meant to be seen from the side",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A restorer stretched it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He could.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is an early work, so a beginner's mistake sounds likely.",
+            "truth": "It may be a deliberate correction for a viewer standing to the right.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Perhaps. The Uffizi and other scholars suggest Leonardo, already studying optics, drew it for a viewer standing to the right, below a side altar.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a restorer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings are often retouched.",
+            "truth": "The long arm is in Leonardo's design, perhaps planned for a side view.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Mary's carved marble lectern copies a real monument. Which one?",
+          "choices": [
+            {
+              "label": "An ancient Roman altar",
+              "next": "b4a"
+            },
+            {
+              "label": "The baptismal font of Florence's Baptistery",
+              "next": "b4b"
+            },
+            {
+              "label": "Verrocchio's Medici tomb in San Lorenzo",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It looks antique, but its model was new.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its carved shapes look antique.",
+            "truth": "It copies Verrocchio's tomb of Piero and Giovanni de' Medici in San Lorenzo.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A carved stone basin in Florence's most famous church building sounds plausible.",
+            "truth": "The model was Verrocchio's Medici tomb in San Lorenzo.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. It copies the tomb that Leonardo's master, Andrea del Verrocchio, made for Piero and Giovanni de' Medici in the church of San Lorenzo.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "When Leonardo painted this, where was he working?",
+          "choices": [
+            {
+              "label": "In Andrea del Verrocchio's workshop",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "At the Duke of Milan's court",
+              "next": "b5b"
+            },
+            {
+              "label": "In Rome, for the pope",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It is one of his early works, painted while he was still in Verrocchio's workshop in Florence."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Too early for Milan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo did later serve the Duke of Milan.",
+            "truth": "He was still in Verrocchio's workshop in Florence.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not Rome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many great Renaissance commissions came from Rome.",
+            "truth": "He was a young painter in Verrocchio's workshop in Florence.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
