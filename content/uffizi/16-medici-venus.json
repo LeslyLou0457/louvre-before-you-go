@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-medici-venus",
+    "title": "Medici Venus",
+    "artist": "Hellenistic art",
+    "year": "Late 2nd–early 1st century BC",
+    "image": "/images/uffizi-medici-venus.jpg",
+    "imageCredit": "Photo: Sailko via Wikimedia Commons · CC BY 3.0",
+    "medium": "Parian marble of the lychnite variant (statue); Pentelic marble (base)",
+    "dimensions": "h. 153 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/medici-venus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-medici-venus-1",
+      "order": 1,
+      "title": "The most famous goddess of the Grand Tour",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Medici Venus is an ancient marble copy of the type of Praxiteles' Aphrodite of Knidos; the signature of \"Cleomenes\" on her base is not her own, she came from Rome to the Tribune of the Uffizi in the 1670s, and Napoleon's France carried her to Paris until his fall.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/medici-venus",
+        "https://en.wikipedia.org/wiki/Venus_de'_Medici"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A marble goddess of love stands in the middle of the octagonal Tribune, turning her head as if someone has just walked in, and covering herself with her hands.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "For two hundred years, travellers came to Florence just to stand where you are standing now."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which famous ancient statue was her model?",
+          "choices": [
+            {
+              "label": "The Venus de Milo",
+              "next": "b1a"
+            },
+            {
+              "label": "Praxiteles' Aphrodite of Knidos",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A statue of Cleopatra",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Another famous Venus, but not the model.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the best-known ancient Venus today.",
+            "truth": "She follows the type of Praxiteles' Aphrodite of Knidos.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She follows the famous Aphrodite of Knidos created by Praxiteles in the 4th century BC, copied and re-imagined many times in Greek and Roman times.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No, she is the goddess of love.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cleopatra is the most famous ancient beauty.",
+            "truth": "Her model was Praxiteles' Aphrodite of Knidos.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Her base is signed by \"Cleomenes of Athens\". Did Cleomenes carve her?",
+          "choices": [
+            {
+              "label": "Yes, it is his signature",
+              "next": "b2a"
+            },
+            {
+              "label": "Yes, he carved the arms only",
+              "next": "b2b"
+            },
+            {
+              "label": "Probably not: the signature isn't hers",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The signature is real, but it doesn't belong to her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A signature usually settles the question.",
+            "truth": "The signed base came from another ancient statue and was fitted to her.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No, the arms were restored much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient statues were often repaired.",
+            "truth": "The inscription is not original to her; the base was added.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The inscription is not original to the statue: the Uffizi explains that a signed base from another ancient work was adapted to her, and her name has been tied to Cleomenes ever since.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was she before she came to the Tribune?",
+          "choices": [
+            {
+              "label": "In Rome",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "At the bottom of the sea off Greece",
+              "next": "b3b"
+            },
+            {
+              "label": "In Athens",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She was in Rome, in the Medici's villa, before she was sent to Florence in the 1670s and set up in the Tribune.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is another statue's story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many ancient bronzes were found in shipwrecks.",
+            "truth": "She came from Rome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She may have been made by an Athenian, but she came to Florence from Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The base names an Athenian sculptor.",
+            "truth": "She was sent to Florence from Rome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In Napoleon's time, she left Florence for a while. Where did she go?",
+          "choices": [
+            {
+              "label": "To London, to be copied",
+              "next": "b4a"
+            },
+            {
+              "label": "To Paris, until Napoleon fell",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "To a Swiss bank vault",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Copies were made, but she went to Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "British Grand Tourists adored her.",
+            "truth": "The French took her to Paris; she came back after Napoleon's fall.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The French took her to Paris, where she was shown in the Musée Napoléon, and she returned to Florence after Napoleon's fall. The Uffizi says she was confiscated in 1802, Wikipedia says shipped in 1803."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Treasures do get hidden in wartime.",
+            "truth": "She went to Paris, and came back.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

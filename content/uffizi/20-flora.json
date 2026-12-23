@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-flora",
+    "title": "Flora",
+    "artist": "Titian",
+    "year": "c. 1517",
+    "image": "/images/uffizi-flora.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "79.7 × 63.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/titian-flora"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-flora-1",
+      "order": 1,
+      "title": "A beauty with a handful of spring",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Titian's Flora is a young woman holding spring flowers, named after the goddess of spring because of them; a Spanish ambassador in Amsterdam sold her to Archduke Leopold Wilhelm, she came to Florence in an exchange with Vienna, and what she means is still argued: goddess, bride or courtesan.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/titian-flora",
+        "https://en.wikipedia.org/wiki/Flora_(Titian)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman with long loose hair, in a white robe slipping from one shoulder, turns her head and holds out a handful of flowers.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Call her a goddess if you like. I wanted you to see a real, living beauty."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is she called Flora?",
+          "choices": [
+            {
+              "label": "Because of the spring flowers in her hand",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Because Titian wrote it on the frame",
+              "next": "b1b"
+            },
+            {
+              "label": "It was the model's real name",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The flowers she holds made people name her after Flora, the ancient goddess of spring and flowers.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Titian did not name her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some pictures carry painted titles.",
+            "truth": "The name came later, from the flowers she holds.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "We do not know her name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits are usually named after the sitter.",
+            "truth": "Flora is the goddess of spring, chosen because of the flowers.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who sold the painting to Archduke Leopold Wilhelm of Austria?",
+          "choices": [
+            {
+              "label": "Titian's own son",
+              "next": "b2a"
+            },
+            {
+              "label": "A Medici grand duke",
+              "next": "b2b"
+            },
+            {
+              "label": "The Spanish ambassador in Amsterdam",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters' heirs often sold their work.",
+            "truth": "The Spanish ambassador in Amsterdam sold it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The Medici line got it later, from Vienna.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in Florence now.",
+            "truth": "The seller was the Spanish ambassador in Amsterdam.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In the 17th century the Spanish ambassador in Amsterdam sold it to the Archduke.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did it come from Vienna to Florence?",
+          "choices": [
+            {
+              "label": "Napoleon brought it as a gift",
+              "next": "b3a"
+            },
+            {
+              "label": "In an exchange of artworks",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was stolen and found in Florence",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Napoleon moved many paintings.",
+            "truth": "Vienna and the Uffizi exchanged artworks.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was one of the works swapped between the imperial gallery in Vienna and the grand dukes of Tuscany; the Uffizi dates the exchange to 1793.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No theft.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous paintings do get stolen.",
+            "truth": "It came in an exchange with Vienna.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "So who is she really?",
+          "choices": [
+            {
+              "label": "Certainly the goddess Flora",
+              "next": "b4a"
+            },
+            {
+              "label": "Titian's wife",
+              "next": "b4b"
+            },
+            {
+              "label": "Nobody knows: the meaning is disputed",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The name is a later reading.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is the title.",
+            "truth": "Her meaning is disputed: goddess, bride, courtesan, or simply ideal beauty.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters often painted their wives.",
+            "truth": "Her identity and meaning are disputed.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Some read her as a courtesan, from inscriptions on 16th-century copies; others as a symbol of love in marriage; the Uffizi sees an image of ideal female beauty rather than surely the goddess."
+        }
+      }
+    }
+  ]
+}
