@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-durer",
+    "title": "Adoration of the Magi",
+    "artist": "Albrecht Dürer",
+    "year": "1504",
+    "image": "/images/uffizi-adoration-of-the-magi-durer.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "99 × 113.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-durer"
+  },
+  "speakers": {
+    "durer": {
+      "name": "Albrecht Dürer",
+      "kind": "artist",
+      "avatar": "durer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-durer-1",
+      "order": 1,
+      "title": "A king with my face",
+      "start": "n1",
+      "narrator": "durer",
+      "takeaway": "Dürer painted this Adoration in 1504, between his trips to Italy, mixing northern detail with Italian space; the long-haired king in profile is thought to be Dürer himself, and his AD monogram sits on a stone in front.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/adoration-of-the-magi-durer",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Dürer)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary shows the Child to three kings among broken arches. One old king kneels, another stands in profile with long golden curls, and the third, dressed in rich clothes, stands apart on the right.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "Look closely at the king with the golden curls. You may have seen that face before."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is thought to be the model for the king with long golden curls?",
+          "choices": [
+            {
+              "label": "The Emperor Maximilian",
+              "next": "b1a"
+            },
+            {
+              "label": "Dürer himself",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the emperor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings in paintings were sometimes real rulers.",
+            "truth": "He is thought to be Dürer himself.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The king in profile, with long blond curls and a beard, is thought to be Dürer's own face, well known from his self-portraits.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Leonardo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Uffizi finds the king \"Leonardesque\" in style.",
+            "truth": "The face is thought to be Dürer's own.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is carved on the stone in the foreground besides the date?",
+          "choices": [
+            {
+              "label": "Dürer's monogram, AD",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The names of the three kings",
+              "next": "b2b"
+            },
+            {
+              "label": "A prayer in Latin",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Dürer signed it with his famous monogram on the stone in front, near Mary.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No names.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings are sometimes labelled.",
+            "truth": "It is Dürer's monogram.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a prayer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Altarpieces often carry prayers.",
+            "truth": "The stone carries the date and the AD monogram.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Had Dürer been to Italy when he painted this?",
+          "choices": [
+            {
+              "label": "No, he never went",
+              "next": "b3a"
+            },
+            {
+              "label": "Yes, he lived there for good",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes, once, and it shows in the painting",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He did go.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dürer is the great German painter.",
+            "truth": "He had already been once, and later went again.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He went home again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting looks very Italian.",
+            "truth": "He had made one trip, with a second still to come.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He had made one trip to Italy and mixes northern detail with an Italian sense of space and solid figures."
+        }
+      }
+    }
+  ]
+}
