@@ -119,6 +119,9 @@
 //   powers       Signed albumen photograph, c. 1860s: embroidered skullcap,
 //                grey-white hair at the sides, short white chin beard, dark
 //                suit and loose cravat.
+//   duncanson    Photograph, c. 1860s, photographer unknown: warm brown skin,
+//                bald crown with dark curly hair at the sides, heavy
+//                moustache, dark coat and white collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
