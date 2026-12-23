@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, twenty-three for the NGA)
+#    (three in October, eight more in heads v2, December 2026, twenty-five for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -544,6 +544,44 @@ g += P("M99,98 C97,106 94,112 92,117 C95,121 103,122 107,119 C106,113 104,106 10
 g += P("M84,128 C88,120 96,119 100,123 C104,119 112,120 116,128 C112,132 108,128 100,127 C92,128 88,132 84,128Z", "#3A2618")
 g += E(84, 116, 5, 3, "#E09A84") + E(116, 116, 5, 3, "#E09A84")
 NEW["gauguin"] = (g, eyes(108, c="#3A2A20"), mouth(135, "#9A5A4A"))
+
+# ---- NGA heads, batch 13 (December 2026; sheet in museums/nga/design/heads13/) ----
+# --- Filippino Lippi: self-portrait in the fresco "Disputation with Simon Magus and Crucifixion
+# of Saint Peter", Brancacci Chapel, Santa Maria del Carmine, Florence, c. 1482-85 (Commons
+# "Filippino Lippi 007.jpg", Yorck Project, public domain). Young, clean-shaven, thick curly
+# dark-brown hair to the jaw, deep-blue soft cap, long straight nose, brown eyes, green cloak with
+# a white collar over a red garment.
+g = P(SH, "#7FB59A") + P("M70,150 L86,140 L100,152 L114,140 L130,150 L130,166 L70,166Z", "#8A2E2A")
+g += P("M60,166 C66,150 78,142 90,141 L84,166Z", "#7FB59A") + P("M86,140 L100,150 L114,140 C110,145 90,145 86,140Z", "#F2EEE6")
+g += P(NECK, "#D9A47C")
+g += P(blob(68, 108, 20, 30, 1301, .55, 12), "#4A2E1C") + P(blob(132, 108, 20, 30, 1302, .55, 12), "#4A2E1C")
+g += P(blob(66, 132, 11, 10, 1305, .6, 9), "#4A2E1C") + P(blob(134, 132, 11, 10, 1306, .6, 9), "#4A2E1C")
+g += P(FACE, "#E6B48C")
+g += P("M64,96 C60,70 76,54 100,54 C124,54 140,70 136,96 C130,84 122,78 112,76 C102,74 94,74 86,76 C76,80 68,86 64,96Z", "#4A2E1C")
+g += P(blob(72, 78, 10, 10, 1303, .5, 9), "#4A2E1C") + P(blob(128, 78, 10, 10, 1304, .5, 9), "#4A2E1C")
+g += P("M56,80 C54,48 78,30 106,30 C134,30 150,46 150,70 C150,78 146,84 142,84 C134,70 118,62 100,62 C82,62 68,70 60,84 C57,84 56,82 56,80Z", "#2F4F8C")
+g += S("M64,70 C80,58 120,56 140,66", "#24407A", 2.5, .7)
+g += S("M80,95 C86,92 92,92 96,95", "#4A2E1C", 3, .9) + S("M104,95 C108,92 114,92 120,95", "#4A2E1C", 3, .9)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#C98E6A") + S("M95,118 C98,120 102,121 105,119", "#A8705A", 2, .8)
+g += E(84, 117, 5, 3, "#E0907A") + E(116, 117, 5, 3, "#E0907A")
+NEW["filippino"] = (g, eyes(108, c="#5A3A22"), mouth(133, "#A85A4A"))
+
+# --- Diego Velázquez: self-portrait, c. 1650, Museo de Bellas Artes, Valencia (Commons
+# "Diego Velázquez - Self-Portrait - WGA24430.jpg", public domain). Olive skin, long dark hair
+# parted and falling in a full mass to the jaw, heavy eyebrows, upturned moustache, small tuft
+# under the lip, flat white golilla collar, black clothes.
+g = P(SH, "#22201E") + P("M52,150 C70,138 130,138 148,150 C142,158 122,160 100,160 C78,160 58,158 52,150Z", "#F2EEE6")
+g += P(NECK, "#D2A07C")
+g += P(blob(62, 104, 23, 33, 1311, .5, 12), "#2A1E18") + P(blob(138, 104, 23, 33, 1312, .5, 12), "#2A1E18")
+g += P(FACE, "#E0B08A")
+g += P("M62,98 C56,64 78,44 102,44 C126,44 144,62 138,98 C132,82 124,72 110,68 L102,62 L96,68 C82,72 70,82 62,98Z", "#2A1E18")
+g += S("M78,93 C85,89 92,89 97,93", "#2A1E18", 4, .95) + S("M103,93 C108,89 115,89 122,93", "#2A1E18", 4, .95)
+g += S("M82,103 C86,101 92,101 96,103", "#A87A5A", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#A87A5A", 2, .8)
+g += P("M99,96 C97,106 94,112 92,118 C95,122 104,123 108,119 C106,112 104,104 102,96Z", "#C48A66") + S("M93,118 C97,121 103,122 107,119", "#9A6448", 2, .8)
+g += P("M100,123 C92,121 86,123 80,119 C82,125 90,128 100,127 C110,128 118,125 120,119 C114,123 108,121 100,123Z", "#2A1E18") + S("M80,119 C78,116 77,113 78,110", "#2A1E18", 2.5, .9) + S("M120,119 C122,116 123,113 122,110", "#2A1E18", 2.5, .9)
+g += P("M98,140 L102,140 L101,146 L99,146Z", "#2A1E18")
+g += E(84, 116, 4, 3, "#D88A74") + E(116, 116, 4, 3, "#D88A74")
+NEW["velazquez"] = (g, eyes(108, c="#2A1E18"), mouth(134, "#9A5A4A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

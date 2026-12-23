@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-tobias-and-the-angel",
+    "title": "Tobias and the Angel",
+    "artist": "Filippino Lippi",
+    "year": "c. 1475/1480",
+    "image": "/images/nga-tobias-and-the-angel.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil and tempera on poplar panel",
+    "dimensions": "1939.1.229",
+    "museumUrl": "https://www.nga.gov/artworks/370-tobias-and-angel"
+  },
+  "speakers": {
+    "filippino": {
+      "name": "Filippino Lippi",
+      "kind": "artist",
+      "avatar": "filippino"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-tobias-and-the-angel-1",
+      "order": 1,
+      "title": "A walk with an angel",
+      "start": "n1",
+      "narrator": "filippino",
+      "takeaway": "Filippino painted young Tobias walking arm in arm with the archangel Raphael, disguised as a traveller. The fish's gall will cure his father's blindness, the angel carries a little gold pot for the cure, and the dog of the story trots along. It was once sold as a Pollaiuolo.",
+      "sources": [
+        "https://www.nga.gov/artworks/370-tobias-and-angel",
+        "https://en.wikipedia.org/wiki/Tobias_and_the_Angel_(Filippino_Lippi)",
+        "https://www.gutenberg.org/ebooks/124",
+        "https://www.gutenberg.org/ebooks/28420"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy in a pink cloak walks arm in arm with a winged figure in sky blue. A fish dangles from the boy's hand; a small white dog trots at their feet.",
+          "voice": {
+            "speaker": "filippino",
+            "kind": "imagined",
+            "text": "Two travellers, one secret. Only one of them is human."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which angel walks with Tobias, and in what disguise?",
+          "choices": [
+            {
+              "label": "Gabriel, dressed as a shepherd",
+              "next": "b1a"
+            },
+            {
+              "label": "Michael, dressed as a soldier",
+              "next": "b1b"
+            },
+            {
+              "label": "Raphael, disguised as a man named Azarias",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Gabriel brings messages, not company.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gabriel is the best-known angel.",
+            "truth": "Raphael, disguised as a man named Azarias.",
+            "evidence": "the Book of Tobit; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Michael fights; he is not in this story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Michael is often painted with Raphael.",
+            "truth": "Raphael, disguised as a man named Azarias.",
+            "evidence": "the Book of Tobit; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. In the Book of Tobit, the archangel Raphael offers himself as a travelling companion and gives the name Azarias.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What will the fish be used for?",
+          "choices": [
+            {
+              "label": "Its gall will cure his father's blind eyes",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is a gift for his bride's family",
+              "next": "b2b"
+            },
+            {
+              "label": "It is supper for the road",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The angel tells Tobias to keep the gall. Rubbed on his father Tobit's eyes, it makes the whiteness peel away, and Tobit sees again.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is medicine, not a present.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A gift seems plausible.",
+            "truth": "Its gall will cure his father's blind eyes.",
+            "evidence": "the Book of Tobit; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The important part is the gall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Travellers caught fish to eat.",
+            "truth": "Its gall will cure his father's blind eyes.",
+            "evidence": "the Book of Tobit; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the angel carry in his right hand?",
+          "choices": [
+            {
+              "label": "A purse of coins",
+              "next": "b3a"
+            },
+            {
+              "label": "A small gold pot for the cure",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A key",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at the shape: a little pot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tobias is travelling to collect a debt.",
+            "truth": "A small gold pot for the cure.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The little gold vessel is a mortar, ready for making the remedy from the fish.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No key: a small gold vessel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saints often hold keys.",
+            "truth": "A small gold pot for the cure.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1879 and 1887 it was sold in London as whose work?",
+          "choices": [
+            {
+              "label": "Antonio Pollaiuolo's",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo da Vinci's",
+              "next": "b4b"
+            },
+            {
+              "label": "Fra Angelico's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Both sales called it a Pollaiuolo. His own Tobias and the Angel has a very similar design. Today the museum gives it to the young Filippino.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The sales named another painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous Florentine name.",
+            "truth": "Antonio Pollaiuolo's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The sales named another painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An angel suggests Angelico.",
+            "truth": "Antonio Pollaiuolo's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "After his father, who trained the young Filippino?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b5a"
+            },
+            {
+              "label": "Sandro Botticelli",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Andrea del Verrocchio",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "His teacher was Botticelli.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous Florentine name.",
+            "truth": "Sandro Botticelli.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. His father, the painter Fra Filippo Lippi, taught him first. After his father's death he learned from Botticelli.",
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "His teacher was Botticelli.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another great Florentine teacher.",
+            "truth": "Sandro Botticelli.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 7, find the little white dog at the angel's feet. In the story, it follows Tobias all the way.",
+          "voice": {
+            "speaker": "filippino",
+            "kind": "imagined",
+            "text": "Every good journey needs a dog."
+          }
+        }
+      }
+    }
+  ]
+}
