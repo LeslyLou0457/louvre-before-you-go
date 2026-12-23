@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-and-four-saints-rosso",
+    "title": "Enthroned Madonna and Child with Four Saints",
+    "artist": "Rosso Fiorentino",
+    "year": "1518",
+    "image": "/images/uffizi-madonna-and-four-saints-rosso.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "172 × 141 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/rosso-fiorentino-madonna-and-child"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-and-four-saints-rosso-1",
+      "order": 1,
+      "title": "Saints or devils?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The director of Florence's great hospital, Santa Maria Nuova, ordered this altarpiece from young Rosso in 1518, then refused it: its wild, gaunt saints looked to him like devils.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/rosso-fiorentino-madonna-and-child",
+        "https://www.gutenberg.org/ebooks/28421"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits enthroned with the Child, four saints crowded around her. Their faces are sharp, strange and restless, nothing like the calm saints of the generation before.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Most saints look kind. These look like they have not slept in weeks."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered the altarpiece?",
+          "choices": [
+            {
+              "label": "The Medici Pope",
+              "next": "b1a"
+            },
+            {
+              "label": "The director of the hospital of Santa Maria Nuova",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Rosso's teacher, Andrea del Sarto",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Popes ordered many altarpieces.",
+            "truth": "The director of the hospital of Santa Maria Nuova ordered it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The hospital's director, the monk Leonardo Buonafede, commissioned it in 1518.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his teacher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rosso trained in Andrea's workshop.",
+            "truth": "The hospital director ordered it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did the patron refuse it?",
+          "choices": [
+            {
+              "label": "The saints looked to him like devils",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It was too small",
+              "next": "b2b"
+            },
+            {
+              "label": "It was painted on the wrong wood",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Seeing the wild, desperate faces, he said the saints looked like devils, and he refused the picture.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Size was not the complaint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons sometimes rejected works for size.",
+            "truth": "He hated the saints' faces.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the complaint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Contracts could specify materials.",
+            "truth": "He said the saints looked like devils.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "\"Rosso\" means red in Italian. Why was he called that?",
+          "choices": [
+            {
+              "label": "He always dressed in red",
+              "next": "b3a"
+            },
+            {
+              "label": "He loved red paint",
+              "next": "b3b"
+            },
+            {
+              "label": "He had red hair",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not his clothes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Red clothes would be a natural reason.",
+            "truth": "The name came from his red hair.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not his paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters were sometimes named for their colours.",
+            "truth": "He had red hair.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Giovanni Battista di Jacopo got the nickname Rosso, \"red\", from the colour of his hair."
+        }
+      }
+    }
+  ]
+}

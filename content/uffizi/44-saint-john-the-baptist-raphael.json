@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-saint-john-the-baptist-raphael",
+    "title": "Saint John the Baptist as a Boy",
+    "artist": "Raphael",
+    "year": "c. 1518",
+    "image": "/images/uffizi-saint-john-the-baptist-raphael.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "163 × 147 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/raphael-st-john"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-saint-john-the-baptist-raphael-1",
+      "order": 1,
+      "title": "A boy in the desert",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "The young John the Baptist points to a cross and holds a scroll with his words about the Lamb of God; Raphael painted it for Cardinal Colonna, who gave it to the doctor who cured him, and scholars still debate how much of it Raphael painted himself.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/raphael-st-john",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy sits alone on a rock in the wilderness, almost naked. He raises one finger high beside a tall, thin cross, and holds a scroll in his other hand.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "He is only a boy, but he already knows what he has to say."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "His scroll ends with the word DEI. What is the full phrase?",
+          "choices": [
+            {
+              "label": "Glory to God",
+              "next": "b1a"
+            },
+            {
+              "label": "Behold the Lamb of God",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In the name of God",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not that phrase.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Dei\" means \"of God\" and appears in many prayers.",
+            "truth": "It ends \"Ecce Agnus Dei\".",
+            "evidence": "Uffizi object page; Bible, John 1:29."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. DEI ends ECCE AGNUS DEI, John's words when he recognised Jesus.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not that phrase.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a blessing.",
+            "truth": "John's words are \"Behold the Lamb of God\".",
+            "evidence": "Uffizi object page; Bible, John 1:29."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Raphael painted it for Cardinal Colonna. Who got it next?",
+          "choices": [
+            {
+              "label": "The doctor who had cured the Cardinal",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "Raphael's pupil Giulio Romano",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Colonna loved the picture, but gave it to his physician, Jacopo da Carpi; later it passed to Francesco Benintendi in Florence.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cardinals often gave gifts to popes.",
+            "truth": "It went to his doctor, Jacopo da Carpi.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not as owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His name comes up in the debate over who painted it.",
+            "truth": "It went to the doctor Jacopo da Carpi.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Raphael paint all of it himself?",
+          "choices": [
+            {
+              "label": "Yes, every stroke, as everyone agrees",
+              "next": "b3a"
+            },
+            {
+              "label": "No, it is a later copy",
+              "next": "b3b"
+            },
+            {
+              "label": "Debated: Vasari says Raphael; some critics see his pupils",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not everyone agrees.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari names Raphael as the painter.",
+            "truth": "Critics debate how much his pupils did.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Neither source says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Raphael pictures were copied.",
+            "truth": "The debate is about pupils' help, not a copy.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. Vasari credits Raphael. The Uffizi notes that some critics think it entirely his, while others see the hands of his pupils Giulio Romano and Giovan Francesco Penni."
+        }
+      }
+    }
+  ]
+}
