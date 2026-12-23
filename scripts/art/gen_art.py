@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, nineteen for the NGA)
+#    (three in October, eight more in heads v2, December 2026, twenty-one for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -464,6 +464,49 @@ g += S("M81,98 C85,96 90,96 93,98", "#2A2220", 2.4, .9) + S("M107,98 C110,96 115
 g += E(82, 118, 7, 4.4, "#E8907C") + E(118, 118, 7, 4.4, "#E8907C")
 g += nose(116, "#D08468")
 NEW["bingham"] = (g, eyes(104, c="#3A3430"), mouth(130, "#B8483C"))
+
+# ---- NGA heads, batch 9 (December 2026; sheet in museums/nga/design/heads9/) ----
+# --- George Inness: cabinet card by Napoleon Sarony, after 1875 (Commons "George Inness by
+# Napoleon Sarony.jpg", public domain). Dark wavy hair swept back over the ears, high forehead,
+# small oval wire spectacles, long dark beard going grey at the chin, moustache, dark coat with a
+# velvet collar over a white shirt.
+g = P(SH, "#2A2624") + P("M76,146 C84,140 92,142 100,150 C108,142 116,140 124,146 L118,160 L82,160Z", "#4A4038") + P(NECK, "#EFC8A6")
+g += P(blob(66, 98, 12, 18, 901, .3, 9), "#3A2E26") + P(blob(134, 98, 12, 18, 902, .3, 9), "#3A2E26")
+g += P(FACE, "#F0C9A6")
+g += P("M66,96 C60,68 80,48 102,48 C124,48 140,64 134,94 C130,78 124,64 112,58 C100,55 86,57 78,63 C72,72 68,84 66,96Z", "#3A2E26")
+g += P(blob(84, 54, 11, 6, 903, .35, 8), "#3A2E26") + P(blob(118, 54, 10, 6, 904, .35, 8), "#3A2E26")
+# long beard from the cheeks to well below the chin, greying at the tip
+g += P("M76,116 C74,140 84,170 100,184 C116,170 126,140 124,116 C122,124 116,132 112,130 C106,126 94,126 88,130 C84,132 78,124 72,114Z", "#4A3C32")
+g += P("M90,160 C94,172 98,180 100,184 C104,178 108,170 110,160 C104,166 96,166 90,160Z", "#8A8078")
+g += P("M84,126 C90,119 96,120 100,123 C104,120 110,119 116,126 C110,130 104,128 100,128 C96,128 90,130 84,126Z", "#3A2E26")
+g += S("M81,97 C85,95 90,95 93,97", "#3A2E26", 2.4, .9) + S("M107,97 C110,95 115,95 119,97", "#3A2E26", 2.4, .9)
+g += E(83, 116, 5, 3.2, "#E8A090") + E(117, 116, 5, 3.2, "#E8A090")
+g += nose(115, "#D09078")
+# small oval wire spectacles
+spec = '<ellipse cx="86" cy="105" rx="8" ry="5.6" fill="none" stroke="#8A7A5A" stroke-width="1.4"/>'
+spec += '<ellipse cx="114" cy="105" rx="8" ry="5.6" fill="none" stroke="#8A7A5A" stroke-width="1.4"/>'
+spec += S("M94,104 C97,102 103,102 106,104", "#8A7A5A", 1.2, .9) + S("M78,104 L68,101", "#8A7A5A", 1.1, .8) + S("M122,104 L132,101", "#8A7A5A", 1.1, .8)
+NEW["inness"] = (g, eyes(105, c="#3A3430") + spec, mouth(134, "#B05048"))
+
+# --- Hiram Powers: albumen photograph, c. 1860s, signed "Hiram Powers" (en.wikipedia
+# "Hiram_Powers1.jpg"). Embroidered round skullcap, grey-white hair at the sides, deep-set
+# eyes under strong brows, long nose, short white chin beard, dark suit and loose dark cravat.
+g = P(SH, "#2A2A30") + P("M84,142 L90,156 L100,148 L110,156 L116,142 C110,148 90,148 84,142Z", "#F2EEE6")
+g += P("M90,150 C94,146 106,146 110,150 C106,158 94,158 90,150Z", "#3A3440") + P(NECK, "#EEC9AC")
+g += P(blob(68, 100, 9, 14, 911, .35, 9), "#E6E2DA") + P(blob(132, 100, 9, 14, 912, .35, 9), "#E6E2DA")
+g += P(FACE, "#EFC9AA")
+# the embroidered skullcap
+g += P("M70,80 C70,58 84,48 100,48 C116,48 130,58 130,80 C120,74 110,72 100,72 C90,72 80,74 70,80Z", "#8A5A48")
+g += S("M74,72 C86,66 114,66 126,72", "#C89A70", 1.4, .8) + S("M76,62 C88,56 112,56 124,62", "#C89A70", 1.2, .7)
+for i, x in enumerate([82, 92, 102, 112, 120]):
+    g += E(x, 66 - (i % 2) * 6, 1.6, 1.6, "#D8B080")
+# short white chin beard
+g += P("M80,128 C82,146 90,162 100,166 C110,162 118,146 120,128 C114,136 108,140 100,140 C92,140 86,136 80,128Z", "#F0EEE8")
+g += P("M88,127 C94,123 98,124 100,125 C102,124 106,123 112,127 C106,129 104,128 100,128 C96,128 94,129 88,127Z", "#E2DED6")
+g += S("M80,97 C85,94 90,94 94,97", "#6A6460", 2.8, .9) + S("M106,97 C110,94 115,94 120,97", "#6A6460", 2.8, .9)
+g += E(84, 116, 5, 3.2, "#E4A090") + E(116, 116, 5, 3.2, "#E4A090")
+g += nose(117, "#CC8C74")
+NEW["powers"] = (g, eyes(105, c="#3A3A40"), mouth(134, "#B05048"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-lackawanna-valley",
+    "title": "The Lackawanna Valley",
+    "artist": "George Inness",
+    "year": "c. 1856",
+    "image": "/images/nga-lackawanna-valley.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "86 × 127.5 cm",
+    "museumUrl": "https://www.nga.gov/artworks/30776-lackawanna-valley"
+  },
+  "speakers": {
+    "inness": {
+      "name": "George Inness",
+      "kind": "artist",
+      "avatar": "inness"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-lackawanna-valley-1",
+      "order": 1,
+      "title": "A valley for the railroad",
+      "start": "n1",
+      "narrator": "inness",
+      "takeaway": "Inness painted the valley around Scranton, Pennsylvania, for the Delaware, Lackawanna and Western Railroad to advertise its line. A train steams past the company's first roundhouse, and tree stumps fill the meadow where forest was cut. The railroad later sold the picture, and by 1891 it was back with Inness.",
+      "sources": [
+        "https://www.nga.gov/artworks/30776-lackawanna-valley",
+        "https://archive.org/details/cu31924015712304",
+        "https://en.wikipedia.org/wiki/The_Lackawanna_Valley"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man lounges under a tall tree. Below, a steam train puffs across the fields toward a town of red buildings, with hazy hills beyond.",
+          "voice": {
+            "speaker": "inness",
+            "kind": "imagined",
+            "text": "A railroad hired me. So the train gets the best spot."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who asked Inness to paint this view?",
+          "choices": [
+            {
+              "label": "A coal-mine owner",
+              "next": "b1a"
+            },
+            {
+              "label": "A railroad company",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The town council of Scranton",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was the railway.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The railroad served coal mines.",
+            "truth": "The Delaware, Lackawanna and Western Railroad.",
+            "evidence": "National Gallery record; Inness Jr. (1917); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Delaware, Lackawanna and Western Railroad commissioned it to advertise its line through the valley.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A business paid for it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Towns liked to show off growth.",
+            "truth": "The railroad company.",
+            "evidence": "National Gallery record; Inness Jr. (1917); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What fills the meadow in front of the man?",
+          "choices": [
+            {
+              "label": "Grazing sheep",
+              "next": "b2a"
+            },
+            {
+              "label": "Haystacks",
+              "next": "b2b"
+            },
+            {
+              "label": "Tree stumps",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look closer at the dark shapes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Meadows often hold flocks.",
+            "truth": "Tree stumps.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They're cut wood, not hay.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The shapes are small and scattered.",
+            "truth": "Tree stumps.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Dark stumps dot the meadow, cut close to the ground. The woods that once stood here have been cleared.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the big round building beside the tracks?",
+          "choices": [
+            {
+              "label": "A roundhouse for trains",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A church",
+              "next": "b3b"
+            },
+            {
+              "label": "A gas tank",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is the railroad's first roundhouse at Scranton, with a high domed roof. When the painting was sold in 1927, it was even called The First Roundhouse.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The church is the steeple to the left.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its dome looks grand.",
+            "truth": "A railroad roundhouse.",
+            "evidence": "National Gallery record; Inness Jr. (1917); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It belongs to the railroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Industrial towns had round tanks.",
+            "truth": "A railroad roundhouse.",
+            "evidence": "National Gallery record; Inness Jr. (1917); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who owned the painting again by 1891?",
+          "choices": [
+            {
+              "label": "The railroad's president",
+              "next": "b4a"
+            },
+            {
+              "label": "Inness himself",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The National Gallery",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The railroad had sold it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The company had ordered it.",
+            "truth": "Inness himself.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The railroad sold the picture at some unknown date, and by 1891 it was back in the painter's hands. It stayed in his family until 1927.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It came to the Gallery only in 1945.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hangs there now.",
+            "truth": "Inness himself; it reached the Gallery in 1945.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 64, find the little details of a working valley: the smoking chimneys, the church steeple and the man in a yellow hat and red vest.",
+          "voice": {
+            "speaker": "inness",
+            "kind": "imagined",
+            "text": "Find my resting man. He has the best seat."
+          }
+        }
+      }
+    }
+  ]
+}

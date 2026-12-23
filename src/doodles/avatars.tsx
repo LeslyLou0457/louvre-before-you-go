@@ -113,6 +113,12 @@
 //   bingham      Self-Portrait of the Artist, c. 1834-1835, Saint Louis Art
 //                Museum: short dark hair with a curl over the brow, ruddy
 //                cheeks, high white collar, black coat and stock.
+//   inness       Cabinet card by Napoleon Sarony, after 1875: dark wavy hair
+//                swept back, small oval wire spectacles, long dark beard
+//                greying at the tip, dark coat with a velvet collar.
+//   powers       Signed albumen photograph, c. 1860s: embroidered skullcap,
+//                grey-white hair at the sides, short white chin beard, dark
+//                suit and loose cravat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
