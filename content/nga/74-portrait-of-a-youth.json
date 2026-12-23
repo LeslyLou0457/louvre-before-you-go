@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-portrait-of-a-youth",
+    "title": "Portrait of a Youth",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1482/1485",
+    "image": "/images/nga-portrait-of-a-youth.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Tempera on poplar panel",
+    "dimensions": "1937.1.19",
+    "museumUrl": "https://www.nga.gov/artworks/21-portrait-youth"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-portrait-of-a-youth-1",
+      "order": 1,
+      "title": "A hand that holds a secret",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli's young man rests his hand on his chest with one finger crossed over another. The portrait once went under another name: in 1865 it was sold in Paris as a Masaccio, until Bernard Berenson published it as Botticelli in the early 1920s.",
+      "sources": [
+        "https://www.nga.gov/artworks/21-portrait-youth",
+        "https://en.wikipedia.org/wiki/Portrait_of_a_Young_Man_(Botticelli,_Washington)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Out of a black background, a young man in a red cap leans his head to one side. His eyes slide away from us. One hand rests on his chest, just above a stone ledge.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Do not look at his face first. Look at his hand."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is odd about the hand on his chest?",
+          "choices": [
+            {
+              "label": "He holds a tiny ring",
+              "next": "b1a"
+            },
+            {
+              "label": "His middle finger crosses over his ring finger",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He wears a glove",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "His hand is empty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hands in portraits often hold rings.",
+            "truth": "His middle finger crosses over his ring finger.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The middle finger overlaps the ring finger, an unusual, elegant gesture that viewers still puzzle over.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "His hand is bare.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gentlemen did wear gloves.",
+            "truth": "His middle finger crosses over his ring finger.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "When it was sold in Paris in 1865, whose work was it said to be?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci's",
+              "next": "b2a"
+            },
+            {
+              "label": "Raphael's",
+              "next": "b2b"
+            },
+            {
+              "label": "Masaccio's",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another, earlier Florentine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits were hopefully called Leonardo.",
+            "truth": "Masaccio's.",
+            "evidence": "National Gallery record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Another Florentine name was used.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Raphael was the favourite name to sell.",
+            "truth": "Masaccio's.",
+            "evidence": "National Gallery record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The 1865 sale of the Pourtalès collection listed it as a Masaccio. Botticelli's name came much later.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who published it as a Botticelli in the early 1920s?",
+          "choices": [
+            {
+              "label": "Bernard Berenson",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Giorgio Vasari",
+              "next": "b3b"
+            },
+            {
+              "label": "Andrew Mellon",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The American connoisseur Bernard Berenson published it as Botticelli when it belonged to the collector Carl W. Hamilton.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Vasari wrote in the 1500s.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari wrote Botticelli's life.",
+            "truth": "Bernard Berenson.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Mellon bought it later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It came with his collection.",
+            "truth": "Bernard Berenson.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 6, look at the narrow grey ledge in front of him, and the red, flat-topped cap against the black.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Red on black. Nothing else to distract you."
+          }
+        }
+      }
+    }
+  ]
+}
