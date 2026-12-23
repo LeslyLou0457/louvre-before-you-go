@@ -238,6 +238,11 @@ function Architecture({
     for (let x = -10, i = 0; x < width + 10; x += 30, i++) {
       add(blob(x, g.floor + 2 + (i % 2) * (fh / 2), 30, fh / 2, r, 0.6), "#9c6e5e");
     }
+  } else if (look.floor === "green-grey") {
+    // Green and grey marble, laid in a checker.
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#b7bcb6");
+    const fh = g.height - g.floor;
+    for (let x = -10, i = 0; x < width + 10; x += 30, i++) add(blob(x, g.floor + 2 + (i % 2) * (fh / 2), 30, fh / 2, r, 0.6), "#7f9a86");
   } else if (look.floor === "triangles") {
     // Pale marble laid in triangles.
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#e6d6cc");
@@ -303,6 +308,8 @@ export function GalleryRoomScene({ index, width, look, items, benches, featureX 
         {look.feature === "stair" &&
           [0, 1, 2].map((i) => <path key={`s${i}`} d={blob(-6, S.floor + 18 + i * 20, width + 12, 5, r, 0.6)} fill="#a99c82" />)}
         {look.feature === "caryatids" && featureX !== undefined && <Caryatids x={featureX} r={r} look={look} />}
+        {look.feature === "rotunda" && featureX !== undefined && <Rotunda x={featureX} r={r} look={look} />}
+        {look.feature === "garden-court" && featureX !== undefined && <GardenCourt x={featureX} r={r} look={look} />}
         {/* Frames and plinths. */}
         {items.map((it, i) => {
           if (it.kind === "frame") {
@@ -364,6 +371,84 @@ function Caryatids({ x, r, look }: { x: number; r: () => number; look: RoomLook 
           <path d={blob(cx - 14, S.dado - 30, 28, S.floor - S.dado + 30, r, 0.8)} fill={shade} />
         </g>
       ))}
+    </g>
+  );
+}
+
+/** One painted column, base to capital, in the room's stone. */
+function column(cx: number, top: number, bottom: number, r: () => number, stone: string, shade: string, cap: string) {
+  return (
+    <g>
+      <path d={blob(cx - 11, top + 12, 22, bottom - top - 22, r, 0.6)} fill={stone} />
+      <path d={blob(cx + 3, top + 12, 6, bottom - top - 22, r, 0.4)} fill={shade} />
+      <path d={blob(cx - 16, top, 32, 13, r, 0.6)} fill={cap} />
+      <path d={blob(cx - 16, bottom - 12, 32, 14, r, 0.6)} fill={cap} />
+    </g>
+  );
+}
+
+/**
+ * The NGA's Rotunda (a passage on the West Building's Main Floor): columns
+ * round the curve of the room, a fountain in the middle with a small bronze
+ * figure on top, and a round inlay in the marble floor. Decoration only; the
+ * plaque carries the sourced line.
+ */
+function Rotunda({ x, r, look }: { x: number; r: () => number; look: RoomLook }) {
+  const S = SCENE;
+  const stone = "#ddd2bf", shade = "#ab9b82";
+  const mid = x + S.featureW / 2;
+  return (
+    <g>
+      {/* The curve of the round room, darker towards the back. */}
+      <path d={`M${x - 20} ${S.cornice + 4}Q${mid} ${S.cornice + 70} ${x + S.featureW + 20} ${S.cornice + 4}L${x + S.featureW + 20} ${S.dado}Q${mid} ${S.dado - 40} ${x - 20} ${S.dado}Z`} fill={look.wain} opacity={0.35} />
+      {[x + 8, x + 66, x + S.featureW - 66, x + S.featureW - 8].map((cx, i) =>
+        <g key={i} opacity={i === 1 || i === 2 ? 0.8 : 1}>{column(cx, S.cornice + (i === 1 || i === 2 ? 18 : 6), S.floor - (i === 1 || i === 2 ? 14 : 0), r, stone, shade, look.cornice)}</g>,
+      )}
+      {/* The fountain and its little bronze figure. */}
+      <path d={blob(mid - 54, S.floor + 4, 108, 26, r, 1)} fill="#d6cdbd" />
+      <path d={blob(mid - 46, S.floor + 2, 92, 10, r, 0.6)} fill="#a8c6d2" />
+      <path d={blob(mid - 9, S.dado - 46, 18, S.floor - S.dado + 50, r, 0.6)} fill="#d6cdbd" />
+      <path d={blob(mid - 24, S.dado - 56, 48, 14, r, 0.8)} fill="#cfc4b2" />
+      {/* A small bronze figure on tiptoe, one arm raised. */}
+      <g fill="#5a4a32">
+        <circle cx={mid + 2} cy={S.dado - 146} r={7} />
+        <path d={`M${mid - 6} ${S.dado - 136}Q${mid + 2} ${S.dado - 140} ${mid + 9} ${S.dado - 135}L${mid + 7} ${S.dado - 100}L${mid - 5} ${S.dado - 100}Z`} />
+        <path d={`M${mid + 6} ${S.dado - 134}L${mid + 14} ${S.dado - 160}L${mid + 18} ${S.dado - 178}L${mid + 22} ${S.dado - 176}L${mid + 18} ${S.dado - 158}L${mid + 10} ${S.dado - 130}Z`} />
+        <path d={`M${mid - 5} ${S.dado - 134}L${mid - 14} ${S.dado - 116}L${mid - 11} ${S.dado - 114}L${mid - 2} ${S.dado - 128}Z`} />
+        <path d={`M${mid - 5} ${S.dado - 101}L${mid - 2} ${S.dado - 58}L${mid + 2} ${S.dado - 58}L${mid + 2} ${S.dado - 101}Z`} />
+        <path d={`M${mid + 2} ${S.dado - 101}L${mid + 14} ${S.dado - 80}L${mid + 10} ${S.dado - 66}L${mid + 7} ${S.dado - 68}L${mid + 9} ${S.dado - 80}L${mid - 1} ${S.dado - 96}Z`} />
+      </g>
+    </g>
+  );
+}
+
+/**
+ * One of the NGA's garden courts (a passage on the West Building's Main
+ * Floor): daylight from the glass roof, columns, low planting beds and a
+ * fountain in the middle. Decoration only; the plaque carries the sourced line.
+ */
+function GardenCourt({ x, r, look }: { x: number; r: () => number; look: RoomLook }) {
+  const S = SCENE;
+  const stone = "#e3dacb", shade = "#b2a38b";
+  const mid = x + S.featureW / 2;
+  const leaf = ["#7f9a6a", "#6d8a5b", "#93ad7c"];
+  return (
+    <g>
+      {[x + 4, x + S.featureW - 4].map((cx, i) => <g key={i}>{column(cx, S.cornice + 6, S.floor, r, stone, shade, look.cornice)}</g>)}
+      {/* Planting beds: a low stone edge with shrubs. */}
+      {[x + 24, mid + 46].map((bx, i) => (
+        <g key={`bed${i}`}>
+          {[0, 1, 2, 3].map((j) => <path key={j} d={blob(bx + j * 18 - 4, S.floor - 28 - (j % 2) * 10, 30, 34, r, 2)} fill={leaf[(i + j) % 3]} />)}
+          <path d={blob(bx - 8, S.floor - 4, 84, 22, r, 0.8)} fill="#d8cdb8" />
+        </g>
+      ))}
+      {/* The fountain: a round basin, a column of water and its spray. */}
+      <path d={blob(mid - 40, S.floor + 10, 80, 24, r, 1)} fill="#d6cdbd" />
+      <path d={blob(mid - 34, S.floor + 8, 68, 10, r, 0.6)} fill="#a8c6d2" />
+      <path d={blob(mid - 8, S.dado - 20, 16, S.floor - S.dado + 30, r, 0.6)} fill="#d6cdbd" />
+      <path d={blob(mid - 22, S.dado - 30, 44, 12, r, 0.8)} fill="#cfc4b2" />
+      <path d={`M${mid} ${S.dado - 30}Q${mid - 2} ${S.dado - 80} ${mid} ${S.dado - 96}Q${mid + 2} ${S.dado - 80} ${mid} ${S.dado - 30}Z`} fill="#bcd6e0" />
+      <path d={`M${mid} ${S.dado - 92}Q${mid - 26} ${S.dado - 86} ${mid - 30} ${S.dado - 34}M${mid} ${S.dado - 92}Q${mid + 26} ${S.dado - 86} ${mid + 30} ${S.dado - 34}`} fill="none" stroke="#bcd6e0" strokeWidth={4} strokeLinecap="round" />
     </g>
   );
 }

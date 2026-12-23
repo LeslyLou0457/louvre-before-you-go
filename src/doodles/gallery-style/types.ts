@@ -22,10 +22,15 @@ export type Walls =
   | "stone" // dressed stone courses
   | "plain"; // smooth white walls, no mouldings (a modern gallery)
 
-export type Floor = "parquet" | "marble" | "stone" | "triangles";
+export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey"; // green-grey: the NGA Rotunda's green and grey marble
 
 /** One feature a single room is known for, drawn once in that room. */
-export type Feature = "caryatids" | "windows" | "stair";
+export type Feature =
+  | "caryatids"
+  | "windows"
+  | "stair"
+  | "rotunda" // a ring of columns round a fountain under the dome (the NGA's Rotunda)
+  | "garden-court"; // columns, planting beds and a fountain under glass (the NGA's garden courts)
 
 export type RoomLook = {
   wall: string;
@@ -45,10 +50,18 @@ export type PlaqueNote = { text: string; sources: string[] };
 /** Where a room is: its wing or building and floor, when known. */
 export type RoomWhere = { wing?: string; floor?: number };
 
+/**
+ * A passage with no works that a corridor walks through, such as the NGA's
+ * Rotunda: drawn as a short room of its own, with a plaque.
+ */
+export type Passage = { key: string; title: string; where: string; look: RoomLook; note: PlaqueNote | null };
+
 export type GalleryStyle = {
   /** The look of one room, from its room number or place (or "off" for the works not on view), and where it is. */
   look(key: string, index: number, where?: RoomWhere): RoomLook;
   /** The cover's hall. */
   hall: RoomLook;
   note(key: string, where?: RoomWhere): PlaqueNote | null;
+  /** A passage to open a chapter's corridor with, from its chapter id and first room; none by default. */
+  passage?(chapterId: string, first?: RoomWhere): Passage | null;
 };
