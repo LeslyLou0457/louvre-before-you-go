@@ -66,6 +66,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-marchesa-brigida-spinola-doria": "https://www.nga.gov/artworks/46159-marchesa-brigida-spinola-doria",
   "nga-lackawanna-valley": "https://www.nga.gov/artworks/30776-lackawanna-valley",
   "nga-greek-slave": "https://www.nga.gov/artworks/166484-greek-slave",
+  "nga-farmhouse-in-provence": "https://www.nga.gov/artworks/52178-farmhouse-provence",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
