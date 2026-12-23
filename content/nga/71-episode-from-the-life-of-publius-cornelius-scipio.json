@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-episode-from-the-life-of-publius-cornelius-scipio",
+    "title": "An Episode from the Life of Publius Cornelius Scipio",
+    "artist": "Giovanni Bellini",
+    "year": "after 1506",
+    "image": "/images/nga-episode-from-the-life-of-publius-cornelius-scipio.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1952.2.7",
+    "museumUrl": "https://www.nga.gov/artworks/41589-episode-life-publius-cornelius-scipio"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-episode-from-the-life-of-publius-cornelius-scipio-1",
+      "order": 1,
+      "title": "A Roman hero in painted marble",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bellini painted Scipio's famous act of restraint in greys, like a marble relief: the Roman general returned a captive bride to her prince and gave back her parents' ransom gold as a wedding gift. It was probably made for the Venetian nobleman Francesco Cornaro.",
+      "sources": [
+        "https://www.nga.gov/artworks/41589-episode-life-publius-cornelius-scipio",
+        "https://en.wikipedia.org/wiki/The_Continence_of_Scipio_(Bellini)",
+        "https://archive.org/details/historyofrome02livy_1",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A long, low frieze of grey figures marches across a streaked red ground. Soldiers crowd one end. A young general sits on a throne and lifts one finger. People arrive carrying urns.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No colour on the people at all. Look closer: they are only paint."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do the figures look like carved stone?",
+          "choices": [
+            {
+              "label": "Bellini painted them in greys to imitate marble",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The colours have faded with age",
+              "next": "b1b"
+            },
+            {
+              "label": "It is an unfinished underdrawing",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. This grey style, called grisaille, makes painted people look like marble statues, set against a ground that imitates streaked red marble.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The greys were painted on purpose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings do lose colour.",
+            "truth": "Bellini painted them in greys to imitate marble.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It is finished, in a chosen style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old paintings were left unfinished.",
+            "truth": "Bellini painted them in greys to imitate marble.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In Livy's story, what does Scipio do with a beautiful captive?",
+          "choices": [
+            {
+              "label": "He keeps her as his prize",
+              "next": "b2a"
+            },
+            {
+              "label": "He sends her to Rome as a gift",
+              "next": "b2b"
+            },
+            {
+              "label": "He returns her to the prince she was to marry",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He does the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Victors often kept captives.",
+            "truth": "He returns her to the prince she was to marry.",
+            "evidence": "Livy's History of Rome; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She never goes to Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Generals sent treasures home.",
+            "truth": "He returns her to the prince she was to marry.",
+            "evidence": "Livy's History of Rome; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She was betrothed to Allucius, a young Celtiberian prince. Scipio handed her back untouched, a famous act of self-control.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the captive's parents bring Scipio?",
+          "choices": [
+            {
+              "label": "Their best horses",
+              "next": "b3a"
+            },
+            {
+              "label": "Gold as her ransom",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A crown for Scipio",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They brought something smaller and richer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Horses stand in the frieze.",
+            "truth": "Gold as her ransom.",
+            "evidence": "Livy's History of Rome; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Grateful, they brought gold. Scipio had it laid at his feet, then gave it to the young prince as a wedding gift.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No crown: a ransom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heroes are often crowned.",
+            "truth": "Gold as her ransom.",
+            "evidence": "Livy's History of Rome; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who probably ordered this long painting?",
+          "choices": [
+            {
+              "label": "The Pope, for the Vatican",
+              "next": "b4a"
+            },
+            {
+              "label": "The city of Venice, for its town hall",
+              "next": "b4b"
+            },
+            {
+              "label": "A Venetian nobleman, Francesco Cornaro",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was a private Venetian commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popes ordered many paintings.",
+            "truth": "A Venetian nobleman, Francesco Cornaro.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "A single family, not the city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice did commission history paintings.",
+            "truth": "A Venetian nobleman, Francesco Cornaro.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. It was probably made for Francesco Cornaro's palace at San Polo in Venice.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What creature forms the side of Scipio's throne?",
+          "choices": [
+            {
+              "label": "A winged beast with a human face",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A Roman eagle",
+              "next": "b5b"
+            },
+            {
+              "label": "A horse",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It has a person's face, a lion's chest and legs, a serpent's tail and wings. A greyhound-like dog sits on the step below.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Look again: it has a face.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The eagle was Rome's emblem.",
+            "truth": "A winged beast with a human face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "The horses stand to the right.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Horses appear in the frieze.",
+            "truth": "A winged beast with a human face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 16, walk the full length of the frieze. Bellini was the brother-in-law of Andrea Mantegna, the master of painted marble.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A family style, carried on in stone grey."
+          }
+        }
+      }
+    }
+  ]
+}
