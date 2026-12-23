@@ -125,6 +125,11 @@
 //   gauguin      Photograph by Louis-Maurice Boutet de Monvel, c. 1891: thick
 //                wavy dark-brown hair, heavy lids, hooked nose, drooping
 //                moustache, Breton jacket with an embroidered band.
+//   filippino    Self-portrait in the Brancacci Chapel fresco, Florence,
+//                c. 1482-85: young, clean-shaven, curly dark-brown hair,
+//                deep-blue cap, green cloak with a white collar.
+//   velazquez    Self-portrait, c. 1650, Valencia: full dark hair, heavy
+//                brows, upturned moustache, white golilla collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
