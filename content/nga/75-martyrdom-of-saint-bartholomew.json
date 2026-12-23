@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-martyrdom-of-saint-bartholomew",
+    "title": "The Martyrdom of Saint Bartholomew",
+    "artist": "Jusepe de Ribera",
+    "year": "1634",
+    "image": "/images/nga-martyrdom-of-saint-bartholomew.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1990.137.1",
+    "museumUrl": "https://www.nga.gov/artworks/72037-martyrdom-saint-bartholomew"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-martyrdom-of-saint-bartholomew-1",
+      "order": 1,
+      "title": "The moment before",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Ribera painted the apostle Bartholomew just before he was flayed alive, the knife and sharpener crossed like a cross behind him. The sharp light and dark come from Caravaggio, whose work Ribera knew in Naples, his home from 1616. The canvas spent nearly two centuries in Scotland.",
+      "sources": [
+        "https://www.nga.gov/artworks/72037-martyrdom-saint-bartholomew",
+        "https://en.wikipedia.org/wiki/The_Martyrdom_of_Saint_Bartholomew_(Ribera,_1634)",
+        "https://en.wikipedia.org/wiki/Jusepe_de_Ribera"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man, bare to the waist, spreads his arms wide. One wrist is tied to a pole. He turns his face up into a beam of light. In the shadows behind him, men are watching.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is a hard one to look at. Ribera wants you close anyway."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is about to happen to Saint Bartholomew?",
+          "choices": [
+            {
+              "label": "He will be flayed alive",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He will be thrown to lions",
+              "next": "b1b"
+            },
+            {
+              "label": "He will be set free",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Tradition says the apostle was skinned alive. Ribera shows the last moment before it begins.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That was another kind of martyrdom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions killed many early martyrs.",
+            "truth": "He will be flayed alive.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "This is his martyrdom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks up as if rescued.",
+            "truth": "He will be flayed alive.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the man behind him hold?",
+          "choices": [
+            {
+              "label": "A rope and a hook",
+              "next": "b2a"
+            },
+            {
+              "label": "A sword and a shield",
+              "next": "b2b"
+            },
+            {
+              "label": "A knife and a sharpener, crossed",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look at his two hands again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A rope already ties the wrist.",
+            "truth": "A knife and a sharpener, crossed.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He is no soldier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Executioners in art often have swords.",
+            "truth": "A knife and a sharpener, crossed.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He holds a knife against a dark sharpener. Together they form a cross, and the saint's open hand points toward them.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The sharp light and dark show which painter's influence?",
+          "choices": [
+            {
+              "label": "Raphael",
+              "next": "b3a"
+            },
+            {
+              "label": "Caravaggio",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Titian",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Raphael's light is soft and even.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Raphael was everyone's model.",
+            "truth": "Caravaggio.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Hard light and deep shadow, with plain, rough-faced people, follow Caravaggio, whose work Ribera saw in Rome and Naples.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Titian's light glows rather than cuts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Titian was a master of colour.",
+            "truth": "Caravaggio.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Ribera was Spanish. Where did he live and work from 1616?",
+          "choices": [
+            {
+              "label": "Naples",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Madrid",
+              "next": "b4b"
+            },
+            {
+              "label": "Seville",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He moved to Naples, then ruled by Spain, in 1616 and stayed for the rest of his life.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He never returned to work in Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Spanish painters often served the court.",
+            "truth": "Naples.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He worked in Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Seville was a great art city.",
+            "truth": "Naples.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where did the painting spend most of the next two centuries?",
+          "choices": [
+            {
+              "label": "In a church in Rome",
+              "next": "b5a"
+            },
+            {
+              "label": "In the Spanish royal collection",
+              "next": "b5b"
+            },
+            {
+              "label": "In Scotland, with one family",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It went north, far from Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Martyrdoms often hung in churches.",
+            "truth": "In Scotland, with one family.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It never belonged to Spain's kings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ribera worked for Spain's viceroys.",
+            "truth": "In Scotland, with one family.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Around 1810 it was bought in Italy for the Scottish judge Lord Corehouse. His family kept it until 1983.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 29, follow the saint's open left hand down to the knife and the sharpener.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "His hand shows us the tools, and the cross they make."
+          }
+        }
+      }
+    }
+  ]
+}
