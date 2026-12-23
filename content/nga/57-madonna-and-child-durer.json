@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-madonna-and-child-durer",
+    "title": "Madonna and Child",
+    "artist": "Albrecht Dürer",
+    "year": "c. 1496/1499",
+    "image": "/images/nga-madonna-and-child-durer.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1952.2.16.a",
+    "museumUrl": "https://www.nga.gov/artworks/41598-madonna-and-child-obverse"
+  },
+  "speakers": {
+    "durer": {
+      "name": "Albrecht Dürer",
+      "kind": "artist",
+      "avatar": "durer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-madonna-and-child-durer-1",
+      "order": 1,
+      "title": "Venice comes to Nuremberg",
+      "start": "n1",
+      "narrator": "durer",
+      "takeaway": "After his first trip to Venice, Dürer painted this Madonna in the manner of Giovanni Bellini, with a Northern window view. Coats of arms tie it to two Nuremberg families, Haller and Koberger. The back holds a second painting, and in 1932 it was sold as a Bellini.",
+      "sources": [
+        "https://www.nga.gov/artworks/41598-madonna-and-child-obverse",
+        "https://en.wikipedia.org/wiki/Haller_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary holds up her standing baby on a green cushion. Through the window behind them, a road winds to a walled town and far blue mountains.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "I had just seen Venice. You can tell."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which Venetian painter's Madonnas does this one echo?",
+          "choices": [
+            {
+              "label": "Giovanni Bellini's",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Titian's",
+              "next": "b1b"
+            },
+            {
+              "label": "Leonardo's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Dürer met Bellini in Venice in 1494–95. The sturdy child, steady Mary and strong blue and red all recall Bellini.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Titian here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Titian is the famous Venetian.",
+            "truth": "Giovanni Bellini's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Leonardo was not Venetian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo shaped many Renaissance Madonnas.",
+            "truth": "Giovanni Bellini's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose coats of arms sit in the lower corners?",
+          "choices": [
+            {
+              "label": "The emperor's and the pope's",
+              "next": "b2a"
+            },
+            {
+              "label": "Dürer's own family's",
+              "next": "b2b"
+            },
+            {
+              "label": "Two Nuremberg families'",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Much more local than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Arms often meant great rulers.",
+            "truth": "Two Nuremberg families, Haller and Koberger.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They belong to his patrons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes added their arms.",
+            "truth": "Two Nuremberg families, Haller and Koberger.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Haller arms are at left and the Koberger mark at right. Wolf Haller married Ursula Koberger in 1491, so the picture may have been made for them.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is on the back of this panel?",
+          "choices": [
+            {
+              "label": "Nothing: plain wood",
+              "next": "b3a"
+            },
+            {
+              "label": "A second painting, Lot fleeing Sodom",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Dürer's signature and a poem",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The back is painted too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most panels have plain backs.",
+            "truth": "A second painting, Lot fleeing Sodom.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The back shows Lot and his daughters escaping the burning city of Sodom, a whole second picture by Dürer.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The back holds a full painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists wrote on the backs of panels.",
+            "truth": "A second painting, Lot fleeing Sodom.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1932, an auction house sold it as whose work?",
+          "choices": [
+            {
+              "label": "Giovanni Bellini's",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Raphael's",
+              "next": "b4b"
+            },
+            {
+              "label": "Dürer's, as today",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It sold at Christie's in London as a Bellini. Only later was it given back to Dürer, for its Northern landscape and details.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The mistake pointed to Venice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Raphael painted many Madonnas.",
+            "truth": "Giovanni Bellini's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "His name came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is his work.",
+            "truth": "Giovanni Bellini's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 35, look at the child's hand: he holds a red and green fruit. Then lean in to the tiny kneeling man in the right-hand coat of arms.",
+          "voice": {
+            "speaker": "durer",
+            "kind": "imagined",
+            "text": "Small things. Look closely."
+          }
+        }
+      }
+    }
+  ]
+}
