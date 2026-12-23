@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-lamentation-giottino",
+    "title": "Lamentation over the Dead Christ",
+    "artist": "Giottino",
+    "year": "c. 1350–1355",
+    "image": "/images/uffizi-lamentation-giottino.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood, gold ground",
+    "dimensions": "195 × 134 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/lamentation-giottino"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-lamentation-giottino-1",
+      "order": 1,
+      "title": "Little Giotto",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Giottino, the \"little Giotto\", painted this lament over Christ for the church of San Remigio, where it stood on the screen between clergy and people; he was not Giotto's son, and the sources date the panel differently.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/lamentation-giottino",
+        "https://www.gutenberg.org/ebooks/25326",
+        "https://en.wikipedia.org/wiki/Giottino"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a gold ground, Mary cradles her dead son's head. A woman kisses his hand, John stands in the middle, and Mary Magdalene weeps at the lower right. The cross rises behind them all.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the hands. Almost every one of them is touching him, or wringing in grief."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why was this painter called Giottino, \"little Giotto\"?",
+          "choices": [
+            {
+              "label": "He was Giotto's son",
+              "next": "b1a"
+            },
+            {
+              "label": "He painted in Giotto's manner",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He was very short",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his son.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds like a family name.",
+            "truth": "He was the son of the painter Stefano; the name came from copying Giotto's manner.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Tommaso, son of the painter Stefano, modelled his style on Giotto's, and the nickname stuck.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Nothing about his height.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"-ino\" means little in Italian.",
+            "truth": "\"Little Giotto\" refers to his style.",
+            "evidence": "Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the panel stand in the church of San Remigio?",
+          "choices": [
+            {
+              "label": "In the family chapel of a rich banker",
+              "next": "b2a"
+            },
+            {
+              "label": "Hidden in the sacristy",
+              "next": "b2b"
+            },
+            {
+              "label": "On the screen between the clergy and the people",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a private chapel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many panels were made for family chapels.",
+            "truth": "It stood on the screen that divided the church.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was in full view.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some precious panels were kept out of sight.",
+            "truth": "It stood on the screen between clergy and people.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It stood on the partition (the tramezzo) that divided the choir for the clergy from the part of the church for lay people.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When was it painted? Do the sources agree?",
+          "choices": [
+            {
+              "label": "No: about 1350–1355, or about 1365",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes: 1324",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes: it is signed and dated",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Right. The Uffizi dates it about 1350–1355; Wikipedia captions it about 1365."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is the birth year Vasari gives Giottino.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "1324 is the one firm-looking date in Vasari's Life.",
+            "truth": "The panel is dated about 1350–1355 or about 1365.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No date is written on it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some panels of the time are signed.",
+            "truth": "The sources give different dates.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

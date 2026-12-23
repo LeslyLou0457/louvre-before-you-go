@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-annunciation-botticelli",
+    "title": "Annunciation",
+    "artist": "Sandro Botticelli",
+    "year": "1489–1490",
+    "image": "/images/uffizi-annunciation-botticelli.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "150 × 156 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/annunciation-d9604d56-89bb-414c-ba3c-fd71f4d28eec"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-annunciation-botticelli-1",
+      "order": 1,
+      "title": "A message for Cestello",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli painted this Annunciation in 1489 for Benedetto Guardi's family chapel in the church of Cestello in Florence; the original frame still carries Luke's Gospel words about the Incarnation.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/annunciation-d9604d56-89bb-414c-ba3c-fd71f4d28eec",
+        "https://en.wikipedia.org/wiki/Cestello_Annunciation",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bare room with a tiled floor. Gabriel has just landed on one knee, and Mary bends toward him as if pulled by the words. Through an opening in the wall, a quiet landscape.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Almost nothing in the room. Only two people and a message."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "For which Florentine church was it painted?",
+          "choices": [
+            {
+              "label": "The church of the Cestello monastery",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Florence cathedral",
+              "next": "b1b"
+            },
+            {
+              "label": "The Sistine Chapel in Rome",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was made for a family chapel in the church of Cestello, today Santa Maria Maddalena de' Pazzi, in Borgo Pinti.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big commissions often went to the cathedral.",
+            "truth": "It was for a chapel in the Cestello church.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Wrong city.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the most famous chapel of its time.",
+            "truth": "This panel was for Cestello in Florence.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who paid for it?",
+          "choices": [
+            {
+              "label": "Lorenzo de' Medici",
+              "next": "b2a"
+            },
+            {
+              "label": "The monks of Cestello",
+              "next": "b2b"
+            },
+            {
+              "label": "Benedetto Guardi, for his family chapel",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a Medici commission.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici were Botticelli's best-known patrons.",
+            "truth": "It was Benedetto Guardi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Their church, but not their money.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hung in their church.",
+            "truth": "A private patron, Benedetto Guardi, paid for his family chapel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Benedetto Guardi commissioned it in 1489. The sources disagree on his father's name: the Uffizi calls him Benedetto di ser Francesco, Wikipedia Benedetto di Ser Giovanni.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The original frame, not shown here, has Latin words. What are they?",
+          "choices": [
+            {
+              "label": "Botticelli's signature and the date",
+              "next": "b3a"
+            },
+            {
+              "label": "Words from Luke's Gospel about the Incarnation",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A prayer for the Guardi family's dead",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a signature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Frames sometimes carry the painter's name.",
+            "truth": "The frame quotes Luke's Gospel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The original frame carries Latin words from Luke, such as \"The Holy Ghost shall come upon thee\"."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a funeral prayer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Family chapels often honoured the dead.",
+            "truth": "The inscriptions come from Luke's Gospel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

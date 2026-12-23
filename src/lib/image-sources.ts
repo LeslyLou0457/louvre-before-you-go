@@ -52,6 +52,11 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-glorification-of-mary": "https://commons.wikimedia.org/wiki/File:Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg",
   "uffizi-annunciation-simone-martini": "https://commons.wikimedia.org/wiki/File:Simone_Martini_%E2%80%94_Annunciation_with_St._Margaret_and_St._Ansanus.jpg",
   "uffizi-duke-and-duchess-of-urbino": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_044.jpg",
+  "uffizi-lamentation-giottino": "https://commons.wikimedia.org/wiki/File:Giottino_-_Piet%C3%A0_di_San_Remigio_-_Google_Art_Project.jpg",
+  "uffizi-coronation-of-the-virgin-lippi": "https://commons.wikimedia.org/wiki/File:Fra_Filippo_Lippi_007.jpg",
+  "uffizi-lippi-madonna-and-child-with-two-angels": "https://commons.wikimedia.org/wiki/File:Madonna_and_Child_with_two_Angels_%28by_Filippo_Lippi%29_%E2%80%93_Galleria_degli_Uffizi%2C_Florence.jpg",
+  "uffizi-madonna-of-the-pomegranate": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Madonna_della_melagrana_1487.jpg",
+  "uffizi-annunciation-botticelli": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Annunciazione_di_Cestello.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
