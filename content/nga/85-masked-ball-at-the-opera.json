@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-masked-ball-at-the-opera",
+    "title": "Masked Ball at the Opera",
+    "artist": "Edouard Manet",
+    "year": "1873",
+    "image": "/images/nga-masked-ball-at-the-opera.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1982.75.1",
+    "museumUrl": "https://www.nga.gov/artworks/61246-masked-ball-opera"
+  },
+  "speakers": {
+    "manet": {
+      "name": "Edouard Manet",
+      "kind": "artist",
+      "avatar": "manet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-masked-ball-at-the-opera-1",
+      "order": 1,
+      "title": "A party bigger than the frame",
+      "start": "n1",
+      "narrator": "manet",
+      "takeaway": "Manet sketched a masked ball at the Paris opera, then painted it in his studio with friends posing as the crowd. Legs dangling from the balcony show the party runs on past the frame. He signed a dropped dance card, and an opera star, Jean-Baptiste Faure, owned it first.",
+      "sources": [
+        "https://www.nga.gov/artworks/61246-masked-ball-opera",
+        "https://en.wikipedia.org/wiki/Masked_Ball_at_the_Opera_House",
+        "https://en.wikipedia.org/wiki/Jean-Baptiste_Faure"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A crowd of men in black top hats packs a gilded hall. Women in masks and bright costumes slip between them. A jester peeks in at the left edge.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "Black hats, black coats, and a few bright surprises."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Manet make this crowded scene?",
+          "choices": [
+            {
+              "label": "He sketched at the ball, then posed friends in his studio",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He painted the whole thing on the night",
+              "next": "b1b"
+            },
+            {
+              "label": "He copied a newspaper print",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He drew the scene on the spot, then painted it for months in his studio, with friends, writers, artists and musicians posing as the crowd.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It took months.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene feels caught in a moment.",
+            "truth": "He sketched at the ball, then posed friends in his studio.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He was there himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Papers did print ball scenes.",
+            "truth": "He sketched at the ball, then posed friends in his studio.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What dangles over the railing at the top?",
+          "choices": [
+            {
+              "label": "Flags and banners",
+              "next": "b2a"
+            },
+            {
+              "label": "A chandelier",
+              "next": "b2b"
+            },
+            {
+              "label": "Legs, one in a red boot",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look closer: legs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Balls were often decorated.",
+            "truth": "Legs, one in a red boot.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look again at the top.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Opera halls have chandeliers.",
+            "truth": "Legs, one in a red boot.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Cut off by the frame, legs dangle from the balcony. We see only part of the party; the rest goes on beyond the picture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Manet sign the painting?",
+          "choices": [
+            {
+              "label": "On a mask",
+              "next": "b3a"
+            },
+            {
+              "label": "On a dance card dropped on the floor",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On the jester's hat",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look down.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Masks are everywhere here.",
+            "truth": "On a dance card dropped on the floor.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His signature is on a little card dropped on the floor.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look at the floor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The jester stands out.",
+            "truth": "On a dance card dropped on the floor.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who owned the painting first?",
+          "choices": [
+            {
+              "label": "An opera singer, Jean-Baptiste Faure",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The Paris Opera itself",
+              "next": "b4b"
+            },
+            {
+              "label": "The French state",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The famous singer Jean-Baptiste Faure, a major collector of Manet's work, owned it by 1873.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "A private collector.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows the opera house.",
+            "truth": "An opera singer, Jean-Baptiste Faure.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A private collector.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "France bought many paintings.",
+            "truth": "An opera singer, Jean-Baptiste Faure.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 89, scan the top edge: stockinged legs and a red boot hang from the balcony.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "The party does not stop where my canvas does."
+          }
+        }
+      }
+    }
+  ]
+}
