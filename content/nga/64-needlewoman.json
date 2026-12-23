@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-needlewoman",
+    "title": "The Needlewoman",
+    "artist": "Diego Velázquez",
+    "year": "c. 1640/1650",
+    "image": "/images/nga-needlewoman.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1937.1.81",
+    "museumUrl": "https://www.nga.gov/artworks/88-needlewoman"
+  },
+  "speakers": {
+    "velazquez": {
+      "name": "Diego Velázquez",
+      "kind": "artist",
+      "avatar": "velazquez"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-needlewoman-1",
+      "order": 1,
+      "title": "The unfinished needlewoman",
+      "start": "n1",
+      "narrator": "velazquez",
+      "takeaway": "Court painter to Philip IV from 1623, Velázquez painted this woman sewing in soft light and never finished it: only the face is complete, so his method shows. It was still in his rooms when he died in 1660. She may be his daughter Francisca, but no one knows.",
+      "sources": [
+        "https://www.nga.gov/artworks/88-needlewoman",
+        "https://en.wikipedia.org/wiki/The_Needlewoman",
+        "https://en.wikipedia.org/wiki/Diego_Vel%C3%A1zquez"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman bends over her sewing, a white cloth on a cushion in her lap. Her face glows softly. Her hands are only a few quick strokes.",
+          "voice": {
+            "speaker": "velazquez",
+            "kind": "imagined",
+            "text": "I stopped here. Look closely and you can see how I work."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which part did Velázquez actually finish?",
+          "choices": [
+            {
+              "label": "The lace collar",
+              "next": "b1a"
+            },
+            {
+              "label": "Only her face",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The hands and needle",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The lace is only suggested.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Court painters loved fine lace.",
+            "truth": "Only her face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The face is built up in thin glazes and looks complete. The hands and body are only sketched in broad strokes, so you can see the stages of his work.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Those are only quick strokes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sewing is the subject.",
+            "truth": "Only her face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "From 1623, whose court painter was Velázquez?",
+          "choices": [
+            {
+              "label": "King Philip IV of Spain",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "King Charles I of England",
+              "next": "b2b"
+            },
+            {
+              "label": "Pope Innocent X",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. At 24 he was court painter to Philip IV in Madrid, and he painted the king and the royal family for the rest of his life.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He served the Spanish king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A royal patron sounds right.",
+            "truth": "King Philip IV of Spain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He served the Spanish king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Popes hired great painters.",
+            "truth": "King Philip IV of Spain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was this painting when Velázquez died in 1660?",
+          "choices": [
+            {
+              "label": "In the king's palace chapel",
+              "next": "b3a"
+            },
+            {
+              "label": "Already in Paris",
+              "next": "b3b"
+            },
+            {
+              "label": "Still in his own rooms",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was not a royal commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most of his work was for the king.",
+            "truth": "Still in his own rooms.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It stayed with him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris drew many old paintings.",
+            "truth": "Still in his own rooms.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The inventory of his rooms at his death lists \"another head, of a woman doing needlework\".",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who was the woman?",
+          "choices": [
+            {
+              "label": "No one knows; perhaps his daughter Francisca",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The queen of Spain",
+              "next": "b4b"
+            },
+            {
+              "label": "A professional seamstress named in his papers",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Her identity is not known for certain. Some writers have proposed his daughter Francisca, and a 1935 book called it her portrait, but no record names her.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No record names a queen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted the royal family often.",
+            "truth": "No one knows; perhaps his daughter Francisca.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No such name is recorded.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title suggests a trade.",
+            "truth": "No one knows; perhaps his daughter Francisca.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 34, notice the even olive-tan background: no deep black shadows, just a gentle light on her face and shoulders.",
+          "voice": {
+            "speaker": "velazquez",
+            "kind": "imagined",
+            "text": "No darkness to hide in. Just light."
+          }
+        }
+      }
+    }
+  ]
+}
