@@ -72,6 +72,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-young-girl-reading": "https://www.nga.gov/artworks/46303-young-girl-reading",
   "nga-still-life-with-fruit-and-nuts": "https://www.nga.gov/artworks/157462-still-life-fruit-and-nuts",
   "nga-adoration-of-the-magi": "https://www.nga.gov/artworks/41581-adoration-magi",
+  "nga-bindo-altoviti": "https://www.nga.gov/artworks/12131-bindo-altoviti",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
