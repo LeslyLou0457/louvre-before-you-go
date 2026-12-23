@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-girl-with-a-flute",
+    "title": "Girl with a Flute",
+    "artist": "Studio of Johannes Vermeer",
+    "year": "c. 1669/1675",
+    "image": "/images/nga-girl-with-a-flute.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1942.9.98",
+    "museumUrl": "https://www.nga.gov/artworks/1237-girl-flute"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-girl-with-a-flute-1",
+      "order": 1,
+      "title": "Almost Vermeer",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Once cautiously called a Vermeer, this small panel was relabelled in 2022 as the work of someone in his studio, who knew his methods but lacked his skill, and who was probably inspired by Girl with the Red Hat. Like that picture, it is a study of light and expression, not a portrait.",
+      "sources": [
+        "https://www.nga.gov/artworks/1237-girl-flute",
+        "https://en.wikipedia.org/wiki/Girl_with_a_Flute"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl in a wide striped hat leans toward us, a flute in her hand. Shadow falls over her eyes; two pearl earrings catch the light.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She was a Vermeer for decades. Then the scientists looked closer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did the museum decide Vermeer did not paint it?",
+          "choices": [
+            {
+              "label": "They found another painter's signature",
+              "next": "b1a"
+            },
+            {
+              "label": "The wood was cut after his death",
+              "next": "b1b"
+            },
+            {
+              "label": "The painter knew his methods but lacked his skill",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is no signature to read.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Signatures often settle such questions.",
+            "truth": "The painter knew his methods but lacked his skill.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The verdict came from the paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wood dating is a real method.",
+            "truth": "The painter knew his methods but lacked his skill.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Close study in 2022 showed Vermeer's unusual pigments and highlights, used without his skill. The museum now credits someone in his studio.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which Vermeer probably inspired this painting?",
+          "choices": [
+            {
+              "label": "Girl with the Red Hat",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Girl with a Pearl Earring",
+              "next": "b2b"
+            },
+            {
+              "label": "The Milkmaid",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Both girls wear striking hats and blue jackets before a tapestry, beside a lion-head chair. You can play Girl with the Red Hat in this game too.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A different, more famous Vermeer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She also wears pearl earrings.",
+            "truth": "Girl with the Red Hat.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No hat, no flute, no tapestry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous Vermeer.",
+            "truth": "Girl with the Red Hat.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the girl?",
+          "choices": [
+            {
+              "label": "The painter's wife",
+              "next": "b3a"
+            },
+            {
+              "label": "No one: it is a study, not a portrait",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A famous musician of Delft",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No one is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "No one: it is a study, not a portrait.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. It explores light and facial expression on a model, not a named sitter.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The flute is a prop.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She holds an instrument.",
+            "truth": "No one: it is a study, not a portrait.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What decorates the top of her chair?",
+          "choices": [
+            {
+              "label": "A gilded eagle",
+              "next": "b4a"
+            },
+            {
+              "label": "A carved rose",
+              "next": "b4b"
+            },
+            {
+              "label": "A gold lion's head",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look for a mane.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Eagles were popular ornaments.",
+            "truth": "A gold lion's head.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Look for a mane.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Furniture often had flowers.",
+            "truth": "A gold lion's head.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Peek past her arm: a gold lion's head tops the chair post, just like the chair in Girl with the Red Hat.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Compare her with Girl with the Red Hat: two hats, two blue jackets, two lion-head chairs. Which girl turns to look at you?",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The red-hat girl turns quickly. This one sits still."
+          }
+        }
+      }
+    }
+  ]
+}
