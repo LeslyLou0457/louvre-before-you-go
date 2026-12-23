@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-laocoon",
+    "title": "Laocoön",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "year": "c. 1610/1614",
+    "image": "/images/nga-laocoon.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1946.18.1",
+    "museumUrl": "https://www.nga.gov/artworks/33253-laocoon"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-laocoon-1",
+      "order": 1,
+      "title": "Troy comes to Toledo",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In his only known mythological painting, El Greco set the death of the Trojan priest Laocoön and his sons, punished for warning against the wooden horse, in front of Toledo, his adopted city. The story was famous after the ancient marble group was dug up in Rome in 1506.",
+      "sources": [
+        "https://www.nga.gov/artworks/33253-laocoon",
+        "https://en.wikipedia.org/wiki/Laoco%C3%B6n_(El_Greco)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A priest and his sons fight serpents on dark rocks. Behind them, a city sits under a stormy grey sky.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "El Greco painted many saints. Only once, as far as we know, a myth."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What makes this painting stand out in El Greco's known work?",
+          "choices": [
+            {
+              "label": "It is his only known myth",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "It is his only landscape",
+              "next": "b1b"
+            },
+            {
+              "label": "It is his only canvas",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Of all El Greco's known paintings, this is the only one with a subject from mythology.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The city is a backdrop to a story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The view of the city is striking.",
+            "truth": "It is his only known myth.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He often painted on canvas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many older pictures are on wood.",
+            "truth": "It is his only known myth.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which city did El Greco paint behind the Trojans?",
+          "choices": [
+            {
+              "label": "Troy itself",
+              "next": "b2a"
+            },
+            {
+              "label": "Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "Toledo, in Spain",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He moved the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story happens at Troy.",
+            "truth": "Toledo, his adopted home in Spain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Rome gave him the statue, not the view.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The famous statue was found there.",
+            "truth": "Toledo, his adopted home in Spain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He set the ancient story in front of Toledo, the Spanish city where he had made his home.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did the gods punish Laocoön?",
+          "choices": [
+            {
+              "label": "He stole from a temple",
+              "next": "b3a"
+            },
+            {
+              "label": "He warned Troy against the wooden horse",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He refused to fight the Greeks",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "His crime was a warning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gods punished temple thieves.",
+            "truth": "He warned Troy against the wooden horse.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He called the horse a trick and threw a spear at it. Find the little horse on the road to the city.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He tried to save Troy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story is set in the Trojan War.",
+            "truth": "He warned Troy against the wooden horse.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What discovery made Laocoön's story famous again in 1506?",
+          "choices": [
+            {
+              "label": "An ancient marble statue, dug up in Rome",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A lost poem, found in Greece",
+              "next": "b4b"
+            },
+            {
+              "label": "A painted vase, found in Toledo",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A huge ancient marble of Laocoön and his sons was unearthed in Rome in 1506, and the old story grew popular again.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The poems were already well known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Virgil tells the story.",
+            "truth": "An ancient marble statue, dug up in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The find was a statue in Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The city in the picture is Toledo.",
+            "truth": "An ancient marble statue, dug up in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In the 1920s, what kind of artist owned this painting?",
+          "choices": [
+            {
+              "label": "An opera singer",
+              "next": "b5a"
+            },
+            {
+              "label": "Another painter",
+              "next": "b5b"
+            },
+            {
+              "label": "A concert pianist",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "A musician, but not a singer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many stars collected art.",
+            "truth": "A concert pianist, Edwin Fischer.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "A musician owned it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often collect old masters.",
+            "truth": "A concert pianist, Edwin Fischer.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The pianist Edwin Fischer owned it by 1923. Later it belonged to Prince Paul of Yugoslavia, before it came to Washington.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 28, find the tiny wooden horse on the road to the city gate. Then follow the long, twisting bodies in front.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Tiny horse, giant trouble."
+          }
+        }
+      }
+    }
+  ]
+}
