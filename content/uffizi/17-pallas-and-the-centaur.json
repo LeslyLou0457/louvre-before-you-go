@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-pallas-and-the-centaur",
+    "title": "Pallas and the Centaur",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1480–1485",
+    "image": "/images/uffizi-pallas-and-the-centaur.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on canvas",
+    "dimensions": "207 × 148 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/pallas-and-the-centaur"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-pallas-and-the-centaur-1",
+      "order": 1,
+      "title": "Taming the wild one",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli's young woman with a great halberd, pulling a centaur by the hair, has been read as Pallas (Minerva) or as the warrior Camilla since the earliest inventories; the centaur stands for wild passion held in check, her dress carries the Medici rings, and the picture belonged to Lorenzo di Pierfrancesco de' Medici, perhaps for his wedding of 1482.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/pallas-and-the-centaur",
+        "https://en.wikipedia.org/wiki/Pallas_and_the_Centaur"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall young woman in a light dress, carrying a great ornate halberd, takes hold of a centaur by the hair. Half man, half horse, he looks up at her, beaten.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Who is she? People have argued about that since the very first inventory. Make up your own mind."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Is the woman really Pallas?",
+          "choices": [
+            {
+              "label": "Yes, everyone always agreed",
+              "next": "b1a"
+            },
+            {
+              "label": "No, she is the Virgin Mary",
+              "next": "b1b"
+            },
+            {
+              "label": "Maybe: she may be Camilla instead",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not quite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The modern title says Pallas.",
+            "truth": "The earliest inventory, of 1499, calls her Camilla; a later one, of 1516, calls her Minerva (Pallas).",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No one reads her that way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Botticelli painted many Madonnas.",
+            "truth": "She is read as Pallas or as Camilla, a warrior maiden.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The oldest inventory, of 1499, names her Camilla, a virgin warrior; one of 1516 calls her Minerva, Pallas Athena. Pallas is the usual name now, but Camilla still has supporters.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Her dress is patterned with a little emblem. What is it?",
+          "choices": [
+            {
+              "label": "The three rings of the Medici",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The lily of Florence",
+              "next": "b2b"
+            },
+            {
+              "label": "Stars, because she is a goddess",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Her dress repeats the Medici family's emblem of three interlaced rings.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A Florentine symbol, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lily is the city's own sign.",
+            "truth": "The pattern is the Medici three-ring device.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No stars.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gods and stars go together.",
+            "truth": "It is the Medici three-ring device.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the centaur stand for?",
+          "choices": [
+            {
+              "label": "Strength we should admire",
+              "next": "b3a"
+            },
+            {
+              "label": "Wild, uncontrolled passion",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The enemies of Florence",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He is the one being tamed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Centaurs are powerful creatures.",
+            "truth": "He stands for wild, uncontrolled passion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Half man, half beast, the centaur stands for our wild instincts; the picture shows passion held back by reason or virtue.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A political reading has been tried, but the sources agree on passion.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florence loved political pictures.",
+            "truth": "Both sources read the centaur as wild passion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which Medici owned it, perhaps from his wedding?",
+          "choices": [
+            {
+              "label": "Lorenzo the Magnificent himself",
+              "next": "b4a"
+            },
+            {
+              "label": "Cosimo I, a century later",
+              "next": "b4b"
+            },
+            {
+              "label": "Lorenzo di Pierfrancesco, the Magnificent's cousin",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "His cousin, and maybe a gift from him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous Medici.",
+            "truth": "It belonged to Lorenzo di Pierfrancesco de' Medici, his cousin.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cosimo I built the Uffizi.",
+            "truth": "Its first owner was Lorenzo di Pierfrancesco de' Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. It belonged to Lorenzo di Pierfrancesco de' Medici, and it is often linked to his marriage to Semiramide Appiani in 1482."
+        }
+      }
+    }
+  ]
+}

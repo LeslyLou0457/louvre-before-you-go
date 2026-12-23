@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-calumny-of-apelles",
+    "title": "Calumny of Apelles",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1495",
+    "image": "/images/uffizi-calumny-of-apelles.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "62 × 91 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/calumny-botticelli"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-calumny-of-apelles-1",
+      "order": 1,
+      "title": "A picture rebuilt from words",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli's small Calumny recreates a lost painting by the ancient Greek painter Apelles from Lucian's written description: a king with donkey's ears listens to Ignorance and Suspicion while Calumny drags her victim by the hair and naked Truth is ignored; it is probably the last of his mythological or allegorical pictures.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/calumny-botticelli",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://en.wikipedia.org/wiki/Calumny_of_Apelles"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In a marble hall full of statues, a crowd of figures rushes towards a king on his throne. A half-naked young man is dragged along the floor by the hair.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Every figure here is an idea with a body. Read them one by one, like words in a sentence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Apelles' original picture is lost. How did Botticelli know what it showed?",
+          "choices": [
+            {
+              "label": "From a written description by Lucian",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "From a Roman mosaic copy",
+              "next": "b1b"
+            },
+            {
+              "label": "He saw it in Rome",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The ancient writer Lucian described Apelles' lost painting in words, and Botticelli rebuilt it from his text.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No copy survived.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many lost Greek paintings are known from Roman copies.",
+            "truth": "Only Lucian's written description survived.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was lost long before.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rome was full of ancient treasures.",
+            "truth": "Apelles' painting was lost; only Lucian's words remained.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The king on the throne has donkey's ears. Why?",
+          "choices": [
+            {
+              "label": "He is dressed for a carnival",
+              "next": "b2a"
+            },
+            {
+              "label": "Botticelli was mocking a real ruler",
+              "next": "b2b"
+            },
+            {
+              "label": "Like King Midas, he judges badly",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No party here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florence loved its carnivals.",
+            "truth": "They are King Midas's ears, the mark of a bad judge.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Some people guess at hidden targets, but the ears come from the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did sometimes poke fun at the powerful.",
+            "truth": "The ears are Midas's, as in Lucian's description.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Apollo gave King Midas donkey's ears for judging a contest badly, and this king is just as bad a judge: Ignorance and Suspicion whisper in his ears.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At the far left stands a naked young woman, ignored by everyone. Who is she?",
+          "choices": [
+            {
+              "label": "Venus",
+              "next": "b3a"
+            },
+            {
+              "label": "Truth",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Calumny herself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She echoes Botticelli's Venus, but here she is someone else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Botticelli's most famous nude is Venus.",
+            "truth": "She is Truth, ignored by everyone else.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Naked Truth points upwards, while Penitence in black turns to look at her; nobody else pays her any attention.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Calumny is the one dragging the victim with a torch.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is the title figure.",
+            "truth": "The ignored nude is Truth.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where does this picture come in Botticelli's career?",
+          "choices": [
+            {
+              "label": "Near the end",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "At the very start",
+              "next": "b4b"
+            },
+            {
+              "label": "It was his first picture after Rome",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Painted around 1495, it is probably the last of his mythological or allegorical pictures to survive."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No, it is late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small pictures are sometimes early works.",
+            "truth": "It dates from around 1495, near the end.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That was earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His trip to Rome was a turning point.",
+            "truth": "It is a late work, around 1495.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

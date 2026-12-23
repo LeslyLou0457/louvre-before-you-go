@@ -36,6 +36,11 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-sacrifice-of-isaac": "https://commons.wikimedia.org/wiki/File:Sacrifice_of_Isaac-Caravaggio_(Uffizi).jpg",
   "uffizi-bacchus": "https://commons.wikimedia.org/wiki/File:Bacchus_by_Caravaggio_1.jpg",
   "uffizi-madonna-with-the-long-neck": "https://commons.wikimedia.org/wiki/File:Parmigianino_-_Madonna_and_Child_with_Angels,_known_as_the_Madonna_with_the_Long_Neck.jpg",
+  "uffizi-medici-venus": "https://commons.wikimedia.org/wiki/File:Cleomene_di_Apollodoro,_venere_medici,_I_secolo_ac_ca.jpg",
+  "uffizi-pallas-and-the-centaur": "https://commons.wikimedia.org/wiki/File:Pallade_col_Centauro,_Sandro_Botticelli_(1482).jpg",
+  "uffizi-calumny-of-apelles": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
+  "uffizi-raphael-self-portrait": "https://commons.wikimedia.org/wiki/File:Raffaello_Sanzio.jpg",
+  "uffizi-flora": "https://commons.wikimedia.org/wiki/File:Tiziano_-_Flora_-_Google_Art_Project.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
