@@ -44,6 +44,10 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-rucellai-madonna": "https://commons.wikimedia.org/wiki/File:Duccio_-_Rucellai_Madonna.jpg",
   "uffizi-madonna-of-the-magnificat": "https://commons.wikimedia.org/wiki/File:Magnificat_Madonna_-_Botticelli_(uffici)_b.jpg",
   "uffizi-adoration-of-the-shepherds-van-der-goes": "https://commons.wikimedia.org/wiki/File:Hugo_van_der_Goes_-_Portinari_Triptych_(c._1477).jpg",
+  "uffizi-laocoon-bandinelli": "https://commons.wikimedia.org/wiki/File:Laocoonte_Baccio_Bandinelli_Firenze.jpg",
+  "uffizi-presentation-at-the-temple": "https://commons.wikimedia.org/wiki/File:Ambrogio_Lorenzetti_-_Presentazione_di_Gesù_al_tempio_-_Google_Art_Project.jpg",
+  "uffizi-coronation-of-the-virgin-lorenzo-monaco": "https://commons.wikimedia.org/wiki/File:Lorenzo_Monaco_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg",
+  "uffizi-madonna-and-saints-veneziano": "https://commons.wikimedia.org/wiki/File:Domenico_Veneziano_-_Pala_di_Santa_Lucia_dei_Magnoli_-_Google_Art_Project.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
