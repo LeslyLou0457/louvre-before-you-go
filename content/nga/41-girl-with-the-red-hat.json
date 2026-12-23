@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-girl-with-the-red-hat",
+    "title": "Girl with the Red Hat",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1669",
+    "image": "/images/nga-girl-with-the-red-hat.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "23.2 × 18.1 cm",
+    "museumUrl": "https://www.nga.gov/artworks/60-girl-red-hat"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-girl-with-the-red-hat-1",
+      "order": 1,
+      "title": "Under the red hat",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Vermeer's smallest painting, set on red and blue and lit by white. Underneath lies an older, upside-down portrait of a man; and because it is on a reused wood panel rather than canvas, scholars have argued over whether it is really his.",
+      "sources": [
+        "https://www.nga.gov/artworks/60-girl-red-hat",
+        "https://www.nga.gov/research/publications/dutch-paintings-seventeenth-century/johannes-vermeer-girl-red-hat-c-1669",
+        "https://en.wikipedia.org/wiki/Girl_with_a_Red_Hat"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl turns in her chair and looks straight at us, lips parted, as if we had just spoken. It is barely bigger than a postcard.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small enough to hold. Bold enough to stop you."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which two colours carry the whole picture?",
+          "choices": [
+            {
+              "label": "Green and gold",
+              "next": "b1a"
+            },
+            {
+              "label": "Red and blue",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Black and white",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Those sit back in the tapestry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background is full of them.",
+            "truth": "A red hat and a blue robe, tied together by the white collar.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Vermeer put a blazing red in the hat and a deep blue in the robe, then let the bright white collar pull them together.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Only the collar is white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Dutch portraits are black and white.",
+            "truth": "Red and blue, with white between them.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did scans find hidden under the girl?",
+          "choices": [
+            {
+              "label": "An unfinished portrait of a man",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A sketch of a city view",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing: the panel was new",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Vermeer reused a panel holding a half-done head of a man in a wide-brimmed hat, and simply turned it upside down.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a face.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer also painted Delft.",
+            "truth": "A man's portrait, upside down beneath hers.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It had been used before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters usually began on fresh supports.",
+            "truth": "An older portrait of a man lies underneath.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why have some scholars doubted it is by Vermeer?",
+          "choices": [
+            {
+              "label": "It has no signature at all",
+              "next": "b3a"
+            },
+            {
+              "label": "It was found in America",
+              "next": "b3b"
+            },
+            {
+              "label": "His other works are on canvas",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Doubts came from the support.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Unsigned works are often questioned.",
+            "truth": "His other known paintings are on canvas, not wood.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It came from Paris collections.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hangs in Washington now.",
+            "truth": "The wood panel set it apart from his canvases.",
+            "evidence": "National Gallery catalogue; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It is the only known Vermeer on wood, so some scholars doubted it. A recent National Gallery study, backed by Dutch experts, keeps it as Vermeer's.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What kind of picture is it, most likely?",
+          "choices": [
+            {
+              "label": "A portrait ordered by a sitter",
+              "next": "b4a"
+            },
+            {
+              "label": "A tronie: a face in costume",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A design for a tapestry",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No one is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a portrait.",
+            "truth": "Probably a tronie, a study of a face in costume.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Dutch painters made tronies, studies of heads in fancy dress, not portraits of named people. A 1696 Amsterdam sale listed tronies by Vermeer, perhaps including this one.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is a finished painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A tapestry hangs behind her.",
+            "truth": "Probably a tronie.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 50 A, step close: tiny white specks of light glint on her pearl earrings, nose, lips and the carved lion heads.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the sparkles. Vermeer placed every one."
+          }
+        }
+      }
+    }
+  ]
+}
