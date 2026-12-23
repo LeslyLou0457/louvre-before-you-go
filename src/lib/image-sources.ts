@@ -119,6 +119,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-profile-portrait-of-a-lady": "https://www.nga.gov/artworks/25-profile-portrait-lady",
   "nga-evocation-of-roussel": "https://www.nga.gov/artworks/46678-evocation-roussel",
   "nga-weasels-at-play": "https://www.nga.gov/artworks/121096-weasels-play",
+  "nga-yellow-curtain": "https://www.nga.gov/artworks/52239-yellow-curtain",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

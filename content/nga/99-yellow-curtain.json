@@ -1,0 +1,199 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-yellow-curtain",
+    "title": "The Yellow Curtain",
+    "artist": "Edouard Vuillard",
+    "year": "c. 1893",
+    "image": "/images/nga-yellow-curtain.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1970.17.95",
+    "museumUrl": "https://www.nga.gov/artworks/52239-yellow-curtain"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-yellow-curtain-1",
+      "order": 1,
+      "title": "Behind the curtain",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Vuillard painted a woman, back turned, pulling a golden curtain aside to show a flowered wall and a round mirror. Quiet home interiors, with faces left vague, were his favourite subject.",
+      "sources": [
+        "https://www.nga.gov/artworks/52239-yellow-curtain",
+        "https://www.nga.gov/artworks/61388-woman-striped-dress",
+        "https://en.wikipedia.org/wiki/%C3%89douard_Vuillard"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A golden curtain fills the room. A woman in navy reaches up and pulls it aside.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "What is she showing us? Or is she just tidying?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What appears behind the curtain?",
+          "choices": [
+            {
+              "label": "A flowered wall and a round mirror",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A window onto the street",
+              "next": "b1b"
+            },
+            {
+              "label": "A sleeping child",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Pink, green and white flowers, and a round mirror above a red stool.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Flowers and a mirror.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Curtains usually hide windows.",
+            "truth": "A flowered wall and a round mirror.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Flowers and a mirror.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is a bed here.",
+            "truth": "A flowered wall and a round mirror.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What can we not see?",
+          "choices": [
+            {
+              "label": "Her hair",
+              "next": "b2a"
+            },
+            {
+              "label": "The bed",
+              "next": "b2b"
+            },
+            {
+              "label": "Her face: her back is turned",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Her braid hangs down her back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hair is often covered.",
+            "truth": "Her face: her back is turned.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Its end is in the corner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is cut off by the edge.",
+            "truth": "Her face: her back is turned.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She faces away from us; we see only her navy dress and her brown braid.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Vuillard paint most often?",
+          "choices": [
+            {
+              "label": "Battle scenes",
+              "next": "b3a"
+            },
+            {
+              "label": "Quiet home interiors with women",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Seascapes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Something much quieter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Battles were a big subject.",
+            "truth": "Quiet home interiors with women.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Intimate interiors were his main subject, women at home whose faces he rarely spelled out.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Indoors, not the sea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many French painters loved the sea.",
+            "truth": "Quiet home interiors with women.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 404C, find his red signature in the lower left corner.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small room, small picture, big colour."
+          }
+        }
+      }
+    }
+  ]
+}
