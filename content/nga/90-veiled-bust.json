@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-veiled-bust",
+    "title": "Veiled Bust (\"The Veiled Nun\")",
+    "artist": "Italian 19th Century, possibly after a model by Giuseppe Croff",
+    "year": "c. 1863",
+    "image": "/images/nga-veiled-bust.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Marble",
+    "dimensions": "2014.136.265",
+    "museumUrl": "https://www.nga.gov/artworks/176446-veiled-bust-veiled-nun"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-veiled-bust-1",
+      "order": 1,
+      "title": "A veil of stone",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The thin veil and the face beneath it are one piece of marble. Nicknamed \"The Veiled Nun\", she is probably a woman of fashion, hair in a bun. The banker William Corcoran, founder of Washington's Corcoran Gallery, bought her in 1863.",
+      "sources": [
+        "https://www.nga.gov/artworks/176446-veiled-bust-veiled-nun",
+        "https://en.wikipedia.org/wiki/William_Wilson_Corcoran",
+        "https://en.wikipedia.org/wiki/Raffaele_Monti",
+        "https://en.wikipedia.org/wiki/Veiled_Vestal"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman looks down. A thin veil covers her whole face, yet her eyes, nose and lips show through.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "I want to lift the veil. I can't."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the veil made of?",
+          "choices": [
+            {
+              "label": "Real lace glued on",
+              "next": "b1a"
+            },
+            {
+              "label": "Glass",
+              "next": "b1b"
+            },
+            {
+              "label": "The same marble as the face",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "All stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks that thin.",
+            "truth": "The same marble as the face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "All stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks see-through.",
+            "truth": "The same marble as the face.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Veil and face are one piece of hard marble, carved so the folds seem to float over her features.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is she probably not a nun?",
+          "choices": [
+            {
+              "label": "Her fashionable hair is in a bun under the veil",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "She is wearing earrings",
+              "next": "b2b"
+            },
+            {
+              "label": "She is smiling",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Look through the veil: her wavy hair is gathered in a fashionable bun. A nun would not wear it that way.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at her hair.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jewels would rule out a nun.",
+            "truth": "Her fashionable hair is in a bun under the veil.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Her mouth is calm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nuns are shown serious.",
+            "truth": "Her fashionable hair is in a bun under the veil.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought the bust in 1863?",
+          "choices": [
+            {
+              "label": "A Roman cardinal",
+              "next": "b3a"
+            },
+            {
+              "label": "William Corcoran, a Washington banker",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A French empress",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "An American bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was in Rome.",
+            "truth": "William Corcoran, a Washington banker.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The banker and collector William Corcoran bought it and later gave it to the gallery he founded, the Corcoran Gallery of Art.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "An American banker.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royals loved marble.",
+            "truth": "William Corcoran, a Washington banker.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Whose famous veiled statue may have inspired the nickname?",
+          "choices": [
+            {
+              "label": "Michelangelo's",
+              "next": "b4a"
+            },
+            {
+              "label": "Canova's",
+              "next": "b4b"
+            },
+            {
+              "label": "Raffaele Monti's Veiled Vestal",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A sculptor of the 1800s.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the great marble carver.",
+            "truth": "Raffaele Monti's Veiled Vestal.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Another Italian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous Italian sculptor.",
+            "truth": "Raffaele Monti's Veiled Vestal.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Monti's Veiled Vestal, an ancient Roman priestess, made veiled marbles famous, and may have given this bust its nickname.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 9 of the Ground Floor, walk around her: through the veil you can follow her wavy hair back to the bun.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A veil that hides nothing."
+          }
+        }
+      }
+    }
+  ]
+}
