@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-weasels-at-play",
+    "title": "Weasels at Play",
+    "artist": "Franz Marc",
+    "year": "1911",
+    "image": "/images/nga-weasels-at-play.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "2020.112.2",
+    "museumUrl": "https://www.nga.gov/artworks/121096-weasels-play"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-weasels-at-play-1",
+      "order": 1,
+      "title": "Red weasels, blue sky",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Marc, who painted mostly animals in bright colours, set two red weasels at play among swirling branches. The Koehler family of Berlin, who backed Marc's circle, owned it. Marc died in the First World War in 1916.",
+      "sources": [
+        "https://www.nga.gov/artworks/121096-weasels-play",
+        "https://en.wikipedia.org/wiki/Franz_Marc",
+        "https://en.wikipedia.org/wiki/Bernhard_Koehler"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Branches curl like ribbons. The sky is blue, yellow and pink. Look for two little red shapes among the trees.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Found them? They are playing hide and seek."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where are the two weasels?",
+          "choices": [
+            {
+              "label": "Both swimming in a pond",
+              "next": "b1a"
+            },
+            {
+              "label": "One up a tree, one on the ground looking up",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Asleep in a nest",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look up and down.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Weasels can swim.",
+            "truth": "One up a tree, one on the ground looking up.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. One perches in a tree; the other stands below and looks up at it.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They are playing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Animals rest in nests.",
+            "truth": "One up a tree, one on the ground looking up.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Marc paint most of all?",
+          "choices": [
+            {
+              "label": "Animals, in bright colours",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "City streets",
+              "next": "b2b"
+            },
+            {
+              "label": "Portraits of friends",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His mature works are mostly animals, painted in bright, bold colours.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Nature, not cities.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many modern painters loved cities.",
+            "truth": "Animals, in bright colours.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Animals, not people.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often paint friends.",
+            "truth": "Animals, in bright colours.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who owned this painting for decades?",
+          "choices": [
+            {
+              "label": "The Kaiser of Germany",
+              "next": "b3a"
+            },
+            {
+              "label": "A zoo in Berlin",
+              "next": "b3b"
+            },
+            {
+              "label": "The Koehler family, collectors who backed Marc",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A family of collectors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers collected art.",
+            "truth": "The Koehler family, collectors who backed Marc.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A family of collectors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows animals.",
+            "truth": "The Koehler family, collectors who backed Marc.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Koehlers of Berlin collected Marc and supported his Blue Rider circle; Bernhard Koehler the son owned this picture for years.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Marc's life end in 1916?",
+          "choices": [
+            {
+              "label": "He retired to the countryside",
+              "next": "b4a"
+            },
+            {
+              "label": "He was killed in the First World War",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He moved to America",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A war took him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He loved nature.",
+            "truth": "He was killed in the First World War.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He died in 1916 at the Battle of Verdun, only five years after painting this.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He stayed in Europe.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists emigrated.",
+            "truth": "He was killed in the First World War.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 217A, find the bending trunks: no straight line anywhere.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Even the trees are playing."
+          }
+        }
+      }
+    }
+  ]
+}
