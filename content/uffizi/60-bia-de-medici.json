@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-bia-de-medici",
+    "title": "Portrait of Bia de' Medici",
+    "artist": "Bronzino",
+    "year": "1542–1545",
+    "image": "/images/uffizi-bia-de-medici.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "63.3 × 48 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/portrait-of-bia-de-medici"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-bia-de-medici-1",
+      "order": 1,
+      "title": "The duke's little girl",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bronzino painted Bia, the young daughter Duke Cosimo had before his marriage, in white with pearls and a medal of her father, so lively she seems about to jump up.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/portrait-of-bia-de-medici",
+        "https://www.gutenberg.org/ebooks/33203"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A little girl in a white dress sits against a deep blue background. Pearls circle her neck, and a gold chain hangs down to her waist.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She is dressed like a princess, but she can hardly sit still."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Bia?",
+          "choices": [
+            {
+              "label": "Duke Cosimo's sister",
+              "next": "b1a"
+            },
+            {
+              "label": "The daughter Duke Cosimo had before his marriage",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A princess from Spain",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his sister.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Family portraits often show sisters.",
+            "truth": "She was his daughter.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She was the Duke's natural daughter, born before he married, and was raised with his children.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a Spanish princess.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her dress looks fit for a princess.",
+            "truth": "She was Cosimo's daughter.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose face is on the medal hanging from her chain?",
+          "choices": [
+            {
+              "label": "Her father, Duke Cosimo",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A saint",
+              "next": "b2b"
+            },
+            {
+              "label": "The Pope",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The medal shows Cosimo's profile.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a saint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often wore saints' medals.",
+            "truth": "It is her father.",
+            "evidence": "Uffizi object page; photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Medals often showed great men.",
+            "truth": "It is her father.",
+            "evidence": "Uffizi object page; photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are her fingers doing?",
+          "choices": [
+            {
+              "label": "Holding a flower",
+              "next": "b3a"
+            },
+            {
+              "label": "Praying",
+              "next": "b3b"
+            },
+            {
+              "label": "Fidgeting with her gold belt",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No flower.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children are often painted with flowers.",
+            "truth": "She fidgets with her belt.",
+            "evidence": "Uffizi object page; photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not praying.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Children were often shown praying.",
+            "truth": "She fidgets with her belt.",
+            "evidence": "Uffizi object page; photo."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Her fingers play with the gold chain belt at her waist, as if she is about to jump to her feet."
+        }
+      }
+    }
+  ]
+}

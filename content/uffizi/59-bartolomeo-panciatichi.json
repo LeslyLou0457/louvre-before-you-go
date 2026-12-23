@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-bartolomeo-panciatichi",
+    "title": "Portrait of Bartolomeo Panciatichi",
+    "artist": "Bronzino",
+    "year": "1541–1545",
+    "image": "/images/uffizi-bartolomeo-panciatichi.jpg",
+    "imageCredit": "Photo: Yanko Malinov via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Oil on wood",
+    "dimensions": "104 × 85 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/portrait-of-bartolomeo-panciatichi-bronzino"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-bartolomeo-panciatichi-1",
+      "order": 1,
+      "title": "Too perfect to breathe",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bronzino painted Bartolomeo Panciatichi and his wife Lucrezia as a pair, so lifelike that Vasari said only breath was missing; the cool, exact scene is broken only by a curious black puppy.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/portrait-of-bartolomeo-panciatichi-bronzino",
+        "https://www.gutenberg.org/ebooks/33203"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall man in black leans on a stone balustrade, a city street behind him. His red beard ends in two sharp points, and his face is long and calm.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Bronzino painted every hair of that beard. You can almost count them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is painted in the matching portrait?",
+          "choices": [
+            {
+              "label": "His wife, Lucrezia",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "His father",
+              "next": "b1b"
+            },
+            {
+              "label": "Duke Cosimo",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Bronzino painted Bartolomeo and his wife Lucrezia as a pair.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not his father.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Families often had fathers and sons painted.",
+            "truth": "The pair shows his wife.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the duke.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bronzino was Cosimo's court painter.",
+            "truth": "The pair shows his wife Lucrezia.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Vasari say these two portraits lacked?",
+          "choices": [
+            {
+              "label": "Colour",
+              "next": "b2a"
+            },
+            {
+              "label": "A proper background",
+              "next": "b2b"
+            },
+            {
+              "label": "Only breath: they looked alive",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They are full of colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The black clothes look severe.",
+            "truth": "Only breath was missing.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is a whole street.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many portraits have plain backgrounds.",
+            "truth": "Only breath was missing.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Vasari found them so natural that nothing was wanting but breath; the Uffizi praises their almost obsessive precision.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who peeks in at the bottom right corner?",
+          "choices": [
+            {
+              "label": "A cat",
+              "next": "b3a"
+            },
+            {
+              "label": "A black puppy",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A child servant",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a cat this time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small animals often hide in corners.",
+            "truth": "A black puppy.",
+            "evidence": "Uffizi object page; photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A little black dog looks out at us, the only lively touch in the cool scene."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No servant here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Servants sometimes appear in portraits.",
+            "truth": "A black puppy.",
+            "evidence": "Uffizi object page; photo."
+          }
+        }
+      }
+    }
+  ]
+}

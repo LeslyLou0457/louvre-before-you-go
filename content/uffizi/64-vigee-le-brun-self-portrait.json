@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-vigee-le-brun-self-portrait",
+    "title": "Self-Portrait",
+    "artist": "Élisabeth Louise Vigée Le Brun",
+    "year": "1790",
+    "image": "/images/uffizi-vigee-le-brun-self-portrait.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "100 × 81 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/self_portrait_vigee_le_brun"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-vigee-le-brun-self-portrait-1",
+      "order": 1,
+      "title": "Painting the queen",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fleeing the French Revolution, Vigée Le Brun painted this self-portrait in Rome for the Florence gallery's famous collection of artists' self-portraits, showing herself at work on a chalk portrait of her queen, Marie Antoinette.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/self_portrait_vigee_le_brun",
+        "https://www.gutenberg.org/ebooks/31934"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a black silk dress, red sash and white turban turns to smile at us. She holds a palette and brush; behind her, a pale figure is sketched on a canvas.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A painter, painting herself, painting someone else. Count the portraits."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why had she left Paris?",
+          "choices": [
+            {
+              "label": "To study with a master in Rome",
+              "next": "b1a"
+            },
+            {
+              "label": "To escape the French Revolution",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "She was sent as an ambassador",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Rome was a wish, not the cause.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters went to Rome to study.",
+            "truth": "She fled the Revolution.",
+            "evidence": "Uffizi object page; her Memoirs."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. With the Revolution's violence around her, she left Paris in 1789 and travelled to Italy.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not an ambassador.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A court painter might serve as an envoy.",
+            "truth": "She fled the Revolution.",
+            "evidence": "Uffizi object page; her Memoirs."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did she paint it, and for whom?",
+          "choices": [
+            {
+              "label": "In Paris, for the King",
+              "next": "b2a"
+            },
+            {
+              "label": "In Florence, for herself",
+              "next": "b2b"
+            },
+            {
+              "label": "In Rome, for the gallery in Florence",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "She had left Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A painter of royals might stay at court.",
+            "truth": "She painted it in Rome, for the Florence gallery.",
+            "evidence": "Uffizi object page; her Memoirs."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Florence asked for it, but she painted it in Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hangs in Florence.",
+            "truth": "She painted it in Rome for the Florence gallery.",
+            "evidence": "Uffizi object page; her Memoirs."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Florence asked her for a self-portrait for its collection of artists' portraits, and she painted it soon after reaching Rome.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whom is she drawing on the canvas?",
+          "choices": [
+            {
+              "label": "Queen Marie Antoinette",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Her daughter",
+              "next": "b3b"
+            },
+            {
+              "label": "The Pope",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She sketches her queen in white chalk, a tribute to the patron who had protected her."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not her daughter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often drew their family.",
+            "truth": "She is drawing the queen.",
+            "evidence": "Uffizi object page; her Memoirs."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She was in Rome.",
+            "truth": "She is drawing Queen Marie Antoinette.",
+            "evidence": "Uffizi object page; her Memoirs."
+          }
+        }
+      }
+    }
+  ]
+}
