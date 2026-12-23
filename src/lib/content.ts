@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { ContentFile, Level, Speaker } from "./types";
-import { isTrailLevel, TRAIL_LEVEL_IDS } from "./trail";
+import { isTrailLevel, trailIds } from "./trail";
 import { sortContentFiles, validateContent } from "./validate";
 import { contentDir } from "./museum-registry";
 
@@ -76,7 +76,7 @@ export type JourneyItem = {
 
 /** The "Start here" trail: the five 0.5 levels in route order (lib/trail). */
 export function getTrailLevels(museum = "louvre"): Level[] {
-  return TRAIL_LEVEL_IDS.flatMap((id) => getLevels(museum).filter((l) => l.lesson.id === id));
+  return trailIds(museum).flatMap((id) => getLevels(museum).filter((l) => l.lesson.id === id));
 }
 
 /** The level after this one: on the trail, the next trail level; otherwise none. */

@@ -7,6 +7,7 @@ import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { StarDoodle, UnderlineDoodle } from "@/doodles";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
+import { trailStops } from "@/lib/catalogue";
 import { getMuseum, bookParams } from "@/lib/museum-registry";
 
 export const generateStaticParams = bookParams;
@@ -41,7 +42,7 @@ export default async function StartHere({ params }: MuseumParams) {
 
       {journey.length > 0 ? (
         <>
-          <Journey items={journey} />
+          <Journey items={journey} stops={trailStops(museum, journey.map((j) => j.id))} />
           <ChallengeRoute items={getChallenge(museum)} levelIds={journey.map((j) => j.id)} />
         </>
       ) : (

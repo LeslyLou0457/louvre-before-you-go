@@ -15,6 +15,7 @@ import { Avatar } from "@/doodles/avatars";
 import type { JourneyItem } from "@/lib/content";
 import { getCompleted, getPlace, statuses, type SavedPlace } from "@/lib/progress";
 import { useMuseumBase } from "@/lib/museum-context";
+import LuluGuide from "./LuluGuide";
 
 type Props = {
   items: JourneyItem[];
@@ -22,9 +23,11 @@ type Props = {
   roundIds: string[];
   /** "04, 09 and 10": the chapters these five also sit in. */
   chapters: string;
+  /** Lulu's stops: each work's title and room, in route order. */
+  stops: { title: string; where: string | null }[];
 };
 
-export default function TrailCard({ items, roundIds, chapters }: Props) {
+export default function TrailCard({ items, roundIds, chapters, stops }: Props) {
   const base = useMuseumBase();
   const [completed, setCompleted] = useState<string[] | null>(null);
   const [places, setPlaces] = useState<Record<string, SavedPlace | null>>({});
@@ -63,6 +66,7 @@ export default function TrailCard({ items, roundIds, chapters }: Props) {
       <h2 id="trail-title" className="mt-0.5 font-hand text-[1.6rem] font-bold leading-[1.05]">
         {started ? "Pick up where you left off" : "Five masterpieces to start with"}
       </h2>
+      {completed && <LuluGuide next={nextAt} met={met} stops={stops} size={78} />}
 
       <Link
         href={`${base}/start/`}
