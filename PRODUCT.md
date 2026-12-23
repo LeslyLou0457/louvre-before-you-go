@@ -928,6 +928,7 @@ The decisions behind this spec, newest first. The details live in the sections n
 
 | Date | Decision |
 |---|---|
+| 23 Dec 2026 | Heads for Pietro Perugino (self-portrait fresco, Collegio del Cambio, Perugia, c. 1500), Gian Lorenzo Bernini (self-portrait, c. 1623, Galleria Borghese) and Sir Joshua Reynolds (self-portrait, c. 1750, Yale Center for British Art), drawn for NGA batch 14 and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 23 Dec 2026 | Heads for Filippino Lippi (his self-portrait in the Brancacci Chapel fresco, Florence, c. 1482–85) and Diego Velázquez (self-portrait, c. 1650, Valencia), drawn for NGA batch 13 with the Florentine cap and the Spanish golilla collar as local touches, and built straight into their levels at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 23 Dec 2026 | Head for Paul Gauguin (photograph "Paul Gauguin Wearing a Breton Jacket", c. 1891, by Louis-Maurice Boutet de Monvel), drawn for NGA batch 11 with his Breton jacket band as the local touch, and built straight into his level at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
 | 23 Dec 2026 | Head for Robert S. Duncanson (photograph, c. 1860s), drawn for NGA batch 10 and built straight into his level at the coordinator's call; the sheet goes to the product owner with the batch report ("Character layer") |
