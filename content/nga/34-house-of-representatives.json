@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-house-of-representatives",
+    "title": "The House of Representatives",
+    "artist": "Samuel F. B. Morse",
+    "year": "1822, probably reworked 1823",
+    "image": "/images/nga-house-of-representatives.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "220.7 × 331.8 cm",
+    "museumUrl": "https://www.nga.gov/artworks/166463-house-representatives"
+  },
+  "speakers": {
+    "morse": {
+      "name": "Samuel F. B. Morse",
+      "kind": "artist",
+      "avatar": "morse"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-house-of-representatives-1",
+      "order": 1,
+      "title": "Congress by lamplight",
+      "start": "n1",
+      "narrator": "morse",
+      "takeaway": "Morse spent months in Washington painting the House chamber before an evening session, with real portraits of its members. The 1823 tour flopped, and Morse went on to invent the telegraph.",
+      "sources": [
+        "https://www.nga.gov/artworks/166463-house-representatives",
+        "https://archive.org/details/lifeofsamuelfbmo1875prim",
+        "https://en.wikipedia.org/wiki/Petalesharo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Evening in the old House chamber in Washington. Under a painted dome, members gather at curved rows of desks while the great chandelier is made ready.",
+          "voice": {
+            "speaker": "morse",
+            "kind": "imagined",
+            "text": "I wanted the whole House on one canvas."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the man on the ladder doing?",
+          "choices": [
+            {
+              "label": "Painting the ceiling",
+              "next": "b1a"
+            },
+            {
+              "label": "Lighting the chandelier",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Hanging a flag",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No brush in his hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The dome is freshly decorated.",
+            "truth": "He's tending the lamps of the lowered chandelier.",
+            "evidence": "National Gallery record; Prime (1875); the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The great chandelier has been lowered, and he reaches up to its lamps before the evening session begins.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No flag in sight.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a patriotic picture.",
+            "truth": "He's lighting the chandelier's lamps.",
+            "evidence": "National Gallery record; Prime (1875); the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Are the faces real people?",
+          "choices": [
+            {
+              "label": "No, Morse made them up",
+              "next": "b2a"
+            },
+            {
+              "label": "Only the Speaker is real",
+              "next": "b2b"
+            },
+            {
+              "label": "Yes, they are portraits",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He painted from life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are so many tiny figures.",
+            "truth": "The faces are portraits of real people.",
+            "evidence": "National Gallery record; Prime (1875)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far more than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Speaker's chair is the focus.",
+            "truth": "Morse painted dozens of real people.",
+            "evidence": "National Gallery record; Prime (1875)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Morse spent months in Washington painting congressmen, staff, Supreme Court justices and reporters.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who looks out from the visitors' gallery in a tall headdress?",
+          "choices": [
+            {
+              "label": "Petalesharo, a Pawnee leader",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A British ambassador",
+              "next": "b3b"
+            },
+            {
+              "label": "An actor in costume",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Petalesharo came to Washington in 1821 and met President Monroe. Morse put him in the visitors' gallery.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Look at his clothes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Foreign visitors watched from the gallery.",
+            "truth": "He is Petalesharo, a Pawnee leader.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He was a real visitor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The chamber looks like a theater.",
+            "truth": "He is Petalesharo, who visited Washington in 1821.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The 1823 tour flopped. What made Morse famous instead?",
+          "choices": [
+            {
+              "label": "Photography",
+              "next": "b4a"
+            },
+            {
+              "label": "The telegraph",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The steamboat",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Close in spirit, not his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was an inventor-artist.",
+            "truth": "Morse became famous for the telegraph.",
+            "evidence": "National Gallery record; Prime (1875)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The picture drew little attention, so Morse turned to science. He became famous as the inventor of the telegraph.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not his invention.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was an age of new machines.",
+            "truth": "Morse became famous for the telegraph.",
+            "evidence": "National Gallery record; Prime (1875)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 62, find the clock in the gallery: it reads 6:14. Then look low on the left wall: \"S.F.B. MORSE pinx 1822\".",
+          "voice": {
+            "speaker": "morse",
+            "kind": "imagined",
+            "text": "I signed it on the wall itself."
+          }
+        }
+      }
+    }
+  ]
+}
