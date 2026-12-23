@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-return-of-the-prodigal-son",
+    "title": "The Return of the Prodigal Son",
+    "artist": "Bartolomé Esteban Murillo",
+    "year": "1667/1670",
+    "image": "/images/nga-return-of-the-prodigal-son.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1948.12.1",
+    "museumUrl": "https://www.nga.gov/artworks/34956-return-prodigal-son"
+  },
+  "speakers": {
+    "murillo": {
+      "name": "Bartolomé Esteban Murillo",
+      "kind": "artist",
+      "avatar": "murillo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-return-of-the-prodigal-son-1",
+      "order": 1,
+      "title": "Welcome home",
+      "start": "n1",
+      "narrator": "murillo",
+      "takeaway": "Murillo staged the parable's happy ending: the father embraces his ragged son while servants bring a ring, a robe and the fatted calf for a feast. He painted it for a hospice for the poor in Seville; in the Napoleonic wars it was carried off to Paris.",
+      "sources": [
+        "https://www.nga.gov/artworks/34956-return-prodigal-son",
+        "https://en.wikipedia.org/wiki/The_Return_of_the_Prodigal_Son_(Murillo)",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man in rags kneels on bare, dirty feet. An old man in a rose-pink cloak wraps his arms around him. Servants hurry in from both sides.",
+          "voice": {
+            "speaker": "murillo",
+            "kind": "imagined",
+            "text": "He came back with nothing. Watch what the house brings him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A servant holds up something small and gold. What does it mean?",
+          "choices": [
+            {
+              "label": "A coin to pay the son's debts",
+              "next": "b1a"
+            },
+            {
+              "label": "A ring: he is a son again",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A key to the house",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is worn, not spent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The son had wasted his money.",
+            "truth": "A ring: he is a son again.",
+            "evidence": "National Gallery record; Luke 15 (King James Bible)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In Luke the father calls for a ring, the best robe and shoes. They show the son restored to his place in the family.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It goes on his hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Keys mean welcome home.",
+            "truth": "A ring: he is a son again.",
+            "evidence": "National Gallery record; Luke 15 (King James Bible)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is a smiling boy leading a calf into the scene?",
+          "choices": [
+            {
+              "label": "It will be killed for the feast",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is a gift for the son to farm",
+              "next": "b2b"
+            },
+            {
+              "label": "It ran away and came home too",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The father orders the fatted calf killed for a celebration. Behind the boy, a man already carries an axe.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is for the party.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A calf could start a herd.",
+            "truth": "It will be killed for the feast.",
+            "evidence": "National Gallery record; Luke 15 (King James Bible)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Nice idea, but not the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It mirrors the returning son.",
+            "truth": "It will be killed for the feast.",
+            "evidence": "National Gallery record; Luke 15 (King James Bible)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What kind of place was this huge canvas painted for?",
+          "choices": [
+            {
+              "label": "A king's palace in Madrid",
+              "next": "b3a"
+            },
+            {
+              "label": "A theatre in Seville",
+              "next": "b3b"
+            },
+            {
+              "label": "A hospice for the poor in Seville",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It went to a charity, not a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings ordered huge canvases.",
+            "truth": "A hospice for the poor in Seville.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It only looks staged.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene feels like a play.",
+            "truth": "A hospice for the poor in Seville.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It was one of eight huge paintings for the church of the Hospital of Charity, which cared for the homeless and hungry.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the painting leave Seville?",
+          "choices": [
+            {
+              "label": "Murillo sold it to an English duke",
+              "next": "b4a"
+            },
+            {
+              "label": "It was carried off in the Napoleonic wars",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was rescued from a fire",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "An English duke bought it much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An English duke did own it.",
+            "truth": "It was carried off in the Napoleonic wars.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was removed in 1810, and in 1812 the French Marshal Soult took it to Paris. It reached Washington in 1948.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "War, not fire, moved it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fires did destroy many churches.",
+            "truth": "It was carried off in the Napoleonic wars.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What jumps up at the son's feet?",
+          "choices": [
+            {
+              "label": "A small white dog",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A lamb",
+              "next": "b5b"
+            },
+            {
+              "label": "A cat",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A little white dog leaps at his dirty bare feet, one of Murillo's everyday touches.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Look closer: it is a puppy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lambs often appear in Bible stories.",
+            "truth": "A small white dog.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not a cat this time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cats appear in many Spanish paintings.",
+            "truth": "A small white dog.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 34, step back: the canvas is more than two and a half metres wide. Then find the son's dirty feet.",
+          "voice": {
+            "speaker": "murillo",
+            "kind": "imagined",
+            "text": "Dust from the road. He walked a long way home."
+          }
+        }
+      }
+    }
+  ]
+}
