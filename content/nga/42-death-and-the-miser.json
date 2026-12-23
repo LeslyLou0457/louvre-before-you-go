@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-death-and-the-miser",
+    "title": "Death and the Miser",
+    "artist": "Hieronymus Bosch",
+    "year": "c. 1485/1490",
+    "image": "/images/nga-death-and-the-miser.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "93 × 31 cm",
+    "museumUrl": "https://www.nga.gov/artworks/41645-death-and-miser"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-death-and-the-miser-1",
+      "order": 1,
+      "title": "A last choice",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bosch shows a miser's last moments: Death comes with an arrow, an angel points to the crucifix, a demon offers gold. The scene follows the 15th-century \"Art of Dying\" books, and Bosch leaves the ending open.",
+      "sources": [
+        "https://www.nga.gov/artworks/41645-death-and-miser",
+        "https://en.wikipedia.org/wiki/Death_and_the_Miser"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A narrow room, a sickbed, a skeleton easing in through the door. Little monsters are everywhere. This tall panel holds a whole sermon.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look up, look down. Everyone wants this man's soul."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does Death carry as he enters?",
+          "choices": [
+            {
+              "label": "A scythe",
+              "next": "b1a"
+            },
+            {
+              "label": "An hourglass",
+              "next": "b1b"
+            },
+            {
+              "label": "An arrow",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at his hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Death often carries a scythe.",
+            "truth": "He holds an arrow.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No hourglass here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An hourglass is a classic sign of time running out.",
+            "truth": "An arrow.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Death slips round the door, shrouded in white, holding an arrow aimed at the dying man.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where does the angel try to turn his eyes?",
+          "choices": [
+            {
+              "label": "To the crucifix in the window",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To the bag of gold",
+              "next": "b2b"
+            },
+            {
+              "label": "To the open door",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The angel lays a hand on his shoulder and points up to the small crucifix, where a single ray of light comes in.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That's the demon's offer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The miser is reaching toward it.",
+            "truth": "The angel points to the crucifix.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Death stands there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The door is where the action is.",
+            "truth": "The angel points to the crucifix.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the old man in green at the chest?",
+          "choices": [
+            {
+              "label": "A doctor mixing medicine",
+              "next": "b3a"
+            },
+            {
+              "label": "Probably the miser, years earlier",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "His heir, grabbing the money",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He's handling coins.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A sickroom needs a doctor.",
+            "truth": "Most likely the miser himself, earlier in life.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, most likely. He drops coins into his chest while fingering a rosary, trying to serve God and money at once. Bosch puts two moments in one picture.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He's adding coins, not taking them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heirs often hover at deathbeds.",
+            "truth": "Most likely the miser in an earlier moment.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where does this kind of deathbed scene come from?",
+          "choices": [
+            {
+              "label": "A popular stage play",
+              "next": "b4a"
+            },
+            {
+              "label": "Stories of Greek heroes",
+              "next": "b4b"
+            },
+            {
+              "label": "The \"Art of Dying\" books",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It came from books.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is very theatrical.",
+            "truth": "The \"Art of Dying\" books.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It is a Christian scene.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Death scenes fill Greek myth.",
+            "truth": "The \"Art of Dying\" books.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Printed handbooks called the Ars Moriendi, popular in the later 1400s, showed angels and devils at a deathbed, fighting over the dying person's choice.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Does Bosch tell us what the miser chooses?",
+          "choices": [
+            {
+              "label": "No, he leaves it open",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes, he takes the cross",
+              "next": "b5b"
+            },
+            {
+              "label": "Yes, he grabs the gold",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. The miser turns toward Death, a demon dangles gold, the angel points to the cross. Bosch stops at the moment of choice, and we never see the end.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Bosch never shows it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The angel's hand is on his shoulder.",
+            "truth": "The choice is left open.",
+            "evidence": "National Gallery audio tour; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He's tempted, not decided.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His hand drifts toward the bag.",
+            "truth": "The choice is left open.",
+            "evidence": "National Gallery audio tour; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 41, hunt the monsters: one peeps from the bed curtains, one sits on the canopy, others crawl under the chest. Count them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Bosch hid a creature in every corner."
+          }
+        }
+      }
+    }
+  ]
+}
