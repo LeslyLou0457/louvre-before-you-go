@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-san-barnaba-altarpiece",
+    "title": "Madonna and Child with Angels and Saints (San Barnaba Altarpiece)",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1487–1488",
+    "image": "/images/uffizi-san-barnaba-altarpiece.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "268 × 280 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/pala-di-san-barnaba"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-san-barnaba-altarpiece-1",
+      "order": 1,
+      "title": "Six saints and a shell",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Botticelli painted this great altarpiece for the high altar of San Barnaba in Florence; the early records call it \"Our Lady and St Catherine\", and Vasari's note that it was for nuns is, Horne argues, a mistake, since the nuns only came in 1522.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/pala-di-san-barnaba",
+        "https://archive.org/details/alessandrofilipe00horn",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits high on a marble throne crowned by a great shell, the Child on her knee. Angels hold up the curtains, and six saints stand in a row below.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Six saints, and not one of them is bored."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where in the church of San Barnaba did it stand?",
+          "choices": [
+            {
+              "label": "Over the high altar",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In a side chapel of one family",
+              "next": "b1b"
+            },
+            {
+              "label": "In the nuns' private choir",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Early Florentine writers record it as the panel of the high altar.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a family chapel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many altarpieces were for family chapels.",
+            "truth": "It was the high altar's panel.",
+            "evidence": "Uffizi object page; Horne 1908."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a choir picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vasari linked it with nuns.",
+            "truth": "It stood over the high altar.",
+            "evidence": "Uffizi object page; Horne 1908."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Vasari says it was painted for the nuns of San Barnaba. Was it?",
+          "choices": [
+            {
+              "label": "Yes, the nuns ordered it",
+              "next": "b2a"
+            },
+            {
+              "label": "No one has ever doubted it",
+              "next": "b2b"
+            },
+            {
+              "label": "Vasari says so, but Horne argues the nuns came only in 1522",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is Vasari's account, not the only one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari is the best-known early source.",
+            "truth": "The nuns may have arrived only later.",
+            "evidence": "Vasari, Lives; Horne 1908."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It has been doubted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old accounts often go unquestioned.",
+            "truth": "Horne argues Vasari was wrong.",
+            "evidence": "Vasari, Lives; Horne 1908."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right. Vasari names the nuns of San Barnaba. Horne points out that Augustinian canons held the church until 1506 and the nuns arrived in 1522, long after Botticelli painted it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Early Florentine records name Mary and one saint. Which?",
+          "choices": [
+            {
+              "label": "Saint Barnabas",
+              "next": "b3a"
+            },
+            {
+              "label": "Saint Catherine of Alexandria",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Saint Francis",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He is there, but not named first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The church is his.",
+            "truth": "The records name Saint Catherine.",
+            "evidence": "Uffizi object page; Horne 1908."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Libro di Antonio Billi and the Anonimo Gaddiano describe it as \"Our Lady and Saint Catherine\"; she stands among the six saints."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He is not among the six.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Francis is in many Florentine altarpieces.",
+            "truth": "Saint Catherine is named.",
+            "evidence": "Uffizi object page; Horne 1908."
+          }
+        }
+      }
+    }
+  ]
+}

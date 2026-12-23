@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-moses-defends-the-daughters-of-jethro",
+    "title": "Moses Defends the Daughters of Jethro",
+    "artist": "Rosso Fiorentino",
+    "year": "1523–1527",
+    "image": "/images/uffizi-moses-defends-the-daughters-of-jethro.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "160 × 117 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/rosso-fiorentino-moses"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-moses-defends-the-daughters-of-jethro-1",
+      "order": 1,
+      "title": "A fight at the well",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Rosso painted Moses as a naked hero beating off the shepherds who drove Jethro's daughters from a well; it was made for Giovanni Bandini and sent to France, though Vasari remembered its subject a little differently.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/rosso-fiorentino-moses",
+        "https://www.gutenberg.org/ebooks/10",
+        "https://www.gutenberg.org/ebooks/28421"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tangle of bodies: men thrown to the ground, one roaring, a hero swinging his fists. Behind them, a young woman in a pale blue dress stands frightened beside her sheep.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is not a calm Bible picture. Rosso made it a brawl."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is Moses fighting the shepherds?",
+          "choices": [
+            {
+              "label": "They stole his sheep",
+              "next": "b1a"
+            },
+            {
+              "label": "They drove the priest's daughters away from the well",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "They had captured him",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The sheep were not his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sheep are in the picture.",
+            "truth": "The shepherds drove the women from the well.",
+            "evidence": "Uffizi object page; Bible, Exodus 2."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The seven daughters came to water their father's flock; shepherds pushed them away, and Moses defended them.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a capture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The fight looks like an escape.",
+            "truth": "He was defending the women at the well.",
+            "evidence": "Uffizi object page; Bible, Exodus 2."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the frightened young woman in blue?",
+          "choices": [
+            {
+              "label": "Zipporah, who will become Moses's wife",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Moses's sister Miriam",
+              "next": "b2b"
+            },
+            {
+              "label": "An Egyptian princess",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She is one of the daughters, and Moses will marry her.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his sister.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Miriam is the best-known woman in Moses's story.",
+            "truth": "She is Zipporah, his future wife.",
+            "evidence": "Uffizi object page; Bible, Exodus 2."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the princess.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A princess found baby Moses.",
+            "truth": "She is Zipporah.",
+            "evidence": "Uffizi object page; Bible, Exodus 2."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Vasari tells of a Moses picture Rosso made for Giovanni Bandini. Is it this one?",
+          "choices": [
+            {
+              "label": "No, Vasari's picture is lost",
+              "next": "b3a"
+            },
+            {
+              "label": "Yes, exactly as Vasari describes it",
+              "next": "b3b"
+            },
+            {
+              "label": "Probably, though Vasari names a different scene",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The Uffizi links them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many pictures Vasari names are lost.",
+            "truth": "The Uffizi says a document confirms Vasari's story.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not exactly.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vasari names the patron and France.",
+            "truth": "Vasari gives a different moment of the story.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. Vasari says it showed Moses killing the Egyptian, for Bandini, sent to France. The Uffizi says a document confirms the story: this picture, for Bandini, went to France."
+        }
+      }
+    }
+  ]
+}
