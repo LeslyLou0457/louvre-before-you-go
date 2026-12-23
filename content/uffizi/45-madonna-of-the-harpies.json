@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-of-the-harpies",
+    "title": "Virgin and Child between St Francis of Assisi and St John the Evangelist ('Madonna of the Harpies')",
+    "artist": "Andrea del Sarto",
+    "year": "1517",
+    "image": "/images/uffizi-madonna-of-the-harpies.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "207 × 178 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/andrea-del-sarto-harpies"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-of-the-harpies-1",
+      "order": 1,
+      "title": "Harpies or locusts?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Andrea del Sarto's Madonna stands on a pedestal of monsters that Vasari called harpies and many critics now read as the locusts of John's Revelation; it was painted for a convent of nuns, with John writing beside her and Francis where the contract had named Bonaventure.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/andrea-del-sarto-harpies",
+        "https://en.wikipedia.org/wiki/Madonna_of_the_Harpies",
+        "https://www.gutenberg.org/ebooks/28421"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary stands high on a carved pedestal, holding the Child, with two little boys at her knees. A saint stands on each side, and strange winged creatures crouch at the corners of the pedestal.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone calls this the Madonna of the Harpies. Look closely at those corners before you agree."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Are the creatures on the pedestal really harpies?",
+          "choices": [
+            {
+              "label": "Yes, all experts agree",
+              "next": "b1a"
+            },
+            {
+              "label": "No, they are lions",
+              "next": "b1b"
+            },
+            {
+              "label": "Vasari said harpies; many now say locusts",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is named after them.",
+            "truth": "Many critics now read them as locusts.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not lions.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lions often guard thrones.",
+            "truth": "They are read as harpies or as locusts.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Right. The name comes from Vasari, who saw harpies. Many critics now read them as the locusts of the Book of Revelation, written by John, who stands beside Mary.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "For whom was the altarpiece painted?",
+          "choices": [
+            {
+              "label": "A convent of nuns in Florence",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Medici family chapel",
+              "next": "b2b"
+            },
+            {
+              "label": "Florence cathedral",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was made for the church of the nuns of San Francesco de' Macci.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici commissioned many altarpieces.",
+            "truth": "It was for a convent of nuns.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big altarpieces often went to the cathedral.",
+            "truth": "It was for the nuns' church of San Francesco.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Saint John holds a book at the right. What is he writing in it?",
+          "choices": [
+            {
+              "label": "A letter to the nuns",
+              "next": "b3a"
+            },
+            {
+              "label": "His Gospel, or his prophecies: sources differ",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A list of the saints",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a letter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture was made for nuns.",
+            "truth": "The sources name his own sacred writings.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. Vasari says John is writing his Gospel; the Uffizi says his prophecies, the Book of Revelation.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a list.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saints' books can hold many things.",
+            "truth": "His Gospel or his prophecies.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The contract named Saint Bonaventure. Who stands at the left instead?",
+          "choices": [
+            {
+              "label": "Saint Francis",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Saint Dominic",
+              "next": "b4b"
+            },
+            {
+              "label": "Andrea del Sarto himself",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The Uffizi and Vasari name him as Francis, though the contract had named Bonaventure; Wikipedia leaves both names open."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Dominic.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dominic and Francis are often paired.",
+            "truth": "The Uffizi and Vasari name Francis.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a self-portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes put themselves in altarpieces.",
+            "truth": "He is a saint, read as Francis.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

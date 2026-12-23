@@ -67,6 +67,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-saint-john-the-baptist-raphael": "https://commons.wikimedia.org/wiki/File:John_the_Baptist_in_the_wilderness_(by_Raffaello_Sanzio)_–_Tribuna_degli_Uffizi,_Florence.jpg",
   "uffizi-madonna-and-four-saints-rosso": "https://commons.wikimedia.org/wiki/File:Rosso_Fiorentino_-_Spedalingo_Altarpiece_-_Google_Art_Project.jpg",
   "uffizi-annunciation-lorenzo-di-credi": "https://commons.wikimedia.org/wiki/File:Lorenzo_di_credi,_annunciazione_1480_01.jpg",
+  "uffizi-adoration-of-the-magi-ghirlandaio": "https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_002.jpg",
+  "uffizi-madonna-of-the-harpies": "https://commons.wikimedia.org/wiki/File:Andrea_del_Sarto_-_Madonna_delle_Arpie_-_Google_Art_Project.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
