@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-of-the-magnificat",
+    "title": "Madonna of the Magnificat",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1483",
+    "image": "/images/uffizi-madonna-of-the-magnificat.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "118 cm diameter",
+    "museumUrl": "https://www.uffizi.it/en/artworks/botticelli-madonna-of-the-magnificat"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-of-the-magnificat-1",
+      "order": 1,
+      "title": "A song written down",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "In Botticelli's round Madonna, the Child guides Mary's hand as she writes the Magnificat, the song she sang on visiting her cousin Elizabeth in Luke's Gospel, while two angels crown her; nobody knows where the tondo first hung before the Uffizi bought it in 1784.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/botticelli-madonna-of-the-magnificat",
+        "https://en.wikipedia.org/wiki/Madonna_of_the_Magnificat",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A round painting: Mary sits with the Christ Child on her lap, writing in a book, with angels crowding round. Two angels lift a crown above her head, and a quiet landscape opens behind them.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "A round panel is hard. Everything must bend to follow the edge."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Mary is writing. Who guides her hand?",
+          "choices": [
+            {
+              "label": "One of the angels",
+              "next": "b1a"
+            },
+            {
+              "label": "The Christ Child",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nobody: she writes alone",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The angels crowd right up to the book.",
+            "truth": "The Child on her lap guides her hand.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Child on her lap guides his mother's hand as she writes.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not alone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Writing is usually a solo act.",
+            "truth": "Her son guides her hand.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The Magnificat is Mary's song in the Bible. When does she sing it?",
+          "choices": [
+            {
+              "label": "At the foot of the cross",
+              "next": "b2a"
+            },
+            {
+              "label": "When the angel Gabriel visits her",
+              "next": "b2b"
+            },
+            {
+              "label": "Visiting her cousin Elizabeth",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No, that is much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mary's grief at the cross is a famous scene.",
+            "truth": "She sings it at the start of Luke's Gospel, visiting Elizabeth.",
+            "evidence": "Luke 1; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Just after that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the next scene in Luke, and Mary does answer Gabriel.",
+            "truth": "She sings it at her cousin Elizabeth's house.",
+            "evidence": "Luke 1; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In Luke's Gospel, Elizabeth's baby, the future John the Baptist, leaps in her womb as Mary arrives, and Mary answers, \"My soul doth magnify the Lord.\"",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do two of the angels hold over Mary's head?",
+          "choices": [
+            {
+              "label": "A crown",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A halo on a stick",
+              "next": "b3b"
+            },
+            {
+              "label": "A canopy of cloth",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Two angels crown her.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No such thing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Halos float over saints everywhere in old paintings.",
+            "truth": "The two angels hold a crown.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a canopy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thrones often sit under a cloth canopy.",
+            "truth": "They lift a crown above her.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did this tondo hang when it was new?",
+          "choices": [
+            {
+              "label": "In the Medici palace",
+              "next": "b4a"
+            },
+            {
+              "label": "Nobody knows",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In the cathedral of Florence",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No record says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Botticelli worked for the Medici, and it is now in their old gallery.",
+            "truth": "Its first home is unknown; the Uffizi bought it from a private collection in 1784.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. Its story before 1784, when the Uffizi bought it, is lost. The Uffizi suggests a court room of the Florentine Republic; Wikipedia, a monastery closed by Pietro Leopoldo."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many religious paintings hung in churches.",
+            "truth": "Its first home is unknown.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
