@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-chaim-soutine",
+    "title": "Chaim Soutine",
+    "artist": "Amedeo Modigliani",
+    "year": "1918",
+    "image": "/images/nga-chaim-soutine.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.47",
+    "museumUrl": "https://www.nga.gov/artworks/46522-chaim-soutine"
+  },
+  "speakers": {
+    "modigliani": {
+      "name": "Amedeo Modigliani",
+      "kind": "artist",
+      "avatar": "modigliani"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-chaim-soutine-1",
+      "order": 1,
+      "title": "A portrait of a friend",
+      "start": "n1",
+      "narrator": "modigliani",
+      "takeaway": "Modigliani, an Italian from Livorno in Paris, painted his younger friend the painter Chaim Soutine with the long neck he had learned as a sculptor. He also passed Soutine to his own dealer, Zborowski.",
+      "sources": [
+        "https://www.nga.gov/artworks/46522-chaim-soutine",
+        "https://en.wikipedia.org/wiki/Amedeo_Modigliani",
+        "https://en.wikipedia.org/wiki/Cha%C3%AFm_Soutine"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with black hair parted in the middle sits with his hands in his lap. His neck is long, his shoulders slope, his face is not quite even. He looks straight at us.",
+          "voice": {
+            "speaker": "modigliani",
+            "kind": "imagined",
+            "text": "My friend Soutine. Hands in his lap, eyes on you."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Chaim Soutine?",
+          "choices": [
+            {
+              "label": "Modigliani's art dealer",
+              "next": "b1a"
+            },
+            {
+              "label": "A younger painter friend",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A poet from Livorno",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The dealer was someone else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dealers often sat for portraits.",
+            "truth": "A younger painter friend.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Soutine, about ten years younger, came to Paris from the Russian Empire to paint. Modigliani painted him several times.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He came from far to the east.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Modigliani painted many poets.",
+            "truth": "A younger painter friend.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was Modigliani born?",
+          "choices": [
+            {
+              "label": "Livorno, Italy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Paris, France",
+              "next": "b2b"
+            },
+            {
+              "label": "Vilnius",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was born in the Italian port of Livorno in 1884 and moved to Paris in 1906.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He moved there as a young man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He spent his career in Paris.",
+            "truth": "Livorno, Italy.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That was Soutine's road, not his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Soutine studied there.",
+            "truth": "Livorno, Italy.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Before this, Modigliani spent years making what?",
+          "choices": [
+            {
+              "label": "Theatre sets",
+              "next": "b3a"
+            },
+            {
+              "label": "Posters",
+              "next": "b3b"
+            },
+            {
+              "label": "Sculpture: carved heads",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He worked in stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris artists did design for the stage.",
+            "truth": "Sculpture: carved heads.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He worked in stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Posters were everywhere in Paris.",
+            "truth": "Sculpture: carved heads.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. After meeting the sculptor Brancusi he carved heads for several years. Their long necks and stretched faces came back in his portraits.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Modigliani help Soutine's career?",
+          "choices": [
+            {
+              "label": "He bought all his paintings",
+              "next": "b4a"
+            },
+            {
+              "label": "He introduced him to his dealer",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He taught him at art school",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He had no money for that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Friends did buy each other's work.",
+            "truth": "He introduced him to his dealer.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Modigliani urged his own dealer, Léopold Zborowski, to take on Soutine, and Zborowski did.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Soutine studied elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Modigliani was the older artist.",
+            "truth": "He introduced him to his dealer.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Look at Soutine's eyes. What is odd about them?",
+          "choices": [
+            {
+              "label": "One sits a little higher than the other",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "They are left blank",
+              "next": "b5b"
+            },
+            {
+              "label": "They are closed",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. One eye is slightly higher, and the two halves of his face do not quite match.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Here the eyes are painted in.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some portraits leave the eyes blank.",
+            "truth": "One sits a little higher than the other.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He is looking at us.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are half-closed.",
+            "truth": "One sits a little higher than the other.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 103, follow the long neck down to the sloping shoulders and the hands held together in his lap.",
+          "voice": {
+            "speaker": "modigliani",
+            "kind": "imagined",
+            "text": "A neck like one of my stone heads."
+          }
+        }
+      }
+    }
+  ]
+}

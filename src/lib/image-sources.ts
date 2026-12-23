@@ -99,6 +99,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-square-of-saint-marks-venice": "https://www.nga.gov/artworks/32588-square-saint-marks-venice",
   "nga-lorenzo-de-medici": "https://www.nga.gov/artworks/12189-lorenzo-de-medici",
   "nga-odalisque": "https://www.nga.gov/artworks/46682-odalisque",
+  "nga-chaim-soutine": "https://www.nga.gov/artworks/46522-chaim-soutine",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
