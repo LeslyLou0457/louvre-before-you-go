@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-maria-teresa-de-borbon-y-vallabriga",
+    "title": "María Teresa de Borbón y Vallabriga, later Condesa de Chinchón",
+    "artist": "Francisco Goya",
+    "year": "1783",
+    "image": "/images/nga-maria-teresa-de-borbon-y-vallabriga.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1970.17.123",
+    "museumUrl": "https://www.nga.gov/artworks/52267-maria-teresa-de-borbon-y-vallabriga-later-condesa-de-chinchon"
+  },
+  "speakers": {
+    "goya": {
+      "name": "Francisco Goya",
+      "kind": "artist",
+      "avatar": "goya"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-maria-teresa-de-borbon-y-vallabriga-1",
+      "order": 1,
+      "title": "A little girl in exile",
+      "start": "n1",
+      "narrator": "goya",
+      "takeaway": "Goya painted the daughter of the king's brother, whose family lived away from court because her father had married below his rank. He stayed with them in 1783. Even her age is a puzzle: the inscription and her birth date disagree.",
+      "sources": [
+        "https://www.nga.gov/artworks/52267-maria-teresa-de-borbon-y-vallabriga-later-condesa-de-chinchon",
+        "https://en.wikipedia.org/wiki/Infante_Luis_of_Spain",
+        "https://en.wikipedia.org/wiki/Mar%C3%ADa_Teresa_de_Borb%C3%B3n,_15th_Countess_of_Chinch%C3%B3n",
+        "https://archive.org/details/goyafrancisco00yriauoft"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A little girl stands on a stone terrace, hand on her hip, in a white lace mantilla. Mountains rise behind her. A small white dog sits at her feet.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "Small, but she stood like a grand lady for me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was her father?",
+          "choices": [
+            {
+              "label": "King Charles III of Spain",
+              "next": "b1a"
+            },
+            {
+              "label": "The king's younger brother, the Infante Luis",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Goya's own patron, a rich merchant",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The king was her uncle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was royal by birth.",
+            "truth": "The king's younger brother, the Infante Luis.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She was the eldest daughter of the Infante Luis, brother of King Charles III.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He was a prince, not a merchant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Merchants did commission Goya.",
+            "truth": "The king's younger brother, the Infante Luis.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did her family live far from the royal court?",
+          "choices": [
+            {
+              "label": "Her father married below his rank",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "They preferred the mountain air",
+              "next": "b2b"
+            },
+            {
+              "label": "Her father had lost a war",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Infante married a noblewoman of lower rank, and the king sent the family away from court.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was not their choice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The setting is mountainous.",
+            "truth": "Her father married below his rank.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A marriage, not a war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Princes did lose wars.",
+            "truth": "Her father married below his rank.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Goya come to paint her?",
+          "choices": [
+            {
+              "label": "She visited his studio in Madrid",
+              "next": "b3a"
+            },
+            {
+              "label": "He copied an older portrait",
+              "next": "b3b"
+            },
+            {
+              "label": "He stayed with her family in 1783",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He came to them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sitters usually visited painters.",
+            "truth": "He stayed with her family in 1783.",
+            "evidence": "National Gallery record; Yriarte, Goya (1867)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He painted from life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copies were common.",
+            "truth": "He stayed with her family in 1783.",
+            "evidence": "National Gallery record; Yriarte, Goya (1867)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. In August and September 1783 Goya stayed with the family and painted them; his portraits of her parents carry those dates.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How old was she? The sources disagree.",
+          "choices": [
+            {
+              "label": "Seven, by every account",
+              "next": "b4a"
+            },
+            {
+              "label": "Two and three-quarters, or about four and a half",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Ten, the age on the inscription",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No source says seven.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She stands like an older girl.",
+            "truth": "Two and three-quarters, or about four and a half.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The painted inscription says two years and nine months. But she was born in March 1779, so in 1783 she was about four and a half.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The inscription says much younger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her pose looks grown-up.",
+            "truth": "Two and three-quarters, or about four and a half.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What sits at her feet?",
+          "choices": [
+            {
+              "label": "A small white dog",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A basket of flowers",
+              "next": "b5b"
+            },
+            {
+              "label": "A toy drum",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A small, shaggy white dog sits beside her on the terrace.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Look down by her feet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Girls often hold flowers in portraits.",
+            "truth": "A small white dog.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No toys: a pet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children's portraits often show toys.",
+            "truth": "A small white dog.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 52, read the painted line in the lower left corner: her name, her father, and the age that does not quite fit.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "Two years and nine months, it says. Count again."
+          }
+        }
+      }
+    }
+  ]
+}
