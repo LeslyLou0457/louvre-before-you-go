@@ -95,6 +95,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-return-of-the-prodigal-son": "https://www.nga.gov/artworks/34956-return-prodigal-son",
   "nga-lady-caroline-howard": "https://www.nga.gov/artworks/113-lady-caroline-howard",
   "nga-portrait-of-a-youth": "https://www.nga.gov/artworks/21-portrait-youth",
+  "nga-martyrdom-of-saint-bartholomew": "https://www.nga.gov/artworks/72037-martyrdom-saint-bartholomew",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":
