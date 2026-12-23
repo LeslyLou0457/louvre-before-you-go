@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-nativity",
+    "title": "The Nativity",
+    "artist": "Petrus Christus",
+    "year": "c. 1450",
+    "image": "/images/nga-nativity.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1937.1.40",
+    "museumUrl": "https://www.nga.gov/artworks/47-nativity"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-nativity-1",
+      "order": 1,
+      "title": "A Nativity on a stage",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Christus framed the birth of Christ with a stone arch showing the Fall of humankind, held up by figures bowed under sin, and set Jerusalem in the distance. Following Saint Bridget's vision, Mary kneels before the child on the ground, while Joseph has taken off his hat and his shoes.",
+      "sources": [
+        "https://www.nga.gov/artworks/47-nativity",
+        "https://en.wikipedia.org/wiki/Nativity_(Christus)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A carved stone arch opens like a stage curtain. Inside, Mary and Joseph kneel beside a tiny baby on the ground, with four little angels. Men lean on the wall to look in.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Read the arch first. It tells the story before this one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is carved on the stone arch around the scene?",
+          "choices": [
+            {
+              "label": "The life of Saint Nicholas",
+              "next": "b1a"
+            },
+            {
+              "label": "Adam, Eve and the Fall from Genesis",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The coats of arms of the owners",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "These stories come from Genesis.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Altarpieces often show saints' lives.",
+            "truth": "Adam, Eve and the Fall from Genesis.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Adam and Eve stand on the pillars, and the arch shows scenes of the Fall, like Cain killing Abel. The birth inside answers that story with redemption.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No heraldry: carved figures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Patrons liked their arms on paintings.",
+            "truth": "Adam, Eve and the Fall from Genesis.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the small crouching figures under Adam and Eve mean?",
+          "choices": [
+            {
+              "label": "Workmen who built the church",
+              "next": "b2a"
+            },
+            {
+              "label": "The painter and his wife",
+              "next": "b2b"
+            },
+            {
+              "label": "Humanity weighed down by sin",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They are symbols, not builders.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Builders sometimes appear in art.",
+            "truth": "Humanity weighed down by sin.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No portraits hide here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did hide self-portraits.",
+            "truth": "Humanity weighed down by sin.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Like Atlas holding up the sky, they carry the pillars. They stand for humankind burdened by Original Sin, waiting for the birth below.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The distant town has two domed buildings. Which city is it meant to be?",
+          "choices": [
+            {
+              "label": "Jerusalem",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Rome",
+              "next": "b3b"
+            },
+            {
+              "label": "Bruges",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It looks like a Netherlandish town, but its domes mark it as Jerusalem, where Christ's Passion would take place.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The domes point to the Holy Land.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome is famous for domes.",
+            "truth": "Jerusalem.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It only looks Netherlandish.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Christus worked in the Netherlands.",
+            "truth": "Jerusalem.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Whose vision shaped this way of showing the Nativity?",
+          "choices": [
+            {
+              "label": "Saint Francis of Assisi",
+              "next": "b4a"
+            },
+            {
+              "label": "Saint Bridget of Sweden",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Saint Joan of Arc",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Another saint's vision shaped it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous saint of visions.",
+            "truth": "Saint Bridget of Sweden.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Her visions of the birth, with Mary kneeling before the child on the ground, had become the usual way to paint the Nativity by the early 1400s.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Her visions were about France.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is famous for visions.",
+            "truth": "Saint Bridget of Sweden.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What has Joseph taken off and set down in respect?",
+          "choices": [
+            {
+              "label": "His cloak",
+              "next": "b5a"
+            },
+            {
+              "label": "His sword",
+              "next": "b5b"
+            },
+            {
+              "label": "His hat and his wooden shoes",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "He still wears his green cloak.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A cloak is the biggest garment.",
+            "truth": "His hat and his wooden shoes.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He carries only a walking stick.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Travellers often went armed.",
+            "truth": "His hat and his wooden shoes.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. He holds his hat in his hands, and his wooden overshoes lie on the ground at his feet.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 39, look over the back wall: four men lean in to watch, two on each side.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Even the neighbours came to look."
+          }
+        }
+      }
+    }
+  ]
+}
