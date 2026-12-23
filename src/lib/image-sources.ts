@@ -61,6 +61,12 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-fortitude": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_Fortitudo_-_Uffizi.jpg",
   "uffizi-adoration-of-the-magi-durer": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg",
   "uffizi-adoration-of-the-magi-botticelli": "https://commons.wikimedia.org/wiki/File:Zanobi-Altar.jpg",
+  "uffizi-pieta-perugino": "https://commons.wikimedia.org/wiki/File:Pietro_Perugino_cat19.jpg",
+  "uffizi-oration-in-the-garden": "https://commons.wikimedia.org/wiki/File:Pietro_Perugino_cat20.jpg",
+  "uffizi-perseus-frees-andromeda": "https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo_-_Liberazione_di_Andromeda_-_Google_Art_Project.jpg",
+  "uffizi-saint-john-the-baptist-raphael": "https://commons.wikimedia.org/wiki/File:John_the_Baptist_in_the_wilderness_(by_Raffaello_Sanzio)_–_Tribuna_degli_Uffizi,_Florence.jpg",
+  "uffizi-madonna-and-four-saints-rosso": "https://commons.wikimedia.org/wiki/File:Rosso_Fiorentino_-_Spedalingo_Altarpiece_-_Google_Art_Project.jpg",
+  "uffizi-annunciation-lorenzo-di-credi": "https://commons.wikimedia.org/wiki/File:Lorenzo_di_credi,_annunciazione_1480_01.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",

@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-perseus-frees-andromeda",
+    "title": "Perseus Frees Andromeda",
+    "artist": "Piero di Cosimo",
+    "year": "1510–1515",
+    "image": "/images/uffizi-perseus-frees-andromeda.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "70 × 120 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/perseus-frees-andromeda"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-perseus-frees-andromeda-1",
+      "order": 1,
+      "title": "A very strange monster",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Piero di Cosimo told Ovid's story of Perseus saving Andromeda for the Strozzi family, with a fantastic sea monster and a crowd of musicians in strange costumes; it later belonged to Duke Cosimo's chamberlain, Sforza Almeni.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/perseus-frees-andromeda",
+        "https://en.wikipedia.org/wiki/Perseus_Freeing_Andromeda",
+        "https://www.gutenberg.org/ebooks/28420"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A princess is tied to a tree by the sea. A huge, strange monster swims toward her. A hero with a raised sword stands on its back, while a crowd on the shore watches.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at that monster. Nobody had ever seen one like it, because Piero made it up."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which ancient writer told this story?",
+          "choices": [
+            {
+              "label": "Ovid, in the Metamorphoses",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Homer, in the Odyssey",
+              "next": "b1b"
+            },
+            {
+              "label": "The Bible",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The painting follows Ovid's tale of Perseus and Andromeda in the Metamorphoses.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Homer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Homer is the most famous teller of Greek myths.",
+            "truth": "The source is Ovid's Metamorphoses.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A Greek myth, not a Bible story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many paintings of the time show Bible stories.",
+            "truth": "It comes from Ovid.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "For which family was it painted?",
+          "choices": [
+            {
+              "label": "The Medici",
+              "next": "b2a"
+            },
+            {
+              "label": "The Pazzi",
+              "next": "b2b"
+            },
+            {
+              "label": "The Strozzi, though sources differ on which Filippo",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not first for the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It ended up in the Medici collections.",
+            "truth": "It was painted for the Strozzi.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pazzi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Pazzi were another great Florentine family.",
+            "truth": "It was for a Filippo Strozzi.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right. Vasari says it was for the elder Filippo Strozzi; the Uffizi thinks it furnished the wedding room of Filippo Strozzi the younger and Clarice de' Medici.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the crowd in strange costumes doing?",
+          "choices": [
+            {
+              "label": "Running away in fear",
+              "next": "b3a"
+            },
+            {
+              "label": "Playing music and celebrating",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Throwing stones at the monster",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not this group.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A sea monster would scare anyone.",
+            "truth": "They play music, sing and celebrate.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. People in exotic costumes play odd instruments and sing, smiling at Andromeda's rescue.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Perseus does the fighting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A crowd might help the hero.",
+            "truth": "They celebrate with music.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who owned the painting in Vasari's day?",
+          "choices": [
+            {
+              "label": "Sforza Almeni, Duke Cosimo's chamberlain",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The King of France",
+              "next": "b4b"
+            },
+            {
+              "label": "Piero di Cosimo himself",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A Strozzi gave it to Sforza Almeni, who served Duke Cosimo I de' Medici; from him it passed to the Medici."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It stayed in Florence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "French kings collected Florentine art.",
+            "truth": "Sforza Almeni owned it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He painted it for others.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters kept some works.",
+            "truth": "It went to Sforza Almeni.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}

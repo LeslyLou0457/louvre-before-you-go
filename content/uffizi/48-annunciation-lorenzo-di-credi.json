@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-annunciation-lorenzo-di-credi",
+    "title": "Annunciation",
+    "artist": "Lorenzo di Credi",
+    "year": "1480–1490",
+    "image": "/images/uffizi-annunciation-lorenzo-di-credi.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "88 × 71 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/annunciation-lorenzo-di-credi"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-annunciation-lorenzo-di-credi-1",
+      "order": 1,
+      "title": "Eve below, Mary above",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In an early work, Lorenzo di Credi set Gabriel and Mary at the sides of a calm portico, with the story of Adam and Eve painted in grey on the parapet below them.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/annunciation-lorenzo-di-credi",
+        "https://en.wikipedia.org/wiki/Lorenzo_di_Credi",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Gabriel and Mary stand at the two sides of a dark portico, with a landscape stretching away between them. Mary has turned from her book. Below them, a low wall is carved with small scenes in a single colour.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The middle of the picture is empty on purpose. The story happens at the edges."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which story is told in the small scenes on the wall below?",
+          "choices": [
+            {
+              "label": "Adam and Eve, from Eve's creation to their banishment",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The life of Saint John the Baptist",
+              "next": "b1b"
+            },
+            {
+              "label": "The Labours of Hercules",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. From the left: God makes Eve, the two eat the forbidden fruit, and they are driven out of paradise.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not John.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "John often appears near Annunciations.",
+            "truth": "The scenes tell the story of Adam and Eve.",
+            "evidence": "Uffizi object page; Bible, Genesis; photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a myth.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Carved scenes on walls often show Hercules.",
+            "truth": "They show Adam and Eve.",
+            "evidence": "Uffizi object page; Bible, Genesis; photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How does Gabriel greet Mary?",
+          "choices": [
+            {
+              "label": "He holds out a lily",
+              "next": "b2a"
+            },
+            {
+              "label": "He points up to heaven",
+              "next": "b2b"
+            },
+            {
+              "label": "He crosses his hands over his chest",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No lily here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gabriel often carries a lily.",
+            "truth": "He crosses his hands over his chest.",
+            "evidence": "Uffizi object page; photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Angels often point to God.",
+            "truth": "He crosses his hands over his chest.",
+            "evidence": "Uffizi object page; photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Gabriel bows in homage, his hands crossed over his chest.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When in Lorenzo di Credi's career did he paint it?",
+          "choices": [
+            {
+              "label": "In old age, after 1520",
+              "next": "b3a"
+            },
+            {
+              "label": "Early, among his first works of his own",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Before he had learned to paint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Calm, careful pictures can look late.",
+            "truth": "It is one of his earliest independent works.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It dates from about 1480–1490 and counts among his earliest independent works."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He was already a trained painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Early\" can sound like \"beginner\".",
+            "truth": "It is an early independent work.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
