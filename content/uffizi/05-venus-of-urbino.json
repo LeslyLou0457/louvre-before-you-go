@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-venus-of-urbino",
+    "title": "Venus of Urbino",
+    "artist": "Titian",
+    "year": "1538",
+    "image": "/images/uffizi-venus-of-urbino.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "119 × 165 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/venus-urbino-titian"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-venus-of-urbino-1",
+      "order": 1,
+      "title": "A bride's Venus",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Titian sold this Venus in 1538 to Guidobaldo della Rovere, as a letter records; full of marriage signs, a faithful dog and maids at the wedding chest, it came to Florence with a della Rovere bride and once hung in the Tribune, where Mark Twain was outraged by it.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/venus-urbino-titian",
+        "https://archive.org/details/livesofmostemine09vasauoft",
+        "https://en.wikipedia.org/wiki/Venus_of_Urbino",
+        "https://www.gutenberg.org/ebooks/119"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman lies on a white bed, looking straight at us; a little dog sleeps at her feet, and in the room behind two maids are busy at a chest.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "She looks back at you. Most painted goddesses don't. That is the point."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label says 1538. How do we know the year?",
+          "choices": [
+            {
+              "label": "Titian signed and dated it",
+              "next": "b1a"
+            },
+            {
+              "label": "A letter of 1538 about buying it",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Scientists dated the canvas",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No date on the canvas tells us.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did often sign and date their work.",
+            "truth": "A letter of 1538 records the sale to Guidobaldo della Rovere.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Letters record that Guidobaldo della Rovere, the young heir to the Duke of Urbino, bought the \"naked woman\" from Titian in 1538.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not lab tests.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Modern science does help date paintings.",
+            "truth": "The year comes from a letter about the purchase.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the sleeping dog at her feet stand for?",
+          "choices": [
+            {
+              "label": "Faithfulness",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Laziness",
+              "next": "b2b"
+            },
+            {
+              "label": "Hunting",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A dog is a sign of fidelity, here in marriage.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is asleep, but that isn't the message.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A dozing dog looks like a picture of idleness.",
+            "truth": "The dog is a sign of fidelity.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Dogs did mean the hunt in some paintings, but not this little lapdog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dogs often go with hunting in art.",
+            "truth": "Here the dog is a sign of fidelity in marriage.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the two maids doing at the back of the room?",
+          "choices": [
+            {
+              "label": "Laying the table for a feast",
+              "next": "b3a"
+            },
+            {
+              "label": "Praying",
+              "next": "b3b"
+            },
+            {
+              "label": "Taking clothes out of a chest",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Maids in paintings are often serving food.",
+            "truth": "They are at a big chest, taking out clothes.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not praying.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "One bends low, which can look like prayer.",
+            "truth": "She is bending into a chest to take out clothes.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. They are at a cassone, the chest that held a bride's clothes, another sign that this picture is about marriage.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did this Venus come to Florence?",
+          "choices": [
+            {
+              "label": "With a bride: Vittoria della Rovere",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon's army left it behind",
+              "next": "b4b"
+            },
+            {
+              "label": "Titian sent it to the Medici as a gift",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The last of the della Rovere, Vittoria, brought it when she married Grand Duke Ferdinando II de' Medici.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Armies did move famous paintings around Europe.",
+            "truth": "It came to Florence with Vittoria della Rovere when she married Ferdinando II de' Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Wrong family first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It ended up with the Medici.",
+            "truth": "It belonged to the della Rovere of Urbino and came to the Medici through Vittoria's marriage.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "It once hung in the Tribune. What did Mark Twain think of it?",
+          "choices": [
+            {
+              "label": "The most beautiful picture in Italy",
+              "next": "b5a"
+            },
+            {
+              "label": "He was shocked by it",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "He didn't notice it",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Twain's verdict.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many visitors did praise it.",
+            "truth": "Twain called it \"the foulest, the vilest, the obscenest picture the world possesses\".",
+            "evidence": "Mark Twain, A Tramp Abroad (1880); Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. In A Tramp Abroad (1880) he called it \"the foulest, the vilest, the obscenest picture the world possesses\", then joked that Art has its privileges."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He noticed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tourists rushing through the Tribune missed a lot.",
+            "truth": "He wrote a whole outraged passage about it.",
+            "evidence": "Mark Twain, A Tramp Abroad (1880); Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

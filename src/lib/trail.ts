@@ -26,6 +26,15 @@ export const TRAILS: Record<string, readonly string[]> = {
     "nga-watson-and-the-shark-1",
     "nga-woman-with-a-sunflower-1",
   ],
+  // The coordinator's pick while the product owner slept (23 Dec 2026), for his review: five of the
+  // Uffizi's best-known paintings, in walking order: the Botticelli rooms, A35, A38 (two), then D23 downstairs.
+  uffizi: [
+    "uffizi-birth-of-venus-1",
+    "uffizi-annunciation-leonardo-1",
+    "uffizi-doni-tondo-1",
+    "uffizi-madonna-of-the-goldfinch-1",
+    "uffizi-venus-of-urbino-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

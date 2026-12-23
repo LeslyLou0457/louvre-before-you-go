@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-doni-tondo",
+    "title": "Holy Family (Doni Tondo)",
+    "artist": "Michelangelo",
+    "year": "1505–1506",
+    "image": "/images/uffizi-doni-tondo.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "120 cm (diameter)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo"
+  },
+  "speakers": {
+    "michelangelo": {
+      "name": "Michelangelo",
+      "kind": "artist",
+      "avatar": "michelangelo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-doni-tondo-1",
+      "order": 1,
+      "title": "A painter who thought in marble",
+      "start": "n1",
+      "narrator": "michelangelo",
+      "takeaway": "Michelangelo's only finished panel painting was made for Agnolo Doni, who married Maddalena Strozzi; its twisting figures echo the ancient marbles then coming out of the ground, the Laocoön among them, and the first biographers disagree on what Doni paid.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo",
+        "https://www.gutenberg.org/ebooks/32362",
+        "https://www.gutenberg.org/ebooks/19332",
+        "https://en.wikipedia.org/wiki/Doni_Tondo",
+        "https://archive.org/details/northernitalyi00karl"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A round panel: Mary, kneeling on the grass, reaches back to take the Christ Child from Joseph. Behind a low wall, young nude figures lean and sit.",
+          "voice": {
+            "speaker": "michelangelo",
+            "kind": "imagined",
+            "text": "Painting? I am a sculptor. Look how they turn, as if cut from one block."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What makes this round panel so rare?",
+          "choices": [
+            {
+              "label": "It is his only painting on canvas",
+              "next": "b1a"
+            },
+            {
+              "label": "It is the only finished panel painting of his that survives",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He painted it in a single night",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close, but it's on wood, and that isn't the point.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is rare in some way, and materials are a good guess.",
+            "truth": "It is the only finished panel painting by Michelangelo that survives.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Two other panels thought to be his, both in London, were left unfinished.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No such story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Michelangelo's speed and stamina are legendary.",
+            "truth": "Its rarity is that it is his only finished panel painting to survive.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Agnolo Doni, a Florentine merchant, married Maddalena Strozzi in 1504; the painting is usually linked to their marriage, and some date it to the birth of their daughter Maria in 1507.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The twisting nudes in the background: what were they inspired by?",
+          "choices": [
+            {
+              "label": "Life drawings of Florentine soldiers",
+              "next": "b2a"
+            },
+            {
+              "label": "Figures from Greek vase paintings",
+              "next": "b2b"
+            },
+            {
+              "label": "Ancient marble statues, like the Laocoön",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He did study bodies from life, but the model here is ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Michelangelo drew nude men all his life.",
+            "truth": "They echo ancient marble statues then being dug up, the Laocoön among them.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not vases.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ancient nudes appear on Greek vases too.",
+            "truth": "The models were ancient marble sculptures, like the Laocoön, found in January 1506.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Laocoön was dug up in January 1506, and the nudes behind the wall echo it.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A marble copy of the Laocoön, carved by Baccio Bandinelli, is in the Uffizi too.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the little boy at the right, behind the low wall?",
+          "choices": [
+            {
+              "label": "The young John the Baptist",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "One of Doni's own sons",
+              "next": "b3b"
+            },
+            {
+              "label": "A shepherd boy",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Saint John the Baptist, Florence's patron saint, often appears as a child in Florentine pictures of the Holy Family.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Patrons did sometimes appear in the pictures they paid for.",
+            "truth": "The child is the young John the Baptist.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a shepherd.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shepherds come to see the newborn Christ in other paintings, and some writers have called the nudes behind him shepherds.",
+            "truth": "He is the young Saint John the Baptist.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How much did Doni pay for it?",
+          "choices": [
+            {
+              "label": "Seventy ducats, the price agreed",
+              "next": "b4a"
+            },
+            {
+              "label": "The biographers disagree: 70 or 140 ducats",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it was a wedding gift",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That's one side of the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Condivi, who knew Michelangelo, says Michelangelo received seventy ducats.",
+            "truth": "The two first biographers disagree: Condivi says seventy, Vasari says Doni's haggling doubled it to 140.",
+            "evidence": "Condivi, Life (1553); Vasari, Life of Michelangelo (1568)."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Condivi writes that Michelangelo received seventy ducats. Vasari tells how Doni offered only forty, and Michelangelo, angry, ended up demanding 140, double his first price."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was paid for.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Michelangelo did give some works to friends.",
+            "truth": "Both biographers say Doni paid, seventy ducats in Condivi, 140 in Vasari.",
+            "evidence": "Condivi, Life (1553); Vasari, Life of Michelangelo (1568)."
+          }
+        }
+      }
+    }
+  ]
+}

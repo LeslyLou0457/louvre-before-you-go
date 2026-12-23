@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-birth-of-venus",
+    "title": "The Birth of Venus",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1485",
+    "image": "/images/uffizi-birth-of-venus.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on canvas",
+    "dimensions": "172.5 × 278.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/birth-of-venus"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-birth-of-venus-1",
+      "order": 1,
+      "title": "Blown ashore",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Venus arrives on her shell blown by the winds, in a pose borrowed from ancient statues and with gold in her hair; Vasari saw her at the Medici villa of Castello, and she reached the Uffizi only in 1815.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/birth-of-venus",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://archive.org/details/alessandrofilipe00horn",
+        "https://en.wikipedia.org/wiki/The_Birth_of_Venus"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A goddess stands on a giant scallop shell, blown across the sea towards the shore, while roses fall around her.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "She has only just arrived. Look how the wind still pulls at her hair."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Her modest pose, hands covering herself: where does it come from?",
+          "choices": [
+            {
+              "label": "A young model in his workshop",
+              "next": "b1a"
+            },
+            {
+              "label": "Ancient marble statues of Venus",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A painting of Eve from a church",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He drew from life, but not this pose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Renaissance painters did draw real people for their figures.",
+            "truth": "The modest pose comes from ancient statues of Venus, the type called Venus Pudica.",
+            "evidence": "Uffizi object page; Wikipedia, The Birth of Venus."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Botticelli borrowed the modest pose of classical Venus statues, the type known as Venus Pudica, the Venus of modesty.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Eve.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Eve is the other famous nude of the time, and she often covers herself too.",
+            "truth": "The pose follows ancient statues of Venus, the Venus Pudica type.",
+            "evidence": "Uffizi object page; Wikipedia, The Birth of Venus."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is blowing her to land?",
+          "choices": [
+            {
+              "label": "The winds: Zephyr, holding a companion",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Two cupids with trumpets",
+              "next": "b2b"
+            },
+            {
+              "label": "Neptune, from the waves",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Zephyr, the west wind, blows hard, and the woman in his arms, perhaps Aura, a softer breeze, blows with him.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No trumpets here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Winged children often fly around Venus in paintings.",
+            "truth": "The winged pair at the left are winds, Zephyr and, perhaps, Aura.",
+            "evidence": "Uffizi object page; Vasari, Life of Botticelli; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Neptune isn't in it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is crossing the sea, so the sea god seems a natural guess.",
+            "truth": "The winds blow her shell, not Neptune.",
+            "evidence": "Uffizi object page; Vasari, Life of Botticelli."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "On the shore a young woman steps forward with a cloak to cover the goddess. She is often read as the Hora of spring, one of the goddesses of the seasons.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look closely at Venus's hair. What makes it shimmer?",
+          "choices": [
+            {
+              "label": "Varnish that has yellowed",
+              "next": "b3a"
+            },
+            {
+              "label": "Crushed pearls in the paint",
+              "next": "b3b"
+            },
+            {
+              "label": "Touches of gold",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Old varnish can glow, but not like this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old paintings look golden because their varnish has aged.",
+            "truth": "Botticelli picked out her hair with real gold.",
+            "evidence": "Uffizi object page; Wikipedia, The Birth of Venus."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No pearls.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She stands on a shell, and pearls come from shells.",
+            "truth": "The highlights in her hair are gold.",
+            "evidence": "Uffizi object page; Wikipedia, The Birth of Venus."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The light on her long blond hair is gilded, and gold highlights also catch the wings, the shell and the landscape.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Nobody wrote about this painting until Vasari. Where did he see it?",
+          "choices": [
+            {
+              "label": "At Castello, a Medici villa",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Here in the Uffizi",
+              "next": "b4b"
+            },
+            {
+              "label": "In Botticelli's own house",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Vasari saw it at Castello, a villa then owned by Duke Cosimo de' Medici, hanging with another Venus, the one we call Spring (Primavera).",
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not yet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the Uffizi's most famous painting, so it feels as if it was always here.",
+            "truth": "Vasari saw it at the Medici villa of Castello; it stayed there until 1815, when it came to the Uffizi.",
+            "evidence": "Vasari, Life of Botticelli; Horne (1908); Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No, it had left him long before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Unsold paintings sometimes stayed in an artist's studio.",
+            "truth": "Vasari found it at Castello, a Medici villa outside Florence.",
+            "evidence": "Vasari, Life of Botticelli; Uffizi object page."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "No contract survives, so we can't be sure who ordered it, but its home at Castello points to a member of the Medici family.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which writer may have given Botticelli the idea for this scene?",
+          "choices": [
+            {
+              "label": "Dante, in the Divine Comedy",
+              "next": "b5a"
+            },
+            {
+              "label": "Agnolo Poliziano, a poet close to the Medici",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Homer, in the Odyssey",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Dante.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dante is Florence's great poet, so his is the first name many people think of.",
+            "truth": "Scholars point to Agnolo Poliziano, whose poem describes Venus born in the sea.",
+            "evidence": "Uffizi object page; Horne (1908); Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes, perhaps. Poliziano's Stanze describe the birth of Venus carved on the doors of her palace, and the Uffizi and Horne both think he may have suggested the subject."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "The myth is ancient, but not this source.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story of Venus's birth does come from ancient Greek poetry.",
+            "truth": "The likely source is closer to home: Poliziano, a poet in the Medici circle.",
+            "evidence": "Uffizi object page; Horne (1908)."
+          }
+        }
+      }
+    }
+  ]
+}
