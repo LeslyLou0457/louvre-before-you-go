@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-leonardo",
+    "title": "Adoration of the Magi",
+    "artist": "Leonardo da Vinci",
+    "year": "c. 1482",
+    "image": "/images/uffizi-adoration-of-the-magi-leonardo.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Drawing in charcoal, watercolour ink and oil on wood",
+    "dimensions": "244 × 240 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/leonardo-adoration-of-the-magi"
+  },
+  "speakers": {
+    "leonardo": {
+      "name": "Leonardo da Vinci",
+      "kind": "artist",
+      "avatar": "leonardo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-leonardo-1",
+      "order": 1,
+      "title": "The picture Leonardo left behind",
+      "start": "n1",
+      "narrator": "leonardo",
+      "takeaway": "In 1481 the Augustinian monks of San Donato in Scopeto asked Leonardo for an Adoration of the Magi for their high altar; he sketched a crowded scene with ruins being rebuilt and horsemen fighting, then left for Milan, and the monks finally had Filippino Lippi paint a new one, finished in 1496.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/leonardo-adoration-of-the-magi",
+        "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Leonardo)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits in the middle with the Child on her lap. The three kings kneel in front of her, and a whole crowd swirls around them in a half circle. Much of it is still brown underpainting.",
+          "voice": {
+            "speaker": "leonardo",
+            "kind": "imagined",
+            "text": "Look how many faces I gave this crowd. Every one of them is reacting to the Child in a different way."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did Leonardo never finish this painting?",
+          "choices": [
+            {
+              "label": "The monks ran out of money",
+              "next": "b1a"
+            },
+            {
+              "label": "He died before he could finish it",
+              "next": "b1b"
+            },
+            {
+              "label": "He moved to Milan and left it behind",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Money is not the reason the sources give.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Unpaid bills stopped many projects.",
+            "truth": "Leonardo left Florence for the court of Milan and never came back to it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He lived almost forty more years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An unfinished last work is a familiar story.",
+            "truth": "He left for Milan soon after starting it, and lived until 1519.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Leonardo went to the court of Ludovico Sforza in Milan, and the painting stayed at its first, sketchy stage. Vasari says it remained unfinished, like his other works.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered this Adoration from Leonardo in 1481?",
+          "choices": [
+            {
+              "label": "The monks of a church outside Florence",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b2b"
+            },
+            {
+              "label": "The Duke of Milan",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Augustinian monks of San Donato in Scopeto, just outside the city walls, wanted it for their high altar.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici paid for so much Florentine art.",
+            "truth": "The Augustinian monks of San Donato in Scopeto ordered it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Milan comes later in the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Leonardo did go to work for the ruler of Milan.",
+            "truth": "The order came from monks near Florence; Milan is why he left it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The monks waited in vain. What did they do in the end?",
+          "choices": [
+            {
+              "label": "They finished it themselves",
+              "next": "b3a"
+            },
+            {
+              "label": "They hired Filippino Lippi to paint a new one",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They sent the panel to Leonardo in Milan",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Monks did not touch it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some monks were painters.",
+            "truth": "They hired another painter, Filippino Lippi, for a new Adoration.",
+            "evidence": "Uffizi object pages; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Filippino painted a new Adoration of the Magi, finished in 1496. It hangs in the Uffizi too.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The panel stayed in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It would have been one way to get it done.",
+            "truth": "They gave the job to Filippino Lippi instead.",
+            "evidence": "Uffizi object pages; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In the background on the left, what are people doing on the ruined building?",
+          "choices": [
+            {
+              "label": "Working on it, as if rebuilding",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Praying on the steps",
+              "next": "b4b"
+            },
+            {
+              "label": "Pulling it down for stone",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Workmen are busy on the building and its stairs.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They are busy, not praying.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyone in the front is worshipping.",
+            "truth": "The figures are workmen at work on the building.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The sources say the opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A ruin invites the thought of demolition.",
+            "truth": "The workmen seem to be building or repairing.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "And on the right side of the background?",
+          "choices": [
+            {
+              "label": "A ship in a harbour",
+              "next": "b5a"
+            },
+            {
+              "label": "Shepherds with their sheep",
+              "next": "b5b"
+            },
+            {
+              "label": "Horsemen fighting",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No sea here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Magi travelled from far away.",
+            "truth": "Horsemen are fighting.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Another Christmas scene, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shepherds often appear in Nativity pictures.",
+            "truth": "The right side shows men on horseback fighting.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Riders clash on rearing horses, a scene of struggle beside the calm of the holy group."
+        }
+      }
+    }
+  ]
+}

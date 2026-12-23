@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-filippino",
+    "title": "Adoration of the Magi",
+    "artist": "Filippino Lippi",
+    "year": "1496",
+    "image": "/images/uffizi-adoration-of-the-magi-filippino.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "258 × 243 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi"
+  },
+  "speakers": {
+    "filippino": {
+      "name": "Filippino Lippi",
+      "kind": "artist",
+      "avatar": "filippino"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-filippino-1",
+      "order": 1,
+      "title": "A second try for the monks",
+      "start": "n1",
+      "narrator": "filippino",
+      "takeaway": "Filippino painted this Adoration for the monks of San Donato in Scopeto in place of the one Leonardo left unfinished; in the crowd he put Medici portraits, among them the long-dead Pier Francesco de' Medici as a kneeling astrologer, and the sources still disagree on what the page is doing with a crown.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/adoration-of-the-magi-filippino-lippi",
+        "https://www.uffizi.it/en/artworks/leonardo-adoration-of-the-magi",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Filippino_Lippi)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The Holy Family sits in front of a stable in the countryside, under the shining star. The kings and their followers crowd in from both sides with precious gifts.",
+          "voice": {
+            "speaker": "filippino",
+            "kind": "imagined",
+            "text": "The monks had waited years for this picture. I wanted them to have a crowd worth the wait."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did the monks of San Donato order this painting?",
+          "choices": [
+            {
+              "label": "Their old altarpiece burned in a fire",
+              "next": "b1a"
+            },
+            {
+              "label": "Leonardo never finished the one they ordered",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Filippino offered it as a gift",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No fire in the story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fires did destroy many altarpieces.",
+            "truth": "Leonardo had left their first Adoration unfinished.",
+            "evidence": "Uffizi object pages; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Leonardo left for Milan, the monks waited in vain, and in the end they asked Filippino for a new Adoration. Both pictures now hang in the Uffizi.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was a commission, not a gift.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes gave works to churches.",
+            "truth": "The monks commissioned it to replace Leonardo's unfinished panel.",
+            "evidence": "Uffizi object pages; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Bottom left, a man in a yellow fur-lined robe kneels. Who is he?",
+          "choices": [
+            {
+              "label": "Pier Francesco de' Medici",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b2b"
+            },
+            {
+              "label": "Filippino himself",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Filippino portrayed Pier Francesco de' Medici as a stargazer. The Uffizi and Wikipedia call his instrument an astrolabe; Vasari calls it a quadrant.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A nice idea, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Leonardo loved instruments and science.",
+            "truth": "It is Pier Francesco de' Medici.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did slip themselves into crowds.",
+            "truth": "The kneeling man is Pier Francesco de' Medici.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was Pier Francesco alive when Filippino painted him in 1496?",
+          "choices": [
+            {
+              "label": "Yes, he paid for the picture",
+              "next": "b3a"
+            },
+            {
+              "label": "Yes, he sat for it every week",
+              "next": "b3b"
+            },
+            {
+              "label": "No, he had died twenty years before",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He couldn't have.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Donors often appear in the pictures they paid for.",
+            "truth": "He had died in 1476, about twenty years earlier.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No sittings.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We imagine portraits painted from life.",
+            "truth": "He had been dead for about twenty years.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Pier Francesco died in 1476, so this is a homage, not a portrait from life.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Behind him, a page handles a crown over a young man's head. What's happening?",
+          "choices": [
+            {
+              "label": "The young man is crowned king of Florence",
+              "next": "b4a"
+            },
+            {
+              "label": "He is trying it on for fun",
+              "next": "b4b"
+            },
+            {
+              "label": "The sources disagree: on, or off?",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Florence had no king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crowns mean kings.",
+            "truth": "The sources read the gesture two ways: crowning, or taking the crown off.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a playful moment.",
+            "truth": "A page holds the crown; the sources disagree on which way it is going.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The Uffizi sees a king being crowned; Wikipedia says a page is removing a crown. Both take the young man for Lorenzo, Pier Francesco's son; the Uffizi says \"perhaps\".",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Look far into the background. What story plays out there?",
+          "choices": [
+            {
+              "label": "The flight into Egypt",
+              "next": "b5a"
+            },
+            {
+              "label": "The kings' journey, from the star to Herod's palace",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "A Medici hunting party",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "That comes after the kings leave.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the next chapter in the Christmas story.",
+            "truth": "The background shows the kings' journey, from first seeing the star to Herod's palace.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Little scenes follow the kings from the moment they spot the star to their stop at Herod's palace."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No hunt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici are all over the foreground.",
+            "truth": "It is the Magi's journey.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

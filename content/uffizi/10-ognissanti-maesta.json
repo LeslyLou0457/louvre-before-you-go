@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-ognissanti-maesta",
+    "title": "Ognissanti Maestà",
+    "artist": "Giotto",
+    "year": "c. 1300–1305",
+    "image": "/images/uffizi-ognissanti-maesta.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood, gold background",
+    "dimensions": "325 × 204 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-ognissanti-maesta-1",
+      "order": 1,
+      "title": "A queen with real weight",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Giotto painted this Maestà for the church of Ognissanti in Florence, run by the Humiliati; its Virgin sits like a solid body in a marble throne, modelled with light and shade instead of gold lines, and the sources disagree on where in the church it first hung.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-surrounded-by-angels-and-saints-ognissanti-maesta",
+        "https://www.gutenberg.org/ebooks/25326",
+        "https://archive.org/details/storyofflorence00garduoft",
+        "https://en.wikipedia.org/wiki/Ognissanti_Madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits on a tall marble throne like a queen, holding the Child, who raises his hand in blessing. Saints and angels crowd around the throne against a gold background.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand back and look at her knees under the robe. For the time, that was a small revolution."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which religious order ran Ognissanti in Giotto's day?",
+          "choices": [
+            {
+              "label": "The Benedictines",
+              "next": "b1a"
+            },
+            {
+              "label": "The Medici family",
+              "next": "b1b"
+            },
+            {
+              "label": "The Humiliati, a small religious order",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are the best-known monks of all.",
+            "truth": "Ognissanti belonged to the Humiliati.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A family, not an order, and not yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici dominate Florentine stories.",
+            "truth": "The Humiliati, a small religious order, ran Ognissanti.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Humiliati officiated in Ognissanti, and Vasari says Giotto painted several works for them.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where in the church did the painting first hang?",
+          "choices": [
+            {
+              "label": "On the high altar, everyone agrees",
+              "next": "b2a"
+            },
+            {
+              "label": "The sources disagree",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "In the monks' dining hall",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not everyone agrees.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia says it was designed for the high altar.",
+            "truth": "The Uffizi says the first position is unknown.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Wikipedia says it was made for the high altar. The Uffizi says its first position is unknown: perhaps a side altar, or a partition between the people and the monks' choir.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No source puts it there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Monasteries did hang pictures in dining halls.",
+            "truth": "The choices are the high altar, a side altar or the partition, and sources disagree.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Compare Mary's robe with older pictures. How did Giotto show its folds?",
+          "choices": [
+            {
+              "label": "With fine gold lines",
+              "next": "b3a"
+            },
+            {
+              "label": "With real cloth glued on",
+              "next": "b3b"
+            },
+            {
+              "label": "With light and shadow",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was the older way.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold decoration is everywhere in pictures of this age.",
+            "truth": "Giotto made folds with light, shadow and colour.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is all paint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The folds look solid enough to touch.",
+            "truth": "Light, shadow and colour do the work.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Giotto cut back the decoration and shaped the bodies with light and shade, so Mary feels solid, with knees under her robe.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why is the panel often called a turning point?",
+          "choices": [
+            {
+              "label": "Its figures look solid and real",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "It was the first painting on gold",
+              "next": "b4b"
+            },
+            {
+              "label": "It was the first picture of Mary on a throne",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Its naturalism is what stands out: the bodies have weight and volume, where older Byzantine-style pictures looked flat."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Gold grounds were old by then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The gold is the first thing you see.",
+            "truth": "Gold grounds were traditional; the new thing was the solid figures.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The subject was already popular.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is such a grand version.",
+            "truth": "The Maestà was a popular subject; Giotto's naturalism was new.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
