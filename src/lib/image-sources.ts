@@ -114,6 +114,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "nga-bartolome-sureda-y-miserol": "https://www.nga.gov/artworks/985-bartolome-sureda-y-miserol",
   "nga-american-landscape": "https://www.nga.gov/artworks/230998-american-landscape",
   "nga-girl-with-a-watering-can": "https://www.nga.gov/artworks/46681-girl-watering-can",
+  "nga-head-of-a-woman": "https://www.nga.gov/artworks/46716-head-woman",
   "mona-lisa":
     "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
   "la-grande-odalisque":

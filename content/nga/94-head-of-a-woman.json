@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-head-of-a-woman",
+    "title": "Head of a Woman",
+    "artist": "Amedeo Modigliani",
+    "year": "c. 1911–1912",
+    "image": "/images/nga-head-of-a-woman.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Limestone",
+    "dimensions": "1963.10.241",
+    "museumUrl": "https://www.nga.gov/artworks/46716-head-woman"
+  },
+  "speakers": {
+    "modigliani": {
+      "name": "Amedeo Modigliani",
+      "kind": "artist",
+      "avatar": "modigliani"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-head-of-a-woman-1",
+      "order": 1,
+      "title": "A head like a column",
+      "start": "n1",
+      "narrator": "modigliani",
+      "takeaway": "Modigliani, who first saw himself as a sculptor, carved this long, calm head with a blade-like nose. African sculpture, which Paris artists could study at the Trocadéro museum, inspired its lines.",
+      "sources": [
+        "https://www.nga.gov/artworks/46716-head-woman",
+        "https://en.wikipedia.org/wiki/Amedeo_Modigliani",
+        "https://en.wikipedia.org/wiki/Mus%C3%A9e_d%27Ethnographie_du_Trocad%C3%A9ro"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A head as tall and narrow as a column. Almond eyes, a tiny mouth, and one long line running down the middle.",
+          "voice": {
+            "speaker": "modigliani",
+            "kind": "imagined",
+            "text": "Follow the line down. Slowly."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where does the long nose begin and end?",
+          "choices": [
+            {
+              "label": "Between the eyes, ending at the chin",
+              "next": "b1a"
+            },
+            {
+              "label": "It is short and round",
+              "next": "b1b"
+            },
+            {
+              "label": "From the joined brows almost to the mouth",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Higher up, and above the mouth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is very long.",
+            "truth": "From the joined brows almost to the mouth.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Look again: it is very long.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most noses are short.",
+            "truth": "From the joined brows almost to the mouth.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The brows join and drop into a blade-like nose that nearly reaches the small mouth.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which art inspired these long, simple lines?",
+          "choices": [
+            {
+              "label": "African sculpture",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Chinese porcelain",
+              "next": "b2b"
+            },
+            {
+              "label": "Gothic cathedral statues",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The linear forms of African sculpture inspired Modigliani, along with older European art.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Sculpture from another continent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris loved Asian art.",
+            "truth": "African sculpture.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Gothic.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are tall and narrow too.",
+            "truth": "African sculpture.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where in Paris could artists study such sculpture?",
+          "choices": [
+            {
+              "label": "The Louvre's Egyptian rooms",
+              "next": "b3a"
+            },
+            {
+              "label": "The Trocadéro ethnographic museum",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Eiffel Tower",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Another museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Louvre is the great museum.",
+            "truth": "The Trocadéro ethnographic museum.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Musée du Trocadéro, Paris's ethnographic museum, displayed objects from around the world.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A Paris landmark.",
+            "truth": "The Trocadéro ethnographic museum.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Modigliani is famous for paintings. What did he first see himself as?",
+          "choices": [
+            {
+              "label": "A poet",
+              "next": "b4a"
+            },
+            {
+              "label": "An architect",
+              "next": "b4b"
+            },
+            {
+              "label": "A sculptor",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "An artist with stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He moved among poets.",
+            "truth": "A sculptor.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He carved, not built.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heads like columns.",
+            "truth": "A sculptor.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He first saw himself as a sculptor and carved stone heads for about five years before turning to painting.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 103A, compare this head with his painted portraits nearby: the same long necks and faces.",
+          "voice": {
+            "speaker": "modigliani",
+            "kind": "imagined",
+            "text": "Stone or paint, the same long face."
+          }
+        }
+      }
+    }
+  ]
+}
