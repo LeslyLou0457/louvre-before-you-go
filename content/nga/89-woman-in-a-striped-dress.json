@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-in-a-striped-dress",
+    "title": "Woman in a Striped Dress",
+    "artist": "Edouard Vuillard",
+    "year": "1895",
+    "image": "/images/nga-woman-in-a-striped-dress.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1983.1.38",
+    "museumUrl": "https://www.nga.gov/artworks/61388-woman-striped-dress"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-in-a-striped-dress-1",
+      "order": 1,
+      "title": "A room full of red",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Vuillard, one of the Nabis or \"prophets\", painted this patchwork of reds in 1895 for Thadée Natanson of La Revue Blanche. The woman arranging flowers is perhaps Natanson's wife Misia, a pianist.",
+      "sources": [
+        "https://www.nga.gov/artworks/61388-woman-striped-dress",
+        "https://en.wikipedia.org/wiki/%C3%89douard_Vuillard",
+        "https://en.wikipedia.org/wiki/Misia_Sert"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Red stripes, red vases, red walls. A red-haired woman bends over a table of flowers, and another face appears close behind her.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Where does her blouse end and the wallpaper begin?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the woman doing?",
+          "choices": [
+            {
+              "label": "Reading a letter",
+              "next": "b1a"
+            },
+            {
+              "label": "Arranging flowers in vases",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Sewing",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at her hands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Women read letters in many paintings.",
+            "truth": "Arranging flowers in vases.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She holds a red vase and looks down at the flowers on the counter.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Flowers, not fabric.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stripes look like cloth.",
+            "truth": "Arranging flowers in vases.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Vuillard belonged to a group of young painters. What did they call themselves?",
+          "choices": [
+            {
+              "label": "The Fauves, the wild beasts",
+              "next": "b2a"
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b2b"
+            },
+            {
+              "label": "The Nabis, the prophets",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A gentler name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another bold French group.",
+            "truth": "The Nabis, the prophets.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They moved away from Impressionism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the most famous group.",
+            "truth": "The Nabis, the prophets.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. \"Nabi\" is a Hebrew word for prophet. The group wanted paintings to suggest, not describe.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was it painted for?",
+          "choices": [
+            {
+              "label": "A magazine publisher and his wife",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A flower shop",
+              "next": "b3b"
+            },
+            {
+              "label": "A church",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is one of five decorations for Thadée Natanson, who published La Revue Blanche, and his wife Misia.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "For a home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are many flowers.",
+            "truth": "A magazine publisher and his wife.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "For a home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Churches ordered decorations.",
+            "truth": "A magazine publisher and his wife.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who might the red-haired woman be?",
+          "choices": [
+            {
+              "label": "Vuillard's sister",
+              "next": "b4a"
+            },
+            {
+              "label": "Misia, a pianist and the publisher's wife",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A famous actress",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Perhaps the patron's wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He often painted family.",
+            "truth": "Misia, a pianist and the publisher's wife.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Perhaps. Misia was a gifted pianist and a patron of artists. The woman with the flowers may be her.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Perhaps a musician.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vuillard worked in theatre.",
+            "truth": "Misia, a pianist and the publisher's wife.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 103C, find the signature near the lower right, then count the shades of red.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "I lost count at ten."
+          }
+        }
+      }
+    }
+  ]
+}
