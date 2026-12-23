@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-washington-family",
+    "title": "The Washington Family",
+    "artist": "Edward Savage",
+    "year": "1789–1796",
+    "image": "/images/nga-washington-family.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "213.6 × 284.2 cm",
+    "museumUrl": "https://www.nga.gov/artworks/561-washington-family"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-washington-family-1",
+      "order": 1,
+      "title": "The first family at home",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Edward Savage painted George and Martha Washington with two of her grandchildren and an enslaved servant whose name went unrecorded, around a plan of the new capital city. He began in New York and finished in Philadelphia; his print of it sold widely, and Washington ordered four copies.",
+      "sources": [
+        "https://www.nga.gov/artworks/561-washington-family",
+        "https://archive.org/details/edwardsavagepai00hartgoog",
+        "https://en.wikipedia.org/wiki/The_Washington_Family"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "George Washington sits at a table in uniform, his sword beside him. Across from him Martha points at a large sheet spread out on the table; two children stand with them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The president at home, with family and a big plan."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is spread out on the table?",
+          "choices": [
+            {
+              "label": "A battle map",
+              "next": "b1a"
+            },
+            {
+              "label": "The Constitution",
+              "next": "b1b"
+            },
+            {
+              "label": "A plan of the new capital",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The war was over.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He wears his army uniform.",
+            "truth": "It's a plan of the new capital city, Washington.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It's a drawing, not a text.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the first president.",
+            "truth": "It's a plan of the future city of Washington.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It is a plan of the city of Washington, then being laid out. Martha points along it with her closed fan.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who are the two children?",
+          "choices": [
+            {
+              "label": "Martha's grandchildren",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "George and Martha's own children",
+              "next": "b2b"
+            },
+            {
+              "label": "The painter's children",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Martha's grandson George Washington Parke Custis stands by the globe, and her granddaughter Nelly Custis holds the edge of the plan.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "One generation off.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's a family portrait.",
+            "truth": "They are Martha's grandchildren.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Savage's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "They are Martha's grandchildren.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Savage paint it?",
+          "choices": [
+            {
+              "label": "At Mount Vernon",
+              "next": "b3a"
+            },
+            {
+              "label": "In New York, then Philadelphia",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In London",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not at the estate itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene suggests Mount Vernon.",
+            "truth": "He began in New York and finished in Philadelphia.",
+            "evidence": "Hart (1905); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He started from life studies made early in Washington's presidency in New York, and finished the canvas in Philadelphia.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He worked in America.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Savage did print it in London too.",
+            "truth": "He painted it in New York and Philadelphia.",
+            "evidence": "Hart (1905); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who is the man standing in the shadows?",
+          "choices": [
+            {
+              "label": "A visiting general",
+              "next": "b4a"
+            },
+            {
+              "label": "Martha's brother",
+              "next": "b4b"
+            },
+            {
+              "label": "An enslaved servant, name unrecorded",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He stands apart from the family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He wears a uniform.",
+            "truth": "He was an enslaved servant; his name went unrecorded.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He stands close behind her.",
+            "truth": "He was an enslaved servant; his name went unrecorded.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Research points to Christopher Sheels, enslaved at Mount Vernon; others suggest William Lee or Austin. Unlike the family, he stands in shadow.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How many copies of the print did Washington order?",
+          "choices": [
+            {
+              "label": "Four",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "One",
+              "next": "b5b"
+            },
+            {
+              "label": "None",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. From 1798 Savage sold prints of the picture widely, and Washington ordered four for himself.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "More than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "One seems enough for a family.",
+            "truth": "Washington ordered four.",
+            "evidence": "Hart (1905); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He did buy them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Presidents are given things.",
+            "truth": "Washington ordered four prints.",
+            "evidence": "Hart (1905); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Savage first showed the painting in his own galleries, in New York and then Boston. In Gallery 62, follow Martha's fan along the plan.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Follow her fan across the new city."
+          }
+        }
+      }
+    }
+  ]
+}
