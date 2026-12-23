@@ -168,6 +168,67 @@ export function LouvreDoodle(p: DoodleProps) {
   );
 }
 
+/**
+ * The NGA's West Building for its cover: John Russell Pope's long, low front
+ * of pink Tennessee marble (nga.gov "Our history"; en.wikipedia), a pillared
+ * portico under a pediment in the middle and the low dome behind it, with a
+ * line of trees on the Mall. Colours beyond the pink are decoration only.
+ */
+export function NgaDoodle(p: DoodleProps) {
+  const wall = "#f0d6c8";
+  const shade = "#dcb8a6";
+  const dome = "#a9b9b0";
+  const tree = "#8fae7a";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 18 C9 10 23 7 37 7.6 C48 8 58 10.4 59.8 15.2 C57 16.6 51 15.2 46 16.2 C39 17.6 32 16 25 17.2 C17 18.6 9 21.2 4 18 Z" fill="#c4dcf2" />
+      <path d="M11 12.4 C19 10.4 29 9.8 36 10.4 M40 11.8 C46 11.6 52 12.4 55.6 13.8" fill="none" stroke="#fffdf8" strokeWidth="1.2" strokeLinecap="round" />
+      {/* the low dome behind the portico, with its little lantern */}
+      <rect x="23.6" y="15.4" width="16.8" height="6.6" fill={shade} />
+      <path d="M23 15.8 Q32 4.6 41 15.8 Z" fill={dome} />
+      <rect x="30.6" y="7.6" width="2.8" height="3" fill={dome} />
+      <path d="M25.6 12.4 Q32 8.4 38.4 12.4" fill="none" stroke="#fffdf8" strokeWidth="0.8" opacity=".75" />
+      {/* the long, low wings of pink marble */}
+      <rect x="4" y="24.6" width="56" height="13.8" fill={wall} />
+      <path d="M3.4 24.8 L60.6 24.8 L60 22.8 L4 22.8 Z" fill={shade} />
+      {/* blind niches along the wings (no windows on the gallery floors) */}
+      <g fill={shade}>
+        {[7, 11.4, 15.8, 44.6, 49, 53.4].map((x) => (
+          <rect key={x} x={x} y="27.6" width="2.6" height="6.6" rx="1.3" />
+        ))}
+      </g>
+      {/* the portico: pediment, columns, steps */}
+      <path d="M20.6 22.4 L32 15.6 L43.4 22.4 Z" fill={wall} />
+      <path d="M23.4 21.4 L32 16.8 L40.6 21.4 Z" fill={shade} />
+      <rect x="20.6" y="22.4" width="22.8" height="2.4" fill={wall} />
+      <g fill="#fbeee6">
+        {[22, 25.4, 28.8, 32.2, 35.6, 39].map((x) => (
+          <rect key={x} x={x} y="24.8" width="2" height="11.2" />
+        ))}
+      </g>
+      <rect x="21" y="25" width="22" height="11" fill={shade} opacity=".45" />
+      <path d="M19.6 36 L44.4 36 L46 38.6 L18 38.6 Z" fill="#e7c8b8" />
+      {/* trees on the Mall */}
+      <g fill={tree}>
+        <circle cx="5.6" cy="34.6" r="3.4" />
+        <circle cx="9.6" cy="35.6" r="2.8" />
+        <circle cx="58.4" cy="34.6" r="3.4" />
+        <circle cx="54.4" cy="35.6" r="2.8" />
+      </g>
+      {/* the ground band with the name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#b9ab95" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="0.8" fill="#fffdf8" style={{ fontFamily: "var(--font-hand)" }}>
+        NGA
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        WASHINGTON
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;
