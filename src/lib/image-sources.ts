@@ -51,6 +51,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-pazzi-madonna-castagno": "https://commons.wikimedia.org/wiki/File:Andrea_del_Castagno_-_Madonna_and_Child_with_Saints_-_WGA00325.jpg",
   "uffizi-glorification-of-mary": "https://commons.wikimedia.org/wiki/File:Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg",
   "uffizi-annunciation-simone-martini": "https://commons.wikimedia.org/wiki/File:Simone_Martini_%E2%80%94_Annunciation_with_St._Margaret_and_St._Ansanus.jpg",
+  "uffizi-duke-and-duchess-of-urbino": "https://commons.wikimedia.org/wiki/File:Piero_della_Francesca_044.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",

@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-duke-and-duchess-of-urbino",
+    "title": "The Duke and Duchess of Urbino Federico da Montefeltro and Battista Sforza",
+    "artist": "Piero della Francesca",
+    "year": "c. 1473–1475",
+    "image": "/images/uffizi-duke-and-duchess-of-urbino.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "47 × 33 cm each",
+    "museumUrl": "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-duke-and-duchess-of-urbino-1",
+      "order": 1,
+      "title": "Face to face",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Piero della Francesca painted the ruler of Urbino and his wife in profile, face to face above the lands they ruled; she had already died in 1472, and on the backs of the panels both ride in triumph with the virtues.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/the-duke-and-duchess-of-urbino-federico-da-montefeltro-and-battista-sforza",
+        "https://en.wikipedia.org/wiki/Diptych_of_Federico_da_Montefeltro_and_Battista_Sforza",
+        "https://www.gutenberg.org/ebooks/26860"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two people face each other across a frame, both in strict profile. She is pale as pearl, he is in red. Behind them a wide landscape of hills and water runs on from one panel into the other.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "They will never turn to look at us. They only have eyes for each other."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Battista is painted very pale. What may that pallor recall?",
+          "choices": [
+            {
+              "label": "She was ill while sitting for it",
+              "next": "b1a"
+            },
+            {
+              "label": "Her early death, before the portrait was painted",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "She never went outdoors",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not what the sources say.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A pale face can suggest illness.",
+            "truth": "She had died in 1472, and the portrait is dated after that.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Battista died in 1472, at about 25; the portraits are dated about 1473–1475, probably soon after her death. Pale skin was also the fashion of the time.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A guess, not a source.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Noblewomen often kept out of the sun.",
+            "truth": "The Uffizi links the pallor to fashion and to her early death.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the landscape behind them?",
+          "choices": [
+            {
+              "label": "The Holy Land",
+              "next": "b2a"
+            },
+            {
+              "label": "The view from Florence",
+              "next": "b2b"
+            },
+            {
+              "label": "The lands they ruled",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a sacred scene.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painted landscapes often stand for Bible lands.",
+            "truth": "It shows the lands the couple ruled.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting hangs in Florence now.",
+            "truth": "It shows their own region around Urbino, in the Marches.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The rolling hills stand for the region around Urbino, in the Marches, which the couple ruled.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is painted on the backs of the two panels?",
+          "choices": [
+            {
+              "label": "Both of them riding in triumph on carts, with the virtues",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Their coats of arms",
+              "next": "b3b"
+            },
+            {
+              "label": "Nothing: the backs are bare wood",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Each rides a triumphal cart with figures of the virtues, above Latin verses in their praise.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not coats of arms.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Noble portraits often carry arms on the back.",
+            "truth": "The backs show triumphal carts with the virtues.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far from bare.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most panel backs are plain.",
+            "truth": "Both backs are painted with triumphs and inscriptions.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was Piero della Francesca from?",
+          "choices": [
+            {
+              "label": "Florence",
+              "next": "b4a"
+            },
+            {
+              "label": "Borgo San Sepolcro, a small Tuscan town",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Urbino",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He trained there, but was not born there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Uffizi speaks of his Florentine education.",
+            "truth": "He was born in Borgo San Sepolcro, today Sansepolcro.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Piero was born in Borgo San Sepolcro, today Sansepolcro, near Arezzo."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He was a guest there, not a native.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He worked often at the Urbino court.",
+            "truth": "He came from Borgo San Sepolcro.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}
