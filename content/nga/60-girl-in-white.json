@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-girl-in-white",
+    "title": "Girl in White",
+    "artist": "Vincent van Gogh",
+    "year": "1890",
+    "image": "/images/nga-girl-in-white.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.30",
+    "museumUrl": "https://www.nga.gov/artworks/46505-girl-white"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-girl-in-white-1",
+      "order": 1,
+      "title": "A girl in the wheat",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Van Gogh painted this young woman in a white dress and yellow hat in Auvers-sur-Oise in 1890, in the last months of his life, with thick dabs of paint and bright flowers in the green. His sister-in-law Johanna sold it in 1908.",
+      "sources": [
+        "https://www.nga.gov/artworks/46505-girl-white",
+        "https://en.wikipedia.org/wiki/Girl_in_White",
+        "https://archive.org/details/lettersofpostimp00goghuoft"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a long white dress and floppy yellow hat stands deep in a green field. She looks away, past us.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A girl in the field, in my last summer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where and when did Van Gogh paint her?",
+          "choices": [
+            {
+              "label": "Auvers, in his last months",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Arles, at the height of summer",
+              "next": "b1b"
+            },
+            {
+              "label": "Paris, in a studio",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He painted her in Auvers-sur-Oise in 1890, the year he died.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Arles came two years earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted many fields at Arles.",
+            "truth": "Auvers, in his last months.",
+            "evidence": "Wikipedia; Letters of a Post-Impressionist, 1912."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She stands in a real field.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lived in Paris for a time.",
+            "truth": "Auvers, in his last months.",
+            "evidence": "Wikipedia; Letters of a Post-Impressionist, 1912."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What colour is the ribbon on her yellow hat?",
+          "choices": [
+            {
+              "label": "Red",
+              "next": "b2a"
+            },
+            {
+              "label": "Black",
+              "next": "b2b"
+            },
+            {
+              "label": "Sky blue",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A cooler colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Red would pop against green.",
+            "truth": "Sky blue.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Brighter than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Black ribbons were common.",
+            "truth": "Sky blue.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A sky-blue ribbon sits on the yellow hat. Van Gogh himself described a peasant woman in a big yellow hat with sky-blue ribbons.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did he paint the pink on her white dress?",
+          "choices": [
+            {
+              "label": "In thin, smooth glazes",
+              "next": "b3a"
+            },
+            {
+              "label": "In thick dabs you can see standing up",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "With a fine pen",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at the raised paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Older painters glazed this way.",
+            "truth": "In thick dabs you can see standing up.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The pink daubs are laid on so thickly that the paint stands up from the canvas.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A brush, loaded with paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He drew a lot with pen.",
+            "truth": "In thick dabs you can see standing up.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who sold the painting in 1908?",
+          "choices": [
+            {
+              "label": "His sister-in-law, Johanna",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Van Gogh himself",
+              "next": "b4b"
+            },
+            {
+              "label": "Dr Gachet",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Johanna van Gogh-Bonger, Theo's wife, cared for Vincent's paintings and sold this one in 1908. Chester Dale left it to the museum in 1963.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He died in 1890.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sell their own work.",
+            "truth": "His sister-in-law, Johanna.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The family kept this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gachet knew him in Auvers.",
+            "truth": "His sister-in-law, Johanna.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 83, step close to the field around her: green dashes, with orange dots and little blue hearts for flowers.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Count the blue flowers."
+          }
+        }
+      }
+    }
+  ]
+}
