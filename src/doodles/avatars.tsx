@@ -136,6 +136,12 @@
 //                hair, intense dark eyes, thin moustache, white collar.
 //   reynolds     Self-portrait, c. 1750, Yale Center for British Art: brown
 //                hair brushed back, pink cheeks, open white shirt, brown coat.
+//   renoir       Photograph, c. 1875, Musée d'Orsay: brown hair swept back,
+//                pointed brown beard, white collar, black bow tie.
+//   modigliani   Photograph by Paul Guillaume in his studio, 1915: thick dark
+//                wavy hair, clean-shaven, heavy brows, brown corduroy jacket.
+//   lautrec      Photograph by Paul Sescau, 1894: black bowler hat, round
+//                pince-nez, thick black beard, dark coat, white collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

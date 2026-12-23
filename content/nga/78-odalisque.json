@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-odalisque",
+    "title": "Odalisque",
+    "artist": "Auguste Renoir",
+    "year": "1870",
+    "image": "/images/nga-odalisque.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.207",
+    "museumUrl": "https://www.nga.gov/artworks/46682-odalisque"
+  },
+  "speakers": {
+    "renoir": {
+      "name": "Auguste Renoir",
+      "kind": "artist",
+      "avatar": "renoir"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-odalisque-1",
+      "order": 1,
+      "title": "A fantasy made in Paris",
+      "start": "n1",
+      "narrator": "renoir",
+      "takeaway": "Renoir dressed a Paris model in a costume in his own studio to suggest a North African harem, the Orientalist fantasy behind the word \"odalisque\". He painted it while France controlled Algeria, and the museum asks us to look at it with that history in mind.",
+      "sources": [
+        "https://www.nga.gov/artworks/46682-odalisque",
+        "https://en.wikipedia.org/wiki/Lise_Tr%C3%A9hot",
+        "https://en.wikipedia.org/wiki/Odalisque",
+        "https://en.wikipedia.org/wiki/French_conquest_of_Algeria"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a sheer blouse, red and gold vest and patterned trousers leans back on a big white pillow. Gold hoops swing from her ears. She looks at us through half-closed eyes.",
+          "voice": {
+            "speaker": "renoir",
+            "kind": "imagined",
+            "text": "Silk, gold, velvet, a white pillow. All of it is paint."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Renoir really paint this scene?",
+          "choices": [
+            {
+              "label": "In his own studio in Paris",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In a palace in Algiers",
+              "next": "b1b"
+            },
+            {
+              "label": "In Istanbul",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The model was a woman in Paris, dressed in a costume in Renoir's studio. The faraway setting is made up.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He never set foot in this room.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The costume looks North African.",
+            "truth": "In his own studio in Paris.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The room is invented in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The word sounds Turkish.",
+            "truth": "In his own studio in Paris.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the word \"odalisque\" set up in a painting like this?",
+          "choices": [
+            {
+              "label": "A portrait of a queen",
+              "next": "b2a"
+            },
+            {
+              "label": "A scene from the Bible",
+              "next": "b2b"
+            },
+            {
+              "label": "A harem fantasy",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No queen: a fantasy figure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her jewels look royal.",
+            "truth": "A harem fantasy.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "This is not a Bible story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many reclining women are biblical.",
+            "truth": "A harem fantasy.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Europeans used the word for a woman of the harem. The picture pretends to show a private women's room in a North African home, a favourite Orientalist dream.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1870, what was France's relationship with Algeria?",
+          "choices": [
+            {
+              "label": "Algeria ruled part of France",
+              "next": "b3a"
+            },
+            {
+              "label": "France had invaded and controlled it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They had no contact at all",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was the other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both sides of the sea traded.",
+            "truth": "France had invaded and controlled it.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. France invaded Algiers in 1830 and took control of the country. Renoir's fantasy was painted inside that history.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They were closely tied.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Algeria is across the sea.",
+            "truth": "France had invaded and controlled it.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What sits on the cushion by her feet?",
+          "choices": [
+            {
+              "label": "A tray of oranges and a green jug",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A sleeping cat",
+              "next": "b4b"
+            },
+            {
+              "label": "A musical instrument",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A tray of oranges and an emerald-green jug sit on a red and gold cushion, more props for the made-up room.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Nothing alive: fruit and a jug.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cats curl up in many interiors.",
+            "truth": "A tray of oranges and a green jug.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No instrument here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Orientalist scenes often add music.",
+            "truth": "A tray of oranges and a green jug.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 81, look at the textures, then at her gaze. The museum's curator says pictures like this should not be hidden, but looked at critically.",
+          "voice": {
+            "speaker": "renoir",
+            "kind": "imagined",
+            "text": "Look closely. Every silk and every jewel is just paint."
+          }
+        }
+      }
+    }
+  ]
+}
