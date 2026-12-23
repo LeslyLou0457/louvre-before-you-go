@@ -78,6 +78,13 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-eleonora-gonzaga": "https://commons.wikimedia.org/wiki/File:Tizian_-_Porträt_der_Eleonora_Gonzaga.jpg",
   "uffizi-francesco-maria-della-rovere": "https://commons.wikimedia.org/wiki/File:Portrait_of_Francesco_Maria_della_Rovere,_Duke_of_Urbino_(by_Titian)_–_Galleria_degli_Uffizi,_Florence.jpg",
   "uffizi-david-with-the-head-of-goliath": "https://commons.wikimedia.org/wiki/File:David_with_the_Head_of_Goliath_(by_Guido_Reni)_-_Uffizi_Gallery,_Florence.jpg",
+  "uffizi-resurrection-of-lazarus-froment": "https://commons.wikimedia.org/wiki/File:Nicolas_Froment_-_Triptych_-_WGA8309.jpg",
+  "uffizi-bartolomeo-panciatichi": "https://commons.wikimedia.org/wiki/File:Painting_-_Portrait_of_Bartolomeo_Panciatichi_by_Bronzino.jpg",
+  "uffizi-bia-de-medici": "https://commons.wikimedia.org/wiki/File:Bia_di_Cosimo_de‘_Medici,_by_Agnolo_Bronzino.jpg",
+  "uffizi-alessandro-de-medici": "https://commons.wikimedia.org/wiki/File:Alessandro_de_Medici_Ruestung.jpg",
+  "uffizi-adoration-of-the-child-correggio": "https://commons.wikimedia.org/wiki/File:Correggio_-_La_Vergine_che_adora_il_Bambino_-_Google_Art_Project.jpg",
+  "uffizi-adoration-of-the-child-honthorst": "https://commons.wikimedia.org/wiki/File:Gherardo_delle_Notti_o_Gheritt_van_Hontorst_-_Adorazione_del_Bambino_-_Google_Art_Project.jpg",
+  "uffizi-vigee-le-brun-self-portrait": "https://commons.wikimedia.org/wiki/File:Self-portrait_(by_Elisabeth_Vigée-Lebrun)_–_Galleria_degli_Uffizi,_Florence.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
