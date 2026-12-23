@@ -122,6 +122,9 @@
 //   duncanson    Photograph, c. 1860s, photographer unknown: warm brown skin,
 //                bald crown with dark curly hair at the sides, heavy
 //                moustache, dark coat and white collar.
+//   gauguin      Photograph by Louis-Maurice Boutet de Monvel, c. 1891: thick
+//                wavy dark-brown hair, heavy lids, hooked nose, drooping
+//                moustache, Breton jacket with an embroidered band.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

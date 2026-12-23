@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, twenty-two for the NGA)
+#    (three in October, eight more in heads v2, December 2026, twenty-three for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -524,6 +524,26 @@ g += S("M80,96 C85,93 90,93 94,96", "#241C18", 3, .9) + S("M106,96 C110,93 115,9
 g += E(83, 116, 5, 3.2, "#C8705C") + E(117, 116, 5, 3.2, "#C8705C")
 g += nose(116, "#9A6448")
 NEW["duncanson"] = (g, eyes(105, c="#2A201A"), mouth(136, "#8A4A3C"))
+
+# ---- NGA heads, batch 11 (December 2026; sheet in museums/nga/design/heads11/) ----
+# --- Paul Gauguin: photograph "Paul Gauguin Wearing a Breton Jacket", c. 1891, by Louis-Maurice
+# Boutet de Monvel (Commons "Paul Gauguin 1891.png", public domain). Fair skin, thick wavy dark
+# brown hair swept back and tousled on the crown, heavy-lidded eyes, hooked nose, drooping
+# moustache, white collar, embroidered Breton jacket band at the neck.
+g = P(SH, "#2A3550") + P("M70,150 L84,140 L100,154 L116,140 L130,150 L130,166 L70,166Z", "#2E4A7A")
+g += S("M74,156 L82,150 L90,156 L98,150 L106,156 L114,150 L122,156", "#E0A030", 3, .9)
+g += S("M74,162 L126,162", "#C8503C", 2.5, .8)
+g += P("M86,140 L94,152 L100,146 L106,152 L114,140 C108,144 92,144 86,140Z", "#F2EEE6") + P(NECK, "#E2B894")
+g += P(blob(68, 94, 12, 19, 1101, .45, 10), "#3A2618") + P(blob(132, 94, 12, 19, 1102, .45, 10), "#3A2618")
+g += P(FACE, "#EEC7A2")
+g += P("M66,90 C62,62 80,44 102,44 C124,44 140,60 134,90 C130,80 124,72 114,70 C106,68 94,68 86,70 C76,74 70,80 66,90Z", "#3A2618")
+g += P(blob(84, 50, 12, 8, 1103, .5, 9), "#3A2618") + P(blob(112, 47, 13, 8, 1104, .5, 9), "#3A2618")
+g += S("M80,95 C86,92 92,92 96,95", "#3A2618", 3, .9) + S("M104,95 C108,92 114,92 120,95", "#3A2618", 3, .9)
+g += S("M82,104 C86,101 92,101 96,104", "#B8876A", 2.2, .9) + S("M104,104 C108,101 114,101 118,104", "#B8876A", 2.2, .9)
+g += P("M99,98 C97,106 94,112 92,117 C95,121 103,122 107,119 C106,113 104,106 102,98Z", "#CC9474") + S("M93,117 C97,120 102,121 106,119", "#A8705A", 2, .8)
+g += P("M84,128 C88,120 96,119 100,123 C104,119 112,120 116,128 C112,132 108,128 100,127 C92,128 88,132 84,128Z", "#3A2618")
+g += E(84, 116, 5, 3, "#E09A84") + E(116, 116, 5, 3, "#E09A84")
+NEW["gauguin"] = (g, eyes(108, c="#3A2A20"), mouth(135, "#9A5A4A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)

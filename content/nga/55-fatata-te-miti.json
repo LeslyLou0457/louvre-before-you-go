@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-fatata-te-miti",
+    "title": "Fatata te Miti (By the Sea)",
+    "artist": "Paul Gauguin",
+    "year": "1892",
+    "image": "/images/nga-fatata-te-miti.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.149",
+    "museumUrl": "https://www.nga.gov/artworks/46624-fatata-te-miti-sea"
+  },
+  "speakers": {
+    "gauguin": {
+      "name": "Paul Gauguin",
+      "kind": "artist",
+      "avatar": "gauguin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-fatata-te-miti-1",
+      "order": 1,
+      "title": "Paradise, painted",
+      "start": "n1",
+      "narrator": "gauguin",
+      "takeaway": "On his first stay in Tahiti, Gauguin painted two women about to plunge into the water. He had fled what he saw as the materialism of modern France, and he painted his dream more than the island: pink and purple sand, flat bright colour, a world already changed by colonial rule left out.",
+      "sources": [
+        "https://www.nga.gov/artworks/46624-fatata-te-miti-sea",
+        "https://en.wikipedia.org/wiki/Fatata_te_Miti"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two women, backs to us, slip out of their wraps to plunge in. Beyond them a man fishes with a spear. The colour lies in flat, bright patches.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "I left France to find a simpler world. I painted the one I wished for."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did Gauguin go to Tahiti?",
+          "choices": [
+            {
+              "label": "The French navy sent him",
+              "next": "b1a"
+            },
+            {
+              "label": "To sell paintings to settlers",
+              "next": "b1b"
+            },
+            {
+              "label": "To escape modern French life",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He went by his own choice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tahiti was a French colony.",
+            "truth": "To escape modern French life.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He sold his paintings in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He needed money.",
+            "truth": "To escape modern French life.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He was disgusted by the materialism of modern France and hoped to find people living simply, in harmony with nature.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What colours did he use for the sand?",
+          "choices": [
+            {
+              "label": "Pink and purple",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Pale gold",
+              "next": "b2b"
+            },
+            {
+              "label": "Black, like lava",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Rosy pink swirled with purple. He chose colours for feeling, not for accuracy.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look at the ground in front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sand is often golden.",
+            "truth": "Pink and purple.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The black is the tree.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tahiti is a volcanic island.",
+            "truth": "Pink and purple.",
+            "evidence": "National Gallery record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Gauguin paint Tahiti just as he found it?",
+          "choices": [
+            {
+              "label": "Yes, exactly as he saw it",
+              "next": "b3a"
+            },
+            {
+              "label": "No, he painted an ideal",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Yes, from photographs",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It is his dream more than a record.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a real moment.",
+            "truth": "No, he painted an ideal.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. Missionaries and colonial rule had already changed island life. The picture shows Gauguin's own hopes more than the people around him.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Colour and shapes are invented.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene looks like a real moment.",
+            "truth": "No, he painted an ideal.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Gauguin write the painting's Tahitian title?",
+          "choices": [
+            {
+              "label": "On the back of the canvas",
+              "next": "b4a"
+            },
+            {
+              "label": "On the frame",
+              "next": "b4b"
+            },
+            {
+              "label": "Lower left, on the painting",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look at the front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many titles are written on the back.",
+            "truth": "Lower left, on the painting itself.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It is painted on the picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Frames often carry plaques.",
+            "truth": "Lower left, on the painting itself.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The Tahitian title is painted at lower left. His name and the year, 92, sit at lower right.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 83, follow the dark tree trunk that splits the picture in two. Then find the fisherman's spear.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "One tree, two worlds. Find the spear."
+          }
+        }
+      }
+    }
+  ]
+}
