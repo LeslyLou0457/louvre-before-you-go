@@ -18,7 +18,7 @@
 // sources (all nga.gov pages and NGA publications count as one), listed with
 // it; the excerpts are kept in the project files (museums/nga/design/sources/).
 
-import type { GalleryStyle, PlaqueNote, RoomLook, RoomWhere } from "./types";
+import type { GalleryStyle, Passage, PlaqueNote, RoomLook, RoomWhere } from "./types";
 
 /** Soft wall tones for the West Building's rooms, picked per room; decoration only. */
 const TONES = [
@@ -53,6 +53,34 @@ const EAST_NOTE: PlaqueNote = {
   sources: [OUR_HISTORY, WIKI],
 };
 
+const BRIEF_GUIDE = "https://www.gutenberg.org/ebooks/66746";
+
+// Passages (23 Dec 2026, the coordinator's call while the product owner slept;
+// listed for his review): each West Building Main Floor corridor opens with a
+// short walk through the Rotunda or a garden court, alternating by chapter, so
+// the corridors don't all start alike. Schematic, like the whole hang: the
+// plaque says what the place is, not that this corridor's route passes it.
+const ROTUNDA: Passage = {
+  key: "rotunda",
+  title: "The Rotunda",
+  where: "West Building · Main Floor",
+  look: { wall: "#e9e0d2", wain: "#cdbfa9", cornice: "#ddd2c0", trim: "#ddd2c0", ceiling: "vault", walls: "plain", floor: "green-grey", feature: "rotunda" },
+  note: {
+    text: "At the heart of the West Building is a domed Rotunda, with long sculpture halls running east and west.",
+    sources: [WIKI, BRIEF_GUIDE],
+  },
+};
+const GARDEN: Passage = {
+  key: "garden-court",
+  title: "A garden court",
+  where: "West Building · Main Floor",
+  look: { wall: "#ece6da", wain: "#d3c9b6", cornice: "#e1d9ca", trim: "#e1d9ca", ceiling: "glass", walls: "plain", floor: "stone", feature: "garden-court" },
+  note: {
+    text: "Two bright garden courts, the East and the West, open off the West Building's long main axis.",
+    sources: [WIKI, BRIEF_GUIDE],
+  },
+};
+
 const isEast = (key: string, where?: RoomWhere) => where?.wing === "east" || (!where?.wing && parseInt(key, 10) >= 100);
 
 export const ngaStyle: GalleryStyle = {
@@ -68,5 +96,9 @@ export const ngaStyle: GalleryStyle = {
     if (key === "1" && where?.floor !== 0 && !isEast(key, where)) return WEST_NOTE;
     if (key === "103A" && isEast(key, where)) return EAST_NOTE;
     return null;
+  },
+  passage(chapterId, first) {
+    if (first?.wing !== "west" || first?.floor !== 1) return null;
+    return parseInt(chapterId, 10) % 2 ? ROTUNDA : GARDEN;
   },
 };

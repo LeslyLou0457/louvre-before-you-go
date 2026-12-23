@@ -20,7 +20,7 @@ import TabBar from "./TabBar";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { BackDoodle, CheckDoodle, NextDoodle, PictureDoodle, PlayDoodle, ZoomDoodle } from "@/doodles";
 import { GalleryRoomScene, SCENE, type SceneItem } from "@/doodles/gallery";
-import { galleryStyle, type GalleryStyle, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
+import { galleryStyle, type GalleryStyle, type Passage, type PlaqueNote, type RoomLook } from "@/doodles/gallery-style";
 import { OFF_LABEL, roundState, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import type { BookWork } from "@/lib/catalogue";
@@ -46,7 +46,7 @@ type Placed = { g: GalleryWork; index: number; cx: number; w: number; h: number;
 
 type Layout = {
   rooms: {
-    room: GalleryChapter["rooms"][number];
+    room: GalleryChapter["rooms"][number] & { passage?: Passage };
     width: number;
     left: number;
     items: Placed[];
@@ -62,7 +62,13 @@ function layout(data: GalleryChapter, style: GalleryStyle): Layout {
   let index = 0;
   let offset = 0;
   const flat: Layout["flat"] = [];
-  const rooms = data.rooms.map((room, ri) => {
+  // A passage the style opens this corridor with (the NGA's Rotunda or a garden court): a short room with no works.
+  const first = data.rooms[0];
+  const passage = style.passage?.(data.chapter.id, first ? { wing: first.wing, floor: first.floor } : undefined) ?? null;
+  const allRooms: (GalleryChapter["rooms"][number] & { passage?: Passage })[] = passage
+    ? [{ key: passage.key, title: passage.title, where: passage.where, offView: false, works: [], passage }, ...data.rooms]
+    : data.rooms;
+  const rooms = allRooms.map((room, ri) => {
     const items: Placed[] = room.works.map((g, i) => {
       const cx = S.door + S.bay * i + S.bay / 2;
       const box =
@@ -72,13 +78,14 @@ function layout(data: GalleryChapter, style: GalleryStyle): Layout {
       flat.push({ g, room: ri, x: offset + cx });
       return { g, index: index++, cx, ...box };
     });
-    const look = style.look(room.offView ? "off" : room.key, ri, { wing: room.wing, floor: room.floor });
-    const featureX = look.feature === "caryatids" ? S.door + S.bay * room.works.length : undefined;
+    const look = room.passage?.look ?? style.look(room.offView ? "off" : room.key, ri, { wing: room.wing, floor: room.floor });
+    const featureX = look.feature === "caryatids" || room.passage ? S.door + S.bay * room.works.length : undefined;
     const width = S.door + S.bay * room.works.length + (featureX !== undefined ? S.featureW : 0) + S.end;
     const benches = room.offView ? [] : room.works.slice(1).map((_, i) => S.door + S.bay * (i + 1));
     const left = offset;
     offset += width;
-    return { room, width, left, items, benches, look, note: room.offView ? null : style.note(room.key, { wing: room.wing, floor: room.floor }), featureX };
+    const note = room.passage ? room.passage.note : room.offView ? null : style.note(room.key, { wing: room.wing, floor: room.floor });
+    return { room, width, left, items, benches, look, note, featureX };
   });
   return { rooms, flat };
 }
@@ -103,7 +110,10 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // The first work of a room starts at the room's doorway, so its plaque shows.
       const first = flat.findIndex((f) => f.room === target.room) === flat.indexOf(target);
-      const left = first ? rooms[target.room].left : target.x - el.clientWidth / 2;
+      // A passage just before it (no works) shows too, so the walk opens on it.
+      const prev = rooms[target.room - 1];
+      const roomLeft = prev && prev.room.works.length === 0 && !prev.room.offView ? prev.left : rooms[target.room].left;
+      const left = first ? roomLeft : target.x - el.clientWidth / 2;
       el.scrollTo({ left, behavior: smooth && !reduce ? "smooth" : "auto" });
     },
     [flat, rooms],
@@ -169,8 +179,10 @@ export default function GalleryWalk({ data }: { data: GalleryChapter }) {
 
   const here = flat[current];
   const hereRoom = here ? rooms[here.room].room : null;
-  const realRooms = rooms.filter((r) => !r.room.offView).length;
-  const roomNo = here ? rooms.slice(0, here.room + 1).filter((r) => !r.room.offView).length : 0;
+  // Passages have no works and don't count as rooms.
+  const isRoom = (r: (typeof rooms)[number]) => !r.room.offView && r.room.works.length > 0;
+  const realRooms = rooms.filter(isRoom).length;
+  const roomNo = here ? rooms.slice(0, here.room + 1).filter(isRoom).length : 0;
 
   return (
     <main className={`soft-fade ${TAB_BAR_SPACE}`}>
