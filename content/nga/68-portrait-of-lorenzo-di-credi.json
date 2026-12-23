@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-portrait-of-lorenzo-di-credi",
+    "title": "Portrait of Lorenzo di Credi",
+    "artist": "Pietro Perugino",
+    "year": "1488",
+    "image": "/images/nga-portrait-of-lorenzo-di-credi.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel transferred to canvas",
+    "dimensions": "1942.9.38",
+    "museumUrl": "https://www.nga.gov/artworks/1177-portrait-lorenzo-di-credi"
+  },
+  "speakers": {
+    "perugino": {
+      "name": "Pietro Perugino",
+      "kind": "artist",
+      "avatar": "perugino"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-portrait-of-lorenzo-di-credi-1",
+      "order": 1,
+      "title": "Portrait of a classmate",
+      "start": "n1",
+      "narrator": "perugino",
+      "takeaway": "Perugino and Lorenzo di Credi were friends and rivals in Verrocchio's Florence workshop, where Leonardo also trained. Perugino painted Lorenzo in a black cap before rocky hills. The old inscription naming him was added later, probably in the 1500s.",
+      "sources": [
+        "https://www.nga.gov/artworks/1177-portrait-lorenzo-di-credi",
+        "https://en.wikipedia.org/wiki/Portrait_of_Lorenzo_di_Credi",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://www.gutenberg.org/ebooks/28421"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man in a tall black cap turns to look at us from the corner of his eyes. Behind him, rocky hills and blue mountains fade into the distance.",
+          "voice": {
+            "speaker": "perugino",
+            "kind": "imagined",
+            "text": "I knew this face well. We learned to paint in the same room."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Perugino and Lorenzo learn to paint together?",
+          "choices": [
+            {
+              "label": "At the Medici court school",
+              "next": "b1a"
+            },
+            {
+              "label": "In a monastery in Perugia",
+              "next": "b1b"
+            },
+            {
+              "label": "In Andrea del Verrocchio's workshop",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They trained in a working studio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici sponsored artists.",
+            "truth": "In Andrea del Verrocchio's workshop.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They met in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Perugino is named after Perugia.",
+            "truth": "In Andrea del Verrocchio's workshop.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Vasari says both trained under Verrocchio in Florence, companions and friends, although they were rivals.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous fellow pupil trained alongside them?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Michelangelo",
+              "next": "b2b"
+            },
+            {
+              "label": "Titian",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Vasari names Leonardo as their companion in Verrocchio's workshop.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Vasari names someone else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is Florence's other giant.",
+            "truth": "Leonardo da Vinci.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Vasari names someone else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous Renaissance name.",
+            "truth": "Leonardo da Vinci.",
+            "evidence": "Vasari's Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "An old inscription on the panel named Lorenzo. Who wrote it?",
+          "choices": [
+            {
+              "label": "Perugino, signing his work",
+              "next": "b3a"
+            },
+            {
+              "label": "Someone later, probably in the 1500s",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Lorenzo himself, as he sat",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was added later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often signed on the back.",
+            "truth": "Someone later, probably in the 1500s.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The inscription was not from the painter's time; it probably dates from the sixteenth century. Today the panel has been transferred to canvas.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The writing is later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sitters sometimes wrote notes.",
+            "truth": "Someone later, probably in the 1500s.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What lies behind Lorenzo?",
+          "choices": [
+            {
+              "label": "A dark, plain wall",
+              "next": "b4a"
+            },
+            {
+              "label": "A city full of towers",
+              "next": "b4b"
+            },
+            {
+              "label": "Rocky hills and distant blue mountains",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look past his shoulders.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits have dark grounds.",
+            "truth": "Rocky hills and distant blue mountains.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Hills, not buildings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Florence was full of towers.",
+            "truth": "Rocky hills and distant blue mountains.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Steep rocks with trees rise on either side, and the land rolls away to hazy blue mountains under a clear sky.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 6, look at the white collar peeping above the black robe: the only bright cloth in the picture.",
+          "voice": {
+            "speaker": "perugino",
+            "kind": "imagined",
+            "text": "Black cap, black robe, one white line."
+          }
+        }
+      }
+    }
+  ]
+}

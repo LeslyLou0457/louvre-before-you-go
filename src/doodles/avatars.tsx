@@ -130,6 +130,12 @@
 //                deep-blue cap, green cloak with a white collar.
 //   velazquez    Self-portrait, c. 1650, Valencia: full dark hair, heavy
 //                brows, upturned moustache, white golilla collar.
+//   perugino     Self-portrait fresco, Collegio del Cambio, Perugia, c. 1500:
+//                broad fleshy face, red cap, long brown hair, black robe.
+//   bernini      Self-portrait, c. 1623, Galleria Borghese: tousled black
+//                hair, intense dark eyes, thin moustache, white collar.
+//   reynolds     Self-portrait, c. 1750, Yale Center for British Art: brown
+//                hair brushed back, pink cheeks, open white shirt, brown coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,6 +1,6 @@
 # Generates src/doodles/art-data.ts from the approved design sources:
 #  - artist heads v1 (project files design/heads-v1/*.svg) plus the heads drawn here
-#    (three in October, eight more in heads v2, December 2026, twenty-five for the NGA)
+#    (three in October, eight more in heads v2, December 2026, twenty-eight for the NGA)
 #  - baguette v1 (baguette_src.py)
 # Hand-typed SVG only. Run: python3 -I scripts/art/gen_art.py <heads-v1 dir> <out.ts>
 import re, sys, json, os, random, math
@@ -582,6 +582,55 @@ g += P("M100,123 C92,121 86,123 80,119 C82,125 90,128 100,127 C110,128 118,125 1
 g += P("M98,140 L102,140 L101,146 L99,146Z", "#2A1E18")
 g += E(84, 116, 4, 3, "#D88A74") + E(116, 116, 4, 3, "#D88A74")
 NEW["velazquez"] = (g, eyes(108, c="#2A1E18"), mouth(134, "#9A5A4A"))
+
+# ---- NGA heads, batch 14 (December 2026; sheet in museums/nga/design/heads14/) ----
+# --- Pietro Perugino: self-portrait in the frescoes of the Sala dell'Udienza, Collegio del Cambio,
+# Perugia, c. 1500 (Commons "Pietro Perugino 031.jpg", Yorck Project, public domain). Broad, fleshy
+# face with heavy jowls, small down-turned mouth, red soft cap, straight brown hair to the shoulders,
+# black robe with a thin white collar.
+g = P(SH, "#1E1C1E") + P("M84,141 C92,146 108,146 116,141 L114,146 C106,149 94,149 86,146Z", "#F2EEE6")
+g += P(NECK, "#E8BFA0")
+g += P(blob(62, 116, 18, 34, 1401, .4, 11), "#6A4428") + P(blob(138, 116, 18, 34, 1402, .4, 11), "#6A4428")
+g += P(FACE, "#F0CBAE") + P(blob(100, 118, 38, 26, 1403, .1, 14), "#F0CBAE")
+g += P("M60,78 C58,50 80,36 102,36 C124,36 144,50 140,78 C130,70 118,66 100,66 C82,66 70,70 60,78Z", "#C8503C")
+g += S("M64,74 C82,64 118,64 136,74", "#A83C2C", 2.5, .7)
+g += S("M80,94 C86,91 92,91 96,94", "#7A5A40", 2.5, .9) + S("M104,94 C108,91 114,91 120,94", "#7A5A40", 2.5, .9)
+g += S("M82,103 C86,100 92,100 96,103", "#C0927A", 2, .8) + S("M104,103 C108,100 114,100 118,103", "#C0927A", 2, .8)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#D8A486")
+g += S("M74,124 C78,136 88,142 100,143 C112,142 122,136 126,124", "#D8A486", 2.2, .6)
+g += E(80, 116, 7, 5, "#E8988A") + E(120, 116, 7, 5, "#E8988A")
+NEW["perugino"] = (g, eyes(108, c="#4A3424"), mouth(134, "#B06A5A"))
+
+# --- Gian Lorenzo Bernini: self-portrait as a young man, c. 1623, Galleria Borghese, Rome (Commons
+# "Gian Lorenzo Bernini, self-portrait, c1623.jpg", public domain). Olive skin, thick tousled black
+# hair, wide intense dark eyes under strong brows, thin moustache, flat white collar, dark clothes.
+g = P(SH, "#26221E") + P("M58,148 C72,138 128,138 142,148 C136,156 120,158 100,158 C80,158 64,156 58,148Z", "#F2EEE6")
+g += P(NECK, "#C99A74")
+g += P(blob(64, 100, 19, 28, 1411, .35, 11), "#1E1714") + P(blob(136, 100, 19, 28, 1412, .35, 11), "#1E1714")
+g += P(FACE, "#D8A882")
+g += P("M62,94 C56,58 80,40 104,40 C128,40 146,58 138,94 C134,80 126,70 114,66 C104,74 90,72 82,68 C72,74 66,82 62,94Z", "#1E1714")
+g += P(blob(82, 52, 18, 12, 1413, .3, 9), "#1E1714") + P(blob(116, 50, 19, 12, 1414, .3, 9), "#1E1714")
+g += S("M78,92 C85,88 92,88 97,92", "#1E1714", 4, .95) + S("M103,92 C108,88 115,88 122,92", "#1E1714", 4, .95)
+g += S("M82,103 C86,101 92,101 96,103", "#A47456", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#A47456", 2, .8)
+g += P("M99,96 C97,106 94,112 92,118 C95,122 104,123 108,119 C106,112 104,104 102,96Z", "#C08A64")
+g += P("M88,126 C94,123 100,124 100,125 C100,124 106,123 112,126 C106,127 100,127 100,127 C100,127 94,127 88,126Z", "#1E1714")
+NEW["bernini"] = (g, eyes(108, c="#1E1714"), mouth(134, "#A85A4A"))
+
+# --- Sir Joshua Reynolds: self-portrait, c. 1750, Yale Center for British Art, New Haven (Commons
+# "Sir Joshua Reynolds - Self-Portrait - Google Art Project (2315517).jpg", public domain). Young,
+# fair skin, pink cheeks, brown hair brushed back with soft curls over the ears, white shirt open at
+# the neck under a dark brown coat.
+g = P(SH, "#4A3628") + P("M86,140 L94,152 L100,146 L106,152 L114,140 C108,144 92,144 86,140Z", "#F2EEE6")
+g += P("M100,146 L104,166 L96,166Z", "#F2EEE6") + P(NECK, "#EEC7A6")
+g += P(blob(68, 92, 15, 18, 1421, .5, 10), "#7A5638") + P(blob(132, 92, 15, 18, 1422, .5, 10), "#7A5638") + P(blob(70, 112, 9, 9, 1425, .5, 9), "#7A5638") + P(blob(130, 112, 9, 9, 1426, .5, 9), "#7A5638")
+g += P(FACE, "#F2D0B2")
+g += P("M66,86 C60,70 64,56 74,50 C76,42 88,38 96,42 C102,36 114,38 118,44 C128,44 138,54 136,66 C140,74 138,82 134,88 C126,74 116,68 102,68 C88,68 74,74 66,86Z", "#7A5638") + S("M78,60 C90,52 110,50 124,58", "#5E4028", 2.2, .6)
+g += S("M80,56 C92,46 112,44 126,52", "#5E4028", 2.5, .7) + S("M76,66 C90,54 114,52 130,62", "#5E4028", 2.5, .6)
+g += S("M80,94 C86,91 92,91 96,94", "#6A4A30", 2.5, .9) + S("M104,94 C108,91 114,91 120,94", "#6A4A30", 2.5, .9)
+g += S("M82,103 C86,101 92,101 96,103", "#C8A08A", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#C8A08A", 2, .8)
+g += P("M99,98 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,98Z", "#DDAA8C")
+g += E(82, 116, 6, 4, "#EA9A8C") + E(118, 116, 6, 4, "#EA9A8C")
+NEW["reynolds"] = (g, eyes(108, c="#4A3A2C"), mouth(134, "#B8645A"))
 def split_v1(name):
     s = open(f"{HEADS_DIR}/{name}.svg").read()
     inner = re.search(r'<g filter="[^"]+" clip-path="[^"]+">(.*?)</g>(?:<metadata|</svg>)', s, re.S).group(1)
