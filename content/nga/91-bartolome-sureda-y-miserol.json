@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-bartolome-sureda-y-miserol",
+    "title": "Bartolomé Sureda y Miserol",
+    "artist": "Francisco Goya",
+    "year": "c. 1803/1804",
+    "image": "/images/nga-bartolome-sureda-y-miserol.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1941.10.1",
+    "museumUrl": "https://www.nga.gov/artworks/985-bartolome-sureda-y-miserol"
+  },
+  "speakers": {
+    "goya": {
+      "name": "Francisco Goya",
+      "kind": "artist",
+      "avatar": "goya"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-bartolome-sureda-y-miserol-1",
+      "order": 1,
+      "title": "A friend in a top hat",
+      "start": "n1",
+      "narrator": "goya",
+      "takeaway": "Goya painted his friend Sureda, himself an artist, at ease with a red-lined top hat. Light on his upper half and shadow below echo the light-and-dark effects of Goya's aquatint prints, Los Caprichos.",
+      "sources": [
+        "https://www.nga.gov/artworks/985-bartolome-sureda-y-miserol",
+        "https://en.wikipedia.org/wiki/Bartolom%C3%A9_Sureda_y_Miserol",
+        "https://en.wikipedia.org/wiki/Los_caprichos"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man leans on a ledge, hand on hip, a top hat dangling from his fingers. He looks past us, relaxed, as if mid-chat.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "No throne, no sword. Just a friend dropping by."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is inside his black top hat?",
+          "choices": [
+            {
+              "label": "A letter",
+              "next": "b1a"
+            },
+            {
+              "label": "A pair of gloves",
+              "next": "b1b"
+            },
+            {
+              "label": "A bright red lining",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at the lining.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hats can hide notes.",
+            "truth": "A bright red lining.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Look at the lining.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gentlemen kept gloves in hats.",
+            "truth": "A bright red lining.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The hat turns toward us and flashes a crimson lining, the brightest colour in the picture.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Sureda to Goya?",
+          "choices": [
+            {
+              "label": "A friend, and an artist himself",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "His banker",
+              "next": "b2b"
+            },
+            {
+              "label": "His son",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was Goya's friend and a painter too, which is why the pose is so easy and informal.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A friend and fellow artist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rich men commissioned portraits.",
+            "truth": "A friend, and an artist himself.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A friend, not family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is young.",
+            "truth": "A friend, and an artist himself.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does the light fall?",
+          "choices": [
+            {
+              "label": "Evenly over the whole figure",
+              "next": "b3a"
+            },
+            {
+              "label": "On his upper half; his legs sink into shadow",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Only on the hat",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at his legs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits are often evenly lit.",
+            "truth": "On his upper half; his legs sink into shadow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Light bathes his face and chest while the lower half fades into darkness.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "His face is lit too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The hat catches the eye.",
+            "truth": "On his upper half; his legs sink into shadow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Goya explored strong light and dark in a famous print series. Which?",
+          "choices": [
+            {
+              "label": "Los Caprichos, made with aquatint",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The Rake's Progress",
+              "next": "b4b"
+            },
+            {
+              "label": "The Ukiyo-e prints",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Los Caprichos, eighty prints in aquatint and etching, use soft tones of light and dark.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Another artist's series.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous print series too.",
+            "truth": "Los Caprichos, made with aquatint.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Those are Japanese.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are famous prints.",
+            "truth": "Los Caprichos, made with aquatint.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Goya also painted Sureda's wife, and her portrait is in the National Gallery's collection too.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "A husband here, a wife there."
+          }
+        }
+      }
+    }
+  ]
+}
