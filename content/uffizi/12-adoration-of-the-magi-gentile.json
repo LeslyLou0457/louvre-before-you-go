@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-adoration-of-the-magi-gentile",
+    "title": "Adoration of the Magi",
+    "artist": "Gentile da Fabriano",
+    "year": "1423",
+    "image": "/images/uffizi-adoration-of-the-magi-gentile.jpg",
+    "imageCredit": "Google Art Project via Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "300 × 282 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/adoration-of-the-magi"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-adoration-of-the-magi-gentile-1",
+      "order": 1,
+      "title": "A banker's parade",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The banker Palla Strozzi paid for this Adoration for his family chapel in the sacristy of Santa Trinita; Gentile filled it with a glittering crowd and exotic animals, raised the gold of spurs and sword hilts off the surface, and told the kings' whole journey in the arches above; one predella scene is a copy, because the original is in the Louvre.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/adoration-of-the-magi",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Gentile_da_Fabriano)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The three kings have reached the stable. The oldest kneels at the Child's feet, and behind them a crowded procession of riders, horses and servants fills the panel.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is the most crowded Christmas picture in the room. Try to find the animals that came from far away."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who paid for this glittering altarpiece?",
+          "choices": [
+            {
+              "label": "The Pope",
+              "next": "b1a"
+            },
+            {
+              "label": "The city of Florence",
+              "next": "b1b"
+            },
+            {
+              "label": "A rich banker, Palla Strozzi",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So much gold looks papal.",
+            "truth": "A rich Florentine banker, Palla Strozzi, paid for it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A private man, not the city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cities did pay for some big public works.",
+            "truth": "The banker Palla Strozzi commissioned it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Palla Strozzi, one of the richest men in Florence, commissioned it, and all that gold shows off his wealth.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it made to hang?",
+          "choices": [
+            {
+              "label": "In the Strozzi family chapel at Santa Trinita",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the banker's bedroom",
+              "next": "b2b"
+            },
+            {
+              "label": "In Florence Cathedral",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was made for the Strozzi chapel in the sacristy of the church of Santa Trinita, the same church that once had Cimabue's Maestà on its high altar.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too big and too holy for that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Florentine paintings did hang in private homes.",
+            "truth": "It went to the family chapel in the church of Santa Trinita.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cathedral is the grandest church in Florence.",
+            "truth": "It was for the Strozzi chapel at Santa Trinita.",
+            "evidence": "Uffizi object page; Vasari; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the spurs and sword hilts. Why do they seem to stick out?",
+          "choices": [
+            {
+              "label": "They are real metal objects glued on",
+              "next": "b3a"
+            },
+            {
+              "label": "Gentile raised the gold off the surface",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The varnish has bubbled with age",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close, but they are part of the painted surface.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They catch the light like real metal.",
+            "truth": "Gentile used metal leaf, partly raised in relief on the panel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Gentile used lots of metal leaf, partly embossed into a low relief, so spurs and hilts really stand out.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was done on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings do crack and bubble.",
+            "truth": "The relief is Gentile's own technique.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which animals march with the kings?",
+          "choices": [
+            {
+              "label": "Only horses and dogs",
+              "next": "b4a"
+            },
+            {
+              "label": "Elephants carrying the gifts",
+              "next": "b4b"
+            },
+            {
+              "label": "Exotic animals, like leopards and monkeys",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "There are horses and dogs, and much more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are the first animals you notice.",
+            "truth": "Exotic animals join in: leopards, a dromedary, monkeys and a lion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No elephants.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Elephants mean faraway lands.",
+            "truth": "Leopards, a dromedary, monkeys and a lion appear.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Leopards, a dromedary, monkeys and a lion tell you the kings came from far away in the East.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "One small scene below the main panel is a copy. Where is the original?",
+          "choices": [
+            {
+              "label": "In the Louvre in Paris",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Lost in a flood",
+              "next": "b5b"
+            },
+            {
+              "label": "In the Vatican",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The original was taken out of the altarpiece and is now in the Louvre, so a modern copy fills the gap in Florence."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not lost.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florence's floods did damage many works.",
+            "truth": "The original survives in the Louvre.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Another great museum, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome holds many Italian altarpiece pieces.",
+            "truth": "The original is in the Louvre, Paris.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

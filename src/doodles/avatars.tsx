@@ -166,6 +166,8 @@
 //   jerome       Self Portrait at 35, 1859, New Haven Museum: dark hair
 //                parted and drawn back, drop earrings, black dress, lace
 //                collar.
+//   parmigianino Self-portrait in a Convex Mirror, c. 1524, Vienna: young,
+//                clean-shaven, soft light-brown hair to the jaw, fur-trimmed coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

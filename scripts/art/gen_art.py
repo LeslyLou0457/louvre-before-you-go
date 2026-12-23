@@ -840,6 +840,26 @@ def split_v1(name):
     m = mouth_[0]
     return inner, em, E(m[0],m[1],m[2],m[3],m[4])
 
+# ---- Uffizi heads, batch 3 (December 2026; sheet in museums/uffizi/design/heads-b3/) ----
+# --- Parmigianino: Self-portrait in a Convex Mirror, c. 1524, Kunsthistorisches Museum, Vienna
+# (Commons "Parmigianino Selfportrait.jpg", public domain), the likeness Vasari describes him
+# painting in a barber's mirror. Young, pale, clean-shaven oval face, soft light-brown hair parted
+# and curling round the ears to the jaw, large dark eyes, dark fur-trimmed coat over a white shirt.
+g = P(SH, "#3A3230") + P("M58,166 C62,150 74,144 86,142 L92,166Z", "#7A6450") + P("M142,166 C138,150 126,144 114,142 L108,166Z", "#7A6450")
+g += P("M86,140 L100,150 L114,140 C110,146 90,146 86,140Z", "#F2EEE6")
+g += P(NECK, "#EFD2BC")
+g += P(blob(66, 106, 16, 28, 1501, .5, 12), "#8A6440") + P(blob(134, 106, 16, 28, 1502, .5, 12), "#8A6440")
+g += P(blob(70, 128, 10, 9, 1503, .6, 9), "#8A6440") + P(blob(130, 128, 10, 9, 1504, .6, 9), "#8A6440")
+g += P(FACE, "#F6DCC8")
+g += P("M64,94 C58,66 78,48 102,48 C126,48 142,64 136,94 C130,80 120,72 108,70 L96,66 C84,70 70,80 64,94Z", "#8A6440")
+g += P(blob(80, 60, 12, 8, 1505, .5, 9), "#8A6440") + P(blob(118, 58, 12, 8, 1506, .5, 9), "#8A6440")
+g += S("M96,52 C94,58 92,64 92,70", "#6A4A2E", 2, .6)
+g += S("M80,95 C86,92 92,92 96,95", "#7A5A3A", 2.5, .85) + S("M104,95 C108,92 114,92 120,95", "#7A5A3A", 2.5, .85)
+g += S("M82,104 C86,101 92,101 96,104", "#D0A48C", 2, .8) + S("M104,104 C108,101 114,101 118,104", "#D0A48C", 2, .8)
+g += P("M99,98 C98,106 96,112 94,117 C97,120 103,121 106,118 C105,112 103,106 101,98Z", "#E2B49A") + S("M95,117 C98,119 102,120 105,118", "#B88468", 1.8, .7)
+g += E(84, 116, 5, 3, "#F0A898") + E(116, 116, 5, 3, "#F0A898")
+NEW["parmigianino"] = (g, eyes(108, s=3.0, c="#3A2A20"), mouth(131, "#B86A5A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
