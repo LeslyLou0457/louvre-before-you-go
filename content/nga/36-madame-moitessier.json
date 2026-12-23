@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-madame-moitessier",
+    "title": "Madame Moitessier",
+    "artist": "Jean-Auguste-Dominique Ingres",
+    "year": "1851",
+    "image": "/images/nga-madame-moitessier.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "147 × 100 cm",
+    "museumUrl": "https://www.nga.gov/artworks/32696-madame-moitessier"
+  },
+  "speakers": {
+    "ingres": {
+      "name": "Jean-Auguste-Dominique Ingres",
+      "kind": "artist",
+      "avatar": "ingres"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-madame-moitessier-1",
+      "order": 1,
+      "title": "Seven years for a portrait",
+      "start": "n1",
+      "narrator": "ingres",
+      "takeaway": "Ingres first refused to paint Inès Moitessier, then changed his mind when he met her. He began in 1844 and only finished this standing portrait in December 1851, painting her jewels, gloves and handkerchief last. A second, seated portrait followed in 1856.",
+      "sources": [
+        "https://www.nga.gov/artworks/32696-madame-moitessier",
+        "https://archive.org/details/ingressaviesestr00dela",
+        "https://archive.org/details/ingressaviesonuv00lapa",
+        "https://en.wikipedia.org/wiki/Portrait_of_Madame_Moitessier"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in black velvet stands against a wine-red wall, bare shoulders pale, a garland of flowers in her smooth dark hair. Her name is written at the top right.",
+          "voice": {
+            "speaker": "ingres",
+            "kind": "imagined",
+            "text": "Velvet that drinks the light, and a face like a goddess."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Ingres first refused this portrait. What changed his mind?",
+          "choices": [
+            {
+              "label": "A huge fee",
+              "next": "b1a"
+            },
+            {
+              "label": "Meeting her",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "An order from the emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Money isn't what the sources say.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her husband was rich.",
+            "truth": "He met her and was struck by her beauty.",
+            "evidence": "National Gallery record; Delaborde (1870); Lapauze (1911)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. His friend Marcotte asked; Ingres said no. Then he saw her one evening at Marcotte's house, was struck by her beauty and wanted to paint her.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was a private portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ingres had grand patrons.",
+            "truth": "Meeting her changed his mind.",
+            "evidence": "National Gallery record; Delaborde (1870); Lapauze (1911)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How long did the portrait take?",
+          "choices": [
+            {
+              "label": "A few weeks",
+              "next": "b2a"
+            },
+            {
+              "label": "One summer",
+              "next": "b2b"
+            },
+            {
+              "label": "About seven years",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far longer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks crisp and sure.",
+            "truth": "It took about seven years.",
+            "evidence": "Delaborde (1870); Lapauze (1911); National Gallery record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much longer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits took a season.",
+            "truth": "He began in 1844 and finished in 1851.",
+            "evidence": "Delaborde (1870); Lapauze (1911); National Gallery record."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He started in 1844, kept stopping, and finished in December 1851. She reminded him that seven years had passed.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which details did Ingres add at the very end?",
+          "choices": [
+            {
+              "label": "Her jewels, gloves and handkerchief",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Her black dress",
+              "next": "b3b"
+            },
+            {
+              "label": "The red wall",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He painted the dress first, then arms and hands, then the head. In October 1851 came the jewels, then the gloves and handkerchief on the chair.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The dress came first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It fills most of the canvas.",
+            "truth": "The jewels, gloves and handkerchief came last.",
+            "evidence": "Delaborde (1870); Lapauze (1911)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the last touch.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Backgrounds often come last.",
+            "truth": "The jewels, gloves and handkerchief came last.",
+            "evidence": "Delaborde (1870); Lapauze (1911)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is this the only portrait Ingres made of her?",
+          "choices": [
+            {
+              "label": "Yes, only this one",
+              "next": "b4a"
+            },
+            {
+              "label": "No, she sits in a second one",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No, Ingres painted her ten times",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "There's a second.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It took so long.",
+            "truth": "A second, seated portrait followed in 1856.",
+            "evidence": "Delaborde (1870); Lapauze (1911); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Right. In the other portrait, signed 1856, she sits in a white silk dress with coloured flowers.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Just two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He reworked details again and again.",
+            "truth": "There are two portraits, standing and seated.",
+            "evidence": "Delaborde (1870); Lapauze (1911); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The writer Théophile Gautier called her Juno-like. In Gallery 56, look for the glove and handkerchief peeping out at the lower left.",
+          "voice": {
+            "speaker": "ingres",
+            "kind": "imagined",
+            "text": "The gloves came last. Seven years, then gloves."
+          }
+        }
+      }
+    }
+  ]
+}
