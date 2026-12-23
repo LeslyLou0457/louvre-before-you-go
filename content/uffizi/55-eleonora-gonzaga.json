@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-eleonora-gonzaga",
+    "title": "Portrait of Eleonora Gonzaga, Duchess of Urbino",
+    "artist": "Titian",
+    "year": "c. 1537",
+    "image": "/images/uffizi-eleonora-gonzaga.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "114 × 103 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/portrait-of-eleonora-gonzaga-duchess-of-urbino"
+  },
+  "speakers": {
+    "titian": {
+      "name": "Titian",
+      "kind": "artist",
+      "avatar": "titian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-eleonora-gonzaga-1",
+      "order": 1,
+      "title": "The faithful duchess",
+      "start": "n1",
+      "narrator": "titian",
+      "takeaway": "Titian painted Eleonora Gonzaga, Duchess of Urbino, as the pair to his portrait of her husband, with a little sleeping dog as the sign of a faithful wife; the poet Pietro Aretino praised Titian's portraits of the ducal couple in sonnets.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/portrait-of-eleonora-gonzaga-duchess-of-urbino",
+        "https://en.wikipedia.org/wiki/Portrait_of_Eleonora_Gonzaga_della_Rovere",
+        "https://www.gutenberg.org/ebooks/32362"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A duchess sits by a window in dark velvet and gold, with a jewelled headdress. On a small table beside her, a little dog lies curled up asleep.",
+          "voice": {
+            "speaker": "titian",
+            "kind": "imagined",
+            "text": "Every object in the room is a word about her."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the little sleeping dog stand for?",
+          "choices": [
+            {
+              "label": "A faithful wife",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The duke's love of hunting",
+              "next": "b1b"
+            },
+            {
+              "label": "That she was lazy",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The dog is a sign of loyalty in marriage, showing Eleonora as the faithful bride.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not hunting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nobles kept dogs for hunting.",
+            "truth": "It stands for marital fidelity.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Sleep here is not a criticism.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A sleeping dog can look idle.",
+            "truth": "It stands for fidelity.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This portrait was made as one of a pair. Who is in the other?",
+          "choices": [
+            {
+              "label": "Her father",
+              "next": "b2a"
+            },
+            {
+              "label": "The Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "Her husband, Francesco Maria della Rovere, Duke of Urbino",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not her father.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Daughters were often painted with their fathers.",
+            "truth": "The pair shows her husband.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Titian painted popes too.",
+            "truth": "Her husband, the Duke of Urbino.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The two portraits hang together: he the soldier, she the faithful wife.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which writer praised Titian's portraits of the duke and duchess in sonnets?",
+          "choices": [
+            {
+              "label": "Dante",
+              "next": "b3a"
+            },
+            {
+              "label": "Pietro Aretino",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Vasari himself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Dante.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dante is the most famous Italian poet.",
+            "truth": "Pietro Aretino praised them.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Aretino wrote sonnets praising the portraits; Vasari quotes the one on the Duke's."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Vasari wrote prose, not these sonnets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari wrote about Titian.",
+            "truth": "Aretino wrote the sonnets.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}

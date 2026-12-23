@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-galeazzo-maria-sforza",
+    "title": "Portrait of Galeazzo Maria Sforza",
+    "artist": "Piero del Pollaiolo",
+    "year": "1471",
+    "image": "/images/uffizi-galeazzo-maria-sforza.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "65 × 42 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/ritratto-di-galeazzo-maria-sforza"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-galeazzo-maria-sforza-1",
+      "order": 1,
+      "title": "A duke on a visit",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Piero del Pollaiolo painted the Duke of Milan in 1471, his robe sown with the lilies of the French royal house his wife was linked to; Lorenzo de' Medici kept the portrait in his own palace, where an inventory of 1492 names Piero as its painter.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/ritratto-di-galeazzo-maria-sforza",
+        "https://en.wikipedia.org/wiki/Piero_del_Pollaiuolo",
+        "https://en.wikipedia.org/wiki/Galeazzo_Maria_Sforza"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in profile, with a long nose and thick brown hair, wears a robe covered in golden lilies. One gloved hand holds the other glove against his chest.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He came to Florence as a guest, and left his face behind."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which city did Galeazzo Maria Sforza rule?",
+          "choices": [
+            {
+              "label": "Florence",
+              "next": "b1a"
+            },
+            {
+              "label": "Milan, as its Duke",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Venice",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He was a guest there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The portrait was painted in Florence.",
+            "truth": "He was Duke of Milan.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He was the fifth Duke of Milan, and sat for this portrait while visiting Florence in 1471.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Venice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venice was another great Italian power.",
+            "truth": "He ruled Milan.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the portrait hang after the visit?",
+          "choices": [
+            {
+              "label": "In Milan's castle",
+              "next": "b2a"
+            },
+            {
+              "label": "In a church",
+              "next": "b2b"
+            },
+            {
+              "label": "In the Medici palace, in Lorenzo's own bedroom",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It stayed in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A duke might take his portrait home.",
+            "truth": "It stayed with the Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a church picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many panels of the time hung in churches.",
+            "truth": "It hung in the Medici palace.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Lorenzo de' Medici kept it in his bedroom to honour his ally; a Medici palace inventory of 1492 records it as Piero's.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is his robe covered in golden lilies?",
+          "choices": [
+            {
+              "label": "The lily is the emblem of the French royal house, linked to his wife",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "They are the lilies of Florence, to please his hosts",
+              "next": "b3b"
+            },
+            {
+              "label": "They show he was a saint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. His wife, Bona of Savoy, was married to him through a match arranged with the king of France, and the lilies honour the French royal house."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Florence's lily.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Florence also uses a lily.",
+            "truth": "These are the French royal lilies.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a saint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lilies often stand for purity in paintings of saints.",
+            "truth": "They are a royal emblem.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

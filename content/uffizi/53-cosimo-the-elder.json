@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-cosimo-the-elder",
+    "title": "Portrait of Cosimo the Elder",
+    "artist": "Pontormo",
+    "year": "1519–1520",
+    "image": "/images/uffizi-cosimo-the-elder.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "87 × 67 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/portrait-of-cosimo-the-elder"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-cosimo-the-elder-1",
+      "order": 1,
+      "title": "A portrait after death",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Pontormo painted Cosimo the Elder, founder of the Medici's power in Florence, long after his death, for Goro da Pistoia, the Medici's secretary, with a broken laurel branch that has sprouted again.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/portrait-of-cosimo-the-elder",
+        "https://www.gutenberg.org/ebooks/31845"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man in a red cape sits in profile, hands crossed. Beside him a cut laurel branch puts out a fresh green shoot, wrapped in a ribbon with words.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He had been dead for decades. The branch says the family was not."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When did Pontormo paint Cosimo?",
+          "choices": [
+            {
+              "label": "While Cosimo sat for him",
+              "next": "b1a"
+            },
+            {
+              "label": "Long after Cosimo's death",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "When Cosimo was a boy",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Cosimo was long dead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most portraits are painted from life.",
+            "truth": "It is a portrait made after his death.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Cosimo was born in 1389; Pontormo painted this posthumous portrait in 1519–1520.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He is shown old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pontormo was young when he painted it.",
+            "truth": "It was made after Cosimo's death.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered the portrait?",
+          "choices": [
+            {
+              "label": "Cosimo himself",
+              "next": "b2a"
+            },
+            {
+              "label": "A rival family, the Albizzi",
+              "next": "b2b"
+            },
+            {
+              "label": "Goro da Pistoia, the Medici's secretary",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He was long dead.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rich men often ordered their own portraits.",
+            "truth": "Goro da Pistoia, the Medici's secretary.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his enemies.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Albizzi were Cosimo's great rivals.",
+            "truth": "The Medici's own secretary ordered it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Goro Gori da Pistoia, secretary and adviser to the Medici, commissioned it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which Medici relative is tied to this portrait, in both old and new accounts?",
+          "choices": [
+            {
+              "label": "Ottaviano de' Medici",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Catherine de' Medici",
+              "next": "b3b"
+            },
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The Uffizi thinks this learned adviser to Pope Leo X worked out its symbols; Vasari saw the portrait in Ottaviano's house."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Catherine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is one of the most famous Medici.",
+            "truth": "Ottaviano de' Medici is linked to it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Lorenzo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the best-known Medici.",
+            "truth": "Ottaviano de' Medici is linked to it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}

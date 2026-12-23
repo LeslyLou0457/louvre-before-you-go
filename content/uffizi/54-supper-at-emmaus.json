@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-supper-at-emmaus",
+    "title": "Supper at Emmaus",
+    "artist": "Pontormo",
+    "year": "1525",
+    "image": "/images/uffizi-supper-at-emmaus.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "230 × 173 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/pontormo-supper-emmaus"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-supper-at-emmaus-1",
+      "order": 1,
+      "title": "Known by the bread",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "For the guest rooms of the Florentine Certosa, Pontormo painted the risen Christ breaking bread with two disciples at Emmaus, the moment they finally recognise him, and put real monks of the monastery around the table.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/pontormo-supper-emmaus",
+        "https://www.gutenberg.org/ebooks/31845",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall table, a white cloth, a jug and some bread. Christ sits in the middle, two travellers beside him, and monks stand in the shadows behind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look under the table too. Pontormo did not leave the floor empty."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which moment does the picture show?",
+          "choices": [
+            {
+              "label": "Christ walking with them on the road",
+              "next": "b1a"
+            },
+            {
+              "label": "Christ saying goodbye to them",
+              "next": "b1b"
+            },
+            {
+              "label": "Christ breaks the bread and they recognise him",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That comes before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They met him on the road to Emmaus.",
+            "truth": "Here they sit at supper.",
+            "evidence": "Uffizi object page; Bible, Luke 24."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He vanishes, but not in this moment.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He disappears right after.",
+            "truth": "He breaks the bread and they recognise him.",
+            "evidence": "Uffizi object page; Bible, Luke 24."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The two disciples had not known him on the road; at supper he broke the bread, and then their eyes were opened.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was the painting made to hang?",
+          "choices": [
+            {
+              "label": "In the monastery's guest rooms",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In a Medici palace",
+              "next": "b2b"
+            },
+            {
+              "label": "Over a church's high altar",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The monks of the Certosa, the charterhouse outside Florence, ordered it for the rooms where they lodged visitors.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pontormo often worked for the Medici.",
+            "truth": "It was for the monks' guest quarters.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not an altar.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Big religious paintings often hung over altars.",
+            "truth": "It hung in the guest quarters.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the people in the shadows behind?",
+          "choices": [
+            {
+              "label": "Angels",
+              "next": "b3a"
+            },
+            {
+              "label": "Real monks of the monastery, painted from life",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The other apostles",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No wings here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Angels often watch sacred scenes.",
+            "truth": "They are monks of the monastery.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Pontormo painted portraits of monks of the Certosa; Vasari knew some of them himself."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the apostles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The apostles were waiting in Jerusalem.",
+            "truth": "They are the monks who ordered it.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          }
+        }
+      }
+    }
+  ]
+}
