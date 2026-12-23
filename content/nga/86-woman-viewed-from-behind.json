@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-woman-viewed-from-behind",
+    "title": "Woman Viewed from Behind (Visit to a Museum)",
+    "artist": "Edgar Degas",
+    "year": "c. 1879–1885",
+    "image": "/images/nga-woman-viewed-from-behind.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1985.64.11",
+    "museumUrl": "https://www.nga.gov/artworks/66409-woman-viewed-behind-visit-museum"
+  },
+  "speakers": {
+    "degas": {
+      "name": "Edgar Degas",
+      "kind": "artist",
+      "avatar": "degas"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-woman-viewed-from-behind-1",
+      "order": 1,
+      "title": "Looking at someone looking",
+      "start": "n1",
+      "narrator": "degas",
+      "takeaway": "Degas painted a woman, probably his friend the American painter Mary Cassatt, looking at pictures in the Louvre. The paintings are just strips of colour; his subject is the act of looking. For a woman barred from cafés, the museum was a place the two could share.",
+      "sources": [
+        "https://www.nga.gov/artworks/66409-woman-viewed-behind-visit-museum",
+        "https://en.wikipedia.org/wiki/Mary_Cassatt",
+        "https://en.wikipedia.org/wiki/Edgar_Degas"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a black hat turns her back to us. In front of her, a wall of blurry colour. She is looking hard at something we cannot see.",
+          "voice": {
+            "speaker": "degas",
+            "kind": "imagined",
+            "text": "Do not look at the wall. Look at her looking."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which museum is she visiting?",
+          "choices": [
+            {
+              "label": "The British Museum in London",
+              "next": "b1a"
+            },
+            {
+              "label": "The Prado in Madrid",
+              "next": "b1b"
+            },
+            {
+              "label": "The Louvre in Paris",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Degas painted in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous museum too.",
+            "truth": "The Louvre in Paris.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Madrid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is full of old masters.",
+            "truth": "The Louvre in Paris.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She stands in the Louvre, where Degas and his friends often went to study the old masters.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is she probably?",
+          "choices": [
+            {
+              "label": "The painter Mary Cassatt",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Degas's sister",
+              "next": "b2b"
+            },
+            {
+              "label": "A museum guard",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, probably. The American painter Mary Cassatt was Degas's friend, and the two often studied the old masters at the Louvre together.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Probably a fellow painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used family as models.",
+            "truth": "The painter Mary Cassatt.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She is a visitor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Guards stand in galleries.",
+            "truth": "The painter Mary Cassatt.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the yellow and orange strips in front of her?",
+          "choices": [
+            {
+              "label": "Sunlight through windows",
+              "next": "b3a"
+            },
+            {
+              "label": "Gold picture frames",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Curtains",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They are part of the wall of art.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Galleries do have windows.",
+            "truth": "Gold picture frames.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. They are frames. The paintings inside are just a blur: Degas cared about her, not them.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not cloth: frames.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Museums sometimes hang curtains.",
+            "truth": "Gold picture frames.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why was a museum a good meeting place for Cassatt and Degas?",
+          "choices": [
+            {
+              "label": "It was the only place with good light",
+              "next": "b4a"
+            },
+            {
+              "label": "Degas worked there as a guide",
+              "next": "b4b"
+            },
+            {
+              "label": "As a woman, she could not join painters in cafés",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The reason was social.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters care about light.",
+            "truth": "As a woman, she could not join painters in cafés.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He came as a visitor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He knew the museum well.",
+            "truth": "As a woman, she could not join painters in cafés.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Cafés and cabarets were closed to her, or caused gossip. The museum was a place they could both go to study the old masters.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 89, find the dark red signature in the lower right corner, then step back and watch the visitors around you.",
+          "voice": {
+            "speaker": "degas",
+            "kind": "imagined",
+            "text": "Now you are in the picture too."
+          }
+        }
+      }
+    }
+  ]
+}
