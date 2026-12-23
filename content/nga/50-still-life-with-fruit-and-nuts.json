@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-still-life-with-fruit-and-nuts",
+    "title": "Still Life with Fruit and Nuts",
+    "artist": "Robert Seldon Duncanson",
+    "year": "1848",
+    "image": "/images/nga-still-life-with-fruit-and-nuts.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on board",
+    "dimensions": "30.48 × 40.64 cm",
+    "museumUrl": "https://www.nga.gov/artworks/157462-still-life-fruit-and-nuts"
+  },
+  "speakers": {
+    "duncanson": {
+      "name": "Robert S. Duncanson",
+      "kind": "artist",
+      "avatar": "duncanson"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-still-life-with-fruit-and-nuts-1",
+      "order": 1,
+      "title": "A self-taught master",
+      "start": "n1",
+      "narrator": "duncanson",
+      "takeaway": "Robert Seldon Duncanson, an African American painter who taught himself, made a few fine still lifes in Cincinnati in the 1840s before turning to landscape after seeing Thomas Cole. During the Civil War he worked in Canada and then Britain, and became the first African American artist known internationally.",
+      "sources": [
+        "https://www.nga.gov/artworks/157462-still-life-fruit-and-nuts",
+        "https://en.wikipedia.org/wiki/Robert_S._Duncanson"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Apples, a pear, grapes and a scatter of nuts glow on a ledge against the dark. The painting is barely bigger than a sheet of paper.",
+          "voice": {
+            "speaker": "duncanson",
+            "kind": "imagined",
+            "text": "Nobody taught me this. I taught myself."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Duncanson learn to paint?",
+          "choices": [
+            {
+              "label": "He taught himself",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "At an art school in Paris",
+              "next": "b1b"
+            },
+            {
+              "label": "In Thomas Cole's studio",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He had no formal art training at all. He taught himself, and by 1848 could paint a still life as fine as this.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He had no art school at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many American painters studied in Paris.",
+            "truth": "He was self-taught.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Cole inspired him later, from afar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cole was his great model.",
+            "truth": "He was self-taught.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did he hide his name and date?",
+          "choices": [
+            {
+              "label": "On the back of a walnut",
+              "next": "b2a"
+            },
+            {
+              "label": "Lower right, in the shadow",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Across the pear",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look below the ledge.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The nuts are very detailed.",
+            "truth": "Lower right, almost lost in shadow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. \"R.S. Duncanson 1848\" is painted in dark paint under the ledge, almost invisible in the shadow.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The fruit is left clean.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pear sits at the centre.",
+            "truth": "Lower right, almost lost in shadow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whose paintings turned Duncanson toward landscape?",
+          "choices": [
+            {
+              "label": "John Constable's",
+              "next": "b3a"
+            },
+            {
+              "label": "Claude Monet's",
+              "next": "b3b"
+            },
+            {
+              "label": "Thomas Cole's",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "An American, not an Englishman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Constable was a great landscape painter.",
+            "truth": "Thomas Cole's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Monet came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet is famous for landscapes.",
+            "truth": "Thomas Cole's.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Duncanson modelled his landscapes on Cole. Cole's Voyage of Life, shown in Cincinnati, may have been the spark, and that series now hangs nearby.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Duncanson go when the Civil War began?",
+          "choices": [
+            {
+              "label": "To California",
+              "next": "b4a"
+            },
+            {
+              "label": "To Canada, then Britain",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He joined the army",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He went north, then abroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Americans went west.",
+            "truth": "Canada, then Britain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He worked in Canada, then left for Britain in 1865. He is often called the first African American artist to win an international name.",
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He kept painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many men fought.",
+            "truth": "Canada, then Britain.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 69 A, compare textures: the smooth, shiny apples against the rough shells of walnuts, almonds and hazelnuts. Then find the signature.",
+          "voice": {
+            "speaker": "duncanson",
+            "kind": "imagined",
+            "text": "Smooth skin, rough shell. Paint both."
+          }
+        }
+      }
+    }
+  ]
+}
