@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-profile-portrait-of-a-lady",
+    "title": "Profile Portrait of a Lady",
+    "artist": "Franco-Flemish 15th Century",
+    "year": "c. 1410",
+    "image": "/images/nga-profile-portrait-of-a-lady.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1937.1.23",
+    "museumUrl": "https://www.nga.gov/artworks/25-profile-portrait-lady"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-profile-portrait-of-a-lady-1",
+      "order": 1,
+      "title": "Fashion, about 1410",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "An unknown painter caught a lady of about 1410 at the height of fashion: forehead plucked high, a ring-shaped headdress over a gold net, and a peacock-blue gown sewn with golden flowers.",
+      "sources": [
+        "https://www.nga.gov/artworks/25-profile-portrait-lady",
+        "https://en.wikipedia.org/wiki/Profile_Portrait_of_a_Lady"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in strict profile against pitch black. Gold glints everywhere: in her hair, her collar, her chain.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Six hundred years old, and dressed to impress."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is her forehead so high?",
+          "choices": [
+            {
+              "label": "She was born bald",
+              "next": "b1a"
+            },
+            {
+              "label": "Her hair was plucked back, as fashion asked",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The painter made a mistake",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was fashion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It does look unusual.",
+            "truth": "Her hair was plucked back, as fashion asked.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Her hair was plucked above the forehead up to where the headdress sits: a high brow was fashionable.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was on purpose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Early painters can look awkward.",
+            "truth": "Her hair was plucked back, as fashion asked.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What holds her hair?",
+          "choices": [
+            {
+              "label": "A plain linen cap",
+              "next": "b2a"
+            },
+            {
+              "label": "A tall pointed hat",
+              "next": "b2b"
+            },
+            {
+              "label": "A gold net under a ring-shaped headdress",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Much richer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Women often wore caps.",
+            "truth": "A gold net under a ring-shaped headdress.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A ring, not a cone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pointed hats are famous from the Middle Ages.",
+            "truth": "A gold net under a ring-shaped headdress.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A twisted, ring-like headdress, an early balzo, sits over a fine gold net, pinned with long gold pins.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What covers her blue gown?",
+          "choices": [
+            {
+              "label": "Flowers outlined in gold",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Stars and moons",
+              "next": "b3b"
+            },
+            {
+              "label": "A coat of arms",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Flowers and stems outlined in gold cover the peacock-blue gown, and a double chain of gold beads crosses it.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Flowers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gold stars decorate many old pictures.",
+            "truth": "Flowers outlined in gold.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Flowers, not heraldry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nobles wore their arms.",
+            "truth": "Flowers outlined in gold.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 39, look at the little gold pendant at her neck: two links, or maybe a letter B.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A clue, or just jewellery? We may never know."
+          }
+        }
+      }
+    }
+  ]
+}
