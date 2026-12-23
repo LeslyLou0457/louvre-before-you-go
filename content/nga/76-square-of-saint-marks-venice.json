@@ -1,0 +1,292 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-square-of-saint-marks-venice",
+    "title": "The Square of Saint Mark's, Venice",
+    "artist": "Canaletto",
+    "year": "1742/1744",
+    "image": "/images/nga-square-of-saint-marks-venice.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1945.15.3",
+    "museumUrl": "https://www.nga.gov/artworks/32588-square-saint-marks-venice"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-square-of-saint-marks-venice-1",
+      "order": 1,
+      "title": "A postcard before postcards",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Canaletto painted Venice's main square for buyers who wanted to take the city home: St Mark's Basilica with horses looted from Constantinople, the pink Doge's Palace, and cloth stalls in the sun. This view hung for two centuries at Castle Howard in England.",
+      "sources": [
+        "https://www.nga.gov/artworks/32588-square-saint-marks-venice",
+        "https://en.wikipedia.org/wiki/Horses_of_Saint_Mark",
+        "https://en.wikipedia.org/wiki/Canaletto",
+        "https://archive.org/details/gpl_1757045"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Sunlight floods a vast square. A domed church glitters with gold on the left. A long pink palace runs beside it. People in cloaks stroll, chat and shop.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Venice, the year Canaletto painted it. Everybody is out today."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the long pink building beside the church?",
+          "choices": [
+            {
+              "label": "A merchant's warehouse",
+              "next": "b1a"
+            },
+            {
+              "label": "The Doge's Palace",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The city prison",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was the seat of government.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice was a city of trade.",
+            "truth": "The Doge's Palace.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was the home of the doge, Venice's elected ruler, and the seat of its government, right next to St Mark's Basilica.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The palace held more than cells.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace did include a jail.",
+            "truth": "The Doge's Palace.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the four gold horses above the church door come from?",
+          "choices": [
+            {
+              "label": "Constantinople, taken as loot in 1204",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Rome, a gift from the Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "A Venetian foundry nearby",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Venetians carried them off when crusaders sacked Constantinople in 1204 and set them over the church door.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They came from the East.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome had many ancient bronzes.",
+            "truth": "Constantinople, taken as loot in 1204.",
+            "evidence": "Okey, Venice and Its Story (1903); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They are far older than Venice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice did cast bronze.",
+            "truth": "Constantinople, taken as loot in 1204.",
+            "evidence": "Okey, Venice and Its Story (1903); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought views of Venice like this one?",
+          "choices": [
+            {
+              "label": "The doge, for his palace",
+              "next": "b3a"
+            },
+            {
+              "label": "Venetian churches",
+              "next": "b3b"
+            },
+            {
+              "label": "British collectors and travellers",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They mostly left Venice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace is in the picture.",
+            "truth": "British collectors and travellers.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "These were secular souvenirs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Churches bought many paintings.",
+            "truth": "British collectors and travellers.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Canaletto was a hit in England. Wealthy British visitors bought his views to remember Venice once they were home.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is for sale under the umbrellas?",
+          "choices": [
+            {
+              "label": "Fish from the lagoon",
+              "next": "b4a"
+            },
+            {
+              "label": "Cloth",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Glass from Murano",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Look again at the piles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice lives by the sea.",
+            "truth": "Cloth.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Stalls around the flagpoles show piles of cloth, and a few people stop to look at Venice's famous textiles.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not glass: soft folded goods.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venetian glass is famous.",
+            "truth": "Cloth.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "By 1745 Canaletto's views of Venice hung in which English house?",
+          "choices": [
+            {
+              "label": "Castle Howard, home of the Earls of Carlisle",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Buckingham Palace",
+              "next": "b5b"
+            },
+            {
+              "label": "Hampton Court",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A visitor saw them there in 1745. This view stayed with the Carlisle family, Lady Caroline Howard's family, until 1938.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "A royal set went elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal collections hold many views of Venice.",
+            "truth": "Castle Howard, home of the Earls of Carlisle.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not a royal palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal palaces hold many paintings.",
+            "truth": "Castle Howard, home of the Earls of Carlisle.",
+            "evidence": "National Gallery record."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 31, find the winged lion on its column, between the buildings, against the water. It is the emblem of Saint Mark and of Venice.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The city signs its own picture."
+          }
+        }
+      }
+    }
+  ]
+}
