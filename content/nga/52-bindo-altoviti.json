@@ -1,0 +1,247 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-bindo-altoviti",
+    "title": "Bindo Altoviti",
+    "artist": "Raphael",
+    "year": "c. 1515",
+    "image": "/images/nga-bindo-altoviti.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "1943.4.33",
+    "museumUrl": "https://www.nga.gov/artworks/12131-bindo-altoviti"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-bindo-altoviti-1",
+      "order": 1,
+      "title": "Banker or painter?",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael painted the young banker Bindo Altoviti, born in Rome in 1491 to a Florentine family. Because Vasari's wording can be read two ways, many long thought it was Raphael's self-portrait. The Altoviti kept it until 1808, then it hung in Munich until the 1930s.",
+      "sources": [
+        "https://www.nga.gov/artworks/12131-bindo-altoviti",
+        "https://en.wikipedia.org/wiki/Portrait_of_Bindo_Altoviti",
+        "https://en.wikipedia.org/wiki/Sibylle_(painting)",
+        "https://archive.org/details/raphaelhislifewo02crowuoft",
+        "https://www.gutenberg.org/ebooks/28420"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with long fair hair turns over his shoulder and looks straight at you, one hand on his chest.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "You know my name. Do you know his?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "For centuries, many people believed this face was whose?",
+          "choices": [
+            {
+              "label": "Michelangelo's",
+              "next": "b1a"
+            },
+            {
+              "label": "A young Medici prince's",
+              "next": "b1b"
+            },
+            {
+              "label": "Raphael's own",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Another painter, but not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was in Rome then too.",
+            "truth": "Raphael's own.",
+            "evidence": "Crowe and Cavalcaselle, 1885; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a prince.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sitter looks noble.",
+            "truth": "Raphael's own.",
+            "evidence": "Crowe and Cavalcaselle, 1885; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Vasari wrote that Raphael painted his portrait for Bindo, and \"his\" can mean either man. Many read it as a self-portrait. Most now agree it shows the banker.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Bindo Altoviti?",
+          "choices": [
+            {
+              "label": "A rich young banker in Rome",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A painter in Raphael's workshop",
+              "next": "b2b"
+            },
+            {
+              "label": "A cardinal of the Church",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Born in Rome in 1491 to a Florentine family, he became a banker to the popes and a great patron of art.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He paid painters; he was not one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks like an artist.",
+            "truth": "A rich young banker in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No red robes here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked for popes.",
+            "truth": "A rich young banker in Rome.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the hand on his chest wear?",
+          "choices": [
+            {
+              "label": "A leather glove",
+              "next": "b3a"
+            },
+            {
+              "label": "A gold ring with a green stone",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nothing at all",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The hand is bare.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gentlemen often held gloves.",
+            "truth": "A gold ring with a green stone.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. On his pointing finger: a gold ring set with a green stone.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look at his pointing finger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The hand is half in shadow.",
+            "truth": "A gold ring with a green stone.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1808, Bindo's family sold the portrait to whom?",
+          "choices": [
+            {
+              "label": "Napoleon, for the Louvre",
+              "next": "b4a"
+            },
+            {
+              "label": "A dealer in London",
+              "next": "b4b"
+            },
+            {
+              "label": "King Ludwig I of Bavaria",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A German king bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "1808 was Napoleon's era.",
+            "truth": "King Ludwig I of Bavaria.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "London came in the 1930s.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It did pass through London later.",
+            "truth": "King Ludwig I of Bavaria.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The Altoviti family kept it for almost 300 years. In 1808 they sold it to Ludwig I, and it hung in Munich until the 1930s.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 20, stand close. Find the long sideburn by his ear and the green stone in his ring.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "Turn your head, the way he does."
+          }
+        }
+      }
+    }
+  ]
+}
