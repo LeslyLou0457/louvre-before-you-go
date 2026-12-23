@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "nga",
+    "name": "National Gallery of Art",
+    "city": "Washington, DC"
+  },
+  "artwork": {
+    "id": "nga-girl-with-a-watering-can",
+    "title": "A Girl with a Watering Can",
+    "artist": "Auguste Renoir",
+    "year": "1876",
+    "image": "/images/nga-girl-with-a-watering-can.jpg",
+    "imageCredit": "Photo: National Gallery of Art, Washington, open access (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "1963.10.206",
+    "museumUrl": "https://www.nga.gov/artworks/46681-girl-watering-can"
+  },
+  "speakers": {
+    "renoir": {
+      "name": "Auguste Renoir",
+      "kind": "artist",
+      "avatar": "renoir"
+    }
+  },
+  "lessons": [
+    {
+      "id": "nga-girl-with-a-watering-can-1",
+      "order": 1,
+      "title": "A girl in a garden of colour",
+      "start": "n1",
+      "narrator": "renoir",
+      "takeaway": "Renoir, a leading Impressionist, painted this girl in 1876, a year of portraits for him. Bright, soft touches of colour wrap her, her daisies and her red bow in warm light.",
+      "sources": [
+        "https://www.nga.gov/artworks/46681-girl-watering-can",
+        "https://en.wikipedia.org/wiki/Pierre-Auguste_Renoir"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A little girl in blue stands on a garden path. Flowers crowd around her: pink, red, purple. She looks off to one side, as if someone just called her.",
+          "voice": {
+            "speaker": "renoir",
+            "kind": "imagined",
+            "text": "Blue dress, green can, red flowers. A feast of colour."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does she hold in her other hand?",
+          "choices": [
+            {
+              "label": "Two daisies",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A doll",
+              "next": "b1b"
+            },
+            {
+              "label": "A hoop",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Two white daisies hang from her hand by her side.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Flowers, not a toy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often hold dolls.",
+            "truth": "Two daisies.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Flowers, not a toy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hoops were popular toys.",
+            "truth": "Two daisies.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is in her hair?",
+          "choices": [
+            {
+              "label": "A straw hat",
+              "next": "b2a"
+            },
+            {
+              "label": "A crown of flowers",
+              "next": "b2b"
+            },
+            {
+              "label": "A red bow",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Something red.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Girls wore hats in gardens.",
+            "truth": "A red bow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Something red.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is surrounded by flowers.",
+            "truth": "A red bow.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A red bow sits on her cloud of blond hair, echoing the red flowers behind her.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which art movement was Renoir a leader of?",
+          "choices": [
+            {
+              "label": "Cubism",
+              "next": "b3a"
+            },
+            {
+              "label": "Impressionism",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Realism",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Earlier, and softer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous modern movement.",
+            "truth": "Impressionism.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Renoir was a leading Impressionist; in 1876 he showed mostly portraits at the second Impressionist exhibition.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Lighter and brighter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His people look real.",
+            "truth": "Impressionism.",
+            "evidence": "National Gallery record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Renoir sign the painting?",
+          "choices": [
+            {
+              "label": "Renoir. 76",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A. R.",
+              "next": "b4b"
+            },
+            {
+              "label": "He did not sign it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Lower right: his name and the year, short for 1876.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He wrote more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Initials are common.",
+            "truth": "Renoir. 76.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Look lower right.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some works are unsigned.",
+            "truth": "Renoir. 76.",
+            "evidence": "National Gallery record; the photo."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Gallery 85, step close to her face: tiny, even touches of paint. Then step back and they melt into skin.",
+          "voice": {
+            "speaker": "renoir",
+            "kind": "imagined",
+            "text": "Close up, dabs. Far away, a girl."
+          }
+        }
+      }
+    }
+  ]
+}
