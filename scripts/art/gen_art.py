@@ -1582,6 +1582,16 @@ g += P("M84,130 C86,172 114,172 116,130 C110,140 90,140 84,130Z", "#2A2420", .92
 g += P(blob(100, 50, 15, 13, 3051, .08, 10), "#1A1818") + P("M74,86 C70,46 130,46 126,86 C114,78 86,78 74,86Z", "#202024") + S("M76,82 C90,75 110,75 124,82", "#4A4A54", 1.8, .8)
 NEW["wangxizhi"] = (g, eyes(108, c="#1E1A18"), mouth(129, "#B0605A"))
 
+# --- Gu Kaizhi (Eastern Jin, c. 344-406): a Jin gentleman painter; hair in a topknot held by a pin, no
+# cap, a pale-blue crossed-collar robe, a thin moustache and small beard.
+g = jiaoling("#B8CAD6", "#2E3A4A") + P(NECK, "#E8C4A2") + P(FACE, "#F0CCAA") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#DAA88A")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M96,137 C98,147 102,147 104,137 L102,152 L98,152Z", CN_HAIR)
+g += P("M72,90 C70,64 86,56 100,56 C114,56 130,64 128,90 C118,80 82,80 72,90Z", CN_HAIR)
+g += P(blob(100, 52, 13, 12, 3061, .08, 10), CN_HAIR) + S("M78,50 L122,54", "#C8A040", 3, 1)
+NEW["gukaizhi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

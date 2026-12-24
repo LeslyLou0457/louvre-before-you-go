@@ -1,0 +1,278 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-nymph-of-the-luo-river",
+    "title": "Nymph of the Luo River",
+    "artist": "After Gu Kaizhi (Song dynasty copy)",
+    "year": "Song dynasty copy of a Jin dynasty composition",
+    "image": "/images/palace-museum-nymph-of-the-luo-river.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "27.1 × 572.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234597.html"
+  },
+  "speakers": {
+    "gukaizhi": {
+      "name": "Gu Kaizhi",
+      "kind": "artist",
+      "avatar": "gukaizhi"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-nymph-of-the-luo-river-1",
+      "order": 1,
+      "title": "The goddess of the river",
+      "start": "n1",
+      "narrator": "gukaizhi",
+      "takeaway": "The Nymph of the Luo River tells Cao Zhi's poem in one long scroll, the prince and goddess appearing again and again; this is a Song copy of a lost design said to be Gu Kaizhi's.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234597.html",
+        "https://en.wikipedia.org/wiki/Luoshen_Fu_paintings"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A prince, resting by the Luo River, sees a goddess drifting over the water. Read the scroll from right to left.",
+          "voice": {
+            "speaker": "gukaizhi",
+            "kind": "imagined",
+            "text": "Nǐ hǎo! I'm Gu Kaizhi. Unroll slowly: the story moves with your hands."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The scroll tells the story of a poem. Who wrote the poem?",
+          "choices": [
+            {
+              "label": "Wang Xizhi, the great calligrapher",
+              "next": "b1a"
+            },
+            {
+              "label": "Cao Zhi, a prince and poet",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The goddess herself",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lived in the same Jin dynasty as Gu Kaizhi.",
+            "truth": "The poem is by Cao Zhi, a prince of the Wei kingdom.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Cao Zhi, a Wei prince, wrote the Ode to the Nymph of the Luo River.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She is the subject, not the writer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The poem tells her story.",
+            "truth": "The prince Cao Zhi wrote it.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How often do the prince and the goddess appear?",
+          "choices": [
+            {
+              "label": "Again and again along the scroll",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Once each, side by side",
+              "next": "b2b"
+            },
+            {
+              "label": "Only the goddess appears",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They appear again and again, so you can follow the story scene by scene.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "More than once.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most paintings show a person only once.",
+            "truth": "They reappear in scene after scene.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The prince is there too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title names only the nymph.",
+            "truth": "Both reappear along the scroll.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the end, how does the goddess leave?",
+          "choices": [
+            {
+              "label": "She sinks into the river",
+              "next": "b3a"
+            },
+            {
+              "label": "She flies off on a crane",
+              "next": "b3b"
+            },
+            {
+              "label": "In a cloud carriage drawn by six dragons",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She rides away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a river goddess.",
+            "truth": "She leaves in a cloud carriage drawn by six dragons.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a crane.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Immortals often ride cranes in Chinese art.",
+            "truth": "Six dragons draw her cloud carriage.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Six dragons pull her carriage through the clouds as she looks back.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Compare the people with the hills and trees. What do you notice?",
+          "choices": [
+            {
+              "label": "The hills tower over tiny people",
+              "next": "b4a"
+            },
+            {
+              "label": "The people are bigger than the mountains",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "There are no hills or trees at all",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is how later Chinese landscapes look.",
+            "truth": "Here the people are bigger than the mountains.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. People are bigger than the hills, and the trees look like outstretched hands.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "There are.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story is about people and gods.",
+            "truth": "Hills and trees are there, but smaller than the people.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "This is a later copy. Why is it still linked with Gu Kaizhi?",
+          "choices": [
+            {
+              "label": "The lost original design is said to be his",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "His signature is on it",
+              "next": "b5b"
+            },
+            {
+              "label": "He was the Song copyist",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. The original is lost; tradition gives its design to Gu Kaizhi."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It has no signature.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous name usually comes from a signature.",
+            "truth": "It is unsigned; the link is a tradition about the lost original.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He lived centuries earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copyists' names are sometimes recorded.",
+            "truth": "Gu Kaizhi lived in the Jin; the copyist is unknown.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
