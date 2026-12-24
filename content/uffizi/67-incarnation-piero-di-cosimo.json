@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-incarnation-piero-di-cosimo",
+    "title": "The Incarnation of Jesus, with Saints",
+    "artist": "Piero di Cosimo",
+    "year": "1500–1505",
+    "image": "/images/uffizi-incarnation-piero-di-cosimo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "206 × 172 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/the-incarnation-of-jesus-and-the-saints-philip-benizi-john-the-evangelist-catherine-of-alexandria-margaret-peter-and-antoninus-pierozzi"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-incarnation-piero-di-cosimo-1",
+      "order": 1,
+      "title": "Light from the dove",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Piero di Cosimo painted Mary on a pedestal, lit only by the dove of the Holy Spirit, for the Tedaldi chapel in Florence's Santissima Annunziata; Cardinal Leopoldo de' Medici took it in 1670.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/the-incarnation-of-jesus-and-the-saints-philip-benizi-john-the-evangelist-catherine-of-alexandria-margaret-peter-and-antoninus-pierozzi",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Immaculate_Conception_with_Saints_(Piero_di_Cosimo)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary stands raised up on a pedestal, looking up. Six saints stand and kneel around her, and odd rocky hills fill the land behind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari called this landscape very bizarre. Look at those rocks."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where does the light on the figures come from?",
+          "choices": [
+            {
+              "label": "From the dove of the Holy Spirit above Mary",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "From the sunset behind the hills",
+              "next": "b1b"
+            },
+            {
+              "label": "From candles on the altar",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Vasari says Piero wanted no other light than the dove's to shine on Mary and the saints.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the sun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A bright sky lights many landscapes.",
+            "truth": "The light comes from the dove.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No candles.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Altar pictures hung near candles.",
+            "truth": "The light comes from the dove.",
+            "evidence": "Uffizi object page; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which Florence church was it painted for?",
+          "choices": [
+            {
+              "label": "The cathedral",
+              "next": "b2a"
+            },
+            {
+              "label": "Santa Croce",
+              "next": "b2b"
+            },
+            {
+              "label": "The Servite friars' church, Santissima Annunziata",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cathedral is Florence's main church.",
+            "truth": "The Servite church, Santissima Annunziata.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Santa Croce.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is another great Florence church.",
+            "truth": "Santissima Annunziata, for the Tedaldi chapel.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It hung in the Tedaldi family's chapel there.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did it come to the Medici?",
+          "choices": [
+            {
+              "label": "Piero gave it to Lorenzo the Magnificent",
+              "next": "b3a"
+            },
+            {
+              "label": "Cardinal Leopoldo de' Medici took it from the chapel in 1670",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was bought at auction in Paris",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a gift from Piero.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters gave works to rulers.",
+            "truth": "Cardinal Leopoldo de' Medici took it in 1670.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The collector cardinal obtained it from the Tedaldi family in 1670."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not an auction.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many paintings changed hands at sales.",
+            "truth": "Cardinal Leopoldo obtained it in 1670.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

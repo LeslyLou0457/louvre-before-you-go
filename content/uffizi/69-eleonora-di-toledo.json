@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-eleonora-di-toledo",
+    "title": "Portrait of Eleonora di Toledo with Her Son Giovanni",
+    "artist": "Bronzino",
+    "year": "c. 1545",
+    "image": "/images/uffizi-eleonora-di-toledo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "115 × 96 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/eleonora-di-toledo"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-eleonora-di-toledo-1",
+      "order": 1,
+      "title": "The duchess in brocade",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bronzino painted Duke Cosimo I's Spanish wife Eleonora with their son Giovanni to show the Medici line secured; she ruled the state when Cosimo was away, and her dress is woven with pomegranates.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/eleonora-di-toledo",
+        "https://en.wikipedia.org/wiki/Portrait_of_Eleanor_of_Toledo",
+        "https://www.gutenberg.org/ebooks/33203"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A cool, still woman sits against deep blue, in a vast dress of black and gold patterns. A small boy stands at her side, her hand on his shoulder.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She does not smile at us. She does not need to."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Eleonora di Toledo?",
+          "choices": [
+            {
+              "label": "A queen of Spain",
+              "next": "b1a"
+            },
+            {
+              "label": "The Spanish-born wife of Duke Cosimo I de' Medici",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cosimo's mother",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a queen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her name sounds Spanish and royal.",
+            "truth": "She was Duke Cosimo I's Spanish wife.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. As Duchess of Florence she was one of Bronzino's great patrons.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his mother.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is shown with a child.",
+            "truth": "She was Cosimo's wife.",
+            "evidence": "Uffizi object page; Wikipedia; Vasari, Lives."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is her son in the portrait?",
+          "choices": [
+            {
+              "label": "To show she had secured the Medici line",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He was the painter's son",
+              "next": "b2b"
+            },
+            {
+              "label": "He refused to leave her side",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The boy shows the dynasty's future, and her role as its mother.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Bronzino's son.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes used their own children as models.",
+            "truth": "He is her son Giovanni, a sign of the dynasty.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a child's whim.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small children cling to their mothers.",
+            "truth": "He shows the Medici line secured.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Eleonora do when Cosimo was away?",
+          "choices": [
+            {
+              "label": "She went home to Spain",
+              "next": "b3a"
+            },
+            {
+              "label": "She retired to a convent",
+              "next": "b3b"
+            },
+            {
+              "label": "She governed the state in his place",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She stayed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers' wives often travelled.",
+            "truth": "She governed in his place.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a convent.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Noblewomen sometimes withdrew to convents.",
+            "truth": "She governed in his place.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. She took his place in governing.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which fruit is woven into her dress?",
+          "choices": [
+            {
+              "label": "Pomegranates",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Grapes",
+              "next": "b4b"
+            },
+            {
+              "label": "Lemons",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The pomegranate pattern was a famous Florentine silk design."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not grapes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Grapes appear in many patterns.",
+            "truth": "Pomegranates.",
+            "evidence": "Uffizi object page; Wikipedia; photo."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not lemons.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lemons grow in Spain and Italy.",
+            "truth": "Pomegranates.",
+            "evidence": "Uffizi object page; Wikipedia; photo."
+          }
+        }
+      }
+    }
+  ]
+}

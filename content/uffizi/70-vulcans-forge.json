@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-vulcans-forge",
+    "title": "Vulcan's Forge",
+    "artist": "Giorgio Vasari",
+    "year": "c. 1564",
+    "image": "/images/uffizi-vulcans-forge.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on copper",
+    "dimensions": "38 × 28 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/forge_of_vulcan_vasari"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-vulcans-forge-1",
+      "order": 1,
+      "title": "Brains meet hands",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "On a small copper plate, Vasari showed Minerva bringing a drawing to Vulcan, whose shield bears the star signs of Cosimo I and Francesco I; the idea came from the scholar Vincenzo Borghini.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/forge_of_vulcan_vasari",
+        "https://en.wikipedia.org/wiki/The_Forge_of_Vulcan_(Vasari)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A dark, crowded workshop. Naked workers hammer, melt and carry. In front, a god at an anvil meets a goddess in a helmet.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari ran an art academy. Guess what this forge really stands for."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the goddess bringing Vulcan a drawing?",
+          "choices": [
+            {
+              "label": "Venus",
+              "next": "b1a"
+            },
+            {
+              "label": "Diana",
+              "next": "b1b"
+            },
+            {
+              "label": "Minerva, with a compass",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Venus.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venus is the best-known goddess.",
+            "truth": "It is Minerva.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Diana.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goddesses often look alike.",
+            "truth": "It is Minerva, in her helmet.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Minerva, goddess of wisdom, holds a compass and brings a drawing to be made.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the ram and the goat on the shield stand for?",
+          "choices": [
+            {
+              "label": "The star signs of Francesco I and Cosimo I",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Animals Vulcan kept at his forge",
+              "next": "b2b"
+            },
+            {
+              "label": "The arms of the city of Florence",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The ram is Aries, Francesco's sign, and the goat is Capricorn, Cosimo's.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not pets.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Farm animals appear in many scenes.",
+            "truth": "They are the dukes' star signs.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Florence's arms.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shields often carry city arms.",
+            "truth": "They are the dukes' star signs.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the figure flying above?",
+          "choices": [
+            {
+              "label": "Cupid",
+              "next": "b3a"
+            },
+            {
+              "label": "Peace with an olive branch, or Victory with a laurel wreath: sources differ",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The angel Gabriel",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Cupid.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flying figures are often Cupid.",
+            "truth": "Peace or Victory: sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. The Uffizi sees Peace, for Medici prosperity; Wikipedia sees a Victory bringing a laurel wreath."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Gabriel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Winged figures recall angels.",
+            "truth": "Peace or Victory: sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

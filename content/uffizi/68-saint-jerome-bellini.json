@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-saint-jerome-bellini",
+    "title": "Saint Jerome in the Desert",
+    "artist": "Giovanni Bellini",
+    "year": "c. 1480",
+    "image": "/images/uffizi-saint-jerome-bellini.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "151.7 × 113.7 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/st-jerome-in-the-desert"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-saint-jerome-bellini-1",
+      "order": 1,
+      "title": "A reader in the rocks",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bellini showed Jerome reading in a rocky wilderness with his lion nearby, below a city made of real buildings Bellini had seen, such as San Vitale in Ravenna.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/st-jerome-in-the-desert",
+        "https://en.wikipedia.org/wiki/Saint_Jerome_in_the_Desert_(Bellini,_Florence)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man in a rocky wilderness sits bent over something in his hands. A tall thin cross stands nearby; a walled city glows far behind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A hermit, far from the city, and still busy."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Jerome doing?",
+          "choices": [
+            {
+              "label": "Praying with closed eyes",
+              "next": "b1a"
+            },
+            {
+              "label": "Beating his chest with a stone",
+              "next": "b1b"
+            },
+            {
+              "label": "Reading a book",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at his hands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hermits pray.",
+            "truth": "He is reading.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hermits did hard penance.",
+            "truth": "He is reading.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A hermit and a scholar, he translated the Bible; here he reads.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which animal keeps him company?",
+          "choices": [
+            {
+              "label": "A lion, in its den",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A dog",
+              "next": "b2b"
+            },
+            {
+              "label": "An eagle",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His lion rests in a den in the rocks.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a dog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dogs are faithful companions.",
+            "truth": "A lion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not an eagle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Saints often have bird symbols.",
+            "truth": "A lion.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the city behind him made of?",
+          "choices": [
+            {
+              "label": "A view of Venice from the lagoon",
+              "next": "b3a"
+            },
+            {
+              "label": "Real buildings Bellini had seen, like San Vitale in Ravenna",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Jerusalem as pilgrims drew it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Venice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old cityscapes show Venice.",
+            "truth": "Real buildings from other towns, put together.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He mixed buildings from Ravenna, Rimini and Verona into one imaginary city."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Jerusalem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Holy scenes often show Jerusalem.",
+            "truth": "Real buildings from Ravenna, Rimini and Verona.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

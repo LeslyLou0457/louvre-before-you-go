@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-della-loggia",
+    "title": "Madonna with Child ('Madonna della Loggia')",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1466–1467",
+    "image": "/images/uffizi-madonna-della-loggia.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72 × 147 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/madonna-loggia-en"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-della-loggia-1",
+      "order": 1,
+      "title": "An early Botticelli",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "The young Botticelli painted this tender Madonna in a loggia soon after leaving Filippo Lippi's workshop; its poor state once made people doubt it, until the 2004 restoration confirmed it, and it came to the Uffizi in 1784.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/madonna-loggia-en",
+        "https://en.wikipedia.org/wiki/Madonna_della_Loggia_(Botticelli)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary holds her baby close, his cheek against hers. They sit inside an open porch, a loggia, with countryside beyond.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "I had only just left my master Lippi when I painted these two."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose workshop had Botticelli just left when he painted it?",
+          "choices": [
+            {
+              "label": "Filippo Lippi's",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo's",
+              "next": "b1b"
+            },
+            {
+              "label": "Ghirlandaio's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Lippi was his master; the picture echoes Lippi's style.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Leonardo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Leonardo is the most famous Florentine painter.",
+            "truth": "He had trained with Filippo Lippi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Ghirlandaio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was another Florentine master of the time.",
+            "truth": "He had trained with Filippo Lippi.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did people once doubt it was by Botticelli?",
+          "choices": [
+            {
+              "label": "It had another painter's signature",
+              "next": "b2a"
+            },
+            {
+              "label": "It was thought to be a modern fake",
+              "next": "b2b"
+            },
+            {
+              "label": "It was in poor condition, until the 2004 restoration confirmed it",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No other name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Signatures can mislead.",
+            "truth": "Its poor condition caused the doubts.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a fake.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous names attract fakes.",
+            "truth": "Its poor condition caused the doubts.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The damage hid its quality; restoration in 2004 confirmed it as his.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who gave it to the Uffizi in 1784?",
+          "choices": [
+            {
+              "label": "The Medici family",
+              "next": "b3a"
+            },
+            {
+              "label": "Florence's Chamber of Commerce and Arts",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A convent that had closed",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici founded the collection.",
+            "truth": "The Chamber of Commerce and Arts.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It gave the picture in 1784."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a convent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many church pictures came from closed convents.",
+            "truth": "The Chamber of Commerce and Arts.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
