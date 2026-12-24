@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Artwork from "./Artwork";
 import Correction from "./Correction";
+import Mentions from "./Mentions";
+import { mentionsIn } from "@/lib/mentions";
 import MuseumLabel from "./MuseumLabel";
 import FoodBar from "./FoodBar";
 import type { Bar } from "@/lib/museums";
@@ -121,6 +123,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
   // in any level where the guide is on the stage gets her one-time
   // introduction; it stays on that screen and is remembered at once.
   const stageSpeaker = speakers[stageSpeakerId(lesson.narrator, voice) ?? ""];
+  const ownAvatars = Object.values(speakers).map((sp) => sp.avatar);
   const guideOnStage = stageSpeaker?.kind === "guide";
   const [introAt, setIntroAt] = useState<string | null>(null);
   useEffect(() => {
@@ -174,6 +177,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
           <>
             <Stage narrator={narrator} speakers={speakers} enter={motion.enter} hero={motion.hero} talk={node.text} intro={intro} />
             <h2 className="font-hand text-[1.75rem] font-bold leading-tight">{node.text}</h2>
+            <Mentions items={mentionsIn(node.text, ownAvatars)} />
             <div className="flex flex-col gap-3">
               {node.choices.map((c, i) => (
                 <button
@@ -198,6 +202,12 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
               </span>
             )}
             <p>{node.text}</p>
+            <Mentions
+              items={mentionsIn(
+                [node.text, node.type === "branch" ? node.correction?.tempting : "", node.type === "branch" ? node.correction?.truth : ""].join(" "),
+                ownAvatars,
+              )}
+            />
             {node.type === "branch" && node.correction && <Correction correction={node.correction} />}
             {/* Kept in view: on a phone a long correction card would push it below
                 the fold, so it sticks to the bottom edge on a paper band. Layout
