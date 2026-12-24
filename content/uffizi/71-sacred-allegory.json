@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-sacred-allegory",
+    "title": "Sacred Allegory",
+    "artist": "Giovanni Bellini",
+    "year": "c. 1490–1500",
+    "image": "/images/uffizi-sacred-allegory.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood panel",
+    "dimensions": "73 × 119 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/holy-allegory"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-sacred-allegory-1",
+      "order": 1,
+      "title": "A puzzle by the lake",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bellini set Mary, saints and playing children on a marble terrace by a lake; who some figures are, and what it all means, is still debated.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/holy-allegory",
+        "https://en.wikipedia.org/wiki/Holy_Allegory"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A marble terrace by a calm lake. Mary sits on a throne at left; saints stand about; small children play in the middle. Rocky hills rise beyond.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Everyone here is calm. Only we are confused."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the children in the middle doing?",
+          "choices": [
+            {
+              "label": "Praying to Mary",
+              "next": "b1a"
+            },
+            {
+              "label": "Playing with a small tree and its fruits",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Feeding the swans",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They are playing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children near Mary often pray.",
+            "truth": "They play with a little tree and its fruits.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The fruits may stand for the tree of life and knowledge.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No swans.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There is a lake.",
+            "truth": "They play with a little tree and its fruits.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the near-naked old man at the right, beside Saint Sebastian?",
+          "choices": [
+            {
+              "label": "Saint Jerome",
+              "next": "b2a"
+            },
+            {
+              "label": "Saint Peter",
+              "next": "b2b"
+            },
+            {
+              "label": "Job, or the hermit Onuphrius: sources differ",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Jerome in either source.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jerome is often shown half-naked.",
+            "truth": "Job or Onuphrius: sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Peter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Peter is a common old saint.",
+            "truth": "Job or Onuphrius: sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right. The Uffizi sees the hermit Onuphrius; Wikipedia names Job. Both put Saint Sebastian beside him.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the painting mean?",
+          "choices": [
+            {
+              "label": "No one is sure: it is still a mystery",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It shows a real Venetian garden",
+              "next": "b3b"
+            },
+            {
+              "label": "It records a wedding",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Right. Many readings have been offered; it was made for a learned few."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a real place.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The terrace looks real.",
+            "truth": "Its meaning is still unknown.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No wedding is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rich paintings marked big events.",
+            "truth": "Its meaning is still unknown.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
