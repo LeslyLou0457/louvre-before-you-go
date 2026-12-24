@@ -37,6 +37,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
   "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",
   "palace-museum-nymph-of-the-luo-river": "https://commons.wikimedia.org/wiki/File:%E9%A1%BE%E6%81%BA%E4%B9%8B%E6%B4%9B%E7%A5%9E%E8%B5%8B%E5%9B%BE%E5%8D%B7%EF%BC%88%E5%AE%8B%E6%91%B9%EF%BC%89.png",
+  "palace-museum-guan-ware-vase": "https://commons.wikimedia.org/wiki/File:Celadon_Vase_with_Bowstring_Patterns,_Guan_Ware,_2016-09.jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

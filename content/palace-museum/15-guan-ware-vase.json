@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-guan-ware-vase",
+    "title": "Guan Ware Vase with Bow-String Lines",
+    "artist": "Guan kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-guan-ware-vase.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware with celadon glaze",
+    "dimensions": "33.6 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226843.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-guan-ware-vase-1",
+      "order": 1,
+      "title": "Cracks on purpose?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Guan ware vase copies an ancient bronze shape; its thick glaze cracks as glaze and body shrink differently while cooling, a flaw turned into beauty.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226843.html",
+        "https://en.wikipedia.org/wiki/Guan_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall vase with raised lines round its neck and body, covered in a thick bluish glaze full of fine cracks.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely, friend. Those cracks are not damage."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is special about the glaze?",
+          "choices": [
+            {
+              "label": "It is painted on in one thin coat",
+              "next": "b1a"
+            },
+            {
+              "label": "It contains real jade powder",
+              "next": "b1b"
+            },
+            {
+              "label": "It is very thick, in several layers",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many glazes are thin.",
+            "truth": "It is thick, laid on in several layers.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No jade in it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks soft and jade-like.",
+            "truth": "It is a thick glaze of several layers.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The glaze is laid on thickly, in several layers, sometimes thicker than the clay.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where does the vase's shape come from?",
+          "choices": [
+            {
+              "label": "Ancient bronze vessels",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Glass bottles from Persia",
+              "next": "b2b"
+            },
+            {
+              "label": "Bamboo stems",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Its shape copies ancient bronze vessels.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Chinese shapes did copy foreign glass.",
+            "truth": "It copies an ancient Chinese bronze form.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not bamboo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The raised lines look a little like bamboo joints.",
+            "truth": "It copies ancient bronze vessels.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How does the crackle form?",
+          "choices": [
+            {
+              "label": "The potter scratches it in with a needle",
+              "next": "b3a"
+            },
+            {
+              "label": "Glaze and clay shrink differently as they cool",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The vase was dropped and mended",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No needle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The lines look drawn.",
+            "truth": "Glaze and clay shrink by different amounts as the pot cools, and the glaze cracks.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. During cooling, the glaze and the body shrink by different amounts, so the glaze cracks but the body doesn't.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It isn't broken.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cracks usually mean damage.",
+            "truth": "Only the glaze is cracked, from cooling.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did the potters want the crackle?",
+          "choices": [
+            {
+              "label": "Yes, from the very first pot",
+              "next": "b4a"
+            },
+            {
+              "label": "No, and they threw cracked pots away",
+              "next": "b4b"
+            },
+            {
+              "label": "It began as a flaw, then became decoration",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not so simple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks carefully planned.",
+            "truth": "It began as a flaw; it came to be used as decoration.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They kept and prized them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most potters treat cracks as failures.",
+            "truth": "The flaw came to be used as decoration.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. The museum calls it a flaw the potters learned to use; Wikipedia says it may have started by accident and became deliberate."
+        }
+      }
+    }
+  ]
+}
