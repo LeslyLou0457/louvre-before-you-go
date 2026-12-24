@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-parmigianino-madonna-zachariah",
+    "title": "Virgin with Child, St John the Baptist, Magdalene and Zachariah",
+    "artist": "Parmigianino",
+    "year": "1531–1533",
+    "image": "/images/uffizi-parmigianino-madonna-zachariah.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on panel",
+    "dimensions": "73 × 60 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/parmigianino-madonna-zachariah"
+  },
+  "speakers": {
+    "parmigianino": {
+      "name": "Parmigianino",
+      "kind": "artist",
+      "avatar": "parmigianino"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-parmigianino-madonna-zachariah-1",
+      "order": 1,
+      "title": "A kiss and a stern old priest",
+      "start": "n1",
+      "narrator": "parmigianino",
+      "takeaway": "Parmigianino painted this small Madonna in the early 1530s, with old Zechariah, father of the little John who kisses Jesus, in front; the Bolognese count Bonifacio Gozzadini had it, but whether he ordered it or bought it finished is still debated.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/parmigianino-madonna-zachariah",
+        "https://en.wikipedia.org/wiki/Madonna_and_Child_with_Saint_Zechariah"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A little boy leans in to kiss the baby Jesus. In front, a grey-bearded old man looks sternly to one side.",
+          "voice": {
+            "speaker": "parmigianino",
+            "kind": "imagined",
+            "text": "I put the old man right at the front, and let the children kiss behind him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How is old Zechariah related to the boy John?",
+          "choices": [
+            {
+              "label": "He is John's father",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He is John's teacher",
+              "next": "b1b"
+            },
+            {
+              "label": "He is Mary's father",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The priest Zechariah was the father of John the Baptist.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not his teacher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old men with books often teach.",
+            "truth": "Zechariah was John's father.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not her father.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An old man beside Mary could be her father.",
+            "truth": "Zechariah was John's father.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at Mary Magdalene, on the left. What does she show us?",
+          "choices": [
+            {
+              "label": "A crown of thorns",
+              "next": "b2a"
+            },
+            {
+              "label": "A golden key",
+              "next": "b2b"
+            },
+            {
+              "label": "The jar of anointing oil",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the crown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is linked with Christ's Passion.",
+            "truth": "She holds the jar of anointing oil.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Keys belong to Peter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saints often hold objects that name them.",
+            "truth": "She holds the jar of anointing oil.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The jar of oil is her traditional sign.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What rises in the background?",
+          "choices": [
+            {
+              "label": "A Venetian canal with gondolas",
+              "next": "b3a"
+            },
+            {
+              "label": "A triumphal arch and a tall column",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A burning city",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No canal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many 1500s pictures show Venice.",
+            "truth": "A triumphal arch and a tall column.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Ancient ruins stand behind the group.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No fire.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ruins can make you think of war.",
+            "truth": "A triumphal arch and a tall column.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did the Bolognese count Bonifacio Gozzadini order this painting?",
+          "choices": [
+            {
+              "label": "Sources differ: the Uffizi says he ordered it; recent research says he bought it already finished",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "No, it was painted for the Medici",
+              "next": "b4b"
+            },
+            {
+              "label": "Yes, his signed contract survives",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The Uffizi calls it his commission, but Wikipedia reports that a 1533 deed was probably for the sale of a finished picture, and calls Vasari's story of a Gozzadini commission an error."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not for the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is in Florence now.",
+            "truth": "Sources differ on whether Gozzadini ordered it or bought it finished.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No such contract is cited.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Commissions often had contracts.",
+            "truth": "Sources differ on whether Gozzadini ordered it or bought it finished.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

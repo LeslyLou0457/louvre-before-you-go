@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-prudence-piero-pollaiolo",
+    "title": "Prudence",
+    "artist": "Piero del Pollaiolo",
+    "year": "1469–1472",
+    "image": "/images/uffizi-prudence-piero-pollaiolo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "168 × 90.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/prudence-piero-pollaiolo"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-prudence-piero-pollaiolo-1",
+      "order": 1,
+      "title": "A virtue for the judges",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Prudence, with her mirror and snake, is one of seven Virtues painted for the Mercanzia, the court of Florence's merchants; Botticelli painted Fortitude, and how much Antonio helped his brother Piero is still debated.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/prudence-piero-pollaiolo",
+        "https://en.wikipedia.org/wiki/Prudence_(Pollaiuolo)",
+        "https://www.gutenberg.org/ebooks/10"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman sits on a carved seat. She is one of seven Virtues made for a hall in Piazza della Signoria, in the heart of Florence.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine merchants arguing a case beneath her, while she sits calmly above them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does Prudence hold?",
+          "choices": [
+            {
+              "label": "A sword and scales",
+              "next": "b1a"
+            },
+            {
+              "label": "A lily and a book",
+              "next": "b1b"
+            },
+            {
+              "label": "A mirror and a snake",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Those belong to Justice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She sat in a court.",
+            "truth": "She holds a mirror and a snake.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a lily.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lilies often go with virtue.",
+            "truth": "She holds a mirror and a snake.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The mirror helps self-knowledge; the snake recalls Jesus's words \"be ye therefore wise as serpents\" in Matthew's Gospel.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered the seven Virtues?",
+          "choices": [
+            {
+              "label": "The Mercanzia, the court for Florence's merchants and guilds",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Medici, for their palace",
+              "next": "b2b"
+            },
+            {
+              "label": "The cathedral of Florence",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Its judges settled disputes between merchants, and the Virtues decorated their audience hall.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici ordered so much art.",
+            "truth": "The Mercanzia, the merchants' court, ordered them.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Virtues are religious ideas.",
+            "truth": "The Mercanzia, the merchants' court, ordered them.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One of the seven Virtues is not by the Pollaiolo workshop. Who painted it?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b3a"
+            },
+            {
+              "label": "Sandro Botticelli, who painted Fortitude",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Filippo Lippi",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Leonardo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was young in Florence then.",
+            "truth": "Botticelli painted Fortitude.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Part of the commission went to Botticelli, who painted Fortitude, now also in the Uffizi.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Lippi.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was a leading painter of the time.",
+            "truth": "Botticelli painted Fortitude.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did Piero paint Prudence all by himself?",
+          "choices": [
+            {
+              "label": "Yes, every brushstroke is documented as his",
+              "next": "b4a"
+            },
+            {
+              "label": "No, Verrocchio's workshop finished it",
+              "next": "b4b"
+            },
+            {
+              "label": "Sources differ on how much his brother Antonio helped",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No document goes that far.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The contract was in Piero's name.",
+            "truth": "Sources differ on how much Antonio helped.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Verrocchio's workshop.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Verrocchio ran a busy Florentine workshop.",
+            "truth": "Sources differ on how much Antonio helped.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The commission was Piero's, but some scholars see Antonio's hand in figures like Prudence, and some give the work to Antonio."
+        }
+      }
+    }
+  ]
+}

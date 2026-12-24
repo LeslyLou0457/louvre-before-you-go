@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-porzia",
+    "title": "Porzia",
+    "artist": "Fra Bartolomeo",
+    "year": "c. 1495",
+    "image": "/images/uffizi-porzia.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "108 × 50 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/porzia-baccio-della-porta"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-porzia-1",
+      "order": 1,
+      "title": "A Roman wife in a niche",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fra Bartolomeo painted Porzia, Brutus's wife, standing like a statue in a niche with the burning coals of her death; her surviving partner, Minerva, is in the Louvre.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/porzia-baccio-della-porta",
+        "https://en.wikipedia.org/wiki/Porcia_(Fra_Bartolomeo)",
+        "https://www.gutenberg.org/ebooks/1522"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a long, heavy robe sways gently to one side. She is a Roman noblewoman, Porzia, wife of Brutus.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She was famous in Rome for her loyalty to her husband."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "She points down at something by her feet. What is it?",
+          "choices": [
+            {
+              "label": "A bunch of red roses",
+              "next": "b1a"
+            },
+            {
+              "label": "Burning coals",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A torch",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not roses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Red things in a painting often look like flowers.",
+            "truth": "It is a heap of burning coals.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The coals tell us who she is: the story says she killed herself by swallowing hot coals after her husband's death.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a torch.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fire in a woman's hand often means a torch.",
+            "truth": "It is a heap of burning coals.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Her husband Brutus is famous for one deed. Which?",
+          "choices": [
+            {
+              "label": "He helped kill Julius Caesar",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He founded the city of Florence",
+              "next": "b2b"
+            },
+            {
+              "label": "He built Rome's first aqueduct",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Uffizi says she plotted the assassination of Caesar with Brutus.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Brutus.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting is in Florence.",
+            "truth": "Brutus helped kill Julius Caesar.",
+            "evidence": "Uffizi object page; Shakespeare, Julius Caesar."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not his deed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Romans are famous for aqueducts.",
+            "truth": "Brutus helped kill Julius Caesar.",
+            "evidence": "Uffizi object page; Shakespeare, Julius Caesar."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does Porzia stand?",
+          "choices": [
+            {
+              "label": "In a garden",
+              "next": "b3a"
+            },
+            {
+              "label": "On a ship's deck",
+              "next": "b3b"
+            },
+            {
+              "label": "In a stone niche, like a statue",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a garden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Women in portraits often stand outdoors.",
+            "truth": "She stands in a stone niche, like a statue.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a ship.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She followed her husband into exile.",
+            "truth": "She stands in a stone niche, like a statue.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. She stands in a grey stone niche, a place usually kept for sculpture.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "She once had painted companions. Where is the one that survives?",
+          "choices": [
+            {
+              "label": "In the Prado, Madrid",
+              "next": "b4a"
+            },
+            {
+              "label": "In the Louvre: Minerva",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Lost in a fire",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Madrid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Prado holds many Italian paintings.",
+            "truth": "Its partner, Minerva, is in the Louvre.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A panel of Minerva in the Louvre belongs with Porzia, from a set of famous women or virtues."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "One partner survives.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many old paintings were lost.",
+            "truth": "Its partner, Minerva, is in the Louvre.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

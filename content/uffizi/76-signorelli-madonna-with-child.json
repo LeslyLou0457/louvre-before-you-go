@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-signorelli-madonna-with-child",
+    "title": "Madonna with Child",
+    "artist": "Luca Signorelli",
+    "year": "c. 1490",
+    "image": "/images/uffizi-signorelli-madonna-with-child.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "170 × 115 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/signorelli-madonna-with-child"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-signorelli-madonna-with-child-1",
+      "order": 1,
+      "title": "Nudes behind the Madonna",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Signorelli painted this round Madonna, with nude figures behind her and two grey prophets in a painted stone frame, for a Lorenzo de' Medici, probably Lorenzo di Pierfrancesco; Vasari saw it at the Medici villa of Castello, and it is linked to Michelangelo's Doni Tondo.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/signorelli-madonna-with-child",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Madonna_and_Child_with_Ignudi",
+        "https://en.wikipedia.org/wiki/Doni_Tondo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits on the bare ground with her baby. Around the circle runs a painted frame that looks like grey carved stone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari says this picture went to a Lorenzo de' Medici, who would never be beaten in generosity."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which Lorenzo de' Medici was it probably made for?",
+          "choices": [
+            {
+              "label": "Lorenzo di Pierfrancesco, the Magnificent's cousin",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b1b"
+            },
+            {
+              "label": "Lorenzo, Duke of Urbino",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Vasari only says \"Lorenzo\"; today he is thought to be the cousin, Lorenzo di Pierfrancesco.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Probably not him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is the famous Lorenzo.",
+            "truth": "Scholars think it was his cousin, Lorenzo di Pierfrancesco.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is another well-known Medici Lorenzo.",
+            "truth": "Scholars think it was Lorenzo di Pierfrancesco.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look behind Mary. Who is in the background?",
+          "choices": [
+            {
+              "label": "Shepherds with their sheep",
+              "next": "b2a"
+            },
+            {
+              "label": "Soldiers of King Herod",
+              "next": "b2b"
+            },
+            {
+              "label": "Nude young men",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not shepherds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Shepherds often come to see the baby Jesus.",
+            "truth": "The background figures are nude young men.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not soldiers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Herod's soldiers come into stories of Jesus's childhood.",
+            "truth": "The background figures are nude young men.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Nude figures, ignudi, stand in the landscape. What they mean is not clear.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do the two grey figures in the painted frame do?",
+          "choices": [
+            {
+              "label": "They play trumpets",
+              "next": "b3a"
+            },
+            {
+              "label": "They are two prophets, writing",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They hold the Medici coat of arms",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No trumpets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Angels with trumpets often frame holy scenes.",
+            "truth": "They are two prophets, writing.",
+            "evidence": "The photo; Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Vasari calls them two little prophets in grey (\"terretta\"); the Uffizi says they are busy writing.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the arms.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The patron was a Medici.",
+            "truth": "They are two prophets, writing.",
+            "evidence": "The photo; Uffizi object page; Vasari, Lives."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which famous Uffizi painting is often linked with this one?",
+          "choices": [
+            {
+              "label": "Leonardo's Annunciation",
+              "next": "b4a"
+            },
+            {
+              "label": "Michelangelo's Doni Tondo",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Botticelli's Birth of Venus",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not that one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in the Uffizi too.",
+            "truth": "Michelangelo's Doni Tondo, with nudes behind the Holy Family.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It is also round, has nude men behind the Holy Family, and Mary sits on the ground."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not that one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a famous Medici picture of the same years.",
+            "truth": "Michelangelo's Doni Tondo, with nudes behind the Holy Family.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

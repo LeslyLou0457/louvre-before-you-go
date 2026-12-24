@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-three-saints-pollaiolo",
+    "title": "Saints Vincent, James the Great, and Eustace",
+    "artist": "Antonio del Pollaiolo and Piero del Pollaiolo",
+    "year": "1466–1468",
+    "image": "/images/uffizi-three-saints-pollaiolo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "242 × 235 cm (with frame)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/three-saints-pollaiolo"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-three-saints-pollaiolo-1",
+      "order": 1,
+      "title": "Three saints for a young cardinal",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Pollaiolo brothers painted these saints for the funeral chapel of James of Portugal, a young cardinal who died in Florence in 1459; each saint points to him, and whether Antonio, Piero or both painted it is still argued.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/three-saints-pollaiolo",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://en.wikipedia.org/wiki/Cardinal_of_Portugal%27s_Altarpiece"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three richly dressed saints stand on a high terrace above a valley. The panel was made for an altar in San Miniato al Monte, on the hill above Florence.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari says these three saints were much praised."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose funeral chapel was this altarpiece made for?",
+          "choices": [
+            {
+              "label": "A rich wool merchant's",
+              "next": "b1a"
+            },
+            {
+              "label": "James of Portugal, a young cardinal who died in Florence in 1459",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cosimo de' Medici's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a merchant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Florentine merchants built many chapels.",
+            "truth": "It was for the Cardinal of Portugal.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A prince of the Portuguese royal family, he died in Florence, and a chapel was built for his tomb.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Cosimo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici paid for much of Florence's art.",
+            "truth": "It was for the Cardinal of Portugal.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is Saint Vincent here?",
+          "choices": [
+            {
+              "label": "He was the patron saint of Lisbon, the cardinal's own church",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He was the patron saint of painters",
+              "next": "b2b"
+            },
+            {
+              "label": "He was born in Florence",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Vincent is Lisbon's patron saint, and the cardinal held the see of Lisbon.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not of painters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes put their patron saint in.",
+            "truth": "He is Lisbon's patron saint, tied to the cardinal.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a Florentine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Local saints often appear in local churches.",
+            "truth": "He is Lisbon's patron saint, tied to the cardinal.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And Saint Eustace, the man with the sword?",
+          "choices": [
+            {
+              "label": "He guarded the Portuguese king",
+              "next": "b3a"
+            },
+            {
+              "label": "He was the cardinal's own name saint",
+              "next": "b3b"
+            },
+            {
+              "label": "The cardinal's church in Rome was Saint Eustace's",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a royal guard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is dressed like a knight.",
+            "truth": "The cardinal's church in Rome was Sant'Eustachio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is James.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Name saints are common in such chapels.",
+            "truth": "The cardinal's name saint is James; Eustace stands for his church in Rome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. As cardinal he held the church of Sant'Eustachio in Rome; and James, in the middle, was his name saint.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at Saint James's feet. What lies there?",
+          "choices": [
+            {
+              "label": "His pilgrim's hat, decorated with jewels",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A crown he refused",
+              "next": "b4b"
+            },
+            {
+              "label": "A sleeping dog",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. His pilgrim's hat, with a jewelled band, lies on the floor; hat and staff are the signs of pilgrims to Santiago de Compostela.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a crown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Saints often turn down earthly glory.",
+            "truth": "It is his jewelled pilgrim's hat.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No dog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dogs often lie at people's feet in paintings.",
+            "truth": "It is his jewelled pilgrim's hat.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who painted it: Antonio, Piero, or both?",
+          "choices": [
+            {
+              "label": "Antonio alone, the famous brother",
+              "next": "b5a"
+            },
+            {
+              "label": "Sources differ: both brothers, or Piero alone",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Andrea del Castagno",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Few say Antonio alone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Antonio is the better-known artist.",
+            "truth": "Sources differ: both brothers, or Piero alone.",
+            "evidence": "Vasari, Lives; Uffizi object page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Vasari says the brothers painted it together, and the Uffizi still says both; a writer of 1510, Albertini, gave it to Piero, and a recent scholar, Aldo Galli, does too."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not Castagno.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was a leading Florentine painter of the time.",
+            "truth": "Sources differ: both brothers, or Piero alone.",
+            "evidence": "Vasari, Lives; Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
