@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-three-panels-mantegna",
+    "title": "Ascension of Christ; Adoration of the Magi; Presentation of Christ at the Temple",
+    "artist": "Andrea Mantegna",
+    "year": "1460–1465",
+    "image": "/images/uffizi-three-panels-mantegna.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "86 × 43; 77 × 75; 86 × 43 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/three-panels-mantegna"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-three-panels-mantegna-1",
+      "order": 1,
+      "title": "Three scenes, one frame",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Mantegna painted these scenes for the Gonzaga lord's castle chapel in Mantua; they were only put together as a triptych in the 1800s, and the curved Adoration was probably made for a niche or small apse.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/three-panels-mantegna",
+        "https://www.gutenberg.org/ebooks/26860",
+        "https://en.wikipedia.org/wiki/Adoration_of_the_Magi_(Mantegna,_Uffizi)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three small Gospel scenes stand side by side in one gold frame. In the middle, kings from the East kneel before the baby Jesus.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari praised the little figures in this chapel panel as most beautiful."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Mantegna painting these scenes for?",
+          "choices": [
+            {
+              "label": "The Medici bank in Florence",
+              "next": "b1a"
+            },
+            {
+              "label": "Lodovico Gonzaga, for his castle chapel in Mantua",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Pope, for a chapel in Rome",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The panels are in Florence now.",
+            "truth": "Most scholars link them to the Gonzaga lord of Mantua's castle chapel.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Most scholars link them to the chapel of the Castle of Saint George in Mantua, though where and when they were made is still debated.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mantegna did paint in Rome later.",
+            "truth": "Most scholars link them to the Gonzaga castle chapel in Mantua.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Were the three panels made to hang together like this?",
+          "choices": [
+            {
+              "label": "No, they were put together in this frame in the 1800s",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Yes, Mantegna designed them as one triptych",
+              "next": "b2b"
+            },
+            {
+              "label": "Yes, they were cut from one big panel",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The frame is from the 19th century, and some art historians doubt the three were ever one triptych.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is not certain at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look like a set.",
+            "truth": "They were joined in a 19th-century frame, and the original arrangement is doubted.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not one panel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some old paintings were cut up.",
+            "truth": "They are separate panels joined in a 19th-century frame.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The middle panel is curved. Why might that be?",
+          "choices": [
+            {
+              "label": "It warped in a flood",
+              "next": "b3a"
+            },
+            {
+              "label": "To be carried in processions",
+              "next": "b3b"
+            },
+            {
+              "label": "It was made to fit a niche or small apse in the chapel",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a flood.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old wood panels do warp.",
+            "truth": "It was probably made to fit a curved wall.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not for processions.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some panels were carried through the streets.",
+            "truth": "It was probably made to fit a curved wall.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Its concave shape suggests a curved wall, probably the chapel's apse.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In whose collection are the panels first known in Florence?",
+          "choices": [
+            {
+              "label": "Lorenzo the Magnificent's",
+              "next": "b4a"
+            },
+            {
+              "label": "Don Antonio de' Medici's",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Giorgio Vasari's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the most famous Medici collector.",
+            "truth": "They are first known with Don Antonio de' Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The son of Grand Duke Francesco I owned them, and they later passed to the grand dukes."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Vasari's.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vasari wrote about the chapel panel.",
+            "truth": "They are first known with Don Antonio de' Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

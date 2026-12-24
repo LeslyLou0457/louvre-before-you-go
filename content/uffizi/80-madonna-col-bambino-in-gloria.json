@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-madonna-col-bambino-in-gloria",
+    "title": "Madonna and Child in Glory",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1470",
+    "image": "/images/uffizi-madonna-col-bambino-in-gloria.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "120 × 66 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/madonna-col-bambino-in-gloria"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-madonna-col-bambino-in-gloria-1",
+      "order": 1,
+      "title": "Among the seraphim",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Around 1470 Botticelli showed the Madonna in a burst of light, ringed by seraphim, while the Child blesses us.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/madonna-col-bambino-in-gloria",
+        "https://en.wikipedia.org/wiki/Madonna_in_Glory_with_Seraphim_(Botticelli)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "No room, no garden: Mary sits in light, with her baby on her knees.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Here I painted no earth at all, only light around her."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the winged heads all around them?",
+          "choices": [
+            {
+              "label": "Seraphim, angels of divine love",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The souls of Medici children",
+              "next": "b1b"
+            },
+            {
+              "label": "The twelve apostles",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A glory of seraphim surrounds Mary and the Child.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No such meaning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Patrons sometimes slipped family into paintings.",
+            "truth": "They are seraphim.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not apostles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Groups of holy figures often surround Christ.",
+            "truth": "They are seraphim.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What streams out all around Mary?",
+          "choices": [
+            {
+              "label": "Rain",
+              "next": "b2a"
+            },
+            {
+              "label": "Strings of pearls",
+              "next": "b2b"
+            },
+            {
+              "label": "Rays of golden light",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not rain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thin lines can look like rain.",
+            "truth": "Rays of golden light.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not pearls.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rich paintings often show pearls.",
+            "truth": "Rays of golden light.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She is wrapped in radiant light, with rays all around.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the Child doing with his hand?",
+          "choices": [
+            {
+              "label": "Reaching for a bird",
+              "next": "b3a"
+            },
+            {
+              "label": "Raising it to bless us",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pointing at his mother",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No bird here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Babies in paintings often hold birds.",
+            "truth": "He raises his hand in blessing.",
+            "evidence": "The photo; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He looks out toward us and raises his hand in blessing."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not pointing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often point.",
+            "truth": "He raises his hand in blessing.",
+            "evidence": "The photo; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

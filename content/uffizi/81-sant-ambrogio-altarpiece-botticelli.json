@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-sant-ambrogio-altarpiece-botticelli",
+    "title": "Virgin and Child enthroned with the saints Mary Magdalene, John the Baptist, Francis of Assisi, Catherine of Alexandria, Cosmas and Damian",
+    "artist": "Sandro Botticelli",
+    "year": "c. 1470",
+    "image": "/images/uffizi-sant-ambrogio-altarpiece-botticelli.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on panel",
+    "dimensions": "170 × 194 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-with-the-saints-mary-magdalene-john-the-baptist-francis-of-assisi-catherine-of-alexandria-cosmas-and-damian"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-sant-ambrogio-altarpiece-botticelli-1",
+      "order": 1,
+      "title": "Two doctors kneel",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "Around 1470 Botticelli set the Madonna among six saints, in a setting of coloured marble, with the doctor saints Cosmas and Damian kneeling in front; they point to the physicians' guild or the Medici as the patron.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/virgin-and-child-enthroned-with-the-saints-mary-magdalene-john-the-baptist-francis-of-assisi-catherine-of-alexandria-cosmas-and-damian",
+        "https://en.wikipedia.org/wiki/Sant%27Ambrogio_Altarpiece_(Botticelli)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary sits on a high throne with her baby. Four saints stand around her, and two more kneel on the floor in front.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Six saints and the Madonna, on one wide panel, around 1470."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the two saints kneeling in front?",
+          "choices": [
+            {
+              "label": "Peter and Paul",
+              "next": "b1a"
+            },
+            {
+              "label": "Francis and Dominic",
+              "next": "b1b"
+            },
+            {
+              "label": "Cosmas and Damian",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are the most common pair of saints.",
+            "truth": "The kneeling pair are Cosmas and Damian.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Francis stands; Dominic is not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are often shown together.",
+            "truth": "The kneeling pair are Cosmas and Damian.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Inscriptions name them, and they kneel in the front.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What kind of saints were Cosmas and Damian, and why does it matter here?",
+          "choices": [
+            {
+              "label": "Doctors, so the painting may be tied to the physicians' guild or to the Medici",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Soldiers, so it was for an army chapel",
+              "next": "b2b"
+            },
+            {
+              "label": "Fishermen, so it was for a harbour church",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They are physician saints and Medici patrons, so sources point either to the doctors' guild or to the Medici; who ordered it is not known.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many early saints were soldiers.",
+            "truth": "They were doctors, tied to the physicians' guild or the Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not fishermen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some apostles were fishermen.",
+            "truth": "They were doctors, tied to the physicians' guild or the Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look behind the saints. What kind of place are they in?",
+          "choices": [
+            {
+              "label": "A dark forest",
+              "next": "b3a"
+            },
+            {
+              "label": "A setting of coloured marble, like a classical building",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A stable with an ox and a donkey",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a forest.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some saints lived as hermits in the woods.",
+            "truth": "A classical setting of coloured marble.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A grand classical setting in polychrome marble surrounds the throne."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a stable.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mary and the baby are often shown in a stable.",
+            "truth": "A classical setting of coloured marble.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}

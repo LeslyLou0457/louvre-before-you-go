@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-portrait-of-a-lady-pollaiolo",
+    "title": "Portrait of a Lady",
+    "artist": "Attributed to Piero del Pollaiolo",
+    "year": "c. 1475–1480",
+    "image": "/images/uffizi-portrait-of-a-lady-pollaiolo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "51.5 × 34.8 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/portrait-of-a-lady-pollaiolo"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-portrait-of-a-lady-pollaiolo-1",
+      "order": 1,
+      "title": "A lady in profile",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This young woman is shown in strict profile, as on ancient coins, in rich clothes and jewels; it is one of a group of Florentine profile portraits, and whether Piero or Antonio del Pollaiolo painted it is still argued.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/portrait-of-a-lady-pollaiolo",
+        "https://en.wikipedia.org/wiki/Portrait_of_a_Woman_(Pollaiuolo)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman's face, seen from the side, stands out against a pale blue sky. We do not know who she was.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No name, no letter, just her face, her hair and her jewels."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is she painted from the side?",
+          "choices": [
+            {
+              "label": "It follows the fashion of ancient coins",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "She was blind in one eye",
+              "next": "b1b"
+            },
+            {
+              "label": "She was too shy to face the painter",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Profile portraits, inspired by ancient coins, were in vogue until the later 1400s.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No such story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A profile could hide a flaw.",
+            "truth": "Profiles followed the fashion of ancient coins.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her eyes are lowered from us.",
+            "truth": "Profiles followed the fashion of ancient coins.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she wear around her neck?",
+          "choices": [
+            {
+              "label": "A gold chain with a cross",
+              "next": "b2a"
+            },
+            {
+              "label": "A lace ruff",
+              "next": "b2b"
+            },
+            {
+              "label": "A string of pearls with a pendant",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a cross.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many women in old portraits wear a cross.",
+            "truth": "A string of pearls with a pendant.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No ruff.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ruffs fill many later portraits.",
+            "truth": "A string of pearls with a pendant.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Her pearls and jewels show how rich her family was.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The label says \"attributed to Piero\". Why not just \"by Piero\"?",
+          "choices": [
+            {
+              "label": "The painting is a 19th-century copy",
+              "next": "b3a"
+            },
+            {
+              "label": "Scholars still argue between the brothers Piero and Antonio del Pollaiolo",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Piero signed it but the signature was painted over",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No one says that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Attributed\" can sound like a doubt about age.",
+            "truth": "Scholars still argue whether Piero or Antonio del Pollaiolo painted it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Today it is usually given to Piero, but some give works of this group to Antonio, and the painting's worn state makes it harder to decide."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No signature is cited.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hidden signatures do turn up.",
+            "truth": "Scholars still argue whether Piero or Antonio painted it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

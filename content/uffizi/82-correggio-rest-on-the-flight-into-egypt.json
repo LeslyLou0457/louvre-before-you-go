@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-correggio-rest-on-the-flight-into-egypt",
+    "title": "Rest on the Flight into Egypt with St. Francis",
+    "artist": "Correggio",
+    "year": "c. 1520",
+    "image": "/images/uffizi-correggio-rest-on-the-flight-into-egypt.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "120 × 105 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/correggio-rest-on-the-flight-into-egypt"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-correggio-rest-on-the-flight-into-egypt-1",
+      "order": 1,
+      "title": "A palm tree bends",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Correggio painted this altarpiece around 1520 for Francesco Munari's chapel in the church of San Francesco in Correggio; it shows a palm bending to feed the Holy Family, adds Saint Francis for the patron and the church, and came to the Medici in a swap for a Sarto painting.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/correggio-rest-on-the-flight-into-egypt",
+        "https://en.wikipedia.org/wiki/Rest_on_the_Flight_into_Egypt_with_Saint_Francis"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The Holy Family rests in the shade on their way to Egypt. Joseph, holding a branch, hands fruit to the baby Jesus.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The story comes from an old book of Jesus's childhood, the Gospel of Pseudo-Matthew."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In the old story, how did the family get the fruit?",
+          "choices": [
+            {
+              "label": "Joseph climbed the tree",
+              "next": "b1a"
+            },
+            {
+              "label": "The palm tree bent down to them",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Angels brought it from heaven",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He did not climb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Joseph is the one holding fruit.",
+            "truth": "The palm bent down its branches, and a spring appeared at its roots.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The palm bent so they could reach its fruit, and water sprang up at its roots.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No angels in this story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Angels often help the Holy Family.",
+            "truth": "The palm bent down its branches.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Saint Francis is not part of the old story. Why is he here?",
+          "choices": [
+            {
+              "label": "Correggio was a Franciscan friar",
+              "next": "b2a"
+            },
+            {
+              "label": "He was the patron saint of travellers",
+              "next": "b2b"
+            },
+            {
+              "label": "The patron was Francesco Munari, and the church was San Francesco",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the reason.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes added their own order's saint.",
+            "truth": "Francis was the patron's name saint, and it was a Franciscan church.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the reason given.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The family is on a journey.",
+            "truth": "Francis was the patron's name saint, and it was a Franciscan church.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Francis honours the patron, his namesake, and the Franciscan church in Correggio where the chapel was.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did the Medici get the painting?",
+          "choices": [
+            {
+              "label": "Grand Duke Ferdinando II swapped a painting by Andrea del Sarto for it",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon gave it to Florence",
+              "next": "b3b"
+            },
+            {
+              "label": "Correggio sent it as a gift",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In the 1600s it left Correggio for the Este court, and Ferdinando II de' Medici got it in exchange for Sarto's Sacrifice of Isaac."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Napoleon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Napoleon moved many paintings around Italy.",
+            "truth": "It came in exchange for Sarto's Sacrifice of Isaac.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a gift from Correggio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes gave works to rulers.",
+            "truth": "It came in exchange for Sarto's Sacrifice of Isaac.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
