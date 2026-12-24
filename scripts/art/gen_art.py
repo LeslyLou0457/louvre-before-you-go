@@ -1419,6 +1419,97 @@ g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C
 g += brows("#6A5A4A", 2.4) + lids("#C08A6A") + nosep("#D09A78")
 NEW["lorenzetti"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
 
+# ---- Louvre heads (24 Dec 2026): named makers of Louvre works still narrated by Lesly ----
+# --- Benvenuto Cellini: bronze bust by Raffaello Romanelli, 1901, Ponte Vecchio, Florence (Commons
+# "CelliniBust.jpg"), made long after his death. Curly hair, long full beard and moustache, a cloak
+# over a doublet. Colours are a reading of the bronze.
+g = P(SH, "#3A3436") + P(NECK, "#E2B292")
+g += P(blob(70, 98, 8, 14, 2201, .45, 9), "#5A4A3E") + P(blob(130, 98, 8, 14, 2202, .45, 9), "#5A4A3E")
+g += P(FACE, "#E8BC9C")
+for i, (cx, cy, r) in enumerate([(72, 76, 10), (84, 62, 11), (100, 58, 12), (116, 62, 11), (128, 76, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 2203 + i, .15, 8), "#5A4A3E")
+g += P(BEARD_L, "#6A5A4C") + P(MOUST, "#5A4A3E")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#8A7A6A", 1.6, .7)
+g += brows("#4A3A30", 3) + lids("#C08A6A") + nosep("#D09A78")
+NEW["cellini"] = (g, eyes(108, c="#2E2620"), mouth(130, "#A85A4A"))
+
+# --- Bernard van Orley: self-portrait on the outer wing of the Triptych of the Virtue of Patience, 1521,
+# Royal Museums of Fine Arts, Brussels (Commons "Bernard van Orley - Self-portrait on Exterior Panel of
+# Triptych of Virtue of Patience.jpg"). Clean-shaven, dark hair cut to the jaw, a wide black hat, a
+# pleated white collar, black clothes.
+g = P(SH, "#1C1A1C") + P("M76,148 C84,140 116,140 124,148 C118,156 110,158 100,158 C90,158 82,156 76,148Z", "#F2EEE6")
+for x in range(80, 122, 6): g += S(f"M{x},144 L{x+2},156", "#C8C2B8", 1.2, .8)
+g += P(NECK, "#E6BC9C") + P(blob(66, 110, 14, 24, 2211, .3, 11), "#2A201C") + P(blob(134, 110, 14, 24, 2212, .3, 11), "#2A201C")
+g += P(FACE, "#EEC4A6") + P("M64,96 C58,68 80,56 102,56 C124,56 142,68 136,96 C130,84 118,78 106,78 L96,76 C84,80 70,86 64,96Z", "#2A201C")
+g += P(blob(100, 64, 62, 14, 2213, .06, 12), "#141214") + P(blob(100, 48, 38, 18, 2214, .08, 10), "#1C1A1C")
+g += brows("#2A201C", 2.4) + lids("#C8967A") + nosep("#D8A488")
+NEW["vanorley"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
+# --- Bernard Palissy: glazed-earthenware plaque with a bearded man, long taken as his self-portrait
+# (Commons "Bernard Palissy self-portrait.jpg"; the identification is not certain). Short dark hair,
+# moustache and pointed beard, white falling collar, a brown doublet.
+g = P(SH, "#6A4A30") + ruff_coll("#F2EEE6") + P(NECK, "#E2B292")
+g += P(blob(70, 96, 8, 13, 2221, .4, 9), "#3A2A20") + P(blob(130, 96, 8, 13, 2222, .4, 9), "#3A2A20")
+g += P(FACE, "#E8BC9C") + P("M68,92 C64,66 82,56 100,56 C118,56 136,66 132,92 C126,80 114,74 100,74 C86,74 74,80 68,92Z", "#3A2A20")
+g += P(BEARD_P, "#3A2A20") + P(MOUST, "#3A2A20")
+g += brows("#3A2A20", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["palissy"] = (g, eyes(108, c="#2E2620"), mouth(130, "#A85A4A"))
+
+# ---- Louvre imagined portraits (24 Dec 2026): dress of the time and place, plain faces ----
+# --- Agasias of Ephesus (signed the Borghese Gladiator, c. 100 BCE): a Greek sculptor's white himation.
+g = P(SH, "#ECE6DA") + S("M64,170 C80,150 110,148 136,166", "#C8C0B0", 2.4, .8) + P(NECK, "#DCA882")
+for i, (cx, cy, r) in enumerate([(70, 84, 11), (82, 66, 12), (100, 60, 13), (118, 66, 12), (130, 84, 11)]):
+    g += P(blob(cx, cy, r, r * .9, 2231 + i, .15, 8), "#3A2A20")
+g += plain(2236, "#E2B08A") + P(blob(100, 76, 26, 7, 2237, .2, 9), "#3A2A20")
+NEW["agasias"] = (g, eyes(108, c="#2E221C"), mouth(132, "#A85A4A"))
+
+# --- Euphronios (Athenian vase painter, signed c. 520-500 BCE): a red-brown chiton and a band in the hair.
+g = P(SH, "#A8503A") + P(NECK, "#DCA882")
+for i, (cx, cy, r) in enumerate([(68, 88, 11), (78, 68, 12), (96, 60, 13), (114, 62, 12), (130, 76, 11), (134, 94, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 2241 + i, .15, 8), "#2A201A")
+g += plain(2247, "#E2B08A") + S("M66,82 C80,70 120,70 136,82", "#E8D8B0", 3.2, .95)
+NEW["euphronios"] = (g, eyes(108, c="#2E221C"), mouth(132, "#A85A4A"))
+
+# --- Muhammad ibn al-Zayn (signed the Baptistère de Saint Louis, Mamluk Syria or Egypt, c. 1320-40):
+# a white turban and a blue robe of the Mamluk period.
+g = P(SH, "#2E4A7A") + P(NECK, "#D8A47E") + plain(2251, "#E0AC86") + turban("#F2EEE6", "#C8C2B8")
+NEW["ibnalzayn"] = (g, eyes(108, c="#2E221C"), mouth(132, "#A85A4A"))
+
+# --- Gregor Erhart (Augsburg, c. 1470-1540): a black flat cap and a dark gown of about 1500.
+g = P(SH, "#3A2E2A") + P(NECK, "#E4B494") + side_hair("#6A4A30", 2261, 20) + plain(2262, "#ECC0A0")
+g += P("M64,96 C58,66 80,52 102,52 C124,52 142,66 136,96 C130,84 118,78 106,78 L96,76 C84,80 70,86 64,96Z", "#6A4A30")
+g += P(blob(98, 62, 46, 16, 2263, .08, 12, -0.1), "#1C1A1C")
+NEW["erhart"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Georges de La Tour (Lorraine, 1593-1652): a Lorraine painter of the 1630s, white falling collar,
+# brown doublet.
+g = P(SH, "#5A3E2A") + ruff_coll("#F2EEE6") + P(NECK, "#E4B494") + side_hair("#4A3424", 2271, 22) + plain(2272, "#ECC0A0")
+g += P("M64,96 C58,64 80,50 102,50 C124,50 142,64 136,96 C130,82 118,74 104,72 C90,72 74,80 64,96Z", "#4A3424")
+NEW["latour"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Joseph Cope (London diamond cutter who cut the Regent, 1704-06): a brown periwig and white cravat.
+g = P(SH, "#4A3A5A") + P("M90,140 C94,152 106,152 110,140 L108,160 C104,162 96,162 92,160Z", "#F6F2EA") + P(NECK, "#EEC4A6")
+for i, (cx, cy, r) in enumerate([(62, 90, 14), (60, 114, 13), (62, 138, 12), (138, 90, 14), (140, 114, 13), (138, 138, 12)]):
+    g += P(blob(cx, cy, r, r, 2281 + i, .15, 8), "#7A5434")
+g += plain(2287, "#F0C8AC") + P("M64,94 C60,62 82,50 100,50 C118,50 140,62 136,94 C128,78 114,72 100,72 C86,72 72,78 64,94Z", "#7A5434")
+NEW["cope"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
+# --- Augustin Duflos (Paris jeweller who set Louis XV's crown, 1722): a powdered wig, white cravat and
+# a blue coat of the 1720s.
+g = P(SH, "#2E4A7A") + P("M90,140 C94,152 106,152 110,140 L108,160 C104,162 96,162 92,160Z", "#F6F2EA") + P(NECK, "#F0C8AC")
+for i, (cx, cy, r) in enumerate([(62, 90, 14), (60, 114, 13), (62, 138, 12), (138, 90, 14), (140, 114, 13), (138, 138, 12)]):
+    g += P(blob(cx, cy, r, r, 2291 + i, .15, 8), "#E2DED8")
+g += plain(2297, "#F2CAAE") + P("M64,94 C60,62 82,50 100,50 C118,50 140,62 136,94 C128,78 114,72 100,72 C86,72 72,78 64,94Z", "#E2DED8")
+NEW["duflos"] = (g, eyes(108, c="#3A3430"), mouth(132, "#B06A5A"))
+
+# --- Jakob Blanck (goldsmith of Louis XIV's jewel coffer, 1670s): a long dark periwig, lace cravat and a
+# red coat of the 1670s.
+g = P(SH, "#8A2E2A") + P("M86,140 C90,154 110,154 114,140 L112,160 C104,164 96,164 88,160Z", "#F6F2EA") + P(NECK, "#EEC4A6")
+for i, (cx, cy, r) in enumerate([(60, 92, 15), (58, 118, 14), (60, 144, 13), (140, 92, 15), (142, 118, 14), (140, 144, 13)]):
+    g += P(blob(cx, cy, r, r, 2301 + i, .15, 8), "#2E221C")
+g += plain(2307, "#F0C8AC") + P("M64,94 C60,60 82,48 100,48 C118,48 140,60 136,94 C128,78 114,72 100,72 C86,72 72,78 64,94Z", "#2E221C")
+NEW["blanck"] = (g, eyes(108, c="#2E221C"), mouth(132, "#B06A5A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

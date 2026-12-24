@@ -127,6 +127,17 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["claesz", "Pieter Claesz", /\bClaesz\b/],
   ["savage", "Edward Savage", /\bEdward Savage\b/],
   ["lorenzetti", "Ambrogio Lorenzetti", /\bAmbrogio Lorenzetti\b/],
+  ["cellini", "Benvenuto Cellini", /\bCellini\b/],
+  ["vanorley", "Bernard van Orley", /\b[Vv]an Orley\b/],
+  ["palissy", "Bernard Palissy", /\bPalissy\b/],
+  ["agasias", "Agasias of Ephesus", /\bAgasias\b/],
+  ["euphronios", "Euphronios", /\bEuphronios\b/],
+  ["ibnalzayn", "Muhammad ibn al-Zayn", /\bibn al-Zayn\b/],
+  ["erhart", "Gregor Erhart", /\bGregor Erhart\b|\bErhart\b/],
+  ["latour", "Georges de La Tour", /(?<!Quentin de )\bLa Tour\b/],
+  ["cope", "Joseph Cope", /\bJoseph Cope\b/],
+  ["duflos", "Augustin Duflos", /\bDuflos\b/],
+  ["blanck", "Jakob Blanck", /\bBlanck\b/],
 ];
 
 /** The artists with a head named in `text`, in table order, leaving out `skip` (the level's own speakers). */
