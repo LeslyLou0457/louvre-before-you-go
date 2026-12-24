@@ -18,9 +18,9 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Louvre Before You Go",
+  title: "Museum Before You Go",
   description:
-    "Duolingo for art history. Five minutes a day, one small story about one Louvre masterpiece.",
+    "Duolingo for art history. Five minutes a day, one small story about one museum masterpiece.",
 };
 
 export const viewport: Viewport = {

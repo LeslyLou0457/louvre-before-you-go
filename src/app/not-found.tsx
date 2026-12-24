@@ -5,7 +5,7 @@ import { LouvreDoodle, UnderlineDoodle } from "@/doodles";
 // A missing page (PRODUCT.md "Structure and navigation"): the static export
 // writes this as out/404.html, which GitHub Pages serves for any unknown path
 // under the base path. Doodle chrome only: one line and the way back.
-export const metadata: Metadata = { title: "Page not found · Louvre Before You Go" };
+export const metadata: Metadata = { title: "Page not found · Museum Before You Go" };
 
 export default function NotFound() {
   return (
