@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArtistsEntry from "@/components/ArtistsEntry";
 import CoverContinue, { type ChapterLevel } from "@/components/CoverContinue";
 import GalleryHall from "@/components/GalleryHall";
 import StickerBook from "@/components/StickerBook";
@@ -8,6 +9,7 @@ import TrailCard from "@/components/TrailCard";
 import VisitCountdown from "@/components/VisitCountdown";
 import { LouvreDoodle, NgaDoodle, UffiziDoodle, UnderlineDoodle } from "@/doodles";
 import { formatDate } from "@/lib/book";
+import { getArtistIndex } from "@/lib/artist-index";
 import { getBook, trailStops } from "@/lib/catalogue";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
@@ -19,8 +21,8 @@ export const generateStaticParams = bookParams;
 
 // The cover, home since 0.6 build step 3 (PRODUCT.md "Structure and
 // navigation"): the title, the cover copy, the way into the book, the
-// "Start here" card, the gallery hall (the way into the gallery walk) and the
-// sticker book. The 0.5 level route moved to
+// "Start here" card, the gallery hall (the way into the gallery walk), the
+// way into the artist index and the sticker book. The 0.5 level route moved to
 // /start/ unchanged.
 export default async function Cover({ params }: { params: Promise<{ museum: string }> }) {
   const { museum } = await params;
@@ -91,6 +93,8 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
       {journey.length > 0 && <TrailCard items={journey} roundIds={getChallenge(museum).map((r) => r.id)} chapters={chapters} stops={trailStops(museum, journey.map((j) => j.id))} />}
 
       <GalleryHall doors={galleryDoors(museum)} />
+
+      <ArtistsEntry museum={museum} artists={getArtistIndex(museum)} callName={reg.callName} />
 
       <StickerBook chapters={book.chapters} />
 
