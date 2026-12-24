@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-holy-family-signorelli",
+    "title": "Holy Family",
+    "artist": "Luca Signorelli",
+    "year": "c. 1487–1488",
+    "image": "/images/uffizi-holy-family-signorelli.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "124 cm (diameter)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/holy-family-signorelli"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-holy-family-signorelli-1",
+      "order": 1,
+      "title": "A tondo for the Guelph captains",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Signorelli painted this round Holy Family for the audience hall of the Captains of the Guelph Party in Florence, as Vasari records; the big figures fill the circle while Mary reads and the Child turns to Joseph.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/holy-family-signorelli",
+        "https://www.gutenberg.org/ebooks/28420",
+        "https://en.wikipedia.org/wiki/Parte_Guelfa_Holy_Family"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A round painting. Mary, the baby Jesus and Joseph are so big that they fill almost the whole circle.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Vasari called this round picture of Our Lady a very beautiful work."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where in Florence did this round painting hang?",
+          "choices": [
+            {
+              "label": "In the Medici family's bedroom",
+              "next": "b1a"
+            },
+            {
+              "label": "In the audience hall of the Captains of the Guelph Party",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Over the cathedral's high altar",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Round paintings were often made for homes.",
+            "truth": "It hung in the audience hall of the Captains of the Guelph Party.",
+            "evidence": "Vasari, Lives; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Vasari records it in their audience chamber, and the painting is named after them.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Holy Families often hang in churches.",
+            "truth": "It hung in the audience hall of the Captains of the Guelph Party.",
+            "evidence": "Vasari, Lives; Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is Mary doing?",
+          "choices": [
+            {
+              "label": "Sewing a little shirt",
+              "next": "b2a"
+            },
+            {
+              "label": "Feeding the baby",
+              "next": "b2b"
+            },
+            {
+              "label": "Reading a book",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not sewing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mary is sometimes shown sewing.",
+            "truth": "She is reading a book.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not feeding.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Madonnas nurse the Child.",
+            "truth": "She is reading a book.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In her wide red robe, she is absorbed in a book on her lap.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where is the Child looking?",
+          "choices": [
+            {
+              "label": "Up at Joseph",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Out at us",
+              "next": "b3b"
+            },
+            {
+              "label": "Down at the book",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Jesus turns his gaze to Saint Joseph, who bends over him."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not at us.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painted children look straight out.",
+            "truth": "He turns to look at Joseph.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not at the book.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mary is reading, so he might read too.",
+            "truth": "He turns to look at Joseph.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}
