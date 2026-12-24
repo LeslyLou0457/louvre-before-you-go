@@ -184,6 +184,21 @@ function Architecture({
     }
     for (let x = 60; x < width; x += 120) add(blob(x - 2, -6, 4, cb + 6, r, 0.4), "#d9b45a");
     add(blob(-6, cb - 6, W, 6, r, 0.4), "#d9b45a");
+  } else if (look.ceiling === "painted-beams") {
+    // Beams painted blue and green, with gold lozenges and dots (the Palace Museum's halls).
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#2f6e8e");
+    add(blob(-6, cb * 0.5, W, cb * 0.5 + 2, r, 1), "#3f7a5a");
+    for (let x = 0; x < width; x += 60) {
+      out.push(
+        <path key={k("h")} d={`M${x + 6} ${cb / 2}L${x + 18} ${cb * 0.15}L${x + 42} ${cb * 0.15}L${x + 54} ${cb / 2}L${x + 42} ${cb * 0.85}L${x + 18} ${cb * 0.85}Z`} fill="none" stroke="#d9b45a" strokeWidth={2} />,
+      );
+      add(blob(x + 26, cb / 2 - 4, 8, 8, r, 0.6), "#d9b45a");
+    }
+  } else if (look.ceiling === "eaves") {
+    // Open sky over a courtyard, under the yellow glazed-tile eaves of a hall (the Palace Museum).
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#dfe9ee");
+    add(blob(-6, cb * 0.35, W, cb * 0.4, r, 0.8), "#e3a92f");
+    for (let x = 0; x < width; x += 12) add(blob(x, cb * 0.72, 9, cb * 0.2, r, 0.5), "#b9821c");
   } else {
     add(blob(-6, -6, W, cb + 6, r, 1.2), "#e3edf1");
     for (let x = 4; x < width; x += 28) add(blob(x, 0, 3, cb, r, 0.4), "#b8c2c7");
@@ -195,6 +210,11 @@ function Architecture({
   if (look.walls === "plain") {
     add(blob(-6, cb, W, ch, r, 1.2), look.wall);
     add(blob(-6, cb + ch - 4, W, 3, r, 0.4), look.wain, 0.6);
+  } else if (look.walls === "red-columns") {
+    // A painted architrave: green over blue, edged in gold.
+    add(blob(-6, cb, W, ch, r, 1.2), "#3f7a5a");
+    add(blob(-6, cb + ch * 0.45, W, ch * 0.55, r, 1), "#2f6e8e");
+    add(blob(-6, cb + ch - 3, W, 3, r, 0.4), look.trim);
   } else {
     add(blob(-6, cb, W, ch, r, 1.2), look.cornice);
     for (let x = 2; x < width; x += 11) add(blob(x, cb + 2, 6, ch * 0.32, r, 0.5), look.wain);
@@ -224,8 +244,23 @@ function Architecture({
       add(blob(x0 + 4, top + 18, x1 - x0 - 8, bottom - top - 36, r, 0.8), look.wall);
     }
   }
+  if (look.walls === "red-columns" && panels) {
+    // Lattice window panels between the columns, red on red.
+    const edges = [0, ...posts, width];
+    for (let i = 0; i + 1 < edges.length; i++) {
+      const x0 = edges[i] + 26, x1 = edges[i + 1] - 26;
+      if (x1 - x0 < 40) continue;
+      add(blob(x0, top + 6, x1 - x0, (bottom - top) * 0.34, r, 0.6), look.wain);
+      for (let x = x0 + 6; x < x1 - 4; x += 9) add(blob(x, top + 8, 2, (bottom - top) * 0.34 - 4, r, 0.3), look.cornice, 0.8);
+    }
+  }
   for (const x of posts) {
-    if (look.walls === "columns") {
+    if (look.walls === "red-columns") {
+      // A round lacquered column on a pale stone base.
+      add(blob(x - 10, top - 4, 20, g.floor - top + 4, r, 0.6), "#a8322a");
+      add(blob(x + 2, top - 4, 4, g.floor - top + 4, r, 0.4), "#c9533f", 0.8);
+      add(blob(x - 14, g.floor - 10, 28, 12, r, 0.6), "#e3ddd0");
+    } else if (look.walls === "columns") {
       for (const dx of [-12, 12]) {
         add(blob(x + dx - 7, top + 10, 14, bottom - top - 10, r, 0.6), "#d8c3bb");
         add(blob(x + dx + 2, top + 10, 4, bottom - top - 10, r, 0.4), "#bfa79e");
@@ -284,6 +319,17 @@ function Architecture({
       out.push(<ellipse key={k("f")} cx={x} cy={g.floor + fh / 2} rx={34} ry={fh / 2 - 14} fill="#9e3b33" />);
       out.push(<ellipse key={k("f")} cx={x} cy={g.floor + fh / 2} rx={14} ry={Math.max(3, fh / 2 - 22)} fill="#e9d8a8" />);
     }
+  } else if (look.floor === "gold-brick") {
+    // Large square dark grey bricks laid in a grid (the "gold bricks" of the palace halls).
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#6f6c67");
+    const fh = g.height - g.floor;
+    add(blob(-6, g.floor + fh / 2 - 1, W, 2, r, 0.4), "#4c4a46");
+    for (let x = 0; x < width; x += 44) add(blob(x, g.floor + 2, 2, fh, r, 0.4), "#4c4a46");
+  } else if (look.floor === "courtyard") {
+    // Paving stones of a courtyard, with the pale central stone path.
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cfc6b4");
+    for (let x = -40; x < width + 40; x += 40) add(`M${x} ${g.floor + 2}L${x + 3} ${g.floor + 2}L${x - 37} ${g.height}L${x - 40} ${g.height}Z`, "#b8ae9b");
+    add(blob(-6, g.floor + (g.height - g.floor) * 0.45, W, (g.height - g.floor) * 0.3, r, 0.6), "#e1dbcc");
   } else {
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cbbfa8");
     for (let y = g.floor + 22; y < g.height; y += 24) add(blob(-6, y, W, 2, r, 0.4), "#b0a389");
@@ -674,7 +720,7 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
               <g clipPath={`url(#${fid}-c${i})`}>
                 <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
                 <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : "#b0a389"} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : d.look.floor === "gold-brick" ? "#4c4a46" : "#b0a389"} />
               </g>
               {gl ? (
                 <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />

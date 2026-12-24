@@ -12,7 +12,7 @@
 //
 // viewBox 0 0 180 120, facing right, paws on y = 112.
 
-import { INK, PINK, LULU_CAP, TT_CAP, VIOLA_SCARF, beret, blob, cap, strawHat, type CatLook, eyes, filters, mouthW, muzzle, nose, stripe, whiskers } from "./cats3";
+import { INK, PINK, KNOT_SCARF, LULU_CAP, TT_CAP, VIOLA_SCARF, beret, blob, cap, strawHat, tigerHat, type CatLook, eyes, filters, mouthW, muzzle, nose, stripe, whiskers } from "./cats3";
 
 type Side = {
   fur: string;
@@ -84,14 +84,20 @@ ${leg(u, "gc-leg-bn", 54, 82, 50, c.fur, c.legW)}${leg(u, "gc-leg-fn", 106, 82, 
 </svg>`;
 }
 
-/** Lulu side-on, in her red beret (a red cap at the NGA, a straw hat at the Uffizi). */
+/** Lulu side-on, in her red beret (a red cap at the NGA, a straw hat at the Uffizi, a tiger-head hat at the Palace Museum). */
 export function luluSideSvg(u: string, look: CatLook = "paris"): string {
   const hat =
-    look === "usa" ? cap(139, 30, 0.62, u, { ...LULU_CAP, side: true, rot: -4 }) : look === "florence" ? strawHat(138, 24, 0.55, u, -4) : beret(141, 26, 0.6, u);
+    look === "usa"
+      ? cap(139, 30, 0.62, u, { ...LULU_CAP, side: true, rot: -4 })
+      : look === "florence"
+        ? strawHat(138, 24, 0.55, u, -4)
+        : look === "beijing"
+          ? tigerHat(139, 34, 0.62, u, -4)
+          : beret(141, 26, 0.6, u);
   return side(u, LULU, hat);
 }
 
-/** TT side-on, in his necktie (and his navy cap at the NGA; his violet scarf in place of the tie at the Uffizi). */
+/** TT side-on, in his necktie (and his navy cap at the NGA; his violet scarf at the Uffizi and his knotted red scarf at the Palace Museum in place of the tie). */
 export function ttSideSvg(u: string, look: CatLook = "paris"): string {
-  return side(u, TT, `<g filter="url(#p${u})" transform="translate(${137 - 100 * 0.42} ${70 - 110 * 0.42}) scale(.42)">${look === "florence" ? VIOLA_SCARF : TIE}</g>` + (look === "usa" ? cap(137, 30, 0.6, u, TT_CAP) : ""));
+  return side(u, TT, `<g filter="url(#p${u})" transform="translate(${137 - 100 * 0.42} ${70 - 110 * 0.42}) scale(.42)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF : TIE}</g>` + (look === "usa" ? cap(137, 30, 0.6, u, TT_CAP) : ""));
 }

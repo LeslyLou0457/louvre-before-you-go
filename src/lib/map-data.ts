@@ -11,6 +11,7 @@
 
 import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/doodles/map";
 import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
+import { buildPalaceMap, PALACE_PARTS } from "@/doodles/map-palace";
 import { buildUffiziMap, UFFIZI_BUILDINGS } from "@/doodles/map-uffizi";
 import { floorLabel, isOffView } from "./book";
 import { getBook, type BookChapter, type BookWork } from "./catalogue";
@@ -97,6 +98,12 @@ const WORDS: Record<string, Omit<MapWords, "namedFloors" | "roomWord">> = {
     start: "the Grand Ducal Staircase",
     aria: "Schematic map of the Uffizi, a long U-shaped building between the Piazza della Signoria and the Arno. The building is a button.",
   },
+  "palace-museum": {
+    heading: "Three parts of one palace",
+    unit: "part",
+    start: "the Meridian Gate",
+    aria: "Schematic map of the Palace Museum: the walled palace with its moat, the Outer Court in the south, the Inner Court behind it and the Palace of Tranquil Longevity in the north-east. Each part is a button.",
+  },
 };
 
 /** The museums whose map is drawn, for the map pages. */
@@ -166,7 +173,8 @@ export function getMapData(museum = "louvre"): MapData {
     };
   });
 
-  const names: readonly string[] = museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : NGA_BUILDINGS;
+  const names: readonly string[] =
+    museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : museum === "palace-museum" ? PALACE_PARTS : NGA_BUILDINGS;
   const text = Object.fromEntries(
     names.map((n) => {
       const w = wings.find((x) => x.name === n)!;
@@ -183,7 +191,9 @@ export function getMapData(museum = "louvre"): MapData {
         ? buildLouvreMap(text as Record<WingName, { ariaLabel: string; levels: string }>)
         : museum === "uffizi"
           ? buildUffiziMap(text)
-          : buildNgaMap(text),
+          : museum === "palace-museum"
+            ? buildPalaceMap(text)
+            : buildNgaMap(text),
     wings,
     chapters,
     offMap: book.chapters.reduce((n, c) => n + c.works.length, 0) - onMap.length,

@@ -34,6 +34,8 @@ const leslyIntro = (callName: string, museum: string) =>
     ? `Hi there, friend! I'm Lesly, a student at UVA in Virginia, and today I'll be your guide through the ${callName}'s world of art!`
     : museum === "uffizi"
     ? `Ciao, friend! I'm Lesly, a UVA student on a semester in Florence, and today I'll be your guide through the ${callName}'s world of art!`
+    : museum === "palace-museum"
+    ? `Nǐ hǎo, friend! I'm Lesly, a UVA student on a semester in Beijing, and today I'll be your guide through the ${callName}'s treasures!`
     : `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
 
 type Props = {
