@@ -290,6 +290,50 @@ export function UffiziDoodle(p: DoodleProps) {
   );
 }
 
+/** The Palace Museum's cover drawing: the Meridian Gate from the south, its wings reaching forward, on its red base. */
+export function PalaceDoodle(p: DoodleProps) {
+  const red = "#b83a2b";
+  const redD = "#8e2a20";
+  const yellow = "#e3a92f";
+  const yellowD = "#b9821c";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 18 C9 10 23 7 37 7.6 C48 8 58 10.4 59.8 15.2 C57 16.6 51 15.2 46 16.2 C39 17.6 32 16 25 17.2 C17 18.6 9 21.2 4 18 Z" fill="#c4dcf2" />
+      <path d="M11 12.4 C19 10.4 29 9.8 36 10.4 M40 11.8 C46 11.6 52 12.4 55.6 13.8" fill="none" stroke="#fffdf8" strokeWidth="1.2" strokeLinecap="round" />
+      {/* the wings reaching forward, a pavilion at each end */}
+      <path d="M14 27 L4 30 L4 38.4 L14 38.4 Z M50 27 L60 30 L60 38.4 L50 38.4 Z" fill={redD} />
+      <path d="M2.6 26 Q4.6 25 6.6 23 L9 23 Q11 25 12.8 26 Z M51.2 26 Q53 25 55 23 L57.4 23 Q59.4 25 61.4 26 Z" fill={yellow} />
+      <rect x="3.6" y="26" width="8.6" height="4" fill={red} />
+      <rect x="51.8" y="26" width="8.6" height="4" fill={red} />
+      {/* the red base with three arched gateways */}
+      <rect x="14" y="25" width="36" height="13.4" fill={red} />
+      <path d="M29.6 38.4 L29.6 33 Q32 30.4 34.4 33 L34.4 38.4 Z M22.4 38.4 L22.4 34.4 Q24 32.6 25.6 34.4 L25.6 38.4 Z M38.4 38.4 L38.4 34.4 Q40 32.6 41.6 34.4 L41.6 38.4 Z" fill="#3a2a22" />
+      {/* the gate tower: red columns, a painted beam, two yellow roofs */}
+      <rect x="20" y="17.4" width="24" height="7.6" fill={red} />
+      <rect x="20" y="17.4" width="24" height="1.6" fill="#2f6e8e" />
+      <g fill={redD}>
+        {[22, 26, 30, 34, 38, 42].map((x) => (
+          <rect key={x} x={x - 0.4} y="19" width="0.8" height="6" />
+        ))}
+      </g>
+      <path d="M15.6 18 Q18 17 20 14.6 L44 14.6 Q46 17 48.4 18 Q32 16.8 15.6 18 Z" fill={yellow} />
+      <path d="M18.6 13.4 Q21 12.4 23 10 L41 10 Q43 12.4 45.4 13.4 Q32 12.4 18.6 13.4 Z" fill={yellow} />
+      <rect x="22" y="13.2" width="20" height="1.6" fill={red} />
+      <path d="M23 10 L41 10" stroke={yellowD} strokeWidth="1.2" />
+      {/* the ground band with the name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#ece8de" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="7.4" fontWeight="700" letterSpacing="0.6" fill={red} style={{ fontFamily: "var(--font-hand)" }}>
+        PALACE MUSEUM
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        BEIJING
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;

@@ -13,7 +13,9 @@ export type Ceiling =
   | "glass" // a glass roof on light metal bars
   | "pyramids" // a ceiling of glass pyramids in a triangle grid (the NGA's East Building)
   | "grotesque" // small painted bays with thin red frames, scrolls and a medallion (the Uffizi's corridors)
-  | "lacquer"; // a red dome set with mother-of-pearl shells, on gold ribs (the Uffizi's Tribune)
+  | "lacquer" // a red dome set with mother-of-pearl shells, on gold ribs (the Uffizi's Tribune)
+  | "painted-beams" // beams painted blue and green with gold (the Palace Museum's halls)
+  | "eaves"; // open sky under yellow glazed-tile eaves (the Palace Museum's courtyards)
 
 /** How the wall between the cornice and the dado is dressed. */
 export type Walls =
@@ -22,10 +24,12 @@ export type Walls =
   | "red-gold" // red walls, gold frieze and gold rails
   | "gilt-panels" // gilded panels and pilasters
   | "stone" // dressed stone courses
-  | "plain"; // smooth white walls, no mouldings (a modern gallery)
+  | "plain" // smooth white walls, no mouldings (a modern gallery)
+  | "red-columns"; // red walls and lacquered columns under a painted architrave, lattice panels (the Palace Museum)
 
 // green-grey: the NGA Rotunda's green and grey marble; inlaid: coloured marble set in a pale floor (the Uffizi's Tribune)
-export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid";
+// gold-brick: the large dark grey floor bricks of the Palace Museum's halls; courtyard: its paved courtyards
+export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid" | "gold-brick" | "courtyard";
 
 /** One feature a single room is known for, drawn once in that room. */
 export type Feature =

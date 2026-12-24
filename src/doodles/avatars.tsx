@@ -368,8 +368,8 @@ const INK = "#1f1f1f";
 type Drawing = { body: string; eyes: string; mouth: string; mouthOpen: string };
 
 const AVATARS: Record<AvatarId, Drawing> = { ...HEADS, guide: leslyAvatar("lesly") };
-/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi). */
-const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence") };
+/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi, her porcelain headscarf at the Palace Museum). */
+const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence"), beijing: leslyAvatar("leslycn", "beijing") };
 
 /** The part of the 200-unit drawing that fills the circle. Lesly's ears and wrap need more room. */
 const VIEW: Partial<Record<AvatarId, string>> = { guide: "translate(32 32) scale(0.37) translate(-100 -106)" };

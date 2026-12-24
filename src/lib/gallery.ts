@@ -45,7 +45,7 @@ export type GalleryChapter = {
 };
 
 /** Departments hung in frames: the Louvre's ("Paintings") and the NGA's classification ("Painting"). */
-const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings", "Painting"]);
+const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings", "Painting", "Calligraphy"]);
 
 /** Width and height from a baseline or progressive JPEG's SOF marker, or null if it can't be read. */
 export function jpegSize(file: string): { w: number; h: number } | null {
