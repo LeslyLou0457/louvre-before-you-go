@@ -344,6 +344,13 @@
 //                short dark hair, pointed beard, white collar.
 //   agasias, euphronios, ibnalzayn, erhart, latour, cope, duflos, blanck
 //                Imagined portraits: dress of the time and place, plain faces.
+//   zhangzeduan  a Song official's black futou with long straight wings and a
+//                green round-collared robe (the 1186 inscription on his scroll
+//                calls him a Hanlin academician). Imagined portrait.
+//   wangximeng   a student of the Song court painting school, aged 18: a soft
+//                futou with hanging ties, a pale-blue robe. Imagined portrait.
+//   guhongzhong  a Southern Tang court painter: black futou with soft ties,
+//                dark-red round-collared robe, short beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

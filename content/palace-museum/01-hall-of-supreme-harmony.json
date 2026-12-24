@@ -1,0 +1,284 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-supreme-harmony",
+    "title": "The Hall of Supreme Harmony",
+    "artist": "Rebuilt for the Qing emperors",
+    "year": "Rebuilt 1695",
+    "image": "/images/palace-museum-hall-of-supreme-harmony.jpg",
+    "imageCredit": "Photo: Balon Greyjoy, via Wikimedia Commons · CC0",
+    "medium": "Wood, brick and glazed tile, on a marble terrace",
+    "dimensions": "11 bays wide, about 35 m high with its terrace",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236465.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-supreme-harmony-1",
+      "order": 1,
+      "title": "The hall of ten beasts",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Hall of Supreme Harmony is the biggest hall of the Forbidden City, the only one with ten figures on its roof corners; emperors were enthroned and married here.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236465.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "You've crossed the Meridian Gate and the Gate of Supreme Harmony. Now, on a three-tier marble terrace, stands the biggest hall in the Forbidden City.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Ready, friend? This is the hall the emperors saved for their greatest days."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Little figures line the roof corners. How many does this hall have?",
+          "choices": [
+            {
+              "label": "Five",
+              "next": "b1a"
+            },
+            {
+              "label": "Ten",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nine, the emperor's number",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Five is for lesser halls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many palace buildings have three or five.",
+            "truth": "This hall has ten, more than any other old building.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Ten figures: no other old building in China has that many.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not nine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nine is the number tied to the emperor.",
+            "truth": "The hall has ten figures.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was the hall used for?",
+          "choices": [
+            {
+              "label": "The emperor's bedroom",
+              "next": "b2a"
+            },
+            {
+              "label": "A library for the imperial books",
+              "next": "b2b"
+            },
+            {
+              "label": "Great ceremonies, like crowning an emperor or his wedding",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Nobody slept here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the grandest building, so it seems like the emperor's home.",
+            "truth": "It was kept for great ceremonies, such as enthronements and imperial weddings.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a library.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace did keep great collections.",
+            "truth": "It was the hall of great ceremonies.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Emperors were enthroned and married here, and new empresses were named here.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Step inside. Above the throne, the ceiling rises into a deep carved well.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What looks down from the ceiling above the throne?",
+          "choices": [
+            {
+              "label": "A coiled dragon holding a ball in its mouth",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A painted sun with twelve rays",
+              "next": "b3b"
+            },
+            {
+              "label": "A phoenix with spread wings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A coiled dragon hangs its head down, a pearl or set of metal balls in its mouth.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a sun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A ceiling over a throne could show heaven.",
+            "truth": "It is a coiled dragon with a ball in its mouth.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a phoenix.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The phoenix is another imperial bird.",
+            "truth": "It is a coiled dragon.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What covers the floor of the hall?",
+          "choices": [
+            {
+              "label": "Polished marble slabs",
+              "next": "b4a"
+            },
+            {
+              "label": "Real gold plates",
+              "next": "b4b"
+            },
+            {
+              "label": "\"Golden bricks\", special baked paving bricks",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Marble is outside, on the terrace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The terrace below the hall is white marble.",
+            "truth": "The floor is laid with \"golden bricks\".",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not real gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are called golden bricks.",
+            "truth": "They are specially baked paving bricks from Suzhou.",
+            "evidence": "Wikipedia; Palace Museum building page."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Golden bricks: specially baked paving bricks from Suzhou, used in the great halls.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Fires destroyed the hall many times. Today's hall was rebuilt under which emperor?",
+          "choices": [
+            {
+              "label": "The Yongle Emperor of the Ming, its first builder",
+              "next": "b5a"
+            },
+            {
+              "label": "The Kangxi Emperor of the Qing, in 1695",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "The last emperor, Puyi",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not the first hall.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The palace was first built under him, finished around 1420.",
+            "truth": "Fires destroyed it many times; today's hall was rebuilt in 1695.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Today's hall is the one rebuilt in 1695, in the Kangxi reign."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not Puyi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the last to live in the palace.",
+            "truth": "It was rebuilt in 1695.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

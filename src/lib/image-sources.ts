@@ -20,6 +20,14 @@
 // (artwork.imageCredit); the About page links each photo to this page.
 
 export const IMAGE_SOURCE: Record<string, string> = {
+  // Palace Museum (PRODUCT.md "05 · Five museums"): public-domain scans of the scrolls and free-licence
+  // photos on Wikimedia Commons. A handscroll is many metres long, so its level shows one section,
+  // cut from the Commons file named here and said so in the credit ("Section of the scroll").
+  "palace-museum-hall-of-supreme-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Supreme_Harmony_courtyard-1.jpg",
+  "palace-museum-along-the-river-during-the-qingming-festival": "https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg",
+  "palace-museum-a-thousand-li-of-rivers-and-mountains": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg",
+  "palace-museum-night-revels-of-han-xizai": "https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
+  "palace-museum-ru-ware-tripod-censer": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

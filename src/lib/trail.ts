@@ -35,6 +35,16 @@ export const TRAILS: Record<string, readonly string[]> = {
     "uffizi-madonna-of-the-goldfinch-1",
     "uffizi-venus-of-urbino-1",
   ],
+  // Five of the Palace Museum's best-known treasures (24 Dec 2026), in walking order: the Hall of
+  // Supreme Harmony, the three scrolls of the Painting and Calligraphy Gallery (Hall of Literary Glory),
+  // then the Ru censer of the Ceramics Gallery (Hall of Martial Valour). No close-up rounds for now.
+  "palace-museum": [
+    "palace-museum-hall-of-supreme-harmony-1",
+    "palace-museum-along-the-river-during-the-qingming-festival-1",
+    "palace-museum-a-thousand-li-of-rivers-and-mountains-1",
+    "palace-museum-night-revels-of-han-xizai-1",
+    "palace-museum-ru-ware-tripod-censer-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

@@ -1510,6 +1510,46 @@ for i, (cx, cy, r) in enumerate([(60, 92, 15), (58, 118, 14), (60, 144, 13), (14
 g += plain(2307, "#F0C8AC") + P("M64,94 C60,60 82,48 100,48 C118,48 140,60 136,94 C128,78 114,72 100,72 C86,72 72,78 64,94Z", "#2E221C")
 NEW["blanck"] = (g, eyes(108, c="#2E221C"), mouth(132, "#B06A5A"))
 
+# ---- Palace Museum heads, batch 1 (24 Dec 2026): imagined portraits ----
+# No likeness of these three painters survives, so each is drawn in the dress of his court and time
+# and labelled "Imagined portrait" in the app. Faces are plain: no feature is a claim about the man.
+def futou(col="#1A1818"):
+    """A black futou: the stiff gauze cap of Tang and Song officials, with a raised back crown."""
+    return (P("M66,84 C62,52 82,40 100,40 C118,40 138,52 134,84 C122,76 78,76 66,84Z", col)
+            + P(blob(100, 44, 22, 17, 3001, .08, 10), col) + S("M68,80 C84,72 116,72 132,80", "#3A3634", 2, .7))
+def round_collar(robe, inner):
+    """A round-collared robe (yuanling pao) over a white under-collar."""
+    return P(SH, robe) + P("M80,150 C86,140 114,140 120,150 C114,158 86,158 80,150Z", inner) + S("M78,150 C86,160 114,160 122,150", "#2A2220", 2, .5)
+CN_SKIN, CN_HAIR = "#EECAA8", "#1E1A18"
+def cn_hair(): return P("M68,98 C64,78 80,68 100,68 C120,68 136,78 132,98 C124,86 112,82 100,82 C88,82 76,86 68,98Z", CN_HAIR)
+
+# --- Zhang Zeduan (Northern Song, active early 1100s): the 1186 inscription on his scroll calls him a
+# Hanlin academician, so he wears a Song official's futou with its long straight wings and a green
+# round-collared robe.
+g = round_collar("#3E6A52", "#F2EEE6") + P(NECK, "#E6C09E") + P(FACE, CN_SKIN) + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D8A486")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M96,136 C98,146 102,146 104,136 L102,150 L98,150Z", CN_HAIR)
+g += futou() + P("M8,66 L68,70 L68,75 L8,72Z", "#1A1818") + P("M192,66 L132,70 L132,75 L192,72Z", "#1A1818")
+NEW["zhangzeduan"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B0605A"))
+
+# --- Wang Ximeng (Northern Song, 1096-1119): a student of the court painting school, 18 when he painted
+# A Thousand Li; a soft futou with its ties hanging behind, a plain pale-blue robe, no beard.
+g = P(blob(70, 128, 6, 26, 3011, .3, 8), "#1A1818") + P(blob(130, 128, 6, 26, 3012, .3, 8), "#1A1818")
+g += round_collar("#8AA6BE", "#F6F2EA") + P(NECK, "#EAC6A4") + P(FACE, "#F0CEAE") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#DAA88A")
+g += futou("#222020")
+NEW["wangximeng"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#C0645A"))
+
+# --- Gu Hongzhong (Southern Tang, 10th century): a painter-in-attendance at Li Yu's court; a black futou
+# with soft ties, a dark-red round-collared robe and a short beard.
+g = P(blob(68, 126, 6, 24, 3021, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3022, .3, 8), "#1A1818")
+g += round_collar("#7A2E2A", "#F2EEE6") + P(NECK, "#E2BC9A") + P(FACE, "#EBC6A2") + cn_hair()
+g += brows(CN_HAIR, 2.6) + lids("#C08E70") + nosep("#D4A080")
+g += P(BEARD_P, "#2A2420", .9) + P(MOUST, "#2A2420")
+g += futou()
+NEW["guhongzhong"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

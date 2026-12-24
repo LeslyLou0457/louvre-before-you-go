@@ -1,0 +1,289 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-night-revels-of-han-xizai",
+    "title": "The Night Revels of Han Xizai",
+    "artist": "Gu Hongzhong (Song dynasty copy)",
+    "year": "Song dynasty copy of a Five Dynasties work",
+    "image": "/images/palace-museum-night-revels-of-han-xizai.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "28.7 × 335.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228200.html"
+  },
+  "speakers": {
+    "guhongzhong": {
+      "name": "Gu Hongzhong",
+      "kind": "artist",
+      "avatar": "guhongzhong"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-night-revels-of-han-xizai-1",
+      "order": 1,
+      "title": "A party seen by a spy",
+      "start": "n1",
+      "narrator": "guhongzhong",
+      "takeaway": "Ordered by the ruler of the Southern Tang, Gu Hongzhong watched a night party at the minister Han Xizai's house and painted it from memory in five scenes; the Palace Museum's scroll is a Song copy.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228200.html",
+        "https://en.wikipedia.org/wiki/The_Night_Revels_of_Han_Xizai",
+        "https://en.wikipedia.org/wiki/Gu_Hongzhong"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A party at night, in five scenes, divided by tall screens. The host, a minister of the Southern Tang, wears a tall hat and a long beard.",
+          "voice": {
+            "speaker": "guhongzhong",
+            "kind": "imagined",
+            "text": "I was a guest that night. Well, sort of a guest."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why was Gu Hongzhong at the party?",
+          "choices": [
+            {
+              "label": "He was Han Xizai's best friend",
+              "next": "b1a"
+            },
+            {
+              "label": "The ruler sent him to watch, then paint it from memory",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He was paid to paint the guests' portraits",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a friend.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene feels close and private.",
+            "truth": "The ruler sent him to watch Han in secret.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Li Yu, the ruler of the Southern Tang, sent him to watch in secret and paint what he saw.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Nobody hired him there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters were often paid to paint parties.",
+            "truth": "The ruler sent him to spy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The old books disagree on why the ruler wanted the picture. Which reason appears?",
+          "choices": [
+            {
+              "label": "To shame Han Xizai for his wild parties",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To give Han a gift for his birthday",
+              "next": "b2b"
+            },
+            {
+              "label": "To teach court painters to draw musicians",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, that is one account. Another says the ruler wanted to see what Han was like before trusting him with high office. The books disagree.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a gift for Han's birthday.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A painting of a party sounds like a present.",
+            "truth": "One account says it was to shame Han; another, to check on him before giving him high office.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a lesson.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scroll is full of musicians.",
+            "truth": "The accounts say it was to shame or to check on Han.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the second scene, the dancer Wang Wushan dances. Han Xizai himself beats the drum for her.",
+          "voice": {
+            "speaker": "guhongzhong",
+            "kind": "imagined",
+            "text": "The host on the drum, the whole room watching her. Well, almost the whole room."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who in the dance scene is not watching the dancer?",
+          "choices": [
+            {
+              "label": "The drummer himself, Han Xizai",
+              "next": "b3a"
+            },
+            {
+              "label": "A servant asleep in the corner",
+              "next": "b3b"
+            },
+            {
+              "label": "A monk, Han's friend Deming",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Han plays on.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A drummer might look at his drum.",
+            "truth": "The monk Deming stands apart with his hands joined and his head bowed.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Nobody sleeps.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is late at night.",
+            "truth": "The monk Deming turns away, embarrassed.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The monk Deming joins his hands and bows his head, embarrassed by the party.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How does the last scene end the night?",
+          "choices": [
+            {
+              "label": "The guests fall asleep at the table",
+              "next": "b4a"
+            },
+            {
+              "label": "Han waves goodbye, drumsticks still in hand",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The ruler arrives in person",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No one sleeps.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the end of a long night.",
+            "truth": "Han waves goodbye to his guests, drumsticks still in hand.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Han sees his guests off, still holding the drumsticks, while one guest lingers to chat with a young woman.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The ruler never appears.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the one who wanted to know.",
+            "truth": "Han sees off his guests.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Another painter, Zhou Wenju, also painted the party. What happened to his version?",
+          "choices": [
+            {
+              "label": "It is lost; only Gu Hongzhong's composition survives",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "It hangs beside this one in the palace",
+              "next": "b5b"
+            },
+            {
+              "label": "Li Yu burned it in anger",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Zhou's picture is lost. Gu's survives, as the Song copy in the Palace Museum."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Palace Museum holds many old paintings.",
+            "truth": "Zhou Wenju's version is lost.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No such story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like court drama.",
+            "truth": "It is simply lost.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
