@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-sant-anna-metterza",
+    "title": "Virgin and Child with Saint Anne (Sant'Anna Metterza)",
+    "artist": "Masolino and Masaccio",
+    "year": "c. 1424–1425",
+    "image": "/images/uffizi-sant-anna-metterza.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "175 × 103 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/saint-anne-masaccio"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-sant-anna-metterza-1",
+      "order": 1,
+      "title": "Three in a row",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Masolino and Masaccio painted Saint Anne behind Mary and the Child for Sant'Ambrogio in Florence, and sources split the work between the two painters differently.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/saint-anne-masaccio",
+        "https://www.gutenberg.org/ebooks/25759",
+        "https://en.wikipedia.org/wiki/Virgin_and_Child_with_Saint_Anne_(Masaccio)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall old woman sits behind a young mother, and the mother holds a sturdy baby on her knee. Angels crowd round the throne.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Grandmother, mother, child. Stacked like a family photo."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is Mary sitting?",
+          "choices": [
+            {
+              "label": "On a throne of her own",
+              "next": "b1a"
+            },
+            {
+              "label": "On her mother Anne's lap",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the ground",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again behind her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Madonnas usually sit on thrones.",
+            "truth": "She sits on her mother Anne's lap.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Anne sits behind and above her, guarding her daughter and grandson.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not on the ground.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some Madonnas sit humbly on the ground.",
+            "truth": "She sits on Anne's lap.",
+            "evidence": "Vasari, Lives; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which church was it painted for?",
+          "choices": [
+            {
+              "label": "Sant'Ambrogio in Florence",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Brancacci Chapel",
+              "next": "b2b"
+            },
+            {
+              "label": "Florence Cathedral",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Vasari saw it there, by the door to the nuns' parlour.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Brancacci Chapel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both painters worked there.",
+            "truth": "Sant'Ambrogio in Florence.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The cathedral is Florence's main church.",
+            "truth": "Sant'Ambrogio.",
+            "evidence": "Uffizi object page; Vasari, Lives; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who painted which part?",
+          "choices": [
+            {
+              "label": "Masaccio painted it all",
+              "next": "b3a"
+            },
+            {
+              "label": "Masolino painted it all",
+              "next": "b3b"
+            },
+            {
+              "label": "Mary and the Child are Masaccio's; most of the rest is Masolino's: sources differ on Anne",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Vasari thought so; today's sources split it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vasari lists it under Masaccio alone.",
+            "truth": "Sources divide it between Masolino and Masaccio.",
+            "evidence": "Vasari, Lives; Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not all Masolino.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was the older painter.",
+            "truth": "Mary and the Child are given to Masaccio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. The Uffizi gives Anne to Masolino; Wikipedia says her worn figure is hard to judge and her hand may be Masaccio's."
+        }
+      }
+    }
+  ]
+}
