@@ -85,6 +85,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-adoration-of-the-child-correggio": "https://commons.wikimedia.org/wiki/File:Correggio_-_La_Vergine_che_adora_il_Bambino_-_Google_Art_Project.jpg",
   "uffizi-adoration-of-the-child-honthorst": "https://commons.wikimedia.org/wiki/File:Gherardo_delle_Notti_o_Gheritt_van_Hontorst_-_Adorazione_del_Bambino_-_Google_Art_Project.jpg",
   "uffizi-vigee-le-brun-self-portrait": "https://commons.wikimedia.org/wiki/File:Self-portrait_(by_Elisabeth_Vigée-Lebrun)_–_Galleria_degli_Uffizi,_Florence.jpg",
+  "uffizi-holy-family-signorelli": "https://commons.wikimedia.org/wiki/File:Signorelli,_sacra_famiglia_di_parte_guelfa,_uffizi,_diam._124_cm.jpg",
   "uffizi-sant-anna-metterza": "https://commons.wikimedia.org/wiki/File:Masaccio_Masolino_-_Sant%27Anna_Metterza_-_Google_Art_Project.jpg",
   "uffizi-madonna-della-loggia": "https://commons.wikimedia.org/wiki/File:MadonnaLoggiaBotticelli.jpg",
   "uffizi-incarnation-piero-di-cosimo": "https://commons.wikimedia.org/wiki/File:Piero_di_Cosimo_Incarnation_of_Jesus_01.jpg",
