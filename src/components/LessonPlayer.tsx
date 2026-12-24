@@ -172,7 +172,8 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
             className="soft-fade w-full"
           />
           <p className="font-hand text-lg leading-tight text-muted">Section: {node.section.label}</p>
-          <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />
+          {/* The museum label once, on the first screen; later screens keep room for the scroll. */}
+          {nodeId === lesson.start && <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />}
         </section>
       ) : (
         <section aria-label="Artwork" className="flex items-start gap-3">
