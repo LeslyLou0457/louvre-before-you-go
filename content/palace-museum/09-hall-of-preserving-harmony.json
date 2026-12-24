@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-preserving-harmony",
+    "title": "The Hall of Preserving Harmony",
+    "artist": "Built for the Ming emperors",
+    "year": "First built 1420",
+    "image": "/images/palace-museum-hall-of-preserving-harmony.jpg",
+    "imageCredit": "Photo: Jan Bockaert, via Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "9 bays wide, 29.5 m high",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236434.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-preserving-harmony-1",
+      "order": 1,
+      "title": "The emperor's exam hall",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Hall of Preserving Harmony held the final palace exam; behind it lies the biggest stone carving in the Forbidden City, one slab of nearly 200 tonnes.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236434.html",
+        "https://www.dpm.org.cn/Uploads/File/pdf/ab/1a/71/ab1a7121f7d5e0fed2e5bcba4827ec7f.pdf",
+        "https://en.wikipedia.org/wiki/Hall_of_Preserving_Harmony",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The third hall on the terrace is long and grand, like a smaller copy of the Hall of Supreme Harmony.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Sharpen your brush, friend. Big tests happened here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In the Qing dynasty, what took place in this hall?",
+          "choices": [
+            {
+              "label": "Archery contests for princes",
+              "next": "b1a"
+            },
+            {
+              "label": "The final round of the imperial exam",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The emperor's wedding",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not archery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Qing princes did train in archery.",
+            "truth": "The last stage of the imperial exam was held here.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The palace exam, the last stage of the imperial exams, was held here.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Weddings belonged to the Hall of Supreme Harmony.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The halls on this terrace held great events.",
+            "truth": "In the Qing, this hall held the palace exam.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Behind the hall, a carved stone ramp runs down the middle of the stairs. It is the biggest stone carving in the Forbidden City.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How heavy is that stone?",
+          "choices": [
+            {
+              "label": "About 2 tonnes, like a car",
+              "next": "b2a"
+            },
+            {
+              "label": "About 2,000 tonnes",
+              "next": "b2b"
+            },
+            {
+              "label": "Nearly 200 tonnes",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Much heavier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A ramp on a staircase might seem small.",
+            "truth": "It weighs nearly 200 tonnes.",
+            "evidence": "Palace Museum article; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too heavy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the biggest carving in the palace.",
+            "truth": "It weighs nearly 200 tonnes.",
+            "evidence": "Palace Museum article; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Nearly 200 tonnes, and over 16 metres long.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How was the giant ramp made?",
+          "choices": [
+            {
+              "label": "Carved from one single stone",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Built from many small blocks",
+              "next": "b3b"
+            },
+            {
+              "label": "Cast in concrete in the 1900s",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is one single slab, carved in relief."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not blocks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most big stone works are built up from pieces.",
+            "truth": "It is one single slab.",
+            "evidence": "Palace Museum article; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is old, real stone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A single piece that big seems impossible to move.",
+            "truth": "It is one slab of real stone.",
+            "evidence": "Palace Museum article; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

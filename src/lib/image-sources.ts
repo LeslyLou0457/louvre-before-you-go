@@ -20,6 +20,25 @@
 // (artwork.imageCredit); the About page links each photo to this page.
 
 export const IMAGE_SOURCE: Record<string, string> = {
+  // Palace Museum (PRODUCT.md "05 · Five museums"): public-domain scans of the scrolls and free-licence
+  // photos on Wikimedia Commons. A handscroll is many metres long, so its level shows one section,
+  // cut from the Commons file named here and said so in the credit ("Section of the scroll").
+  "palace-museum-hall-of-supreme-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Supreme_Harmony_courtyard-1.jpg",
+  "palace-museum-along-the-river-during-the-qingming-festival": "https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg",
+  "palace-museum-a-thousand-li-of-rivers-and-mountains": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg",
+  "palace-museum-night-revels-of-han-xizai": "https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
+  "palace-museum-ru-ware-tripod-censer": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
+  "palace-museum-meridian-gate": "https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Forbidden_City)_2015_December_(morning).jpg",
+  "palace-museum-gate-of-supreme-harmony": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_20160826-4.jpg",
+  "palace-museum-hall-of-central-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Central_Harmony-2.jpg",
+  "palace-museum-hall-of-preserving-harmony": "https://commons.wikimedia.org/wiki/File:2015-01-10_Hall_of_Preserving_Harmony_(Forbidden_City).jpg",
+  "palace-museum-palace-of-heavenly-purity": "https://commons.wikimedia.org/wiki/File:Palace_of_Heavenly_Purity_(20220218132818).jpg",
+  "palace-museum-five-oxen": "https://commons.wikimedia.org/wiki/File:%E9%9F%A9%E6%BB%89%E4%BA%94%E7%89%9B%E5%9B%BE%E5%8D%B7.png",
+  "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
+  "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",
+  "palace-museum-nymph-of-the-luo-river": "https://commons.wikimedia.org/wiki/File:%E9%A1%BE%E6%81%BA%E4%B9%8B%E6%B4%9B%E7%A5%9E%E8%B5%8B%E5%9B%BE%E5%8D%B7%EF%BC%88%E5%AE%8B%E6%91%B9%EF%BC%89.png",
+  "palace-museum-guan-ware-vase": "https://commons.wikimedia.org/wiki/File:Celadon_Vase_with_Bowstring_Patterns,_Guan_Ware,_2016-09.jpg",
+  "palace-museum-qin-warrior": "https://commons.wikimedia.org/wiki/File:Dinastia_qin,_guarrieri_e_cavallo_in_terracotta,_dal_mausoleo_di_qin_shihuang,_lintong,_shaanxi,_221-207_ca_ca,_01.jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

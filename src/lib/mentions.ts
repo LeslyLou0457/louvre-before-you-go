@@ -138,6 +138,13 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["cope", "Joseph Cope", /\bJoseph Cope\b/],
   ["duflos", "Augustin Duflos", /\bDuflos\b/],
   ["blanck", "Jakob Blanck", /\bBlanck\b/],
+  ["zhangzeduan", "Zhang Zeduan", /\bZhang Zeduan\b/],
+  ["wangximeng", "Wang Ximeng", /\bWang Ximeng\b/],
+  ["guhongzhong", "Gu Hongzhong", /\bGu Hongzhong\b/],
+  ["hanhuang", "Han Huang", /\bHan Huang\b/],
+  ["yanliben", "Yan Liben", /\bYan Liben\b/],
+  ["wangxizhi", "Wang Xizhi", /\bWang Xizhi\b/],
+  ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
 ];
 
 /** The artists with a head named in `text`, in table order, leaving out `skip` (the level's own speakers). */

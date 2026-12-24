@@ -32,7 +32,10 @@ export function getLevels(museum = "louvre"): Level[] {
       continue;
     }
     const imageAvailable = fs.existsSync(path.join(PUBLIC_DIR, data.artwork.image));
-    for (const lesson of [...data.lessons].sort((a, b) => a.order - b.order)) {
+    for (const raw of [...data.lessons].sort((a, b) => a.order - b.order)) {
+      // A scroll section whose crop isn't in public/ yet falls back to the level photo.
+      const lesson = { ...raw, nodes: Object.fromEntries(Object.entries(raw.nodes).map(([id, n]) =>
+        n.section && !fs.existsSync(path.join(PUBLIC_DIR, n.section.image)) ? [id, { ...n, section: undefined }] : [id, n])) };
       levels.push({
         index: levels.length,
         lesson,

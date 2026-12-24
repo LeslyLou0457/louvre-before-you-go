@@ -67,6 +67,18 @@ export type Zoom = {
   image: string;
 };
 
+/**
+ * Levels only, for a long scroll: the crop of the part of the scroll a screen
+ * talks about (PRODUCT.md "Data format", `section`). Shown enlarged in place
+ * of the level photo.
+ */
+export type Section = {
+  /** Path of the crop under public/, e.g. "/images/sections/qingming/bridge.jpg" (no basePath). */
+  image: string;
+  /** What the crop shows; also its alt text. */
+  label: string;
+};
+
 /** A source as players see it (Close-Up Challenge questions). */
 export type SourceRef = { title: string; url: string };
 
@@ -78,6 +90,8 @@ export type StoryNode = {
   voice?: Voice;
   /** Close-Up Challenge intro nodes only. */
   zoom?: Zoom;
+  /** Levels only: the scroll section this screen shows. */
+  section?: Section;
 };
 
 /**
@@ -105,6 +119,8 @@ export type BranchNode = {
   voice?: Voice;
   /** Wrong-answer branches only. */
   correction?: Correction;
+  /** Levels only: the scroll section this screen shows. */
+  section?: Section;
 };
 
 export type Choice = {
@@ -123,6 +139,8 @@ export type QuestionNode = {
   zoom?: Zoom;
   /** Close-Up Challenge only: shown under the question's merge line. */
   sources?: SourceRef[];
+  /** Levels only: the scroll section this screen shows. */
+  section?: Section;
 };
 
 export type LessonNode = StoryNode | BranchNode | QuestionNode;

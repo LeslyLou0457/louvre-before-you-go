@@ -1,0 +1,284 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-meridian-gate",
+    "title": "The Meridian Gate",
+    "artist": "Built for the Ming emperors",
+    "year": "Built 1420",
+    "image": "/images/palace-museum-meridian-gate.jpg",
+    "imageCredit": "Photo: Morio, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Gate tower 9 bays wide, on a 12 m base",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236454.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-meridian-gate-1",
+      "order": 1,
+      "title": "The emperor's front door",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Meridian Gate is the front gate of the Forbidden City; its middle opening was for the emperor alone, with a few famous exceptions.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236454.html",
+        "https://en.wikipedia.org/wiki/Meridian_Gate",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This is the front gate of the Forbidden City. Two long arms reach forward to hug the courtyard before it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Welcome to the front door, friend. Mind your step: not every door here is yours."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "From the front you see three openings. How many does the gate really have?",
+          "choices": [
+            {
+              "label": "Three, just as you see",
+              "next": "b1a"
+            },
+            {
+              "label": "Five: three in the middle, one on each side",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nine, the emperor's number",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There are more.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Only three openings face you from the front.",
+            "truth": "Two more open at the sides, where the arms begin. Five in all.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Three in the middle and two at the sides: people call it \"three seen, five hidden\".",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not nine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nine is tied to the emperor all over the palace.",
+            "truth": "The gate has five openings.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The middle opening belonged to the emperor. Officials and servants used the side openings.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who else could pass through the emperor's middle opening?",
+          "choices": [
+            {
+              "label": "The empress on her wedding day, and the top three exam scholars",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Any official on New Year's Day",
+              "next": "b2b"
+            },
+            {
+              "label": "Foreign envoys bringing gifts",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The empress came in once, on her wedding day; the top three scholars went out after the palace exam.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not officials.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "New Year brought great ceremonies to the palace.",
+            "truth": "Officials always used the side openings.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not envoys.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Honoured guests might seem to get the best door.",
+            "truth": "Only the empress on her wedding day and the top three scholars shared it.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The gate has a nickname. What is it?",
+          "choices": [
+            {
+              "label": "The Dragon Gate",
+              "next": "b3a"
+            },
+            {
+              "label": "The Gate of Heaven",
+              "next": "b3b"
+            },
+            {
+              "label": "The Five Phoenix Towers",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a dragon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dragons are everywhere in the palace.",
+            "truth": "Its nickname is the Five Phoenix Towers.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not that name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The emperor was called the Son of Heaven.",
+            "truth": "Its nickname is the Five Phoenix Towers.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Five Phoenix Towers.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did the court hand out from this gate?",
+          "choices": [
+            {
+              "label": "Rice for the poor in winter",
+              "next": "b4a"
+            },
+            {
+              "label": "The calendar for the coming year",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Gold medals for soldiers",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not rice.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Emperors did give out grain in hard times.",
+            "truth": "The gate was where the new year's calendar was issued.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The calendar, or almanac, for the next year was issued here.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not medals.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Victories were celebrated at the gate.",
+            "truth": "The court issued the new year's calendar here.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Old stories say officials were taken out here and beheaded. True?",
+          "choices": [
+            {
+              "label": "No: officials were beaten here, but not executed",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes, many times",
+              "next": "b5b"
+            },
+            {
+              "label": "Only for traitors to the emperor",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. Officials could be beaten here as punishment, but beheading them here is a myth."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It's a story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The line \"take him out of the Meridian Gate and behead him\" is famous.",
+            "truth": "Officials were beaten here as punishment; the beheadings are a myth.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not even traitors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a rule for the worst crimes.",
+            "truth": "Officials were beaten here, never beheaded.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

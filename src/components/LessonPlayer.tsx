@@ -156,17 +156,37 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
         </p>
       )}
 
-      {/* The museum: photo on its mat, printed label beside it. */}
-      <section aria-label="Artwork" className="flex items-start gap-3">
-        <Artwork
-          image={artwork.image}
-          title={artwork.title}
-          artist={artwork.artist}
-          available={imageAvailable}
-          className="w-[56%] shrink-0"
-        />
-        <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />
-      </section>
+      {/* The museum: photo on its mat, printed label beside it. On a long scroll
+          (PRODUCT.md "Data format", `section`) the screen's section of the scroll
+          is shown enlarged, full width, with the label under it. */}
+      {node.section ? (
+        <section aria-label="Artwork" className="flex flex-col gap-2">
+          <Artwork
+            key={node.section.image}
+            image={node.section.image}
+            title={artwork.title}
+            artist={artwork.artist}
+            alt={`${artwork.title}, section: ${node.section.label}`}
+            available
+            maxHeightClass="max-h-[34dvh]"
+            className="soft-fade w-full"
+          />
+          <p className="font-hand text-lg leading-tight text-muted">Section: {node.section.label}</p>
+          {/* The museum label once, on the first screen; later screens keep room for the scroll. */}
+          {nodeId === lesson.start && <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />}
+        </section>
+      ) : (
+        <section aria-label="Artwork" className="flex items-start gap-3">
+          <Artwork
+            image={artwork.image}
+            title={artwork.title}
+            artist={artwork.artist}
+            available={imageAvailable}
+            className="w-[56%] shrink-0"
+          />
+          <MuseumLabel artwork={artwork} museumUrl={museumUrl} callName={callName} small />
+        </section>
+      )}
 
       <section
         key={nodeId}

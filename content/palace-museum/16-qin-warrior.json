@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-qin-warrior",
+    "title": "Warrior from the First Emperor's Tomb",
+    "artist": "Makers unknown",
+    "year": "Qin dynasty (221–207 BC)",
+    "image": "/images/palace-museum-qin-warrior.jpg",
+    "imageCredit": "Photo: Sailko, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Earthenware",
+    "dimensions": "187 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/sculpture/234236.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-qin-warrior-1",
+      "order": 1,
+      "title": "A soldier for the afterlife",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This life-size warrior comes from the pits by the First Emperor's tomb near Xi'an; the figures were moulded in parts, joined, and once held real weapons.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/sculpture/234236.html",
+        "https://en.wikipedia.org/wiki/Terracotta_Army"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A clay soldier, taller than most people, stands at attention. He was made to guard China's first emperor after death.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand up straight, friend. He has been on duty for more than 2,000 years."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was he found?",
+          "choices": [
+            {
+              "label": "In pits by the First Emperor's tomb, near Xi'an",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Under the Forbidden City",
+              "next": "b1b"
+            },
+            {
+              "label": "On the Great Wall",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In the pits beside the First Emperor's tomb at Lintong, outside Xi'an.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He now stands in the Palace Museum.",
+            "truth": "He comes from the First Emperor's tomb near Xi'an.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the Wall.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The First Emperor is linked to the Great Wall.",
+            "truth": "He was buried by the emperor's tomb near Xi'an.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many pits of figures have been found there?",
+          "choices": [
+            {
+              "label": "Just one",
+              "next": "b2a"
+            },
+            {
+              "label": "Forty",
+              "next": "b2b"
+            },
+            {
+              "label": "Four",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "More than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We often picture one great hall of soldiers.",
+            "truth": "Four main pits have been found.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The army is enormous.",
+            "truth": "Four main pits.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Four pits, holding huge numbers of soldiers and horses.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How were the figures made?",
+          "choices": [
+            {
+              "label": "Carved from solid stone",
+              "next": "b3a"
+            },
+            {
+              "label": "In parts from moulds, joined, then finished by hand",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Each was modelled from a living soldier covered in clay",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not stone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many great statues are stone.",
+            "truth": "They are fired clay, moulded in parts and joined.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Body parts were moulded separately, joined, and then the faces and clothes were finished by hand.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No living models inside.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look so real.",
+            "truth": "They were made in parts from moulds.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "His right hand is curled. What did it once hold?",
+          "choices": [
+            {
+              "label": "A real weapon",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The reins of a horse",
+              "next": "b4b"
+            },
+            {
+              "label": "A writing brush",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The curled fingers once gripped a real weapon."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not reins.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some figures are horsemen and drivers.",
+            "truth": "This warrior held a weapon.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a brush.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Officials were buried in the pits too.",
+            "truth": "He is a soldier; he held a weapon.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

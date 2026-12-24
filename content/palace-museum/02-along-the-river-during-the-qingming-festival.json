@@ -1,0 +1,376 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-along-the-river-during-the-qingming-festival",
+    "title": "Along the River During the Qingming Festival",
+    "artist": "Zhang Zeduan",
+    "year": "Northern Song dynasty (960–1127)",
+    "image": "/images/palace-museum-along-the-river-during-the-qingming-festival.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and light colour on silk",
+    "dimensions": "24.8 × 528 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228226.html"
+  },
+  "speakers": {
+    "zhangzeduan": {
+      "name": "Zhang Zeduan",
+      "kind": "artist",
+      "avatar": "zhangzeduan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-along-the-river-during-the-qingming-festival-1",
+      "order": 1,
+      "title": "A city on one long scroll",
+      "start": "n1",
+      "narrator": "zhangzeduan",
+      "takeaway": "Zhang Zeduan's scroll unrolls from quiet countryside to the busy Northern Song capital, Bianjing; at its heart a boat struggles under the crowded Rainbow Bridge.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228226.html",
+        "https://en.wikipedia.org/wiki/Along_the_River_During_the_Qingming_Festival"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This scroll is more than five metres long and only a hand's span high. You unroll it a little at a time, from right to left.",
+          "voice": {
+            "speaker": "zhangzeduan",
+            "kind": "imagined",
+            "text": "Unroll slowly. I packed a whole city in here, one street at a time."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/river.jpg",
+            "label": "Boats on the river, in the middle of the scroll"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which city does the scroll show?",
+          "choices": [
+            {
+              "label": "Bianjing, the Northern Song capital (today's Kaifeng)",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Beijing, around the Forbidden City",
+              "next": "b1b"
+            },
+            {
+              "label": "Suzhou, the city of canals",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/gate.jpg",
+            "label": "The city gate"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The capital of the Northern Song, today's Kaifeng in Henan.",
+          "next": "n2",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/gate.jpg",
+            "label": "The city gate"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Beijing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scroll is kept in Beijing now.",
+            "truth": "It shows Bianjing, today's Kaifeng.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/gate.jpg",
+            "label": "The city gate"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Suzhou.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scroll is full of boats and water.",
+            "truth": "It shows the Northern Song capital, Bianjing.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/gate.jpg",
+            "label": "The city gate"
+          }
+        },
+        "n2": {
+          "type": "story",
+          "text": "At the centre, a great wooden bridge arches over the river like a rainbow. The bridge is packed with stalls and people, and a big boat is coming at it.",
+          "voice": {
+            "speaker": "zhangzeduan",
+            "kind": "imagined",
+            "text": "Everyone on the bridge is watching that boat. So should you."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/bridge.jpg",
+            "label": "The Rainbow Bridge"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the drama under the Rainbow Bridge?",
+          "choices": [
+            {
+              "label": "A boat race for the festival",
+              "next": "b2a"
+            },
+            {
+              "label": "A boat on fire",
+              "next": "b2b"
+            },
+            {
+              "label": "A boat that must drop its mast to get under",
+              "next": "b2c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/bridge.jpg",
+            "label": "The Rainbow Bridge"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a race.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Festivals in China can have boat races.",
+            "truth": "A boat is trying to pass under the bridge and its mast is still up.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/bridge.jpg",
+            "label": "The Rainbow Bridge"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No fire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The crowd is shouting and waving.",
+            "truth": "The crew is lowering the mast to get under the bridge.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/bridge.jpg",
+            "label": "The Rainbow Bridge"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The crew rushes to lower the mast, and the crowd on the bridge shouts and points.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/bridge.jpg",
+            "label": "The Rainbow Bridge"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Unroll from the start. What do you meet first?",
+          "choices": [
+            {
+              "label": "The city gate",
+              "next": "b3a"
+            },
+            {
+              "label": "Quiet countryside, with fields and farm folk",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The emperor's palace",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/start.jpg",
+            "label": "Near the start, at the right-hand end"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The gate comes at the end.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A city often opens with its gate.",
+            "truth": "The scroll starts in the countryside and ends at the city.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/start.jpg",
+            "label": "Near the start, at the right-hand end"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Fields and country folk first, then the river and bridge, then the crowded city.",
+          "next": "q4",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/start.jpg",
+            "label": "Near the start, at the right-hand end"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No palace.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a capital city.",
+            "truth": "It starts in the countryside.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/start.jpg",
+            "label": "Near the start, at the right-hand end"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who fills the streets?",
+          "choices": [
+            {
+              "label": "People of every kind, from officials to beggars",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Mostly soldiers on parade",
+              "next": "b4b"
+            },
+            {
+              "label": "Only rich families in their best clothes",
+              "next": "b4c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/street.jpg",
+            "label": "A street inside the city"
+          }
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Officials, peddlers, monks, doctors, fortune tellers and even beggars.",
+          "next": "q5",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/street.jpg",
+            "label": "A street inside the city"
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a parade.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A capital had many soldiers.",
+            "truth": "All walks of life fill the streets.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/street.jpg",
+            "label": "A street inside the city"
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Rich and poor alike.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A festival might bring out fine clothes.",
+            "truth": "Every level of society is shown, even beggars.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/street.jpg",
+            "label": "A street inside the city"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "text": "Roughly how many people did the painter fit in?",
+          "choices": [
+            {
+              "label": "About fifty",
+              "next": "b5a"
+            },
+            {
+              "label": "About ten thousand",
+              "next": "b5b"
+            },
+            {
+              "label": "Hundreds: more than 500",
+              "next": "b5c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/crowd.jpg",
+            "label": "Carts and travellers outside the city gate"
+          }
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A narrow scroll seems to hold few figures.",
+            "truth": "There are hundreds: the sources count more than 500.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/crowd.jpg",
+            "label": "Carts and travellers outside the city gate"
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Too many.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows a whole city.",
+            "truth": "There are hundreds: the sources count more than 500.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/crowd.jpg",
+            "label": "Carts and travellers outside the city gate"
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. More than 500 people, with boats, animals and carts too.",
+          "section": {
+            "image": "/images/sections/along-the-river-during-the-qingming-festival/crowd.jpg",
+            "label": "Carts and travellers outside the city gate"
+          }
+        }
+      }
+    }
+  ]
+}

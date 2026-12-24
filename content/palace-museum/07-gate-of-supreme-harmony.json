@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-gate-of-supreme-harmony",
+    "title": "The Gate of Supreme Harmony",
+    "artist": "Rebuilt for the Qing emperors",
+    "year": "Rebuilt from 1889",
+    "image": "/images/palace-museum-gate-of-supreme-harmony.jpg",
+    "imageCredit": "Photo: そらみみ, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Double-eaved hip-and-gable roof on a marble base",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236439.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-gate-of-supreme-harmony-1",
+      "order": 1,
+      "title": "Where the Ming emperors held court",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Gate of Supreme Harmony guards the way to the great halls; Ming emperors held court at it, and today's gate was rebuilt after a fire in the 1880s.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236439.html",
+        "https://en.wikipedia.org/wiki/Gate_of_Supreme_Harmony",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Through the Meridian Gate lies a huge square. On its far side rises the Gate of Supreme Harmony, the door to the great halls.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "One more gate, friend, and then the grandest halls of all."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What winds across the square in front of the gate?",
+          "choices": [
+            {
+              "label": "A wide moat with a drawbridge",
+              "next": "b1a"
+            },
+            {
+              "label": "A row of nine fountains",
+              "next": "b1b"
+            },
+            {
+              "label": "A winding stream with five bridges",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No drawbridge here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace does have a moat, outside its walls.",
+            "truth": "Inside, a winding stream crosses the square, spanned by five stone bridges.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No fountains.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nine is the emperor's number, and grand squares often have fountains.",
+            "truth": "A winding stream crosses it, with five bridges.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Inner Golden Water River, crossed by five stone bridges.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What stands guard in front of the gate?",
+          "choices": [
+            {
+              "label": "A pair of bronze lions",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Two stone elephants",
+              "next": "b2b"
+            },
+            {
+              "label": "Soldiers made of terracotta",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A pair of bronze lions, one on each side.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not elephants.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Big stone animals guard many grand places.",
+            "truth": "Bronze lions guard this gate.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not soldiers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "China's terracotta army is world famous.",
+            "truth": "A pair of bronze lions guards the gate.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the Ming dynasty, what did the emperor do at this gate?",
+          "choices": [
+            {
+              "label": "Watch his soldiers march past",
+              "next": "b3a"
+            },
+            {
+              "label": "Hold court with his ministers",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Greet the new top exam scholars",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A big square seems made for parades.",
+            "truth": "He held court with his ministers here.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Ming emperors met their ministers here to hear reports and give orders.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scholars did pass through the palace gates.",
+            "truth": "The emperor held court at this gate.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did the Qing emperors later hold these meetings?",
+          "choices": [
+            {
+              "label": "The Hall of Supreme Harmony",
+              "next": "b4a"
+            },
+            {
+              "label": "The Meridian Gate",
+              "next": "b4b"
+            },
+            {
+              "label": "The Gate of Heavenly Purity, closer to home",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That hall was for great ceremonies.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the grandest hall, just beyond this gate.",
+            "truth": "They moved to the Gate of Heavenly Purity, near their living quarters.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Further away still.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the main gate.",
+            "truth": "They moved to the Gate of Heavenly Purity, in the Inner Court.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The Gate of Heavenly Purity, much closer to where the emperor lived.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Today's gate is not the Ming original. What happened to the old one?",
+          "choices": [
+            {
+              "label": "It burned down in the 1880s",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "An earthquake knocked it down",
+              "next": "b5b"
+            },
+            {
+              "label": "It was carried off to a museum abroad",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A fire destroyed it in the 1880s, and it was rebuilt."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not an earthquake.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Beijing has had earthquakes.",
+            "truth": "Fire destroyed it in the 1880s.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It never left.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many palace treasures did leave China.",
+            "truth": "The old gate burned down in the 1880s.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

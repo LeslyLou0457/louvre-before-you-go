@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-five-oxen",
+    "title": "Five Oxen",
+    "artist": "Han Huang",
+    "year": "Tang dynasty (618–907)",
+    "image": "/images/palace-museum-five-oxen.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on paper",
+    "dimensions": "20.8 × 139.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234599.html"
+  },
+  "speakers": {
+    "hanhuang": {
+      "name": "Han Huang",
+      "kind": "artist",
+      "avatar": "hanhuang"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-five-oxen-1",
+      "order": 1,
+      "title": "Five oxen on paper",
+      "start": "n1",
+      "narrator": "hanhuang",
+      "takeaway": "Five Oxen, by the Tang chancellor Han Huang, is one of the oldest surviving paintings on paper; fourteen later admirers wrote on it.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234599.html",
+        "https://en.wikipedia.org/wiki/Five_Oxen",
+        "https://en.wikipedia.org/wiki/Han_Huang"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Five oxen stand in a row, each in its own pose: walking, standing, head down, head up.",
+          "voice": {
+            "speaker": "hanhuang",
+            "kind": "imagined",
+            "text": "Nǐ hǎo! I'm Han Huang. Meet my five oxen."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "It is painted on paper. Why does that make it special?",
+          "choices": [
+            {
+              "label": "Paper was forbidden for paintings",
+              "next": "b1a"
+            },
+            {
+              "label": "It is one of the oldest paintings on paper to survive",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Han Huang invented paper",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Never forbidden.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most early Chinese paintings that survive are on silk.",
+            "truth": "It is among the oldest surviving paintings on paper.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is one of the oldest surviving paintings on paper.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Paper is far older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is very early.",
+            "truth": "It is one of the oldest paintings on paper that survive.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was Han Huang's day job?",
+          "choices": [
+            {
+              "label": "A farmer who raised oxen",
+              "next": "b2a"
+            },
+            {
+              "label": "A painter at the court workshop",
+              "next": "b2b"
+            },
+            {
+              "label": "A chancellor, one of the emperor's top ministers",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a farmer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted oxen so well.",
+            "truth": "He was a chancellor, one of the emperor's top ministers.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Painting was not his job.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many great early painters worked for the court as artists.",
+            "truth": "He was a chancellor of the Tang.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Han Huang served as a chancellor of the Tang dynasty.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Over the centuries, admirers wrote their names, seals and thoughts on the scroll, among them the painter Zhao Mengfu.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How many famous people wrote on the scroll?",
+          "choices": [
+            {
+              "label": "Fourteen",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Two",
+              "next": "b3b"
+            },
+            {
+              "label": "More than a hundred",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Fourteen, from the Song and Yuan to the Qing.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Many more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Writing on a famous painting sounds rare.",
+            "truth": "Fourteen people wrote on it.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Fewer than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is very old and very famous.",
+            "truth": "Fourteen people wrote on it.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which Qing emperor later owned it?",
+          "choices": [
+            {
+              "label": "The Kangxi Emperor",
+              "next": "b4a"
+            },
+            {
+              "label": "The Qianlong Emperor",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Puyi, the last emperor",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Kangxi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a great Qing collector too.",
+            "truth": "The Qianlong Emperor owned it.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The Qianlong Emperor owned it; the museum lists him among those who wrote on it."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Puyi.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Puyi did take paintings out of the palace.",
+            "truth": "The Qianlong Emperor owned it.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
