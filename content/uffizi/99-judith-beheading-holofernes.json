@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-judith-beheading-holofernes",
+    "title": "Judith Beheading Holofernes",
+    "artist": "Artemisia Gentileschi",
+    "year": "c. 1620",
+    "image": "/images/uffizi-judith-beheading-holofernes.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "146.5 × 108 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-judith-beheading-holofernes-1",
+      "order": 1,
+      "title": "Two women, one sword",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Artemisia Gentileschi painted the Bible heroine Judith killing the enemy general Holofernes with her maid's help, after winning her way into his tent; Grand Duke Cosimo II de' Medici ordered the picture.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+        "https://en.wikipedia.org/wiki/Judith_Slaying_Holofernes_(Artemisia_Gentileschi,_Florence)",
+        "https://www.gutenberg.org/ebooks/124"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In a dark tent, two women hold a big man down on a white bed. One grips his hair and pushes a sword down; her sleeves are rolled up.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No one in this picture is fainting. They are both working hard."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who helps Judith hold the general down?",
+          "choices": [
+            {
+              "label": "Her maid",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A soldier from her city",
+              "next": "b1b"
+            },
+            {
+              "label": "Holofernes's own servant",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Judith's maid came with her to the enemy camp; here she pins Holofernes down.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No soldier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A soldier would seem a likely helper.",
+            "truth": "Her maid helps her.",
+            "evidence": "Wikipedia; Bible, Judith."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his servant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His servants were close by in the camp.",
+            "truth": "Her own maid helps her.",
+            "evidence": "Wikipedia; Bible, Judith."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Judith get into the enemy general's tent?",
+          "choices": [
+            {
+              "label": "She climbed in at night, unseen",
+              "next": "b2a"
+            },
+            {
+              "label": "She was taken prisoner",
+              "next": "b2b"
+            },
+            {
+              "label": "She pretended to come over to his side, and he invited her to a banquet",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "She came openly.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An assassin might sneak in.",
+            "truth": "She pretended to come over to his side.",
+            "evidence": "Uffizi object page; Wikipedia; Bible, Judith."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not as a prisoner.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She was in the enemy camp.",
+            "truth": "She pretended to surrender and was invited in.",
+            "evidence": "Uffizi object page; Wikipedia; Bible, Judith."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Dressed in her finest clothes, she won his trust; after the feast, the drunk general fell asleep.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who ordered the painting?",
+          "choices": [
+            {
+              "label": "The Pope",
+              "next": "b3a"
+            },
+            {
+              "label": "Grand Duke Cosimo II de' Medici",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Her father, the painter Orazio",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She worked in Rome.",
+            "truth": "Grand Duke Cosimo II de' Medici.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Grand Duke of Tuscany commissioned it; he died in 1621, soon after it was finished."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not her father.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her father trained her.",
+            "truth": "Grand Duke Cosimo II ordered it.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

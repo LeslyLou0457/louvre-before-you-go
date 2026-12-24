@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-saints-john-and-francis-el-greco",
+    "title": "Saint John the Evangelist and Saint Francis",
+    "artist": "El Greco",
+    "year": "1600",
+    "image": "/images/uffizi-saints-john-and-francis-el-greco.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "110 × 86.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/el-greco-saints"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-saints-john-and-francis-el-greco-1",
+      "order": 1,
+      "title": "The poisoned cup",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "El Greco's John holds a gold cup because, in the old legend, he drank poison from it unharmed and then brought two dead men back to life; an eagle stands beside him.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/el-greco-saints",
+        "https://en.wikipedia.org/wiki/Saint_John_the_Evangelist_and_Saint_Francis",
+        "https://archive.org/details/TheGoldenLegendVol2"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two tall saints stand barefoot under a stormy grey sky. Saint John, in red, holds up a golden cup; Saint Francis, in a brown habit, looks at it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Their bodies are stretched long, the way El Greco liked them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does Saint John hold a golden cup?",
+          "choices": [
+            {
+              "label": "He used it at the Last Supper",
+              "next": "b1a"
+            },
+            {
+              "label": "A pagan priest dared him to drink poison from it",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It was a gift from an emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not this story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A golden cup suggests the Last Supper.",
+            "truth": "A pagan priest challenged him to drink poison from it.",
+            "evidence": "Uffizi object page; The Golden Legend."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. At Ephesus a priest of Diana gave him a poisoned cup to test his faith; John drank and was not harmed.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Golden cups were royal gifts.",
+            "truth": "A pagan priest challenged him to drink poison from it.",
+            "evidence": "Uffizi object page; The Golden Legend."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Two prisoners drank the poison first and died. What happened to them?",
+          "choices": [
+            {
+              "label": "They were buried in the temple",
+              "next": "b2a"
+            },
+            {
+              "label": "They turned into dragons",
+              "next": "b2b"
+            },
+            {
+              "label": "John brought them back to life",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the end of the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is what usually happens to the dead.",
+            "truth": "John brought them back to life.",
+            "evidence": "Uffizi object page; The Golden Legend."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A little creature rises from the cup.",
+            "truth": "John brought them back to life.",
+            "evidence": "Uffizi object page; The Golden Legend."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. After drinking the poison safely, John raised the two dead men.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the bottom left, beside John. Which animal is there?",
+          "choices": [
+            {
+              "label": "An eagle",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A lamb",
+              "next": "b3b"
+            },
+            {
+              "label": "A dove",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. An eagle stands beside John, at the bottom left."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No lamb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lambs often appear in holy pictures.",
+            "truth": "An eagle.",
+            "evidence": "The photo; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No dove here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Doves often appear in holy pictures too.",
+            "truth": "An eagle, beside John.",
+            "evidence": "The photo; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

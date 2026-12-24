@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-wrestlers",
+    "title": "Wrestlers",
+    "artist": "Roman art",
+    "year": "1st century AD",
+    "image": "/images/uffizi-wrestlers.jpg",
+    "imageCredit": "Photo: Yair Haklai via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Parian marble, lychnite variant",
+    "dimensions": "89 cm (height)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/wrestlers"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-wrestlers-1",
+      "order": 1,
+      "title": "Locked in a hold",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Wrestlers were dug up in a Roman vineyard in 1583 with the Niobe statues and bought by Cardinal Ferdinando de' Medici; their heads are later additions, and the group copies a lost Greek bronze of the 200s BC.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/wrestlers",
+        "https://en.wikipedia.org/wiki/Wrestlers_(sculpture)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two muscular young men grapple on the ground. One lies across the other, twisting his arm.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Their muscles show the strain of the fight."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where were the Wrestlers found in 1583?",
+          "choices": [
+            {
+              "label": "In the sea near Naples",
+              "next": "b1a"
+            },
+            {
+              "label": "Under Florence Cathedral",
+              "next": "b1b"
+            },
+            {
+              "label": "In a vineyard in Rome, together with the Niobe statues",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the sea.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some ancient statues were found in shipwrecks.",
+            "truth": "In a vineyard near Porta San Giovanni in Rome, with the Niobe statues.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are in Florence now.",
+            "truth": "In a vineyard near Porta San Giovanni in Rome.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. They were dug up near Porta San Giovanni with the Niobe group, and Cardinal Ferdinando de' Medici bought them.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was missing when they were found?",
+          "choices": [
+            {
+              "label": "Their heads",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Their legs",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing at all",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The heads we see were added after the discovery.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The legs survived.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Legs often break off statues.",
+            "truth": "The heads were missing and were added later.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Something was missing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look complete today.",
+            "truth": "The heads were missing and were added later.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the marble group a copy of?",
+          "choices": [
+            {
+              "label": "A painting on a Greek vase",
+              "next": "b3a"
+            },
+            {
+              "label": "A lost Greek bronze of the 200s BC",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A real Roman wrestling match carved from life",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a vase.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Greek vases often show athletes.",
+            "truth": "A lost Greek bronze of the 200s BC.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is a Roman marble copy of a lost bronze original; Lysippus and his circle are among the names suggested.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It copies an older work.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks so lifelike.",
+            "truth": "A lost Greek bronze of the 200s BC.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at the two men. Can you tell who will win?",
+          "choices": [
+            {
+              "label": "Yes, the man underneath is about to escape",
+              "next": "b4a"
+            },
+            {
+              "label": "Yes, the man on top has already won",
+              "next": "b4b"
+            },
+            {
+              "label": "No, the match is still undecided",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The sculptor does not show it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Underdogs make good stories.",
+            "truth": "The balance of the bodies does not reveal the outcome.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not settled.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He seems to have the upper hand.",
+            "truth": "The balance of the bodies does not reveal the outcome.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The bodies are so balanced that the outcome is not shown."
+        }
+      }
+    }
+  ]
+}

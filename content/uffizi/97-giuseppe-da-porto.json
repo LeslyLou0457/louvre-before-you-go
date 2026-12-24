@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-giuseppe-da-porto",
+    "title": "Count Giuseppe da Porto and His Son Adriano",
+    "artist": "Paolo Veronese",
+    "year": "c. 1555",
+    "image": "/images/uffizi-giuseppe-da-porto.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "247 × 133 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/veronese-portrait-of-count-giuseppe-da-porto"
+  },
+  "speakers": {
+    "veronese": {
+      "name": "Paolo Veronese",
+      "kind": "artist",
+      "avatar": "veronese"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-giuseppe-da-porto-1",
+      "order": 1,
+      "title": "Father and son, full length",
+      "start": "n1",
+      "narrator": "veronese",
+      "takeaway": "Veronese painted Count Giuseppe (Iseppo) da Porto with his son Adriano as one of a pair: the companion portrait of his wife and a daughter is in Baltimore; Veronese also decorated the family's palace in Vicenza, built by Palladio.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/veronese-portrait-of-count-giuseppe-da-porto",
+        "https://en.wikipedia.org/wiki/Portrait_of_Iseppo_da_Porto_and_his_son_Adriano"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall count in a black fur-lined coat stands full length in a grey niche. His small son leans against him.",
+          "voice": {
+            "speaker": "veronese",
+            "kind": "imagined",
+            "text": "Fur, fabrics and jewels: look how I painted them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "This portrait had a partner. Where is it today?",
+          "choices": [
+            {
+              "label": "The Walters Art Museum in Baltimore",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Louvre in Paris",
+              "next": "b1b"
+            },
+            {
+              "label": "Next to it in the Uffizi",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The companion portrait of the count's wife and one of their daughters is in Baltimore.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the Louvre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Veronese paintings are in the Louvre.",
+            "truth": "The Walters Art Museum, Baltimore.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were split up.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pairs are often kept together.",
+            "truth": "The Walters Art Museum, Baltimore.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Veronese also decorated the family's palace in Vicenza. Who designed it?",
+          "choices": [
+            {
+              "label": "Michelangelo",
+              "next": "b2a"
+            },
+            {
+              "label": "Veronese himself",
+              "next": "b2b"
+            },
+            {
+              "label": "Andrea Palladio",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Michelangelo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is the most famous architect of the age.",
+            "truth": "Andrea Palladio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He painted, he did not design it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked inside the palace.",
+            "truth": "Andrea Palladio.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Palladio's Palazzo Porto in Vicenza was finished in 1552, and Veronese helped decorate it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at his hands. Why does he wear only one glove?",
+          "choices": [
+            {
+              "label": "He lost the other one",
+              "next": "b3a"
+            },
+            {
+              "label": "He took it off to put his hand on his son's shoulder",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "One glove was a sign of a widower",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not lost.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gloves do get lost.",
+            "truth": "He took it off to rest his hand on his son's shoulder.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. One hand is gloved; the bare one rests on Adriano."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No such meaning here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Clothes in portraits often carry hidden signs.",
+            "truth": "He took it off to rest his hand on his son's shoulder.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-angel-playing-the-lute",
+    "title": "Angel Playing the Lute",
+    "artist": "Rosso Fiorentino",
+    "year": "1521",
+    "image": "/images/uffizi-angel-playing-the-lute.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood panel",
+    "dimensions": "39.5 × 47 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/angel-playing-the-lute"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-angel-playing-the-lute-1",
+      "order": 1,
+      "title": "A lute too big",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Rosso's little angel struggles with a lute almost bigger than himself; the artist's name and the date 1521 are written on the panel, though it is not certain the writing is Rosso's own.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/angel-playing-the-lute",
+        "https://en.wikipedia.org/wiki/Cherub_Playing_a_Lute"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small winged child, with tousled hair, bends over a lute and plucks its strings.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He is trying so hard with that big instrument."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the lute. How big is it next to the angel?",
+          "choices": [
+            {
+              "label": "Tiny, like a toy",
+              "next": "b1a"
+            },
+            {
+              "label": "He is not holding it; it hangs on a wall",
+              "next": "b1b"
+            },
+            {
+              "label": "Almost too big for him",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not tiny.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often play with toy instruments.",
+            "truth": "It is almost too big for him.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He is playing it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Instruments sometimes hang in still lifes.",
+            "truth": "He is playing a lute almost too big for him.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The lute is so large that he seems unsure how to handle it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we know it is Rosso's, from 1521?",
+          "choices": [
+            {
+              "label": "His name and the date are written on the panel",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "From his account book",
+              "next": "b2b"
+            },
+            {
+              "label": "From a letter by Michelangelo",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A signature and the date 1521 were found on it, though the Uffizi notes it is not certain the writing is Rosso's own.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not from accounts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Account books do date many works.",
+            "truth": "His name and the date are written on the panel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No such letter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Michelangelo wrote many letters.",
+            "truth": "His name and the date are written on the panel.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What tells you he is an angel and not just a boy?",
+          "choices": [
+            {
+              "label": "A halo of stars",
+              "next": "b3a"
+            },
+            {
+              "label": "His wings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A sword of fire",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No stars.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Haloes are a common holy sign.",
+            "truth": "He has wings.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The child angel has wings."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No sword.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some angels guard Eden with a fiery sword.",
+            "truth": "He has wings.",
+            "evidence": "The photo; Uffizi object page."
+          }
+        }
+      }
+    }
+  ]
+}
