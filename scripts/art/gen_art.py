@@ -860,6 +860,565 @@ g += P("M99,98 C98,106 96,112 94,117 C97,120 103,121 106,118 C105,112 103,106 10
 g += E(84, 116, 5, 3, "#F0A898") + E(116, 116, 5, 3, "#F0A898")
 NEW["parmigianino"] = (g, eyes(108, s=3.0, c="#3A2A20"), mouth(131, "#B86A5A"))
 
+# ---- Uffizi + NGA heads, batch H1 (24 Dec 2026; sheet in museums/heads-2026-12-24/) ----
+# --- Andrea Mantegna: bronze bust in his funerary chapel, Sant'Andrea, Mantua, c. 1480-1506 (attributed
+# to Gian Marco Cavalli; Commons "Mantegna Bronze Bust San Andrea Mantua.png", public domain). Long straight
+# hair falling to the shoulders, laurel wreath, deeply furrowed brow, heavy-lidded eyes, hard down-turned
+# mouth, bare shoulders in the bust (drawn here as a plain dark robe). Hair colour is a reading of the bronze.
+g = P(SH, "#3A3230") + P("M84,141 C92,147 108,147 116,141 L114,147 C106,151 94,151 86,147Z", "#E8DCC8")
+g += P(NECK, "#D8A884")
+g += P(blob(62, 116, 17, 40, 1601, .35, 12), "#6E5A48") + P(blob(138, 116, 17, 40, 1602, .35, 12), "#6E5A48")
+g += P(FACE, "#E2B490")
+g += P("M62,100 C56,62 80,46 102,46 C124,46 146,62 138,100 C134,86 126,76 116,72 C106,70 94,70 84,72 C74,76 66,86 62,100Z", "#6E5A48")
+for d in ["M56,100 C54,120 56,140 60,152", "M144,100 C146,120 144,140 140,152", "M66,96 C64,116 66,132 70,146", "M134,96 C136,116 134,132 130,146"]:
+    g += S(d, "#54443A", 1.6, .7)
+g += S("M60,70 C74,52 126,52 140,70", "#5E7A3A", 5, .95)
+for x, y in [(64, 66), (74, 58), (86, 53), (100, 51), (114, 53), (126, 58), (136, 66)]:
+    g += E(x, y, 4.2, 2.4, "#6E8E44")
+g += S("M84,84 C92,82 98,84 100,86 C102,84 108,82 116,84", "#B88466", 1.6, .7)
+g += S("M80,93 C86,90 92,90 97,94", "#54443A", 3.2, .95) + S("M103,94 C108,90 114,90 120,93", "#54443A", 3.2, .95)
+g += S("M82,103 C86,100 92,100 96,103", "#B4805E", 2, .8) + S("M104,103 C108,100 114,100 118,103", "#B4805E", 2, .8)
+g += P("M99,97 C97,106 94,113 92,119 C95,123 104,124 108,120 C106,113 104,105 102,97Z", "#C89270")
+g += S("M84,118 C86,124 88,128 90,130", "#B4805E", 1.8, .7) + S("M116,118 C114,124 112,128 110,130", "#B4805E", 1.8, .7)
+g += S("M92,137 C96,134 104,134 108,137", "#9A5A4A", 2, .8)
+NEW["mantegna"] = (g, eyes(108, c="#3A2E26"), mouth(134, "#9A5A4A"))
+
+# --- Andrea del Sarto: Self-portrait, c. 1528, fresco on tile, Uffizi (Commons "Sarto, Andrea del -
+# Self-portrait - Uffizi.jpg", public domain). Round full face, dark hair to the ears under a big black
+# beret tipped to one side, small moustache, dark eyes, white shirt collar, black and brown striped cloak.
+g = P(SH, "#7A5236") + S("M66,170 C80,160 120,160 134,170", "#2A2220", 5, .9) + S("M64,180 C80,172 120,172 136,180", "#2A2220", 4, .9)
+g += P("M86,140 L100,150 L114,140 C110,146 90,146 86,140Z", "#F2EEE6") + P("M74,150 C84,140 92,140 98,150 L96,166 L72,166Z", "#2A2220")
+g += P(NECK, "#E6B898")
+g += P(blob(68, 110, 12, 18, 1611, .4, 10), "#2E2420") + P(blob(132, 110, 12, 18, 1612, .4, 10), "#2E2420")
+g += P(FACE, "#EEC4A4") + P(blob(100, 118, 34, 24, 1613, .08, 12), "#EEC4A4")
+g += P(blob(98, 62, 46, 20, 1614, .08, 12, -0.15), "#1E1A1C") + P("M58,72 C70,60 130,58 144,70 C136,80 120,76 100,76 C82,76 66,80 58,72Z", "#2A2426")
+g += S("M80,93 C86,90 92,90 96,93", "#3A2A22", 2.6, .9) + S("M104,93 C108,90 114,90 120,93", "#3A2A22", 2.6, .9)
+g += S("M82,103 C86,101 92,101 96,103", "#C8967A", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#C8967A", 2, .8)
+g += P("M99,97 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,97Z", "#D8A486")
+g += P("M90,126 C95,123 100,124 100,125 C100,124 105,123 110,126 C105,128 100,127 100,127 C100,127 95,128 90,126Z", "#4A3428")
+g += E(82, 116, 6, 4, "#E8A08A") + E(118, 116, 6, 4, "#E8A08A")
+NEW["sarto"] = (g, eyes(108, c="#2E2420"), mouth(134, "#A85A4A"))
+
+# --- Domenico Ghirlandaio: self-portrait among the shepherds of the Adoration of the Magi, 1488, Ospedale
+# degli Innocenti, Florence (Commons "Domenico Ghirlandaio Self Portrait.jpg", public domain). Lean lined
+# face, thick dark hair falling over the forehead to the ears, clean-shaven, raised brows, hand on his chest;
+# white shirt, brown cloak over a dark tunic.
+g = P(SH, "#7A4E2E") + P("M80,150 C86,140 96,140 100,150 L100,166 L78,166Z", "#2A2624") + P("M86,140 L100,152 L114,140 C110,148 90,148 86,140Z", "#E8E4DA")
+g += P(NECK, "#D8A47E")
+g += P(blob(68, 104, 14, 22, 1621, .45, 11), "#2A2220") + P(blob(132, 104, 14, 22, 1622, .45, 11), "#2A2220")
+g += P(FACE, "#E4B08A")
+g += P("M64,96 C58,64 80,46 102,46 C126,46 144,64 136,96 C130,86 120,80 110,80 C104,76 96,82 88,78 C78,80 70,86 64,96Z", "#2A2220")
+g += P(blob(90, 72, 14, 9, 1623, .4, 9), "#2A2220")
+g += S("M80,92 C86,88 92,88 96,91", "#3A2A22", 2.4, .9) + S("M104,91 C108,88 114,88 120,92", "#3A2A22", 2.4, .9)
+g += S("M84,84 C92,82 108,82 116,84", "#C08A6A", 1.4, .6)
+g += S("M82,103 C86,101 92,101 96,103", "#B88060", 2, .8) + S("M104,103 C108,101 114,101 118,103", "#B88060", 2, .8)
+g += P("M99,97 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,97Z", "#C88E6A")
+g += S("M80,116 C82,124 86,130 90,132", "#B88060", 1.6, .6) + S("M120,116 C118,124 114,130 110,132", "#B88060", 1.6, .6)
+NEW["ghirlandaio"] = (g, eyes(108, c="#3A4A4A"), mouth(133, "#A8645A"))
+BEARD_M = "M67,106 C69,102 76,119 84,123 C92,127 108,127 116,123 C124,119 131,102 133,106 C135,120 132,136 125,146 C118,154 108,158 100,158 C92,158 82,154 75,146 C68,136 65,120 67,106Z"
+BEARD_L = "M66,108 C68,104 76,120 86,124 C94,127 106,127 114,124 C124,120 132,104 134,108 C138,124 136,146 128,160 C120,172 110,178 100,178 C90,178 80,172 72,160 C64,146 62,124 66,108Z"
+MOUST = "M84,122 C88,117 112,117 116,122 C112,127 106,126 100,126 C94,126 88,127 84,122Z"
+def brows(c, w=2.8, y=0): return S(f"M80,{93+y} C86,{90+y} 92,{90+y} 96,{93+y}", c, w, .9) + S(f"M104,{93+y} C108,{90+y} 114,{90+y} 120,{93+y}", c, w, .9)
+def lids(c): return S("M82,103 C86,101 92,101 96,103", c, 2, .8) + S("M104,103 C108,101 114,101 118,103", c, 2, .8)
+def nosep(c): return P("M99,97 C98,106 96,112 94,118 C97,121 103,122 106,119 C105,113 103,106 101,97Z", c)
+
+# --- Giorgio Vasari: Jacopo Zucchi, Portrait of Giorgio Vasari, c. 1571-74, Uffizi (Commons
+# "Zucchi, Jacopo - Vasari, Giorgio - Uffizi ICCD.jpg", public domain). Dark hair receding from a high
+# forehead, full dark-brown beard and moustache, black clothes, a gold chain across the chest.
+g = P(SH, "#1C1A1C") + S("M70,158 C84,174 116,174 130,158", "#D4A83A", 3, .95)
+g += P(NECK, "#D8A884")
+g += P(blob(70, 96, 9, 14, 1631, .4, 9), "#2E221C") + P(blob(130, 96, 9, 14, 1632, .4, 9), "#2E221C")
+g += P(FACE, "#E2B08A")
+g += P("M68,92 C66,72 76,62 86,60 C80,70 76,80 74,92Z", "#2E221C") + P("M132,92 C134,72 124,62 114,60 C120,70 124,80 126,92Z", "#2E221C")
+g += P(BEARD_M, "#3A2A20") + P(MOUST, "#3A2A20")
+g += brows("#2E221C", 3) + lids("#B88060") + nosep("#C88E6A")
+NEW["vasari"] = (g, eyes(108, c="#2E221C"), mouth(130, "#A85A4A"))
+
+# --- Bronzino: Alessandro Allori's portrait of his master among the painters in the fresco of the
+# Trinity, Santissima Annunziata, Florence, c. 1567-71 (Commons "Alessandro Allori, santissima trinità,
+# 1567-1571 circa, ritratto dei maestri, bronzino (cropped).jpg", public domain). Elderly, bald crown,
+# long bushy grey-white beard and moustache, dark clothes.
+g = P(SH, "#2A2624") + P(NECK, "#E2B496")
+g += P(blob(70, 100, 7, 12, 1641, .4, 9), "#C8C2B8") + P(blob(130, 100, 7, 12, 1642, .4, 9), "#C8C2B8")
+g += P(FACE, "#EAC0A0")
+g += S("M80,74 C90,70 110,70 120,74", "#D8A88A", 1.6, .6)
+g += P(BEARD_L, "#D4CEC4") + P(MOUST, "#C8C2B8")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#A8A29A", 1.6, .7)
+g += brows("#B8B2A8", 2.6) + lids("#C8967A") + nosep("#D8A086")
+NEW["bronzino"] = (g, eyes(108, c="#3A3430"), mouth(130, "#A86A5A"))
+
+# --- Pontormo: woodcut portrait in Vasari's Lives, 2nd ed., 1568, made after his death (Commons
+# "138 le vite, jacopo pontormo.jpg", public domain). Thick curly hair, full curly beard and moustache,
+# long nose, an open collar. The woodcut gives no colours: dark-brown hair and dark clothes are a reading.
+g = P(SH, "#3A3436") + P("M86,140 L100,150 L114,140 C110,146 90,146 86,140Z", "#ECE6DA")
+g += P(NECK, "#D8A884")
+for i, (cx, cy, r) in enumerate([(64, 92, 12), (68, 72, 13), (82, 58, 13), (100, 54, 14), (118, 58, 13), (132, 72, 13), (136, 92, 12), (62, 110, 9), (138, 110, 9)]):
+    g += P(blob(cx, cy, r, r * .92, 1650 + i, .14, 8), "#3A2A22")
+g += P(FACE, "#E2B08A")
+g += P(blob(100, 72, 28, 9, 1661, .2, 9), "#3A2A22")
+g += P(BEARD_M, "#3A2A22") + P(MOUST, "#3A2A22")
+for d in ["M80,134 q4,6 8,2", "M96,142 q4,6 8,2", "M112,134 q4,6 8,2"]: g += S(d, "#5A4234", 1.6, .8)
+g += brows("#2E221C", 3) + lids("#B88060") + nosep("#C88E6A")
+NEW["pontormo"] = (g, eyes(108, c="#2E221C"), mouth(130, "#A85A4A"))
+
+# --- Filippo Lippi: self-portrait in his Coronation of the Virgin (Maringhi Coronation), 1439-47, Uffizi
+# (Commons "Lippi z13.jpg", public domain), a Carmelite friar leaning on his hand. Round, heavy face with
+# a double chin, grey hair under a dark-brown cap, pale grey-white habit and hood.
+g = P(SH, "#CFCAC2") + P("M70,150 C76,140 124,140 130,150 C124,158 112,162 100,162 C88,162 76,158 70,150Z", "#E4E0D8")
+g += P(NECK, "#E8BC9C")
+g += P(blob(70, 100, 7, 10, 1671, .3, 8), "#9A948C") + P(blob(130, 100, 7, 10, 1672, .3, 8), "#9A948C")
+g += P(FACE, "#EEC4A6") + P(blob(100, 122, 36, 26, 1673, .06, 12), "#EEC4A6")
+g += S("M78,138 C88,146 112,146 122,138", "#D8A88C", 2, .7)
+g += P("M60,84 C56,56 80,44 100,44 C120,44 144,56 140,84 C130,76 116,72 100,72 C84,72 70,76 60,84Z", "#4A3A30")
+g += brows("#8A8078", 2.4) + lids("#C8967A") + nosep("#D8A488")
+g += E(80, 118, 7, 5, "#E8A08E") + E(120, 118, 7, 5, "#E8A08E")
+NEW["filippolippi"] = (g, eyes(108, c="#3A3A3E"), mouth(134, "#B06A5A"))
+
+# --- Luca Signorelli: self-portrait beside Fra Angelico in the Deeds of the Antichrist, c. 1501,
+# Orvieto Cathedral (Commons "Signorelli, Luca - selfportrait alone.jpg", public domain). Long fair
+# hair to the shoulders under a big black cap, lined face, straight nose, dark clothes.
+g = P(SH, "#1E1C20") + P(NECK, "#E2B08C")
+g += P(blob(62, 120, 18, 38, 1681, .3, 12), "#C8A868") + P(blob(138, 120, 18, 38, 1682, .3, 12), "#C8A868")
+g += P(FACE, "#E8BC98")
+g += P(blob(100, 62, 48, 22, 1683, .08, 12), "#1E1C20") + P("M54,78 C66,64 134,64 146,78 C138,86 120,82 100,82 C80,82 62,86 54,78Z", "#2A282C")
+for d in ["M58,100 C56,120 58,140 62,152", "M142,100 C144,120 142,140 138,152"]: g += S(d, "#A88A50", 1.6, .7)
+g += brows("#8A6A40", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+g += S("M84,116 C86,124 88,128 90,130", "#C08A6A", 1.6, .6) + S("M116,116 C114,124 112,128 110,130", "#C08A6A", 1.6, .6)
+NEW["signorelli"] = (g, eyes(108, c="#3A3A34"), mouth(134, "#A86454"))
+
+# --- Antonio del Pollaiolo: marble bust on the brothers' tomb, San Pietro in Vincoli, Rome, after 1498
+# (Commons "San pietro in vincoli, monumento ai fratelli del pollaiolo, di luigi capponi, antonio
+# (cropped).JPG"). Older, long face, heavy brows and lids, hair cut short and curling over the ears.
+# Marble gives no colours: grey hair and a dark robe are a reading.
+g = P(SH, "#3A2E2A") + P(NECK, "#DCAE8C")
+g += P(blob(70, 106, 9, 18, 1691, .4, 10), "#8A847C") + P(blob(130, 106, 9, 18, 1692, .4, 10), "#8A847C")
+g += P(FACE, "#E4B896") + P(blob(100, 120, 30, 28, 1693, .06, 12), "#E4B896")
+g += P("M68,90 C66,70 80,60 100,60 C120,60 134,70 132,90 C126,80 114,76 100,76 C86,76 74,80 68,90Z", "#8A847C")
+g += brows("#6A645C", 3.4) + lids("#B8866A") + nosep("#CC9878")
+g += S("M84,120 C86,128 88,134 90,138", "#B8866A", 1.6, .6) + S("M116,120 C114,128 112,134 110,138", "#B8866A", 1.6, .6)
+NEW["antoniopollaiolo"] = (g, eyes(108, c="#3A3430"), mouth(136, "#A06456"))
+
+# --- Piero del Pollaiolo: marble bust on the brothers' tomb, San Pietro in Vincoli, Rome, after 1496
+# (Commons "San pietro in vincoli, monumento ai fratelli del pollaiolo, di luigi capponi, piero.JPG").
+# Younger and smooth-faced, straight hair falling to the jaw. Marble gives no colours: brown hair and a
+# dark-red robe are a reading.
+g = P(SH, "#6A2E2A") + P(NECK, "#E4B896")
+g += P(blob(66, 112, 13, 26, 1701, .35, 11), "#6A4A30") + P(blob(134, 112, 13, 26, 1702, .35, 11), "#6A4A30")
+g += P(FACE, "#EEC6A6")
+g += P("M64,96 C58,64 80,48 102,48 C124,48 142,64 136,96 C130,82 120,74 108,72 L98,68 C86,72 70,82 64,96Z", "#6A4A30")
+g += brows("#5A3E28", 2.4) + lids("#C8967A") + nosep("#D8A488")
+g += E(82, 116, 5, 3, "#EAA090") + E(118, 116, 5, 3, "#EAA090")
+NEW["pieropollaiolo"] = (g, eyes(108, c="#3A3430"), mouth(132, "#B06A5A"))
+
+# --- Artemisia Gentileschi: Self-Portrait as the Allegory of Painting (La Pittura), c. 1638-39, Royal
+# Collection (Commons "Self-portrait as the Allegory of Painting (La Pittura) - Artemisia Gentileschi.jpg",
+# public domain). Olive skin, dark-brown hair pulled back with loose strands, green satin dress with
+# brown sleeves, a gold chain at the neck.
+g = P(SH, "#3E6A4A") + P("M60,166 C64,152 72,146 82,144 L80,166Z", "#7A5232") + P("M140,166 C136,152 128,146 118,144 L120,166Z", "#7A5232")
+g += S("M84,146 C90,160 110,160 116,146", "#D4A83A", 2.4, .95)
+g += P(NECK, "#D8A882")
+g += P(blob(126, 66, 22, 18, 1711, .2, 10), "#3A2A20")
+g += P(FACE, "#E2B48E")
+g += P("M66,100 C60,68 80,52 102,52 C124,52 140,66 136,98 C130,84 118,74 104,72 C92,72 76,80 66,100Z", "#3A2A20")
+g += S("M70,100 C66,112 68,124 72,130", "#3A2A20", 2.4, .9) + S("M132,98 C136,110 134,120 130,126", "#3A2A20", 2.4, .9)
+g += brows("#2E221C", 1.8) + nosep("#CC9270")
+g += E(82, 116, 6, 4, "#E09A86") + E(118, 116, 6, 4, "#E09A86")
+NEW["artemisia"] = (g, eyes(108, c="#2E221C"), mouth(132, "#B8504A"))
+BEARD_S = "M76,118 C80,128 88,136 100,138 C112,136 120,128 124,118 C126,130 122,146 112,154 C106,158 94,158 88,154 C78,146 74,130 76,118Z"
+BEARD_P = "M80,120 C84,132 92,138 100,139 C108,138 116,132 120,120 C120,138 112,156 100,166 C88,156 80,138 80,120Z"
+def hood(col, dark):
+    return P("M54,170 C48,120 56,64 100,50 C144,64 152,120 146,170 L128,170 C134,130 130,92 100,84 C70,92 66,130 72,170Z", col) + S("M70,100 C74,90 86,84 100,84 C114,84 126,90 130,100", dark, 2, .6)
+
+# --- Gerrit van Honthorst: engraved portrait after his own likeness, published by Cornelis de Bie,
+# Het Gulden Cabinet, 1662 (Commons "Gerard Honthorst - gulden cabinet.png", public domain). Wavy hair
+# to the shoulders, thin moustache and a tuft under the lip, a dark cloak. The print gives no colours:
+# brown hair is a reading.
+g = P(SH, "#2A2624") + P(NECK, "#E6B898")
+g += P(blob(62, 114, 18, 34, 1721, .45, 12), "#5A3E2A") + P(blob(138, 114, 18, 34, 1722, .45, 12), "#5A3E2A")
+g += P(FACE, "#EEC4A4")
+g += P("M62,98 C56,62 80,46 102,46 C124,46 144,62 138,98 C132,84 122,74 108,70 L100,66 L92,70 C80,74 68,84 62,98Z", "#5A3E2A")
+g += P("M86,124 C92,120 100,121 100,122 C100,121 108,120 114,124 C108,126 100,125 100,125 C100,125 92,126 86,124Z", "#4A3424") + P("M97,136 L103,136 L101,144 L99,144Z", "#4A3424")
+g += brows("#4A3424", 2.6) + lids("#C8967A") + nosep("#D8A488")
+NEW["honthorst"] = (g, eyes(108, c="#2E221C"), mouth(131, "#B06A5A"))
+
+# --- Guido Reni: Self-portrait, Uffizi (Commons "Guido Reni - Self-portrait 2.jpg", public domain).
+# Short dark curly hair, dark eyes, thin moustache, white falling collar, black clothes.
+g = P(SH, "#1E1C1E") + P("M74,148 C84,140 116,140 126,148 C120,156 110,158 100,158 C90,158 80,156 74,148Z", "#F2EEE6")
+g += P(NECK, "#E2B08C")
+g += P(blob(70, 96, 9, 14, 1731, .4, 9), "#2A201C") + P(blob(130, 96, 9, 14, 1732, .4, 9), "#2A201C")
+g += P(FACE, "#EAC0A0")
+for i, (cx, cy, r) in enumerate([(74, 76, 10), (86, 64, 11), (100, 60, 12), (114, 64, 11), (126, 76, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 1735 + i, .15, 8), "#2A201C")
+g += P("M86,124 C92,120 100,121 100,122 C100,121 108,120 114,124 C108,126 100,125 100,125 C100,125 92,126 86,124Z", "#2A201C")
+g += brows("#2A201C", 2.8) + lids("#C08A6A") + nosep("#D09A78")
+NEW["reni"] = (g, eyes(108, c="#2A201C"), mouth(132, "#A85A4A"))
+
+# --- Justus Sustermans: Self-portrait (Commons "Justus Sustermans - Self-portrait.jpg", public domain).
+# Dark hair falling in waves to the shoulders, moustache and small pointed beard, wide white collar,
+# black clothes.
+g = P(SH, "#1A181A") + P("M64,150 C76,138 124,138 136,150 C128,162 114,166 100,166 C86,166 72,162 64,150Z", "#F2EEE6")
+g += P(NECK, "#E2B08C")
+g += P(blob(62, 112, 18, 32, 1741, .45, 12), "#241C18") + P(blob(138, 112, 18, 32, 1742, .45, 12), "#241C18")
+g += P(FACE, "#E8BC98")
+g += P("M62,96 C56,62 80,46 102,46 C124,46 144,62 138,96 C132,82 120,74 106,72 L100,68 C84,72 70,82 62,96Z", "#241C18")
+g += P("M86,124 C92,120 100,121 100,122 C100,121 108,120 114,124 C108,126 100,125 100,125 C100,125 92,126 86,124Z", "#241C18")
+g += P("M95,136 L105,136 L100,150Z", "#241C18")
+g += brows("#241C18", 2.8) + lids("#C08A6A") + nosep("#D09A78")
+NEW["sustermans"] = (g, eyes(108, c="#241C18"), mouth(131, "#A85A4A"))
+
+# --- Lorenzo di Credi: Pietro Perugino, Portrait of Lorenzo di Credi, 1488, National Gallery of Art,
+# Washington (Commons "Lorenzo di Credi by Perugino.jpg", public domain); identified by an old inscription
+# on the back. Young, clean-shaven, brown hair to the jaw under a small black cap, black clothes.
+g = P(SH, "#1E1C1E") + P(NECK, "#E4B896")
+g += P(blob(66, 112, 14, 26, 1751, .35, 11), "#5A3C26") + P(blob(134, 112, 14, 26, 1752, .35, 11), "#5A3C26")
+g += P(FACE, "#ECC2A2")
+g += P("M64,96 C58,70 78,58 100,58 C122,58 142,70 136,96 C130,84 120,78 108,76 L96,74 C84,78 70,86 64,96Z", "#5A3C26")
+g += P("M70,76 C70,52 84,42 100,42 C116,42 130,52 130,76 C120,70 110,68 100,68 C90,68 80,70 70,76Z", "#1E1C1E")
+g += brows("#4A3222", 2.4) + lids("#C8967A") + nosep("#D8A488")
+NEW["credi"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
+# --- Élisabeth Louise Vigée Le Brun: Self-portrait, 1790, Uffizi (her own level; Commons, public
+# domain). Auburn curls, a white muslin scarf tied in a bow over the hair, white ruffled collar, black
+# dress, red sash.
+g = P(SH, "#1E1C20") + S("M118,158 C126,170 132,176 138,182", "#C8302A", 7, .95)
+g += P("M72,148 C80,138 120,138 128,148 C122,156 110,158 100,158 C90,158 78,156 72,148Z", "#F6F2EA")
+for x in (78, 88, 98, 108, 118): g += E(x + 2, 146, 6, 4, "#FBF8F2")
+g += P(NECK, "#F2D0B8")
+for i, (cx, cy, r) in enumerate([(66, 96, 12), (70, 116, 11), (134, 96, 12), (130, 116, 11), (74, 76, 11), (126, 76, 11)]):
+    g += P(blob(cx, cy, r, r * .9, 1761 + i, .2, 8), "#8A4A2C")
+g += P(FACE, "#F6D8C4")
+g += P(blob(100, 72, 30, 10, 1767, .2, 9), "#8A4A2C")
+g += P(blob(98, 54, 40, 16, 1768, .12, 11), "#F6F2EA") + P(blob(128, 46, 12, 9, 1769, .2, 8), "#F6F2EA") + P(blob(70, 50, 11, 8, 1770, .2, 8), "#F6F2EA")
+g += brows("#7A4A30", 1.8) + nosep("#E8B49C")
+g += E(82, 116, 6, 4, "#F0A8A0") + E(118, 116, 6, 4, "#F0A8A0")
+NEW["vigeelebrun"] = (g, eyes(108, s=3.0, c="#3A2A22"), mouth(131, "#C8504A"))
+
+# --- Giovanni Bellini: presumed self-portrait, c. 1500, Capitoline Museums, Rome (Commons "Giovanni
+# Bellini FeltételezettÖnarcképeKJ.jpg", public domain; the identification is not certain). Long reddish-
+# brown hair cut level at the jaw, black cap, clean-shaven, black clothes with a thin white edge.
+g = P(SH, "#1C1A1C") + S("M84,142 C92,146 108,146 116,142", "#F2EEE6", 2, .9)
+g += P(NECK, "#E6BC9C")
+g += P(blob(64, 112, 16, 28, 1771, .25, 11), "#9A5A34") + P(blob(136, 112, 16, 28, 1772, .25, 11), "#9A5A34")
+g += P(FACE, "#EEC6A8")
+g += P("M64,96 C58,68 80,54 102,54 C124,54 142,68 136,96 C130,84 118,78 106,78 L96,76 C84,80 70,86 64,96Z", "#9A5A34")
+g += P("M66,76 C64,50 82,38 100,38 C118,38 136,50 134,76 C122,68 110,66 100,66 C90,66 78,68 66,76Z", "#1C1A1C")
+g += brows("#7A4A2C", 2.2) + lids("#C8967A") + nosep("#D8A488")
+NEW["bellini"] = (g, eyes(108, c="#3A3A3E"), mouth(132, "#B06A5A"))
+
+# --- Baccio Bandinelli: Self-portrait, c. 1530, Uffizi, Vasari Corridor (Commons "Baccio Bandinelli
+# self-portrait, Vasari Corridor 2016-05-06.jpg"). Short reddish-brown hair, long red-brown beard and
+# moustache, dark-blue clothes with a white collar.
+g = P(SH, "#1E2840") + S("M84,142 C92,146 108,146 116,142", "#F2EEE6", 2.4, .9)
+g += P(NECK, "#E4B494")
+g += P(blob(70, 96, 8, 13, 1781, .4, 9), "#7A4426") + P(blob(130, 96, 8, 13, 1782, .4, 9), "#7A4426")
+g += P(FACE, "#ECBE9C")
+g += P("M68,92 C64,66 82,56 100,56 C118,56 136,66 132,92 C126,80 114,74 100,74 C86,74 74,80 68,92Z", "#7A4426")
+g += P(BEARD_L, "#8A4C2A") + P(MOUST, "#7A4426")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#A8683E", 1.6, .7)
+g += brows("#6A3A20", 2.8) + lids("#C08A6A") + nosep("#D09A78")
+NEW["bandinelli"] = (g, eyes(108, c="#2E221C"), mouth(130, "#A85A4A"))
+
+# --- El Greco: Portrait of an Old Man (presumed self-portrait), c. 1595-1600, Metropolitan Museum of
+# Art (Commons "El Greco - Portrait of a Man - WGA10554.jpg", public domain; the identification is not
+# certain). Bald dome with a fringe of grey hair, short white pointed beard and moustache, white ruff,
+# black clothes edged with fur.
+g = P(SH, "#1E1A1A") + P("M56,162 C62,148 72,144 80,144 L78,170Z", "#8A6A40") + P("M144,162 C138,148 128,144 120,144 L122,170Z", "#8A6A40")
+g += P(NECK, "#DCAE8C")
+for x in range(74, 128, 8): g += E(x + 2, 146, 6, 5, "#F6F2EA")
+g += P(blob(70, 100, 6, 10, 1791, .4, 8), "#B8B2A8") + P(blob(130, 100, 6, 10, 1792, .4, 8), "#B8B2A8")
+g += P(FACE, "#E4B896")
+g += S("M80,76 C90,72 110,72 120,76", "#C8987A", 1.6, .6)
+g += P(BEARD_P, "#E2DCD2") + P(MOUST, "#D4CEC4")
+g += brows("#6A645C", 2.6) + lids("#B8866A") + nosep("#CC9878")
+NEW["elgreco"] = (g, eyes(108, c="#2A2420"), mouth(130, "#A06456"))
+
+# --- Giotto: traditional likeness in a white hood, fresco in Santa Maria Novella, Florence (Commons
+# "Giotto, Santa Maria Novella.jpg"), made long after his death. White hood framing the face, short
+# light-brown beard, pale robe.
+g = P(SH, "#E4E0D6") + P(NECK, "#E2B290")
+g += hood("#F0ECE4", "#C8C2B8")
+g += P(FACE, "#EAC0A0")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#F0ECE4")
+g += P(BEARD_S, "#9A6E46") + P(MOUST, "#9A6E46")
+g += brows("#7A5434", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["giotto"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Cimabue: traditional likeness in Andrea di Bonaiuto's frescoes of the Spanish Chapel, Santa Maria
+# Novella, Florence, 1365-68 (Commons "CimabueSantaMariaNovella.jpg"), made after his death. Grey-beige
+# hood, short auburn beard and moustache, red robe with a dark-red collar.
+g = P(SH, "#C27A62") + P("M74,148 C84,140 116,140 126,148 C120,156 110,158 100,158 C90,158 80,156 74,148Z", "#8A2E2A")
+g += P(NECK, "#E2B290")
+g += hood("#C8BAA2", "#A89A84")
+g += P(FACE, "#EAC0A0")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#C8BAA2")
+g += P(BEARD_S, "#9A4E2A") + P(MOUST, "#9A4E2A")
+g += brows("#7A3E22", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["cimabue"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Masaccio: traditional self-portrait among the bystanders of the Raising of the Son of Theophilus,
+# Brancacci Chapel, Santa Maria del Carmine, Florence, c. 1425-27 (Commons "Masaccio Self Portrait.jpg",
+# public domain; the identification is traditional). Young, clean-shaven, short dark hair, strong brows,
+# a direct sideways look; dark clothes.
+g = P(SH, "#2A2420") + P(NECK, "#D8A47E")
+g += P(blob(70, 96, 9, 14, 1801, .45, 9), "#2A201A") + P(blob(130, 96, 9, 14, 1802, .45, 9), "#2A201A")
+g += P(FACE, "#E0AC86")
+g += P("M66,94 C60,64 80,50 102,50 C124,50 142,64 134,94 C128,80 116,72 102,72 C88,72 74,80 66,94Z", "#2A201A")
+g += P(blob(84, 62, 14, 9, 1803, .4, 9), "#2A201A") + P(blob(118, 60, 14, 9, 1804, .4, 9), "#2A201A")
+g += brows("#2A201A", 3.6) + lids("#B07A58") + nosep("#C48A66")
+NEW["masaccio"] = (g, eyes(108, c="#2A201A"), mouth(133, "#A05A4A"))
+def cap_soft(col, dark):
+    return P("M60,84 C54,50 80,34 102,34 C128,34 148,50 140,84 C130,72 116,68 100,68 C84,68 70,72 60,84Z", col) + S("M62,80 C80,66 120,66 138,80", dark, 2.4, .7)
+def side_hair(col, seed, ry=22, x=66):
+    return P(blob(x, 108, 12, ry, seed, .4, 10), col) + P(blob(200 - x, 108, 12, ry, seed + 1, .4, 10), col)
+def turban(col, dark):
+    return P(blob(100, 56, 50, 24, 1901, .08, 12), col) + S("M54,60 C76,44 124,44 146,60", dark, 3, .7) + S("M56,70 C80,56 120,56 144,70", dark, 3, .7)
+def chaperon(col, dark):
+    return P(blob(100, 56, 46, 22, 1902, .1, 12), col) + P("M120,60 C140,70 150,100 148,140 L136,140 C138,110 132,84 118,72Z", col) + S("M60,72 C80,62 120,62 140,72", dark, 2.4, .7)
+def ruff_coll(col): return P("M74,148 C84,140 116,140 126,148 C120,156 110,158 100,158 C90,158 80,156 74,148Z", col)
+WOOD = "The woodcut gives no colours: the colours are a reading."
+
+# --- Piero della Francesca: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "Delle vite de' più eccellenti pittori, scultori, et architetti (1648) (14799608033).jpg").
+# Clean-shaven, hair to the ears under a soft round cap. The woodcut gives no colours: they are a reading.
+g = P(SH, "#7A2E2A") + P(NECK, "#E4B494") + side_hair("#6A4A30", 1911, 18) + P(FACE, "#ECC0A0")
+g += cap_soft("#3A3A5A", "#2A2A44") + brows("#5A3E28", 2.4) + lids("#C8967A") + nosep("#D8A488")
+NEW["pierodellafrancesca"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
+# --- Gentile da Fabriano: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "056 le vite, gentile da fabriano.jpg"). Older, clean-shaven, a large wrapped headdress. Colours are a reading.
+g = P(SH, "#2E4A6A") + P(NECK, "#E2B292") + P(FACE, "#E8BC9C")
+g += S("M84,118 C86,124 88,128 90,130", "#C08A6A", 1.6, .6) + S("M116,118 C114,124 112,128 110,130", "#C08A6A", 1.6, .6)
+g += turban("#B8443A", "#8A2E2A") + brows("#7A6A5A", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["gentile"] = (g, eyes(108, c="#3A2A22"), mouth(133, "#A85A4A"))
+
+# --- Andrea del Castagno: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "055 le vite, andrea del castagno.jpg"). Bare-headed, thick wavy hair to the ears, clean-shaven, a
+# strong jaw. Colours are a reading.
+g = P(SH, "#4A3A2A") + P(NECK, "#DCA882")
+for i, (cx, cy, r) in enumerate([(66, 90, 13), (72, 70, 13), (88, 58, 13), (106, 56, 13), (122, 62, 13), (134, 80, 12), (136, 100, 10), (64, 108, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 1921 + i, .14, 8), "#3A2A1E")
+g += P(FACE, "#E2B08A") + P(blob(98, 72, 26, 8, 1930, .2, 9), "#3A2A1E")
+g += brows("#2E221C", 3.2) + lids("#B88060") + nosep("#C88E6A")
+NEW["castagno"] = (g, eyes(108, c="#2E221C"), mouth(134, "#A05A4A"))
+
+# --- Lorenzo Monaco: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "Vite de più eccellenti pittori scultori ed architetti (1767). Lorenzo Monaco.jpg"). A monk in a hood,
+# clean-shaven. He was a Camaldolese monk of Santa Maria degli Angeli, an order that wears white.
+g = P(SH, "#EAE6DE") + P(NECK, "#E2B292") + hood("#F2EEE6", "#C8C2B8") + P(FACE, "#E8BC9C")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#F2EEE6")
+g += brows("#6A5A4A", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["lorenzomonaco"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Masolino da Panicale: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "038 le vite, masolino da panicale.jpg"). Older, clean-shaven, a hood-like cap. Colours are a reading.
+g = P(SH, "#3A4A3A") + P(NECK, "#E2B292") + P(FACE, "#E8BC9C") + chaperon("#2E3E4E", "#1E2A36")
+g += brows("#7A6A5A", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+g += S("M84,120 C86,126 88,130 90,132", "#C08A6A", 1.6, .6) + S("M116,120 C114,126 112,130 110,132", "#C08A6A", 1.6, .6)
+NEW["masolino"] = (g, eyes(108, c="#3A2A22"), mouth(134, "#A85A4A"))
+
+# --- Rosso Fiorentino: woodcut portrait in Vasari's Lives, 1568, made after his death (Commons
+# "Houghton Typ 525 68.864 - Vasari, Le vite - Il Rosso.jpg"). Long full beard, high forehead. Vasari
+# says he had red hair, hence "il Rosso"; the colours are otherwise a reading.
+g = P(SH, "#2A2A2E") + P(NECK, "#E2B292")
+g += side_hair("#B0582E", 1941, 20) + P(FACE, "#EEC4A4")
+g += P("M70,88 C70,72 80,64 90,62 C84,70 80,78 78,88Z", "#B0582E") + P("M130,88 C130,72 120,64 110,62 C116,70 120,78 122,88Z", "#B0582E")
+g += P(BEARD_L, "#B85E32") + P(MOUST, "#A8522A")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#D07A48", 1.6, .7)
+g += brows("#9A4A26", 2.6) + lids("#C8967A") + nosep("#D8A488")
+NEW["rosso"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Mariotto Albertinelli: engraved portrait after Vasari's woodcut (Commons "Recueil. Portraits de
+# Mariotto Albertinelli, peintre (XVe-XVIe s.) - btv1b8528080c.jpg"), made after his death. Young,
+# clean-shaven, thick curly hair to the shoulders, dark cloak. Colours are a reading.
+g = P(SH, "#3A2E2A") + P(NECK, "#E4B494")
+for i, (cx, cy, r) in enumerate([(62, 96, 13), (60, 118, 12), (66, 76, 13), (82, 60, 13), (100, 56, 14), (118, 60, 13), (134, 76, 13), (140, 96, 13), (140, 118, 12), (64, 136, 9), (138, 136, 9)]):
+    g += P(blob(cx, cy, r, r * .9, 1951 + i, .14, 8), "#5A3A24")
+g += P(FACE, "#EEC4A4") + P(blob(100, 74, 28, 8, 1965, .2, 9), "#5A3A24")
+g += brows("#4A3020", 2.4) + lids("#C8967A") + nosep("#D8A488")
+NEW["albertinelli"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
+# --- Bernardino Luini: engraved portrait after the figure traditionally taken as his self-portrait
+# (Commons "Bernardino Luini.jpg"). Old, long white beard, a hood over the head and a dark cloak.
+g = P(SH, "#3A3230") + P(NECK, "#E2B292") + hood("#5A4A3E", "#3E3228") + P(FACE, "#E8BC9C")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#5A4A3E")
+g += P(BEARD_L, "#E6E0D6") + P(MOUST, "#D8D2C8")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#B0AAA0", 1.6, .7)
+g += brows("#B8B2A8", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["luini"] = (g, eyes(108, c="#3A3430"), mouth(130, "#A86A5A"))
+
+# --- Fra Bartolomeo: portrait drawing, black chalk (Commons "Fra bartolomeo.jpg"). Heavy face, bald
+# crown with wisps of grey hair at the sides, clean-shaven, deep-set eyes. Dressed here in the white
+# habit and black cloak of the Dominicans, the order he joined at San Marco.
+g = P(SH, "#1E1C1E") + P("M84,140 L100,166 L116,140 C110,146 90,146 84,140Z", "#F2EEE6") + P(NECK, "#E4B494")
+g += P(blob(68, 98, 8, 14, 1971, .5, 9), "#A8A098") + P(blob(132, 98, 8, 14, 1972, .5, 9), "#A8A098")
+g += P(FACE, "#ECC2A2") + P(blob(100, 120, 34, 26, 1973, .06, 12), "#ECC2A2")
+g += S("M82,76 C92,72 108,72 118,76", "#D0A08A", 1.6, .6)
+g += brows("#7A7068", 2.6) + lids("#C08A6A") + nosep("#D8A086")
+NEW["frabartolomeo"] = (g, eyes(108, c="#3A3430"), mouth(134, "#A86A5A"))
+
+# --- Correggio: engraved portrait (Commons "Antonio Allegri da Correggio.jpg"), made long after his
+# death; no likeness of him from his lifetime is known for certain. Grey hair and beard, a hooded cloak.
+g = P(SH, "#4A4038") + P(NECK, "#E2B292") + P(FACE, "#E8BC9C")
+g += P("M60,92 C54,58 80,40 104,40 C130,40 150,58 142,96 C130,80 116,72 100,72 C84,72 70,80 60,92Z", "#5A4E44")
+g += side_hair("#8A847C", 1981, 18, 68)
+g += P(BEARD_M, "#9A948C") + P(MOUST, "#8A847C")
+g += brows("#6A645C", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["correggio"] = (g, eyes(108, c="#3A3430"), mouth(130, "#A86A5A"))
+
+# --- Lorenzo Lotto: portrait of a young man, c. 1530s, attributed to Lotto and presumed to be his
+# self-portrait (Commons "Lotto Lorenzo (attributed) presumably self portrait 31862-p.jpg"; the
+# identification is not certain). Black cap, red-brown hair and full beard, dark clothes.
+g = P(SH, "#2A2624") + P(NECK, "#E4B494")
+g += side_hair("#7A4426", 1991, 16, 68) + P(FACE, "#ECC0A0")
+g += P(BEARD_M, "#8A4C2A") + P(MOUST, "#7A4426")
+g += P(blob(96, 62, 46, 18, 1993, .08, 12, -0.1), "#1E1C1E") + P("M56,74 C70,62 130,60 146,72 C136,82 120,78 100,78 C82,78 66,82 56,74Z", "#2A2628")
+g += brows("#6A3A20", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["lotto"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Dosso Dossi: portrait traditionally taken as Dosso (Commons "Dosso Dossi (cropped).jpg"; the
+# identification is not certain). Grey hair brushed back, short white beard and moustache, white collar,
+# black clothes.
+g = P(SH, "#1E1C1E") + P("M84,142 L100,152 L116,142 C110,148 90,148 84,142Z", "#F2EEE6") + P(NECK, "#E4B494")
+g += P(blob(68, 96, 9, 14, 2001, .4, 9), "#C8C2BA") + P(blob(132, 96, 9, 14, 2002, .4, 9), "#C8C2BA")
+g += P(FACE, "#ECC0A0")
+g += P("M66,92 C62,64 82,54 100,54 C118,54 138,64 134,92 C126,78 114,72 100,72 C86,72 74,78 66,92Z", "#C8C2BA")
+g += P(BEARD_S, "#E6E0D8") + P(MOUST, "#D8D2CA")
+g += brows("#8A847C", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["dosso"] = (g, eyes(108, c="#3A3430"), mouth(130, "#A86A5A"))
+
+# --- Hieronymus Bosch: red-chalk portrait drawing in the Recueil d'Arras, c. 1560s, Bibliothèque
+# municipale, Arras (Commons "Jheronimus Bosch (cropped).jpg"), made after his death. Old, lined face,
+# grey hair, a soft cap, a buttoned plain coat. Colours are a reading of a red-chalk drawing.
+g = P(SH, "#8A7A62") + P(NECK, "#E2B292") + side_hair("#A8A098", 2011, 12, 70) + P(FACE, "#E8BC9C")
+g += P(blob(100, 64, 44, 18, 2013, .08, 12), "#B8A888") + P("M56,76 C70,66 130,66 144,76 C136,82 120,80 100,80 C80,80 64,82 56,76Z", "#A89878")
+g += S("M84,120 C86,126 88,130 90,132", "#C08A6A", 1.6, .6) + S("M116,120 C114,126 112,130 110,132", "#C08A6A", 1.6, .6)
+g += S("M80,86 C90,84 110,84 120,86", "#C8967A", 1.4, .6)
+g += brows("#8A8078", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["bosch"] = (g, eyes(108, s=3.0, c="#3A3430"), mouth(134, "#A86A5A"))
+
+# --- Rogier van der Weyden: engraved portrait in Dominicus Lampsonius, Pictorum aliquot celebrium
+# Germaniae inferioris effigies, 1572, made after his death (Commons "Rogier Lamp (cropped).jpg").
+# Short hair cut round, clean-shaven, a heavy dark gown. Colours are a reading.
+g = P(SH, "#2A2A30") + P(NECK, "#E4B494") + P(FACE, "#ECC0A0")
+g += P("M64,100 C58,66 80,50 102,50 C124,50 142,66 136,100 C134,90 130,84 124,82 C110,80 90,80 76,82 C70,84 66,90 64,100Z", "#4A3828")
+g += brows("#3A2A20", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["rogier"] = (g, eyes(108, c="#3A2A22"), mouth(133, "#A85A4A"))
+
+# --- Jean-Honoré Fragonard: Self-portrait with a smiling face, drawing (Commons "Jean-Honoré
+# Fragonard - Self-portrait with smiling face.jpg"). Round, smiling face, powdered grey hair, a white
+# cravat. Coat colour is a reading.
+g = P(SH, "#6A4A3A") + P("M86,140 C90,150 110,150 114,140 L112,156 C104,160 96,160 88,156Z", "#F6F2EA") + P(NECK, "#F0C8AC")
+g += P(blob(68, 98, 12, 14, 2021, .3, 9), "#D8D4CE") + P(blob(132, 98, 12, 14, 2022, .3, 9), "#D8D4CE")
+g += P(FACE, "#F4CCB0") + P(blob(100, 120, 34, 24, 2023, .06, 12), "#F4CCB0")
+g += P("M66,90 C62,62 82,52 100,52 C118,52 138,62 134,90 C126,76 114,72 100,72 C86,72 74,76 66,90Z", "#D8D4CE")
+g += brows("#9A928A", 2.2) + nosep("#E0A890")
+g += S("M84,104 C88,101 92,101 96,104", "#C8967A", 2, .8) + S("M104,104 C108,101 112,101 116,104", "#C8967A", 2, .8)
+g += E(80, 118, 7, 5, "#F0A090") + E(120, 118, 7, 5, "#F0A090") + S("M90,130 C96,136 104,136 110,130", "#B85A4A", 2.4, .9)
+NEW["fragonard"] = (g, eyes(108, c="#3A3430"), mouth(132, "#C05A4A"))
+
+# --- Jusepe de Ribera: portrait taken as his self-portrait (Commons "Ribera - Self-portrait.jpg").
+# Dark hair falling to the jaw, moustache, white falling collar, black clothes.
+g = P(SH, "#1A181A") + ruff_coll("#F2EEE6") + P(NECK, "#DCAA86")
+g += P(blob(64, 110, 16, 28, 2031, .45, 11), "#221A16") + P(blob(136, 110, 16, 28, 2032, .45, 11), "#221A16")
+g += P(FACE, "#E4B48E")
+g += P("M62,96 C56,62 80,46 102,46 C124,46 144,62 138,96 C132,82 120,74 106,72 L100,66 C84,72 70,82 62,96Z", "#221A16")
+g += P("M86,124 C92,120 100,121 100,122 C100,121 108,120 114,124 C108,126 100,125 100,125 C100,125 92,126 86,124Z", "#221A16")
+g += brows("#221A16", 2.8) + lids("#B88060") + nosep("#C88E6A")
+NEW["ribera"] = (g, eyes(108, c="#221A16"), mouth(131, "#A85A4A"))
+
+# --- François Clouet: engraved portrait inscribed "François Clouet, dit Ianet" (Commons
+# "François-Clouet.jpg"). Older, curly hair, long full beard and moustache, dark clothes. Colours are a reading.
+g = P(SH, "#2A2624") + P(NECK, "#E2B292")
+for i, (cx, cy, r) in enumerate([(68, 84, 11), (80, 66, 12), (100, 60, 13), (120, 66, 12), (132, 84, 11), (66, 102, 9), (134, 102, 9)]):
+    g += P(blob(cx, cy, r, r * .9, 2041 + i, .15, 8), "#6A5A4A")
+g += P(FACE, "#E8BC9C") + P(blob(100, 76, 24, 7, 2049, .2, 9), "#6A5A4A")
+g += P(BEARD_L, "#7A6A58") + P(MOUST, "#6A5A4A")
+for d in ["M84,136 q2,14 8,26", "M100,134 l0,36", "M116,136 q-2,14 -8,26"]: g += S(d, "#9A8A76", 1.6, .7)
+g += brows("#5A4A3A", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+NEW["clouet"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Johannes Vermeer: the young man at the left of The Procuress, 1656, Gemäldegalerie Alte Meister,
+# Dresden (Commons "Cropped version of Jan Vermeer van Delft 002.jpg"), often taken as his only self-
+# portrait; the identification is not certain. Smiling, dark curly hair to the shoulders, a big black
+# beret, a slashed black doublet with a white collar.
+g = P(SH, "#1E1C20") + S("M70,164 L78,182 M88,162 L92,184 M110,162 L108,184 M128,164 L122,182", "#6A6470", 2, .8)
+g += P("M78,146 C86,138 98,140 102,148 L96,158 Z", "#F2EEE6") + P(NECK, "#E8BC9A")
+g += P(blob(64, 112, 16, 28, 2051, .5, 11), "#3A2A20") + P(blob(136, 112, 16, 28, 2052, .5, 11), "#3A2A20")
+g += P(FACE, "#F0C6A4")
+g += P(blob(108, 60, 52, 24, 2053, .1, 12, 0.15), "#141216") + P("M52,78 C70,62 132,58 152,70 C142,84 122,82 100,82 C80,82 62,88 52,78Z", "#1E1C20")
+g += brows("#3A2A20", 2.4) + nosep("#E0A888")
+g += S("M84,104 C88,101 92,101 96,104", "#C8967A", 2, .8) + S("M104,104 C108,101 112,101 116,104", "#C8967A", 2, .8)
+g += E(80, 118, 6, 4, "#F0A090") + E(120, 118, 6, 4, "#F0A090") + S("M90,130 C96,136 104,136 110,130", "#B85A4A", 2.4, .9)
+NEW["vermeer"] = (g, eyes(108, c="#2A201C"), mouth(132, "#C05A4A"))
+# ---- Imagined portraits (24 Dec 2026): no likeness of these artists survives, so each head is drawn
+# in the dress of his time and place and labelled "Imagined portrait" in the app (product owner,
+# 24 Dec 2026). Faces are deliberately plain: no feature in them is a claim about the person.
+def plain(seed, skin="#E8BC9C"): return P(FACE, skin) + brows("#5A4636", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+
+# --- Simone Martini (Siena, c. 1284-1344): a Sienese painter's red hood over a red gown.
+g = P(SH, "#A8342C") + P(NECK, "#E2B292") + hood("#B8443A", "#8A2E2A") + plain(2101)
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#B8443A")
+NEW["simone"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Duccio di Buoninsegna (Siena, c. 1255-1319): a plain brown hood and gown of the late 1200s.
+g = P(SH, "#6A4A34") + P(NECK, "#E2B292") + hood("#7A5A40", "#5A4030") + plain(2111)
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#7A5A40")
+NEW["duccio"] = (g, eyes(108, c="#3A2A22"), mouth(130, "#A85A4A"))
+
+# --- Giottino (Florence, active mid-1300s): a Florentine hood in blue-grey.
+g = P(SH, "#4A5A6A") + P(NECK, "#E2B292") + hood("#6A7A8A", "#4A5A6A") + plain(2121)
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#6A7A8A")
+NEW["giottino"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Domenico Veneziano (Florence, active c. 1438-61): the Florentine red cappuccio (a rolled hat) and a
+# dark-red gown of the mid-1400s.
+g = P(SH, "#6A2420") + P(NECK, "#E2B292") + plain(2131) + side_hair("#4A3424", 2132, 12, 70)
+g += P(blob(100, 62, 44, 18, 2133, .08, 12), "#B8302A") + P("M120,60 C136,66 144,84 142,110 L132,110 C134,90 128,76 116,70Z", "#A8282A")
+NEW["veneziano"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Piero di Cosimo (Florence, 1462-1522): a Florentine red cap and a brown gown of about 1500.
+g = P(SH, "#6A4A30") + P(NECK, "#E2B292") + side_hair("#5A3A24", 2141, 22) + plain(2142)
+g += P("M64,96 C58,66 80,52 102,52 C124,52 142,66 136,96 C130,84 118,78 106,78 L96,76 C84,80 70,86 64,96Z", "#5A3A24")
+g += cap_soft("#B03A2E", "#8A2A22")
+NEW["pierodicosimo"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Hugo van der Goes (Ghent, c. 1440-82): he ended his life as a lay brother of the Red Cloister near
+# Brussels; drawn in a dark Flemish hood of the 1470s.
+g = P(SH, "#2A2A30") + P(NECK, "#E8C0A0") + hood("#3A3A44", "#26262E") + plain(2151, "#EEC4A6")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#3A3A44")
+NEW["hugo"] = (g, eyes(108, c="#3A3A3E"), mouth(132, "#B06A5A"))
+
+# --- Petrus Christus (Bruges, c. 1410-75/76): a Flemish chaperon hat in dark green.
+g = P(SH, "#2E3A2E") + P(NECK, "#E8C0A0") + plain(2161, "#EEC4A6") + chaperon("#3A4A3A", "#26322A")
+NEW["christus"] = (g, eyes(108, c="#3A3A3E"), mouth(132, "#B06A5A"))
+
+# --- Nicolas Froment (Provence, c. 1435-c. 1486): a black chaperon of the 1470s.
+g = P(SH, "#3A2A2A") + P(NECK, "#E2B292") + plain(2171) + chaperon("#2A2426", "#1A1618")
+NEW["froment"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
+# --- Pieter Claesz (Haarlem, c. 1597-1660): a Dutch painter of the 1630s, black hat, white falling collar,
+# black clothes.
+g = P(SH, "#1E1C1E") + ruff_coll("#F2EEE6") + P(NECK, "#E8C0A0") + side_hair("#6A4A30", 2181, 20) + plain(2182, "#EEC4A6")
+g += P(blob(100, 58, 54, 12, 2183, .06, 12), "#141214") + P(blob(100, 44, 30, 18, 2184, .08, 10), "#1E1C1E")
+g += P("M86,124 C92,120 100,121 100,122 C100,121 108,120 114,124 C108,126 100,125 100,125 C100,125 92,126 86,124Z", "#5A3E28")
+NEW["claesz"] = (g, eyes(108, c="#3A2A22"), mouth(131, "#A85A4A"))
+
+# --- Edward Savage (Massachusetts, 1761-1817): an American painter of the 1790s, hair powdered and tied
+# back, white cravat, dark-blue coat.
+g = P(SH, "#2A3450") + P("M86,140 C90,150 110,150 114,140 L112,156 C104,160 96,160 88,156Z", "#F6F2EA") + P(NECK, "#F0C8AC")
+g += P(blob(70, 98, 10, 12, 2191, .3, 9), "#D8D4CE") + P(blob(130, 98, 10, 12, 2192, .3, 9), "#D8D4CE")
+g += plain(2193, "#F2CAAE")
+g += P("M66,92 C62,64 82,54 100,54 C118,54 138,64 134,92 C126,78 114,72 100,72 C86,72 74,78 66,92Z", "#D8D4CE")
+NEW["savage"] = (g, eyes(108, c="#3A3430"), mouth(132, "#B06A5A"))
+
+# --- Ambrogio Lorenzetti: woodcut portrait in Vasari's Lives, 1568 (Commons "013 le vite, ambrogio
+# lorenzetti.jpg"), made two centuries after his death. A hooded cap seen in profile, clean-shaven.
+# Colours are a reading.
+g = P(SH, "#5A3A2E") + P(NECK, "#E2B292") + hood("#4A3A30", "#2E241E") + P(FACE, "#E8BC9C")
+g += P("M66,96 C62,66 80,52 100,52 C120,52 138,66 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#4A3A30")
+g += brows("#6A5A4A", 2.4) + lids("#C08A6A") + nosep("#D09A78")
+NEW["lorenzetti"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
