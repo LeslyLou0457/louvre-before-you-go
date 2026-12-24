@@ -28,7 +28,7 @@ export function HeadFrame({ artist, size }: { artist: Artist; size: number }) {
 export function portraitLine(a: Artist): string {
   const p = a.portrait;
   if (!p) return "";
-  return [p.title, p.by, p.date, p.collection].filter(Boolean).join(", ");
+  return [p.title, p.by, p.date, p.collection].filter((x) => x && x !== "TBD").join(", ");
 }
 
 export default function ArtistFace({ artist, wall, trim }: { artist: Artist; wall: string; trim: string }) {
@@ -46,7 +46,8 @@ export default function ArtistFace({ artist, wall, trim }: { artist: Artist; wal
             </span>
             <figcaption className="mt-1.5 rounded-sm bg-mat/90 px-1.5 py-1 text-[11.5px] leading-snug text-[#3d3a35]">
               <span className="font-extrabold">The real face.</span> {portraitLine(artist)}.
-              {photo.posthumous && <span className="block">Made after the artist&apos;s lifetime.</span>}{" "}
+              {photo.posthumous && <span className="block">Made after the artist&apos;s lifetime.</span>}
+              {photo.uncertain && <span className="block">Possibly the artist: scholars aren&apos;t sure who it shows.</span>}{" "}
               <a href={photo.commons} target="_blank" rel="noopener noreferrer" className="text-ultramarine underline">
                 {photo.credit ? `${photo.credit}, ${photo.licence}` : photo.licence}
               </a>
@@ -66,7 +67,8 @@ export default function ArtistFace({ artist, wall, trim }: { artist: Artist; wal
               <>
                 <span className="font-extrabold">Our painted head</span>
                 {p && !photo ? `, after ${portraitLine(artist)}` : ""}
-                {p?.posthumous && !photo ? ", made after the artist's lifetime" : ""}.
+                {p?.posthumous && !photo ? ", made after the artist's lifetime" : ""}
+                {p?.uncertain && !photo ? ", possibly the artist (scholars aren't sure who it shows)" : ""}.
               </>
             )}
           </figcaption>

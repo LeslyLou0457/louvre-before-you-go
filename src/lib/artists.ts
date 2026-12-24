@@ -15,8 +15,9 @@ export type ArtistPortrait = {
   title: string;
   /** Who made it ("Self-portrait" needs no by). */
   by?: string;
+  /** "TBD" when the records disagree or don't say. */
   date: string;
-  /** Where it is now. */
+  /** Where it is now; "TBD" for a photograph whose print isn't located. */
   collection: string;
   /** Its Wikimedia Commons file page, where author and licence can be checked. */
   commons: string;
@@ -28,6 +29,8 @@ export type ArtistPortrait = {
   file: string | null;
   /** Made after the artist's lifetime (Vasari's woodcuts, a traditional face): the index says so. */
   posthumous?: boolean;
+  /** Scholars aren't sure it shows the artist (a figure taken for a self-portrait): the index says "possibly". */
+  uncertain?: boolean;
 };
 
 export type Artist = {
@@ -48,7 +51,7 @@ export type ArtistFile = { artists: Artist[] };
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const KEYS = new Set(["id", "name", "match", "head", "likeness", "portrait"]);
-const PORTRAIT_KEYS = new Set(["title", "by", "date", "collection", "commons", "licence", "credit", "file", "posthumous"]);
+const PORTRAIT_KEYS = new Set(["title", "by", "date", "collection", "commons", "licence", "credit", "file", "posthumous", "uncertain"]);
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -116,6 +119,7 @@ export function validateArtists(
         else if (!fileExists(p.file)) err(`${at}: public/${p.file} is missing`);
       }
       if (p.posthumous !== undefined && typeof p.posthumous !== "boolean") err(`${at}: posthumous must be true or false`);
+      if (p.uncertain !== undefined && typeof p.uncertain !== "boolean") err(`${at}: uncertain must be true or false`);
     }
   });
   return { errors, warnings, artists: list };
