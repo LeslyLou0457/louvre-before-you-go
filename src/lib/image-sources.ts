@@ -33,6 +33,9 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-hall-of-central-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Central_Harmony-2.jpg",
   "palace-museum-hall-of-preserving-harmony": "https://commons.wikimedia.org/wiki/File:2015-01-10_Hall_of_Preserving_Harmony_(Forbidden_City).jpg",
   "palace-museum-palace-of-heavenly-purity": "https://commons.wikimedia.org/wiki/File:Palace_of_Heavenly_Purity_(20220218132818).jpg",
+  "palace-museum-five-oxen": "https://commons.wikimedia.org/wiki/File:%E9%9F%A9%E6%BB%89%E4%BA%94%E7%89%9B%E5%9B%BE%E5%8D%B7.png",
+  "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
+  "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

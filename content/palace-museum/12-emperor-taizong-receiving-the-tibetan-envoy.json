@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-emperor-taizong-receiving-the-tibetan-envoy",
+    "title": "Emperor Taizong Receiving the Tibetan Envoy",
+    "artist": "Yan Liben",
+    "year": "Tang dynasty (618–907)",
+    "image": "/images/palace-museum-emperor-taizong-receiving-the-tibetan-envoy.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "38.5 × 129 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234620.html"
+  },
+  "speakers": {
+    "yanliben": {
+      "name": "Yan Liben",
+      "kind": "artist",
+      "avatar": "yanliben"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-emperor-taizong-receiving-the-tibetan-envoy-1",
+      "order": 1,
+      "title": "The emperor and the envoy",
+      "start": "n1",
+      "narrator": "yanliben",
+      "takeaway": "Yan Liben's scroll shows Emperor Taizong of Tang receiving the Tibetan envoy who came to escort Princess Wencheng; Wikipedia thinks this scroll is a faithful later copy.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234620.html",
+        "https://en.wikipedia.org/wiki/Emperor_Taizong_Receiving_the_Tibetan_Envoy",
+        "https://en.wikipedia.org/wiki/Yan_Liben"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On the right, the emperor sits on a litter among palace women. On the left, three men wait before him.",
+          "voice": {
+            "speaker": "yanliben",
+            "kind": "imagined",
+            "text": "Nǐ hǎo! I'm Yan Liben. Here is Emperor Taizong, meeting a guest from far away."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who stands around the emperor?",
+          "choices": [
+            {
+              "label": "His generals in armour",
+              "next": "b1a"
+            },
+            {
+              "label": "His sons, the princes",
+              "next": "b1b"
+            },
+            {
+              "label": "Young palace women",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No armour here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Taizong was a famous soldier.",
+            "truth": "Young palace women surround him, holding fans and a canopy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not princes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An emperor's family often appears with him.",
+            "truth": "Palace women surround him.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Palace women carry his litter and hold fans and a canopy.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did the Tibetan envoy come to the Tang court?",
+          "choices": [
+            {
+              "label": "To escort a Tang princess to marry the Tibetan king",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To declare war",
+              "next": "b2b"
+            },
+            {
+              "label": "To buy silk and tea",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He came to fetch Princess Wencheng, the bride of the Tibetan king Songtsen Gampo.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tibet had grown strong.",
+            "truth": "He came about a royal marriage.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not trade.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tea and silk did travel to Tibet.",
+            "truth": "He came to escort Princess Wencheng.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The first man, in a bright red robe: who is he?",
+          "choices": [
+            {
+              "label": "The Tibetan envoy",
+              "next": "b3a"
+            },
+            {
+              "label": "A court official",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The emperor's son",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The envoy is next to him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He stands closest to the emperor.",
+            "truth": "The man in red is a court official presenting the envoy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A Tang official, leading the ceremony.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a prince.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Red is a grand colour.",
+            "truth": "He is a court official.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The man in white at the end is a puzzle: the museum calls him a palace attendant, Wikipedia an interpreter.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is this scroll the one Yan Liben painted himself?",
+          "choices": [
+            {
+              "label": "Yes, he signed and dated it",
+              "next": "b4a"
+            },
+            {
+              "label": "No, it is a modern print",
+              "next": "b4b"
+            },
+            {
+              "label": "Sources differ: his own, or an old faithful copy",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No signature settles it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The label gives his name.",
+            "truth": "The museum presents it as his; Wikipedia thinks it is a faithful later copy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It is an old painting on silk.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copies can sound like reproductions.",
+            "truth": "The debate is between Yan Liben's own and an old, faithful copy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. The museum presents it as Yan Liben's work; Wikipedia says it is probably a faithful copy, perhaps from the Song."
+        }
+      }
+    }
+  ]
+}

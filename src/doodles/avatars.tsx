@@ -351,6 +351,12 @@
 //                futou with hanging ties, a pale-blue robe. Imagined portrait.
 //   guhongzhong  a Southern Tang court painter: black futou with soft ties,
 //                dark-red round-collared robe, short beard. Imagined portrait.
+//   hanhuang     a Tang chancellor: black futou with ties, purple robe, long
+//                greying beard. Imagined portrait.
+//   yanliben     a Tang court painter, later chancellor: black futou, red
+//                robe, moustache and small pointed beard. Imagined portrait.
+//   wangxizhi    an Eastern Jin gentleman: topknot under a small black gauze
+//                cap, pale crossed-collar robe, long beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

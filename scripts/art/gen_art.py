@@ -1550,6 +1550,38 @@ g += P(BEARD_P, "#2A2420", .9) + P(MOUST, "#2A2420")
 g += futou()
 NEW["guhongzhong"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# ---- Palace Museum heads, batch 2 (24 Dec 2026): imagined portraits ----
+# --- Han Huang (Tang, 723-787): a Tang chancellor who died at 63; a soft black futou with ties, a purple
+# robe, a long greying beard.
+g = P(blob(68, 126, 6, 24, 3031, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3032, .3, 8), "#1A1818")
+g += round_collar("#5A3E72", "#F2EEE6") + P(NECK, "#E2BC9A") + P(FACE, "#EAC4A0") + cn_hair()
+g += brows(CN_HAIR, 2.8) + lids("#C08E70") + nosep("#D4A080")
+g += P(BEARD_P, "#6A625A", .95) + P("M88,140 C90,170 110,170 112,140Z", "#6A625A", .95) + P(MOUST, "#5A524A")
+g += S("M84,112 C88,114 92,114 95,112", "#B88A6C", 1.4, .7) + S("M105,112 C108,114 112,114 116,112", "#B88A6C", 1.4, .7)
+g += futou()
+NEW["hanhuang"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Yan Liben (Tang, d. 673): court painter under Taizong, later a chancellor; a black futou with
+# ties, a red round-collared robe, a moustache and a small pointed beard.
+g = P(blob(68, 126, 6, 24, 3041, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3042, .3, 8), "#1A1818")
+g += round_collar("#9A3A30", "#F2EEE6") + P(NECK, "#E4BE9C") + P(FACE, "#EDC8A6") + cn_hair()
+g += brows(CN_HAIR, 2.5) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M95,137 C97,150 103,150 105,137 L102,156 L98,156Z", CN_HAIR)
+g += futou()
+NEW["yanliben"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B0605A"))
+
+# --- Wang Xizhi (Eastern Jin, 303-361): a Jin gentleman, hair in a topknot under a small black gauze
+# cap, a loose pale robe with crossed collar, a long beard.
+def jiaoling(robe, band):
+    """A crossed-collar robe (jiaoling): the left panel over the right, with a dark collar band."""
+    return (P(SH, robe) + P("M78,146 L100,182 L104,176 L86,146Z", band) + P("M122,146 L100,182 L96,176 L114,146Z", band, .85))
+g = jiaoling("#E8E2D2", "#3A3A44") + P(NECK, "#E6C2A0") + P(FACE, "#EECAA8") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D8A486")
+g += P("M84,130 C86,172 114,172 116,130 C110,140 90,140 84,130Z", "#2A2420", .92) + P(MOUST, "#2A2420")
+g += P(blob(100, 50, 15, 13, 3051, .08, 10), "#1A1818") + P("M74,86 C70,46 130,46 126,86 C114,78 86,78 74,86Z", "#202024") + S("M76,82 C90,75 110,75 124,82", "#4A4A54", 1.8, .8)
+NEW["wangxizhi"] = (g, eyes(108, c="#1E1A18"), mouth(129, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
