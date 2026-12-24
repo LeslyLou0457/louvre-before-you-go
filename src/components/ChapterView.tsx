@@ -21,7 +21,7 @@ import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { PhotoTile, ProgressDots, StatusChip } from "./WorkBits";
 import { BackDoodle, CheckDoodle, LockDoodle, NextDoodle, PictureDoodle, ZoomDoodle } from "@/doodles";
 import { Avatar } from "@/doodles/avatars";
-import { floorLabel, formatDate, isOffView, nextUpId, roundState, summary, workState, type Progress } from "@/lib/book";
+import { floorLabel, formatDate, hangsInRoom, isOffView, nextUpId, roundState, summary, workState, type Progress } from "@/lib/book";
 import { useProgress } from "@/lib/book-progress";
 import { fromContents, readChapterOrigin } from "@/lib/chapter-origin";
 import type { BookChapter, BookWork } from "@/lib/catalogue";
@@ -51,8 +51,9 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
 
   const states = chapter.works.map((w) => workState(w, progress));
   const nextUp = nextUpId(chapter.works, states);
-  const onView = chapter.works.filter((w) => !isOffView(w));
-  const offView = chapter.works.filter((w) => isOffView(w));
+  // In rooms: works on view, or every work with a location where the museum hangs off-view works too.
+  const onView = chapter.works.filter((w) => hangsInRoom(w, chapter.hangOffView) || (!isOffView(w) && !w.location));
+  const offView = chapter.works.filter((w) => !onView.includes(w));
   const name = chapter.appendix ? "Appendix" : `Chapter ${chapter.id}`;
   const closed = chapter.status === "rooms-closed";
 
@@ -91,7 +92,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
             <span className="text-muted">{summary(states)}</span>
           </p>
         )}
-        {chapter.works.some((w) => !isOffView(w) && w.location) && (
+        {chapter.works.some((w) => hangsInRoom(w, chapter.hangOffView)) && (
           // The chapter's painted corridor (PRODUCT.md "Gallery walk").
           <Link
             href={`${base}/gallery/${chapter.id}/?from=chapter`}

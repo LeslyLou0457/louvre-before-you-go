@@ -35,6 +35,15 @@ export function isOffView(w: Pick<BookWork, "display">): boolean {
   return OFF_VIEW.includes(w.display);
 }
 
+/**
+ * Whether a work hangs in its room in the gallery walk, the map and the chapter
+ * page: a work on view with a location, or, in a museum whose registry sets
+ * hangOffView, any work with a location (its status stays on its row).
+ */
+export function hangsInRoom(w: Pick<BookWork, "display" | "location">, hangOffView: boolean): boolean {
+  return !!w.location && (hangOffView || !isOffView(w));
+}
+
 export type Progress = {
   completed: Set<string>;
   /** Saved places of levels and close-up rounds, by lesson id. */

@@ -44,6 +44,13 @@ export type Museum = {
   catalogue: string | null;
   /** Every museumUrl in this museum's catalogue starts with this; null = TBD. */
   recordUrlPrefix: string | null;
+  /**
+   * Optional. True: a work that is off view but has a gallery in its record hangs
+   * there in the gallery walk, the map and the chapter page, with its status kept
+   * quiet on its row. The book is learned online, so importance decides what is
+   * shown, not opening hours (PRODUCT.md "05 · Five museums", 24 Dec 2026).
+   */
+  hangOffView?: boolean;
 };
 
 export type MuseumCover = {
@@ -61,6 +68,8 @@ const KEYS = new Set([
   "id", "name", "shortName", "bookTitle", "callName", "cover", "city", "country", "timeZone", "pin", "bar",
   "architecture", "greeting", "cats", "status", "catalogue", "recordUrlPrefix",
 ]);
+/** Keys a museum may leave out. */
+const OPTIONAL_KEYS = new Set(["hangOffView"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
@@ -95,7 +104,7 @@ export function validateMuseums(
   list.forEach((m, i) => {
     const at = `museums[${i}]${m && isText(m.id) ? ` (${m.id})` : ""}`;
     if (!m || typeof m !== "object") return err(`${at}: must be an object`);
-    for (const k of Object.keys(m)) if (!KEYS.has(k)) err(`${at}: unknown key "${k}"`);
+    for (const k of Object.keys(m)) if (!KEYS.has(k) && !OPTIONAL_KEYS.has(k)) err(`${at}: unknown key "${k}"`);
     for (const k of KEYS) if (!(k in m)) err(`${at}: missing "${k}"`);
     if (!isText(m.id) || !SLUG.test(m.id)) err(`${at}: id must be a lowercase slug`);
     else if (ids.has(m.id)) err(`${at}: duplicate id`);
@@ -113,6 +122,7 @@ export function validateMuseums(
     if (m.catalogue !== null && m.cats === null) err(`${at}: a museum with a catalogue needs its cats look`);
     if (!BARS.includes(m.bar)) err(`${at}: bar must be one of ${BARS.join(", ")}`);
     if (!MUSEUM_STATUSES.includes(m.status)) err(`${at}: status must be one of ${MUSEUM_STATUSES.join(", ")}`);
+    if ("hangOffView" in m && typeof m.hangOffView !== "boolean") err(`${at}: hangOffView must be true or false`);
     if (m.recordUrlPrefix !== null && !(isText(m.recordUrlPrefix) && m.recordUrlPrefix.startsWith("https://"))) {
       err(`${at}: recordUrlPrefix must be an https link or null`);
     }

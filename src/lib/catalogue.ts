@@ -12,7 +12,7 @@ import path from "node:path";
 import { getRoundForLevel } from "./challenge";
 import { getLevels, narratorOf } from "./content";
 import type { Catalogue, CatalogueWork, DisplayStatus, Speaker, WingId } from "./types";
-import { floorLabel, isOffView } from "./book";
+import { floorLabel, hangsInRoom } from "./book";
 import { LOUVRE_RULES, roomSpan, validateCatalogue, type CatalogueRules } from "./validate-modules";
 import { catalogueFile, getMuseum } from "./museum-registry";
 
@@ -85,6 +85,8 @@ export type BookChapter = {
   roomRange: string;
   /** roomRange with the museum's word: "Rooms 710–712", "Gallery 6", or "". */
   roomRangeLabel: string;
+  /** The museum's registry hangOffView: off-view works with a location hang in their rooms. */
+  hangOffView: boolean;
   works: BookWork[];
 };
 
@@ -92,6 +94,8 @@ export type Book = {
   /** What the museum calls a room ("Room"/"Rooms", "Gallery"/"Galleries"). */
   roomWord: { one: string; many: string };
   wings: { id: WingId; name: string }[];
+  /** The museum's registry hangOffView (see BookChapter). */
+  hangOffView: boolean;
   chapters: BookChapter[];
 };
 
@@ -118,6 +122,7 @@ export function getBook(museum = "louvre"): Book {
   const floorName = (wing: string, floor: number): string =>
     data.wings.find((w) => w.id === wing)?.floorNames?.[String(floor)] ?? `Floor ${floorLabel(floor)}`;
   const floorNamed = data.wings.some((w) => w.floorNames);
+  const hangOffView = reg.hangOffView === true;
 
   const toWork = (w: CatalogueWork): BookWork => {
     const level = w.levelId ? levels.find((l) => l.lesson.id === w.levelId) : undefined;
@@ -187,10 +192,11 @@ export function getBook(museum = "louvre"): Book {
       status: m.status ?? "open",
       ...(m.closedNote ? { closedNote: m.closedNote } : {}),
       ...(m.checkedOn ? { checkedOn: m.checkedOn } : {}),
-      wingsFloors: wingsFloors(works, floorNamed),
+      wingsFloors: wingsFloors(works, floorNamed, hangOffView),
       wings: [...new Set(works.flatMap((w) => (w.location ? [w.location.wing] : [])))],
       roomRange: range,
       roomRangeLabel: range ? `${range.includes("–") ? roomWord.many : roomWord.one} ${range}` : "",
+      hangOffView,
       works,
     };
   };
@@ -198,6 +204,7 @@ export function getBook(museum = "louvre"): Book {
   const book: Book = {
     roomWord,
     wings: data.wings.map((w) => ({ id: w.id, name: w.name })),
+    hangOffView,
     chapters: [...data.modules.map((m) => chapter(m, false)), ...(data.appendix ? [chapter(data.appendix, true)] : [])],
   };
   cache.set(museum, book);
@@ -221,10 +228,10 @@ export function nextInChapter(workId: string, museum = "louvre"): { chapterId: s
  * Wings in order of first appearance in the chapter, each with its floors, low
  * to high: "Denon · Floors 0, 1", or with named floors "West Building · Ground Floor, Main Floor".
  */
-function wingsFloors(works: BookWork[], named: boolean): string {
+function wingsFloors(works: BookWork[], named: boolean, hangOffView: boolean): string {
   const byWing = new Map<string, Map<number, string>>();
   for (const w of works) {
-    if (!w.location || isOffView(w)) continue;
+    if (!hangsInRoom(w, hangOffView) || !w.location) continue;
     const floors = byWing.get(w.location.wingName) ?? new Map<number, string>();
     floors.set(w.location.floor, w.location.floorName);
     byWing.set(w.location.wingName, floors);
