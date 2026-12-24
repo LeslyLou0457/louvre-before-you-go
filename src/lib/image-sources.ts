@@ -28,6 +28,11 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-a-thousand-li-of-rivers-and-mountains": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg",
   "palace-museum-night-revels-of-han-xizai": "https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
   "palace-museum-ru-ware-tripod-censer": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
+  "palace-museum-meridian-gate": "https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Forbidden_City)_2015_December_(morning).jpg",
+  "palace-museum-gate-of-supreme-harmony": "https://commons.wikimedia.org/wiki/File:Gate_of_Supreme_Harmony_20160826-4.jpg",
+  "palace-museum-hall-of-central-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Central_Harmony-2.jpg",
+  "palace-museum-hall-of-preserving-harmony": "https://commons.wikimedia.org/wiki/File:2015-01-10_Hall_of_Preserving_Harmony_(Forbidden_City).jpg",
+  "palace-museum-palace-of-heavenly-purity": "https://commons.wikimedia.org/wiki/File:Palace_of_Heavenly_Purity_(20220218132818).jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

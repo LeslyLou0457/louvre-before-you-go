@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-central-harmony",
+    "title": "The Hall of Central Harmony",
+    "artist": "Built for the Ming emperors",
+    "year": "First built 1420",
+    "image": "/images/palace-museum-hall-of-central-harmony.jpg",
+    "imageCredit": "Photo: Balon Greyjoy, via Wikimedia Commons · CC0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "3 bays square, 580 m²",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236464.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-central-harmony-1",
+      "order": 1,
+      "title": "The emperor's waiting room",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Hall of Central Harmony is the small square hall between the two great halls, where the emperor got ready before ceremonies.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236464.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Central_Harmony",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Behind the Hall of Supreme Harmony, on the same marble terrace, stands a much smaller hall. Behind it comes a third.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Shh, friend. This is where the emperor caught his breath."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What shape is the hall, seen from above?",
+          "choices": [
+            {
+              "label": "A long rectangle",
+              "next": "b1a"
+            },
+            {
+              "label": "A circle, like a temple of heaven",
+              "next": "b1b"
+            },
+            {
+              "label": "A square",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its two big neighbours are long rectangles.",
+            "truth": "This hall is square.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Beijing's Temple of Heaven is round.",
+            "truth": "This hall is square.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A square hall, with doors on all four sides.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the emperor do here?",
+          "choices": [
+            {
+              "label": "Rest and get ready before a ceremony",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Sleep every night",
+              "next": "b2b"
+            },
+            {
+              "label": "Hold the palace exam",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Before a great ceremony next door, he rested and prepared here.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He slept elsewhere.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A small, quiet hall sounds like a bedroom.",
+            "truth": "He came here to rest and prepare before ceremonies.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That was the next hall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The exam did take place on this terrace.",
+            "truth": "The exam was in the Hall of Preserving Harmony; here the emperor prepared for ceremonies.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Of the three great halls, how big is this one?",
+          "choices": [
+            {
+              "label": "The biggest",
+              "next": "b3a"
+            },
+            {
+              "label": "The smallest",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Exactly the same as the others",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It stands at the very centre.",
+            "truth": "It is the smallest of the three.",
+            "evidence": "Palace Museum building pages; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is the smallest of the three great halls."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the same.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The three halls share one terrace and a matching style.",
+            "truth": "It is the smallest.",
+            "evidence": "Palace Museum building pages; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
