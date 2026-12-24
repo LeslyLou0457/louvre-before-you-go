@@ -9,7 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { floorLabel, isOffView } from "./book";
+import { floorLabel, hangsInRoom } from "./book";
 import { getBook, type BookChapter, type BookWork } from "./catalogue";
 
 /** Paintings and drawings hang in frames; every other work stands on a plinth. */
@@ -83,7 +83,8 @@ export function getGallery(id: string, museum = "louvre"): GalleryChapter | null
   const c = getBook(museum).chapters.find((x) => x.id === id);
   if (!c) return null;
   const rooms: GalleryRoom[] = [];
-  for (const w of c.works.filter((x) => !isOffView(x) && x.location)) {
+  const hangs = (x: BookWork) => hangsInRoom(x, c.hangOffView);
+  for (const w of c.works.filter(hangs)) {
     const l = w.location!;
     const key = l.room ?? l.place ?? "TBD";
     const last = rooms[rooms.length - 1];
@@ -102,7 +103,7 @@ export function getGallery(id: string, museum = "louvre"): GalleryChapter | null
       works: [toGalleryWork(w)],
     });
   }
-  const off = c.works.filter((x) => isOffView(x) || !x.location);
+  const off = c.works.filter((x) => !hangs(x));
   if (off.length) rooms.push({ key: "off", title: "Not on view right now", where: "", offView: true, works: off.map(toGalleryWork) });
   if (!rooms.some((r) => !r.offView)) return null;
   const { works: _works, ...chapter } = c;

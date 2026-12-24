@@ -13,7 +13,7 @@ import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/do
 import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
 import { buildPalaceMap, PALACE_PARTS } from "@/doodles/map-palace";
 import { buildUffiziMap, UFFIZI_BUILDINGS } from "@/doodles/map-uffizi";
-import { floorLabel, isOffView } from "./book";
+import { floorLabel, hangsInRoom } from "./book";
 import { getBook, type BookChapter, type BookWork } from "./catalogue";
 import type { WingId } from "./types";
 import { roomSpan } from "./validate-modules";
@@ -131,7 +131,7 @@ export function getMapData(museum = "louvre"): MapData {
   const words0 = WORDS[museum];
   if (!words0) throw new Error(`No map drawing for ${museum}`);
   const chapters = book.chapters.filter((c) => !c.appendix);
-  const onMap = chapters.flatMap((c) => c.works.filter((w) => w.location && !isOffView(w)).map((w) => ({ w, chapter: c })));
+  const onMap = chapters.flatMap((c) => c.works.filter((w) => hangsInRoom(w, book.hangOffView)).map((w) => ({ w, chapter: c })));
 
   const wings: MapWing[] = book.wings.map((wing) => {
     const name = wing.name;

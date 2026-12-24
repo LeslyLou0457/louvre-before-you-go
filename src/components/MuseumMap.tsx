@@ -232,8 +232,8 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
           </ul>
           {data.offMap > 0 && (
           <p className="mt-3 text-[12.5px] leading-normal text-muted">
-            {data.offMap} works aren&apos;t on the map: not on view right now (storage, loan, appointment, a closed room) or
-            their room isn&apos;t confirmed. They keep their place in their chapters and the appendix.
+            {data.offMap === 1 ? "1 work isn't" : `${data.offMap} works aren't`} on the map: not on view right now (storage,
+            loan, appointment, a closed room) or their room isn&apos;t confirmed. They keep their place in their chapters and the appendix.
           </p>
           )}
           <Link href={`${base}/contents/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
