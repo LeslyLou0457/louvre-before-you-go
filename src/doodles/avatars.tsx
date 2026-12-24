@@ -336,6 +336,14 @@
 //                back, white cravat, dark-blue coat.
 //   lorenzetti   woodcut portrait in Vasari's Lives, 1568, made two centuries
 //                after his death. A hooded cap seen in profile, clean-shaven.
+//   cellini      Bronze bust by Raffaello Romanelli, 1901, Ponte Vecchio (late
+//                portrait): curly hair, long full beard, cloak.
+//   vanorley     Self-portrait on the Triptych of the Virtue of Patience, 1521,
+//                Brussels: wide black hat, dark hair to the jaw, pleated collar.
+//   palissy      Glazed plaque long taken as his self-portrait (uncertain):
+//                short dark hair, pointed beard, white collar.
+//   agasias, euphronios, ibnalzayn, erhart, latour, cope, duflos, blanck
+//                Imagined portraits: dress of the time and place, plain faces.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
