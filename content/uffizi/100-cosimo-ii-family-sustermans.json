@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-cosimo-ii-family-sustermans",
+    "title": "Cosimo II de' Medici with his wife, Maria Maddalena of Austria and their son, Ferdinando II",
+    "artist": "Justus Sustermans",
+    "year": "c. 1640",
+    "image": "/images/uffizi-cosimo-ii-family-sustermans.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "158 × 123.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/cosimo-ii-de-medici-with-his-wife-justus-suttermans"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-cosimo-ii-family-sustermans-1",
+      "order": 1,
+      "title": "A family in diamonds",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Sustermans painted Grand Duke Cosimo II with his wife and son years after Cosimo's death, as a family memorial; the son wears the cross of the Order of Saint Stephen, and the grand duchess wears the Florentine Diamond, bought by Ferdinando I, which later went to Vienna and whose fate the sources tell differently.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/cosimo-ii-de-medici-with-his-wife-justus-suttermans",
+        "https://en.wikipedia.org/wiki/Florentine_Diamond",
+        "https://en.wikipedia.org/wiki/Order_of_Saint_Stephen",
+        "https://en.wikipedia.org/wiki/Cosimo_II_de'_Medici"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three Medici stand side by side: a grand duchess in lace and pearls, a grand duke in shining armour, and their son in black.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the jewels: this family wanted to shine."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Cosimo II rule?",
+          "choices": [
+            {
+              "label": "The Papal States",
+              "next": "b1a"
+            },
+            {
+              "label": "Tuscany, as grand duke from 1609 to 1621",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Kingdom of Naples",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Pope's lands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Several Medici became popes.",
+            "truth": "He was Grand Duke of Tuscany, 1609 to 1621.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He ruled the Grand Duchy of Tuscany until his death in 1621.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Naples.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Naples was a great Italian kingdom.",
+            "truth": "He was Grand Duke of Tuscany, 1609 to 1621.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the son's black cloak. What is the red cross?",
+          "choices": [
+            {
+              "label": "The cross of the Order of Saint Stephen, founded by Cosimo I",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A crusader's cross from Jerusalem",
+              "next": "b2b"
+            },
+            {
+              "label": "The flag of Florence",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It is the badge of a knightly order created by his great-grandfather, Cosimo I.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a crusade.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Red crosses are linked with crusaders.",
+            "truth": "The cross of the Order of Saint Stephen.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not the city flag.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cities often put their colours on clothes.",
+            "truth": "The cross of the Order of Saint Stephen.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Her headdress holds a huge diamond, the Florentine. Which Medici bought it?",
+          "choices": [
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b3a"
+            },
+            {
+              "label": "Cosimo II, as a wedding gift",
+              "next": "b3b"
+            },
+            {
+              "label": "Ferdinando I, Cosimo II's father",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous Medici collector.",
+            "truth": "Grand Duke Ferdinando I, Cosimo II's father.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A diamond sounds like a wedding gift.",
+            "truth": "Grand Duke Ferdinando I, Cosimo II's father.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Grand Duke Ferdinando I bought it, and it stayed among the Medici treasures.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "After the Medici died out, where did the diamond go, and what then?",
+          "choices": [
+            {
+              "label": "It stayed in Florence and is on show today",
+              "next": "b4a"
+            },
+            {
+              "label": "To Vienna; then sources differ: lost, or kept secretly by the Habsburgs",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was cut up for Napoleon's crown",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It left Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Medici treasures stayed in Florence.",
+            "truth": "It went to Vienna; then sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It went to the imperial treasure in Vienna. The Uffizi says it vanished; Wikipedia reports that in 2025 it was revealed to have stayed hidden with the Habsburg family.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many old gems were recut.",
+            "truth": "It went to Vienna; then sources differ.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Ferdinando looks like a grown man. Was he grown up when his father died?",
+          "choices": [
+            {
+              "label": "No, he was a boy: the picture was painted years after Cosimo's death",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes, he was already grown up",
+              "next": "b5b"
+            },
+            {
+              "label": "They all posed together for Sustermans",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Ferdinando was about eleven when Cosimo II died in 1621; the painting was made much later, so it shows him as an adult."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He was still a boy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He has a moustache, like a grown man.",
+            "truth": "He was a boy; the painting came years later.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "They did not pose together.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Family portraits often look posed from life.",
+            "truth": "The painting came years after Cosimo's death.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
