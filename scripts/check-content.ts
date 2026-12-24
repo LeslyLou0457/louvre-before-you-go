@@ -79,6 +79,18 @@ for (const file of files) {
   if (d.artwork?.image && !fs.existsSync(path.join(root, "public", d.artwork.image))) {
     report.warnings.push(`${file}: image ${d.artwork.image} not in public/ (placeholder shown)`);
   }
+  // Scroll sections (PRODUCT.md "Data format", `section`): each crop should be in public/.
+  const sectionImages = new Set<string>();
+  for (const l of (d.lessons ?? []) as { nodes?: Record<string, { section?: { image?: string; label?: string } }> }[]) {
+    for (const [id, n] of Object.entries(l.nodes ?? {})) {
+      if (!n.section) continue;
+      if (!n.section.image || !n.section.label) report.errors.push(`${file}: node ${id} has a section without image or label`);
+      else sectionImages.add(n.section.image);
+    }
+  }
+  for (const img of sectionImages) {
+    if (!fs.existsSync(path.join(root, "public", img))) report.warnings.push(`${file}: section ${img} not in public/ (level photo shown)`);
+  }
   const times: string[] = [];
   if (!report.errors.length) {
     for (const l of (d.lessons ?? []) as { id: string; start?: string; nodes?: Record<string, LessonNode> }[]) {
