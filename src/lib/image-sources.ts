@@ -108,6 +108,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-giuseppe-da-porto": "https://commons.wikimedia.org/wiki/File:Count_Iseppo_da_Porto,_by_Paolo_Veronese.jpg",
   "uffizi-saints-john-and-francis-el-greco": "https://commons.wikimedia.org/wiki/File:El_Greco_-_Sts_John_and_Francis_-_WGA10549.jpg",
   "uffizi-judith-beheading-holofernes": "https://commons.wikimedia.org/wiki/File:Artemisia_Gentileschi_-_Giuditta_decapita_Oloferne_-_Google_Art_Project.jpg",
+  "uffizi-cosimo-ii-family-sustermans": "https://commons.wikimedia.org/wiki/File:Portrait_Maria_Magdalena_von_%C3%96sterreich_mit_Cosimo_II._und_Ferdinandino_II.jpg",
   "uffizi-porzia": "https://commons.wikimedia.org/wiki/File:Fra_bartolomeo,_porzia.jpg",
   "uffizi-portrait-of-a-lady-pollaiolo": "https://commons.wikimedia.org/wiki/File:Antonio_Pollaiuolo_004.jpg",
   "uffizi-holy-family-signorelli": "https://commons.wikimedia.org/wiki/File:Signorelli,_sacra_famiglia_di_parte_guelfa,_uffizi,_diam._124_cm.jpg",
