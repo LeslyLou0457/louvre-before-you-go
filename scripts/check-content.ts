@@ -16,6 +16,8 @@ import { sortContentFiles, validateContent } from "../src/lib/validate.ts";
 import { validateChallenge, type BaseInfo } from "../src/lib/validate-challenge.ts";
 import { LOUVRE_RULES, validateCatalogue, type CatalogueRules } from "../src/lib/validate-modules.ts";
 import { validateMuseums, type Museum } from "../src/lib/museums.ts";
+import { artistsOf, validateArtists } from "../src/lib/artists.ts";
+import { AVATAR_IDS } from "../src/lib/avatar-ids.ts";
 import { LEVEL_TIME_MODEL, levelTime } from "../src/lib/level-time.ts";
 import type { LessonNode } from "../src/lib/types.ts";
 import { isTrailLevel } from "../src/lib/trail.ts";
@@ -221,6 +223,39 @@ for (const m of museums) {
   if (!fs.existsSync(dir) && !m.catalogue) continue;
   console.log(`\n== ${m.name} (content/${m.id}/)`);
   checkMuseum(m.id, dir, m.catalogue, { moduleCount: null, appendixRequired: false, urlPrefix: m.recordUrlPrefix ?? "https://" });
+}
+
+// The artist index (PRODUCT.md "Artist index"): content/artists.json, and for
+// each museum how many works reach a named artist, and how many of those have a head.
+const artistsFile = "artists.json";
+if (fs.existsSync(path.join(contentDir, artistsFile))) {
+  fileCount++;
+  let data: unknown;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(contentDir, artistsFile), "utf8"));
+  } catch (e) {
+    console.log(`ERROR ${artistsFile}: invalid JSON (${(e as Error).message})`);
+    errors++;
+  }
+  if (data !== undefined) {
+    const report = validateArtists(data, artistsFile, AVATAR_IDS, (p) => fs.existsSync(path.join(root, "public", p)));
+    report.errors.forEach((m) => console.log(`ERROR ${m}`));
+    report.warnings.forEach((m) => console.log(`warn  ${m}`));
+    errors += report.errors.length;
+    warnings += report.warnings.length;
+    if (!report.errors.length) console.log(`\nok    ${artistsFile}`);
+    const a = report.artists;
+    const withHead = new Set(a.filter((x) => x.head).map((x) => x.id));
+    console.log(`        ${a.length} artists, ${withHead.size} with a head, ${a.filter((x) => x.portrait?.file).length} with a real portrait`);
+    for (const m of museums) {
+      if (!m.catalogue) continue;
+      const cat = JSON.parse(fs.readFileSync(path.join(contentDir, m.catalogue), "utf8")) as { modules: { works: { artist: string }[] }[]; appendix?: { works: { artist: string }[] } };
+      const works = [...cat.modules, ...(cat.appendix ? [cat.appendix] : [])].flatMap((x) => x.works);
+      const named = works.filter((w) => artistsOf(w.artist, a).length);
+      const headed = named.filter((w) => artistsOf(w.artist, a).some((id) => withHead.has(id)));
+      console.log(`        ${m.shortName}: ${named.length} of ${works.length} works by a named artist, ${headed.length} with a head`);
+    }
+  }
 }
 
 console.log(`\n${fileCount} files, ${errors} errors, ${warnings} warnings`);
