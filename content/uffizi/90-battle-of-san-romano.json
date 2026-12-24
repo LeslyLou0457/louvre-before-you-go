@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-battle-of-san-romano",
+    "title": "Battle of San Romano",
+    "artist": "Paolo Uccello",
+    "year": "c. 1435–1440",
+    "image": "/images/uffizi-battle-of-san-romano.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera on wood",
+    "dimensions": "182 × 323 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/battle-of-san-romano"
+  },
+  "speakers": {
+    "uccello": {
+      "name": "Paolo Uccello",
+      "kind": "artist",
+      "avatar": "uccello"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-battle-of-san-romano-1",
+      "order": 1,
+      "title": "Three panels, one battle",
+      "start": "n1",
+      "narrator": "uccello",
+      "takeaway": "Uccello's panel shows the Florentine captain Niccolò da Tolentino unseating the enemy leader at San Romano in 1432; it is the middle one of three, now in London, Florence and Paris, which Lorenzo de' Medici took for his palace, and its silver armour has darkened.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/battle-of-san-romano",
+        "https://en.wikipedia.org/wiki/The_Battle_of_San_Romano"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Horses rear and lances cross. In the middle, a Florentine captain knocks the enemy commander from his saddle.",
+          "voice": {
+            "speaker": "uccello",
+            "kind": "imagined",
+            "text": "Of the three panels, this is the one I signed."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who won the Battle of San Romano in 1432?",
+          "choices": [
+            {
+              "label": "Florence, against Siena",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Siena, against Florence",
+              "next": "b1b"
+            },
+            {
+              "label": "Venice, against Milan",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The Florentines beat the Sienese and their allies.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two cities were long rivals.",
+            "truth": "Florence won.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not those cities.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venice and Milan fought many wars.",
+            "truth": "Florence won against Siena.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This is the middle panel of three. Where are the other two?",
+          "choices": [
+            {
+              "label": "Both in Siena",
+              "next": "b2a"
+            },
+            {
+              "label": "In Rome and Venice",
+              "next": "b2b"
+            },
+            {
+              "label": "The National Gallery in London and the Louvre in Paris",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not in Siena.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Siena fought in the battle.",
+            "truth": "One is in London, one in Paris.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both cities have great galleries.",
+            "truth": "One is in London, one in Paris.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The series is split among London, Florence and Paris.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Lorenzo de' Medici get the panels?",
+          "choices": [
+            {
+              "label": "Uccello painted them for him",
+              "next": "b3a"
+            },
+            {
+              "label": "Sources differ: bought from the Bartolini heirs, or one bought and two taken by force",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They were a wedding gift from Siena",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not for Lorenzo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Medici ordered so much art.",
+            "truth": "They were made for the Bartolini Salimbeni; sources differ on how Lorenzo got them.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Uffizi says the heirs sold them to Lorenzo; Wikipedia says he bought one and had the other two forcibly removed to his palace.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No such gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings were common diplomatic gifts.",
+            "truth": "Sources differ on how Lorenzo got them from the Bartolini.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Much of the armour looks dark today. Why?",
+          "choices": [
+            {
+              "label": "It was made with metal leaf that has changed with time",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Uccello painted night-time armour on purpose",
+              "next": "b4b"
+            },
+            {
+              "label": "Smoke from a fire in the palace",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Uccello used gold and silver leaf; the silver has darkened, so the once-dazzling armour now looks grey or black."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Battles sometimes ran into the evening.",
+            "truth": "The silver leaf has darkened over time.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a fire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings can be stained by smoke.",
+            "truth": "The silver leaf has darkened over time.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

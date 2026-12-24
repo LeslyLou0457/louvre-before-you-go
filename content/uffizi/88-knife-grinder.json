@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-knife-grinder",
+    "title": "Knife Grinder (the Scythian)",
+    "artist": "Roman art",
+    "year": "2nd century AD",
+    "image": "/images/uffizi-knife-grinder.jpg",
+    "imageCredit": "Photo: Yair Haklai via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Marble from Asia Minor",
+    "dimensions": "105 cm (height)",
+    "museumUrl": "https://www.uffizi.it/en/artworks/knife-grinder-tribune"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-knife-grinder-1",
+      "order": 1,
+      "title": "Sharpening the blade",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Arrotino, crouching to sharpen a knife on a stone, is now understood as part of a group showing the flaying of Marsyas; once taken for a Scythian or a barber overhearing a plot, he was sold by the Mignanelli to Cardinal Ferdinando de' Medici.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/knife-grinder-tribune",
+        "https://en.wikipedia.org/wiki/Arrotino"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A half-naked man crouches on one knee and looks up. He is sharpening a knife on a stone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "In Italian he is just the Arrotino, the knife grinder."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which ancient story is he part of?",
+          "choices": [
+            {
+              "label": "The flaying of Marsyas, the satyr who challenged Apollo",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The labours of Hercules",
+              "next": "b1b"
+            },
+            {
+              "label": "The founding of Rome",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He is thought to sharpen the blade for Marsyas's punishment, in a group from the Pergamene school.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Hercules.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hercules stories fill ancient art.",
+            "truth": "He belongs to a group of the flaying of Marsyas.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Rome's founding.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was found in Rome.",
+            "truth": "He belongs to a group of the flaying of Marsyas.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Before that, what was he taken for?",
+          "choices": [
+            {
+              "label": "A Roman emperor in disguise",
+              "next": "b2a"
+            },
+            {
+              "label": "A gladiator resting",
+              "next": "b2b"
+            },
+            {
+              "label": "A Scythian, or a royal barber overhearing a plot",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not an emperor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Statues of emperors fill Roman collections.",
+            "truth": "A Scythian, or a royal barber overhearing a plot.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a gladiator.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is muscular and holds a blade.",
+            "truth": "A Scythian, or a royal barber overhearing a plot.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He was called \"the Scythian\", and was even read as a barber listening in on a plot against the state.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought the Knife Grinder for the Medici?",
+          "choices": [
+            {
+              "label": "Lorenzo the Magnificent",
+              "next": "b3a"
+            },
+            {
+              "label": "Cardinal Ferdinando de' Medici, from the Mignanelli family",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Napoleon, as a gift to Florence",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous Medici collector.",
+            "truth": "Cardinal Ferdinando de' Medici bought him from the Mignanelli family.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The cardinal bought him from the Mignanelli family."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Napoleon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Napoleon moved many statues.",
+            "truth": "Cardinal Ferdinando de' Medici bought him.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

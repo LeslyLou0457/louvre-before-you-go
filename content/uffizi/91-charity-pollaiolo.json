@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-charity-pollaiolo",
+    "title": "Charity",
+    "artist": "Piero del Pollaiolo",
+    "year": "1469–1470",
+    "image": "/images/uffizi-charity-pollaiolo.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Tempera grassa on wood",
+    "dimensions": "168 × 90.5 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/charity-piero-pollaiolo"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-charity-pollaiolo-1",
+      "order": 1,
+      "title": "The first Virtue",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Charity, feeding a child and holding a flame of God's love, was the first of the seven Virtues Piero del Pollaiolo painted for Florence's merchants' court, delivered in 1469.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/charity-piero-pollaiolo",
+        "https://en.wikipedia.org/wiki/Charity_(Pollaiuolo)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman sits on a carved seat in a gold-patterned cloak. She is Charity, one of seven Virtues made for the same hall as Prudence.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the gold brocade on her cloak: Piero painted it with real skill."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Charity doing with the child?",
+          "choices": [
+            {
+              "label": "Teaching him to read",
+              "next": "b1a"
+            },
+            {
+              "label": "Feeding him at her breast",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Crowning him",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Virtues often teach.",
+            "truth": "She is feeding him at her breast.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Nursing a child shows mercy and care for others.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No crown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Virtues sometimes crown heroes.",
+            "truth": "She is feeding him at her breast.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does she hold between her fingers?",
+          "choices": [
+            {
+              "label": "A key",
+              "next": "b2a"
+            },
+            {
+              "label": "A coin to give away",
+              "next": "b2b"
+            },
+            {
+              "label": "A small flame",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a key.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Keys are a common sign in religious art.",
+            "truth": "A small flame.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a coin.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Charity today often means giving money.",
+            "truth": "A small flame, the sign of God's love.",
+            "evidence": "The photo; Uffizi object page."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The flame stands for God's love.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Of the seven Virtues, when was Charity painted?",
+          "choices": [
+            {
+              "label": "First, delivered in 1469",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Last, after all the others",
+              "next": "b3b"
+            },
+            {
+              "label": "A century later, as a replacement",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Charity was the first of the series to be finished."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Great works are often saved for last.",
+            "truth": "Charity was the first.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a replacement.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lost works were sometimes replaced.",
+            "truth": "Charity was the first, in 1469.",
+            "evidence": "Uffizi object page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

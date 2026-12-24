@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-lamentation-bellini",
+    "title": "Lamentation over the Dead Christ",
+    "artist": "Giovanni Bellini",
+    "year": "c. 1485–1495",
+    "image": "/images/uffizi-lamentation-bellini.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on wood",
+    "dimensions": "73 × 119 cm",
+    "museumUrl": "https://www.uffizi.it/en/artworks/bellini-lamentation-over-the-dead-christ"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-lamentation-bellini-1",
+      "order": 1,
+      "title": "A picture left in brown",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Bellini's Lamentation is painted almost in one brown tone, so it looks like a sketch: it may be unfinished, or a model kept in the workshop; Christ sits supported in the middle, his knees pushing toward us.",
+      "sources": [
+        "https://www.uffizi.it/en/artworks/bellini-lamentation-over-the-dead-christ",
+        "https://en.wikipedia.org/wiki/Lamentation_over_the_Dead_Christ_(Bellini,_Florence)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Brown and cream, almost no colour. A crowd of mourners gathers around the dead Christ.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It looks like a drawing in paint, doesn't it?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does it look almost like a drawing?",
+          "choices": [
+            {
+              "label": "The colours faded in a fire",
+              "next": "b1a"
+            },
+            {
+              "label": "It may be unfinished, or a model for the workshop",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Bellini was colour-blind",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No fire is recorded.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings do lose colour.",
+            "truth": "It may be unfinished, or a model kept in the workshop.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Both ideas are put forward: an unfinished painting waiting for colour, or a reference left in Bellini's workshop.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No such story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An odd colour choice can suggest a reason like that.",
+            "truth": "It may be unfinished, or a model kept in the workshop.",
+            "evidence": "Uffizi object page; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How is Christ's body placed?",
+          "choices": [
+            {
+              "label": "Lying flat on a stone slab",
+              "next": "b2a"
+            },
+            {
+              "label": "Still hanging on the cross",
+              "next": "b2b"
+            },
+            {
+              "label": "Sitting up in the middle, held by the mourners",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not lying flat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Lamentations lay Christ on a slab.",
+            "truth": "He sits up in the middle, held by mourners.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He has been taken down.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crucifixion scenes are more familiar.",
+            "truth": "He sits up in the middle, held by mourners.",
+            "evidence": "The photo; Uffizi object page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Taken down from the cross, he is held seated by Mary and the others on the ground.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What seems to push out of the picture toward us?",
+          "choices": [
+            {
+              "label": "Christ's knees",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A ladder from the cross",
+              "next": "b3b"
+            },
+            {
+              "label": "An angel's wing",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. His foreshortened knees jut forward and break the edge between the picture and us."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No ladder sticks out.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ladders often appear in scenes after the Crucifixion.",
+            "truth": "Christ's knees jut toward us.",
+            "evidence": "The photo; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No angels here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Angels often mourn in such scenes.",
+            "truth": "Christ's knees jut toward us.",
+            "evidence": "The photo; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
