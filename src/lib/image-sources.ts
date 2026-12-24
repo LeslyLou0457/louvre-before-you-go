@@ -25,7 +25,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   // cut from the Commons file named here and said so in the credit ("Section of the scroll").
   "palace-museum-hall-of-supreme-harmony": "https://commons.wikimedia.org/wiki/File:20200110_Hall_of_Supreme_Harmony_courtyard-1.jpg",
   "palace-museum-along-the-river-during-the-qingming-festival": "https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg",
-  "palace-museum-a-thousand-li-of-rivers-and-mountains": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng_-_A_Thousand_Li_of_River_(Bridge).jpg",
+  "palace-museum-a-thousand-li-of-rivers-and-mountains": "https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._(Complete,_51,3x1191,5_cm)._1113._Palace_museum,_Beijing.jpg",
   "palace-museum-night-revels-of-han-xizai": "https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
   "palace-museum-ru-ware-tripod-censer": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
   "palace-museum-meridian-gate": "https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Forbidden_City)_2015_December_(morning).jpg",
