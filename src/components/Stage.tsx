@@ -27,6 +27,7 @@ import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from
 import { Head, type Mood } from "@/doodles/avatars";
 import type { Speaker, Voice } from "@/lib/types";
 import { useMuseum } from "@/lib/museum-context";
+import { isImaginedPortrait } from "@/lib/avatar-ids";
 
 type Props = {
   narrator?: Speaker;
@@ -123,6 +124,7 @@ export default function Stage(props: Props) {
         <p className="m-hero-line wobbly-alt border-2 border-ink bg-mat px-4 py-2 text-center font-hand text-[1.3rem] leading-snug">
           {heroLine(speaker, greeting)}
         </p>
+        {isImaginedPortrait(speaker.avatar) && <p className="text-xs text-muted">Imagined portrait: no likeness of {speaker.pronoun === "her" ? "her" : "him"} survives</p>}
       </div>
     );
   }
@@ -144,7 +146,10 @@ function StageBody({ narrator, voice, speakers, enter, mood, talk, intro }: Prop
     const row = (
       <div className={`flex items-center gap-3 ${introLine ? "" : "bg-stage px-3 py-2"}`}>
         <Head speaker={speaker} size={talk ? HEAD.talk : HEAD.quiet} enter={enter} mood={mood} talk={talk} />
-        <span className="font-hand text-lg leading-tight text-muted">{speaker.name}</span>
+        <span className="font-hand text-lg leading-tight text-muted">
+          {speaker.name}
+          {isImaginedPortrait(speaker.avatar) && <span className="block font-sans text-xs">Imagined portrait</span>}
+        </span>
       </div>
     );
     if (!introLine) return row;
@@ -176,6 +181,7 @@ function StageBody({ narrator, voice, speakers, enter, mood, talk, intro }: Prop
       </div>
       <figcaption className="pl-1 text-xs leading-snug text-muted">
         <span className="font-hand text-base text-ink">{speaker.name}</span>
+        {isImaginedPortrait(speaker.avatar) && <span> · Imagined portrait</span>}
         <br />
         {isQuote ? <cite className="not-italic">{voice.cite ?? "Source TBD"}</cite> : imaginedTag(speaker)}
       </figcaption>
