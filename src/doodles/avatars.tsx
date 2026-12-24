@@ -168,6 +168,174 @@
 //                collar.
 //   parmigianino Self-portrait in a Convex Mirror, c. 1524, Vienna: young,
 //                clean-shaven, soft light-brown hair to the jaw, fur-trimmed coat.
+//   (heads added 24 Dec 2026; the full source of each is in scripts/art/gen_art.py)
+//   mantegna     bronze bust in his funerary chapel, Sant'Andrea, Mantua, c.
+//                1480-1506 (attributed to Gian Marco Cavalli; Commons
+//                "Mantegna Bronze Bust San Andrea Mantua.png", public
+//                domain). Long straight hair falling to the shoulders,
+//                laurel…
+//   sarto        Self-portrait, c. 1528, fresco on tile, Uffizi. Round full
+//                face, dark hair to the ears under a big black beret tipped
+//                to one side, small moustache, dark eyes, white shirt collar,
+//                black and brown striped cloak.
+//   ghirlandaio  self-portrait among the shepherds of the Adoration of the
+//                Magi, 1488, Ospedale degli Innocenti, Florence. Lean lined
+//                face, thick dark hair falling over the forehead to the ears,
+//                clean-shaven, raised brows, hand on his chest;…
+//   vasari       Jacopo Zucchi, Portrait of Giorgio Vasari, c. 1571-74,
+//                Uffizi. Dark hair receding from a high forehead, full dark-
+//                brown beard and moustache, black clothes, a gold chain
+//                across the chest.
+//   bronzino     Alessandro Allori's portrait of his master among the
+//                painters in the fresco of the Trinity, Santissima
+//                Annunziata, Florence, c. 1567-71.jpg", public domain).
+//                Elderly, bald crown, long bushy grey-white beard and
+//                moustache, dark…
+//   pontormo     woodcut portrait in Vasari's Lives, 2nd ed., 1568, made
+//                after his death. Thick curly hair, full curly beard and
+//                moustache, long nose, an open collar. The woodcut gives no
+//                colours: dark-brown hair and dark clothes are a reading.
+//   filippolippi self-portrait in his Coronation of the Virgin (Maringhi
+//                Coronation), 1439-47, Uffizi, a Carmelite friar leaning on
+//                his hand. Round, heavy face with a double chin, grey hair
+//                under a dark-brown cap, pale grey-white habit and hood.
+//   signorelli   self-portrait beside Fra Angelico in the Deeds of the
+//                Antichrist, c. 1501, Orvieto Cathedral. Long fair hair to
+//                the shoulders under a big black cap, lined face, straight
+//                nose, dark clothes.
+//   antoniopollaiolo
+//                marble bust on the brothers' tomb, San Pietro in Vincoli,
+//                Rome, after 1498.JPG"). Older, long face, heavy brows and
+//                lids, hair cut short and curling over the ears. Marble gives
+//                no colours: grey hair and a dark robe are a reading.
+//   pieropollaiolo
+//                marble bust on the brothers' tomb, San Pietro in Vincoli,
+//                Rome, after 1496. Younger and smooth-faced, straight hair
+//                falling to the jaw. Marble gives no colours: brown hair and
+//                a dark-red robe are a reading.
+//   artemisia    Self-Portrait as the Allegory of Painting (La Pittura), c.
+//                1638-39, Royal Collection - Artemisia Gentileschi.jpg",
+//                public domain). Olive skin, dark-brown hair pulled back with
+//                loose strands, green satin dress with brown sleeves,…
+//   honthorst    engraved portrait after his own likeness, published by
+//                Cornelis de Bie, Het Gulden Cabinet, 1662. Wavy hair to the
+//                shoulders, thin moustache and a tuft under the lip, a dark
+//                cloak. The print gives no colours: brown hair is a…
+//   reni         Self-portrait, Uffizi. Short dark curly hair, dark eyes,
+//                thin moustache, white falling collar, black clothes.
+//   sustermans   Self-portrait. Dark hair falling in waves to the shoulders,
+//                moustache and small pointed beard, wide white collar, black
+//                clothes.
+//   credi        Pietro Perugino, Portrait of Lorenzo di Credi, 1488,
+//                National Gallery of Art, Washington; identified by an old
+//                inscription on the back. Young, clean-shaven, brown hair to
+//                the jaw under a small black cap, black clothes.
+//   vigeelebrun  Self-portrait, 1790, Uffizi (her own level; Commons, public
+//                domain). Auburn curls, a white muslin scarf tied in a bow
+//                over the hair, white ruffled collar, black dress, red sash.
+//   bellini      presumed self-portrait, c. 1500, Capitoline Museums, Rome.
+//                Long reddish- brown hair cut level at the jaw, black cap,
+//                clean-shaven, black clothes with a thin white edge.
+//   bandinelli   Self-portrait, c. 1530, Uffizi, Vasari Corridor. Short
+//                reddish-brown hair, long red-brown beard and moustache,
+//                dark-blue clothes with a white collar.
+//   elgreco      Portrait of an Old Man (presumed self-portrait), c.
+//                1595-1600, Metropolitan Museum of Art. Bald dome with a
+//                fringe of grey hair, short white pointed beard and
+//                moustache, white ruff, black clothes edged with fur.
+//   giotto       traditional likeness in a white hood, fresco in Santa Maria
+//                Novella, Florence, made long after his death. White hood
+//                framing the face, short light-brown beard, pale robe.
+//   cimabue      traditional likeness in Andrea di Bonaiuto's frescoes of the
+//                Spanish Chapel, Santa Maria Novella, Florence, 1365-68, made
+//                after his death. Grey-beige hood, short auburn beard and
+//                moustache, red robe with a dark-red collar.
+//   masaccio     traditional self-portrait among the bystanders of the
+//                Raising of the Son of Theophilus, Brancacci Chapel, Santa
+//                Maria del Carmine, Florence, c. 1425-27. Young, clean-
+//                shaven, short dark hair, strong brows, a direct sideways
+//                look;…
+//   pierodellafrancesca
+//                woodcut portrait in Vasari's Lives, 1568, made after his
+//                death (14799608033).jpg"). Clean-shaven, hair to the ears
+//                under a soft round cap. The woodcut gives no colours: they
+//                are a reading.
+//   gentile      woodcut portrait in Vasari's Lives, 1568, made after his
+//                death. Older, clean-shaven, a large wrapped headdress.
+//   castagno     woodcut portrait in Vasari's Lives, 1568, made after his
+//                death. Bare-headed, thick wavy hair to the ears, clean-
+//                shaven, a strong jaw.
+//   lorenzomonaco
+//                woodcut portrait in Vasari's Lives, 1568, made after his
+//                death. Lorenzo Monaco.jpg"). A monk in a hood, clean-shaven.
+//                He was a Camaldolese monk of Santa Maria degli Angeli, an
+//                order that wears white.
+//   masolino     woodcut portrait in Vasari's Lives, 1568, made after his
+//                death. Older, clean-shaven, a hood-like cap.
+//   rosso        woodcut portrait in Vasari's Lives, 1568, made after his
+//                death. Long full beard, high forehead. Vasari says he had
+//                red hair, hence "il Rosso"; the colours are otherwise a
+//                reading.
+//   albertinelli engraved portrait after Vasari's woodcut -
+//                btv1b8528080c.jpg"), made after his death. Young, clean-
+//                shaven, thick curly hair to the shoulders, dark cloak.
+//   luini        engraved portrait after the figure traditionally taken as
+//                his self-portrait. Old, long white beard, a hood over the
+//                head and a dark cloak.
+//   frabartolomeo
+//                portrait drawing, black chalk. Heavy face, bald crown with
+//                wisps of grey hair at the sides, clean-shaven, deep-set
+//                eyes. Dressed here in the white habit and black cloak of the
+//                Dominicans, the order he joined at San Marco.
+//   correggio    engraved portrait, made long after his death; no likeness of
+//                him from his lifetime is known for certain. Grey hair and
+//                beard, a hooded cloak.
+//   lotto        portrait of a young man, c. 1530s, attributed to Lotto and
+//                presumed to be his self-portrait presumably self portrait
+//                31862-p.jpg"; the identification is not certain). Black cap,
+//                red-brown hair and full beard, dark clothes.
+//   dosso        portrait traditionally taken as Dosso.jpg"; the
+//                identification is not certain). Grey hair brushed back,
+//                short white beard and moustache, white collar, black
+//                clothes.
+//   bosch        red-chalk portrait drawing in the Recueil d'Arras, c. 1560s,
+//                Bibliothèque municipale, Arras.jpg"), made after his death.
+//                Old, lined face, grey hair, a soft cap, a buttoned plain
+//                coat. Colours are a reading of a red-chalk drawing.
+//   rogier       engraved portrait in Dominicus Lampsonius, Pictorum aliquot
+//                celebrium Germaniae inferioris effigies, 1572, made after
+//                his death.jpg"). Short hair cut round, clean-shaven, a heavy
+//                dark gown.
+//   fragonard    Self-portrait with a smiling face, drawing. Round, smiling
+//                face, powdered grey hair, a white cravat. Coat colour is a
+//                reading.
+//   ribera       portrait taken as his self-portrait. Dark hair falling to
+//                the jaw, moustache, white falling collar, black clothes.
+//   clouet       engraved portrait inscribed "François Clouet, dit Ianet".
+//                Older, curly hair, long full beard and moustache, dark
+//                clothes.
+//   vermeer      the young man at the left of The Procuress, 1656,
+//                Gemäldegalerie Alte Meister, Dresden, often taken as his
+//                only self- portrait; the identification is not certain.
+//                Smiling, dark curly hair to the shoulders, a big black
+//                beret, a…
+//   simone       a Sienese painter's red hood over a red gown.
+//   duccio       a plain brown hood and gown of the late 1200s.
+//   giottino     a Florentine hood in blue-grey.
+//   veneziano    the Florentine red cappuccio (a rolled hat) and a dark-red
+//                gown of the mid-1400s.
+//   pierodicosimo
+//                a Florentine red cap and a brown gown of about 1500.
+//   hugo         he ended his life as a lay brother of the Red Cloister near
+//                Brussels; drawn in a dark Flemish hood of the 1470s.
+//   christus     a Flemish chaperon hat in dark green.
+//   froment      a black chaperon of the 1470s.
+//   claesz       a Dutch painter of the 1630s, black hat, white falling
+//                collar, black clothes.
+//   savage       an American painter of the 1790s, hair powdered and tied
+//                back, white cravat, dark-blue coat.
+//   lorenzetti   woodcut portrait in Vasari's Lives, 1568, made two centuries
+//                after his death. A hooded cap seen in profile, clean-shaven.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
