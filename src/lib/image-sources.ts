@@ -43,6 +43,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
+  "palace-museum-majiayao-jar-with-frog-pattern": "https://commons.wikimedia.org/wiki/File:Neolitico,_cultura_di_majiayao,_tipo_machang,_vaso_dipinto_con_motivo_a_rane,_2400-2000_ac_ca.jpg",
+  "palace-museum-cizhou-pillow-with-a-lion": "https://commons.wikimedia.org/wiki/File:Pillow_with_black_lion_design_on_a_white_ground,_Cizhou_ware.jpg",
   "palace-museum-five-oxen": "https://commons.wikimedia.org/wiki/File:%E9%9F%A9%E6%BB%89%E4%BA%94%E7%89%9B%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
   "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",

@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-cizhou-pillow-with-a-lion",
+    "title": "Cizhou Pillow with a Lion",
+    "artist": "Cizhou kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-cizhou-pillow-with-a-lion.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware, black painted on white",
+    "dimensions": "12 cm high; top 24.5 × 17.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227575.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-cizhou-pillow-with-a-lion-1",
+      "order": 1,
+      "title": "A lion under your head",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Cizhou potters painted bold black designs on white slip. This hard pillow was for sleeping on, and its lion was there to keep evil away and bring safety.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/227575.html",
+        "https://en.wikipedia.org/wiki/Cizhou_ware",
+        "https://collections.vam.ac.uk/item/O113342/",
+        "https://www.sothebys.com/en/auctions/ecatalogue/2016/literati-curiosity-ii-hk0631/lot.2909.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An eight-sided pillow, white with black painting. On top, a lion lifts its head, every leg tensed, as if about to leap.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A few quick brushstrokes, and look: he's ready to jump."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why put a fierce lion on a pillow?",
+          "choices": [
+            {
+              "label": "To show the owner had seen a real lion",
+              "next": "b1a"
+            },
+            {
+              "label": "To keep evil away while you sleep",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "To keep children from borrowing it",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a souvenir.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions were rare and exciting in China.",
+            "truth": "Fierce beasts on pillows were meant to keep evil away and bring safety.",
+            "evidence": "Palace Museum record; Sotheby's catalogue."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Lions and tigers on pillows were wishes for safety, to keep bad luck and evil spirits away.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A nice story, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It does look fierce.",
+            "truth": "The beast was meant to keep evil away and bring safety.",
+            "evidence": "Palace Museum record; Sotheby's catalogue."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was a hard pillow like this for?",
+          "choices": [
+            {
+              "label": "Resting your head or neck in sleep",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Kneeling on, to pray",
+              "next": "b2b"
+            },
+            {
+              "label": "Only for display, never used",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A hard pillow was a headrest, a neck support for sleeping. Cizhou kilns made a great many.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a kneeler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is about the right size.",
+            "truth": "It was a headrest for sleeping.",
+            "evidence": "Wikipedia; Victoria and Albert Museum."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was used.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A ceramic pillow sounds uncomfortable to us.",
+            "truth": "Hard pillows were headrests, used for sleep.",
+            "evidence": "Wikipedia; Victoria and Albert Museum."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Beside the lion, two black characters are painted on the top.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Words on Cizhou pillows were usually...",
+          "choices": [
+            {
+              "label": "The emperor's name",
+              "next": "b3a"
+            },
+            {
+              "label": "The price",
+              "next": "b3b"
+            },
+            {
+              "label": "Short wishes or poems",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not royal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palace treasures often carry reign marks.",
+            "truth": "Short wishes or poems, like a wish for good sleep.",
+            "evidence": "Wikipedia; Palace Museum record."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a price tag.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Workshops did sometimes stamp their names.",
+            "truth": "Short wishes or poems.",
+            "evidence": "Wikipedia; Palace Museum record."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Pillows often carry painted wishes, such as good sleep, or short poems. This one carries two characters beside its lion."
+        }
+      }
+    }
+  ]
+}
