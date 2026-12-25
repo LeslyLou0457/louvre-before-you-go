@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-fishing-village-under-light-snow",
+    "title": "Fishing Village under Light Snow",
+    "artist": "Wang Shen",
+    "year": "Northern Song dynasty (960–1127)",
+    "image": "/images/palace-museum-fishing-village-under-light-snow.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "44.5 × 219.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234606.html"
+  },
+  "speakers": {
+    "wangshen": {
+      "name": "Wang Shen",
+      "kind": "artist",
+      "avatar": "wangshen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-fishing-village-under-light-snow-1",
+      "order": 1,
+      "title": "Snow, fishermen and a royal friend",
+      "start": "n1",
+      "narrator": "wangshen",
+      "takeaway": "Wang Shen painted this winter fishing village in the manner of Li Cheng; he married an emperor's daughter and was punished for his friendship with Su Shi.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234606.html",
+        "https://en.wikipedia.org/wiki/Wang_Shen_(Song_dynasty)",
+        "https://www.chinanews.com/cul/2020/09-08/9285429.shtml",
+        "https://www.kankanews.com/detail/ebyjag11923"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The right end: a snowy riverbank, with fishermen in boats.",
+          "voice": {
+            "speaker": "wangshen",
+            "kind": "imagined",
+            "text": "Light snow has stopped. The fishermen are out on the cold water again."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/village.jpg",
+            "label": "The right end, where the scroll begins"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which earlier landscape master did Wang Shen follow here?",
+          "choices": [
+            {
+              "label": "Zhan Ziqian",
+              "next": "b1a"
+            },
+            {
+              "label": "Li Cheng",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Gu Kaizhi",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/pines.jpg",
+            "label": "The middle: old pines on a snowy rock"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the master the sources name for this scroll.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is another early landscape painter in this museum.",
+            "truth": "Wang Shen followed Li Cheng.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/pines.jpg",
+            "label": "The middle: old pines on a snowy rock"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The museum says he learned from Li Cheng and made the style his own.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/pines.jpg",
+            "label": "The middle: old pines on a snowy rock"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the master the sources name for this scroll.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a famous early painter.",
+            "truth": "Wang Shen followed Li Cheng.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/pines.jpg",
+            "label": "The middle: old pines on a snowy rock"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whom did Wang Shen marry?",
+          "choices": [
+            {
+              "label": "A famous woman poet",
+              "next": "b2a"
+            },
+            {
+              "label": "A painter's daughter",
+              "next": "b2b"
+            },
+            {
+              "label": "An emperor's daughter",
+              "next": "b2c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/end.jpg",
+            "label": "The left end of the painting"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His friends were poets.",
+            "truth": "He married an emperor's daughter.",
+            "evidence": "Wikipedia; Shanghai Museum via kankanews."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/end.jpg",
+            "label": "The left end of the painting"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painting families often married each other.",
+            "truth": "He married an emperor's daughter.",
+            "evidence": "Wikipedia; Shanghai Museum via kankanews."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/end.jpg",
+            "label": "The left end of the painting"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He married a Song princess, which made him an imperial son-in-law.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/end.jpg",
+            "label": "The left end of the painting"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why was Wang Shen punished and sent away from the capital?",
+          "choices": [
+            {
+              "label": "For his friendship with the poet Su Shi",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "For losing a battle",
+              "next": "b3b"
+            },
+            {
+              "label": "For painting the emperor badly",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/village.jpg",
+            "label": "The right end, where the scroll begins"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. When Su Shi was put on trial over his poems, Wang Shen was pulled in and demoted.",
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/village.jpg",
+            "label": "The right end, where the scroll begins"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He came from a family of generals.",
+            "truth": "He was caught up in Su Shi's poetry trial.",
+            "evidence": "Wikipedia; chinanews.com."
+          },
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/village.jpg",
+            "label": "The right end, where the scroll begins"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a court story.",
+            "truth": "He was caught up in Su Shi's poetry trial.",
+            "evidence": "Wikipedia; chinanews.com."
+          },
+          "section": {
+            "image": "/images/sections/fishing-village-under-light-snow/village.jpg",
+            "label": "The right end, where the scroll begins"
+          }
+        }
+      }
+    }
+  ]
+}

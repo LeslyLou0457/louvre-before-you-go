@@ -391,6 +391,8 @@
 //                drooping moustache, white robe.
 //   guoxi        Guo Xi, Northern Song painter: futou, dark-blue robe, long
 //                grey-streaked beard. Imagined portrait.
+//   wangshen     Wang Shen, Northern Song painter and imperial son-in-law: futou,
+//                wine-red robe, short dark beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

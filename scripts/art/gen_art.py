@@ -1737,6 +1737,15 @@ g += P("M93,136 C93,156 97,168 100,174 C103,168 107,156 107,136 C103,141 97,141 
 g += futou("#1C1A1A")
 NEW["guoxi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Wang Shen (Northern Song, c. 1036-1093): painter and imperial son-in-law; no likeness
+# survives, so a black futou, a wine-red round-collared court robe and a short dark beard.
+g = round_collar("#7A2E34", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#ECC6A2") + cn_hair()
+g += brows("#2A2624", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M89,125 C95,121 100,123 100,124 C100,123 105,121 111,125 C105,127 100,126 100,126 C100,126 95,127 89,125Z", "#2A2624")
+g += P("M95,137 C95,148 98,154 100,156 C102,154 105,148 105,137 C102,140 98,140 95,137Z", "#2A2624", .95)
+g += futou("#1C1A1A")
+NEW["wangshen"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
