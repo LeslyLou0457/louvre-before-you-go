@@ -1,0 +1,285 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-mid-autumn-letter",
+    "title": "Mid-Autumn Letter (Zhongqiu Tie)",
+    "artist": "Attributed to Wang Xianzhi",
+    "year": "TBD (attributed to the Jin dynasty)",
+    "image": "/images/palace-museum-mid-autumn-letter.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink on paper",
+    "dimensions": "27 × 11.9 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/handwriting/228204.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-mid-autumn-letter-1",
+      "order": 1,
+      "title": "Twenty-two characters",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Mid-Autumn Letter, 22 characters in flowing cursive on bamboo paper, was one of the Qianlong Emperor's Three Rarities; Wikipedia gives it to Wang Xianzhi, the museum only says \"attributed\". It left the palace after the empire fell and was bought back in the 1950s.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/handwriting/228204.html",
+        "https://www.dpm.org.cn/collection/handwriting/228199.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Mental_Cultivation",
+        "https://en.wikipedia.org/wiki/Wang_Xianzhi_(calligrapher)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A strip of paper no wider than your hand, with three lines of writing. The Qianlong Emperor counted it among his \"Three Rarities\".",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Tiny, I know. Emperors fought over smaller things."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many characters does it hold?",
+          "choices": [
+            {
+              "label": "Twenty-two",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "About two hundred",
+              "next": "b1b"
+            },
+            {
+              "label": "Five, one word per line",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Just 22 characters.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous letter sounds like a long one.",
+            "truth": "It has only 22 characters.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "More than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The strip is very small.",
+            "truth": "Three lines hold 22 characters.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is it written on?",
+          "choices": [
+            {
+              "label": "Silk",
+              "next": "b2a"
+            },
+            {
+              "label": "A bamboo slip",
+              "next": "b2b"
+            },
+            {
+              "label": "Paper made from bamboo",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not silk.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many early paintings and letters are on silk.",
+            "truth": "It is on paper made from bamboo.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Bamboo, but not a slip.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ancient Chinese texts were often written on bamboo slips.",
+            "truth": "It is on paper made from bamboo.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Paper made from bamboo fibre.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Who held the brush? Wikipedia gives the letter to Wang Xianzhi, son of the great Wang Xizhi. The Palace Museum only says \"attributed to\" him: the sources disagree.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What kind of writing is it?",
+          "choices": [
+            {
+              "label": "Formal, square characters, one by one",
+              "next": "b3a"
+            },
+            {
+              "label": "Flowing cursive",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Ancient seal script",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Formal script is what we picture for important texts.",
+            "truth": "It is flowing cursive, the characters running into each other.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Fast, flowing cursive writing, the strokes joined from one character to the next.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not seal script.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Very old texts often use seal script.",
+            "truth": "It is flowing cursive.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to it after the empire fell?",
+          "choices": [
+            {
+              "label": "An imperial consort took it out of the palace",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "It was burned in a fire",
+              "next": "b4b"
+            },
+            {
+              "label": "It stayed in its room the whole time",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. A consort of the late Tongzhi Emperor took it out, and it passed into private hands.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It survives.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many palace treasures were lost to fire.",
+            "truth": "An imperial consort took it out of the palace.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It left.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in the palace today.",
+            "truth": "It left the palace with an imperial consort, and came back later.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How did it come back?",
+          "choices": [
+            {
+              "label": "A collector gave it as a gift",
+              "next": "b5a"
+            },
+            {
+              "label": "Puyi brought it back himself",
+              "next": "b5b"
+            },
+            {
+              "label": "Bought back on Zhou Enlai's orders",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It was bought.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many museum treasures were donated.",
+            "truth": "The government bought it back on Zhou Enlai's orders.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not Puyi.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The last emperor is the best-known palace figure.",
+            "truth": "It was bought back on Premier Zhou Enlai's orders.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. In the early 1950s Premier Zhou Enlai ordered it bought back, together with the Letter to Boyuan."
+        }
+      }
+    }
+  ]
+}

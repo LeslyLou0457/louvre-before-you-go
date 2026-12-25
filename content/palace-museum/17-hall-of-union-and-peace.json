@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-union-and-peace",
+    "title": "The Hall of Union and Peace",
+    "artist": "Rebuilt for the Qing emperors",
+    "year": "Rebuilt 1797",
+    "image": "/images/palace-museum-hall-of-union-and-peace.jpg",
+    "imageCredit": "Photo: Gisling, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Square, three bays on each side",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236467.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-union-and-peace-1",
+      "order": 1,
+      "title": "Seals and clocks",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The small square Hall of Union and Peace, between the emperor's and the empress's palaces, kept the Qing dynasty's 25 imperial seals and the clocks that set palace time.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236467.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Union",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Between the emperor's Palace of Heavenly Purity and the empress's Palace of Earthly Tranquility stands a much smaller hall: the Hall of Union and Peace.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small, but don't walk past. This little hall kept the empire's most important stamps."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What shape is the hall and its roof?",
+          "choices": [
+            {
+              "label": "Long and narrow, with a double roof",
+              "next": "b1a"
+            },
+            {
+              "label": "Round, with a domed roof",
+              "next": "b1b"
+            },
+            {
+              "label": "Square, with a pyramid-shaped roof",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That's the big halls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The great halls nearby are long, with two roofs.",
+            "truth": "It is square, with a single pointed roof.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Round halls exist in Beijing, like the Temple of Heaven.",
+            "truth": "It is square, with a pyramid-shaped roof.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A square hall whose roof rises to a single gilded point.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the Qing dynasty this hall kept something the emperor could not rule without.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was kept here?",
+          "choices": [
+            {
+              "label": "The 25 imperial seals",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The emperor's crown jewels",
+              "next": "b2b"
+            },
+            {
+              "label": "The dynasty's money",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The 25 imperial seals of the Qing dynasty.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not jewels.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palaces keep treasures, and crowns are what we picture.",
+            "truth": "The hall kept the Qing dynasty's 25 imperial seals.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not money.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An important hall might hold the treasury.",
+            "truth": "It kept the 25 imperial seals.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The hall also kept the palace's official time. With what?",
+          "choices": [
+            {
+              "label": "A great bell rung every hour",
+              "next": "b3a"
+            },
+            {
+              "label": "A water clock, then a mechanical clock",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A sundial in the courtyard",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a bell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bells and drums kept time in old Chinese cities.",
+            "truth": "A water clock, and later a big mechanical clock.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A bronze water clock stands on one side, a big mechanical clock on the other; palace time was set by the clock."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a sundial.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Sundials do stand in the palace courtyards.",
+            "truth": "The time was kept by a water clock and a mechanical clock inside the hall.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

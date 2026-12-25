@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-nine-dragon-screen",
+    "title": "The Nine-Dragon Screen",
+    "artist": "Rebuilt for the Qing emperors",
+    "year": "1772",
+    "image": "/images/palace-museum-nine-dragon-screen.jpg",
+    "imageCredit": "Photo: Netopyr-e, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Glazed tile",
+    "dimensions": "29.4 × 3.5 m",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236477.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-nine-dragon-screen-1",
+      "order": 1,
+      "title": "Nine dragons at the gate",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The glazed-tile Nine-Dragon Screen guards the entrance to the Qianlong Emperor's Palace of Tranquil Longevity; it is one of China's famous nine-dragon screens, with those in Beihai Park and Datong.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236477.html",
+        "https://en.wikipedia.org/wiki/Nine-Dragon_Wall",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wall of shining glazed tile, almost thirty metres long. Nine dragons twist across it, above blue and green waves.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count them. I get nine every time, but they never stay still."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/centre.jpg",
+            "label": "The centre: a yellow dragon"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where does the screen stand?",
+          "choices": [
+            {
+              "label": "In front of the Hall of Supreme Harmony",
+              "next": "b1a"
+            },
+            {
+              "label": "At the entrance to the Palace of Tranquil Longevity",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Inside the Imperial Garden",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/left.jpg",
+            "label": "The left end"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The biggest hall seems the place for the grandest screen.",
+            "truth": "It stands at the entrance to the Palace of Tranquil Longevity, in the north-east.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/left.jpg",
+            "label": "The left end"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It marks the way into the palace the Qianlong Emperor built in the north-east of the Forbidden City.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/left.jpg",
+            "label": "The left end"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not in the garden.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gardens are full of decorated walls.",
+            "truth": "It guards the entrance to the Palace of Tranquil Longevity.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/left.jpg",
+            "label": "The left end"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "When was it made?",
+          "choices": [
+            {
+              "label": "In the Ming dynasty, with the first palace",
+              "next": "b2a"
+            },
+            {
+              "label": "In the 1900s, as a copy",
+              "next": "b2b"
+            },
+            {
+              "label": "Under the Qianlong Emperor, in 1771 or 1772",
+              "next": "b2c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/right.jpg",
+            "label": "The right end"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Later than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most of the Forbidden City goes back to the Ming.",
+            "truth": "It was made under the Qianlong Emperor, in 1771 or 1772.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/right.jpg",
+            "label": "The right end"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its colours still look fresh.",
+            "truth": "It dates from the Qianlong Emperor's reign, 1771 or 1772.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/right.jpg",
+            "label": "The right end"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The museum says 1772, when the palace behind it was rebuilt; Wikipedia says 1771. The sources differ by a year.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/right.jpg",
+            "label": "The right end"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which other famous nine-dragon screens is it named with?",
+          "choices": [
+            {
+              "label": "One in Beihai Park, Beijing, and one in Datong",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "One in Shanghai and one in Hong Kong",
+              "next": "b3b"
+            },
+            {
+              "label": "None: it is the only one",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/centre.jpg",
+            "label": "The centre: a yellow dragon"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Beihai Park and Datong both have famous nine-dragon screens.",
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/centre.jpg",
+            "label": "The centre: a yellow dragon"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the famous pair.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hong Kong does have small nine-dragon walls.",
+            "truth": "The two named with it are in Beihai Park and in Datong.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/centre.jpg",
+            "label": "The centre: a yellow dragon"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "There are others.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks one of a kind.",
+            "truth": "Beihai Park in Beijing and the city of Datong have famous ones too.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "section": {
+            "image": "/images/sections/nine-dragon-screen/centre.jpg",
+            "label": "The centre: a yellow dragon"
+          }
+        }
+      }
+    }
+  ]
+}

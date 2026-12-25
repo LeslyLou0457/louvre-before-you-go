@@ -1,0 +1,197 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-letter-to-boyuan",
+    "title": "Letter to Boyuan (Boyuan Tie)",
+    "artist": "Wang Xun",
+    "year": "Jin dynasty (265–420)",
+    "image": "/images/palace-museum-letter-to-boyuan.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Ink on paper",
+    "dimensions": "25.1 × 17.2 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/handwriting/228199.html"
+  },
+  "speakers": {
+    "wangxun": {
+      "name": "Wang Xun",
+      "kind": "artist",
+      "avatar": "wangxun"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-letter-to-boyuan-1",
+      "order": 1,
+      "title": "A letter from the Wang family",
+      "start": "n1",
+      "narrator": "wangxun",
+      "takeaway": "The Letter to Boyuan is a short letter by Wang Xun, of the same family as Wang Xizhi; the Qianlong Emperor kept it as one of his Three Rarities, and it was bought back for the Palace Museum in the early 1950s.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/handwriting/228199.html",
+        "https://en.wikipedia.org/wiki/Wang_Xun_(calligrapher)",
+        "https://en.wikipedia.org/wiki/Hall_of_Mental_Cultivation"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A short letter on paper, written in the Jin dynasty by Wang Xun to a man named Boyuan.",
+          "voice": {
+            "speaker": "wangxun",
+            "kind": "imagined",
+            "text": "Just a letter, written in a hurry. I never thought an emperor would frame it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which famous family did Wang Xun belong to?",
+          "choices": [
+            {
+              "label": "The imperial family of the Jin",
+              "next": "b1a"
+            },
+            {
+              "label": "The family of Wang Xizhi, the great calligrapher",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A family of painters",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the emperors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a high official of the Jin court.",
+            "truth": "He was a Wang, of the same family as Wang Xizhi.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Wang family, famous for calligraphy; Wang Xizhi was his relative.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Calligraphers, not painters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painting and calligraphy go together in China.",
+            "truth": "He came from Wang Xizhi's family of calligraphers.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Centuries later, the letter reached the Qianlong Emperor.",
+          "voice": {
+            "speaker": "wangxun",
+            "kind": "imagined",
+            "text": "He put me in very good company."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the emperor keep it?",
+          "choices": [
+            {
+              "label": "In the Hall of Three Rarities, with two other letters",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the imperial library, among thousands of books",
+              "next": "b2b"
+            },
+            {
+              "label": "In a box buried under the throne",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A tiny room in the Hall of Mental Cultivation, beside letters by Wang Xizhi and Wang Xianzhi.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Somewhere far more special.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The court kept huge libraries.",
+            "truth": "It went into the Hall of Three Rarities, with two other letters.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not buried.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hidden treasures make good stories.",
+            "truth": "The emperor kept it in his small study, the Hall of Three Rarities.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "After it left the palace, how did it come back?",
+          "choices": [
+            {
+              "label": "Puyi returned it",
+              "next": "b3a"
+            },
+            {
+              "label": "It was found in a palace attic",
+              "next": "b3b"
+            },
+            {
+              "label": "Bought back on Zhou Enlai's orders",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Puyi.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The last emperor is the best-known palace figure.",
+            "truth": "It was bought back on Premier Zhou Enlai's orders.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It had left the palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lost palace objects do turn up.",
+            "truth": "It was bought back, with the Mid-Autumn Letter, on Zhou Enlai's orders.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. In the early 1950s, together with the Mid-Autumn Letter."
+        }
+      }
+    }
+  ]
+}
