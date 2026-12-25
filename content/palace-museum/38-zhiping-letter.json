@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-zhiping-letter",
+    "title": "The Zhiping Letter",
+    "artist": "Su Shi",
+    "year": "Northern Song dynasty (960–1127)",
+    "image": "/images/palace-museum-zhiping-letter.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink on paper",
+    "dimensions": "29.2 × 45.2 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/handwriting/231008.html"
+  },
+  "speakers": {
+    "sushi": {
+      "name": "Su Shi",
+      "kind": "artist",
+      "avatar": "sushi"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-zhiping-letter-1",
+      "order": 1,
+      "title": "A letter home",
+      "start": "n1",
+      "narrator": "sushi",
+      "takeaway": "In the Zhiping Letter, an early work, Su Shi asks monks in his home province of Sichuan to look after his family's tombs.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/handwriting/231008.html",
+        "https://www.chinadaily.com.cn/a/202009/22/WS5f69433da31024ad0ba7ae55_3.html",
+        "https://www.info.gov.hk/gia/general/200707/23/P200707230093_photo_398773.htm",
+        "https://en.wikipedia.org/wiki/Su_Shi"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A short letter in running script, written by Su Shi, poet and calligrapher of the Northern Song, to monks of a temple called Zhiping.",
+          "voice": {
+            "speaker": "sushi",
+            "kind": "imagined",
+            "text": "I wrote it as a letter, not as a work of art. Funny how things turn out."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the letter ask the monks to do?",
+          "choices": [
+            {
+              "label": "Look after his family's tombs back home",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Pray for him to pass the state exams",
+              "next": "b1b"
+            },
+            {
+              "label": "Send him money for the journey",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He asks them to take care of the family graves while he is far away.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not about exams.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scholars did pray before exams.",
+            "truth": "He asks them to care for his family tombs.",
+            "evidence": "Palace Museum record; China Daily; Hong Kong government caption."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No request for money.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many old letters ask for help with money.",
+            "truth": "He entrusts them with his family tombs.",
+            "evidence": "Palace Museum record; China Daily; Hong Kong government caption."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was home?",
+          "choices": [
+            {
+              "label": "Beijing",
+              "next": "b2a"
+            },
+            {
+              "label": "The coast near Hangzhou",
+              "next": "b2b"
+            },
+            {
+              "label": "Sichuan, in the southwest",
+              "next": "b2c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Beijing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The letter is in Beijing now.",
+            "truth": "His home was in Sichuan, in the southwest.",
+            "evidence": "Palace Museum record; China Daily; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the coast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Song scholars came from the southeast.",
+            "truth": "Home was Sichuan.",
+            "evidence": "Palace Museum record; China Daily; Wikipedia."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He hopes for a post in Shu, the old name of Sichuan, to go home.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/zhiping-letter/letter.jpg",
+            "label": "Su Shi's letter, ending with the date and the monks' names"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "When in his life did he write it?",
+          "choices": [
+            {
+              "label": "In old age, just before he died",
+              "next": "b3a"
+            },
+            {
+              "label": "When he was young, in his thirties",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "As a boy learning to write",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/zhiping-letter/notes.jpg",
+            "label": "A note written after the letter, signed by Zhao Mengfu"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous letters are often late works.",
+            "truth": "It is an early work, from his thirties.",
+            "evidence": "Palace Museum record; China Daily; Hong Kong government caption."
+          },
+          "section": {
+            "image": "/images/sections/zhiping-letter/notes.jpg",
+            "label": "A note written after the letter, signed by Zhao Mengfu"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. An early work; later writers on the scroll, Zhao Mengfu among them, help date it.",
+          "section": {
+            "image": "/images/sections/zhiping-letter/notes.jpg",
+            "label": "A note written after the letter, signed by Zhao Mengfu"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Too young.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Practice sheets by famous men do survive.",
+            "truth": "He was a grown man in his thirties.",
+            "evidence": "Palace Museum record; China Daily; Hong Kong government caption."
+          },
+          "section": {
+            "image": "/images/sections/zhiping-letter/notes.jpg",
+            "label": "A note written after the letter, signed by Zhao Mengfu"
+          }
+        }
+      }
+    }
+  ]
+}
