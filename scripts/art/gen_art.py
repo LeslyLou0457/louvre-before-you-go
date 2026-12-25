@@ -1592,6 +1592,15 @@ g += P("M72,90 C70,64 86,56 100,56 C114,56 130,64 128,90 C118,80 82,80 72,90Z", 
 g += P(blob(100, 52, 13, 12, 3061, .08, 10), CN_HAIR) + S("M78,50 L122,54", "#C8A040", 3, 1)
 NEW["gukaizhi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Wang Xun (Eastern Jin, 349-400): a Jin official of the Wang family; a tall black gauze cap over a
+# topknot, a deep-green crossed-collar robe, a moustache and a short dark beard.
+g = jiaoling("#4E6A58", "#E8E2D2") + P(NECK, "#E4C09E") + P(FACE, "#ECC8A6") + cn_hair()
+g += brows(CN_HAIR, 2.5) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M92,136 C94,154 106,154 108,136 C104,142 96,142 92,136Z", CN_HAIR, .95)
+g += P("M74,86 C72,70 80,62 86,40 L114,40 C120,62 128,70 126,86 C114,78 86,78 74,86Z", "#1C1C22") + S("M86,44 L114,44", "#4A4A54", 1.6, .8)
+NEW["wangxun"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

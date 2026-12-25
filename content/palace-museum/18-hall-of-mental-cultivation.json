@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-mental-cultivation",
+    "title": "The Hall of Mental Cultivation",
+    "artist": "Built for the Ming emperors",
+    "year": "Built in the Jiajing reign (1522–1566)",
+    "image": "/images/palace-museum-hall-of-mental-cultivation.jpg",
+    "imageCredit": "Photo: Gisling, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Front hall three bays, about 36 m wide",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236442.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-mental-cultivation-1",
+      "order": 1,
+      "title": "The emperor's real office",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "From the Yongzheng Emperor to the fall of the Qing, the small Hall of Mental Cultivation was where the emperors lived and worked; empresses dowager ruled from its east room, and the Qianlong Emperor kept three rare letters in its west.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236442.html",
+        "https://www.dpm.org.cn/collection/handwriting/228199.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Mental_Cultivation",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "West of the Palace of Heavenly Purity stands a smaller hall, first built under the Ming Jiajing Emperor: the Hall of Mental Cultivation.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is where the real work happened, friend. Mind the papers."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Under the Kangxi Emperor, what was the hall used for?",
+          "choices": [
+            {
+              "label": "A school for the princes",
+              "next": "b1a"
+            },
+            {
+              "label": "A workshop making objects for the court",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A prison for disgraced officials",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a school.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Princes did study in the palace.",
+            "truth": "It was a workshop making objects for the court.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Craftsmen worked here, making things for the palace, clocks among them.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No prison.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palace stories love dark secrets.",
+            "truth": "It was a workshop for court objects.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Then the Yongzheng Emperor moved in. From his time on, the emperors lived here and ran the empire from here.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the west room, what did the emperor do?",
+          "choices": [
+            {
+              "label": "Read reports and met ministers in private",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Painted and wrote poems all day",
+              "next": "b2b"
+            },
+            {
+              "label": "Held great banquets for foreign envoys",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He read the officials' reports there and talked with ministers in private.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not all day.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some emperors loved painting and poetry.",
+            "truth": "The west room was for reading reports and private talks with ministers.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Too small for that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Emperors did receive envoys.",
+            "truth": "The west room was for reports and private meetings.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who ruled from the east room, behind a curtain?",
+          "choices": [
+            {
+              "label": "The emperor's teachers",
+              "next": "b3a"
+            },
+            {
+              "label": "A council of generals",
+              "next": "b3b"
+            },
+            {
+              "label": "Two empresses dowager, Ci'an and Cixi",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not teachers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The young emperors did have teachers.",
+            "truth": "Empresses dowager Ci'an and Cixi ruled from behind a curtain.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not generals.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A curtain sounds like a secret council.",
+            "truth": "Two empresses dowager, Ci'an and Cixi, ruled from there.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. While the emperors were children, they held audiences from behind a curtain.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In a tiny room off the west side, the Qianlong Emperor kept his greatest treasures. He named it the Hall of Three Rarities.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What were the three rarities?",
+          "choices": [
+            {
+              "label": "Three letters by Jin-dynasty calligraphers",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Three jade seals",
+              "next": "b4b"
+            },
+            {
+              "label": "Three Western clocks",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Letters linked to Wang Xizhi, his son Wang Xianzhi, and their relative Wang Xun.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not seals.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Seals were among the court's most precious objects.",
+            "truth": "They were three pieces of calligraphy.",
+            "evidence": "Palace Museum records; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not clocks.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The emperors collected Western clocks.",
+            "truth": "They were three letters by Jin-dynasty calligraphers.",
+            "evidence": "Palace Museum records; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Until when did the emperors live here?",
+          "choices": [
+            {
+              "label": "Until the Qianlong Emperor retired",
+              "next": "b5a"
+            },
+            {
+              "label": "Until the last emperor, Puyi",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Only a few years, until a fire",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Much longer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Qianlong is the emperor most tied to this hall.",
+            "truth": "Emperors lived here until the end of the Qing.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. It stayed the emperors' home and office to the very end of the Qing."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No such fire.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fires did destroy other palace halls.",
+            "truth": "It served the emperors until the last emperor, Puyi.",
+            "evidence": "Palace Museum building page; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

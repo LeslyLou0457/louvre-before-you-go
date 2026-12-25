@@ -359,6 +359,8 @@
 //                cap, pale crossed-collar robe, long beard. Imagined portrait.
 //   gukaizhi     an Eastern Jin painter: topknot with a gold pin, pale-blue
 //                crossed-collar robe, thin moustache. Imagined portrait.
+//   wangxun      an Eastern Jin official of the Wang family: tall black gauze
+//                cap, deep-green crossed-collar robe, short beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
