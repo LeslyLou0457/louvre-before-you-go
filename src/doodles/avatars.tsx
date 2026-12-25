@@ -365,6 +365,8 @@
 //                the Qing court: plain black robe, short hair. Imagined portrait.
 //   mayuan       Ma Yuan, Southern Song court painter: black futou, grey robe,
 //                short beard. Imagined portrait.
+//   wangmeng     Wang Meng, Yuan scholar painter: square black cap, off-white
+//                robe, long thin beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

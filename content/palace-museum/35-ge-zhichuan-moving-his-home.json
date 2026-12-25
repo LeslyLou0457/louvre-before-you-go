@@ -1,0 +1,197 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-ge-zhichuan-moving-his-home",
+    "title": "Ge Zhichuan Moving His Home",
+    "artist": "Wang Meng",
+    "year": "Yuan dynasty (1271–1368)",
+    "image": "/images/palace-museum-ge-zhichuan-moving-his-home.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on paper",
+    "dimensions": "139 × 58 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234561.html"
+  },
+  "speakers": {
+    "wangmeng": {
+      "name": "Wang Meng",
+      "kind": "artist",
+      "avatar": "wangmeng"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-ge-zhichuan-moving-his-home-1",
+      "order": 1,
+      "title": "Moving to the mountains",
+      "start": "n1",
+      "narrator": "wangmeng",
+      "takeaway": "Wang Meng painted the Jin Daoist Ge Hong (Ge Zhichuan) moving his family to Mount Luofu to live apart from the world, in a landscape packed with dense, layered brushwork.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234561.html",
+        "https://en.wikipedia.org/wiki/Wang_Meng_(painter)",
+        "https://en.wikipedia.org/wiki/Ge_Hong"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall Yuan dynasty hanging scroll by Wang Meng: autumn mountains, waterfalls and a winding path.",
+          "voice": {
+            "speaker": "wangmeng",
+            "kind": "imagined",
+            "text": "Follow the path up. Someone is moving house today."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Ge Zhichuan?",
+          "choices": [
+            {
+              "label": "A Yuan emperor on a hunting trip",
+              "next": "b1a"
+            },
+            {
+              "label": "Ge Hong, a famous Daoist of the Jin dynasty",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A farmer moving to a new village",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not an emperor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many palace paintings show rulers.",
+            "truth": "Ge Zhichuan is Ge Hong, a Daoist of the Jin dynasty.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Zhichuan was another name of Ge Hong, who made elixirs and wrote on Daoism.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a farmer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He travels with his family and belongings.",
+            "truth": "He is the Daoist Ge Hong.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He is on his way, with his family.",
+          "voice": {
+            "speaker": "wangmeng",
+            "kind": "imagined",
+            "text": "He brought the whole family along."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where is he going?",
+          "choices": [
+            {
+              "label": "To Mount Luofu, to live apart from the world",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To the capital, to become a minister",
+              "next": "b2b"
+            },
+            {
+              "label": "To the sea, to sail to Japan",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He left office to live in seclusion on Mount Luofu.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ambitious men went to the capital.",
+            "truth": "He was leaving public life for Mount Luofu.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not overseas.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Daoist legends tell of islands of immortals.",
+            "truth": "He went to Mount Luofu to live in seclusion.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How is the painting made?",
+          "choices": [
+            {
+              "label": "A few strokes and lots of empty paper",
+              "next": "b3a"
+            },
+            {
+              "label": "Bright colours over every inch",
+              "next": "b3b"
+            },
+            {
+              "label": "Dense, layered brushwork that fills the picture",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite of this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Chinese landscapes leave big empty spaces.",
+            "truth": "It is packed: dense brushwork, layer on layer.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Mostly ink.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The trees glow red and green.",
+            "truth": "Its strength is dense, layered brushwork.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Full, but not cramped: stroke on stroke, mountain on mountain."
+        }
+      }
+    }
+  ]
+}
