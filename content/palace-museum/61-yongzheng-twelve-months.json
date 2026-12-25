@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-yongzheng-twelve-months",
+    "title": "The Yongzheng Emperor's Pleasures of the Twelve Months",
+    "artist": "TBD (no signature or seal)",
+    "year": "Qing dynasty (1644–1911)",
+    "image": "/images/palace-museum-yongzheng-twelve-months.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Set of hanging scrolls, ink and colour on silk",
+    "dimensions": "188.2 × 102.2 cm (each scroll)",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228965.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-yongzheng-twelve-months-1",
+      "order": 1,
+      "title": "A year of pleasures, month by month",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The set has twelve scrolls, one for each month of the Yongzheng Emperor's year; this one, the first month, shows lanterns for the New Year festival, and the set mixes Chinese and Western ways.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228965.html",
+        "https://www.thepaper.cn/newsDetail_forward_32672287"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The first-month scroll: lanterns hang along a palace garden's walkways.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Count the lanterns if you can. It is the first month of the year."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "This scroll belongs to a set. How many scrolls are in it?",
+          "choices": [
+            {
+              "label": "Twelve, one for each month",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Four, one for each season",
+              "next": "b1b"
+            },
+            {
+              "label": "Only this one",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The set follows the year month by month; this is the first.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "More than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The months are grouped by season.",
+            "truth": "Twelve, one for each month.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No, it has companions.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Each scroll looks complete on its own.",
+            "truth": "Twelve, one for each month.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What are people enjoying in this first-month scroll?",
+          "choices": [
+            {
+              "label": "Dragon-boat races",
+              "next": "b2a"
+            },
+            {
+              "label": "Looking at the moon",
+              "next": "b2b"
+            },
+            {
+              "label": "Looking at lanterns",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is a summer scroll.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Boat races are another festival in the set.",
+            "truth": "Lanterns, for the New Year festival.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is the eighth month.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Moon-viewing is in the set too.",
+            "truth": "Lanterns, for the New Year festival.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In the first month the court hung lanterns for the festival.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is unusual about how the set was painted?",
+          "choices": [
+            {
+              "label": "It was painted in oils on canvas",
+              "next": "b3a"
+            },
+            {
+              "label": "It mixes Chinese and Western ways",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It has no people in it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No, ink and colour on silk.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "European painters worked at the Qing court.",
+            "truth": "It mixes Chinese and Western ways.",
+            "evidence": "Palace Museum record; The Paper."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum points to Western-style buildings among the Chinese ones; The Paper points to Western-style perspective."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The buildings take up so much space.",
+            "truth": "It mixes Chinese and Western ways.",
+            "evidence": "Palace Museum record; The Paper."
+          }
+        }
+      }
+    }
+  ]
+}
