@@ -1794,6 +1794,15 @@ g += P("M97,137 C96,154 98,166 100,176 C102,166 104,154 103,137 C101,139 99,139 
 g += P("M70,86 C68,58 84,48 100,48 C116,48 132,58 130,86 C118,80 82,80 70,86Z", "#1C1A1A") + P(blob(80, 46, 6, 9, 3043, .15, 8), "#1C1A1A") + P(blob(120, 46, 6, 9, 3044, .15, 8), "#1C1A1A")
 NEW["chenghua"] = (g, eyes(110, c="#1E1A18"), mouth(133, "#B0605A"))
 
+# --- Liu Songnian (c. 1174-1224): Southern Song court academy painter in Hangzhou; no likeness
+# survives, so a black futou, a deep-green round-collared robe and a short dark beard.
+g = round_collar("#2E5A48", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#ECC6A2") + cn_hair()
+g += brows("#2A2624", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M89,125 C95,121 100,123 100,124 C100,123 105,121 111,125 C105,127 100,126 100,126 C100,126 95,127 89,125Z", "#2A2624")
+g += P("M96,137 C96,147 98,152 100,154 C102,152 104,147 104,137 C102,140 98,140 96,137Z", "#2A2624", .95)
+g += futou("#1C1A1A")
+NEW["liusongnian"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

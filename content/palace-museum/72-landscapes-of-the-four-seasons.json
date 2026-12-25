@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-landscapes-of-the-four-seasons",
+    "title": "Landscapes of the Four Seasons",
+    "artist": "Liu Songnian",
+    "year": "Southern Song dynasty (1127–1279)",
+    "image": "/images/palace-museum-landscapes-of-the-four-seasons.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "40 × 69 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234462.html"
+  },
+  "speakers": {
+    "liusongnian": {
+      "name": "Liu Songnian",
+      "kind": "artist",
+      "avatar": "liusongnian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-landscapes-of-the-four-seasons-1",
+      "order": 1,
+      "title": "A year in four gardens",
+      "start": "n1",
+      "narrator": "liusongnian",
+      "takeaway": "Liu Songnian, a painter of the Southern Song court academy in Hangzhou, painted the four seasons as four garden scenes: spring outing, summer shade, autumn hills and winter snow.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234462.html",
+        "https://en.wikipedia.org/wiki/Liu_Songnian",
+        "https://en.wikipedia.org/wiki/Luoshen_Fu_paintings"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four leaves, four seasons: garden houses and pavilions among trees, hills and water.",
+          "voice": {
+            "speaker": "liusongnian",
+            "kind": "imagined",
+            "text": "One garden for each season. Start at the right."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/summer.jpg",
+            "label": "Summer"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "Reading from the right, which season comes first?",
+          "choices": [
+            {
+              "label": "Winter",
+              "next": "b1a"
+            },
+            {
+              "label": "Summer",
+              "next": "b1b"
+            },
+            {
+              "label": "Spring",
+              "next": "b1c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/spring.jpg",
+            "label": "Spring, the first leaf at the right-hand end"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Winter is at the other end.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some calendars start in winter.",
+            "truth": "Spring.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/spring.jpg",
+            "label": "Spring, the first leaf at the right-hand end"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That is the second leaf.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sits next to the first.",
+            "truth": "Spring.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/spring.jpg",
+            "label": "Spring, the first leaf at the right-hand end"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Willows and blossoms open the scroll: a spring outing.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/spring.jpg",
+            "label": "Spring, the first leaf at the right-hand end"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Liu Songnian work?",
+          "choices": [
+            {
+              "label": "At the court painting academy in Hangzhou",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In a mountain monastery",
+              "next": "b2b"
+            },
+            {
+              "label": "At the Yuan court in Beijing",
+              "next": "b2c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/autumn.jpg",
+            "label": "Autumn"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Hangzhou was the Southern Song capital, full of officials' gardens like these.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/autumn.jpg",
+            "label": "Autumn"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was a court painter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many landscape painters lived as hermits.",
+            "truth": "At the court painting academy in Hangzhou.",
+            "evidence": "Palace Museum record; Wikipedia, Liu Songnian."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/autumn.jpg",
+            "label": "Autumn"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wrong dynasty and city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later court painters worked in Beijing.",
+            "truth": "At the court painting academy in Hangzhou.",
+            "evidence": "Palace Museum record; Wikipedia, Liu Songnian."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/autumn.jpg",
+            "label": "Autumn"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the winter leaf, what is the gentleman out to enjoy?",
+          "choices": [
+            {
+              "label": "Fishing through the ice",
+              "next": "b3a"
+            },
+            {
+              "label": "Admiring the snow",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Hunting deer",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/winter.jpg",
+            "label": "Winter, the last leaf"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look again: no fishing line.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is water by the bridge.",
+            "truth": "Admiring the snow.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/winter.jpg",
+            "label": "Winter, the last leaf"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Snow covers the hills and roofs, and all is quiet.",
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/winter.jpg",
+            "label": "Winter, the last leaf"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No hunters here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Winter was hunting season at court.",
+            "truth": "Admiring the snow.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "section": {
+            "image": "/images/sections/landscapes-of-the-four-seasons/winter.jpg",
+            "label": "Winter, the last leaf"
+          }
+        }
+      }
+    }
+  ]
+}

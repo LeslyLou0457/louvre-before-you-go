@@ -403,6 +403,8 @@
 //                brown robe, long white beard. Imagined portrait.
 //   chenghua     The Chenghua Emperor, from his Ming court portrait: black cap with
 //                small back wings, yellow dragon robe, drooping moustache, long beard.
+//   liusongnian  Liu Songnian, Southern Song academy painter: black futou,
+//                deep-green robe, short dark beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
