@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-qianlong-emperor-in-ceremonial-armour",
+    "title": "The Qianlong Emperor in Ceremonial Armour on Horseback",
+    "artist": "Giuseppe Castiglione (Lang Shining)",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-qianlong-emperor-in-ceremonial-armour.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "332.5 × 232 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228806.html"
+  },
+  "speakers": {
+    "langshining": {
+      "name": "Giuseppe Castiglione",
+      "kind": "artist",
+      "avatar": "langshining"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-qianlong-emperor-in-ceremonial-armour-1",
+      "order": 1,
+      "title": "An emperor rides out",
+      "start": "n1",
+      "narrator": "langshining",
+      "takeaway": "The 29-year-old Qianlong Emperor rides to the grand review of his troops in 1739. Castiglione painted him in Chinese ink and colour on silk, yet it looks like a European oil painting.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228806.html",
+        "https://www.ngv.vic.gov.au/wp-content/uploads/2014/12/QianlongEmperor_Labels_web.pdf"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young emperor in full ceremonial armour rides his horse across a huge silk scroll.",
+          "voice": {
+            "speaker": "langshining",
+            "kind": "imagined",
+            "text": "Look at the light on the horse and the clouds. That I learned in Italy."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is he riding to?",
+          "choices": [
+            {
+              "label": "The grand review of his troops",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Into a real battle",
+              "next": "b1b"
+            },
+            {
+              "label": "On an autumn hunt",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In 1739 he rode out to the grand review of his troops.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a battle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is in full armour.",
+            "truth": "He is riding to a grand review of his troops, in 1739.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a hunt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Castiglione painted Qianlong hunting too.",
+            "truth": "Here he rides to the grand review of his troops.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How old is the emperor here?",
+          "choices": [
+            {
+              "label": "Sixteen, just crowned",
+              "next": "b2a"
+            },
+            {
+              "label": "Sixty, at the height of his reign",
+              "next": "b2b"
+            },
+            {
+              "label": "Twenty-nine",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Older than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks young and smooth-faced.",
+            "truth": "He was 29.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much younger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We picture Qianlong as the old emperor of his long reign.",
+            "truth": "He was 29.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A 29-year-old emperor, in the fourth year of his reign.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the painting look like?",
+          "choices": [
+            {
+              "label": "A flat Chinese ink drawing",
+              "next": "b3a"
+            },
+            {
+              "label": "A European oil painting",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A woven tapestry",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far more solid than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is painted with Chinese brushes and ink.",
+            "truth": "It looks like a European oil painting, though it is ink and colour on silk.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, it looks like one. But it is painted with Chinese brushes, ink and colour, on silk."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not woven.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is huge and very rich in colour.",
+            "truth": "It is painted, in ink and colour on silk, yet it looks like a European oil painting.",
+            "evidence": "Palace Museum record; National Gallery of Victoria."
+          }
+        }
+      }
+    }
+  ]
+}

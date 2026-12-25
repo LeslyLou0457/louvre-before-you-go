@@ -1,0 +1,243 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-jade-mountain-yu-taming-the-flood",
+    "title": "Jade Mountain: Yu Taming the Flood",
+    "artist": "Yangzhou carvers, after a design by the palace workshops",
+    "year": "1781–1787",
+    "image": "/images/palace-museum-jade-mountain-yu-taming-the-flood.jpg",
+    "imageCredit": "Photo: The Palace Museum, Beijing, from the museum's collection record (dpm.org.cn), re-used for education",
+    "medium": "Green jade, on a bronze stand inlaid with gold",
+    "dimensions": "224 × 96 cm; stand 60 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/jade/228206.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-jade-mountain-yu-taming-the-flood-1",
+      "order": 1,
+      "title": "A mountain of jade",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This five-tonne jade mountain shows Yu the Great taming the flood. The stone came from Hetian in Xinjiang and was carved in Yangzhou from 1781 to 1787, after an old Song painting.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/jade/228206.html",
+        "http://en.chinaculture.org/library/2008-01/22/content_38004.htm",
+        "https://www.chinastory.cn/ywdbk/english/v1/detail/20190628/1012700000042741561685896131283388_1.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A green jade mountain, taller than a person: cliffs, waterfalls, old pines and deep caves. On its ledges, crowds of tiny workers.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Find one worker and follow him. Then another. There are crowds of them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the workers doing?",
+          "choices": [
+            {
+              "label": "Building the Great Wall",
+              "next": "b1a"
+            },
+            {
+              "label": "Climbing to a temple on the peak",
+              "next": "b1b"
+            },
+            {
+              "label": "Cutting the mountain to tame a flood",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a wall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Crowds of workers on a mountain sound like the Wall.",
+            "truth": "They cut through the mountain to send the flood water away, under Yu the Great.",
+            "evidence": "Palace Museum record; China Culture."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No pilgrims here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Chinese mountain pictures often show temples and travellers.",
+            "truth": "They are labourers cutting the rock to tame a flood.",
+            "evidence": "Palace Museum record; China Culture."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Led by the legendary Yu the Great, they cut through the rock, with tools and levers, to send the water away.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the jade come from?",
+          "choices": [
+            {
+              "label": "Hetian, in Xinjiang, in the far west",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A quarry near Beijing",
+              "next": "b2b"
+            },
+            {
+              "label": "Burma, across the southern border",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The boulder came from Hetian in Xinjiang, one of the world's famous jade areas.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much farther away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A stone this heavy seems easier to find close by.",
+            "truth": "It came from Hetian in Xinjiang, in the far west of China.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not from Burma.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Much later Chinese jade came from Burma.",
+            "truth": "This boulder came from Hetian, in Xinjiang.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It weighs about five tonnes: the biggest jade carving in China.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The boulder went south to the carvers of Yangzhou. How long did they take?",
+          "choices": [
+            {
+              "label": "A few months",
+              "next": "b3a"
+            },
+            {
+              "label": "About six years, 1781 to 1787",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "More than fifty years",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far longer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hundreds of hands could work at once.",
+            "truth": "About six years: from 1781 to 1787.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The stone reached Yangzhou in 1781, and the mountain was finished in 1787. The palace workshops had made the design.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not that long.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Five tonnes of hard jade sounds like a lifetime's work.",
+            "truth": "About six years: from 1781 to 1787.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The Qianlong Emperor's poem is carved on the back. Since 1787 the mountain has stood in the Hall of Joyful Longevity.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was the design copied from?",
+          "choices": [
+            {
+              "label": "An old Song painting of Yu",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A dream the emperor had",
+              "next": "b4b"
+            },
+            {
+              "label": "A real flood in Qianlong's time",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The emperor chose a Song-dynasty painting of Yu taming the flood, from the palace collection, as the model."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a dream.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Emperors' dreams are a favourite of legend.",
+            "truth": "The model was an old Song painting of Yu.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a scene from life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The workers look so busy and real.",
+            "truth": "It copies an old Song painting of the legend of Yu.",
+            "evidence": "Palace Museum record; Shanghai Daily."
+          }
+        }
+      }
+    }
+  ]
+}
