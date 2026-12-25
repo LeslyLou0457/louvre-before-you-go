@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-thatched-hall-in-a-peach-village",
+    "title": "Thatched Hall in a Peach Village",
+    "artist": "Qiu Ying",
+    "year": "Ming dynasty (1368–1644)",
+    "image": "/images/palace-museum-thatched-hall-in-a-peach-village.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "150 × 53 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/232503.html"
+  },
+  "speakers": {
+    "qiuying": {
+      "name": "Qiu Ying",
+      "kind": "artist",
+      "avatar": "qiuying"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-thatched-hall-in-a-peach-village-1",
+      "order": 1,
+      "title": "A hideaway in blue and green",
+      "start": "n1",
+      "narrator": "qiuying",
+      "takeaway": "Qiu Ying painted this blue-and-green landscape for Xiang Yuanqi, of the great Xiang collecting family, in the manner of Southern Song painters he learned from.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/232503.html",
+        "https://en.wikipedia.org/wiki/Qiu_Ying"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall Ming hanging scroll by Qiu Ying: a thatched hall in a mountain fold, peach trees, a stream and white clouds above.",
+          "voice": {
+            "speaker": "qiuying",
+            "kind": "imagined",
+            "text": "A quiet place to hide from the world. Mind the stream on your way in."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is this bright style of rich mineral blues and greens called?",
+          "choices": [
+            {
+              "label": "Ink wash",
+              "next": "b1a"
+            },
+            {
+              "label": "Blue-and-green landscape",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Gold-leaf painting",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Ink wash is the opposite: mostly black ink.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ink wash was the favourite style of Suzhou painters.",
+            "truth": "This is the blue-and-green style.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Deep mineral greens and blues, an old style Qiu Ying loved.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No gold leaf here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The colours glow like precious stones.",
+            "truth": "It is the blue-and-green style, painted with mineral colours.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the picture made for?",
+          "choices": [
+            {
+              "label": "The emperor in Beijing",
+              "next": "b2a"
+            },
+            {
+              "label": "A temple in the mountains",
+              "next": "b2b"
+            },
+            {
+              "label": "A member of the Xiang family, great art collectors",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not for the court.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It ended up in the palace collection.",
+            "truth": "It was made for Xiang Yuanqi, of a rich collecting family.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hidden halls in mountains are often temples.",
+            "truth": "It was made for a private man, Xiang Yuanqi.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Xiang Yuanqi, elder brother of the collector Xiang Yuanbian, one of Qiu Ying's patrons.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Qiu Ying learn this careful, detailed manner?",
+          "choices": [
+            {
+              "label": "From old Song masters, which he studied and copied",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "From European prints brought by missionaries",
+              "next": "b3b"
+            },
+            {
+              "label": "He invented it himself, owing nothing to anyone",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He copied Song and Yuan paintings in collectors' houses; this one follows Southern Song painters."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not from Europe.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some later palace painters came from Europe.",
+            "truth": "He learned from Song paintings he copied.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He built on older painters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His style looks very much his own.",
+            "truth": "He studied and copied Song masters.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
