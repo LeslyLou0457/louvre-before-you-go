@@ -44,6 +44,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
   "palace-museum-majiayao-jar-with-frog-pattern": "https://commons.wikimedia.org/wiki/File:Neolitico,_cultura_di_majiayao,_tipo_machang,_vaso_dipinto_con_motivo_a_rane,_2400-2000_ac_ca.jpg",
   "palace-museum-cizhou-pillow-with-a-lion": "https://commons.wikimedia.org/wiki/File:Pillow_with_black_lion_design_on_a_white_ground,_Cizhou_ware.jpg",
+  "palace-museum-lotus-and-crane-square-hu": "https://www.dpm.org.cn/collection/bronze/234667.html",
+  "palace-museum-clock-with-a-writing-figure": "https://www.dpm.org.cn/collection/clock/234721.html",
   "palace-museum-five-oxen": "https://commons.wikimedia.org/wiki/File:%E9%9F%A9%E6%BB%89%E4%BA%94%E7%89%9B%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
   "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",

@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-lotus-and-crane-square-hu",
+    "title": "Square Hu with Lotus and Crane",
+    "artist": "Makers unknown",
+    "year": "Late Spring and Autumn period",
+    "image": "/images/palace-museum-lotus-and-crane-square-hu.jpg",
+    "imageCredit": "Photo: The Palace Museum, Beijing, from the museum's collection record (dpm.org.cn), re-used for education",
+    "medium": "Bronze",
+    "dimensions": "122 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/bronze/234667.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-lotus-and-crane-square-hu-1",
+      "order": 1,
+      "title": "A crane about to fly",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This bronze hu from about 2,500 years ago was found in a tomb at Xinzheng in 1923. Its twin is in the Henan Museum. The crane on its lotus lid broke with the stiff, solemn style of older bronzes.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/bronze/234667.html",
+        "http://en.chinaculture.org/library/2008-01/22/content_37949.htm",
+        "https://govt.chinadaily.com.cn/s/202112/09/WS61b1a1cb498e6a12c121ae95/ice-popsicles-inspired-by-treasure-of-henan-museum.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge bronze jar, taller than a child. On its lid, two rings of open lotus petals. In the middle, a crane spreads its wings.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two and a half thousand years, and that crane still hasn't taken off."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was it found?",
+          "choices": [
+            {
+              "label": "In the Forbidden City's own storerooms",
+              "next": "b1a"
+            },
+            {
+              "label": "In a tomb at Xinzheng, in 1923",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the seabed, in a shipwreck",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not in the palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "So much of the museum comes from the emperors.",
+            "truth": "It was dug up in 1923 at Xinzheng, in Henan, in an ancient tomb.",
+            "evidence": "Palace Museum; China Culture."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was unearthed in 1923 at Lijialou, in Xinzheng, Henan, from an ancient tomb.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not from the sea.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its green colour looks like it was under water.",
+            "truth": "It came out of a tomb at Xinzheng, in 1923.",
+            "evidence": "Palace Museum; China Culture."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Is it one of a kind?",
+          "choices": [
+            {
+              "label": "Yes, the only one ever made",
+              "next": "b2a"
+            },
+            {
+              "label": "No, there are dozens",
+              "next": "b2b"
+            },
+            {
+              "label": "No, its twin is in the Henan Museum",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It has a twin.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks too fine to have been made twice.",
+            "truth": "A twin was found with it, and is now in the Henan Museum.",
+            "evidence": "China Culture; China Daily."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Just two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronze could be cast again and again.",
+            "truth": "There is one twin, in the Henan Museum.",
+            "evidence": "China Culture; China Daily."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Two were found together. One is here in Beijing, the other in the Henan Museum.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It dates from the Spring and Autumn period, about 2,500 years ago, when Xinzheng was in the state of Zheng.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was new about it?",
+          "choices": [
+            {
+              "label": "Its lively crane broke with the stiff old style",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It was the first bronze ever cast in China",
+              "next": "b3b"
+            },
+            {
+              "label": "It was painted in bright colours",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Older bronzes were solemn and stiff. This crane, about to fly, shows a new, lively way of making animals."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Far from the first.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is very old.",
+            "truth": "What was new was its lively style, breaking with solemn older bronzes.",
+            "evidence": "Palace Museum; China Culture."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not painted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks so bright and alive.",
+            "truth": "What was new was its lively style, not paint.",
+            "evidence": "Palace Museum; China Culture."
+          }
+        }
+      }
+    }
+  ]
+}

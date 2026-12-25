@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-clock-with-a-writing-figure",
+    "title": "Clock with a Writing Figure",
+    "artist": "Williamson, London",
+    "year": "1700s",
+    "image": "/images/palace-museum-clock-with-a-writing-figure.jpg",
+    "imageCredit": "Photo: The Palace Museum, Beijing, from the museum's collection record (dpm.org.cn), re-used for education",
+    "medium": "Gilt copper, with clockwork",
+    "dimensions": "231 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/clock/234721.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-clock-with-a-writing-figure-1",
+      "order": 1,
+      "title": "A robot that writes Chinese",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The kneeling European gentleman on this clock writes eight Chinese characters with a brush, wishing that all lands turn to the emperor. It was made in Europe and signed by Williamson of London.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/clock/234721.html",
+        "https://www.thepaper.cn/newsDetail_forward_4394263"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gilded tower, four storeys high, on a table. On the bottom floor, a small European gentleman kneels at a desk.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Wind him up, and watch his hand."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does he write with?",
+          "choices": [
+            {
+              "label": "A quill pen, in English",
+              "next": "b1a"
+            },
+            {
+              "label": "A pencil, drawing a picture",
+              "next": "b1b"
+            },
+            {
+              "label": "A Chinese brush, in Chinese",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a quill, not English.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is dressed as a European gentleman.",
+            "truth": "A Chinese brush, writing Chinese characters.",
+            "evidence": "Palace Museum; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He writes, not draws.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some European automata did draw pictures.",
+            "truth": "He writes eight Chinese characters, with a brush.",
+            "evidence": "Palace Museum; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He dips a brush in ink and writes eight Chinese characters, neatly. His head moves as he writes.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the eight characters wish for?",
+          "choices": [
+            {
+              "label": "That all lands turn to the emperor",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A happy new year",
+              "next": "b2b"
+            },
+            {
+              "label": "The clockmaker's name and address",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. \"Ba fang xiang hua, jiu tu lai wang\": may the eight directions and nine lands come to pay homage to the emperor.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a New Year greeting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Clocks and wishes go well together.",
+            "truth": "They wish that all lands come to pay homage to the emperor.",
+            "evidence": "Palace Museum; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not an advert.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "European makers did sign their clocks.",
+            "truth": "They wish that all lands come to pay homage to the emperor.",
+            "evidence": "Palace Museum; The Paper."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was it made?",
+          "choices": [
+            {
+              "label": "In the palace's own workshops",
+              "next": "b3a"
+            },
+            {
+              "label": "In Europe, for the Qing court",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In Canton, for sale to foreigners",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not in Beijing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace workshops did make and copy clocks.",
+            "truth": "It came from Europe, and the clock is signed by Williamson of London.",
+            "evidence": "Palace Museum; The Paper."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It came from Europe. The clock is signed by Williamson, a London maker."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It went the other way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Canton was China's great port for trade with Europe.",
+            "truth": "It was made in Europe and brought to the Qing court.",
+            "evidence": "Palace Museum; The Paper."
+          }
+        }
+      }
+    }
+  ]
+}
