@@ -381,6 +381,22 @@
 //                straggly beard. Imagined portrait.
 //   tangyin      Tang Yin, Ming painter: scholar cap, pale-blue robe,
 //                short beard. Imagined portrait.
+//   luji         Lu Ji, Western Jin writer: small gauze cap, brown robe,
+//                thin beard. Imagined portrait.
+//   huangquan    Huang Quan, Five Dynasties court painter: futou, green robe.
+//                Imagined portrait.
+//   dongyuan     Dong Yuan, Southern Tang painter: futou, ochre robe.
+//                Imagined portrait.
+//   nizan        Ni Zan, from the Yuan portrait (NPM Taipei): top-knot, no cap,
+//                drooping moustache, white robe.
+//   guoxi        Guo Xi, Northern Song painter: futou, dark-blue robe, long
+//                grey-streaked beard. Imagined portrait.
+//   wangshen     Wang Shen, Northern Song painter and imperial son-in-law: futou,
+//                wine-red robe, short dark beard. Imagined portrait.
+//   zhaomengfu   Zhao Mengfu, from Yang Shuqian's 1318 portrait: winged futou,
+//                red robe with blue collar, grey moustache and small beard.
+//   huizong      Emperor Huizong (Zhao Ji), from his Song court portrait: tall
+//                winged futou, red robe, yellow collar, thin moustache.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

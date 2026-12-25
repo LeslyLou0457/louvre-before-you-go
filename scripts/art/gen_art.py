@@ -1691,6 +1691,80 @@ g += P(blob(70, 100, 5, 16, 3101, .3, 8), "#1E1C1C") + P(blob(130, 100, 5, 16, 3
 g += P("M68,86 C66,60 80,48 100,48 C120,48 134,60 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M70,74 C90,68 110,68 130,74", "#3A3634", 2, .6)
 NEW["tangyin"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Lu Ji (Western Jin, 261-303): writer and official; no likeness survives, so a small black
+# gauze cap on a top-knot, a dark-brown cross-collared robe with a wide white band and a thin beard.
+g = jiaoling("#5A3E32", "#F2EEE6") + P(NECK, "#E2BA96") + P(FACE, "#ECC4A0") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C29274") + nosep("#D29E80")
+g += P("M91,125 C96,122 100,123 100,124 C100,123 104,122 109,125 C104,127 100,126 100,126 C100,126 96,127 91,125Z", CN_HAIR)
+g += P("M95,136 C96,150 99,158 100,160 C101,158 104,150 105,136 C102,140 98,140 95,136Z", CN_HAIR, .9)
+g += P("M78,80 C76,58 88,50 100,50 C112,50 124,58 122,80 C112,75 88,75 78,80Z", "#1E1C1C") + S("M80,66 C92,61 108,61 120,66", "#3A3634", 2, .6)
+NEW["luji"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Huang Quan (Five Dynasties, c. 903-965): court painter of Shu; no likeness survives, so a
+# black futou, a deep-green round-collared court robe and a short beard.
+g = round_collar("#2F5A44", "#F2EEE6") + P(NECK, "#E4BC98") + P(FACE, "#EEC8A2") + cn_hair()
+g += brows(CN_HAIR, 2.3) + lids("#C6947A") + nosep("#D4A082")
+g += P("M90,125 C95,121 100,123 100,124 C100,123 105,121 110,125 C105,127 100,126 100,126 C100,126 95,127 90,125Z", CN_HAIR)
+g += P("M94,136 C96,146 99,150 100,151 C101,150 104,146 106,136 C102,140 98,140 94,136Z", CN_HAIR, .95)
+g += futou("#1C1A1A")
+NEW["huangquan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0604E"))
+
+# --- Dong Yuan (Southern Tang, d. c. 962): landscape painter; no likeness survives, so a soft
+# black futou, a pale ochre round-collared robe and a light moustache.
+g = round_collar("#B08A52", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA6") + cn_hair()
+g += brows(CN_HAIR, 2.0) + lids("#C8967A") + nosep("#D6A284")
+g += P("M92,125 C96,122 100,123 100,124 C100,123 104,122 108,125 C104,126 100,126 100,126 C100,126 96,126 92,125Z", CN_HAIR, .9)
+g += futou("#24201E")
+NEW["dongyuan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
+# --- Ni Zan (Yuan, 1301-1374): drawn from the Yuan portrait in the National Palace Museum,
+# Taipei: hair in a small top-knot with no cap, a broad calm face, a thin drooping moustache,
+# a small chin beard and a plain white cross-collared robe.
+g = jiaoling("#F2EEE6", "#FFFFFF") + P(NECK, "#E8C29E") + P(FACE, "#F0CCA8")
+g += P("M68,100 C64,76 80,66 100,66 C120,66 136,76 132,100 C124,86 112,80 100,80 C88,80 76,86 68,100Z", CN_HAIR)
+g += P(blob(100, 58, 10, 9, 3111, .1, 8), CN_HAIR) + S("M92,64 C96,60 104,60 108,64", "#3A3634", 1.5, .6)
+g += brows(CN_HAIR, 1.9) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,122 100,123 100,124 C100,123 105,122 110,124 C112,130 110,133 109,134 C106,128 102,126 100,126 C98,126 94,128 91,134 C90,133 88,130 90,124Z", CN_HAIR)
+g += P("M97,140 C98,148 100,152 100,152 C100,152 102,148 103,140 C101,142 99,142 97,140Z", CN_HAIR, .95)
+NEW["nizan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
+# --- Guo Xi (Northern Song, c. 1020-1090): court landscape painter and writer on painting; no
+# likeness survives, so a black futou, a dark-blue round-collared robe and a long grey-streaked beard.
+g = round_collar("#2E3E62", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#EAC29E") + cn_hair()
+g += brows("#3A3634", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M88,125 C94,121 100,123 100,124 C100,123 106,121 112,125 C106,127 100,126 100,126 C100,126 94,127 88,125Z", "#3A3634")
+g += P("M93,136 C93,156 97,168 100,174 C103,168 107,156 107,136 C103,141 97,141 93,136Z", "#4A4644", .95)
+g += futou("#1C1A1A")
+NEW["guoxi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Wang Shen (Northern Song, c. 1036-1093): painter and imperial son-in-law; no likeness
+# survives, so a black futou, a wine-red round-collared court robe and a short dark beard.
+g = round_collar("#7A2E34", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#ECC6A2") + cn_hair()
+g += brows("#2A2624", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M89,125 C95,121 100,123 100,124 C100,123 105,121 111,125 C105,127 100,126 100,126 C100,126 95,127 89,125Z", "#2A2624")
+g += P("M95,137 C95,148 98,154 100,156 C102,154 105,148 105,137 C102,140 98,140 95,137Z", "#2A2624", .95)
+g += futou("#1C1A1A")
+NEW["wangshen"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Zhao Mengfu (1254-1322): drawn from Yang Shuqian's portrait of him at 65 (1318): a black futou with
+# long straight wings, a red robe with a blue collar band, a full older face, grey moustache, small chin beard.
+g = round_collar("#B23A2C", "#3A6CA8") + P(NECK, "#E0B894") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows("#6A6460", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M87,125 C94,121 100,123 100,124 C100,123 106,121 113,125 C108,129 102,126 100,126 C98,126 92,129 87,125Z", "#8A8480")
+g += P("M96,138 C97,146 99,149 100,150 C101,149 103,146 104,138 C102,140 98,140 96,138Z", "#8A8480", .95)
+g += futou() + P("M6,64 L68,70 L68,75 L6,70Z", "#1A1818") + P("M194,64 L132,70 L132,75 L194,70Z", "#1A1818")
+NEW["zhaomengfu"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#A85A4A"))
+
+# --- Emperor Huizong (Zhao Ji, 1082-1135): drawn from his Song court seated portrait (National Palace
+# Museum, Taipei): a tall black futou with very long straight wings, a red round-collared robe over a
+# yellow under-collar, a smooth face, thin moustache and a tiny tuft under the lip.
+g = round_collar("#C0402E", "#E8C25A") + P(NECK, "#E6C09E") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#D8A486")
+g += S("M91,124 C95,122 98,123 100,124 C102,123 105,122 109,124", CN_HAIR, 1.6, .9)
+g += P("M98,137 L102,137 L100,145Z", CN_HAIR, .9)
+g += futou() + P("M72,46 L128,46 L130,62 L70,62Z", "#1A1818") + P("M2,66 L68,70 L68,74 L2,70Z", "#1A1818") + P("M198,66 L132,70 L132,74 L198,70Z", "#1A1818")
+NEW["huizong"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

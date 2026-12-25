@@ -155,6 +155,14 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["mifu", "Mi Fu", /\bMi Fu\b/],
   ["xuwei", "Xu Wei", /\bXu Wei\b/],
   ["tangyin", "Tang Yin", /\bTang Yin\b/],
+  ["luji", "Lu Ji", /\bLu Ji\b/],
+  ["huangquan", "Huang Quan", /\bHuang Quan\b/],
+  ["dongyuan", "Dong Yuan", /\bDong Yuan\b/],
+  ["nizan", "Ni Zan", /\bNi Zan\b/],
+  ["guoxi", "Guo Xi", /\bGuo Xi\b/],
+  ["wangshen", "Wang Shen", /\bWang Shen\b/],
+  ["zhaomengfu", "Zhao Mengfu", /\bZhao Mengfu\b/],
+  ["huizong", "Emperor Huizong", /\bHuizong\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
 ];
 

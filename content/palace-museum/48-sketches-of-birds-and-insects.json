@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-sketches-of-birds-and-insects",
+    "title": "Sketches of Birds and Insects",
+    "artist": "Huang Quan",
+    "year": "Five Dynasties (907–960)",
+    "image": "/images/palace-museum-sketches-of-birds-and-insects.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "41.5 × 70.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228361.html"
+  },
+  "speakers": {
+    "huangquan": {
+      "name": "Huang Quan",
+      "kind": "artist",
+      "avatar": "huangquan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-sketches-of-birds-and-insects-1",
+      "order": 1,
+      "title": "A page for my son",
+      "start": "n1",
+      "narrator": "huangquan",
+      "takeaway": "Huang Quan painted 24 birds, insects and tortoises as a model sheet for his son Huang Jubao to copy; his rich, careful court style was called \"the Huang family's riches\".",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228361.html",
+        "https://paper.people.com.cn/rmrbhwb/pc/content/202505/13/content_30072666.html",
+        "https://go.huanqiu.com/article/4MYzCH34qQz"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Birds, insects and tortoises, each painted on its own, scattered over the silk.",
+          "voice": {
+            "speaker": "huangquan",
+            "kind": "imagined",
+            "text": "No story here, no scene. Just creatures, drawn as truly as I could."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "About how many creatures are on the silk?",
+          "choices": [
+            {
+              "label": "Four",
+              "next": "b1a"
+            },
+            {
+              "label": "24",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "More than 100",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Many more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The silk is small.",
+            "truth": "There are 24.",
+            "evidence": "Palace Museum record; People's Daily."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. 24 birds, insects and tortoises, spread evenly.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks busy at first glance.",
+            "truth": "There are 24.",
+            "evidence": "Palace Museum record; People's Daily."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "A small line at the bottom left says what the sheet was for. What?",
+          "choices": [
+            {
+              "label": "For his son Huang Jubao to practise from",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A gift for the emperor",
+              "next": "b2b"
+            },
+            {
+              "label": "A design for a silk weaver",
+              "next": "b2c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/corner.jpg",
+            "label": "The bottom left corner of the silk"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It reads \"for my son Jubao to study\", so it was a model sheet.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/corner.jpg",
+            "label": "The bottom left corner of the silk"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Huang Quan was a court painter.",
+            "truth": "It was a practice model for his son.",
+            "evidence": "Palace Museum record; People's Daily."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/corner.jpg",
+            "label": "The bottom left corner of the silk"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a textile pattern.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The creatures are spread like a pattern.",
+            "truth": "It was a practice model for his son.",
+            "evidence": "Palace Museum record; People's Daily."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/corner.jpg",
+            "label": "The bottom left corner of the silk"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was Huang Quan's careful, richly coloured style called?",
+          "choices": [
+            {
+              "label": "\"Untrammelled\"",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Splashed ink\"",
+              "next": "b3b"
+            },
+            {
+              "label": "\"The Huang family's riches\"",
+              "next": "b3c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That word is used for sparse ink painters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous label too.",
+            "truth": "His style was called \"the Huang family's riches\".",
+            "evidence": "People's Daily; Guangming Daily."
+          },
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The opposite of careful.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a famous style name.",
+            "truth": "\"The Huang family's riches\".",
+            "evidence": "People's Daily; Guangming Daily."
+          },
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He painted rare flowers and birds of the court gardens in fine, rich detail.",
+          "section": {
+            "image": "/images/sections/sketches-of-birds-and-insects/whole.jpg",
+            "label": "The whole painted silk"
+          }
+        }
+      }
+    }
+  ]
+}
