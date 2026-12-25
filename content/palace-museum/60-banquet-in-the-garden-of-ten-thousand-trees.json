@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-banquet-in-the-garden-of-ten-thousand-trees",
+    "title": "Banquet in the Garden of Ten Thousand Trees",
+    "artist": "Giuseppe Castiglione (Lang Shining) and others",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-banquet-in-the-garden-of-ten-thousand-trees.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "221.2 × 419.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/233333.html"
+  },
+  "speakers": {
+    "langshining": {
+      "name": "Giuseppe Castiglione",
+      "kind": "artist",
+      "avatar": "langshining"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-banquet-in-the-garden-of-ten-thousand-trees-1",
+      "order": 1,
+      "title": "A banquet for new allies",
+      "start": "n1",
+      "narrator": "langshining",
+      "takeaway": "In 1754 the Qianlong Emperor gave a banquet at the Mountain Resort in Chengde for Mongol Dörbet leaders who had joined the Qing; Castiglione, Jean-Denis Attiret and Chinese court painters recorded it.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/233333.html",
+        "https://www.cssn.cn/skgz/skwyc/202307/t20230703_5664633.shtml",
+        "https://en.wikipedia.org/wiki/Giuseppe_Castiglione_(Jesuit_painter)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Rows of officials and guests in a garden, with a great white tent at the back.",
+          "voice": {
+            "speaker": "langshining",
+            "kind": "imagined",
+            "text": "The emperor ordered us to paint this feast exactly as it happened."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who were the guests of honour?",
+          "choices": [
+            {
+              "label": "Mongol leaders who had just joined the Qing",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Ambassadors from Europe",
+              "next": "b1b"
+            },
+            {
+              "label": "Winners of the palace exams",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In 1753 three Dörbet Mongol chiefs, all named Tsering, led their people to the Qing; the next year the emperor feasted them.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not at this feast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "European painters made the picture.",
+            "truth": "Dörbet Mongol leaders.",
+            "evidence": "Palace Museum record; Chinese Social Sciences Today."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Emperors did hold banquets for scholars.",
+            "truth": "Dörbet Mongol leaders.",
+            "evidence": "Palace Museum record; Chinese Social Sciences Today."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the banquet take place?",
+          "choices": [
+            {
+              "label": "In the Forbidden City",
+              "next": "b2a"
+            },
+            {
+              "label": "In the Old Summer Palace",
+              "next": "b2b"
+            },
+            {
+              "label": "At the Mountain Resort in Chengde",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is kept there now.",
+            "truth": "At the Mountain Resort in Chengde.",
+            "evidence": "Palace Museum record; Chinese Social Sciences Today."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Another imperial garden, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a favourite Qing garden.",
+            "truth": "At the Mountain Resort in Chengde.",
+            "evidence": "Palace Museum record; Chinese Social Sciences Today."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In its Garden of Ten Thousand Trees, north of Beijing.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who painted it?",
+          "choices": [
+            {
+              "label": "The emperor himself",
+              "next": "b3a"
+            },
+            {
+              "label": "Castiglione, Attiret and Chinese painters",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A Mongol painter in the guests' party",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qing emperors did paint.",
+            "truth": "Castiglione, Attiret and Chinese court painters.",
+            "evidence": "Chinese Social Sciences Today; Palace Museum record."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. European and Chinese court painters worked on it together, by the emperor's order."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The guests were Mongols.",
+            "truth": "Castiglione, Attiret and Chinese court painters.",
+            "evidence": "Chinese Social Sciences Today; Palace Museum record."
+          }
+        }
+      }
+    }
+  ]
+}
