@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-dancing-and-singing",
+    "title": "Dancing and Singing",
+    "artist": "Ma Yuan",
+    "year": "Southern Song dynasty (1127–1279)",
+    "image": "/images/palace-museum-dancing-and-singing.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "192.5 × 111 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234559.html"
+  },
+  "speakers": {
+    "mayuan": {
+      "name": "Ma Yuan",
+      "kind": "artist",
+      "avatar": "mayuan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-dancing-and-singing-1",
+      "order": 1,
+      "title": "A harvest song under the peaks",
+      "start": "n1",
+      "narrator": "mayuan",
+      "takeaway": "Ma Yuan, a favourite painter of Emperor Ningzong, put a few happy villagers under huge peaks; the emperor's writing sits above. He is known as \"One-corner Ma\".",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234559.html",
+        "https://en.wikipedia.org/wiki/Ma_Yuan_(painter)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Tall peaks in mist; tiny villagers walk a path at the bottom.",
+          "voice": {
+            "speaker": "mayuan",
+            "kind": "imagined",
+            "text": "Look down to the path. A good harvest, and the villagers are singing their way home."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who wrote out the poem at the top?",
+          "choices": [
+            {
+              "label": "Ma Yuan himself",
+              "next": "b1a"
+            },
+            {
+              "label": "Emperor Ningzong",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A later collector",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often wrote on their own work.",
+            "truth": "Emperor Ningzong wrote it out.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Song emperor wrote the lines, and Ma Yuan, a court painter, painted the scene to match.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Collectors did add writing to old scrolls.",
+            "truth": "Emperor Ningzong wrote it out.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Ma Yuan had a nickname. What was it?",
+          "choices": [
+            {
+              "label": "One-corner Ma",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Ma the Mad",
+              "next": "b2b"
+            },
+            {
+              "label": "Ma of the Golden Brush",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He often pushed the main subject into one corner and left the rest open, though here the habit is less strong.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some painters did get such names.",
+            "truth": "One-corner Ma.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like praise for a court painter.",
+            "truth": "One-corner Ma.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the title \"Dancing and Singing\" describe?",
+          "choices": [
+            {
+              "label": "A dance at the emperor's palace",
+              "next": "b3a"
+            },
+            {
+              "label": "Actors on a stage",
+              "next": "b3b"
+            },
+            {
+              "label": "Villagers singing on their way home",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A palace roof shows in the mist.",
+            "truth": "Villagers singing and stamping after the harvest.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No stage here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Singing and dancing sounds like a show.",
+            "truth": "Villagers singing and stamping after the harvest.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. An old country custom: after the harvest, villagers sang and stamped out the beat as they walked."
+        }
+      }
+    }
+  ]
+}

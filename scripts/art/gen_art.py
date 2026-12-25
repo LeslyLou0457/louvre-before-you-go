@@ -1784,6 +1784,16 @@ g += P("M92,135 C91,156 96,170 100,178 C104,170 109,156 108,135 C103,140 97,140 
 g += P(blob(100, 62, 13, 11, 3031, .08, 10), "#9A9692") + S("M82,58 L118,64", "#C8A040", 2.4, 1)
 NEW["huanggongwang"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- The Chenghua Emperor (Zhu Jianshen, 1447-1487): drawn from his Ming court seated portrait (National
+# Palace Museum, Taipei): a broad full face, a black cap with two small upturned "wings" at the back, a
+# drooping moustache, a long thin beard, and a yellow dragon robe over a red collar.
+g = round_collar("#D8A830", "#B82A2A") + P(blob(100, 166, 10, 8, 3041, .2, 8), "#3A6CA8") + P(NECK, "#E6C09E") + P(blob(100, 112, 37, 38, 3042, .03, 14), "#EEC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.6) + lids("#C8967A") + nosep("#D8A486")
+g += P("M86,128 C92,121 100,123 100,124 C100,123 108,121 114,128 C110,126 104,126 100,127 C96,126 90,126 86,128Z", CN_HAIR)
+g += P("M97,137 C96,154 98,166 100,176 C102,166 104,154 103,137 C101,139 99,139 97,137Z", CN_HAIR, .95)
+g += P("M70,86 C68,58 84,48 100,48 C116,48 132,58 130,86 C118,80 82,80 70,86Z", "#1C1A1A") + P(blob(80, 46, 6, 9, 3043, .15, 8), "#1C1A1A") + P(blob(120, 46, 6, 9, 3044, .15, 8), "#1C1A1A")
+NEW["chenghua"] = (g, eyes(110, c="#1E1A18"), mouth(133, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
