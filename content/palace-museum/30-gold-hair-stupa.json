@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-gold-hair-stupa",
+    "title": "Gold Stupa for the Empress Dowager's Hair",
+    "artist": "TBD",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-gold-hair-stupa.jpg",
+    "imageCredit": "No photo yet: a candidate photo is still being checked against the museum's object",
+    "medium": "Gold with pearls, turquoise and coral",
+    "dimensions": "147 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/tinware/228209.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-gold-hair-stupa-1",
+      "order": 1,
+      "title": "A son's gift",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Qianlong Emperor had this gold stupa made, set with coral and turquoise, to hold locks of his mother's hair after she died. A stupa is a Buddhist shrine.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/tinware/228209.html",
+        "https://www.pem.org/blog/cross-cultural-collaboration",
+        "https://www.itemlive.com/2018/08/21/the-empresses-of-chinas-forbidden-city-comes-to-salem/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A golden tower, as tall as a person. Coral and turquoise glitter on every level.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "All this gold, for a few locks of hair."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The Empress Dowager was...",
+          "choices": [
+            {
+              "label": "The Qianlong Emperor's mother",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Qianlong Emperor's wife",
+              "next": "b1b"
+            },
+            {
+              "label": "The last ruler of the Qing",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Empress Dowager Chongqing, his birth mother.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not his wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An empress is usually an emperor's wife.",
+            "truth": "An empress dowager is the emperor's mother: here, Qianlong's mother.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Wrong woman, wrong century.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The famous Empress Dowager Cixi ruled at the end of the Qing.",
+            "truth": "This is Qianlong's mother, Empress Dowager Chongqing.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did he have it made?",
+          "choices": [
+            {
+              "label": "To store gold safely",
+              "next": "b2a"
+            },
+            {
+              "label": "As a gift for a foreign king",
+              "next": "b2b"
+            },
+            {
+              "label": "To hold his mother's hair after she died",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a treasure box.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of a lot of gold.",
+            "truth": "It was made to hold his mother's hair, out of love and respect for her.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It stayed at home.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Qing court did exchange rich gifts.",
+            "truth": "It was made for his own mother's hair.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. When his mother died, Qianlong had it made to hold locks of her hair, out of love and respect for her.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "A stupa is a shrine of which faith?",
+          "choices": [
+            {
+              "label": "Daoism",
+              "next": "b3a"
+            },
+            {
+              "label": "Buddhism",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Christianity",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Daoist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Daoism is a Chinese faith, and the palace had Daoist halls.",
+            "truth": "A stupa is a Buddhist shrine.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A stupa is a Buddhist shrine. Inside, a Buddhist prayer is written on the gold box that holds the hair."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Christian.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "European missionaries worked at Qianlong's court.",
+            "truth": "A stupa is a Buddhist shrine.",
+            "evidence": "Palace Museum; Peabody Essex Museum."
+          }
+        }
+      }
+    }
+  ]
+}
