@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-watering-horses-in-autumn-fields",
+    "title": "Watering Horses in Autumn Fields",
+    "artist": "Zhao Mengfu",
+    "year": "1312",
+    "image": "/images/palace-museum-watering-horses-in-autumn-fields.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "23.6 × 59 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228261.html"
+  },
+  "speakers": {
+    "zhaomengfu": {
+      "name": "Zhao Mengfu",
+      "kind": "artist",
+      "avatar": "zhaomengfu"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-watering-horses-in-autumn-fields-1",
+      "order": 1,
+      "title": "Tang horses, Yuan painter",
+      "start": "n1",
+      "narrator": "zhaomengfu",
+      "takeaway": "At 59, in 1312, Zhao Mengfu painted a red-robed groom with horses in green autumn fields, reviving Tang horse painting and blue-green landscape; a descendant of the Song imperial house, he was admired by the Yuan rulers.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228261.html",
+        "https://www.ourchinastory.com/zh/4356",
+        "https://en.wikipedia.org/wiki/Zhao_Mengfu"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Horses drink and run in an autumn field beside a groom.",
+          "voice": {
+            "speaker": "zhaomengfu",
+            "kind": "imagined",
+            "text": "I was fifty-nine. I had loved old horse paintings all my life."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the groom. What colour is his robe?",
+          "choices": [
+            {
+              "label": "Blue",
+              "next": "b1a"
+            },
+            {
+              "label": "Red",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "White",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue-green fills much of the picture.",
+            "truth": "Red, bright against the green grass.",
+            "evidence": "Palace Museum record; Hong Kong Palace Museum."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. His red robe stands out against the green field.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not white.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Grooms often wore plain clothes.",
+            "truth": "Red.",
+            "evidence": "Palace Museum record; Hong Kong Palace Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose style was Zhao Mengfu reviving here?",
+          "choices": [
+            {
+              "label": "The Song court academy's",
+              "next": "b2a"
+            },
+            {
+              "label": "European painters' at court",
+              "next": "b2b"
+            },
+            {
+              "label": "Tang dynasty horse painting",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Older still.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He came from the Song imperial family.",
+            "truth": "He looked back to the Tang.",
+            "evidence": "Palace Museum record; Hong Kong Palace Museum."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Centuries too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Later court horses were painted by Europeans.",
+            "truth": "He revived Tang horse painting.",
+            "evidence": "Palace Museum record; Hong Kong Palace Museum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He revived Tang horse painting and Tang blue-green landscape.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Zhao Mengfu worked for the Yuan rulers. Where did his own family come from?",
+          "choices": [
+            {
+              "label": "The Song imperial family",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Mongol nobility",
+              "next": "b3b"
+            },
+            {
+              "label": "A family of horse breeders",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A descendant of the Song emperors, he was admired by the Yuan rulers who had replaced them."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was Chinese.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Yuan rulers were Mongols.",
+            "truth": "He descended from the Song imperial family.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted horses so well.",
+            "truth": "He descended from the Song imperial family.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

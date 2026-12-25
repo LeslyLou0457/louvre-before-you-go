@@ -393,6 +393,8 @@
 //                grey-streaked beard. Imagined portrait.
 //   wangshen     Wang Shen, Northern Song painter and imperial son-in-law: futou,
 //                wine-red robe, short dark beard. Imagined portrait.
+//   zhaomengfu   Zhao Mengfu, from Yang Shuqian's 1318 portrait: winged futou,
+//                red robe with blue collar, grey moustache and small beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

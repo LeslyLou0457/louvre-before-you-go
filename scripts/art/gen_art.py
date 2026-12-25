@@ -1746,6 +1746,15 @@ g += P("M95,137 C95,148 98,154 100,156 C102,154 105,148 105,137 C102,140 98,140 
 g += futou("#1C1A1A")
 NEW["wangshen"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Zhao Mengfu (1254-1322): drawn from Yang Shuqian's portrait of him at 65 (1318): a black futou with
+# long straight wings, a red robe with a blue collar band, a full older face, grey moustache, small chin beard.
+g = round_collar("#B23A2C", "#3A6CA8") + P(NECK, "#E0B894") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows("#6A6460", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M87,125 C94,121 100,123 100,124 C100,123 106,121 113,125 C108,129 102,126 100,126 C98,126 92,129 87,125Z", "#8A8480")
+g += P("M96,138 C97,146 99,149 100,150 C101,149 103,146 104,138 C102,140 98,140 96,138Z", "#8A8480", .95)
+g += futou() + P("M6,64 L68,70 L68,75 L6,70Z", "#1A1818") + P("M194,64 L132,70 L132,75 L194,70Z", "#1A1818")
+NEW["zhaomengfu"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
