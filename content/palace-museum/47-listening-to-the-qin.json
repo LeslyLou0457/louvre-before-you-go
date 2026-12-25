@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-listening-to-the-qin",
+    "title": "Listening to the Qin",
+    "artist": "Zhao Ji (Emperor Huizong)",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-listening-to-the-qin.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "147.2 × 51.3 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/231409.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-listening-to-the-qin-1",
+      "order": 1,
+      "title": "The emperor plays",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The qin player in the middle is thought to be Emperor Huizong himself; his minister Cai Jing wrote the poem at the top; the painting long passed as Huizong's own work, but the museum now gives it to a court painter.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/231409.html",
+        "https://i.ifeng.com/c/8SnmBXpT41M",
+        "https://news.bjd.com.cn/2026/07/09/11854143.shtml",
+        "https://www.jiemian.com/article/1654678.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a Daoist robe plays the qin under a pine; two officials listen.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the two listeners: one looks up, one looks down. Both are lost in the music."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the qin player in the middle thought to be?",
+          "choices": [
+            {
+              "label": "Emperor Huizong himself",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A famous Buddhist monk",
+              "next": "b1b"
+            },
+            {
+              "label": "A hired court musician",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The player is thought to be the emperor, a passionate qin lover.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a monk.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Monks did play the qin.",
+            "truth": "The player is thought to be Emperor Huizong.",
+            "evidence": "Palace Museum record; Beijing Daily; Jiemian."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a servant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Courts kept musicians.",
+            "truth": "The player is thought to be the emperor himself.",
+            "evidence": "Palace Museum record; Beijing Daily; Jiemian."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who wrote the poem at the top of the painting?",
+          "choices": [
+            {
+              "label": "Emperor Qianlong",
+              "next": "b2a"
+            },
+            {
+              "label": "The court painter",
+              "next": "b2b"
+            },
+            {
+              "label": "The chief minister, Cai Jing",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not him this time.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qianlong wrote poems on many paintings.",
+            "truth": "Huizong's chief minister Cai Jing wrote it.",
+            "evidence": "Palace Museum record; ifeng.com; Beijing Daily."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes added poems.",
+            "truth": "The chief minister Cai Jing wrote it.",
+            "evidence": "Palace Museum record; ifeng.com; Beijing Daily."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Huizong's minister wrote a four-line poem there; the title at top right is in Huizong's slender-gold script.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Huizong paint it himself?",
+          "choices": [
+            {
+              "label": "Yes, and every expert agrees",
+              "next": "b3a"
+            },
+            {
+              "label": "Long thought so, but the museum now gives it to a court painter",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No, Cai Jing painted it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not agreed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It bears his title and cipher.",
+            "truth": "It long passed as his, but the museum now gives it to a court painter.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His title and cipher made people credit him; scholars later argued a court academy painter made it."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Cai Jing wrote the poem only.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His writing is on it.",
+            "truth": "The museum gives it to a court academy painter.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        }
+      }
+    }
+  ]
+}

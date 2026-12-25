@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-spring-outing",
+    "title": "Spring Outing",
+    "artist": "Zhan Ziqian",
+    "year": "Sui dynasty (581–618)",
+    "image": "/images/palace-museum-spring-outing.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "43 × 80.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234623.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-spring-outing-1",
+      "order": 1,
+      "title": "The oldest landscape?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Spring Outing is thought to be the oldest surviving Chinese landscape painting; it carries no signature, and Zhan Ziqian's name comes from the emperor Huizong's title slip, so some scholars question it; Zhang Boju sold his house to keep it in China.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234623.html",
+        "https://www.thepaper.cn/newsDetail_forward_2011805",
+        "https://www.thepaper.cn/newsDetail_forward_2051262",
+        "https://www.rmzxw.com.cn/c/2016-01-11/669138.shtml",
+        "https://www.rmzxw.com.cn/c/2014-06-09/336324.shtml"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Riders, walkers and a boat among green hills in spring.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look for the riders and the boat. Then notice that the hills are the real subject here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is Spring Outing so famous?",
+          "choices": [
+            {
+              "label": "It is the largest painting in the palace",
+              "next": "b1a"
+            },
+            {
+              "label": "It is thought to be the oldest surviving Chinese landscape painting",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It was painted by an emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is small, under a metre long.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous paintings are often huge.",
+            "truth": "It is thought to be the oldest surviving Chinese landscape painting.",
+            "evidence": "The Paper; Beijing Evening News."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is often called the earliest surviving landscape painted for its own sake.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "An emperor only wrote its title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Emperor Huizong's writing is on it.",
+            "truth": "Its fame is its age: it is thought to be the oldest surviving landscape.",
+            "evidence": "The Paper; Beijing Evening News."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why do we call it Zhan Ziqian's work?",
+          "choices": [
+            {
+              "label": "His signature is in the corner",
+              "next": "b2a"
+            },
+            {
+              "label": "A letter from Zhan Ziqian describes it",
+              "next": "b2b"
+            },
+            {
+              "label": "Emperor Huizong's title on it names him",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "There is no signature.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many paintings are signed.",
+            "truth": "The name comes from Emperor Huizong's title slip.",
+            "evidence": "Beijing Evening News; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No such letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Letters do help to date some works.",
+            "truth": "Emperor Huizong's title gives the name.",
+            "evidence": "Beijing Evening News; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The painting has no signature, so some scholars now question the painter and date.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the collector Zhang Boju sell to buy it, so it would stay in China?",
+          "choices": [
+            {
+              "label": "His big house in Beijing",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "His car",
+              "next": "b3b"
+            },
+            {
+              "label": "Another famous painting",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He sold his house to raise the gold; in 1952 the painting went to the Palace Museum."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Far too little.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A car was costly then.",
+            "truth": "He sold his house.",
+            "evidence": "The Paper; Beijing Evening News; Modern Express."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He kept his paintings.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Collectors do swap works.",
+            "truth": "He sold his house.",
+            "evidence": "The Paper; Beijing Evening News; Modern Express."
+          }
+        }
+      }
+    }
+  ]
+}

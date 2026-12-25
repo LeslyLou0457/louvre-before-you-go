@@ -1691,6 +1691,15 @@ g += P(blob(70, 100, 5, 16, 3101, .3, 8), "#1E1C1C") + P(blob(130, 100, 5, 16, 3
 g += P("M68,86 C66,60 80,48 100,48 C120,48 134,60 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M70,74 C90,68 110,68 130,74", "#3A3634", 2, .6)
 NEW["tangyin"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Lu Ji (Western Jin, 261-303): writer and official; no likeness survives, so a small black
+# gauze cap on a top-knot, a dark-brown cross-collared robe with a wide white band and a thin beard.
+g = jiaoling("#5A3E32", "#F2EEE6") + P(NECK, "#E2BA96") + P(FACE, "#ECC4A0") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C29274") + nosep("#D29E80")
+g += P("M91,125 C96,122 100,123 100,124 C100,123 104,122 109,125 C104,127 100,126 100,126 C100,126 96,127 91,125Z", CN_HAIR)
+g += P("M95,136 C96,150 99,158 100,160 C101,158 104,150 105,136 C102,140 98,140 95,136Z", CN_HAIR, .9)
+g += P("M78,80 C76,58 88,50 100,50 C112,50 124,58 122,80 C112,75 88,75 78,80Z", "#1E1C1C") + S("M80,66 C92,61 108,61 120,66", "#3A3634", 2, .6)
+NEW["luji"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

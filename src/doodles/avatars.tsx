@@ -381,6 +381,8 @@
 //                straggly beard. Imagined portrait.
 //   tangyin      Tang Yin, Ming painter: scholar cap, pale-blue robe,
 //                short beard. Imagined portrait.
+//   luji         Lu Ji, Western Jin writer: small gauze cap, brown robe,
+//                thin beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
