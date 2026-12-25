@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-water-ma-yuan",
+    "title": "Water",
+    "artist": "Ma Yuan",
+    "year": "Southern Song dynasty (1127–1279)",
+    "image": "/images/palace-museum-water-ma-yuan.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Twelve album leaves mounted as a handscroll, ink and light colour on silk",
+    "dimensions": "each leaf 26.8 × 41.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/229607.html"
+  },
+  "speakers": {
+    "mayuan": {
+      "name": "Ma Yuan",
+      "kind": "artist",
+      "avatar": "mayuan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-water-ma-yuan-1",
+      "order": 1,
+      "title": "Twelve kinds of water",
+      "start": "n1",
+      "narrator": "mayuan",
+      "takeaway": "Ma Yuan's Water is a Southern Song handscroll of twelve sections that paint nothing but water, each a different mood, with titles such as The Yellow River Breaches its Course and Ten Thousand Ripples on the Yangzi.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/229607.html",
+        "https://en.wikipedia.org/wiki/Ma_Yuan_(painter)",
+        "https://news.cgtn.com/news/2023-12-19/How-was-water-recorded-with-realism-in-early-paintings--1pF51FlAecg/p.html",
+        "https://govt.chinadaily.com.cn/s/202303/22/WS641aa6da498ea274927b2e40/beauty-of-water-depicted-in-the-13th-century-painting.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A Southern Song scroll by Ma Yuan, in twelve sections.",
+          "voice": {
+            "speaker": "mayuan",
+            "kind": "imagined",
+            "text": "Mountains get all the attention. This time I gave it to the water."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What fills the twelve sections?",
+          "choices": [
+            {
+              "label": "Twelve famous mountains",
+              "next": "b1a"
+            },
+            {
+              "label": "Boats and fishermen on rivers",
+              "next": "b1b"
+            },
+            {
+              "label": "Water, and almost nothing else",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not mountains.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mountains are the stars of most Chinese landscapes.",
+            "truth": "The sections show water alone, with hardly any shore.",
+            "evidence": "Palace Museum record; CGTN."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No boats, no people.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "River paintings are usually full of life.",
+            "truth": "Only water, in twelve different moods.",
+            "evidence": "Palace Museum record; CGTN."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Waves, ripples and currents, with only a few bits of rocky shore.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Each section shows water in a different state, and each has its own mood.",
+          "voice": {
+            "speaker": "mayuan",
+            "kind": "imagined",
+            "text": "Calm, rough, misty, bright. Water never looks the same twice."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which of these is the title of one section?",
+          "choices": [
+            {
+              "label": "The Yellow River Breaches its Course",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Boats Returning through the Snow",
+              "next": "b2b"
+            },
+            {
+              "label": "The Moon over the Pines",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. One of the twelve sections carries this title.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not one of his titles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a Song painting title.",
+            "truth": "His titles are all about water itself, like The Yellow River Breaches its Course.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No moon, no pines.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Moon and pines are classic Chinese themes.",
+            "truth": "Every section is water; one is The Yellow River Breaches its Course.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which river gives its name to another section?",
+          "choices": [
+            {
+              "label": "The Ganges",
+              "next": "b3a"
+            },
+            {
+              "label": "The Yangzi",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Pearl River",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not an Indian river.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rivers of India appear in Buddhist art.",
+            "truth": "Another Chinese river: the Yangzi, in Ten Thousand Ripples on the Yangzi.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Its title is Ten Thousand Ripples on the Yangzi."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A Chinese river, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is one of China's great rivers too.",
+            "truth": "The section is Ten Thousand Ripples on the Yangzi.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

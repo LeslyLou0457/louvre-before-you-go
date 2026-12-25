@@ -1607,6 +1607,16 @@ g = P(SH, "#1E1C20") + P(NECK, "#E8BC9C") + plain(3071, "#EEC4A4")
 g += P("M64,94 C60,62 82,50 100,50 C118,50 140,62 136,94 C128,80 116,74 102,74 C88,74 72,80 64,94Z", "#4A3426")
 NEW["langshining"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
 
+# --- Ma Yuan (Southern Song, c. 1160-1225): a Song court painter; no likeness survives, so a black futou
+# with soft ties, a pale ink-grey round-collared robe and a short dark beard.
+g = P(blob(68, 126, 6, 24, 3081, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3082, .3, 8), "#1A1818")
+g += round_collar("#7C8A96", "#F2EEE6") + P(NECK, "#E4BE9C") + P(FACE, "#ECC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M93,136 C95,150 105,150 107,136 C103,141 97,141 93,136Z", CN_HAIR, .95)
+g += futou()
+NEW["mayuan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

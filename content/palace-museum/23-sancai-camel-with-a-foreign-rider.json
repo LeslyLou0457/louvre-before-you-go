@@ -5,15 +5,15 @@
     "city": "Beijing"
   },
   "artwork": {
-    "id": "palace-museum-sancai-camel-and-groom",
-    "title": "Camel and Foreign Groom",
+    "id": "palace-museum-sancai-camel-with-a-foreign-rider",
+    "title": "Camel with a Foreign Rider",
     "artist": "Makers unknown",
-    "year": "Tang dynasty (618–907)",
-    "image": "/images/palace-museum-sancai-camel-and-groom.jpg",
-    "imageCredit": "No photo yet: the only free photo found shows a different camel figure (a rider, not a groom)",
+    "year": "Tang dynasty, about 713–741",
+    "image": "/images/palace-museum-sancai-camel-with-a-foreign-rider.jpg",
+    "imageCredit": "Photo: Sailko, via Wikimedia Commons · CC BY-SA 4.0 · cropped",
     "medium": "Earthenware with three-colour (sancai) glaze",
-    "dimensions": "Camel 70 cm high, groom 68 cm high",
-    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227513.html"
+    "dimensions": "74 cm high, 55 cm long",
+    "museumUrl": "https://www.dpm.org.cn/collection/sculpture/234681.html"
   },
   "speakers": {
     "guide": {
@@ -24,24 +24,25 @@
   },
   "lessons": [
     {
-      "id": "palace-museum-sancai-camel-and-groom-1",
+      "id": "palace-museum-sancai-camel-with-a-foreign-rider-1",
       "order": 1,
-      "title": "A caravan for the afterlife",
+      "title": "A merchant and his monkey",
       "start": "n1",
       "narrator": "guide",
-      "takeaway": "This Tang camel and its foreign groom are sancai, glazed in amber, green and cream, and were made to be buried in a tomb.",
+      "takeaway": "This Tang sancai camel carries a merchant from Central Asia with a monkey on his shoulder; it is glazed in amber, green and cream and was made for a tomb.",
       "sources": [
-        "https://www.dpm.org.cn/collection/ceramic/227513.html",
-        "https://en.wikipedia.org/wiki/Sancai"
+        "https://www.dpm.org.cn/collection/sculpture/234681.html",
+        "https://en.wikipedia.org/wiki/Sancai",
+        "https://www.chinadaily.com.cn/a/202401/23/WS65aee3d8a3105f21a507db3b_5.html"
       ],
       "nodes": {
         "n1": {
           "type": "story",
-          "text": "A two-humped camel throws back its head, mouth open. Beside it a groom leans back, as if pulling hard on the reins.",
+          "text": "A two-humped camel throws back its head and calls out. A rider sits between the humps, and on his shoulder stands a small monkey.",
           "voice": {
             "speaker": "guide",
             "kind": "imagined",
-            "text": "Hear that? He's complaining. Camels always do."
+            "text": "Look closely: he has brought a friend along for the ride."
           },
           "next": "q1"
         },
@@ -77,7 +78,7 @@
         },
         "b1b": {
           "type": "branch",
-          "text": "Yes. Yellow-brown, green and white glazes, running into each other.",
+          "text": "Yes. Yellow-brown on the camel, green on the saddle cloth, cream on its woolly hair.",
           "next": "q2"
         },
         "b1c": {
@@ -96,89 +97,89 @@
           "text": "What was it made for?",
           "choices": [
             {
-              "label": "To be buried in a tomb",
-              "next": "b2a",
-              "correct": true
-            },
-            {
               "label": "To sell to travellers as a souvenir",
-              "next": "b2b"
+              "next": "b2a"
             },
             {
               "label": "As a toy for a prince",
-              "next": "b2c"
+              "next": "b2b"
+            },
+            {
+              "label": "To be buried in a tomb",
+              "next": "b2c",
+              "correct": true
             }
           ]
         },
         "b2a": {
           "type": "branch",
-          "text": "Yes. Figures like this went into Tang tombs, with the dead.",
-          "next": "q3"
-        },
-        "b2b": {
-          "type": "branch",
           "text": "Not a souvenir.",
           "correction": {
             "kind": "near-miss",
             "tempting": "Camels and traders belong to the Silk Road.",
-            "truth": "It was made as a tomb figure.",
+            "truth": "Figures like this were made for tombs.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far too big and heavy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a lively model animal.",
+            "truth": "Sancai figures were mostly made to be buried with the dead.",
             "evidence": "Palace Museum record; Wikipedia."
           },
           "next": "q3"
         },
         "b2c": {
           "type": "branch",
-          "text": "Far too big and heavy.",
-          "correction": {
-            "kind": "myth",
-            "tempting": "It looks like a lively model animal.",
-            "truth": "It was made to be buried in a tomb.",
-            "evidence": "Palace Museum record; Wikipedia."
-          },
+          "text": "Yes. Sancai figures were mostly made as grave goods, to go into Tang tombs.",
           "next": "q3"
         },
         "q3": {
           "type": "question",
-          "text": "Who is the groom?",
+          "text": "Who is the rider?",
           "choices": [
             {
-              "label": "A Chinese general",
-              "next": "b3a"
+              "label": "A merchant from Central Asia",
+              "next": "b3a",
+              "correct": true
             },
             {
-              "label": "The man buried in the tomb",
+              "label": "A Chinese general",
               "next": "b3b"
             },
             {
-              "label": "A foreigner from the lands to the west",
-              "next": "b3c",
-              "correct": true
+              "label": "The man buried in the tomb",
+              "next": "b3c"
             }
           ]
         },
         "b3a": {
           "type": "branch",
+          "text": "Yes. Deep-set eyes, a high nose and a full beard: a trader from the lands to the west, come along the Silk Road."
+        },
+        "b3b": {
+          "type": "branch",
           "text": "Not a general.",
           "correction": {
             "kind": "near-miss",
             "tempting": "Tang tombs also held soldiers and officials.",
-            "truth": "He is a foreigner from the lands to the west, with deep-set eyes and a high nose.",
-            "evidence": "Palace Museum record; Wikipedia."
+            "truth": "He is a foreign merchant from Central Asia.",
+            "evidence": "Palace Museum record; China Daily; Wikipedia."
           }
         },
-        "b3b": {
+        "b3c": {
           "type": "branch",
           "text": "Not the dead man.",
           "correction": {
             "kind": "myth",
             "tempting": "Tomb figures can seem like portraits.",
-            "truth": "He is a foreign groom, from Central or West Asia.",
-            "evidence": "Palace Museum record; Wikipedia."
+            "truth": "He shows a foreign merchant, like those who came to Tang China.",
+            "evidence": "Palace Museum record; China Daily; Wikipedia."
           }
-        },
-        "b3c": {
-          "type": "branch",
-          "text": "Yes. Deep-set eyes and a high nose mark him as a foreigner from Central or West Asia."
         }
       }
     }
