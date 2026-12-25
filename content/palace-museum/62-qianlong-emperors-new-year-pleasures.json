@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-qianlong-emperors-new-year-pleasures",
+    "title": "The Qianlong Emperor's New Year Pleasures",
+    "artist": "Giuseppe Castiglione (Lang Shining), Shen Yuan, Zhou Kun and Ding Guanpeng",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-qianlong-emperors-new-year-pleasures.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "305 × 206 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/233349.html"
+  },
+  "speakers": {
+    "langshining": {
+      "name": "Giuseppe Castiglione",
+      "kind": "artist",
+      "avatar": "langshining"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-qianlong-emperors-new-year-pleasures-1",
+      "order": 1,
+      "title": "Firecrackers for the New Year",
+      "start": "n1",
+      "narrator": "langshining",
+      "takeaway": "Four court painters, Castiglione among them, painted the Qianlong Emperor celebrating the New Year with his sons; a boy lights a firecracker in the snowy courtyard.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/233349.html",
+        "https://scholars.lib.ntu.edu.tw/bitstreams/a10e58df-2708-4f02-b972-a78ab2acf89c/download"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A snowy palace garden; the emperor sits with children in an open hall.",
+          "voice": {
+            "speaker": "langshining",
+            "kind": "imagined",
+            "text": "The first day of the year, and the whole court is outside in the snow."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the boy crouching in the courtyard. What is he doing?",
+          "choices": [
+            {
+              "label": "Building a snowman",
+              "next": "b1a"
+            },
+            {
+              "label": "Feeding a bird",
+              "next": "b1b"
+            },
+            {
+              "label": "Lighting a firecracker",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look at what is in front of him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is snow everywhere.",
+            "truth": "He is lighting a firecracker.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No bird there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is bent low to the ground.",
+            "truth": "He is lighting a firecracker.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Firecrackers to greet the New Year; the other children keep their distance.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who painted it?",
+          "choices": [
+            {
+              "label": "Castiglione with three Chinese court painters",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The emperor himself",
+              "next": "b2b"
+            },
+            {
+              "label": "Castiglione alone",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The signature names Castiglione, Shen Yuan, Zhou Kun and Ding Guanpeng, painting together.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qianlong loved art and wrote on many paintings.",
+            "truth": "Four court painters signed it.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He had help.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous of the four.",
+            "truth": "Four court painters signed it.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the children around the emperor?",
+          "choices": [
+            {
+              "label": "Children of his servants",
+              "next": "b3a"
+            },
+            {
+              "label": "His sons, the princes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Visiting ambassadors",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Servants' children lived in the palace too.",
+            "truth": "His own sons, the princes.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It shows the emperor as a father enjoying the holiday with the princes."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No, they are children.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ambassadors did come at New Year.",
+            "truth": "His own sons, the princes.",
+            "evidence": "Palace Museum record; National Taiwan University study."
+          }
+        }
+      }
+    }
+  ]
+}

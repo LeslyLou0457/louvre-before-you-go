@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-jun-ware-zun",
+    "title": "Jun Ware Zun with Flanges",
+    "artist": "Jun kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-jun-ware-zun.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware with moon-white glaze",
+    "dimensions": "height 32.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227008.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-jun-ware-zun-1",
+      "order": 1,
+      "title": "A numbered vase for the palace",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Jun pieces made for the palace carry numbers 1 to 10 under the base, and the smaller the number, the bigger the piece. This zun is court display ware; the museum dates it to the Song, while some newer research puts such court Jun wares later.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/227008.html",
+        "https://en.wikipedia.org/wiki/Jun_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pale blue-green vessel, with raised ridges up its sides.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the ridges on every side. Now guess who this was made for."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Jun pieces like this carry numbers 1 to 10 underneath. What do they mean?",
+          "choices": [
+            {
+              "label": "The order they were fired in",
+              "next": "b1a"
+            },
+            {
+              "label": "The size: the smaller the number, the bigger the piece",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The price",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kilns did fire pieces in batches.",
+            "truth": "The size: 1 is the biggest.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The surviving pieces show that a low number means a large piece; it may have helped the palace order matching sizes.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Numbers on objects often mean prices.",
+            "truth": "The size: 1 is the biggest.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was a piece like this made for?",
+          "choices": [
+            {
+              "label": "Cooking rice",
+              "next": "b2a"
+            },
+            {
+              "label": "Burial in a tomb",
+              "next": "b2b"
+            },
+            {
+              "label": "Display at the imperial court",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far too fine for the kitchen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many pots were for food.",
+            "truth": "Display at the imperial court.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many old ceramics come from tombs.",
+            "truth": "Display at the imperial court.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Numbered Jun pieces like this were made for the palace, often for showing flowers.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When was it made?",
+          "choices": [
+            {
+              "label": "Scholars disagree: Song, or later",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Last century, as a copy",
+              "next": "b3b"
+            },
+            {
+              "label": "Everyone agrees: the Tang dynasty",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The museum dates it to the Song. Excavations at the kilns have led some researchers to date court Jun wares to the Yuan and early Ming."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous wares were often copied.",
+            "truth": "The debate is Song versus Yuan or early Ming.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Too early, and not agreed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Tang made famous ceramics too.",
+            "truth": "The debate is Song versus Yuan or early Ming.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-harmony-and-unity",
+    "title": "Harmony and Unity",
+    "artist": "Zhu Jianshen (the Chenghua Emperor)",
+    "year": "1465",
+    "image": "/images/palace-museum-harmony-and-unity.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on paper",
+    "dimensions": "48.7 × 36 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/231098.html"
+  },
+  "speakers": {
+    "chenghua": {
+      "name": "the Chenghua Emperor",
+      "kind": "artist",
+      "avatar": "chenghua"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-harmony-and-unity-1",
+      "order": 1,
+      "title": "One laughing man, or three?",
+      "start": "n1",
+      "narrator": "chenghua",
+      "takeaway": "In the first year of his reign, the Chenghua Emperor painted one round, laughing figure that is really three men, a Confucian, a Daoist and a Buddhist, to say the three teachings live in harmony.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/231098.html",
+        "https://fh.pku.edu.cn/docs/2018-11/20181108123308142088.pdf",
+        "https://en.wikipedia.org/wiki/Yituanheqi",
+        "https://en.wikipedia.org/wiki/Chenghua_Emperor"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A round, laughing figure under a long written text.",
+          "voice": {
+            "speaker": "chenghua",
+            "kind": "imagined",
+            "text": "Look again. Is that one man laughing, or more?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look closely. How many people are in the picture?",
+          "choices": [
+            {
+              "label": "One",
+              "next": "b1a"
+            },
+            {
+              "label": "Two",
+              "next": "b1b"
+            },
+            {
+              "label": "Three",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "At first it looks like one laughing monk.",
+            "truth": "Three men are hugging into one round shape.",
+            "evidence": "Palace Museum record; Peking University study."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "One more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "You see two faces in profile first.",
+            "truth": "Three men, sharing their faces.",
+            "evidence": "Palace Museum record; Peking University study."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Three men share one round body; their faces can be read from the front or the side.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who are the three men?",
+          "choices": [
+            {
+              "label": "Three emperors",
+              "next": "b2a"
+            },
+            {
+              "label": "A Confucian, a Daoist and a Buddhist",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Three brothers",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An emperor painted it.",
+            "truth": "A Confucian, a Daoist and a Buddhist monk.",
+            "evidence": "Palace Museum record; Peking University study."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The three teachings of China, joined in one friendly shape.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They hug like family.",
+            "truth": "A Confucian, a Daoist and a Buddhist monk.",
+            "evidence": "Palace Museum record; Peking University study."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did the emperor paint it?",
+          "choices": [
+            {
+              "label": "In the first year of his reign",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In his old age",
+              "next": "b3b"
+            },
+            {
+              "label": "Before he was crown prince",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is dated the first day of the sixth month of the first Chenghua year, 1465."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No, early on.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers often turned to art late in life.",
+            "truth": "The first year of his reign, 1465.",
+            "evidence": "Palace Museum record; Peking University study."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Princes learned to paint as boys.",
+            "truth": "The first year of his reign, 1465.",
+            "evidence": "Palace Museum record; Peking University study."
+          }
+        }
+      }
+    }
+  ]
+}

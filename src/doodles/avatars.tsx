@@ -397,6 +397,12 @@
 //                red robe with blue collar, grey moustache and small beard.
 //   huizong      Emperor Huizong (Zhao Ji), from his Song court portrait: tall
 //                winged futou, red robe, yellow collar, thin moustache.
+//   wuzhen       Wu Zhen, Yuan recluse painter: soft cap, grey-green robe, long
+//                dark beard. Imagined portrait.
+//   huanggongwang Huang Gongwang, Yuan Daoist painter: top-knot with hairpin,
+//                brown robe, long white beard. Imagined portrait.
+//   chenghua     The Chenghua Emperor, from his Ming court portrait: black cap with
+//                small back wings, yellow dragon robe, drooping moustache, long beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

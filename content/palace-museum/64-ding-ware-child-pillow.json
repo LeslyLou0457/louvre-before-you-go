@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-ding-ware-child-pillow",
+    "title": "Ding Ware Pillow in the Shape of a Child",
+    "artist": "Ding kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-ding-ware-child-pillow.jpg",
+    "imageCredit": "Photo: Rosemania, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Porcelain with white glaze",
+    "dimensions": "18.3 × 30 × 18.3 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226760.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-ding-ware-child-pillow-1",
+      "order": 1,
+      "title": "A boy you could sleep on",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Ding kilns made a pillow shaped as a boy lying on a couch; his back is where your head went. Porcelain pillows were cool in summer and thought good for the eyes, and the Qianlong Emperor loved this one enough to write poems about it.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226760.html",
+        "https://www.thepaper.cn/newsDetail_forward_7646067",
+        "https://www.ourchinastory.com/zh/4247"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white porcelain boy lies on his front, feet crossed in the air.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He looks very pleased with himself. Now imagine using him as a pillow."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did the sleeper rest their head?",
+          "choices": [
+            {
+              "label": "On the couch at the bottom",
+              "next": "b1a"
+            },
+            {
+              "label": "On the boy's back",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On his head",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Higher up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The couch looks like a bed.",
+            "truth": "On the boy's back.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. His curved back is the pillow's top.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Ouch, no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Heads go on pillows.",
+            "truth": "On the boy's back.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why sleep on a hard porcelain pillow?",
+          "choices": [
+            {
+              "label": "It kept away bad dreams",
+              "next": "b2a"
+            },
+            {
+              "label": "It was cheaper than cloth",
+              "next": "b2b"
+            },
+            {
+              "label": "It felt cool, and was thought good for the eyes",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not what the sources say.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some objects were thought to protect sleepers.",
+            "truth": "It felt cool and was thought good for the eyes.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the reason given.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cloth was costly.",
+            "truth": "It felt cool and was thought good for the eyes.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A summer pillow; people even said it would keep your eyes sharp enough to read small print in old age.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which emperor loved Ding child pillows and wrote poems about them?",
+          "choices": [
+            {
+              "label": "The Qianlong Emperor",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Emperor Huizong",
+              "next": "b3b"
+            },
+            {
+              "label": "The first emperor, Qin Shi Huang",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He treasured Ding child pillows and wrote several poems about them."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lived when the Ding kilns were famous.",
+            "truth": "The Qianlong Emperor.",
+            "evidence": "The Paper; Hong Kong Palace Museum."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is the most famous emperor.",
+            "truth": "The Qianlong Emperor.",
+            "evidence": "The Paper; Hong Kong Palace Museum."
+          }
+        }
+      }
+    }
+  ]
+}
