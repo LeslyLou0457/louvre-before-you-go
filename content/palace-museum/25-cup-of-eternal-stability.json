@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-cup-of-eternal-stability",
+    "title": "Cup of Eternal Stability (Jin'ou Yonggu)",
+    "artist": "Palace workshops",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-cup-of-eternal-stability.jpg",
+    "imageCredit": "Photo: Baomi, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gold, set with pearls and gemstones",
+    "dimensions": "12.5 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/tinware/234538.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-cup-of-eternal-stability-1",
+      "order": 1,
+      "title": "One cup, one night a year",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The emperor used this gold cup once a year, on New Year's night: he drank tusu wine from it and wrote wishes for a whole and stable realm. Its elephant-head feet stand for good luck.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/tinware/234538.html",
+        "https://artsandculture.google.com/story/new-year-at-the-chinese-qing-court/PAUxTGwJ_5xVOw",
+        "https://cn.chinadaily.com.cn/a/202412/24/WS676a1adda310b59111daa7ae.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small gold cup, covered in flowers set with pearls and gems. Two dragons make the handles. It stands on three elephant heads.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small enough to hold in one hand. Heavy enough to hold an empire's wishes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How often was it used?",
+          "choices": [
+            {
+              "label": "At every palace banquet",
+              "next": "b1a"
+            },
+            {
+              "label": "Once a year, on New Year's night",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Never: it was only for show",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Far more rarely.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a wine cup, and the court feasted often.",
+            "truth": "Once a year, as the lunar New Year began.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Just once a year, as the lunar New Year began.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was used.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks too precious to drink from.",
+            "truth": "The emperor used it once a year, at New Year.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the emperor pour into it?",
+          "choices": [
+            {
+              "label": "Green tea",
+              "next": "b2a"
+            },
+            {
+              "label": "Water from a sacred spring",
+              "next": "b2b"
+            },
+            {
+              "label": "Tusu, a herbal wine",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not tea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tea is the drink we think of for China.",
+            "truth": "Tusu, a herbal wine for the New Year.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not water.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rituals often use holy water.",
+            "truth": "Tusu, a herbal wine.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Tusu wine was brought to the Hall of Mental Cultivation and poured into the cup.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Then, with a brush, he wrote lucky words for the year ahead.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why do elephant heads hold it up?",
+          "choices": [
+            {
+              "label": "Elephants stand for good luck",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The emperor kept war elephants",
+              "next": "b3b"
+            },
+            {
+              "label": "To show the gold came from India",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The elephant stood for good luck.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not about war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Elephants did appear at the Qing court.",
+            "truth": "Here the elephant is a sign of good luck.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a map of trade.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We link elephants with India.",
+            "truth": "The elephant is a sign of good luck.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "\"Jin'ou Yonggu\" means \"the golden cup, stable forever\". What was it wishing for?",
+          "choices": [
+            {
+              "label": "A long life for the emperor",
+              "next": "b4a"
+            },
+            {
+              "label": "A realm that stays whole forever",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A cup that never breaks",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Bigger than one man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many palace treasures wish the emperor long life.",
+            "truth": "The golden cup stood for the realm: may it stay whole and stable forever.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The golden cup stood for the realm. The wish was for its lands to stay whole and stable forever.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The cup is a symbol.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gold does not shatter.",
+            "truth": "The wish was for the realm to stay whole and stable.",
+            "evidence": "Wallace Collection; China Daily."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Four such cups are known: two in the Wallace Collection in London, one in Taipei, and this one."
+        }
+      }
+    }
+  ]
+}

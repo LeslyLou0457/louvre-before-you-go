@@ -1,0 +1,198 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-majiayao-jar-with-frog-pattern",
+    "title": "Painted Jar with Frog Pattern",
+    "artist": "Majiayao culture, Machang type",
+    "year": "Neolithic",
+    "image": "/images/palace-museum-majiayao-jar-with-frog-pattern.jpg",
+    "imageCredit": "Photo: Francesco Bini, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Painted red earthenware",
+    "dimensions": "42 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226721.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-majiayao-jar-with-frog-pattern-1",
+      "order": 1,
+      "title": "Four thousand years old",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This jar comes from the Machang phase of the Majiayao culture, about 4,000 years ago. Its black \"frog\" pattern may stand for many children, or for a supernatural being: scholars read it both ways.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226721.html",
+        "https://en.wikipedia.org/wiki/Majiayao_culture",
+        "https://bwg.lzu.edu.cn/c/201806/191.html",
+        "https://art.nelson-atkins.org/objects/29026/large-funerary-jar-with-supernatural-beings"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The oldest work in this book: a round red jar with two little handles, painted with a bold black pattern.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Be gentle. Someone painted this four thousand years ago."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Roughly when was it made?",
+          "choices": [
+            {
+              "label": "About 2,000 years ago, in the Han dynasty",
+              "next": "b1a"
+            },
+            {
+              "label": "About 10,000 years ago",
+              "next": "b1b"
+            },
+            {
+              "label": "About 4,000 years ago",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Twice as old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Han is the best-known early dynasty.",
+            "truth": "About 4,000 years ago, in the Stone Age.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not that old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Stone Age pottery can be very ancient.",
+            "truth": "About 4,000 years ago.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The museum dates pots of this type to about 2200–2000 BC; Wikipedia dates the Machang phase 2300–2000 BC.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Machang was the last phase of the Majiayao culture, in what is now Gansu, in north-west China.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What colour is the pattern painted in?",
+          "choices": [
+            {
+              "label": "Black, on the orange-red clay",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Blue, like later porcelain",
+              "next": "b2b"
+            },
+            {
+              "label": "Gold",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Black lines on an orange-red surface.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No blue here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue and white is the Chinese pottery we know best.",
+            "truth": "Black, on orange-red clay.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No metal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Treasures often shine.",
+            "truth": "The pattern is black paint.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Look for bent limbs, like a frog's. Patterns like this mark Machang pottery.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the pattern mean?",
+          "choices": [
+            {
+              "label": "It is the potter's signature",
+              "next": "b3a"
+            },
+            {
+              "label": "Scholars read it two ways",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A map of the night sky",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Later Chinese pots do carry marks.",
+            "truth": "Scholars read it as a frog for many children, or as a supernatural being.",
+            "evidence": "Palace Museum; Lanzhou University Museum; Nelson-Atkins Museum."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Some see a frog, which lays many eggs: a wish for many children. Others see a supernatural being, which is why it is also called the \"divine man\" pattern."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a star map.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ancient patterns are often read as stars.",
+            "truth": "Scholars read it as a frog for many children, or as a supernatural being.",
+            "evidence": "Palace Museum; Lanzhou University Museum; Nelson-Atkins Museum."
+          }
+        }
+      }
+    }
+  ]
+}

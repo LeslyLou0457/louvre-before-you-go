@@ -1601,6 +1601,12 @@ g += P("M92,136 C94,154 106,154 108,136 C104,142 96,142 92,136Z", CN_HAIR, .95)
 g += P("M74,86 C72,70 80,62 86,40 L114,40 C120,62 128,70 126,86 C114,78 86,78 74,86Z", "#1C1C22") + S("M86,44 L114,44", "#4A4A54", 1.6, .8)
 NEW["wangxun"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
 
+# --- Giuseppe Castiglione (Lang Shining, 1688-1766): an Italian Jesuit lay brother at the Qing court; no
+# reliable likeness, so a plain black robe, short dark-brown hair, clean-shaven.
+g = P(SH, "#1E1C20") + P(NECK, "#E8BC9C") + plain(3071, "#EEC4A4")
+g += P("M64,94 C60,62 82,50 100,50 C118,50 140,62 136,94 C128,80 116,74 102,74 C88,74 72,80 64,94Z", "#4A3426")
+NEW["langshining"] = (g, eyes(108, c="#3A2A22"), mouth(132, "#B06A5A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
