@@ -59,6 +59,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-xiao-and-xiang-rivers": "https://commons.wikimedia.org/wiki/File:%E8%91%A3%E6%BA%90%E6%BD%87%E6%B9%98%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-khitan-horsemen-at-rest": "https://commons.wikimedia.org/wiki/File:%E8%83%A1%E7%93%8C%E5%8D%93%E6%AD%87%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-cold-pines-by-a-secluded-stream": "https://commons.wikimedia.org/wiki/File:%E5%80%AA%E7%93%92%E5%B9%BD%E6%B6%A7%E5%AF%92%E6%9D%BE%E5%9B%BE%E8%BD%B4.png",
+  "palace-museum-old-trees-level-distance": "https://commons.wikimedia.org/wiki/File:%E9%83%AD%E7%86%99%E7%AA%A0%E7%9F%B3%E5%B9%B3%E8%BF%9C%E5%9B%BE%E8%BD%B4.png",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",

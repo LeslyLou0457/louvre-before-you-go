@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-old-trees-level-distance",
+    "title": "Rocks and Trees, Level Distance",
+    "artist": "Guo Xi",
+    "year": "Northern Song dynasty (960–1127)",
+    "image": "/images/palace-museum-old-trees-level-distance.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "120.8 × 167.7 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228299.html"
+  },
+  "speakers": {
+    "guoxi": {
+      "name": "Guo Xi",
+      "kind": "artist",
+      "avatar": "guoxi"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-old-trees-level-distance-1",
+      "order": 1,
+      "title": "A painter who wrote the rules",
+      "start": "n1",
+      "narrator": "guoxi",
+      "takeaway": "Guo Xi, a Northern Song court painter, also wrote about how to paint landscape; he said autumn mountains look bright and neat, as if freshly made up.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228299.html",
+        "https://en.wikipedia.org/wiki/Guo_Xi",
+        "https://i.ifeng.com/c/8wwQBrBbysf"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Rocks and old trees in front, flat land and far mountains behind.",
+          "voice": {
+            "speaker": "guoxi",
+            "kind": "imagined",
+            "text": "Stand on the rocks and look out. Your eye can travel a long way."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Besides painting, what is Guo Xi known for?",
+          "choices": [
+            {
+              "label": "Designing the Forbidden City",
+              "next": "b1a"
+            },
+            {
+              "label": "Writing poems for the emperor's birthday",
+              "next": "b1b"
+            },
+            {
+              "label": "Writing about how to paint landscape",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting is in the Forbidden City now.",
+            "truth": "He wrote on how to paint landscape.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not what he is known for.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Court artists did make birthday gifts.",
+            "truth": "He wrote on how to paint landscape.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A text on landscape painting, The Lofty Message of Forests and Streams, is credited to him.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Guo Xi say autumn mountains look?",
+          "choices": [
+            {
+              "label": "Bright and neat, as if freshly made up",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Dark and asleep",
+              "next": "b2b"
+            },
+            {
+              "label": "Light and smiling",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He wrote that autumn mountains are bright and neat, as if newly made up; here the scene is autumn.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was his winter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He described every season.",
+            "truth": "Autumn mountains are bright and neat.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That was his spring.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He described every season.",
+            "truth": "Autumn mountains are bright and neat.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The title says \"level distance\". What does that mean in Guo Xi's terms?",
+          "choices": [
+            {
+              "label": "A view from a high peak straight down",
+              "next": "b3a"
+            },
+            {
+              "label": "Looking from near across to far, step by step",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A painting with no distance at all",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That is a different kind of distance.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He named several kinds of distance.",
+            "truth": "Looking from near mountains across to far ones, step by step.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is one of his \"three distances\": the eye moves from the rocks in front out to the far hills."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings can look flat.",
+            "truth": "The eye travels from near to far.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        }
+      }
+    }
+  ]
+}

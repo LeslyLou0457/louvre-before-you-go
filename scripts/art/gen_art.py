@@ -1728,6 +1728,15 @@ g += P("M90,124 C95,122 100,123 100,124 C100,123 105,122 110,124 C112,130 110,13
 g += P("M97,140 C98,148 100,152 100,152 C100,152 102,148 103,140 C101,142 99,142 97,140Z", CN_HAIR, .95)
 NEW["nizan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Guo Xi (Northern Song, c. 1020-1090): court landscape painter and writer on painting; no
+# likeness survives, so a black futou, a dark-blue round-collared robe and a long grey-streaked beard.
+g = round_collar("#2E3E62", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#EAC29E") + cn_hair()
+g += brows("#3A3634", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M88,125 C94,121 100,123 100,124 C100,123 106,121 112,125 C106,127 100,126 100,126 C100,126 94,127 88,125Z", "#3A3634")
+g += P("M93,136 C93,156 97,168 100,174 C103,168 107,156 107,136 C103,141 97,141 93,136Z", "#4A4644", .95)
+g += futou("#1C1A1A")
+NEW["guoxi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

@@ -389,6 +389,8 @@
 //                Imagined portrait.
 //   nizan        Ni Zan, from the Yuan portrait (NPM Taipei): top-knot, no cap,
 //                drooping moustache, white robe.
+//   guoxi        Guo Xi, Northern Song painter: futou, dark-blue robe, long
+//                grey-streaked beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
