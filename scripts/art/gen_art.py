@@ -1755,6 +1755,16 @@ g += P("M96,138 C97,146 99,149 100,150 C101,149 103,146 104,138 C102,140 98,140 
 g += futou() + P("M6,64 L68,70 L68,75 L6,70Z", "#1A1818") + P("M194,64 L132,70 L132,75 L194,70Z", "#1A1818")
 NEW["zhaomengfu"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#A85A4A"))
 
+# --- Emperor Huizong (Zhao Ji, 1082-1135): drawn from his Song court seated portrait (National Palace
+# Museum, Taipei): a tall black futou with very long straight wings, a red round-collared robe over a
+# yellow under-collar, a smooth face, thin moustache and a tiny tuft under the lip.
+g = round_collar("#C0402E", "#E8C25A") + P(NECK, "#E6C09E") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#D8A486")
+g += S("M91,124 C95,122 98,123 100,124 C102,123 105,122 109,124", CN_HAIR, 1.6, .9)
+g += P("M98,137 L102,137 L100,145Z", CN_HAIR, .9)
+g += futou() + P("M72,46 L128,46 L130,62 L70,62Z", "#1A1818") + P("M2,66 L68,70 L68,74 L2,70Z", "#1A1818") + P("M198,66 L132,70 L132,74 L198,70Z", "#1A1818")
+NEW["huizong"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

@@ -162,6 +162,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["guoxi", "Guo Xi", /\bGuo Xi\b/],
   ["wangshen", "Wang Shen", /\bWang Shen\b/],
   ["zhaomengfu", "Zhao Mengfu", /\bZhao Mengfu\b/],
+  ["huizong", "Emperor Huizong", /\bHuizong\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
 ];
 

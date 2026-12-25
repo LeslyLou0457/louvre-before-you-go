@@ -395,6 +395,8 @@
 //                wine-red robe, short dark beard. Imagined portrait.
 //   zhaomengfu   Zhao Mengfu, from Yang Shuqian's 1318 portrait: winged futou,
 //                red robe with blue collar, grey moustache and small beard.
+//   huizong      Emperor Huizong (Zhao Ji), from his Song court portrait: tall
+//                winged futou, red robe, yellow collar, thin moustache.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
