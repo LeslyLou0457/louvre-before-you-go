@@ -39,6 +39,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-mid-autumn-letter": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%8C%AE%E4%B9%8B%E8%A1%8C%E8%8D%89%E4%B9%A6%E4%B8%AD%E7%A7%8B%E5%B8%96%E5%8D%B7.png",
   "palace-museum-letter-to-boyuan": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%8F%A3%E8%A1%8C%E4%B9%A6%E4%BC%AF%E8%BF%9C%E5%B8%96%E5%8D%B7.png",
   "palace-museum-pine-hawk-and-lingzhi": "https://commons.wikimedia.org/wiki/File:%E9%83%8E%E4%B8%96%E5%AE%81%E5%B5%A9%E7%8C%AE%E8%8B%B1%E8%8A%9D%E5%9B%BE%E8%BD%B4.png",
+  "palace-museum-sancai-camel-with-a-foreign-rider": "https://commons.wikimedia.org/wiki/File:Dinastia_tang,_figura_tricroma_(sancai)_di_cammello_e_cammelliere,_618-907_ca.jpg",
+  "palace-museum-water-ma-yuan": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E8%BF%9C%E6%B0%B4%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
