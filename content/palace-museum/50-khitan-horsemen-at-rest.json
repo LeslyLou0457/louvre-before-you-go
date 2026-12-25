@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-khitan-horsemen-at-rest",
+    "title": "Horsemen at Rest",
+    "artist": "Attributed to Hu Gui",
+    "year": "TBD (the record suggests a Jin dynasty painter)",
+    "image": "/images/palace-museum-khitan-horsemen-at-rest.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "33 × 256 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234629.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-khitan-horsemen-at-rest-1",
+      "order": 1,
+      "title": "Khitan or Jurchen?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The scroll was long credited to the Khitan painter Hu Gui, but the riders' shaved crowns, braids and clothing point to Jurchen people of the Jin dynasty, so it was probably painted later.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234629.html",
+        "https://news.ifeng.com/c/8Rkp1tRoxg1"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Hunters rest with their horses; the long scroll leads on to music and a dance.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the hair: shaved on top, braided behind. It is the best clue on the scroll."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was this scroll traditionally said to be by?",
+          "choices": [
+            {
+              "label": "Hu Gui, a Khitan painter",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Emperor Huizong",
+              "next": "b1b"
+            },
+            {
+              "label": "Zhao Mengfu",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was long credited to Hu Gui; today that is doubted.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old scrolls carry his name.",
+            "truth": "The old attribution is to Hu Gui.",
+            "evidence": "Palace Museum record; ifeng.com."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was famous for painting horses.",
+            "truth": "The old attribution is to Hu Gui.",
+            "evidence": "Palace Museum record; ifeng.com."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the riders' hairstyles and hats suggest?",
+          "choices": [
+            {
+              "label": "They are Mongols",
+              "next": "b2a"
+            },
+            {
+              "label": "They are Khitan, like the old painter",
+              "next": "b2b"
+            },
+            {
+              "label": "They are Jurchen people of the Jin dynasty",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Mongols.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mongols were famous horsemen.",
+            "truth": "They point to the Jurchen.",
+            "evidence": "Palace Museum record; ifeng.com."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was the old view.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Khitan and Jurchen dressed alike in many ways.",
+            "truth": "Scholars now read them as Jurchen.",
+            "evidence": "Palace Museum record; ifeng.com."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Shaved crowns, two braids and square black caps point to the Jurchen.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So who probably painted it?",
+          "choices": [
+            {
+              "label": "Hu Gui after all",
+              "next": "b3a"
+            },
+            {
+              "label": "Probably a painter of the Jin dynasty",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A Qing court painter copying it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Unlikely now.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The old label says so.",
+            "truth": "Probably a painter of the Jin dynasty.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum thinks a Han Chinese painter under the Jin is most likely."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copies were common.",
+            "truth": "Probably a Jin dynasty painter.",
+            "evidence": "Palace Museum record; ifeng.com."
+          }
+        }
+      }
+    }
+  ]
+}

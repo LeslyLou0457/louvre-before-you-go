@@ -383,6 +383,10 @@
 //                short beard. Imagined portrait.
 //   luji         Lu Ji, Western Jin writer: small gauze cap, brown robe,
 //                thin beard. Imagined portrait.
+//   huangquan    Huang Quan, Five Dynasties court painter: futou, green robe.
+//                Imagined portrait.
+//   dongyuan     Dong Yuan, Southern Tang painter: futou, ochre robe.
+//                Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

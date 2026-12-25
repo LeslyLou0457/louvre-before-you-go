@@ -1700,6 +1700,23 @@ g += P("M95,136 C96,150 99,158 100,160 C101,158 104,150 105,136 C102,140 98,140 
 g += P("M78,80 C76,58 88,50 100,50 C112,50 124,58 122,80 C112,75 88,75 78,80Z", "#1E1C1C") + S("M80,66 C92,61 108,61 120,66", "#3A3634", 2, .6)
 NEW["luji"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Huang Quan (Five Dynasties, c. 903-965): court painter of Shu; no likeness survives, so a
+# black futou, a deep-green round-collared court robe and a short beard.
+g = round_collar("#2F5A44", "#F2EEE6") + P(NECK, "#E4BC98") + P(FACE, "#EEC8A2") + cn_hair()
+g += brows(CN_HAIR, 2.3) + lids("#C6947A") + nosep("#D4A082")
+g += P("M90,125 C95,121 100,123 100,124 C100,123 105,121 110,125 C105,127 100,126 100,126 C100,126 95,127 90,125Z", CN_HAIR)
+g += P("M94,136 C96,146 99,150 100,151 C101,150 104,146 106,136 C102,140 98,140 94,136Z", CN_HAIR, .95)
+g += futou("#1C1A1A")
+NEW["huangquan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0604E"))
+
+# --- Dong Yuan (Southern Tang, d. c. 962): landscape painter; no likeness survives, so a soft
+# black futou, a pale ochre round-collared robe and a light moustache.
+g = round_collar("#B08A52", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA6") + cn_hair()
+g += brows(CN_HAIR, 2.0) + lids("#C8967A") + nosep("#D6A284")
+g += P("M92,125 C96,122 100,123 100,124 C100,123 104,122 108,125 C104,126 100,126 100,126 C100,126 96,126 92,125Z", CN_HAIR, .9)
+g += futou("#24201E")
+NEW["dongyuan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
