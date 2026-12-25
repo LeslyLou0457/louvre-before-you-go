@@ -43,6 +43,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-water-ma-yuan": "https://commons.wikimedia.org/wiki/File:%E9%A9%AC%E8%BF%9C%E6%B0%B4%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-ge-ware-vase": "https://commons.wikimedia.org/wiki/File:%E5%93%A5%E7%AA%91%E7%81%B0%E9%9D%92%E9%87%89%E8%83%86%E5%BC%8F%E7%93%B608908.jpg",
   "palace-museum-ge-zhichuan-moving-his-home": "https://commons.wikimedia.org/wiki/File:Wang_Meng._Ge_Zhichuan_Moving_his_Dwelling._ca._1360s_139x58cm_Palace_Museum_Beijing1.jpg",
+  "palace-museum-playing-go-before-a-double-screen": "https://commons.wikimedia.org/wiki/File:%E5%91%A8%E6%96%87%E7%9F%A9%E9%87%8D%E5%B1%8F%E4%BC%9A%E6%A3%8B%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",

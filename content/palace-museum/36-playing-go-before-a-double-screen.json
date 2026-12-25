@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-playing-go-before-a-double-screen",
+    "title": "Playing Go before a Double Screen",
+    "artist": "Zhou Wenju (Song dynasty copy)",
+    "year": "Song dynasty copy of a Five Dynasties work",
+    "image": "/images/palace-museum-playing-go-before-a-double-screen.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "40.3 × 70.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/230460.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-playing-go-before-a-double-screen-1",
+      "order": 1,
+      "title": "A game among brothers",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Song copy of a Southern Tang painting shows the ruler Li Jing and his brothers at a game of Go; it goes back to the court painter Zhou Wenju, though how close it is to him is uncertain.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/230460.html",
+        "https://en.wikipedia.org/wiki/Zhou_Wenju"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four men in a room around a Go board, with a big painted screen behind them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Who's winning? Look at their faces."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the four men?",
+          "choices": [
+            {
+              "label": "Four scholars meeting by chance",
+              "next": "b1a"
+            },
+            {
+              "label": "Four generals planning a battle",
+              "next": "b1b"
+            },
+            {
+              "label": "A ruler and his brothers",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not strangers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scholars at games are a common subject.",
+            "truth": "A ruler and his three brothers.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not war plans.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Go is a game of strategy.",
+            "truth": "A ruler and his brothers at leisure.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Li Jing, ruler of the Southern Tang, with his three brothers.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Li Jing ruled which kingdom?",
+          "choices": [
+            {
+              "label": "The Southern Tang",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Ming",
+              "next": "b2b"
+            },
+            {
+              "label": "The great Tang of the 600s",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A kingdom in the south during the Five Dynasties and Ten Kingdoms, in the 900s.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far too late.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Ming is the best-known dynasty of the Forbidden City.",
+            "truth": "The Southern Tang, in the 900s.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The name is borrowed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Southern Tang\" sounds like the Tang dynasty.",
+            "truth": "The Southern Tang was a later kingdom, in the Five Dynasties period.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Zhou Wenju paint this very scroll?",
+          "choices": [
+            {
+              "label": "Yes, it is signed and sealed by him",
+              "next": "b3a"
+            },
+            {
+              "label": "Probably not: the museum calls it a Song copy of his picture",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No one knows who Zhou Wenju was",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No signature or seal of his.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His name is on the label.",
+            "truth": "The museum calls it a Song copy; who painted it is not known.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. It bears no mark of the Southern Tang court painter; the museum calls it a close Song copy. Many paintings carry his name, none with much proof."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Little is known about his life.",
+            "truth": "He was a painter at the Southern Tang court; it is this scroll that is a later copy.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
