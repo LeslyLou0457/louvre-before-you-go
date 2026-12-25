@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-bathing-horses",
+    "title": "Bathing Horses",
+    "artist": "Zhao Mengfu",
+    "year": "Yuan dynasty (1271–1368)",
+    "image": "/images/palace-museum-bathing-horses.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "28.5 × 154 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/232499.html"
+  },
+  "speakers": {
+    "zhaomengfu": {
+      "name": "Zhao Mengfu",
+      "kind": "artist",
+      "avatar": "zhaomengfu"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-bathing-horses-1",
+      "order": 1,
+      "title": "A cool bath on a summer day",
+      "start": "n1",
+      "narrator": "zhaomengfu",
+      "takeaway": "Zhao Mengfu loved painting horses from his youth; here grooms bathe horses in a pool on a summer day, in a style that looks back to Tang horse painting such as Han Gan's.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/232499.html",
+        "https://paper.people.com.cn/rmrb/pc/content/202603/15/content_30145330.html",
+        "https://en.wikipedia.org/wiki/Zhao_Mengfu"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Under summer trees, grooms bring the horses down to a pool to bathe and cool off.",
+          "voice": {
+            "speaker": "zhaomengfu",
+            "kind": "imagined",
+            "text": "A hot day, cool water, and horses glad of both."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/bathing-horses/start.jpg",
+            "label": "The start, at the right-hand end: horses rest and drink under the trees"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "Zhao Mengfu was famous for painting which animal?",
+          "choices": [
+            {
+              "label": "Tigers",
+              "next": "b1a"
+            },
+            {
+              "label": "Horses",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cranes",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/bathing-horses/riders.jpg",
+            "label": "Grooms ride horses into the pool"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his subject.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tigers are a classic Chinese subject.",
+            "truth": "Horses.",
+            "evidence": "Wikipedia, Zhao Mengfu; People's Daily."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/bathing-horses/riders.jpg",
+            "label": "Grooms ride horses into the pool"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He loved painting horses from when he was young.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/bathing-horses/riders.jpg",
+            "label": "Grooms ride horses into the pool"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Other painters, not his speciality.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cranes appear in many court paintings.",
+            "truth": "Horses.",
+            "evidence": "Wikipedia, Zhao Mengfu; People's Daily."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/bathing-horses/riders.jpg",
+            "label": "Grooms ride horses into the pool"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "Zhao looked back to horse painting from which dynasty?",
+          "choices": [
+            {
+              "label": "The Ming",
+              "next": "b2a"
+            },
+            {
+              "label": "The Qing",
+              "next": "b2b"
+            },
+            {
+              "label": "The Tang",
+              "next": "b2c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/bathing-horses/end.jpg",
+            "label": "The end, at the left-hand end: a groom undresses beside two horses"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That came after him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a famous later dynasty.",
+            "truth": "The Tang.",
+            "evidence": "People's Daily; Wikipedia, Zhao Mengfu."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/bathing-horses/end.jpg",
+            "label": "The end, at the left-hand end: a groom undresses beside two horses"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Qianlong poem on the scroll is Qing.",
+            "truth": "The Tang.",
+            "evidence": "People's Daily; Wikipedia, Zhao Mengfu."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/bathing-horses/end.jpg",
+            "label": "The end, at the left-hand end: a groom undresses beside two horses"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Yuan painters went back to Tang models; Zhao said he only grasped horses after seeing three real scrolls by the Tang master Han Gan.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/bathing-horses/end.jpg",
+            "label": "The end, at the left-hand end: a groom undresses beside two horses"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whose poem is written in the sky above the pool?",
+          "choices": [
+            {
+              "label": "The Qianlong Emperor's",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Zhao Mengfu's",
+              "next": "b3b"
+            },
+            {
+              "label": "Han Gan's",
+              "next": "b3c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/bathing-horses/pool.jpg",
+            "label": "Washing the horses, with a poem in the sky"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The Qing emperor added a poem of his own, with his seals.",
+          "section": {
+            "image": "/images/sections/bathing-horses/pool.jpg",
+            "label": "Washing the horses, with a poem in the sky"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "His inscription is short, elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often wrote on their own work.",
+            "truth": "The Qianlong Emperor's.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "section": {
+            "image": "/images/sections/bathing-horses/pool.jpg",
+            "label": "Washing the horses, with a poem in the sky"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He lived centuries earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Zhao admired him.",
+            "truth": "The Qianlong Emperor's.",
+            "evidence": "Palace Museum record; the scroll."
+          },
+          "section": {
+            "image": "/images/sections/bathing-horses/pool.jpg",
+            "label": "Washing the horses, with a poem in the sky"
+          }
+        }
+      }
+    }
+  ]
+}
