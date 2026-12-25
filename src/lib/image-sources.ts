@@ -71,6 +71,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-yongzheng-twelve-months": "https://commons.wikimedia.org/wiki/File:%E9%9B%8D%E6%AD%A3%E5%8D%81%E4%BA%8C%E6%9C%88%E8%A1%8C%E4%B9%90%E5%9B%BE%E8%BD%B4%E4%B9%8B%E6%AD%A3%E6%9C%88%E8%A7%82%E7%81%AF.png",
   "palace-museum-qianlong-emperors-new-year-pleasures": "https://commons.wikimedia.org/wiki/File:%E9%83%8E%E4%B8%96%E5%AE%81%E7%AD%89%E4%B9%BE%E9%9A%86%E5%B8%9D%E5%B2%81%E6%9C%9D%E8%A1%8C%E4%B9%90%E5%9B%BE%E8%BD%B4.png",
   "palace-museum-jun-ware-zun": "https://commons.wikimedia.org/wiki/File:Moon-white_Glazed_Zun_Vessel_with_Vertical_Ridges%2C_Jun_Ware%2C_2016-09.jpg",
+  "palace-museum-ding-ware-child-pillow": "https://commons.wikimedia.org/wiki/File:Baby_pillow.JPG",
+  "palace-museum-vase-with-many-glazes": "https://commons.wikimedia.org/wiki/File:13_Glazed_Vase.jpg",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
