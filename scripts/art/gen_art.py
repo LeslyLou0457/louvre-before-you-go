@@ -1661,6 +1661,15 @@ g += P("M94,136 C95,156 98,170 100,176 C102,170 105,156 106,136 C102,141 98,141 
 g += futou("#1A1A1C")
 NEW["huangtingjian"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Mi Fu (Song, 1051-1107): calligrapher and painter; no reliable likeness found, so a black
+# futou, a red round-collared robe, a full moustache and a short pointed beard.
+g = round_collar("#9A3A2E", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA4") + cn_hair()
+g += brows(CN_HAIR, 2.6) + lids("#C8967A") + nosep("#D6A284")
+g += P("M86,124 C93,119 100,122 100,123 C100,122 107,119 114,124 C107,128 100,126 100,126 C100,126 93,128 86,124Z", CN_HAIR)
+g += P("M92,136 C94,150 98,158 100,160 C102,158 106,150 108,136 C103,142 97,142 92,136Z", CN_HAIR, .95)
+g += futou("#1C1A1A")
+NEW["mifu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0604E"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
