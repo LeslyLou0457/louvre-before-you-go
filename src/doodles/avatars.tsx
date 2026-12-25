@@ -369,6 +369,18 @@
 //                robe, long thin beard. Imagined portrait.
 //   qiuying      Qiu Ying, Ming painter: square black cap, blue robe, thin
 //                moustache. Imagined portrait.
+//   sushi        Su Shi, Song poet and calligrapher: tall Dongpo cap, long
+//                beard. Imagined portrait.
+//   dumu         Du Mu, Tang poet: soft futou, red robe, short beard.
+//                Imagined portrait.
+//   huangtingjian Huang Tingjian, Song calligrapher: futou, green robe,
+//                long thin beard. Imagined portrait.
+//   mifu         Mi Fu, Song calligrapher: futou, red robe, pointed beard.
+//                Imagined portrait.
+//   xuwei        Xu Wei, Ming painter: soft scholar cap, grey-blue robe,
+//                straggly beard. Imagined portrait.
+//   tangyin      Tang Yin, Ming painter: scholar cap, pale-blue robe,
+//                short beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-court-ladies-of-former-shu",
+    "title": "Court Ladies of Former Shu",
+    "artist": "Tang Yin",
+    "year": "Ming dynasty (1368–1644)",
+    "image": "/images/palace-museum-court-ladies-of-former-shu.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "124.7 × 63.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228271.html"
+  },
+  "speakers": {
+    "tangyin": {
+      "name": "Tang Yin",
+      "kind": "artist",
+      "avatar": "tangyin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-court-ladies-of-former-shu-1",
+      "order": 1,
+      "title": "Four ladies, old court",
+      "start": "n1",
+      "narrator": "tangyin",
+      "takeaway": "Tang Yin, one of the Four Masters of Ming painting, painted four court ladies of Former Shu, a kingdom long before his time, in fine lines and rich colour.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228271.html",
+        "https://www.thepaper.cn/newsDetail_forward_2051262",
+        "https://en.wikipedia.org/wiki/Tang_Yin",
+        "https://en.wikipedia.org/wiki/Former_Shu"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Court ladies dressing up, painted in fine lines and rich colour on silk.",
+          "voice": {
+            "speaker": "tangyin",
+            "kind": "imagined",
+            "text": "Every fold, every hairpin, drawn with a thin, steady line."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the painting: how many court ladies are there?",
+          "choices": [
+            {
+              "label": "Two",
+              "next": "b1a"
+            },
+            {
+              "label": "Eight",
+              "next": "b1b"
+            },
+            {
+              "label": "Four",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Count the ones with their backs to us too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Only two faces are clear.",
+            "truth": "There are four; two have their backs turned.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Court scenes are often crowded.",
+            "truth": "There are four.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Four ladies stand close together, two of them turned away.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose court are they from?",
+          "choices": [
+            {
+              "label": "The court of Former Shu, a kingdom long before Tang Yin's time",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Ming emperor's court in Beijing",
+              "next": "b2b"
+            },
+            {
+              "label": "The Qianlong emperor's court",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Former Shu ruled in the Five Dynasties period, centuries before Tang Yin's Ming dynasty.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his own time.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tang Yin lived under the Ming.",
+            "truth": "They are ladies of the Former Shu court, long before.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Qianlong's court fills many palace paintings.",
+            "truth": "Former Shu, in the Five Dynasties period.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was Tang Yin?",
+          "choices": [
+            {
+              "label": "A court painter in the Forbidden City",
+              "next": "b3a"
+            },
+            {
+              "label": "One of the Four Masters of Ming painting",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A Buddhist monk",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting shows a court.",
+            "truth": "He was one of the Four Masters of Ming painting.",
+            "evidence": "The Paper; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. With Shen Zhou, Wen Zhengming and Qiu Ying."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a monk.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some famous painters were monks.",
+            "truth": "One of the Four Masters of Ming painting.",
+            "evidence": "The Paper; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

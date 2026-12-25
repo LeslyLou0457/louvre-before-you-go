@@ -1634,6 +1634,63 @@ g += P("M91,124 C95,122 100,123 100,124 C100,123 105,122 109,124 C105,125.5 100,
 g += P("M70,86 L72,50 C86,44 114,44 128,50 L130,86 C114,79 86,79 70,86Z", "#1C1C22") + S("M72,62 L128,62", "#3A3A44", 1.4, .8)
 NEW["qiuying"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Su Shi (Northern Song, 1037-1101): poet and calligrapher; the portraits we have are later works, so
+# an imagined head in the tall square "Dongpo" cap that later pictures give him, a dark robe, a long beard.
+g = jiaoling("#3A3A44", "#ECE6D8") + P(NECK, "#E4BE9C") + P(FACE, "#ECC6A2") + cn_hair()
+g += brows(CN_HAIR, 2.6) + lids("#C08E70") + nosep("#D4A080")
+g += P(BEARD_P, "#2A2420", .92) + P("M90,140 C92,172 108,172 110,140Z", "#2A2420", .92) + P(MOUST, "#2A2420")
+g += P("M72,86 L76,30 L124,30 L128,86 C114,79 86,79 72,86Z", "#1C1C22") + S("M76,52 L124,52", "#3A3A44", 1.4, .8)
+NEW["sushi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Du Mu (Tang, 803-852): poet and official; no likeness survives, so a soft black Tang futou with
+# hanging ties, a deep-red round-collared robe and a short beard.
+g = P(blob(68, 126, 6, 24, 3091, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3092, .3, 8), "#1A1818")
+g += round_collar("#8A3A34", "#F2EEE6") + P(NECK, "#E4BE9C") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.3) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M95,136 C97,146 103,146 105,136 C102,140 98,140 95,136Z", CN_HAIR, .95)
+g += futou("#1E1C1C")
+NEW["dumu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
+# --- Huang Tingjian (Song, 1045-1105): poet and calligrapher; no reliable likeness found, so a
+# scholar's black futou, a dark-green round-collared robe, a thin moustache and a long thin beard.
+g = round_collar("#3E5A48", "#F2EEE6") + P(NECK, "#E2BA96") + P(FACE, "#ECC6A0") + cn_hair()
+g += brows(CN_HAIR, 2.1) + lids("#C29274") + nosep("#D29E80")
+g += P("M88,125 C94,121 100,123 100,124 C100,123 106,121 112,125 C106,127 100,126 100,126 C100,126 94,127 88,125Z", CN_HAIR)
+g += P("M94,136 C95,156 98,170 100,176 C102,170 105,156 106,136 C102,141 98,141 94,136Z", CN_HAIR, .95)
+g += futou("#1A1A1C")
+NEW["huangtingjian"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
+# --- Mi Fu (Song, 1051-1107): calligrapher and painter; no reliable likeness found, so a black
+# futou, a red round-collared robe, a full moustache and a short pointed beard.
+g = round_collar("#9A3A2E", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA4") + cn_hair()
+g += brows(CN_HAIR, 2.6) + lids("#C8967A") + nosep("#D6A284")
+g += P("M86,124 C93,119 100,122 100,123 C100,122 107,119 114,124 C107,128 100,126 100,126 C100,126 93,128 86,124Z", CN_HAIR)
+g += P("M92,136 C94,150 98,158 100,160 C102,158 106,150 108,136 C103,142 97,142 92,136Z", CN_HAIR, .95)
+g += futou("#1C1A1A")
+NEW["mifu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0604E"))
+
+# --- Xu Wei (Ming, 1521-1593): painter, poet and dramatist who never held office; no reliable
+# likeness found, so a soft black scholar's cap, a plain grey-blue cross-collared robe and a
+# straggly beard.
+g = jiaoling("#5E6E7A", "#F0ECE4") + P(NECK, "#E0B892") + P(FACE, "#EAC29C") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C08E70") + nosep("#D09A7C")
+g += P("M89,125 C95,121 100,123 100,124 C100,123 105,121 111,125 C105,127 100,126 100,126 C100,126 95,127 89,125Z", CN_HAIR)
+g += P("M92,136 C92,152 96,166 99,172 C100,164 102,170 104,166 C107,154 108,146 108,136 C103,141 97,141 92,136Z", CN_HAIR, .9)
+g += P("M68,86 C66,58 80,46 100,46 C120,46 134,58 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M72,62 C90,56 110,56 128,62", "#3A3634", 2, .6)
+NEW["xuwei"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A65A48"))
+
+# --- Tang Yin (Ming, 1470-1524): Suzhou painter, one of the Four Masters of Ming painting; no
+# reliable likeness found, so a black scholar's cap with two short tails, a pale-blue
+# cross-collared robe, a neat moustache and a short beard.
+g = jiaoling("#8AA6BE", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA6") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,125 C95,122 100,123 100,124 C100,123 105,122 110,125 C105,127 100,126 100,126 C100,126 95,127 90,125Z", CN_HAIR)
+g += P("M95,137 C96,146 99,150 100,151 C101,150 104,146 105,137 C102,140 98,140 95,137Z", CN_HAIR, .95)
+g += P(blob(70, 100, 5, 16, 3101, .3, 8), "#1E1C1C") + P(blob(130, 100, 5, 16, 3102, .3, 8), "#1E1C1C")
+g += P("M68,86 C66,60 80,48 100,48 C120,48 134,60 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M70,74 C90,68 110,68 130,74", "#3A3634", 2, .6)
+NEW["tangyin"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
