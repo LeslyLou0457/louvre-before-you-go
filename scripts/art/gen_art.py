@@ -1765,6 +1765,15 @@ g += P("M98,137 L102,137 L100,145Z", CN_HAIR, .9)
 g += futou() + P("M72,46 L128,46 L130,62 L70,62Z", "#1A1818") + P("M2,66 L68,70 L68,74 L2,70Z", "#1A1818") + P("M198,66 L132,70 L132,74 L198,70Z", "#1A1818")
 NEW["huizong"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B0605A"))
 
+# --- Wu Zhen (1280-1354): a Yuan painter who lived as a recluse and never took office; no likeness
+# survives, so a soft black scholar's cap, a plain grey-green jiaoling robe and a long dark beard.
+g = jiaoling("#6E7A64", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#EAC29E") + cn_hair()
+g += brows("#2A2624", 2.4) + lids("#C29274") + nosep("#D09C7E")
+g += P("M88,125 C94,121 100,123 100,124 C100,123 106,121 112,125 C106,127 100,126 100,126 C100,126 94,127 88,125Z", "#2A2624")
+g += P("M93,136 C93,154 97,164 100,170 C103,164 107,154 107,136 C103,141 97,141 93,136Z", "#2A2624", .95)
+g += P("M70,84 C68,60 84,50 100,50 C116,50 132,60 130,84 C118,78 82,78 70,84Z", "#24221F") + P(blob(100, 52, 16, 12, 3021, .1, 10), "#24221F")
+NEW["wuzhen"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

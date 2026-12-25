@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-the-fisherman-wu-zhen",
+    "title": "The Fisherman",
+    "artist": "Wu Zhen",
+    "year": "Yuan dynasty (1271–1368)",
+    "image": "/images/palace-museum-the-fisherman-wu-zhen.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink on silk",
+    "dimensions": "84.7 × 29.7 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234607.html"
+  },
+  "speakers": {
+    "wuzhen": {
+      "name": "Wu Zhen",
+      "kind": "artist",
+      "avatar": "wuzhen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-the-fisherman-wu-zhen-1",
+      "order": 1,
+      "title": "A fisherman who was a poet",
+      "start": "n1",
+      "narrator": "wuzhen",
+      "takeaway": "Wu Zhen, one of the Four Masters of the Yuan, painted a man fishing alone in a small boat and wrote his own poem on the painting; like Huang Gongwang he looked back to the old masters Dong Yuan and Juran.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234607.html",
+        "https://www.ourchinastory.com/zh/4847",
+        "https://en.wikipedia.org/wiki/Wu_Zhen_(painter)",
+        "https://en.wikipedia.org/wiki/Four_Masters_of_the_Yuan_dynasty",
+        "https://kotobank.jp/word/%E5%91%89%E9%8E%AE-65168"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Hills, trees and water; a man sits in a small boat at the bottom left.",
+          "voice": {
+            "speaker": "wuzhen",
+            "kind": "imagined",
+            "text": "Find the little boat. That is the whole story of this painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Wu Zhen write at the top of the painting?",
+          "choices": [
+            {
+              "label": "His own poem",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The emperor's order for the painting",
+              "next": "b1b"
+            },
+            {
+              "label": "The fisherman's name",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He wrote his own poem on it, so poem, writing and picture work together.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Court paintings sometimes carry orders.",
+            "truth": "It is his own poem.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Labels on pictures often name people.",
+            "truth": "It is his own poem.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Wu Zhen belongs to a famous group of painters. Which one?",
+          "choices": [
+            {
+              "label": "The court painting academy of the Song",
+              "next": "b2a"
+            },
+            {
+              "label": "The Eight Eccentrics",
+              "next": "b2b"
+            },
+            {
+              "label": "The Four Masters of the Yuan",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not his group.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters here came from it.",
+            "truth": "He is one of the Four Masters of the Yuan.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his group.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is another famous name for a group of painters.",
+            "truth": "He is one of the Four Masters of the Yuan.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes, with Huang Gongwang, Ni Zan and Wang Meng.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which older masters did Wu Zhen look back to?",
+          "choices": [
+            {
+              "label": "European painters at the Ming court",
+              "next": "b3a"
+            },
+            {
+              "label": "Dong Yuan and Juran, of the 10th century",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No one: he refused all models",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far too late.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Later court painting mixed in European ways.",
+            "truth": "He looked back to Dong Yuan and Juran.",
+            "evidence": "Wikipedia; Japanese encyclopedias."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Like Huang Gongwang, he followed the broad, wet ink of those early masters."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is praised for his own style.",
+            "truth": "He looked back to Dong Yuan and Juran.",
+            "evidence": "Wikipedia; Japanese encyclopedias."
+          }
+        }
+      }
+    }
+  ]
+}
