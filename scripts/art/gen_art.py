@@ -1642,6 +1642,16 @@ g += P(BEARD_P, "#2A2420", .92) + P("M90,140 C92,172 108,172 110,140Z", "#2A2420
 g += P("M72,86 L76,30 L124,30 L128,86 C114,79 86,79 72,86Z", "#1C1C22") + S("M76,52 L124,52", "#3A3A44", 1.4, .8)
 NEW["sushi"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Du Mu (Tang, 803-852): poet and official; no likeness survives, so a soft black Tang futou with
+# hanging ties, a deep-red round-collared robe and a short beard.
+g = P(blob(68, 126, 6, 24, 3091, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3092, .3, 8), "#1A1818")
+g += round_collar("#8A3A34", "#F2EEE6") + P(NECK, "#E4BE9C") + P(FACE, "#EEC8A4") + cn_hair()
+g += brows(CN_HAIR, 2.3) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M95,136 C97,146 103,146 105,136 C102,140 98,140 95,136Z", CN_HAIR, .95)
+g += futou("#1E1C1C")
+NEW["dumu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
