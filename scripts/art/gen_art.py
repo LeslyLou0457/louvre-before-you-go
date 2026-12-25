@@ -1717,6 +1717,17 @@ g += P("M92,125 C96,122 100,123 100,124 C100,123 104,122 108,125 C104,126 100,12
 g += futou("#24201E")
 NEW["dongyuan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Ni Zan (Yuan, 1301-1374): drawn from the Yuan portrait in the National Palace Museum,
+# Taipei: hair in a small top-knot with no cap, a broad calm face, a thin drooping moustache,
+# a small chin beard and a plain white cross-collared robe.
+g = jiaoling("#F2EEE6", "#FFFFFF") + P(NECK, "#E8C29E") + P(FACE, "#F0CCA8")
+g += P("M68,100 C64,76 80,66 100,66 C120,66 136,76 132,100 C124,86 112,80 100,80 C88,80 76,86 68,100Z", CN_HAIR)
+g += P(blob(100, 58, 10, 9, 3111, .1, 8), CN_HAIR) + S("M92,64 C96,60 104,60 108,64", "#3A3634", 1.5, .6)
+g += brows(CN_HAIR, 1.9) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,122 100,123 100,124 C100,123 105,122 110,124 C112,130 110,133 109,134 C106,128 102,126 100,126 C98,126 94,128 91,134 C90,133 88,130 90,124Z", CN_HAIR)
+g += P("M97,140 C98,148 100,152 100,152 C100,152 102,148 103,140 C101,142 99,142 97,140Z", CN_HAIR, .95)
+NEW["nizan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

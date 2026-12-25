@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-cold-pines-by-a-secluded-stream",
+    "title": "Cold Pines by a Secluded Stream",
+    "artist": "Ni Zan",
+    "year": "Yuan dynasty (1271–1368)",
+    "image": "/images/palace-museum-cold-pines-by-a-secluded-stream.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink on paper",
+    "dimensions": "59.7 × 50.4 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234605.html"
+  },
+  "speakers": {
+    "nizan": {
+      "name": "Ni Zan",
+      "kind": "artist",
+      "avatar": "nizan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-cold-pines-by-a-secluded-stream-1",
+      "order": 1,
+      "title": "A painting that says stay home",
+      "start": "n1",
+      "narrator": "nizan",
+      "takeaway": "Ni Zan painted two cold pines for his friend Zhou Xunxue, who was leaving to take up office, and with his poem gently urged him to withdraw from official life instead; his sparse style was called \"untrammelled\".",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234605.html",
+        "https://www.thepaper.cn/newsDetail_forward_4031338"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A quiet stream, rocks and pines in pale ink, with Ni Zan's poem above.",
+          "voice": {
+            "speaker": "nizan",
+            "kind": "imagined",
+            "text": "Little ink, no people. Look how much room is left."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the tall trees in the middle. How many pines stand there?",
+          "choices": [
+            {
+              "label": "One",
+              "next": "b1a"
+            },
+            {
+              "label": "Two",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A whole forest",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again near the bottom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ni Zan's pictures are very sparse.",
+            "truth": "There are two pines.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Two cold pines rise from the stream bed.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title speaks of pines, plural.",
+            "truth": "Just two.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Ni Zan painted it for a friend. What was the friend about to do?",
+          "choices": [
+            {
+              "label": "Get married",
+              "next": "b2a"
+            },
+            {
+              "label": "Become a monk",
+              "next": "b2b"
+            },
+            {
+              "label": "Leave home to take up an official post",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a wedding.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings were common wedding gifts.",
+            "truth": "He was leaving to take up an official post.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite way.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ni Zan admired quiet, withdrawn lives.",
+            "truth": "He was going into official service, and Ni Zan hoped he would withdraw instead.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The painting sees his friend Zhou Xunxue off, and its poem gently urges him to withdraw from office instead.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Ni Zan himself think of official life?",
+          "choices": [
+            {
+              "label": "He kept out of it and lived as a recluse",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He was a high minister at court",
+              "next": "b3b"
+            },
+            {
+              "label": "He served as a judge in his home town",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He never served, and his calm, sparse style was ranked \"untrammelled\" (yipin)."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Never.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Yuan painters were officials.",
+            "truth": "He never served; he lived as a recluse.",
+            "evidence": "Palace Museum record; The Paper."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not even locally.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scholars often held small local posts.",
+            "truth": "He never took office; he lived as a recluse.",
+            "evidence": "Palace Museum record; The Paper."
+          }
+        }
+      }
+    }
+  ]
+}
