@@ -1652,6 +1652,15 @@ g += P("M95,136 C97,146 103,146 105,136 C102,140 98,140 95,136Z", CN_HAIR, .95)
 g += futou("#1E1C1C")
 NEW["dumu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
 
+# --- Huang Tingjian (Song, 1045-1105): poet and calligrapher; no reliable likeness found, so a
+# scholar's black futou, a dark-green round-collared robe, a thin moustache and a long thin beard.
+g = round_collar("#3E5A48", "#F2EEE6") + P(NECK, "#E2BA96") + P(FACE, "#ECC6A0") + cn_hair()
+g += brows(CN_HAIR, 2.1) + lids("#C29274") + nosep("#D29E80")
+g += P("M88,125 C94,121 100,123 100,124 C100,123 106,121 112,125 C106,127 100,126 100,126 C100,126 94,127 88,125Z", CN_HAIR)
+g += P("M94,136 C95,156 98,170 100,176 C102,170 105,156 106,136 C102,141 98,141 94,136Z", CN_HAIR, .95)
+g += futou("#1A1A1C")
+NEW["huangtingjian"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
