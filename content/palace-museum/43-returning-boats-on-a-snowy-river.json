@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-returning-boats-on-a-snowy-river",
+    "title": "Returning Boats on a Snowy River",
+    "artist": "Zhao Ji (Emperor Huizong)",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-returning-boats-on-a-snowy-river.jpg",
+    "imageCredit": "Section of the scroll · Wikimedia Commons · Public Domain",
+    "medium": "Handscroll, ink and colour on silk",
+    "dimensions": "30.3 × 190.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228507.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-returning-boats-on-a-snowy-river-1",
+      "order": 1,
+      "title": "An emperor's winter",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The scroll carries Huizong's title in his slender-gold script; Cai Jing wrote in 1110 that it was one of four seasons; Puyi took it out of the palace in 1922; whether Huizong painted it himself is still argued, though most accept it.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228507.html",
+        "https://www.ourchinastory.com/zh/4383",
+        "https://www.hk01.com/%E8%97%9D%E6%96%87/783379/",
+        "https://i.ifeng.com/c/8SnmBXpT41M"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A river in snow, with the title written at top right in Huizong's slender-gold script.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Find the five thin, sharp characters at the top right. That is an emperor's handwriting."
+          },
+          "next": "q1",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/right.jpg",
+            "label": "The right half of the painting, with the title at top right"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did the minister Cai Jing write after the painting, in 1110?",
+          "choices": [
+            {
+              "label": "That it was a copy of an older painting",
+              "next": "b1a"
+            },
+            {
+              "label": "That it was one of four paintings of the seasons",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "That he had painted it himself",
+              "next": "b1c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/caijing.jpg",
+            "label": "Cai Jing's note after the painting"
+          }
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He said nothing of the kind.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many old scrolls are copies.",
+            "truth": "He wrote that the emperor painted the four seasons, and this was winter.",
+            "evidence": "HK01; ifeng.com; Hong Kong Palace Museum."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/caijing.jpg",
+            "label": "Cai Jing's note after the painting"
+          }
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He praised the emperor for painting all four seasons; only this winter scene survives.",
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/caijing.jpg",
+            "label": "Cai Jing's note after the painting"
+          }
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He praised the emperor's painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ministers sometimes painted for the court.",
+            "truth": "He wrote that the emperor painted four seasons, this one winter.",
+            "evidence": "HK01; ifeng.com; Hong Kong Palace Museum."
+          },
+          "next": "q2",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/caijing.jpg",
+            "label": "Cai Jing's note after the painting"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did the scroll leave the palace in the 20th century?",
+          "choices": [
+            {
+              "label": "Puyi, the last emperor, took it out in 1922",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It was sold at a palace auction",
+              "next": "b2b"
+            },
+            {
+              "label": "Thieves stole it in the night",
+              "next": "b2c"
+            }
+          ],
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/left.jpg",
+            "label": "The left half of the painting"
+          }
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Puyi gave it to his brother Pujie and it was carried to the northeast; the collector Zhang Boju later owned it.",
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/left.jpg",
+            "label": "The left half of the painting"
+          }
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No auction.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some palace things were sold in hard times.",
+            "truth": "Puyi passed it to his brother Pujie in 1922.",
+            "evidence": "Hong Kong Palace Museum; HK01."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/left.jpg",
+            "label": "The left half of the painting"
+          }
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was handed out, not stolen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palace treasures did go missing.",
+            "truth": "Puyi, as a gift, sent it out with his brother Pujie in 1922.",
+            "evidence": "Hong Kong Palace Museum; HK01."
+          },
+          "next": "q3",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/left.jpg",
+            "label": "The left half of the painting"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Huizong paint it himself?",
+          "choices": [
+            {
+              "label": "Yes, every scholar has always agreed",
+              "next": "b3a"
+            },
+            {
+              "label": "No, it is proven to be a court painter's",
+              "next": "b3b"
+            },
+            {
+              "label": "It is argued; most scholars accept it",
+              "next": "b3c",
+              "correct": true
+            }
+          ],
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/front.jpg",
+            "label": "Four large characters by the Qianlong emperor, at the front"
+          }
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It has been argued for centuries.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His title and cipher are on it.",
+            "truth": "Some doubted it, from Cai Jing's son to Dong Qichang; most scholars today accept it.",
+            "evidence": "HK01; Hong Kong Palace Museum."
+          },
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/front.jpg",
+            "label": "Four large characters by the Qianlong emperor, at the front"
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not proven.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Court painters did paint for emperors.",
+            "truth": "It is argued; most scholars accept it as Huizong's.",
+            "evidence": "HK01; Hong Kong Palace Museum."
+          },
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/front.jpg",
+            "label": "Four large characters by the Qianlong emperor, at the front"
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Hong Kong Palace Museum says only that it is believed to be his; the Qianlong emperor defended it on the scroll.",
+          "section": {
+            "image": "/images/sections/returning-boats-on-a-snowy-river/front.jpg",
+            "label": "Four large characters by the Qianlong emperor, at the front"
+          }
+        }
+      }
+    }
+  ]
+}

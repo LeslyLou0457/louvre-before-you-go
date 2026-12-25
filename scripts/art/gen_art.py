@@ -1680,6 +1680,17 @@ g += P("M92,136 C92,152 96,166 99,172 C100,164 102,170 104,166 C107,154 108,146 
 g += P("M68,86 C66,58 80,46 100,46 C120,46 134,58 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M72,62 C90,56 110,56 128,62", "#3A3634", 2, .6)
 NEW["xuwei"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A65A48"))
 
+# --- Tang Yin (Ming, 1470-1524): Suzhou painter, one of the Four Masters of Ming painting; no
+# reliable likeness found, so a black scholar's cap with two short tails, a pale-blue
+# cross-collared robe, a neat moustache and a short beard.
+g = jiaoling("#8AA6BE", "#F2EEE6") + P(NECK, "#E6BE98") + P(FACE, "#F0CAA6") + cn_hair()
+g += brows(CN_HAIR, 2.2) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,125 C95,122 100,123 100,124 C100,123 105,122 110,125 C105,127 100,126 100,126 C100,126 95,127 90,125Z", CN_HAIR)
+g += P("M95,137 C96,146 99,150 100,151 C101,150 104,146 105,137 C102,140 98,140 95,137Z", CN_HAIR, .95)
+g += P(blob(70, 100, 5, 16, 3101, .3, 8), "#1E1C1C") + P(blob(130, 100, 5, 16, 3102, .3, 8), "#1E1C1C")
+g += P("M68,86 C66,60 80,48 100,48 C120,48 134,60 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M70,74 C90,68 110,68 130,74", "#3A3634", 2, .6)
+NEW["tangyin"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

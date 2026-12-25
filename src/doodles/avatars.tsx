@@ -379,6 +379,8 @@
 //                Imagined portrait.
 //   xuwei        Xu Wei, Ming painter: soft scholar cap, grey-blue robe,
 //                straggly beard. Imagined portrait.
+//   tangyin      Tang Yin, Ming painter: scholar cap, pale-blue robe,
+//                short beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
