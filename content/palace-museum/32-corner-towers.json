@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-corner-towers",
+    "title": "The Corner Towers",
+    "artist": "Built for the Ming emperors",
+    "year": "Built 1420, restored in the Qing",
+    "image": "/images/palace-museum-corner-towers.jpg",
+    "imageCredit": "Photo: A_Peach, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "27.5 m high",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236522.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-corner-towers-1",
+      "order": 1,
+      "title": "Towers at the corners",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A corner tower stands on each of the four corners of the palace wall, above the moat. They were part of the palace's defences, and their many-roofed tops are among the most intricate in the palace.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236522.html",
+        "https://en.wikipedia.org/wiki/Forbidden_City"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Where the palace wall turns a corner, above the moat, a tower rises with roof upon roof of yellow tiles.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "From outside the walls, this is the palace most people see."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many corner towers are there?",
+          "choices": [
+            {
+              "label": "Two, at the front",
+              "next": "b1a"
+            },
+            {
+              "label": "Four, one on each corner",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Eight, one every few hundred metres",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "More than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The front of the palace gets the grandest buildings.",
+            "truth": "Four, one on each corner of the wall.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The wall is a rectangle, and a tower stands on each of its four corners.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Only at the corners.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "City walls often have towers all along them.",
+            "truth": "Four, one on each corner.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What were they part of?",
+          "choices": [
+            {
+              "label": "The palace's defences",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The emperor's bedrooms",
+              "next": "b2b"
+            },
+            {
+              "label": "Bell towers to tell the time",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. With the wall, the gate towers and the moat, they were part of the palace's defences.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Nobody lived up there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look like small, fine pavilions.",
+            "truth": "They belonged to the palace's defences, with the wall and moat.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not bell towers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Beijing did have a Bell Tower and a Drum Tower.",
+            "truth": "They were part of the defences, with the wall and moat.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What makes them famous to look at?",
+          "choices": [
+            {
+              "label": "A golden dome",
+              "next": "b3a"
+            },
+            {
+              "label": "Their great height",
+              "next": "b3b"
+            },
+            {
+              "label": "Their roofs, many joined together",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No dome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palaces elsewhere often have domes.",
+            "truth": "Their roofs: many roofs joined together, in an intricate pattern.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the tallest.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Towers are meant to be tall.",
+            "truth": "It is their roofs, many joined together, that make them famous.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Several roofs meet and cross, ridge upon ridge, in one intricate top."
+        }
+      }
+    }
+  ]
+}
