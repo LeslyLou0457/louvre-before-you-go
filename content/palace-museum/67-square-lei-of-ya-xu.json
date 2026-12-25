@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-square-lei-of-ya-xu",
+    "title": "Square Lei of Ya Xu",
+    "artist": "Makers unknown",
+    "year": "Late Shang dynasty",
+    "image": "/images/palace-museum-square-lei-of-ya-xu.jpg",
+    "imageCredit": "Photo: 陳寅恪, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Bronze",
+    "dimensions": "height 60.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/bronze/228115.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-square-lei-of-ya-xu-1",
+      "order": 1,
+      "title": "A house for the ancestors",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Shang ritual bronzes like this lei were cast for offerings to the ancestors; its lid is shaped like a roof, and its staring beast faces are the design later called taotie.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/bronze/228115.html",
+        "https://en.wikipedia.org/wiki/Taotie",
+        "https://en.wikipedia.org/wiki/Chinese_ritual_bronzes",
+        "https://en.wikipedia.org/wiki/Lei_(vessel)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall square bronze jar, ridged at every corner, with a beast face staring out from the front.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Three thousand years old, and it still stares straight back at you."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the lid. What shape is it?",
+          "choices": [
+            {
+              "label": "A bird with folded wings",
+              "next": "b1a"
+            },
+            {
+              "label": "A roof",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A flat plate",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again at the top.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its sloping sides could be wings.",
+            "truth": "A roof.",
+            "evidence": "Palace Museum record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The lid is shaped like a roof, with a little knob on top.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It rises, it isn't flat.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most lids are flat.",
+            "truth": "A roof.",
+            "evidence": "Palace Museum record; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was a bronze like this made?",
+          "choices": [
+            {
+              "label": "For offerings to the ancestors",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "As a prize for a battle",
+              "next": "b2b"
+            },
+            {
+              "label": "For everyday cooking",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Its inscription says it was made for rites to past kings, queens and a crown prince.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not what it says.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bronze was precious and given as rewards.",
+            "truth": "For offerings to the ancestors.",
+            "evidence": "Palace Museum record; Wikipedia, Chinese ritual bronzes."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Too grand for the kitchen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many bronzes are pots.",
+            "truth": "For offerings to the ancestors.",
+            "evidence": "Palace Museum record; Wikipedia, Chinese ritual bronzes."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the staring beast-face design called?",
+          "choices": [
+            {
+              "label": "A dragon seal",
+              "next": "b3a"
+            },
+            {
+              "label": "A lion mask",
+              "next": "b3b"
+            },
+            {
+              "label": "Taotie, though the name came later",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Dragons do appear, but not this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Chinese art is full of dragons.",
+            "truth": "Taotie, a later name.",
+            "evidence": "Palace Museum record; Wikipedia, Taotie."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No lions here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks fierce.",
+            "truth": "Taotie, a later name.",
+            "evidence": "Palace Museum record; Wikipedia, Taotie."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The beast face is the main design on Shang bronzes; the name taotie comes from later books, and the Shang may not have used it."
+        }
+      }
+    }
+  ]
+}

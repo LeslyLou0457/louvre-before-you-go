@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-square-ding-of-xiaochen",
+    "title": "Square Ding of Xiaochen",
+    "artist": "Makers unknown",
+    "year": "Late Shang dynasty",
+    "image": "/images/palace-museum-square-ding-of-xiaochen.jpg",
+    "imageCredit": "Photo: Kcx36, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Bronze",
+    "dimensions": "height 29.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/bronze/234508.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-square-ding-of-xiaochen-1",
+      "order": 1,
+      "title": "A pot for the spirits",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A ding is a bronze cauldron for ritual food offerings; square ones stand on four legs. The servant Xiaochen had this one cast for offerings in his family temple, with a big beast face (taotie) on each side.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/bronze/234508.html",
+        "https://en.wikipedia.org/wiki/Ding_(vessel)",
+        "https://en.wikipedia.org/wiki/Taotie",
+        "https://en.wikipedia.org/wiki/Chinese_ritual_bronzes"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A square bronze pot on four legs, with lines of writing cast inside.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Peek inside. Twenty-two characters, cast in the bronze."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was a ding for?",
+          "choices": [
+            {
+              "label": "Holding water for washing",
+              "next": "b1a"
+            },
+            {
+              "label": "Storing grain in the palace",
+              "next": "b1b"
+            },
+            {
+              "label": "Food offerings to the dead",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Other vessels did that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a deep basin.",
+            "truth": "Food offerings to the dead.",
+            "evidence": "Palace Museum record; Wikipedia, Ding."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Too small and too precious.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a box.",
+            "truth": "Food offerings to the dead.",
+            "evidence": "Palace Museum record; Wikipedia, Ding."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A ding is a cauldron, and bronze ones held food offered in rites to ancestors.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why does it have four legs, not three?",
+          "choices": [
+            {
+              "label": "Square ding stand on four legs",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "One leg broke and was replaced",
+              "next": "b2b"
+            },
+            {
+              "label": "Four legs meant the king owned it",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Round ding have three legs; rectangular ones, called fangding, have four.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "All four are original to the shape.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old bronzes are often repaired.",
+            "truth": "Square ding have four legs.",
+            "evidence": "Palace Museum record; Wikipedia, Ding."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not what the sources say.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ding did show status.",
+            "truth": "Square ding have four legs.",
+            "evidence": "Palace Museum record; Wikipedia, Ding."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Xiaochen put his ding?",
+          "choices": [
+            {
+              "label": "In the king's tomb",
+              "next": "b3a"
+            },
+            {
+              "label": "In his family temple",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On his dinner table",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not where he says.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many bronzes are found in tombs.",
+            "truth": "In his family temple.",
+            "evidence": "Palace Museum record; Wikipedia, Chinese ritual bronzes."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It stood there for offerings to his dead father.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Too sacred for that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a food vessel.",
+            "truth": "In his family temple.",
+            "evidence": "Palace Museum record; Wikipedia, Chinese ritual bronzes."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is the big beast face on each side called?",
+          "choices": [
+            {
+              "label": "A tiger face",
+              "next": "b4a"
+            },
+            {
+              "label": "The king's portrait",
+              "next": "b4b"
+            },
+            {
+              "label": "Taotie, a name from later books",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not its name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks fierce.",
+            "truth": "Taotie, a later name.",
+            "evidence": "Palace Museum record; Wikipedia, Taotie."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It is a beast, not a person.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is right at the centre.",
+            "truth": "Taotie, a later name.",
+            "evidence": "Palace Museum record; Wikipedia, Taotie."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The beast face often decorates ding; the name taotie was given to it later."
+        }
+      }
+    }
+  ]
+}

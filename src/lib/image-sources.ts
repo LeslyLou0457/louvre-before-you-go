@@ -74,6 +74,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-ding-ware-child-pillow": "https://commons.wikimedia.org/wiki/File:Baby_pillow.JPG",
   "palace-museum-vase-with-many-glazes": "https://commons.wikimedia.org/wiki/File:13_Glazed_Vase.jpg",
   "palace-museum-longquan-tripod-censer": "https://commons.wikimedia.org/wiki/File:Celadon_Tripod_Incense_Burner_with_Bowstring_Patterns,_Longquan_Ware.jpg",
+  "palace-museum-square-lei-of-ya-xu": "https://commons.wikimedia.org/wiki/File:%E4%BA%9A%E9%85%97%E6%96%B9%E7%BD%8D.png",
+  "palace-museum-square-ding-of-xiaochen": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E8%87%A3%E2%BF%B1%E5%8D%88%E5%8F%A3%E6%96%B9%E9%BC%8E-%E5%95%86-%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2.jpg",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
