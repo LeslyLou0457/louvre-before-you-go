@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-sancai-camel-and-groom",
+    "title": "Camel and Foreign Groom",
+    "artist": "Makers unknown",
+    "year": "Tang dynasty (618–907)",
+    "image": "/images/palace-museum-sancai-camel-and-groom.jpg",
+    "imageCredit": "Photo: Rosemania, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Earthenware with three-colour (sancai) glaze",
+    "dimensions": "Camel 70 cm high, groom 68 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227513.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-sancai-camel-and-groom-1",
+      "order": 1,
+      "title": "A caravan for the afterlife",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Tang camel and its foreign groom are sancai, glazed in amber, green and cream, and were made to be buried in a tomb.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/227513.html",
+        "https://en.wikipedia.org/wiki/Sancai"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A two-humped camel throws back its head, mouth open. Beside it a groom leans back, as if pulling hard on the reins.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hear that? He's complaining. Camels always do."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "\"Sancai\" means \"three colours\". Which three?",
+          "choices": [
+            {
+              "label": "Red, blue and gold",
+              "next": "b1a"
+            },
+            {
+              "label": "Amber, green and creamy white",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Black, white and grey",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not those.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Those are the colours we picture for imperial China.",
+            "truth": "Amber or yellow-brown, green and creamy white.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Yellow-brown, green and white glazes, running into each other.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Brighter than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old figures have lost their colour.",
+            "truth": "Sancai glazes are amber, green and creamy white.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was it made for?",
+          "choices": [
+            {
+              "label": "To be buried in a tomb",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To sell to travellers as a souvenir",
+              "next": "b2b"
+            },
+            {
+              "label": "As a toy for a prince",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Figures like this went into Tang tombs, with the dead.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a souvenir.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Camels and traders belong to the Silk Road.",
+            "truth": "It was made as a tomb figure.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far too big and heavy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a lively model animal.",
+            "truth": "It was made to be buried in a tomb.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the groom?",
+          "choices": [
+            {
+              "label": "A Chinese general",
+              "next": "b3a"
+            },
+            {
+              "label": "The man buried in the tomb",
+              "next": "b3b"
+            },
+            {
+              "label": "A foreigner from the lands to the west",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a general.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tang tombs also held soldiers and officials.",
+            "truth": "He is a foreigner from the lands to the west, with deep-set eyes and a high nose.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the dead man.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tomb figures can seem like portraits.",
+            "truth": "He is a foreign groom, from Central or West Asia.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Deep-set eyes and a high nose mark him as a foreigner from Central or West Asia."
+        }
+      }
+    }
+  ]
+}

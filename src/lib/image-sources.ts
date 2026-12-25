@@ -38,6 +38,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-nine-dragon-screen": "https://commons.wikimedia.org/wiki/File:Beijing_Forbidden_city_glazed-tile_nine_dragons_screen(small)(2008-08).jpg",
   "palace-museum-mid-autumn-letter": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%8C%AE%E4%B9%8B%E8%A1%8C%E8%8D%89%E4%B9%A6%E4%B8%AD%E7%A7%8B%E5%B8%96%E5%8D%B7.png",
   "palace-museum-letter-to-boyuan": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E7%8F%A3%E8%A1%8C%E4%B9%A6%E4%BC%AF%E8%BF%9C%E5%B8%96%E5%8D%B7.png",
+  "palace-museum-pine-hawk-and-lingzhi": "https://commons.wikimedia.org/wiki/File:%E9%83%8E%E4%B8%96%E5%AE%81%E5%B5%A9%E7%8C%AE%E8%8B%B1%E8%8A%9D%E5%9B%BE%E8%BD%B4.png",
+  "palace-museum-sancai-camel-and-groom": "https://commons.wikimedia.org/wiki/File:Tang_sancai_camel_with_persian_merchant.JPG",
   "palace-museum-five-oxen": "https://commons.wikimedia.org/wiki/File:%E9%9F%A9%E6%BB%89%E4%BA%94%E7%89%9B%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-emperor-taizong-receiving-the-tibetan-envoy": "https://commons.wikimedia.org/wiki/File:Buliantu.jpg",
   "palace-museum-preface-to-the-orchid-pavilion": "https://commons.wikimedia.org/wiki/File:%E7%A5%9E%E9%BE%8D%E8%98%AD%E4%BA%AD%E5%BA%8F%E5%85%A8.JPG",

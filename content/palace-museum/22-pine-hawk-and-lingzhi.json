@@ -1,0 +1,191 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-pine-hawk-and-lingzhi",
+    "title": "Pine, Hawk and Lingzhi",
+    "artist": "Giuseppe Castiglione (Lang Shining)",
+    "year": "Qing dynasty (1644–1911)",
+    "image": "/images/palace-museum-pine-hawk-and-lingzhi.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "242.3 × 157.1 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234550.html"
+  },
+  "speakers": {
+    "langshining": {
+      "name": "Giuseppe Castiglione",
+      "kind": "artist",
+      "avatar": "langshining"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-pine-hawk-and-lingzhi-1",
+      "order": 1,
+      "title": "A birthday present for an emperor",
+      "start": "n1",
+      "narrator": "langshining",
+      "takeaway": "Castiglione, a European painter at the Qing court, painted this hawk, pine and lingzhi in 1724 for the Yongzheng Emperor's birthday: European light and shadow, Chinese subjects.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234550.html",
+        "https://en.wikipedia.org/wiki/Giuseppe_Castiglione_(Jesuit_painter)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white hawk grips a rock under an old, twisting pine. Lingzhi fungus grows between the roots.",
+          "voice": {
+            "speaker": "langshining",
+            "kind": "imagined",
+            "text": "Look how the hawk turns its head. I wanted you to feel its weight on the rock."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the painting for?",
+          "choices": [
+            {
+              "label": "The Yongzheng Emperor's birthday",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A gift for the Pope in Rome",
+              "next": "b1b"
+            },
+            {
+              "label": "A hunting trip of the emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Painted in 1724, in honour of the Yongzheng Emperor's birthday.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It stayed in China.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Castiglione was a Jesuit from Europe.",
+            "truth": "It was painted for the Yongzheng Emperor's birthday, in 1724.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a hunt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Emperors did hunt with hawks.",
+            "truth": "It was a birthday painting for the Yongzheng Emperor.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The painter was a European working at the Qing court, in Chinese called Lang Shining.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he bring from European painting?",
+          "choices": [
+            {
+              "label": "Thick oil paint on canvas",
+              "next": "b2a"
+            },
+            {
+              "label": "Gold leaf backgrounds",
+              "next": "b2b"
+            },
+            {
+              "label": "Light and shadow that make things look solid",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not oil on canvas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is how he was trained in Europe.",
+            "truth": "It is on silk; what he brought was European light and shadow.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No gold leaf.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gold backgrounds appear in older European painting.",
+            "truth": "He brought light and shadow, which make things look solid.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Light and shade model the tree, the rock and the hawk, so they seem to stand out.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And what is Chinese about it?",
+          "choices": [
+            {
+              "label": "Only the silk it is painted on",
+              "next": "b3a"
+            },
+            {
+              "label": "The subjects, chosen for Chinese taste",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it is fully European",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much more than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The way of painting looks European.",
+            "truth": "The subjects are Chinese, chosen for a Chinese birthday.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Pine, hawk, rock and lingzhi are Chinese subjects; he fitted his European style to Chinese themes and taste."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is a mix.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its light and shadow look so European.",
+            "truth": "European technique, Chinese subjects and taste.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
