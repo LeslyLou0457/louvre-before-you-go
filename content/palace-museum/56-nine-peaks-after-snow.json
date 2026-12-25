@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-nine-peaks-after-snow",
+    "title": "Nine Peaks after Snow",
+    "artist": "Huang Gongwang",
+    "year": "1349",
+    "image": "/images/palace-museum-nine-peaks-after-snow.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink on paper",
+    "dimensions": "117 × 55.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/234602.html"
+  },
+  "speakers": {
+    "huanggongwang": {
+      "name": "Huang Gongwang",
+      "kind": "artist",
+      "avatar": "huanggongwang"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-nine-peaks-after-snow-1",
+      "order": 1,
+      "title": "Snow made of empty paper",
+      "start": "n1",
+      "narrator": "huanggongwang",
+      "takeaway": "Huang Gongwang, one of the Four Masters of the Yuan and a Daoist, painted these snowy peaks by leaving the paper blank and darkening the sky around them.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/234602.html",
+        "https://en.wikipedia.org/wiki/Huang_Gongwang",
+        "https://en.wikipedia.org/wiki/Four_Masters_of_the_Yuan_dynasty",
+        "https://www.ourchinastory.com/zh/4847"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Pale peaks stand against a dark sky above rocks and bare trees.",
+          "voice": {
+            "speaker": "huanggongwang",
+            "kind": "imagined",
+            "text": "Snow on nine peaks. Look closely: did I paint the snow at all?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Huang Gongwang make the far peaks look snowy?",
+          "choices": [
+            {
+              "label": "With thick white paint",
+              "next": "b1a"
+            },
+            {
+              "label": "With silver leaf",
+              "next": "b1b"
+            },
+            {
+              "label": "He left them blank and darkened the sky",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters used white pigment for snow.",
+            "truth": "He left the peaks blank and washed ink around them.",
+            "evidence": "Palace Museum record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No metal here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Snow can look like it shines.",
+            "truth": "He left the peaks blank and washed ink around them.",
+            "evidence": "Palace Museum record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The peaks are bare paper; pale ink around them makes them read as snow.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Huang Gongwang belongs to a famous group. Which one?",
+          "choices": [
+            {
+              "label": "The Four Masters of the Yuan",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Song court painting academy",
+              "next": "b2b"
+            },
+            {
+              "label": "The Four Wangs of the Qing",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, with Wu Zhen, Ni Zan and Wang Meng.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his group.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters here came from it.",
+            "truth": "He is one of the Four Masters of the Yuan.",
+            "evidence": "Wikipedia; Hong Kong Palace Museum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is a later group of landscape painters.",
+            "truth": "He is one of the Four Masters of the Yuan.",
+            "evidence": "Wikipedia; Hong Kong Palace Museum."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which faith did Huang Gongwang follow in his later years?",
+          "choices": [
+            {
+              "label": "Christianity",
+              "next": "b3a"
+            },
+            {
+              "label": "Daoism",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Islam",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some faiths came from far away along trade roads.",
+            "truth": "He turned to Daoism.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He signed himself a Daoist, and the museum links this painting to his Daoist faith."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some faiths came from far away along trade roads.",
+            "truth": "He turned to Daoism.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

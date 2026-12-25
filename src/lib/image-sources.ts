@@ -63,6 +63,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-fishing-village-under-light-snow": "https://commons.wikimedia.org/wiki/File:%E7%8E%8B%E8%AF%9C%E6%B8%94%E6%9D%91%E5%B0%8F%E9%9B%AA%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-watering-horses-in-autumn-fields": "https://commons.wikimedia.org/wiki/File:Zhao_Mengfu._Horse_Herding_in_Autumn_Countryside_1312_23%2C6%D1%8559%D1%81%D0%BC%2C_Palace_Museum%2C_Beijing.jpg",
   "palace-museum-the-fisherman-wu-zhen": "https://commons.wikimedia.org/wiki/File:%E5%90%B4%E9%95%87%E6%B8%94%E7%88%B6%E5%9B%BE%E8%BD%B4.png",
+  "palace-museum-nine-peaks-after-snow": "https://commons.wikimedia.org/wiki/File:Huang_Gongwang._Nine_Picks_After_Snow._116%2C4_x54%2C8_cm._Palace_Museum%2C_Beijing.jpg",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",

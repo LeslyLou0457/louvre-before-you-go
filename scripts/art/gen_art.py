@@ -1774,6 +1774,16 @@ g += P("M93,136 C93,154 97,164 100,170 C103,164 107,154 107,136 C103,141 97,141 
 g += P("M70,84 C68,60 84,50 100,50 C116,50 132,60 130,84 C118,78 82,78 70,84Z", "#24221F") + P(blob(100, 52, 16, 12, 3021, .1, 10), "#24221F")
 NEW["wuzhen"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# --- Huang Gongwang (1269-1354): oldest of the Four Masters of the Yuan, a Daoist in his last years;
+# no dated likeness, so a Daoist top-knot with a hairpin, a brown jiaoling robe and a long white beard.
+g = jiaoling("#7A5A3A", "#F2EEE6") + P(NECK, "#E0B894") + P(FACE, "#E8C09C") + cn_hair()
+g += P("M68,98 C64,78 80,68 100,68 C120,68 136,78 132,98 C124,86 112,82 100,82 C88,82 76,86 68,98Z", "#9A9692")
+g += brows("#B8B4B0", 2.6) + lids("#C29274") + nosep("#D09C7E")
+g += P("M87,125 C94,121 100,123 100,124 C100,123 106,121 113,125 C107,128 100,126 100,126 C100,126 93,128 87,125Z", "#D8D4D0")
+g += P("M92,135 C91,156 96,170 100,178 C104,170 109,156 108,135 C103,140 97,140 92,135Z", "#E4E0DC", .97)
+g += P(blob(100, 62, 13, 11, 3031, .08, 10), "#9A9692") + S("M82,58 L118,64", "#C8A040", 2.4, 1)
+NEW["huanggongwang"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
