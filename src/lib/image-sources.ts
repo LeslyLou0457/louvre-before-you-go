@@ -49,6 +49,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-poem-for-zhang-haohao": "https://commons.wikimedia.org/wiki/File:%E6%9D%9C%E7%89%A7%E8%A1%8C%E4%B9%A6%E5%BC%A0%E5%A5%BD%E5%A5%BD%E8%AF%97%E5%8D%B7.png",
   "palace-museum-scroll-for-zhu-shangzuo": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E5%BA%AD%E5%9D%9A%E8%8D%89%E4%B9%A6%E8%AF%B8%E4%B8%8A%E5%BA%A7%E5%B8%96%E5%8D%B7.png",
   "palace-museum-poems-written-at-tiaoxi": "https://commons.wikimedia.org/wiki/File:%E7%B1%B3%E8%8A%BE%E8%A1%8C%E4%B9%A6%E8%8B%95%E6%BA%AA%E8%AF%97%E5%8D%B7.png",
+  "palace-museum-ink-flowers-in-nine-sections": "https://commons.wikimedia.org/wiki/File:%E5%BE%90%E6%B8%AD%E5%A2%A8%E8%8A%B1%E4%B9%9D%E6%AE%B5%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",

@@ -377,6 +377,8 @@
 //                long thin beard. Imagined portrait.
 //   mifu         Mi Fu, Song calligrapher: futou, red robe, pointed beard.
 //                Imagined portrait.
+//   xuwei        Xu Wei, Ming painter: soft scholar cap, grey-blue robe,
+//                straggly beard. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

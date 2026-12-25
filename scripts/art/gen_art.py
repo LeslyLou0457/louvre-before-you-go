@@ -1670,6 +1670,16 @@ g += P("M92,136 C94,150 98,158 100,160 C102,158 106,150 108,136 C103,142 97,142 
 g += futou("#1C1A1A")
 NEW["mifu"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0604E"))
 
+# --- Xu Wei (Ming, 1521-1593): painter, poet and dramatist who never held office; no reliable
+# likeness found, so a soft black scholar's cap, a plain grey-blue cross-collared robe and a
+# straggly beard.
+g = jiaoling("#5E6E7A", "#F0ECE4") + P(NECK, "#E0B892") + P(FACE, "#EAC29C") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C08E70") + nosep("#D09A7C")
+g += P("M89,125 C95,121 100,123 100,124 C100,123 105,121 111,125 C105,127 100,126 100,126 C100,126 95,127 89,125Z", CN_HAIR)
+g += P("M92,136 C92,152 96,166 99,172 C100,164 102,170 104,166 C107,154 108,146 108,136 C103,141 97,141 92,136Z", CN_HAIR, .9)
+g += P("M68,86 C66,58 80,46 100,46 C120,46 134,58 132,86 C120,80 80,80 68,86Z", "#1E1C1C") + S("M72,62 C90,56 110,56 128,62", "#3A3634", 2, .6)
+NEW["xuwei"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A65A48"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
