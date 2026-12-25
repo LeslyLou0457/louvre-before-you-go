@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-ge-ware-vase",
+    "title": "Ge Ware Gall-Bladder Vase",
+    "artist": "Ge kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-ge-ware-vase.jpg",
+    "imageCredit": "Photo: Augusthaiho, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware with grey-green crackled glaze",
+    "dimensions": "14.2 cm high",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226890.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-ge-ware-vase-1",
+      "order": 1,
+      "title": "Gold thread and iron wire",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This small Ge ware vase is covered in a deliberate crackle of two kinds, called \"gold thread and iron wire\"; the museum dates it to the Song, while some scholars think Ge ware is later.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226890.html",
+        "https://en.wikipedia.org/wiki/Ge_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small vase with a long neck, in a grey-green glaze covered with a web of dark and yellow lines.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not a broken vase. A vase that cracked exactly as planned."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What made the web of lines?",
+          "choices": [
+            {
+              "label": "Cracks in the glaze, made on purpose",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Lines painted on with a brush",
+              "next": "b1b"
+            },
+            {
+              "label": "Damage from a fall, mended long ago",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The glaze crackled as it cooled, and Ge potters wanted it that way.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not painted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lines are neat and coloured.",
+            "truth": "They are cracks in the glaze itself.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was never broken.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cracks usually mean damage.",
+            "truth": "The crackle is deliberate, the mark of Ge ware.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The two kinds of cracks have a poetic name. What is it?",
+          "choices": [
+            {
+              "label": "Dragon scales and tiger stripes",
+              "next": "b2a"
+            },
+            {
+              "label": "Spring rain and autumn wind",
+              "next": "b2b"
+            },
+            {
+              "label": "Gold thread and iron wire",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not animals.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dragons are everywhere in Chinese art.",
+            "truth": "\"Gold thread and iron wire\": fine golden lines and bigger dark ones.",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not weather.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Crackle was later compared to cracking ice in spring.",
+            "truth": "The name is \"gold thread and iron wire\".",
+            "evidence": "Palace Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Thin yellow cracks are the gold thread, larger dark ones the iron wire.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When was Ge ware made?",
+          "choices": [
+            {
+              "label": "Only in the 1700s, for the Qianlong Emperor",
+              "next": "b3a"
+            },
+            {
+              "label": "Sources differ: the museum says the Song, some scholars say later, in the Yuan",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In the Tang, long before the Song",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qianlong loved Ge ware and had it copied.",
+            "truth": "The museum dates this vase to the Song; some scholars think Ge ware began in the Yuan.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum dates this vase to the Song. Some scholars think Ge ware was a Yuan revival, since pieces turn up in Yuan tombs but not Song ones."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Tang made famous ceramics too.",
+            "truth": "The museum says the Song; some scholars say the Yuan.",
+            "evidence": "Palace Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

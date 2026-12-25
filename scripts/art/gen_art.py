@@ -1617,6 +1617,15 @@ g += P("M93,136 C95,150 105,150 107,136 C103,141 97,141 93,136Z", CN_HAIR, .95)
 g += futou()
 NEW["mayuan"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
 
+# --- Wang Meng (Yuan, c. 1308-1385): a scholar painter who lived as a recluse for years; no likeness
+# survives, so a tall square black scholar's cap, a plain off-white crossed-collar robe, a long thin beard.
+g = jiaoling("#E6E0D0", "#5A6A5E") + P(NECK, "#E4C09E") + P(FACE, "#ECC8A6") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D6A284")
+g += P("M90,124 C95,121 100,122 100,123 C100,122 105,121 110,124 C105,126 100,125 100,125 C100,125 95,126 90,124Z", CN_HAIR)
+g += P("M94,136 C95,158 105,158 106,136 C103,141 97,141 94,136Z", CN_HAIR, .95)
+g += P("M72,86 L74,46 L126,46 L128,86 C114,79 86,79 72,86Z", "#1C1C22") + P("M86,46 L100,34 L114,46Z", "#1C1C22")
+NEW["wangmeng"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
