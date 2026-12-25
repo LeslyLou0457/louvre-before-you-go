@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-cotton-rose-and-golden-pheasant",
+    "title": "Cotton Rose and Golden Pheasant",
+    "artist": "Attributed to Zhao Ji (Emperor Huizong)",
+    "year": "Northern Song dynasty (960–1127)",
+    "image": "/images/palace-museum-cotton-rose-and-golden-pheasant.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "81.5 × 53.6 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/230125.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-cotton-rose-and-golden-pheasant-1",
+      "order": 1,
+      "title": "A pheasant with five virtues",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The pheasant looks back at two butterflies; the poem praises its five virtues. Scientists found the bird is a hybrid of two pheasant species. The poem is Huizong's; who painted the bird is debated.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/230125.html",
+        "https://www.thepaper.cn/newsDetail_forward_30745313",
+        "https://www.storm.mg/article/93851",
+        "https://en.wikipedia.org/wiki/Hybrid_golden_pheasant"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pheasant on a bending cotton-rose branch, with a poem at top right.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The branch bends under the bird. Now follow its eyes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the pheasant looking at?",
+          "choices": [
+            {
+              "label": "A falling flower",
+              "next": "b1a"
+            },
+            {
+              "label": "Two butterflies",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The poem",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again, higher up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cotton roses are all around it.",
+            "truth": "Two butterflies at the top right.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It turns its head back to watch two butterflies.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Birds can't read!",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The poem sits right where it looks.",
+            "truth": "Two butterflies, just above the poem.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The poem says the bird has \"five virtues\". Why?",
+          "choices": [
+            {
+              "label": "It lays five eggs a year",
+              "next": "b2a"
+            },
+            {
+              "label": "It has five colours",
+              "next": "b2b"
+            },
+            {
+              "label": "Chickens were \"birds of virtue\"",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a farm fact.",
+            "truth": "Chickens were called \"birds of virtue\", with five virtues.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bird is very colourful.",
+            "truth": "Chickens were called \"birds of virtue\", with five virtues.",
+            "evidence": "Palace Museum record; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In old China the chicken family was praised for five virtues: learning, martial spirit, bravery, kindness and trust.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did scientists find out about this bird in 2016?",
+          "choices": [
+            {
+              "label": "It mixes two pheasant species",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It is a species that never existed",
+              "next": "b3b"
+            },
+            {
+              "label": "It is a peacock",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It has the neck feathers of Lady Amherst's pheasant and the red belly of the golden pheasant: a hybrid, painted about 900 years ago.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No, both parents are real birds.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks almost too fancy to be real.",
+            "truth": "It is a hybrid of two real pheasants.",
+            "evidence": "Storm Media on the 2016 study; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It has a long, patterned tail.",
+            "truth": "It is a hybrid of two pheasants.",
+            "evidence": "Storm Media on the 2016 study; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did Emperor Huizong paint it himself?",
+          "choices": [
+            {
+              "label": "Yes, every bit",
+              "next": "b4a"
+            },
+            {
+              "label": "The poem is his; the painter is debated",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No, he never saw it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not settled.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His poem and signature are on it.",
+            "truth": "The poem is his; the painter is debated.",
+            "evidence": "Palace Museum record; Wikipedia; The Paper."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The poem is in Huizong's hand. The museum says most scholars think a court painter made the picture; other writers still credit Huizong."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Court painters did much of the work.",
+            "truth": "His own poem is on it.",
+            "evidence": "Palace Museum record; Wikipedia; The Paper."
+          }
+        }
+      }
+    }
+  ]
+}
