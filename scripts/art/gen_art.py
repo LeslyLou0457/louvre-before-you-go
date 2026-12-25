@@ -1626,6 +1626,14 @@ g += P("M94,136 C95,158 105,158 106,136 C103,141 97,141 94,136Z", CN_HAIR, .95)
 g += P("M72,86 L74,46 L126,46 L128,86 C114,79 86,79 72,86Z", "#1C1C22") + P("M86,46 L100,34 L114,46Z", "#1C1C22")
 NEW["wangmeng"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B0605A"))
 
+# --- Qiu Ying (Ming, 1494-1552): a Suzhou painter of humble birth; no reliable likeness, so a black
+# square Ming cap, a plain blue crossed-collar robe, clean-shaven but for a thin moustache.
+g = jiaoling("#3E5C86", "#F2EEE6") + P(NECK, "#E6C2A0") + P(FACE, "#EECAA8") + cn_hair()
+g += brows(CN_HAIR, 2.3) + lids("#C8967A") + nosep("#D8A486")
+g += P("M91,124 C95,122 100,123 100,124 C100,123 105,122 109,124 C105,125.5 100,125 100,125 C100,125 95,125.5 91,124Z", CN_HAIR, .9)
+g += P("M70,86 L72,50 C86,44 114,44 128,50 L130,86 C114,79 86,79 70,86Z", "#1C1C22") + S("M72,62 L128,62", "#3A3A44", 1.4, .8)
+NEW["qiuying"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#B8645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

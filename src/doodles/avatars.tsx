@@ -367,6 +367,8 @@
 //                short beard. Imagined portrait.
 //   wangmeng     Wang Meng, Yuan scholar painter: square black cap, off-white
 //                robe, long thin beard. Imagined portrait.
+//   qiuying      Qiu Ying, Ming painter: square black cap, blue robe, thin
+//                moustache. Imagined portrait.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
