@@ -53,7 +53,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-returning-boats-on-a-snowy-river": "https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E9%9B%AA%E6%B1%9F%E5%BD%92%E6%A3%B9%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-court-ladies-of-former-shu": "https://commons.wikimedia.org/wiki/File:%E5%94%90%E5%AF%85%E7%8E%8B%E8%9C%80%E5%AE%AB%E5%A6%93%E5%9B%BE%E8%BD%B4.png",
   "palace-museum-letter-on-recovering-from-illness": "https://commons.wikimedia.org/wiki/File:%E9%99%86%E6%9C%BA%E8%8D%89%E9%9A%B6%E5%B9%B3%E5%A4%8D%E5%B8%96%E5%8D%B7.png",
-  "palace-museum-spring-outing": "https://commons.wikimedia.org/wiki/File:%E5%B1%95%E5%AD%90%E8%99%94%E6%B8%B8%E6%98%A5%E5%9B%BE%E5%8D%B7.png",
+  "palace-museum-spring-outing": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B6%D0%B0%D0%BD%D1%8C_%D0%A6%D0%B7%D1%8B%D1%86%D1%8F%D0%BD%D1%8C._%D0%92%D0%B5%D1%81%D0%B5%D0%BD%D0%BD%D1%8F%D1%8F_%D0%BF%D1%80%D0%BE%D0%B3%D1%83%D0%BB%D0%BA%D0%B0.%D0%93%D1%83%D0%B3%D1%83%D0%BD%2C_%D0%9F%D0%B5%D0%BA%D0%B8%D0%BD..jpg",
   "palace-museum-listening-to-the-qin": "https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E4%BD%B6%E5%90%AC%E7%90%B4%E5%9B%BE%E8%BD%B4.png",
   "palace-museum-sketches-of-birds-and-insects": "https://commons.wikimedia.org/wiki/File:%E9%BB%84%E7%AD%8C%E5%86%99%E7%94%9F%E7%8F%8D%E7%A6%BD%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-xiao-and-xiang-rivers": "https://commons.wikimedia.org/wiki/File:%E8%91%A3%E6%BA%90%E6%BD%87%E6%B9%98%E5%9B%BE%E5%8D%B7.png",
