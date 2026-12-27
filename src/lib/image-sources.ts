@@ -94,6 +94,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-nymph-of-the-luo-river": "https://commons.wikimedia.org/wiki/File:%E9%A1%BE%E6%81%BA%E4%B9%8B%E6%B4%9B%E7%A5%9E%E8%B5%8B%E5%9B%BE%E5%8D%B7%EF%BC%88%E5%AE%8B%E6%91%B9%EF%BC%89.png",
   "palace-museum-guan-ware-vase": "https://commons.wikimedia.org/wiki/File:Celadon_Vase_with_Bowstring_Patterns,_Guan_Ware,_2016-09.jpg",
   "palace-museum-qin-warrior": "https://commons.wikimedia.org/wiki/File:Dinastia_qin,_guarrieri_e_cavallo_in_terracotta,_dal_mausoleo_di_qin_shihuang,_lintong,_shaanxi,_221-207_ca_ca,_01.jpg",
+  "palace-museum-gold-celestial-globe": "https://commons.wikimedia.org/wiki/File:Dianstia_qing%2C_regno_di_qianlong%2C_globo_celeste%2C_in_oro_e_perle%2C_1736-95_ca.jpg",
+  "palace-museum-chenghua-chicken-cup": "https://commons.wikimedia.org/wiki/File:Urn-shaped_Cup_with_Chicken_Design_in_Contrasting_Colors%2C_2017-05-21_01.jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

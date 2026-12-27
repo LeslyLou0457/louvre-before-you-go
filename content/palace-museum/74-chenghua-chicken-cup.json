@@ -1,0 +1,290 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-chenghua-chicken-cup",
+    "title": "Chicken Cup",
+    "artist": "Jingdezhen kilns",
+    "year": "TBD",
+    "image": "/images/palace-museum-chenghua-chicken-cup.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Porcelain with doucai enamels",
+    "dimensions": "size TBD"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-chenghua-chicken-cup-1",
+      "order": 1,
+      "title": "A cup for an emperor",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Chicken cups were first made for the Chenghua Emperor, painted in doucai with a rooster, a hen and their chicks. Later emperors prized them, and in 2014 one sold for about 36 million US dollars. Whether this Beijing cup is one of the originals is not settled.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chicken_Cup_(Chenghua)",
+        "https://www.csmonitor.com/World/Asia-Pacific/2014/0408/At-36-million-chicken-cup-cracks-auction-record-for-Chinese-art",
+        "https://www.sothebys.com/en/auctions/2014/meiyintang-chicken-cup-hk0545.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small white cup: on one side a rooster, a hen and their chicks; on the other, flowers and a rock.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It is small enough to hold in one hand. Look at the little family painted on it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the chickens doing?",
+          "choices": [
+            {
+              "label": "Fighting over a worm",
+              "next": "b1a"
+            },
+            {
+              "label": "Waiting to be fed by a farmer",
+              "next": "b1b"
+            },
+            {
+              "label": "A rooster and hen tending their chicks",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They look busy, but they are not fighting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Chickens do squabble.",
+            "truth": "A rooster and a hen look after their chicks, grubbing in the dirt.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No people here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A farmyard scene often has a farmer.",
+            "truth": "A rooster and a hen look after their chicks, grubbing in the dirt.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The family grubs in the dirt, and the parents look after the young.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which emperor were the first chicken cups made for?",
+          "choices": [
+            {
+              "label": "The Chenghua Emperor",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Qianlong Emperor",
+              "next": "b2b"
+            },
+            {
+              "label": "The first emperor of China",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They were first made at the imperial kilns at Jingdezhen in his reign, in the Ming dynasty.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He collected and copied old porcelain.",
+            "truth": "The Chenghua Emperor of the Ming dynasty.",
+            "evidence": "Wikipedia; Christian Science Monitor; Sotheby's."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far too early for porcelain like this.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous objects are often linked to famous rulers.",
+            "truth": "The Chenghua Emperor of the Ming dynasty.",
+            "evidence": "Wikipedia; Christian Science Monitor; Sotheby's."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the painting style called?",
+          "choices": [
+            {
+              "label": "Blue-and-white",
+              "next": "b3a"
+            },
+            {
+              "label": "Doucai",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Cloisonné",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "There is blue, but many other colours too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ming porcelain is famous for blue-and-white.",
+            "truth": "Doucai.",
+            "evidence": "Wikipedia; Sotheby's."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The chicken cup is painted in doucai.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That is enamel on metal, not on porcelain.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is also bright and colourful.",
+            "truth": "Doucai.",
+            "evidence": "Wikipedia; Sotheby's."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did later rulers think of these cups?",
+          "choices": [
+            {
+              "label": "They thought them too plain",
+              "next": "b4a"
+            },
+            {
+              "label": "They melted them down",
+              "next": "b4b"
+            },
+            {
+              "label": "They prized them",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are small and simple.",
+            "truth": "Later emperors and collectors prized them.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Porcelain does not melt down like gold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers sometimes reused precious things.",
+            "truth": "Later emperors and collectors prized them.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Later emperors and collectors sought them out for centuries.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What happened when one came up for sale in 2014?",
+          "choices": [
+            {
+              "label": "It sold for about 36 million US dollars",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Nobody bid, so it was withdrawn",
+              "next": "b5b"
+            },
+            {
+              "label": "It went to the Palace Museum",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A Shanghai collector, Liu Yiqian, set a record for Chinese porcelain.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some auctions do fail.",
+            "truth": "It sold for about 36 million US dollars, a record for Chinese porcelain.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "A private collector bought it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The museum has chicken cups.",
+            "truth": "Liu Yiqian, a collector from Shanghai, bought it.",
+            "evidence": "Wikipedia; Christian Science Monitor."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The cup in the photo is in Beijing.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Is this very cup from Chenghua's reign? We could not settle that from two sources, so its date stays TBD."
+          }
+        }
+      }
+    }
+  ]
+}

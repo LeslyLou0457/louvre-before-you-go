@@ -1,0 +1,325 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-gold-celestial-globe",
+    "title": "Gold Celestial Globe Set with Pearls",
+    "artist": "Imperial Household Workshops",
+    "year": "Qing dynasty, Qianlong reign (1736–1795)",
+    "image": "/images/palace-museum-gold-celestial-globe.jpg",
+    "imageCredit": "Photo: Francesco Bini, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gold and pearls",
+    "dimensions": "globe diameter 29.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/tinware/232515.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-gold-celestial-globe-1",
+      "order": 1,
+      "title": "A sky of pearls",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Qianlong's palace workshops made this gold globe of the sky: pearls are the stars, nine gold dragons hold it up, a compass sits in the base and clockwork inside can turn it. It is the only gold celestial globe known to survive.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/tinware/232515.html",
+        "https://m-news.artron.net/20110409/n160791.html",
+        "https://paper.people.com.cn/rmrbhwb/pad/content/202511/13/content_30114617.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gold ball dotted with pearls, held up by gold dragons.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The palace workshops made this for the Qianlong Emperor. It is a map of the sky, in gold."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What do the pearls on the globe stand for?",
+          "choices": [
+            {
+              "label": "Drops of rain",
+              "next": "b1a"
+            },
+            {
+              "label": "Stars",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The emperor's provinces",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not rain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are small, round and shiny.",
+            "truth": "Each pearl is a star.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Each pearl is a star, and lines between them mark the constellations.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No, this is the sky, not the earth.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Globes often show countries.",
+            "truth": "It is a celestial globe: the pearls are stars.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What holds the globe up?",
+          "choices": [
+            {
+              "label": "Nine gold dragons",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Four gold elephants",
+              "next": "b2b"
+            },
+            {
+              "label": "A single gold pillar",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Nine coiling dragons wind round the gold stand.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not elephants.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The base does stand on animal feet.",
+            "truth": "Nine coiling dragons hold the globe.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far fancier than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many globes sit on one stem.",
+            "truth": "Nine coiling dragons hold the globe.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What sits in the middle of the base?",
+          "choices": [
+            {
+              "label": "A water clock",
+              "next": "b3a"
+            },
+            {
+              "label": "The emperor's seal",
+              "next": "b3b"
+            },
+            {
+              "label": "A compass",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No water here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The court did measure time with water.",
+            "truth": "A compass.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No seal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Imperial objects often carry a mark.",
+            "truth": "A compass.",
+            "evidence": "Palace Museum record; 2011 exhibition text; People's Daily."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A compass sits at the centre of the base.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is hidden inside the globe?",
+          "choices": [
+            {
+              "label": "Clockwork that can turn it",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A secret drawer for jewels",
+              "next": "b4b"
+            },
+            {
+              "label": "Nothing: it is solid gold",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Wind it up and the globe turns slowly, showing how the stars move.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palace treasures sometimes hide compartments.",
+            "truth": "There is a mechanism inside that turns the globe.",
+            "evidence": "2011 exhibition text; People's Daily."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It only looks closed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "From outside it looks like a plain ball.",
+            "truth": "There is a mechanism inside that turns the globe.",
+            "evidence": "2011 exhibition text; People's Daily."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How many stars does it show?",
+          "choices": [
+            {
+              "label": "Exactly 365, one for each day",
+              "next": "b5a"
+            },
+            {
+              "label": "Sources count differently: over 2,200 stars, or 3,242 pearls",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "About 100",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds neat.",
+            "truth": "Sources count over 2,200 stars or 3,242 pearls.",
+            "evidence": "Palace Museum record; 2011 exhibition text."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. The Palace Museum counts over 2,200 stars in 300 constellations; a 2011 exhibition text counts 3,242 pearls, following a star catalogue of Qianlong's time.",
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pearls are hard to count in a photo.",
+            "truth": "Sources count over 2,200 stars or 3,242 pearls.",
+            "evidence": "Palace Museum record; 2011 exhibition text."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What makes it unique?",
+          "choices": [
+            {
+              "label": "It was the first globe in China",
+              "next": "b6a"
+            },
+            {
+              "label": "It was a gift from a European king",
+              "next": "b6b"
+            },
+            {
+              "label": "It is the only gold one known to survive",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not what makes it special.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks so new and grand.",
+            "truth": "It is the only gold celestial globe known to survive.",
+            "evidence": "Palace Museum record; People's Daily."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "No, the palace workshops made it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many clocks in the palace came from Europe.",
+            "truth": "It is the only gold celestial globe known to survive.",
+            "evidence": "Palace Museum record; People's Daily."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. No other celestial globe made of gold has come down to us."
+        }
+      }
+    }
+  ]
+}
