@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-dragon-throne",
+    "title": "The Dragon Throne in the Hall of Supreme Harmony",
+    "artist": "Makers unknown",
+    "year": "TBD",
+    "image": "/images/palace-museum-dragon-throne.jpg",
+    "imageCredit": "Photo: 秋水平湖, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gilded and lacquered wood",
+    "dimensions": "size TBD",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236465.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-dragon-throne-1",
+      "order": 1,
+      "title": "The emperor's seat",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The throne stood for the emperor's power. A big dragon screen stands behind it; sources count its dragons differently (13 or 5) and name different woods (nanmu or red sandalwood).",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236465.html",
+        "https://www.stdaily.com/web/gdxw/2026-02/26/content_477196.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Supreme_Harmony",
+        "https://en.wikipedia.org/wiki/Dragon_Throne"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gold throne on a raised platform at the heart of the Hall of Supreme Harmony.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Every line of this hall leads your eye here, to one seat in the middle."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did the throne stand for?",
+          "choices": [
+            {
+              "label": "The emperor's family tree",
+              "next": "b1a"
+            },
+            {
+              "label": "The emperor's power",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Heaven's blessing on the harvest",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dragons and gold look like a family emblem.",
+            "truth": "It stood for the emperor's power.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The dragon was the emblem of imperial power, and \"the Dragon Throne\" came to mean the emperor himself.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not this seat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Emperors did hold harvest rites.",
+            "truth": "It stood for the emperor's power.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many dragons wind round the throne's back?",
+          "choices": [
+            {
+              "label": "Sources differ: 13 or 5",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Exactly 9, one for each level of heaven",
+              "next": "b2b"
+            },
+            {
+              "label": "Just one, in the middle",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A Palace Museum researcher counts 13 gold dragons round the back; a book cited by Wikipedia gives five dragons coiled round the back and armrests.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the count given.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nine is the emperor's number.",
+            "truth": "Sources count 13 or 5.",
+            "evidence": "Palace Museum researcher; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "More than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "One big dragon would be easiest to see.",
+            "truth": "Sources count 13 or 5.",
+            "evidence": "Palace Museum researcher; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What wood is it made of?",
+          "choices": [
+            {
+              "label": "Pine from the palace gardens",
+              "next": "b3a"
+            },
+            {
+              "label": "Solid gold, no wood at all",
+              "next": "b3b"
+            },
+            {
+              "label": "Sources differ: nanmu or red sandalwood",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not pine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pines grow all over the palace.",
+            "truth": "Sources say nanmu or red sandalwood.",
+            "evidence": "Palace Museum researcher; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is wood under the gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shines like gold.",
+            "truth": "Sources say nanmu or red sandalwood.",
+            "evidence": "Palace Museum researcher; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A Palace Museum researcher says nanmu wood under lacquer and gold; Wikipedia says red sandalwood.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What stands right behind the throne?",
+          "choices": [
+            {
+              "label": "A window onto the garden",
+              "next": "b4a"
+            },
+            {
+              "label": "A big screen carved with dragons",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A statue of the first emperor",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No window there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Light comes into the hall.",
+            "truth": "A big screen carved with dragons.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A large screen stands behind the throne, carved with dragons."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No statue.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ancestors were honoured in palaces.",
+            "truth": "A big screen carved with dragons.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
