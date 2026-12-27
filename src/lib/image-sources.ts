@@ -79,6 +79,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-bathing-horses": "https://commons.wikimedia.org/wiki/File:Zhao_Mengfu._Bathing_Horses._28.1_x_155.5_cm_Palace_Museum%2C_Beijing..jpg",
   "palace-museum-wise-and-benevolent-women": "https://commons.wikimedia.org/wiki/File:Gu_Kaizhi._Wise_and_Benevolent_Women._Scroll._Song_copy_of_4_century_work._Palace_museum%2C_Beizing.jpg",
   "palace-museum-ode-to-the-nymph-of-the-luo-river": "https://commons.wikimedia.org/wiki/File:%E8%B5%B5%E5%AD%9F%E9%A0%AB%E8%A1%8C%E4%B9%A6%E6%B4%9B%E7%A5%9E%E8%B5%8B%E5%8D%B7.png",
+  "palace-museum-landscapes-of-the-four-seasons": "https://commons.wikimedia.org/wiki/File:%E5%88%98%E6%9D%BE%E5%B9%B4%E5%9B%9B%E6%99%AF%E5%B1%B1%E6%B0%B4%E5%9B%BE%E5%8D%B7.png",
   "palace-museum-jade-mountain-yu-taming-the-flood": "https://www.dpm.org.cn/collection/jade/228206.html",
   "palace-museum-cup-of-eternal-stability": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg",
   "palace-museum-qianlong-emperor-in-ceremonial-armour": "https://commons.wikimedia.org/wiki/File:The_Qianlong_Emperor_in_Ceremonial_Armour_on_Horseback.jpg",
