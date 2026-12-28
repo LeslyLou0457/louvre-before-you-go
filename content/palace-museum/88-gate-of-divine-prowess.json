@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-gate-of-divine-prowess",
+    "title": "The Gate of Divine Prowess",
+    "artist": "Built for the Ming emperors",
+    "year": "Built 1420",
+    "image": "/images/palace-museum-gate-of-divine-prowess.jpg",
+    "imageCredit": "Photo: kallgan, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Wood, brick, marble and glazed tile",
+    "dimensions": "31 m high",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236456.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-gate-of-divine-prowess-1",
+      "order": 1,
+      "title": "The back door",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The palace's north gate, built in 1420, was first called the Black Tortoise Gate and renamed to avoid the Kangxi Emperor's name; workers and girls chosen for the palace came in this way.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236456.html",
+        "https://en.wikipedia.org/wiki/Gate_of_Divine_Prowess"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall gate tower on a thick wall, with three arched passages below: one of the gates of the palace, built in 1420.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Not the grand front door. Something more everyday."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which side of the palace is it on?",
+          "choices": [
+            {
+              "label": "The north",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The south",
+              "next": "b1b"
+            },
+            {
+              "label": "The west",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It is the palace's north gate, its back door.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That is the Meridian Gate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The south gate is the best known.",
+            "truth": "The north.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The palace has gates on every side.",
+            "truth": "The north.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was it first called in the Ming?",
+          "choices": [
+            {
+              "label": "The Gate of Supreme Harmony",
+              "next": "b2a"
+            },
+            {
+              "label": "The Gate of Heavenly Peace",
+              "next": "b2b"
+            },
+            {
+              "label": "The Black Tortoise Gate",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is a gate of the Outer Court.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many palace names use \"Harmony\".",
+            "truth": "The Black Tortoise Gate.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is another gate.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is Beijing's best-known gate name.",
+            "truth": "The Black Tortoise Gate.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In the Ming it was Xuanwu Men, the Gate of the Black Tortoise.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why was the name changed in the Qing?",
+          "choices": [
+            {
+              "label": "A fire destroyed the old tablet",
+              "next": "b3a"
+            },
+            {
+              "label": "To avoid the Kangxi Emperor's personal name",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The tortoise was an unlucky sign",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a fire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Palace buildings often burned.",
+            "truth": "To avoid the emperor's name.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Kangxi's name was Xuanye, so the character xuan could no longer be used, and the gate became Shenwu Men.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like folklore.",
+            "truth": "To avoid the emperor's name.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who came into the palace through this gate?",
+          "choices": [
+            {
+              "label": "Palace workers, and girls sent for selection as consorts",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Foreign envoys bringing tribute",
+              "next": "b4b"
+            },
+            {
+              "label": "Only the emperor, after victories",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. As the back gate it handled everyday comings and goings, and girls sent to be chosen as consorts entered here."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not by this gate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Envoys did visit the palace.",
+            "truth": "Workers and girls for selection.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Divine Prowess\" sounds military.",
+            "truth": "Workers and girls for selection.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

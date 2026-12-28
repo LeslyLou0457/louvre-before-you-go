@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-qianlong-garden",
+    "title": "The Qianlong Garden",
+    "artist": "Built for the Qianlong Emperor",
+    "year": "Qing dynasty, Qianlong reign (1770s)",
+    "image": "/images/palace-museum-qianlong-garden.jpg",
+    "imageCredit": "Photo: Gagaboys, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Garden with halls, pavilions and rockeries",
+    "dimensions": "About 160 × 40 m",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236440.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-qianlong-garden-1",
+      "order": 1,
+      "title": "A garden for retirement",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Built in the 1770s for the Qianlong Emperor to enjoy after he gave up the throne, the garden is a narrow strip of four courtyards, with a stream for floating cups in the first.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236440.html",
+        "https://en.wikipedia.org/wiki/Palace_of_Tranquil_Longevity"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the north-east of the palace, a long, narrow garden of rocks and pavilions.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "An emperor planning for his old age."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did the Qianlong Emperor build the garden?",
+          "choices": [
+            {
+              "label": "To enjoy after he gave up the throne",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "For his mother's birthday",
+              "next": "b1b"
+            },
+            {
+              "label": "To grow food for the palace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was built for his retirement, for the years after he gave up power.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not for her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a fine gift.",
+            "truth": "For his retirement.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gardens can grow food.",
+            "truth": "For his retirement.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How is the long, narrow garden laid out?",
+          "choices": [
+            {
+              "label": "One big lake with islands",
+              "next": "b2a"
+            },
+            {
+              "label": "Two halves, one for each season",
+              "next": "b2b"
+            },
+            {
+              "label": "Four courtyards, one after another",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No lake.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many gardens are built around water.",
+            "truth": "Four courtyards, one after another.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gardens are often planned by season.",
+            "truth": "Four courtyards, one after another.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The garden runs north to south as four courtyards.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What unusual water feature is in the first courtyard?",
+          "choices": [
+            {
+              "label": "A fountain from Europe",
+              "next": "b3a"
+            },
+            {
+              "label": "A winding stream for floating cups",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A pond for goldfish",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a fountain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fountains are a garden classic.",
+            "truth": "A stream for floating cups.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A pavilion there has a carved channel of water for floating cups.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Garden ponds often hold goldfish.",
+            "truth": "A stream for floating cups.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When was building begun?",
+          "choices": [
+            {
+              "label": "1771 or 1772: sources differ",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "1420, with the first palace",
+              "next": "b4b"
+            },
+            {
+              "label": "The 1900s, after the empire",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Wikipedia says work on the palace began in 1771; the Palace Museum says the garden was built in 1772–1776."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most of the palace dates from 1420.",
+            "truth": "The 1770s: 1771 or 1772.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks well kept.",
+            "truth": "The 1770s: 1771 or 1772.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
