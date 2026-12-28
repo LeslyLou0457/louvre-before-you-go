@@ -412,6 +412,12 @@
 //                back, wide eyes, thin waxed moustache turned up at the points.
 //   warhol       Andy Warhol, photographs of the 1970s-80s: shaggy silver-white wig,
 //                pale skin, black turtleneck.
+//   rousseau     Henri Rousseau, Myself, Portrait-Landscape (1890): black beret,
+//                full dark beard and moustache, dark coat.
+//   matisse      Henri Matisse, photographs of c. 1910-1913: combed brown hair,
+//                short reddish beard, round gold-rimmed glasses.
+//   mondrian     Piet Mondrian, photographs of the 1940s in New York: grey hair
+//                combed back, clean-shaven, round glasses, dark suit and tie.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-dream",
+    "title": "The Dream",
+    "artist": "Henri Rousseau",
+    "year": "1910",
+    "image": "/images/moma-the-dream.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "204.5 × 298.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79277"
+  },
+  "speakers": {
+    "rousseau": {
+      "name": "Henri Rousseau",
+      "kind": "artist",
+      "avatar": "rousseau"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-dream-1",
+      "order": 1,
+      "title": "A sofa in the jungle",
+      "start": "n1",
+      "narrator": "rousseau",
+      "takeaway": "Rousseau's last completed work, shown at the Salon des Indépendants in spring 1910 months before his death, puts a nude woman on a sofa inside a moonlit jungle. Rousseau explained she is dreaming she is in the jungle. After years of mockery, Apollinaire wrote that nobody would laugh this year. Nelson A. Rockefeller gave it to MoMA in 1954.",
+      "sources": [
+        "https://www.moma.org/collection/works/79277",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Dream_(Rousseau)",
+        "https://en.wikipedia.org/wiki/Henri_Rousseau",
+        "https://www.theartstory.org/artist/rousseau-henri/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A jungle at night, nearly three metres wide: huge leaves, lotus flowers, birds, monkeys, an elephant, two lions, a snake, a flute player in the shadows. And on the left, a woman on a red sofa.",
+          "voice": {
+            "speaker": "rousseau",
+            "kind": "imagined",
+            "text": "My biggest jungle. Count the animals, then look at the sofa."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is there a sofa in the jungle?",
+          "choices": [
+            {
+              "label": "Rousseau forgot to paint it out",
+              "next": "b1a"
+            },
+            {
+              "label": "It was his studio sofa, brought into a real jungle trip",
+              "next": "b1b"
+            },
+            {
+              "label": "She is dreaming: asleep on a sofa, she dreams of the jungle",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was meant.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks out of place.",
+            "truth": "Rousseau explained she is on a sofa in Paris, dreaming of the jungle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He never went to a jungle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The detail looks observed.",
+            "truth": "A dream; he never left France.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Rousseau explained that the woman on the couch is dreaming she hears a flute player in the jungle. The title says it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was this painting in Rousseau's life?",
+          "choices": [
+            {
+              "label": "His last completed work, shown months before he died",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "His first painting",
+              "next": "b2b"
+            },
+            {
+              "label": "A copy he made in the Louvre",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was shown at the Salon des Indépendants in spring 1910; he died that September.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He had painted for over twenty years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its style can look untrained.",
+            "truth": "His last completed work.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "All his own invention.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did hold a licence to copy paintings at the Louvre.",
+            "truth": "His own last completed work.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Critics had often mocked Rousseau. What did the poet Apollinaire write about this one?",
+          "choices": [
+            {
+              "label": "That it belonged in a children's book",
+              "next": "b3a"
+            },
+            {
+              "label": "That it radiated beauty, and nobody would laugh this year",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: Apollinaire never saw it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was the kind of mockery he had had before.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Critics had ridiculed his jungles.",
+            "truth": "Apollinaire praised its beauty.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Guillaume Apollinaire wrote that the picture radiates beauty, and that he believed nobody would laugh this year. In 1954 Nelson A. Rockefeller gave it to MoMA."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He saw it and wrote about it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Not every critic reviewed every Salon.",
+            "truth": "He praised it.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

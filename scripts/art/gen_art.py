@@ -1851,6 +1851,52 @@ g += E(84, 117, 5, 3, "#F0B4A6") + E(116, 117, 5, 3, "#F0B4A6")
 g += nose(115, "#D8A890")
 NEW["warhol"] = (g, eyes(104, c="#5A6A78"), mouth(130, "#C88A80"))
 
+# ---- MoMA heads, batch 2 (December 2026) ----
+# --- Henri Rousseau: Myself, Portrait-Landscape, 1890, National Gallery Prague (self-portrait):
+# black beret, dark hair, a full dark beard and moustache, dark coat, white collar.
+g = P(SH, "#22232A") + P("M86,150 Q100,158 114,150 L111,142 Q100,150 89,142Z", "#F2EEE4") + P(NECK, "#E6BE98")
+g += P(FACE, "#EAC4A0")
+g += P(blob(70, 94, 5, 10, 1541, .2, 8), "#2A2220") + P(blob(130, 94, 5, 10, 1542, .2, 8), "#2A2220")
+g += P("M66,110 C64,138 80,160 100,162 C120,160 136,138 134,110 C126,124 116,132 100,133 C84,132 74,124 66,110Z", "#2A2220")
+g += P("M84,126 C90,119 97,120 100,123 C103,120 110,119 116,126 C110,129 105,127 100,127 C95,127 90,129 84,126Z", "#2A2220")
+# the beret, worn flat and a little to one side
+g += P("M60,82 C58,64 80,50 104,50 C128,50 146,62 142,80 C130,74 116,72 100,72 C84,72 70,76 60,82Z", "#1C1C22")
+g += P(blob(102, 50, 4, 3, 1543, .2, 6), "#1C1C22")
+g += S("M80,96 C85,93 91,93 95,96", "#2A2220", 2.6, .9) + S("M105,96 C109,93 115,93 120,96", "#2A2220", 2.6, .9)
+g += E(84, 114, 5, 3, "#DE9A84") + E(116, 114, 5, 3, "#DE9A84")
+g += nose(113, "#C98F70")
+NEW["rousseau"] = (g, eyes(104, c="#2A2220"), mouth(134, "#B85A4A"))
+
+# --- Henri Matisse: photographs of c. 1910-1913 (e.g. Alvin Langdon Coburn, 1913): receding
+# brown hair parted and combed flat, a short full reddish-brown beard, small round
+# gold-rimmed glasses; dark suit, white collar, tie.
+g = P(SH, "#3A3630") + P("M86,150 Q100,158 114,150 L111,142 Q100,150 89,142Z", "#F2EEE4") + P("M97,148 L100,166 L103,148Z", "#7A4A2A") + P(NECK, "#EAC4A0")
+g += P(FACE, "#EEC8A6")
+g += P("M70,88 C70,70 84,60 100,60 C116,60 130,70 130,88 C124,80 116,76 104,77 C92,76 80,80 70,88Z", "#7A5232")
+g += P(blob(70, 96, 4, 9, 1551, .2, 8), "#7A5232") + P(blob(130, 96, 4, 9, 1552, .2, 8), "#7A5232")
+g += P("M70,110 C70,136 84,154 100,156 C116,154 130,136 130,110 C124,124 114,132 100,133 C86,132 76,124 70,110Z", "#9A5E34")
+g += P("M84,126 C90,119 97,120 100,123 C103,120 110,119 116,126 C110,129 105,127 100,127 C95,127 90,129 84,126Z", "#9A5E34")
+g += S("M80,97 C85,94 91,94 95,97", "#7A5232", 2.2, .9) + S("M105,97 C109,94 115,94 120,97", "#7A5232", 2.2, .9)
+gl = '<circle cx="87" cy="104" r="7.5" fill="none" stroke="#B8902E" stroke-width="1.5"/><circle cx="113" cy="104" r="7.5" fill="none" stroke="#B8902E" stroke-width="1.5"/>'
+gl += S("M94.5,104 L105.5,104", "#B8902E", 1.4, .9) + S("M79.5,103 L70,100", "#B8902E", 1.2, .8) + S("M120.5,103 L130,100", "#B8902E", 1.2, .8)
+g += E(84, 116, 5, 3, "#E09A86") + E(116, 116, 5, 3, "#E09A86")
+g += nose(114, "#CC9274") + gl
+NEW["matisse"] = (g, eyes(104, s=2.3, c="#3A3028"), mouth(133, "#A85A48"))
+
+# --- Piet Mondrian: photographs of the 1940s in New York (e.g. Arnold Newman, 1942): grey hair
+# combed straight back, clean-shaven, long thin face, round glasses; dark suit, white shirt, tie.
+g = P(SH, "#2E3038") + P("M86,150 Q100,158 114,150 L111,142 Q100,150 89,142Z", "#F4F2EC") + P("M97,148 L100,168 L103,148Z", "#2A3A6A") + P(NECK, "#E8C6A6")
+g += P(FACE, "#EBCBAE")
+g += P("M70,92 C66,64 84,52 100,52 C118,52 136,62 130,92 C126,78 116,70 100,69 C86,70 74,78 70,92Z", "#A8A6A2")
+g += S("M80,62 C90,56 112,56 124,64", "#8E8C88", 1.4, .7) + S("M78,70 C90,63 110,63 124,70", "#8E8C88", 1.4, .7)
+g += S("M80,97 C85,95 91,95 95,97", "#8E8C88", 2, .9) + S("M105,97 C109,95 115,95 120,97", "#8E8C88", 2, .9)
+gl = '<circle cx="87" cy="104" r="7" fill="none" stroke="#1E1E22" stroke-width="1.8"/><circle cx="113" cy="104" r="7" fill="none" stroke="#1E1E22" stroke-width="1.8"/>'
+gl += S("M94,104 L106,104", "#1E1E22", 1.6, .9) + S("M80,103 L70,100", "#1E1E22", 1.4, .8) + S("M120,103 L130,100", "#1E1E22", 1.4, .8)
+g += S("M84,120 C86,126 88,130 90,132", "#C8A08A", 1.4, .6) + S("M116,120 C114,126 112,130 110,132", "#C8A08A", 1.4, .6)
+g += E(84, 116, 4.5, 2.8, "#E4A896") + E(116, 116, 4.5, 2.8, "#E4A896")
+g += nose(114, "#CE9A80") + gl
+NEW["mondrian"] = (g, eyes(104, s=2.3, c="#3A3A40"), mouth(132, "#B0645A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-hope-ii",
+    "title": "Hope, II",
+    "artist": "Gustav Klimt",
+    "year": "1907–08",
+    "image": "/images/moma-hope-ii.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil, gold, and platinum on canvas",
+    "dimensions": "110.5 × 110.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79792"
+  },
+  "speakers": {
+    "klimt": {
+      "name": "Gustav Klimt",
+      "kind": "artist",
+      "avatar": "klimt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-hope-ii-1",
+      "order": 1,
+      "title": "Gold, and a skull",
+      "start": "n1",
+      "narrator": "klimt",
+      "takeaway": "Klimt painted Hope, II in 1907–08, in his \"Golden Phase\", the years of The Kiss, using real gold and platinum. Its flat, patterned gold looks back to Byzantine mosaics like those he saw in Ravenna. A pregnant woman bows her head; a skull shows at her belly, and three women pray below. MoMA acquired it in 1978.",
+      "sources": [
+        "https://www.moma.org/collection/works/79792",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Hope_II",
+        "https://www.theartstory.org/artist/klimt-gustav/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman with closed eyes bows her head over her pregnant belly. Her robe is a field of gold and coloured shapes. At her feet, three women bow too.",
+          "voice": {
+            "speaker": "klimt",
+            "kind": "imagined",
+            "text": "Look at her face first. Then look closer at her robe."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the shine on her robe?",
+          "choices": [
+            {
+              "label": "Gold-coloured paint only",
+              "next": "b1a"
+            },
+            {
+              "label": "Real gold and platinum",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Pieces of gold mosaic glued on",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not only paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most \"gold\" in paintings is yellow paint.",
+            "truth": "Real gold and platinum, with oil paint.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. MoMA lists the medium as oil, gold and platinum on canvas.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No mosaic tiles.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a mosaic.",
+            "truth": "Gold and platinum on canvas.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Klimt find the idea of flat gold backgrounds?",
+          "choices": [
+            {
+              "label": "In Byzantine mosaics, like those he saw in Ravenna",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In Japanese woodblock prints",
+              "next": "b2b"
+            },
+            {
+              "label": "Nowhere: he invented it from scratch",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Klimt saw the gold mosaics of Ravenna in Italy in 1903; this is one of the works of his \"Golden Phase\", the same years as The Kiss.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Many artists loved them, but the gold came from elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Japanese prints shaped much art of the time.",
+            "truth": "Byzantine mosaics, such as those in Ravenna.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He drew on very old art.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks startlingly new.",
+            "truth": "Byzantine mosaics.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look again at her belly, among the patterns.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What appears there?",
+          "choices": [
+            {
+              "label": "A sleeping baby",
+              "next": "b3a"
+            },
+            {
+              "label": "A sun",
+              "next": "b3b"
+            },
+            {
+              "label": "A human skull",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a baby.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is pregnant.",
+            "truth": "A human skull.",
+            "evidence": "Wikipedia; the painting itself."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a sun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The robe is full of round shapes.",
+            "truth": "A skull.",
+            "evidence": "Wikipedia; the painting itself."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A skull, a sign of death next to new life: perhaps the dangers of giving birth, perhaps a reminder that all must die. MoMA acquired the painting in 1978."
+        }
+      }
+    }
+  ]
+}
