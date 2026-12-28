@@ -2338,6 +2338,20 @@ g += E(84, 117, 4.5, 2.8, "#E0A08A") + E(116, 117, 4.5, 2.8, "#E0A08A")
 g += nose(114, "#C8907A")
 NEW["breuer"] = (g, eyes(104, s=2.5, c="#2E2622"), mouth(134, "#A8584A"))
 
+# ---- MoMA heads, batch 12 (December 2026) ----
+# --- Auguste Rodin: photographs of the 1890s-1900s: close-cropped greying hair, heavy brows,
+# a long full beard going grey-white; dark coat.
+g = P(SH, "#2E2C2A") + P(NECK, "#E2BC9C")
+g += P(FACE, "#E6C2A2")
+g += P("M68,88 C64,62 82,50 100,50 C118,50 136,62 132,88 C126,76 116,70 100,70 C84,70 74,76 68,88Z", "#9A948A")
+g += P("M70,108 C66,140 80,176 100,182 C120,176 134,140 130,108 C124,122 112,128 100,128 C88,128 76,122 70,108Z", "#C8C2B6")
+g += S("M84,140 C86,156 92,168 98,176", "#A8A296", 1.4, .6) + S("M116,140 C114,156 108,168 102,176", "#A8A296", 1.4, .6)
+g += P("M82,126 C88,119 100,121 100,122 C100,121 112,119 118,126 C112,129 104,127 100,127 C96,127 88,129 82,126Z", "#B0AA9E")
+g += S("M79,94 C85,90 91,90 96,93", "#7A746A", 3.2, .95) + S("M104,93 C109,90 115,90 121,94", "#7A746A", 3.2, .95)
+g += E(84, 114, 4.2, 2.6, "#D89A84") + E(116, 114, 4.2, 2.6, "#D89A84")
+g += nose(114, "#C08A6C")
+NEW["rodin"] = (g, eyes(104, s=2.4, c="#4A4A50"), mouth(133, "#B07A6A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

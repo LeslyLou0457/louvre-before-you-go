@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-olive-trees",
+    "title": "The Olive Trees",
+    "artist": "Vincent van Gogh",
+    "year": "Saint Rémy, June–July 1889",
+    "image": "/images/moma-the-olive-trees.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72.6 × 91.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80013"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-olive-trees-1",
+      "order": 1,
+      "title": "Trees that move like waves",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Van Gogh painted The Olive Trees at Saint-Rémy in June–July 1889, while he was a patient at the asylum there, the same summer as The Starry Night, which also hangs at MoMA. Here the trees, hills and sky all flow in the same rolling brushstrokes.",
+      "sources": [
+        "https://www.moma.org/collection/works/80013",
+        "https://www.moma.org/collection/works/79802",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Olive_Trees_(Van_Gogh_series)",
+        "https://www.theartstory.org/artist/van-gogh-vincent/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Twisted olive trees on a rolling slope, blue mountains behind, and a white cloud curling across the sky. Everything moves.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "The olive trees never keep still. So neither does my brush."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Van Gogh living when he painted it?",
+          "choices": [
+            {
+              "label": "In Paris, with his brother",
+              "next": "b1a"
+            },
+            {
+              "label": "In the Netherlands, at home",
+              "next": "b1b"
+            },
+            {
+              "label": "At the asylum in Saint-Rémy",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He had lived there, earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did live with Theo in Paris.",
+            "truth": "The asylum at Saint-Rémy.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not there in 1889.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was Dutch.",
+            "truth": "Saint-Rémy, in the south of France.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He painted the trees around the clinic on his walks.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous MoMA painting did he make the same summer?",
+          "choices": [
+            {
+              "label": "The Starry Night",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Sunflowers",
+              "next": "b2b"
+            },
+            {
+              "label": "The Potato Eaters",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Starry Night is dated Saint Rémy, June 1889; both now hang at MoMA.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The sunflowers came earlier, in Arles, and are not at MoMA.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His most famous flowers.",
+            "truth": "The Starry Night.",
+            "evidence": "MoMA's collection records; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Much earlier, in the Netherlands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another famous Van Gogh.",
+            "truth": "The Starry Night.",
+            "evidence": "MoMA's collection records; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What rises behind the olive trees?",
+          "choices": [
+            {
+              "label": "The sea",
+              "next": "b3a"
+            },
+            {
+              "label": "A range of mountains",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A town",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not water: hills.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The blue waves of colour.",
+            "truth": "Mountains.",
+            "evidence": "Wikipedia; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Blue mountains under a curling white cloud; this painting is also known as Olive Trees in a Mountainous Landscape."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No houses here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Saint-Rémy is a town.",
+            "truth": "Mountains.",
+            "evidence": "Wikipedia; the photo."
+          }
+        }
+      }
+    }
+  ]
+}

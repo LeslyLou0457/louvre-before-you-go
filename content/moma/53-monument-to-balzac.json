@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-monument-to-balzac",
+    "title": "Monument to Balzac",
+    "artist": "Auguste Rodin",
+    "year": "1898 (cast 1954)",
+    "image": "/images/moma-monument-to-balzac.jpg",
+    "imageCredit": "Another cast (Musée Rodin, Paris) · Photo: Beyond My Ken, Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Bronze",
+    "dimensions": "282 × 122.5 × 104.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80862"
+  },
+  "speakers": {
+    "rodin": {
+      "name": "Auguste Rodin",
+      "kind": "artist",
+      "avatar": "rodin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-monument-to-balzac-1",
+      "order": 1,
+      "title": "A writer wrapped in his robe",
+      "start": "n1",
+      "narrator": "rodin",
+      "takeaway": "The Société des Gens de Lettres, the writers' society Balzac had helped found, commissioned this monument; Émile Zola backed Rodin for it. Rodin promised it in 18 months but took seven years, reading Balzac and studying models from his home region. The plaster shown in 1898 gave the spirit of the man, not his likeness: a towering figure wrapped in his writing robe. The society rejected it, and Rodin kept it. MoMA's bronze was cast in 1954.",
+      "sources": [
+        "https://www.moma.org/collection/works/80862",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Monument_to_Balzac",
+        "https://www.theartstory.org/artist/rodin-auguste/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A giant figure wrapped in a long robe, leaning back. Only the head comes out: rough, craggy, with deep-set eyes.",
+          "voice": {
+            "speaker": "rodin",
+            "kind": "imagined",
+            "text": "Not his waistcoat, not his buttons. His force."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who backed Rodin for the commission?",
+          "choices": [
+            {
+              "label": "Victor Hugo",
+              "next": "b1a"
+            },
+            {
+              "label": "Émile Zola",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Balzac himself",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Another great writer, but not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The most famous French writer of the age.",
+            "truth": "Émile Zola.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. As the new president of the writers' society, Zola supported Rodin.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Balzac had died in 1850.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is his monument.",
+            "truth": "Zola backed Rodin.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Rodin promised it in 18 months. How long did it take?",
+          "choices": [
+            {
+              "label": "Six weeks",
+              "next": "b2a"
+            },
+            {
+              "label": "Exactly 18 months",
+              "next": "b2b"
+            },
+            {
+              "label": "Seven years",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far longer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bronze statues can look effortless.",
+            "truth": "Seven years.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He missed the deadline badly.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That was the promise.",
+            "truth": "Seven years.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He read Balzac, travelled to his home region, and modelled many studies.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was Rodin trying to capture?",
+          "choices": [
+            {
+              "label": "Balzac's spirit and energy, not his exact looks",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A perfect photographic likeness",
+              "next": "b3b"
+            },
+            {
+              "label": "Balzac as a Roman emperor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He moved away from a physical portrait toward the force of the man.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He studied photos, but the aim was different.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Monuments usually copy faces.",
+            "truth": "The idea and energy of the writer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No toga or laurel; a writing robe.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old monuments did dress heroes as Romans.",
+            "truth": "His own writing robe.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did the writers' society do in 1898?",
+          "choices": [
+            {
+              "label": "Put it up in front of the Paris Opera",
+              "next": "b4a"
+            },
+            {
+              "label": "Rejected it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Paid double for it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It now stands on a Paris boulevard.",
+            "truth": "They rejected it.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Critics attacked the plaster, the society refused it, and Rodin kept it at his home."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is now famous.",
+            "truth": "They rejected it.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

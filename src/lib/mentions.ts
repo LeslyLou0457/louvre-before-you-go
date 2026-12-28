@@ -205,6 +205,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["rietveld", "Gerrit Rietveld", /\bRietveld\b/],
   ["mies", "Ludwig Mies van der Rohe", /\bMies\b/],
   ["breuer", "Marcel Breuer", /\bBreuer\b/],
+  ["rodin", "Auguste Rodin", /\bRodin\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
