@@ -412,6 +412,40 @@
 //                back, wide eyes, thin waxed moustache turned up at the points.
 //   warhol       Andy Warhol, photographs of the 1970s-80s: shaggy silver-white wig,
 //                pale skin, black turtleneck.
+//   rousseau     Henri Rousseau, Myself, Portrait-Landscape (1890): black beret,
+//                full dark beard and moustache, dark coat.
+//   matisse      Henri Matisse, photographs of c. 1910-1913: combed brown hair,
+//                short reddish beard, round gold-rimmed glasses.
+//   mondrian     Piet Mondrian, photographs of the 1940s in New York: grey hair
+//                combed back, clean-shaven, round glasses, dark suit and tie.
+//   boccioni     Umberto Boccioni, photographs of c. 1912-1913: thick black hair
+//                brushed up, full dark moustache, high white collar.
+//   klee         Paul Klee, photographs of the 1910s-20s: dark hair, short dark
+//                beard and moustache, large dark eyes.
+//   stieglitz    Alfred Stieglitz, photographs of his later years: wild white-grey
+//                hair, grey moustache, small rimless glasses.
+//   chagall      Marc Chagall, photographs of c. 1910-1920: thick curly brown hair,
+//                light grey-blue eyes, clean-shaven, dark smock.
+//   hopper       Edward Hopper, photographs of the 1930s-1950s: long face, bald crown,
+//                grey-brown hair at the sides, dark suit and tie.
+//   riis         Jacob Riis, photographs of c. 1890-1905: short brown hair, large
+//                drooping moustache, round steel-rimmed glasses.
+//   lange        Dorothea Lange, photographs of the 1930s: short dark wavy bob, strong
+//                brows, dark jacket over an open collar.
+//   malevich     Kazimir Malevich, photographs of the 1910s-1920s: short-cropped dark
+//                hair receding at the temples, broad face, clean-shaven.
+//   weston       Edward Weston, photographs of the 1920s-1940s: dark hair receding
+//                from a high forehead, round face, clean-shaven.
+//   adams        Ansel Adams, photographs of the 1930s-1950s: full dark beard,
+//                broad-brimmed felt hat, open-collared work shirt.
+//   strand       Paul Strand, photographs of the 1910s-1920s: dark hair combed back,
+//                oval face, clean-shaven, dark tie.
+//   kahlo        Frida Kahlo, photographs of the 1930s-1940s: black hair pinned up in
+//                braids with red flowers, joined dark eyebrows, gold earrings.
+//   wyeth        Andrew Wyeth, photographs of the 1940s: light brown hair combed back,
+//                long slim face, brown jacket.
+//   pollock      Jackson Pollock, photographs of c. 1950: bald crown, furrowed brow,
+//                stubble, denim jacket over a white T-shirt.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

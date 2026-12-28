@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-one-number-31-1950",
+    "title": "One: Number 31, 1950",
+    "artist": "Jackson Pollock",
+    "year": "1950",
+    "image": "/images/moma-one-number-31-1950.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil and enamel paint on canvas",
+    "dimensions": "269.5 × 530.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78386"
+  },
+  "speakers": {
+    "pollock": {
+      "name": "Jackson Pollock",
+      "kind": "artist",
+      "avatar": "pollock"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-one-number-31-1950-1",
+      "order": 1,
+      "title": "Painting from inside the canvas",
+      "start": "n1",
+      "narrator": "pollock",
+      "takeaway": "One: Number 31, 1950 is one of Pollock's largest drip paintings, more than five metres wide. He laid the canvas on the floor, walked around it and flung and dripped paint from sticks and stiff brushes, working from all four sides.",
+      "sources": [
+        "https://www.moma.org/collection/works/78386",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/One:_Number_31,_1950",
+        "https://www.theartstory.org/artist/pollock-jackson/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Five metres of tangled lines: black, white, tan, grey, blue. No centre, no figure, no horizon. Step back, then step close.",
+          "voice": {
+            "speaker": "pollock",
+            "kind": "imagined",
+            "text": "No start, no finish. Just the rhythm."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was the canvas while he painted?",
+          "choices": [
+            {
+              "label": "On a tall easel",
+              "next": "b1a"
+            },
+            {
+              "label": "Flat on the floor",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Pinned to the ceiling",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not upright.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters usually use easels.",
+            "truth": "Flat on the floor.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He worked on the floor so he could walk around it, work from all four sides and, in his words, be in the painting.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Never the ceiling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paint drips down.",
+            "truth": "On the floor.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did the paint get onto the canvas?",
+          "choices": [
+            {
+              "label": "Flung and dripped from sticks and stiff brushes",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Sprayed with an airbrush",
+              "next": "b2b"
+            },
+            {
+              "label": "Printed by machine",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He rarely let the brush touch the canvas; paint fell and splashed from sticks, brushes and other tools.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No spray gun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine speckles.",
+            "truth": "Dripped and flung.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Every line is by hand.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks too complex for a hand.",
+            "truth": "Dripped and flung by hand.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What paint did he use, besides oil?",
+          "choices": [
+            {
+              "label": "Watercolour",
+              "next": "b3a"
+            },
+            {
+              "label": "Gold leaf",
+              "next": "b3b"
+            },
+            {
+              "label": "Enamel, a glossy house paint",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not used here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It drips easily.",
+            "truth": "Oil and enamel.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some lines shine.",
+            "truth": "Oil and enamel.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Oil and enamel paint, which is why some lines shine more than others."
+        }
+      }
+    }
+  ]
+}

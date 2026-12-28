@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-broadway-boogie-woogie",
+    "title": "Broadway Boogie Woogie",
+    "artist": "Piet Mondrian",
+    "year": "1942–43",
+    "image": "/images/moma-broadway-boogie-woogie.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "127 × 127 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78682"
+  },
+  "speakers": {
+    "mondrian": {
+      "name": "Piet Mondrian",
+      "kind": "artist",
+      "avatar": "mondrian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-broadway-boogie-woogie-1",
+      "order": 1,
+      "title": "A city in squares",
+      "start": "n1",
+      "narrator": "mondrian",
+      "takeaway": "Mondrian painted Broadway Boogie Woogie in 1942–43, after settling in New York in 1940. His earlier black grid became lines of small coloured blocks, inspired by the grid of Manhattan and by boogie-woogie, the jazz he loved. He died in New York in February 1944; MoMA had it from 1943.",
+      "sources": [
+        "https://www.moma.org/collection/works/78682",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Broadway_Boogie_Woogie",
+        "https://en.wikipedia.org/wiki/Piet_Mondrian",
+        "https://www.theartstory.org/artist/mondrian-piet/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A square canvas, crossed by yellow lines broken into tiny blocks of red, blue and grey.",
+          "voice": {
+            "speaker": "mondrian",
+            "kind": "imagined",
+            "text": "Stand back, then come close. It moves."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Mondrian living when he painted it?",
+          "choices": [
+            {
+              "label": "Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b1b"
+            },
+            {
+              "label": "New York, where he had settled in 1940",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He had lived there, before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He spent many years in Paris.",
+            "truth": "New York, where he settled in 1940.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He was Dutch, but not there then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was born in the Netherlands.",
+            "truth": "New York.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He left Europe before the war, spent two years in London, and settled in New York in 1940.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the coloured lines replace in his earlier paintings?",
+          "choices": [
+            {
+              "label": "Thick black lines",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Curved lines",
+              "next": "b2b"
+            },
+            {
+              "label": "Rows of white squares",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His famous earlier grids were thick black lines; here the lines themselves are colour, made of small adjoining blocks.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He did not paint curves in these grids.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting feels as lively as traffic.",
+            "truth": "Straight, thick black lines.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "White there was, but the lines were black.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is plenty of white between the lines.",
+            "truth": "Thick black lines.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And the title? What inspired it?",
+          "choices": [
+            {
+              "label": "A Broadway musical of that name",
+              "next": "b3a"
+            },
+            {
+              "label": "Manhattan's grid of streets, and boogie-woogie jazz",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A dance studio he ran",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No such musical lies behind it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Broadway means theatres.",
+            "truth": "The city grid and boogie-woogie music.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The street grid of Manhattan and boogie-woogie, a style of jazz he loved. He died in New York in February 1944."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did not run one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Boogie-woogie was danced.",
+            "truth": "Manhattan and boogie-woogie music.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

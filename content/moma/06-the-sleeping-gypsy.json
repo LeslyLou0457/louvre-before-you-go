@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-sleeping-gypsy",
+    "title": "The Sleeping Gypsy",
+    "artist": "Henri Rousseau",
+    "year": "1897",
+    "image": "/images/moma-the-sleeping-gypsy.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "129.5 × 200.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80172"
+  },
+  "speakers": {
+    "rousseau": {
+      "name": "Henri Rousseau",
+      "kind": "artist",
+      "avatar": "rousseau"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-sleeping-gypsy-1",
+      "order": 1,
+      "title": "The lion that did not bite",
+      "start": "n1",
+      "narrator": "rousseau",
+      "takeaway": "Rousseau, a self-taught former customs officer who never left France, painted a lion sniffing a sleeping wanderer in a moonlit desert in 1897. He tried to sell it to his hometown, Laval; it was so unlike his other work that some later called it a forgery. Mrs. Simon Guggenheim gave it to MoMA in 1939.",
+      "sources": [
+        "https://www.moma.org/collection/works/80172",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Sleeping_Gypsy",
+        "https://en.wikipedia.org/wiki/Henri_Rousseau",
+        "https://www.theartstory.org/artist/rousseau-henri/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A moonlit desert. A woman in a striped robe sleeps beside a mandolin and a water jar. A lion has come close and sniffs her.",
+          "voice": {
+            "speaker": "rousseau",
+            "kind": "imagined",
+            "text": "Do not worry for her. My lion only sniffs."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Rousseau say the lion would do?",
+          "choices": [
+            {
+              "label": "Wake her with a roar",
+              "next": "b1a"
+            },
+            {
+              "label": "Sniff her, and leave her unharmed",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Guard her through the night, as her pet",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She sleeps on.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lions roar.",
+            "truth": "In his own description, the lion sniffs her but does not eat her.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In his own description the lion picks up her scent but does not devour her.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not her pet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene feels calm.",
+            "truth": "A passing lion that sniffs and does not devour her.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Rousseau never saw a desert, or a jungle. He never left France.",
+          "voice": {
+            "speaker": "rousseau",
+            "kind": "imagined",
+            "text": "I found my animals in Paris, at the Jardin des Plantes."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was Rousseau's job before he painted full time?",
+          "choices": [
+            {
+              "label": "Art teacher in Paris",
+              "next": "b2a"
+            },
+            {
+              "label": "Explorer in Africa",
+              "next": "b2b"
+            },
+            {
+              "label": "A customs officer collecting tolls in Paris",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He had no art training to teach.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters taught.",
+            "truth": "A toll and tax collector at the Paris customs; he was self-taught.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He never left France.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His deserts and jungles look like travel memories, and he told tall tales about his army days.",
+            "truth": "A customs officer in Paris.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. That job gave him his nickname, Le Douanier, the customs officer. He was self-taught and retired to paint full time at 49.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who did Rousseau first try to sell it to?",
+          "choices": [
+            {
+              "label": "The mayor of his hometown, Laval",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Louvre",
+              "next": "b3b"
+            },
+            {
+              "label": "An American collector",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He offered it to Laval, in north-western France, and sent the mayor a description of the scene. The town did not buy it.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the Louvre.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters dreamed of the Louvre.",
+            "truth": "His hometown, Laval.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "America came much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It ended up in New York.",
+            "truth": "His hometown, Laval.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When it turned up again in the 1920s, what did some people say?",
+          "choices": [
+            {
+              "label": "That it was painted by Picasso",
+              "next": "b4a"
+            },
+            {
+              "label": "That it was a forgery",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "That it was stolen from Laval",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Picasso was not the name given.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Picasso admired Rousseau.",
+            "truth": "Some called it a forgery.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was so unlike his other work that a controversy arose over whether it was a fake; some even named the painter André Derain. Mrs. Simon Guggenheim gave it to MoMA in 1939."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Laval never owned it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He had offered it to Laval.",
+            "truth": "Some called it a forgery.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-i-and-the-village",
+    "title": "I and the Village",
+    "artist": "Marc Chagall",
+    "year": "1911",
+    "image": "/images/moma-i-and-the-village.jpg",
+    "imageCredit": "via Wikipedia · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "192.1 × 151.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78984"
+  },
+  "speakers": {
+    "chagall": {
+      "name": "Marc Chagall",
+      "kind": "artist",
+      "avatar": "chagall"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-i-and-the-village-1",
+      "order": 1,
+      "title": "A village remembered in Paris",
+      "start": "n1",
+      "narrator": "chagall",
+      "takeaway": "Chagall, born near Vitebsk in a Jewish family, painted I and the Village in 1911 in Paris, from memory. Cubist shapes hold a fairy tale: a green-faced man, a big animal with a milking scene on its cheek, and a village where some figures stand upside down.",
+      "sources": [
+        "https://www.moma.org/collection/works/78984",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/I_and_the_Village",
+        "https://en.wikipedia.org/wiki/Marc_Chagall",
+        "https://www.theartstory.org/artist/chagall-marc/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A green face in profile. Facing him, a big pale animal. Between them a glowing little tree, and up top a row of houses and a church.",
+          "voice": {
+            "speaker": "chagall",
+            "kind": "imagined",
+            "text": "This is my village. I carried it with me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Chagall living when he painted his village?",
+          "choices": [
+            {
+              "label": "In the village itself",
+              "next": "b1a"
+            },
+            {
+              "label": "In New York",
+              "next": "b1b"
+            },
+            {
+              "label": "In Paris, painting from memory",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He was far away.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks painted on the spot.",
+            "truth": "In Paris, from memory.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He came to America much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is in New York now.",
+            "truth": "In Paris.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Most of his scenes of life in Vitebsk were painted while he lived in Paris.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Chagall was born near Vitebsk, in today's Belarus, into a Jewish family. His painting mixes Jewish and Eastern European folk tales.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The big animal: what is it? Sources describe it differently.",
+          "choices": [
+            {
+              "label": "A goat, sheep or cow, depending on the source",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A horse",
+              "next": "b2b"
+            },
+            {
+              "label": "A dragon",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right to hesitate. Wikipedia calls it a goat or sheep; The Art Story calls it a cow. Both see a small milking scene on its cheek.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No source reads it as a horse.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Long face and pale colour.",
+            "truth": "A goat or sheep (Wikipedia), a cow (The Art Story).",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It is a farm animal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fairy tales have dragons.",
+            "truth": "A farm animal.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Look up at the village. Two small figures in the fields, and one of them is upside down.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which styles shaped this dream village?",
+          "choices": [
+            {
+              "label": "Ancient Egyptian painting",
+              "next": "b3a"
+            },
+            {
+              "label": "Cubism, with bold Fauvist colour",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Photography-style realism",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Egyptian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Faces in profile.",
+            "truth": "Cubism, with Fauvist colour.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The shapes are cut up and overlapping like Cubism, but the mood is a playful fairy tale.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Nothing here is realistic.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows real memories.",
+            "truth": "Cubist construction, free colour.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why can figures float upside down here?",
+          "choices": [
+            {
+              "label": "It's a dream, not a map: size, colour and gravity are free",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He hung the canvas the wrong way",
+              "next": "b4b"
+            },
+            {
+              "label": "The village was on a steep hill",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Memories are reshaped by imagination, with no regard for natural colour, size or gravity."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The rest is upright.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Upside-down figures look like a mistake.",
+            "truth": "A playful, dreamlike choice.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a real slope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It explains a tilted view.",
+            "truth": "Dream logic.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

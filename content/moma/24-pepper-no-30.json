@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-pepper-no-30",
+    "title": "Pepper No. 30",
+    "artist": "Edward Weston",
+    "year": "1930",
+    "image": "/images/moma-pepper-no-30.jpg",
+    "imageCredit": "Later print by Cole Weston, via Wikimedia Commons · Public Domain",
+    "medium": "Gelatin silver print",
+    "dimensions": "24 × 19 cm",
+    "museumUrl": "https://www.moma.org/collection/works/58496"
+  },
+  "speakers": {
+    "weston": {
+      "name": "Edward Weston",
+      "kind": "artist",
+      "avatar": "weston"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-pepper-no-30-1",
+      "order": 1,
+      "title": "More than a pepper",
+      "start": "n1",
+      "narrator": "weston",
+      "takeaway": "In 1930 Edward Weston photographed a single green pepper inside a tin funnel, in sharp focus and strong light. It is the best known of the many peppers he photographed in his close-up still lifes, and it makes an ordinary vegetable look like sculpture.",
+      "sources": [
+        "https://www.moma.org/collection/works/58496",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Pepper_No._30",
+        "https://www.theartstory.org/artist/weston-edward/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "One pepper, twisted and gleaming, floats out of the dark. Every curve is sharp. A vegetable, made to look like sculpture.",
+          "voice": {
+            "speaker": "weston",
+            "kind": "imagined",
+            "text": "Look long enough and a pepper becomes a form."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the pepper sitting in?",
+          "choices": [
+            {
+              "label": "A white cloth backdrop",
+              "next": "b1a"
+            },
+            {
+              "label": "A tin funnel",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A black velvet box",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not in this picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Plain backdrops were usual.",
+            "truth": "A tin funnel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Laid on its side, the funnel's curved metal sends light back onto the pepper's contours.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No box.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The background is so dark.",
+            "truth": "A tin funnel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the late 1920s Weston began close-ups of single ordinary things, shells, vegetables, fruit, which he called still lifes.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Was this his only pepper photograph?",
+          "choices": [
+            {
+              "label": "No: he made dozens of pepper negatives",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Yes, a single lucky shot",
+              "next": "b2b"
+            },
+            {
+              "label": "No, exactly two",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Art Story counts at least 46 over two years; Weston himself guessed perhaps fifty. No. 30 is the most famous.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It came from a long series.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous photos often seem like one moment.",
+            "truth": "Dozens of pepper negatives.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far more than two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The number 30 seems odd.",
+            "truth": "Dozens.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How sharp is the whole pepper, front to back?",
+          "choices": [
+            {
+              "label": "Soft and dreamy, like a painting",
+              "next": "b3a"
+            },
+            {
+              "label": "Only the stem is sharp",
+              "next": "b3b"
+            },
+            {
+              "label": "Sharp all over, every curve crisp",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was the older Pictorialist look.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The glow looks soft.",
+            "truth": "Sharply focused.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The whole pepper is crisp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Close-ups often blur.",
+            "truth": "Sharp throughout.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Sharp focus and strong light make the skin's curves read like sculpture."
+        }
+      }
+    }
+  ]
+}

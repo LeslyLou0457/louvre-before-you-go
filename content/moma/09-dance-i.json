@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-dance-i",
+    "title": "Dance (I)",
+    "artist": "Henri Matisse",
+    "year": "Paris, early 1909",
+    "image": "/images/moma-dance-i.jpg",
+    "imageCredit": "Wikimedia Commons · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "260.4 × 390.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79124"
+  },
+  "speakers": {
+    "matisse": {
+      "name": "Henri Matisse",
+      "kind": "artist",
+      "avatar": "matisse"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-dance-i-1",
+      "order": 1,
+      "title": "Five in a ring",
+      "start": "n1",
+      "narrator": "matisse",
+      "takeaway": "Dance (I), painted in Paris in early 1909, is Matisse's full-size first version of a decorative panel on dance that the Russian collector Sergei Shchukin commissioned, with a second on music. The finished Dance went to Shchukin; this paler first version was given to MoMA by Nelson A. Rockefeller in honour of Alfred H. Barr, Jr.",
+      "sources": [
+        "https://www.moma.org/collection/works/79124",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Dance_(Matisse)",
+        "https://www.theartstory.org/artist/matisse-henri/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Five figures hold hands and dance in a ring on a green hill under a blue sky, almost four metres wide.",
+          "voice": {
+            "speaker": "matisse",
+            "kind": "imagined",
+            "text": "Three colours, five dancers, and room to move."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who asked Matisse for a painting of dance?",
+          "choices": [
+            {
+              "label": "A Russian collector, Sergei Shchukin",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Paris Opera, for its ballet",
+              "next": "b1b"
+            },
+            {
+              "label": "MoMA, for its opening",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Shchukin, who came to own dozens of Matisse's paintings, commissioned two big decorative panels: one on dance, one on music.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the Opera.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dance makes one think of ballet.",
+            "truth": "A Russian collector, Sergei Shchukin.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "MoMA opened twenty years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is at MoMA now.",
+            "truth": "Sergei Shchukin.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "So what is this canvas at MoMA?",
+          "choices": [
+            {
+              "label": "A copy made after Matisse died",
+              "next": "b2a"
+            },
+            {
+              "label": "The finished panel that went to Shchukin",
+              "next": "b2b"
+            },
+            {
+              "label": "Matisse's first, full-size version of the design",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Matisse painted it himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are two big Dances.",
+            "truth": "His own first version, of 1909.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That one went to Russia.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the same subject and size.",
+            "truth": "This is the first version.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In early 1909 he painted this first version, with paler colours and less detail; the finished Dance followed in 1910.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did it reach MoMA?",
+          "choices": [
+            {
+              "label": "MoMA bought it from Shchukin",
+              "next": "b3a"
+            },
+            {
+              "label": "A gift from Nelson A. Rockefeller, in honour of MoMA's first director Alfred Barr",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Matisse gave it to the museum",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Shchukin owned the other one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He commissioned the pair.",
+            "truth": "Nelson A. Rockefeller gave it, in honour of Alfred H. Barr, Jr.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Rockefeller gave it in honour of Alfred H. Barr, Jr., MoMA's first director, a great champion of Matisse."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not from Matisse.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes give works to museums.",
+            "truth": "A gift from Nelson A. Rockefeller.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

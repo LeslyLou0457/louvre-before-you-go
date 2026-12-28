@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-twittering-machine-die-zwitscher-maschine",
+    "title": "Twittering Machine (Die Zwitscher-Maschine)",
+    "artist": "Paul Klee",
+    "year": "1922",
+    "image": "/images/moma-twittering-machine-die-zwitscher-maschine.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil transfer drawing, watercolor, and ink on paper with gouache and ink borders on board",
+    "dimensions": "64.1 × 48.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/37347"
+  },
+  "speakers": {
+    "klee": {
+      "name": "Paul Klee",
+      "kind": "artist",
+      "avatar": "klee"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-twittering-machine-die-zwitscher-maschine-1",
+      "order": 1,
+      "title": "Birds on a crank",
+      "start": "n1",
+      "narrator": "klee",
+      "takeaway": "In 1922, while teaching at the Bauhaus, Klee drew four birds on a wire joined to a hand crank, as if they would sing when it turned. He drew it over a sheet coated in black oil paint, an \"oil transfer\". Readings differ, from playful toy to menace. The Nazis called it degenerate art; it was sold in 1939, and MoMA bought it that year.",
+      "sources": [
+        "https://www.moma.org/collection/works/37347",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Twittering_Machine",
+        "https://www.theartstory.org/artist/klee-paul/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four thin birds perch on a wavy wire over a blue-pink haze. Their beaks are open. The wire ends in a crank.",
+          "voice": {
+            "speaker": "klee",
+            "kind": "imagined",
+            "text": "Turn the handle, and they sing. Or do they?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Klee get the blurred black lines?",
+          "choices": [
+            {
+              "label": "With a fine brush and ink alone",
+              "next": "b1a"
+            },
+            {
+              "label": "By drawing over a sheet coated in black oil paint",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "With a typewriter",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not brush alone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The lines are thin and wobbly.",
+            "truth": "An oil transfer: he drew over a sheet coated in black oil paint.",
+            "evidence": "MoMA; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. This \"oil transfer\" pressed the black onto the paper below wherever his pencil went, giving the blurred lines and smudges.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No machine was used.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is called a machine.",
+            "truth": "An oil transfer drawing.",
+            "evidence": "MoMA; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was Klee working in 1922?",
+          "choices": [
+            {
+              "label": "At the Bauhaus, the German art school",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "At MoMA in New York",
+              "next": "b2b"
+            },
+            {
+              "label": "In a clock factory",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was teaching at the Bauhaus when he made it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "MoMA opened in 1929.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The drawing is in New York now.",
+            "truth": "The Bauhaus, in Germany.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He was an artist and teacher.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture looks like a mechanism.",
+            "truth": "The Bauhaus.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is it a happy toy or something darker?",
+          "choices": [
+            {
+              "label": "Only a happy toy: everyone agrees",
+              "next": "b3a"
+            },
+            {
+              "label": "Only a warning about war: Klee said so",
+              "next": "b3b"
+            },
+            {
+              "label": "Both readings exist: whimsical to some, menacing to others",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "People don't agree.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks whimsical.",
+            "truth": "Readings range from playful to menacing.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There is no single agreed meaning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made only a few years after the First World War.",
+            "truth": "Readings vary.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Some see a whimsical toy; others see gaping, menacing beaks and a lure. The Nazis later called it degenerate art; it was sold in 1939, and MoMA bought it that year."
+        }
+      }
+    }
+  ]
+}

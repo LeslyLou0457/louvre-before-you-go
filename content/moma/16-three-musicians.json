@@ -1,0 +1,249 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-three-musicians",
+    "title": "Three Musicians",
+    "artist": "Pablo Picasso",
+    "year": "Fontainebleau, summer 1921",
+    "image": "/images/moma-three-musicians.jpg",
+    "imageCredit": "via Wikipedia · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "200.7 × 222.9 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78630"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-three-musicians-1",
+      "order": 1,
+      "title": "Two bands, one summer",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "In the summer of 1921 at Fontainebleau Picasso painted two large versions of Three Musicians, a Pierrot, a Harlequin and a monk built from flat, cut-paper-like planes. They close his Synthetic Cubist years. The masked players are often read as Picasso and his poet friends, but that is one reading.",
+      "sources": [
+        "https://www.moma.org/collection/works/78630",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Three_Musicians",
+        "https://www.theartstory.org/artist/picasso-pablo/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A dark box of a room. Three masked players sit behind a table: a white Pierrot with a clarinet, a Harlequin in diamonds with a guitar, a monk in black with sheet music.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "No faces. Only masks, shapes and music."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many versions of Three Musicians did Picasso paint?",
+          "choices": [
+            {
+              "label": "Just this one",
+              "next": "b1a"
+            },
+            {
+              "label": "Two, painted the same summer",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A series of ten",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is a twin.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous paintings are usually one of a kind.",
+            "truth": "Two versions, both from the summer of 1921.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The other, slightly smaller, is in the Philadelphia Museum of Art.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Only two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists painted long series.",
+            "truth": "Two versions.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look for edges. The figures are flat pieces of colour fitted together like a puzzle, as if cut from paper.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which style do these flat, fitted shapes belong to?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b2a"
+            },
+            {
+              "label": "Surrealism",
+              "next": "b2b"
+            },
+            {
+              "label": "Synthetic Cubism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No loose brushwork of light here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many famous paintings of the time are Impressionist.",
+            "truth": "Synthetic Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Masks feel dreamlike, but the style is Cubist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The dark room and masks seem strange.",
+            "truth": "Synthetic Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. These two paintings close the Synthetic Cubism that had occupied Picasso for nearly a decade.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The costumes come from the Italian popular theatre: Pierrot, the sad clown, and Harlequin in his diamond suit.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who are the masked players? Sources offer readings. Which is one?",
+          "choices": [
+            {
+              "label": "Picasso as Harlequin, with poets Apollinaire and Max Jacob",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Three real street musicians he hired",
+              "next": "b3b"
+            },
+            {
+              "label": "The three Fates of Greek myth",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That is one reading, in both Wikipedia and The Art Story. Apollinaire had died in 1918. The Art Story adds another: friends from his work for the Ballets Russes.",
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title sounds like a portrait of a band.",
+            "truth": "Readings name Picasso and his friends.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a myth subject.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Groups of three often mean myths.",
+            "truth": "Theatre costumes, read as Picasso and friends.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In this version a fourth figure hides. Under the table, look for legs and a tail; on the back wall, the shadow of a head.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is hiding under the table?",
+          "choices": [
+            {
+              "label": "A cat",
+              "next": "b4a"
+            },
+            {
+              "label": "A dog",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it is an empty floor",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Close, but it is a dog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A small animal with a tail.",
+            "truth": "A dog, mostly hidden.",
+            "evidence": "Wikipedia; the photo."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Its legs and tail show between the players, and its head appears only as a shadow on the wall. The Philadelphia version has no dog."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Look again.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The dog is mostly hidden.",
+            "truth": "A dark brown dog.",
+            "evidence": "Wikipedia; the photo."
+          }
+        }
+      }
+    }
+  ]
+}

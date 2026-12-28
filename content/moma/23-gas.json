@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-gas",
+    "title": "Gas",
+    "artist": "Edward Hopper",
+    "year": "1940",
+    "image": "/images/moma-gas.jpg",
+    "imageCredit": "Wikimedia Commons · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "66.7 × 102.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80000"
+  },
+  "speakers": {
+    "hopper": {
+      "name": "Edward Hopper",
+      "kind": "artist",
+      "avatar": "hopper"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-gas-1",
+      "order": 1,
+      "title": "Last light at the pumps",
+      "start": "n1",
+      "narrator": "hopper",
+      "takeaway": "In Gas (1940) a lone attendant works at three red pumps as evening falls, between the lit station and a dark wall of trees. The station is not one real place: Hopper made it up from several he had seen.",
+      "sources": [
+        "https://www.moma.org/collection/works/80000",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Gas_(Hopper)",
+        "https://www.theartstory.org/artist/hopper-edward/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A country road at dusk. Three red pumps, a small white station with its lights on, one man at work. Beyond the road, a dark wall of trees.",
+          "voice": {
+            "speaker": "hopper",
+            "kind": "imagined",
+            "text": "One man, the last light, and the dark coming."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Is this one real gas station?",
+          "choices": [
+            {
+              "label": "No: made up from several stations he knew",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Yes, the station next to his house",
+              "next": "b1b"
+            },
+            {
+              "label": "Yes, copied from a postcard",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Hopper said it was a composite, made from his memory of a number of similar places.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not one real place.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks closely observed.",
+            "truth": "A composite of several stations.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a copy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gas stations were on many postcards.",
+            "truth": "Made up from memory of several places.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What time of day did Hopper want to paint?",
+          "choices": [
+            {
+              "label": "Bright midday",
+              "next": "b2a"
+            },
+            {
+              "label": "Dawn",
+              "next": "b2b"
+            },
+            {
+              "label": "Twilight, as evening falls",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look at the sky.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gas stations are busy at noon.",
+            "truth": "Twilight, as evening falls.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close in light, but it is evening.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Low light can be morning too.",
+            "truth": "Evening twilight.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His wife Jo recorded it as late twilight: the effect of night on a gasoline station.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why was the subject hard to find in real life?",
+          "choices": [
+            {
+              "label": "Gas stations were banned near him",
+              "next": "b3a"
+            },
+            {
+              "label": "Stations kept their lights off until full dark",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He could not drive",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No ban.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It explains a search.",
+            "truth": "Real stations often had their lights off at dusk.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He wanted lit pumps at twilight, but the stations around him often weren't lit yet."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He and Jo drove around looking.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often worked from the studio.",
+            "truth": "The lights were the problem.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}
