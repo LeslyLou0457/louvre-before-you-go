@@ -33,6 +33,8 @@
 // Broadway Boogie Woogie (pearl kept). Drawn for the approved MoMA mockup
 // (project files, museums/moma/design/cats-ny/sheet.ts, 28 Dec 2026).
 
+import { countdownBackdrop } from "./countdown-backdrops";
+
 export const INK = "#1e1a18";
 export const PINK = "#ef8fa0";
 
@@ -274,6 +276,12 @@ export const KNOT_SCARF = `<path d="M60,104 Q100,122 140,104 L142,116 Q100,134 5
 <circle cx="100" cy="117" r="3" fill="#f2c14e"/>
 <path d="M100,140 L100,146" stroke="#f2c14e" stroke-width="3"/><path d="M95,146 h10 l2,20 h-14Z" fill="#c8302a"/><path d="M97,150 v15 M100,150 v16 M103,150 v15" stroke="#8e1e1a" stroke-width="1"/>`;
 
+/** KNOT_SCARF with a shorter tassel, for the countdown panel, where the long one hangs past the bottom edge. */
+export const KNOT_SCARF_SHORT = KNOT_SCARF.replace(
+  `<path d="M95,146 h10 l2,20 h-14Z" fill="#c8302a"/><path d="M97,150 v15 M100,150 v16 M103,150 v15" stroke="#8e1e1a" stroke-width="1"/>`,
+  `<path d="M95,146 h10 l1.5,10 h-13Z" fill="#c8302a"/><path d="M97,149 v6 M100,149 v7 M103,149 v6" stroke="#8e1e1a" stroke-width="1"/>`,
+);
+
 /** Lesly's headscarf in blue-and-white porcelain colours: white ground, cobalt scrolls. Body-drawing space (head top near (100, 20)). */
 export function porcelainScarf(u: string): string {
   const scroll = (x: number, y: number) =>
@@ -469,6 +477,8 @@ export function ttYarnScene(u: string, big: string, small: string, title: string
   const SIL = "M150,178 Q156,150 190,130 Q214,96 252,90 Q292,86 294,122 Q296,148 286,166 L290,188 Q278,197 264,190 L262,168 Q236,160 214,178 Q190,186 150,178Z";
   const HEADP = "M44,84 Q42,46 100,46 Q158,46 156,84 Q166,132 100,134 Q34,132 44,84Z";
   const box = (o: string) => `transform-box:view-box;transform-origin:${o}`;
+  // The cream tag behind the small line: about 10 units a letter, at most the 104 the line is squeezed to, plus padding.
+  const tagW = Math.min(104, small.length * 10) + 14;
   return `${svgOpen("0 0 320 210", title)}<defs>${filters(u)}<clipPath id="s${u}"><path d="${SIL}"/></clipPath><clipPath id="k${u}"><path d="${HEADP}"/></clipPath></defs>
 <style>
 .ty${u} .n{stroke-dasharray:520;stroke-dashoffset:520;animation:ty${u}d 2.4s .3s ease-out forwards}
@@ -498,12 +508,12 @@ export function ttYarnScene(u: string, big: string, small: string, title: string
 @media (prefers-reduced-motion:reduce){.ty${u} *{animation:none!important}.ty${u} .n,.ty${u} .s{stroke-dashoffset:0}.ty${u} .f{opacity:1}.ty${u} .zip{opacity:0}}
 </style>
 <g class="ty${u}">
-<g filter="url(#p${u})"><rect x="2" y="2" width="316" height="206" rx="24" fill="#2f55b0"/></g>
-<path d="M30,196 Q160,190 300,196" fill="none" stroke="#21418e" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+${countdownBackdrop(u, look)}
 <path class="s" d="M88,182 C60,196 22,192 20,160 C18,138 34,126 48,${ny + 6}" fill="none" stroke="${YARN}" stroke-width="3" stroke-linecap="round"/>
 <text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="n" fill="none" stroke="${YARN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${big}</text>
 <text x="74" y="${ny}" text-anchor="middle" style="${font}" font-weight="700" font-size="${fs}" class="f" fill="${YARN}" opacity=".45">${big}</text>
-<text x="62" y="136" text-anchor="middle" style="${font}" font-size="19"${small.length > 12 ? ' textLength="104" lengthAdjust="spacingAndGlyphs"' : ""} fill="#fbf3e0" class="f">${small}</text>
+<g class="f"><g filter="url(#p${u})"><rect x="${(62 - tagW / 2).toFixed(1)}" y="120" width="${tagW.toFixed(1)}" height="23" rx="7" fill="#fbf3e0" transform="rotate(-2 62 131)"/></g>
+<text x="62" y="137" text-anchor="middle" style="${font}" font-size="19"${small.length > 12 ? ' textLength="104" lengthAdjust="spacingAndGlyphs"' : ""} fill="${INK}" transform="rotate(-2 62 131)">${small}</text></g>
 <g class="zip" fill="none" stroke="#fbf3e0" stroke-width="2.4" stroke-linecap="round"><path d="M78,150 l-8,-6 M84,140 l-3,-9 M96,138 l2,-9"/></g>
 <g class="ball"><g class="spin">${patch(u, 104, 176, 20, 20, 12, YARN, 0, "#fff3e8")}
 <path d="M88,168 Q104,174 120,166 M86,180 Q104,188 122,178 M98,157 Q110,176 100,195" fill="none" stroke="#c9604a" stroke-width="2" stroke-linecap="round"/></g></g>
@@ -526,7 +536,7 @@ ${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18,
 <g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
 <g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
 <g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
-<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF : look === "newyork" ? gridTie(u) : TIE}</g></g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF_SHORT : look === "newyork" ? gridTie(u) : TIE}</g></g>
 ${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
 ${look === "usa" ? cap(96, 52, 1.3, u, TT_CAP) : ""}
 </g></g>
