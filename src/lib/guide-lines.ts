@@ -32,9 +32,9 @@ const LINES: Record<CatLook, GuideLines> = {
     done: "Brava! Bravo! All five met. The close-ups are open.",
   },
   beijing: {
-    start: "Zǒu ba! Let's go! Follow my yellow flag: five treasures, one a day.",
+    start: "走吧！Let's go! Follow my yellow flag: five treasures, one a day.",
     next: (where, title) => `This way! Next stop: ${title}${where ? `, ${where}` : ""}.`,
-    done: "Tài bàng le! Wonderful! All five met.",
+    done: "太棒了！Wonderful! All five met.",
   },
   newyork: {
     start: "Hey, follow my flag! Five masterpieces, one a day. Walk this way.",

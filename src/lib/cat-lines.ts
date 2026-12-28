@@ -39,12 +39,12 @@ export const SPAGHETTI_CAT_LINES = [
 
 /** The Palace Museum's tanghulu, with a little Chinese. */
 export const TANGHULU_CAT_LINES = [
-  "Xièxie! Every hawthorn was sweet, and so were your answers.",
+  "谢谢！Every hawthorn was sweet, and so were your answers.",
   "One answer, one candied hawthorn. The whole stick is gone, and you're a little wiser.",
-  "That was the whole tanghulu! Come back míngtiān and I'll be hungry again.",
-  "Sugar on my whiskers and a new story in your pocket. Tài hǎo le!",
+  "That was the whole tanghulu! Come back 明天 and I'll be hungry again.",
+  "Sugar on my whiskers and a new story in your pocket. 太好了！",
   "You learned, I crunched. A very good deal for both of us.",
-  "Full belly, happy cat. Xièxie for sharing the learning with me!",
+  "Full belly, happy cat. 谢谢 for sharing the learning with me!",
 ] as const;
 
 /** MoMA's hot dog, with sauerkraut, said the New York way. */
