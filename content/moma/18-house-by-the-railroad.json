@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-house-by-the-railroad",
+    "title": "House by the Railroad",
+    "artist": "Edward Hopper",
+    "year": "1925",
+    "image": "/images/moma-house-by-the-railroad.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "61 × 73.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78330"
+  },
+  "speakers": {
+    "hopper": {
+      "name": "Edward Hopper",
+      "kind": "artist",
+      "avatar": "hopper"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-house-by-the-railroad-1",
+      "order": 1,
+      "title": "A house the tracks cut off",
+      "start": "n1",
+      "narrator": "hopper",
+      "takeaway": "Hopper's 1925 House by the Railroad shows a lone Victorian house with a mansard roof, cut off by a railroad line. It was among the very first works to enter MoMA's collection, in 1930, and it later inspired the house in Hitchcock's Psycho.",
+      "sources": [
+        "https://www.moma.org/collection/works/78330",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/House_by_the_Railroad",
+        "https://www.theartstory.org/artist/hopper-edward/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall Victorian house with a mansard roof stands alone in hard light. No people, no trees. Across the bottom runs a railroad track.",
+          "voice": {
+            "speaker": "hopper",
+            "kind": "imagined",
+            "text": "Just a house, the light, and the line of the track."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What separates us, the viewers, from the house?",
+          "choices": [
+            {
+              "label": "The railroad track",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A garden fence",
+              "next": "b1b"
+            },
+            {
+              "label": "A river",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The track runs across the whole foreground and cuts the house off from us.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "There is no fence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Houses usually have fences.",
+            "truth": "A railroad track.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No water here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The low band looks like a bank.",
+            "truth": "A railroad track.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Was there a real house? Sources differ.",
+          "choices": [
+            {
+              "label": "No, a house from a movie set",
+              "next": "b2a"
+            },
+            {
+              "label": "Yes, his own family home",
+              "next": "b2b"
+            },
+            {
+              "label": "Probably a house in Haverstraw, New York; his wife said he invented it",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The film came later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a film house.",
+            "truth": "The painting came first (1925); the film borrowed from it.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often paint their homes.",
+            "truth": "A house in Haverstraw, New York, or an invented one.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Both. The house said to have inspired it still stands in Haverstraw. The Art Story adds that his wife Jo said he did it out of his head.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1930 the new Museum of Modern Art took the painting in. Its number still says so: 3.1930.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which famous film house did this painting inspire?",
+          "choices": [
+            {
+              "label": "The White House in a political film",
+              "next": "b3a"
+            },
+            {
+              "label": "The house in Alfred Hitchcock's Psycho",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "None: films never borrowed from it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not that house.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A big white house.",
+            "truth": "The house in Hitchcock's Psycho.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Hitchcock's 1960 film used it as inspiration for the Bates house."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Several did.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A quiet painting seems far from cinema.",
+            "truth": "Psycho, among others.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

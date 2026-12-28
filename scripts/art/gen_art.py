@@ -1942,6 +1942,62 @@ g += E(84, 115, 4.5, 2.8, "#DE9C88") + E(116, 115, 4.5, 2.8, "#DE9C88")
 g += nose(113, "#C8957A") + gl
 NEW["stieglitz"] = (g, eyes(104, s=2.3, c="#3A3430"), mouth(132, "#A8584A"))
 
+# ---- MoMA heads, batch 4 (December 2026) ----
+# --- Marc Chagall: photographs of c. 1910-1920: thick, curly brown hair, round face, light
+# grey-blue eyes, clean-shaven; loose dark smock over a white shirt.
+g = P(SH, "#2E3E5C") + P("M86,148 L100,160 L114,148 L110,140 L100,150 L90,140Z", "#F1ECE2") + P(NECK, "#EBC9AA")
+g += P(blob(70, 94, 10, 16, 1601, .35, 9), "#5A3A26") + P(blob(130, 94, 10, 16, 1602, .35, 9), "#5A3A26")
+g += P(FACE, "#EFCFB0")
+g += P("M66,92 C60,58 82,42 102,42 C124,42 142,58 134,92 C128,78 116,70 100,70 C84,70 72,78 66,92Z", "#5A3A26")
+for i, (x, y) in enumerate([(72, 60), (86, 46), (102, 42), (118, 46), (130, 60), (80, 72), (120, 72), (100, 62)]):
+    g += P(blob(x, y, 9, 8, 1603 + i, .45, 8), "#5A3A26")
+for d in ["M78,58 q4,-6 8,0", "M96,50 q4,-6 8,0", "M114,58 q4,-6 8,0", "M88,70 q4,-5 8,0", "M106,70 q4,-5 8,0"]:
+    g += S(d, "#7A5236", 2.2, .9)
+g += S("M80,95 C85,92 91,92 95,95", "#5A3A26", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#5A3A26", 2.4, .9)
+g += E(87, 104, 5, 4.4, "#F6F2EA") + E(113, 104, 5, 4.4, "#F6F2EA")
+g += E(84, 116, 5, 3, "#E2A28A") + E(116, 116, 5, 3, "#E2A28A")
+g += nose(114, "#CC9676")
+NEW["chagall"] = (g, eyes(104, s=2.8, c="#5A7488"), mouth(133, "#B85A4E"))
+
+# --- Edward Hopper: photographs of the 1930s-1950s: tall, long face with a heavy jaw, bald crown
+# with short grey-brown hair at the sides, clean-shaven, a full lower lip; dark suit and tie.
+g = P(SH, "#2C2E34") + P("M84,150 Q100,160 116,150 L112,138 Q100,148 88,138Z", "#F2EEE6") + P("M97,148 L100,168 L103,148Z", "#3A4A62") + P(NECK, "#E4BC9C")
+g += P("M64,96 C62,60 80,40 100,40 C120,40 138,60 136,96 C136,124 124,146 100,148 C76,146 64,124 64,96Z", "#E8C2A2")
+g += P(blob(66, 92, 6, 14, 1611, .3, 8), "#8A7A6A") + P(blob(134, 92, 6, 14, 1612, .3, 8), "#8A7A6A")
+g += P(blob(100, 56, 18, 8, 1613, .1, 8), "#F2D2B6", ".6")
+g += S("M80,94 C85,91 91,91 95,94", "#7A6A5A", 2.6, .9) + S("M105,94 C109,91 115,91 120,94", "#7A6A5A", 2.6, .9)
+g += E(84, 116, 4.5, 2.6, "#DA9C84") + E(116, 116, 4.5, 2.6, "#DA9C84")
+g += nose(116, "#C48A6C")
+NEW["hopper"] = (g, eyes(103, s=2.5, c="#4A5A6A"), mouth(135, "#B0645A"))
+
+# --- Jacob Riis: photographs of c. 1890-1905: short brown hair, a large drooping moustache, round
+# steel-rimmed glasses; dark suit, white collar, dark tie.
+g = P(SH, "#26282E") + P("M84,150 Q100,160 116,150 L112,138 Q100,148 88,138Z", "#F2EEE6") + P("M97,148 L100,166 L103,148Z", "#1E1E22") + P(NECK, "#E6C2A2")
+g += P(FACE, "#EAC6A6")
+g += P("M66,90 C62,62 82,50 100,50 C120,50 138,62 134,90 C128,78 116,72 100,72 C86,72 74,78 66,90Z", "#6A4A32")
+g += P(blob(69, 98, 4, 8, 1621, .2, 8), "#6A4A32") + P(blob(131, 98, 4, 8, 1622, .2, 8), "#6A4A32")
+g += P("M78,128 C84,116 96,118 100,121 C104,118 116,116 122,128 C118,134 110,128 100,127 C90,128 82,134 78,128Z", "#7A5638")
+g += S("M80,95 C85,92 91,92 95,95", "#6A4A32", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#6A4A32", 2.4, .9)
+gl = '<circle cx="87" cy="104" r="6.4" fill="none" stroke="#5A5A60" stroke-width="1.3"/><circle cx="113" cy="104" r="6.4" fill="none" stroke="#5A5A60" stroke-width="1.3"/>'
+gl += S("M93.4,104 L106.6,104", "#5A5A60", 1.2, .9)
+g += E(84, 116, 4.5, 2.8, "#DE9C88") + E(116, 116, 4.5, 2.8, "#DE9C88")
+g += nose(113, "#C8907A") + gl
+NEW["riis"] = (g, eyes(104, s=2.4, c="#3A4250"), mouth(135, "#A8584A"))
+
+# --- Dorothea Lange: photographs of the 1930s: short, dark wavy bobbed hair with a side parting,
+# dark eyes, strong brows; dark jacket over an open-collared shirt.
+g = P(SH, "#3E3A34") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#ECE6D8") + P(NECK, "#EBC8AA")
+g += P(blob(70, 108, 9, 20, 1631, .3, 9), "#2E2420") + P(blob(130, 108, 9, 20, 1632, .3, 9), "#2E2420")
+g += P(FACE, "#EFCDAE")
+g += P("M64,100 C58,62 80,44 102,44 C124,44 144,62 136,100 C132,84 122,70 108,70 C96,76 84,72 76,80 C70,86 66,92 64,100Z", "#2E2420")
+for d in ["M74,70 q5,-6 10,0", "M104,54 q5,-6 10,0", "M120,64 q5,-6 10,0"]:
+    g += S(d, "#4A3A30", 2.2, .9)
+g += S("M80,95 C85,91 91,91 95,94", "#2E2420", 2.8, .95) + S("M105,94 C109,91 115,91 120,95", "#2E2420", 2.8, .95)
+g += E(87, 104, 5, 4.2, "#F6F2EA") + E(113, 104, 5, 4.2, "#F6F2EA")
+g += E(84, 116, 4.5, 2.8, "#E2A08C") + E(116, 116, 4.5, 2.8, "#E2A08C")
+g += nose(114, "#C89474")
+NEW["lange"] = (g, eyes(104, s=2.7, c="#2A2220"), mouth(133, "#B05A50"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

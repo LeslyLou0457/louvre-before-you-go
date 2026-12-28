@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-bandits-roost-59-1-2-mulberry-street",
+    "title": "Bandits' Roost, 59 1/2 Mulberry Street",
+    "artist": "Jacob August Riis",
+    "year": "1888",
+    "image": "/images/moma-bandits-roost-59-1-2-mulberry-street.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Gelatin silver print, printed 1958",
+    "dimensions": "48.7 × 39.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/50859"
+  },
+  "speakers": {
+    "riis": {
+      "name": "Jacob Riis",
+      "kind": "artist",
+      "avatar": "riis"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-bandits-roost-59-1-2-mulberry-street-1",
+      "order": 1,
+      "title": "A dead-end alley in the Bend",
+      "start": "n1",
+      "narrator": "riis",
+      "takeaway": "In 1888 Jacob Riis photographed Bandits' Roost, an alley in the Bend on Mulberry Street, one of New York's poorest and most dangerous slums. Published in his campaign about how the other half lives, his pictures helped push the city to tear down Mulberry Bend and make a park.",
+      "sources": [
+        "https://www.moma.org/collection/works/50859",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Bandits%27_Roost,_59_1/2_Mulberry_Street",
+        "https://en.wikipedia.org/wiki/Jacob_Riis",
+        "https://www.theartstory.org/artist/riis-jacob/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A narrow alley, washing on lines overhead. Men in bowler hats stare at the camera; two on the right seem to guard the way in.",
+          "voice": {
+            "speaker": "riis",
+            "kind": "imagined",
+            "text": "Look closely. This is how the other half lives."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the man on the right holding?",
+          "choices": [
+            {
+              "label": "A rifle",
+              "next": "b1a"
+            },
+            {
+              "label": "A stick, perhaps used as a club",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A walking cane for an old man",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No gun here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title says bandits.",
+            "truth": "A stick, possibly a club.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It adds a sense of menace at the entrance to the alley.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He is a young man standing guard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a cane.",
+            "truth": "Read as a club.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The alley was in the Bend, a slum on Mulberry Street in lower Manhattan, notorious for crime. Riis was a reporter and a reformer.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did this photo first appear? Sources differ.",
+          "choices": [
+            {
+              "label": "In a magazine essay of 1889, or his 1890 book",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In a museum show that same year",
+              "next": "b2b"
+            },
+            {
+              "label": "On a police wanted poster",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Both are given. The Art Story says Scribner's Magazine in 1889, in a photo essay called How the Other Half Lives; Wikipedia says the 1890 book of that name.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Museums came much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in a museum today.",
+            "truth": "A magazine (1889) or a book (1890).",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a police photo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The men look like suspects.",
+            "truth": "Published by Riis to show slum life.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What helped Riis photograph dark slums at night?",
+          "choices": [
+            {
+              "label": "Electric street lights",
+              "next": "b3a"
+            },
+            {
+              "label": "Long exposures of several hours",
+              "next": "b3b"
+            },
+            {
+              "label": "Magnesium flash powder",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not bright enough.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cities were getting electric light.",
+            "truth": "Flash powder.",
+            "evidence": "The Art Story; Wikipedia (\"Jacob Riis\")."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not his method.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Early cameras needed long exposures.",
+            "truth": "A sudden flash.",
+            "evidence": "The Art Story; Wikipedia (\"Jacob Riis\")."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Riis was one of the first to adopt flash: a magnesium powder that let him photograph the darkest corners.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to Mulberry Bend after Riis's campaign?",
+          "choices": [
+            {
+              "label": "It became a museum of slum life",
+              "next": "b4a"
+            },
+            {
+              "label": "It was torn down and replaced by a park",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it still looks the same",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some old tenements are museums now.",
+            "truth": "It was demolished and replaced by a park.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Riis's work was one of the reasons the city demolished Mulberry Bend and made a park there."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The alley no longer exists.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old streets often survive.",
+            "truth": "Demolished, now a park.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

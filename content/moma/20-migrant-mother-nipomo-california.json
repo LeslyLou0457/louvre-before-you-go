@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-migrant-mother-nipomo-california",
+    "title": "Migrant Mother, Nipomo, California",
+    "artist": "Dorothea Lange",
+    "year": "March 1936",
+    "image": "/images/moma-migrant-mother-nipomo-california.jpg",
+    "imageCredit": "Library of Congress, via Wikimedia Commons · Public Domain",
+    "medium": "Gelatin silver print, printed 1949",
+    "dimensions": "28.3 × 21.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/50989"
+  },
+  "speakers": {
+    "lange": {
+      "name": "Dorothea Lange",
+      "kind": "artist",
+      "avatar": "lange",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-migrant-mother-nipomo-california-1",
+      "order": 1,
+      "title": "A face for the Depression",
+      "start": "n1",
+      "narrator": "lange",
+      "takeaway": "In March 1936, photographing for a US government agency, Dorothea Lange met a mother and her children in a camp of migrant farm workers in Nipomo, California. She did not ask her name. Today we know her as Florence Owens Thompson, and the picture became an icon of the Great Depression.",
+      "sources": [
+        "https://www.moma.org/collection/works/50989",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Migrant_Mother",
+        "https://www.theartstory.org/artist/lange-dorothea/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A mother, hand at her chin, looks past us. A baby on her lap. Two children lean on her shoulders, faces turned away.",
+          "voice": {
+            "speaker": "lange",
+            "kind": "imagined",
+            "text": "I did not need their faces. Hers was enough."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who sent Lange out to take pictures like this?",
+          "choices": [
+            {
+              "label": "A fashion magazine",
+              "next": "b1a"
+            },
+            {
+              "label": "No one: she was on holiday",
+              "next": "b1b"
+            },
+            {
+              "label": "A US government agency",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a magazine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many famous photos ran in magazines.",
+            "truth": "A US government agency.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "She was at work.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a chance meeting.",
+            "truth": "She was photographing for the government.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Resettlement Administration, later the Farm Security Administration, sent photographers to record the plight of poor farm workers.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Nipomo, California, March 1936. A camp of migrant workers who had come to look for farm work in the Great Depression.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Did Lange write down the mother's name?",
+          "choices": [
+            {
+              "label": "No: we learned it was Florence Owens Thompson much later",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it was printed with the photo from the start",
+              "next": "b2b"
+            },
+            {
+              "label": "No, and she has never been identified",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In Lange's own account she did not ask her name. The woman was identified decades later as Florence Owens Thompson.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The picture was first shown without a name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous portraits usually name the sitter.",
+            "truth": "Initially anonymous.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She has been.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many subjects of documentary photos stay unknown.",
+            "truth": "Florence Owens Thompson.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why have the children turned their faces away?",
+          "choices": [
+            {
+              "label": "They were shy of strangers",
+              "next": "b3a"
+            },
+            {
+              "label": "So the mother's face holds all our attention",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was too cold to look up",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not shyness.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Children often hide from cameras.",
+            "truth": "The hidden faces keep all eyes on the mother.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. With the children's faces hidden, her worried face stands out between their bowed heads."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are huddled close.",
+            "truth": "A choice that keeps the focus on the mother.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

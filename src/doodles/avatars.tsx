@@ -424,6 +424,14 @@
 //                beard and moustache, large dark eyes.
 //   stieglitz    Alfred Stieglitz, photographs of his later years: wild white-grey
 //                hair, grey moustache, small rimless glasses.
+//   chagall      Marc Chagall, photographs of c. 1910-1920: thick curly brown hair,
+//                light grey-blue eyes, clean-shaven, dark smock.
+//   hopper       Edward Hopper, photographs of the 1930s-1950s: long face, bald crown,
+//                grey-brown hair at the sides, dark suit and tie.
+//   riis         Jacob Riis, photographs of c. 1890-1905: short brown hair, large
+//                drooping moustache, round steel-rimmed glasses.
+//   lange        Dorothea Lange, photographs of the 1930s: short dark wavy bob, strong
+//                brows, dark jacket over an open collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
