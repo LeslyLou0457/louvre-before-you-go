@@ -89,6 +89,10 @@
 .lmap .m-fadein { animation: m-map-fade var(--d, 300ms) ease-out var(--dl, 0ms) both; }
 .lmap .m-pop { animation: m-pop 240ms var(--ease-pop) var(--dl, 0ms) both; }
 .lmap.drawn .m-fadein, .lmap.drawn .m-pop, .lmap.drawn .m-draw { animation: none; }
+/* the other museums' buildings (src/doodles/map-ink.ts): stroke-only copies trace the ink, then fade once the building's own lines are in */
+@keyframes m-trace-out { to { opacity: 0; } }
+.lmap .m-trace { stroke-dasharray: 1; pointer-events: none; animation: m-draw var(--d, 400ms) var(--ease-out) var(--dl, 0ms) both, m-trace-out 300ms ease-out var(--off, 0ms) forwards; }
+.lmap.drawn .m-trace { display: none; }
 
 /* idle: water shimmer, a passing boat, a few walkers, a glint on the Pyramid, the floating pin (paused while zoomed) */
 @keyframes m-shim { 0%, 100% { transform: translateX(0); opacity: 1; } 50% { transform: translateX(2.5px); opacity: .35; } }
@@ -108,4 +112,5 @@
   .lmap .spark { opacity: 1; transform: none; }
   .lmap .m-fadein, .lmap .m-pop { animation: m-map-fade 150ms ease-out both !important; }
   .lmap .m-draw { animation: none !important; stroke-dashoffset: 0; }
+  .lmap .m-trace { display: none; }
 }

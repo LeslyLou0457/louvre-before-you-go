@@ -11,7 +11,7 @@
 //   and the lists below hold everything the map does.
 //
 // Motion (PRODUCT.md "Motion" and its map exception): the ink draws itself on
-// the first map visit of a session; the zoom is a compositor transform, and
+// the first visit of a session to each museum's map; the zoom is a compositor transform, and
 // the chosen wing lifts only after the zoom lands; the idle loops pause while
 // zoomed. Reduced motion: nothing moves and the zoom is instant (map.css).
 
@@ -27,8 +27,8 @@ import { withBase } from "@/lib/paths";
 import type { WingId } from "@/lib/types";
 import { useMuseumBase } from "@/lib/museum-context";
 
-/** The ink draws itself once per session: later visits (client-side) show it drawn. */
-let drawnThisSession = false;
+/** The ink draws itself once per session for each museum's map: later visits (client-side) show it drawn. */
+const drawnThisSession = new Set<string>();
 
 const reduceMotion = () => {
   try {
@@ -57,7 +57,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
     return w ? bestFloor(w) : null;
   });
   // Server render and a fresh load: draw in. A later client-side visit in the same session: already drawn.
-  const [drawn] = useState(() => typeof window !== "undefined" && drawnThisSession);
+  const [drawn] = useState(() => typeof window !== "undefined" && drawnThisSession.has(base));
   const wingRef = useRef<WingId | null>(initialWing);
   const boxRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
@@ -138,9 +138,9 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
 
   // First paint: the draw-in once per session, then the wing the page was opened on, framed at once.
   useEffect(() => {
-    drawnThisSession = true;
+    drawnThisSession.add(base);
     if (initialWing) choose(initialWing, true, true);
-  }, [initialWing, choose]);
+  }, [base, initialWing, choose]);
 
   // Wings and banners in the drawing are its buttons.
   useEffect(() => {
