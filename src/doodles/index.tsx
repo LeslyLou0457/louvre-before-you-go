@@ -334,6 +334,41 @@ export function PalaceDoodle(p: DoodleProps) {
   );
 }
 
+/** MoMA's cover drawing: a plain white International Style front on 53rd Street, ribbon windows, a glass lobby, a tall tower behind. */
+export function MomaDoodle(p: DoodleProps) {
+  const glass = "#BFD3DA";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 16 C9 9 23 6 37 6.6 C48 7 58 9.4 59.8 14.2 C57 15.6 51 14.2 46 15.2 C39 16.6 32 15 25 16.2 C17 17.6 9 20.2 4 16 Z" fill="#c4dcf2" />
+      {/* the tower behind */}
+      <path d="M38 4.6 L47 3 L49.6 38.6 L37.4 38.6 Z" fill="#D9D4CB" />
+      <path d="M38.6 9 L47.4 8 M38.8 14 L47.8 13 M39 19 L48.2 18 M39.2 24 L48.6 23 M39.4 29 L48.8 28" stroke={ink} strokeWidth="0.5" opacity="0.5" />
+      {/* the white front with ribbon windows */}
+      <rect x="7" y="18.6" width="42" height="20" fill="#F7F6F2" />
+      <rect x="7" y="17.4" width="42" height="1.6" fill={ink} />
+      {[21.4, 26.6].map((y) => (
+        <g key={y}>
+          <rect x="9" y={y} width="38" height="3.4" fill={glass} />
+          <path d={`M14 ${y}v3.4M19 ${y}v3.4M24 ${y}v3.4M29 ${y}v3.4M34 ${y}v3.4M39 ${y}v3.4M44 ${y}v3.4`} stroke={ink} strokeWidth="0.5" />
+        </g>
+      ))}
+      {/* the dark ground floor with the glass lobby */}
+      <rect x="7" y="32.4" width="42" height="6.2" fill="#2b2b2b" />
+      <rect x="21" y="33.2" width="14" height="5.4" fill={glass} />
+      {/* the ground band with the name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#ece8de" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="7.4" fontWeight="700" letterSpacing="0.6" fill={ink} style={{ fontFamily: "var(--font-hand)" }}>
+        53RD STREET
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        NEW YORK
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;

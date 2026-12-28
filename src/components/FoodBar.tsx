@@ -39,7 +39,7 @@ export default function FoodBar({
   // which the pasta and the hot dog share; the tanghulu's first hawthorn left.
   const edge = food === "tanghulu" ? tanghuluLayout(total, n).edge : Math.max(0, (925 * share - 20) / 1000);
   const svg =
-    food === "hot-dog" ? hotDogSvg(share, uid) : food === "spaghetti" ? pastaSvg(share, uid) : food === "tanghulu" ? tanghuluSvg(total, n, uid) : "";
+    food === "hot-dog" ? hotDogSvg(share, uid, cats === "newyork") : food === "spaghetti" ? pastaSvg(share, uid) : food === "tanghulu" ? tanghuluSvg(total, n, uid) : "";
   return (
     <div
       role="progressbar"

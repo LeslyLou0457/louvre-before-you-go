@@ -62,7 +62,21 @@ export const TT_LINES_CHINA: Lines = {
   passed: ["Huānyíng huílái! Welcome back. I hope it was wonderful.", "I missed you! Where shall we count down to next?"],
 };
 
-const BY_MUSEUM: Record<string, Lines> = { nga: TT_LINES_USA, uffizi: TT_LINES_ITALY, "palace-museum": TT_LINES_CHINA };
+/** TT at MoMA, the New York way. */
+export const TT_LINES_NEW_YORK: Lines = {
+  none: ["Hello! When's your MoMA day? I'll guard the hot dog. Mostly.", "Pick a day and I'll count down with you. Deal?"],
+  days: [
+    "One level a day, and you'll walk in among old friends.",
+    "Every story you learn brings {museum} a little closer.",
+    "Counting on my paws. You're doing great!",
+    "A small story today, a big trip to New York soon.",
+    "Come back tomorrow and I'll flip the sign for you.",
+  ],
+  today: ["Today's the day! Go say hello to your new old friends.", "Have a great day in the big city. I'll be right here!"],
+  passed: ["Welcome back! I hope it was the best.", "Missed you! Where to next?"],
+};
+
+const BY_MUSEUM: Record<string, Lines> = { nga: TT_LINES_USA, uffizi: TT_LINES_ITALY, "palace-museum": TT_LINES_CHINA, moma: TT_LINES_NEW_YORK };
 
 /** `callName` fills "{museum}": "Louvre", "National Gallery". */
 export function ttLine(state: CountdownState, days = 0, callName = "Louvre", museum = "louvre"): string {

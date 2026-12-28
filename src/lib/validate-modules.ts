@@ -148,8 +148,8 @@ export function validateCatalogue(
     if (floorsOf.has(w.id)) err(`${at}: duplicate wing "${w.id}"`);
     if (!isText(w.name)) err(`${at} (${w.id}): name is missing`);
     const floors = Array.isArray(w.floors) ? w.floors : [];
-    if (!floors.length || floors.some((f) => !Number.isInteger(f) || f < -1 || f > 2)) {
-      err(`${at} (${w.id}): floors must be whole numbers from -1 to 2`);
+    if (!floors.length || floors.some((f) => !Number.isInteger(f) || f < -1 || f > 6)) {
+      err(`${at} (${w.id}): floors must be whole numbers from -1 to 6`);
     }
     if (new Set(floors).size !== floors.length) err(`${at} (${w.id}): a floor is listed twice`);
     if (w.floorNames !== undefined) {

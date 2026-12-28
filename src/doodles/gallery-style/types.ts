@@ -15,7 +15,9 @@ export type Ceiling =
   | "grotesque" // small painted bays with thin red frames, scrolls and a medallion (the Uffizi's corridors)
   | "lacquer" // a red dome set with mother-of-pearl shells, on gold ribs (the Uffizi's Tribune)
   | "painted-beams" // beams painted blue and green with gold (the Palace Museum's halls)
-  | "eaves"; // open sky under yellow glazed-tile eaves (the Palace Museum's courtyards)
+  | "eaves" // open sky under yellow glazed-tile eaves (the Palace Museum's courtyards)
+  | "light-panels" // a flat white ceiling with long light panels (MoMA's galleries)
+  | "sky"; // open sky (MoMA's Sculpture Garden)
 
 /** How the wall between the cornice and the dado is dressed. */
 export type Walls =
@@ -25,11 +27,13 @@ export type Walls =
   | "gilt-panels" // gilded panels and pilasters
   | "stone" // dressed stone courses
   | "plain" // smooth white walls, no mouldings (a modern gallery)
-  | "red-columns"; // red walls and lacquered columns under a painted architrave, lattice panels (the Palace Museum)
+  | "red-columns" // red walls and lacquered columns under a painted architrave, lattice panels (the Palace Museum)
+  | "glass-wall"; // the museum's glass wall on a garden, with trees in front (MoMA's Sculpture Garden)
 
 // green-grey: the NGA Rotunda's green and grey marble; inlaid: coloured marble set in a pale floor (the Uffizi's Tribune)
 // gold-brick: the large dark grey floor bricks of the Palace Museum's halls; courtyard: its paved courtyards
-export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid" | "gold-brick" | "courtyard";
+// concrete: MoMA's pale grey gallery floor; garden: the Sculpture Garden's paving, with its long pool
+export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid" | "gold-brick" | "courtyard" | "concrete" | "garden";
 
 /** One feature a single room is known for, drawn once in that room. */
 export type Feature =
@@ -53,6 +57,8 @@ export type RoomLook = {
   walls: Walls;
   floor: Floor;
   feature?: Feature;
+  /** Doorways: round-headed arches (the default) or plain square openings (a modern gallery). */
+  door?: "arch" | "square";
 };
 
 /** One line about a room's architecture on its plaque: a fact, so two sources. */

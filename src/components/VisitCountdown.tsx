@@ -13,6 +13,7 @@ import { ttYarnSvg } from "@/doodles/tt-yarn";
 import { ttLine } from "@/lib/tt-lines";
 import { daysUntil, formatVisit, getVisit, setVisit, tomorrowIso } from "@/lib/visit";
 import { useMuseum } from "@/lib/museum-context";
+import { theMuseum } from "@/lib/museums";
 
 type State = { visit: string | null; editing: boolean };
 
@@ -36,9 +37,9 @@ export default function VisitCountdown() {
 
   let sign: string;
   if (days === null) sign = `When's your ${callName} day?`;
-  else if (passed) sign = `Hope the ${callName} was lovely!`;
+  else if (passed) sign = `Hope ${theMuseum(callName)} was lovely!`;
   else if (days === 0) sign = `${callName} day is today!`;
-  else sign = `${days} ${days === 1 ? "day" : "days"} to the ${callName}`;
+  else sign = `${days} ${days === 1 ? "day" : "days"} to ${theMuseum(callName)}`;
 
   let big: string;
   let small: string;

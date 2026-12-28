@@ -45,7 +45,7 @@ export type GalleryChapter = {
 };
 
 /** Departments hung in frames: the Louvre's ("Paintings") and the NGA's classification ("Painting"). */
-const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings", "Painting", "Calligraphy"]);
+const FRAME_DEPARTMENTS = new Set(["Paintings", "Prints and Drawings", "Painting", "Calligraphy", "Photography", "Drawings & Prints"]);
 
 /** Width and height from a baseline or progressive JPEG's SOF marker, or null if it can't be read. */
 export function jpegSize(file: string): { w: number; h: number } | null {
@@ -74,7 +74,8 @@ function toGalleryWork(w: BookWork): GalleryWork {
   const image = w.level?.image;
   return {
     work: w,
-    kind: FRAME_DEPARTMENTS.has(w.department) ? "frame" : "plinth",
+    // MoMA's "Painting & Sculpture" holds both: a work on canvas, board or paper hangs in a frame.
+    kind: FRAME_DEPARTMENTS.has(w.department) || (w.department === "Painting & Sculpture" && / on /i.test(w.medium)) ? "frame" : "plinth",
     photo: image ? jpegSize(path.join(process.cwd(), "public", image)) : null,
   };
 }

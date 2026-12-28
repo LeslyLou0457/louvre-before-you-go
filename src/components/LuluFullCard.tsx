@@ -15,7 +15,7 @@ export default function LuluFullCard({ pickBy }: { pickBy: string }) {
       <LuluFull look={cats} title="Lulu the silver tabby cat, belly round and full" className="h-auto w-[92px] shrink-0" />
       <figcaption className="wobbly relative flex-1 border-2 border-ink bg-mat px-4 py-2.5 font-hand text-xl leading-snug">
         <span className="block text-base text-muted">Lulu says</span>
-        {fullCatLine(pickBy, bar)}
+        {fullCatLine(pickBy, bar, cats)}
       </figcaption>
     </figure>
   );

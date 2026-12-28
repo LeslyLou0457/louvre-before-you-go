@@ -3,6 +3,7 @@
 // site ("View at the Louvre"). Missing facts are shown as "TBD". No heads or doodles here.
 
 import type { Artwork } from "@/lib/types";
+import { theMuseum } from "@/lib/museums";
 
 /** `callName`: the museum in running text, "Louvre" (museum-context). */
 type Props = { artwork: Artwork; museumUrl?: string; callName: string; small?: boolean };
@@ -18,7 +19,7 @@ export default function MuseumLabel({ artwork, museumUrl, callName, small = fals
       <p className="text-muted">{artwork.dimensions ?? "Size TBD"}</p>
       {museumUrl ? (
         <a href={museumUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-ultramarine underline">
-          View at the {callName}&nbsp;→
+          View at {theMuseum(callName)}&nbsp;→
         </a>
       ) : (
         <p className="text-muted">{callName} link TBD</p>

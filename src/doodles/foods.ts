@@ -26,7 +26,13 @@ function grain(uid: string, seed: number, scale: number): string {
 <feMerge><feMergeNode in="d"/><feMergeNode in="grain"/></feMerge></filter>`;
 }
 
-export function hotDogSvg(share: number, uid: string): string {
+/** MoMA's hot dog: a New York street-cart heap of sauerkraut along it (approved MoMA mockup, 28 Dec 2026). */
+const KRAUT = Array.from({ length: 40 }, (_, i) => {
+  const x = 70 + i * 22;
+  return `<path d="M${x},${30 + (i % 3) * 2} q6,-8 12,0 t12,0" fill="none" stroke="#e9dd9a" stroke-width="6" stroke-linecap="round"/><path d="M${x + 4},${34 - (i % 2) * 3} q5,-6 10,0" fill="none" stroke="#b9a650" stroke-width="3.5" stroke-linecap="round"/>`;
+}).join("");
+
+export function hotDogSvg(share: number, uid: string, sauerkraut = false): string {
   const X = biteX(share).toFixed(1);
   const show = share <= 0 ? 0 : 1;
   const H = HOTDOG;
@@ -37,7 +43,7 @@ export function hotDogSvg(share: number, uid: string): string {
 <g transform="translate(1000 0) scale(-1 1)"><g filter="url(#gw${uid})"><g clip-path="url(#bite${uid})">
 <path d="${H.bun}" fill="url(#bun${uid})"/><path d="${H.bunol}" fill="none" stroke="${INK}" stroke-width="2.4"/>
 <path d="${H.sau}" fill="url(#sau${uid})"/><path d="${H.hl}" fill="none" stroke="#E88A68" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-<path d="${H.mus}" fill="none" stroke="#F2C14E" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="${H.mus}" fill="none" stroke="#F2C14E" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>${sauerkraut ? KRAUT : ""}
 <path d="${H.sauol}" fill="none" stroke="${INK}" stroke-width="2.2"/>
 <path d="${H.lip}" fill="url(#bun${uid})"/><path d="${H.lipline}" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>
 <path d="${H.bunol}" fill="none" stroke="${INK}" stroke-width="2.4"/>

@@ -15,6 +15,7 @@ import ReturnLink from "./ReturnLink";
 import { readOrigin, TRAIL, type Origin } from "@/lib/origin";
 import { getCompleted } from "@/lib/progress";
 import { useMuseum, useMuseumBase } from "@/lib/museum-context";
+import { theMuseum } from "@/lib/museums";
 
 export type ChapterLevels = { id: string; levels: { levelId: string; title: string }[] };
 
@@ -78,7 +79,7 @@ export default function ClearedNext({ levelId, trailNext, trail, chapter, chapte
     );
     next = { label: "Start the next level now", href: trailNext.href };
   } else if (trail) {
-    line = `That was the last one. You're ready for the ${callName}.`;
+    line = `That was the last one. You're ready for ${theMuseum(callName)}.`;
   } else {
     line = "That's the last level for now.";
   }
