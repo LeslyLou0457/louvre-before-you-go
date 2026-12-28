@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-yaozhou-vase-with-carved-lotus",
+    "title": "Yaozhou Vase with Carved Lotus",
+    "artist": "Yaozhou kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-yaozhou-vase-with-carved-lotus.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware with celadon glaze",
+    "dimensions": "h. 24.5 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227491.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-yaozhou-vase-with-carved-lotus-1",
+      "order": 1,
+      "title": "Light and shade in green",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Yaozhou potters carved flowers under a green celadon glaze; the glaze pools in the cuts, so the carving reads in light and dark.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/227491.html",
+        "https://en.wikipedia.org/wiki/Yaozhou_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A green vase from the Song dynasty, with two lotus flowers carved round its body.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Run your eye down the vase: rings, then two big lotus flowers cut into the clay."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was it made?",
+          "choices": [
+            {
+              "label": "Jingdezhen, the porcelain city",
+              "next": "b1a"
+            },
+            {
+              "label": "At the Yaozhou kilns",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In Korea, for the Chinese court",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Jingdezhen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jingdezhen is the most famous kiln town.",
+            "truth": "At the Yaozhou kilns.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is Yaozhou ware, from the Yaozhou kilns.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Korea also made famous celadons.",
+            "truth": "At the Yaozhou kilns.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How were the lotus flowers made?",
+          "choices": [
+            {
+              "label": "Painted on in darker green",
+              "next": "b2a"
+            },
+            {
+              "label": "Moulded and stuck on",
+              "next": "b2b"
+            },
+            {
+              "label": "Carved into the clay before glazing",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not painted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flowers look darker than the rest.",
+            "truth": "Carved into the clay before glazing.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not applied.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some Yaozhou pieces were moulded.",
+            "truth": "Carved into the clay before glazing.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The potter cut the flowers into the clay with a sharp blade, then covered the whole vase in green glaze.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why do the carved flowers look light and dark?",
+          "choices": [
+            {
+              "label": "The glaze pools in the cuts",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Two different glazes were used",
+              "next": "b3b"
+            },
+            {
+              "label": "The vase faded in the sun",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The glaze sinks into the carved lines and gathers thicker there, so leaves and petals stand out in light and shade."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "One green glaze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colour changes across the flower.",
+            "truth": "The glaze pools in the cuts.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old things fade.",
+            "truth": "The glaze pools in the cuts.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

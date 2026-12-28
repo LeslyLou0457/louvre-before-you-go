@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-sancai-ewer-with-a-phoenix-head",
+    "title": "Sancai Ewer with a Phoenix Head",
+    "artist": "Makers unknown",
+    "year": "Tang dynasty (618–907)",
+    "image": "/images/palace-museum-sancai-ewer-with-a-phoenix-head.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Earthenware with three-colour (sancai) glaze",
+    "dimensions": "h. 33 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/227529.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-sancai-ewer-with-a-phoenix-head-1",
+      "order": 1,
+      "title": "A phoenix from far away",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A Tang sancai ewer: a phoenix-head mouth, three-colour lead glazes and raised pictures on a shape borrowed from foreign vessels.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/227529.html",
+        "https://en.wikipedia.org/wiki/Sancai"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A Tang jug whose mouth is a phoenix's head, splashed with green, brown and cream.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the top. The jug pours from a bird's beak."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does \"sancai\" mean?",
+          "choices": [
+            {
+              "label": "\"Tomb pottery\"",
+              "next": "b1a"
+            },
+            {
+              "label": "\"Made for the palace\"",
+              "next": "b1b"
+            },
+            {
+              "label": "\"Three colours\"",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close, but that is not the meaning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most Tang sancai survives from tombs.",
+            "truth": "It means \"three colours\".",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is in the palace collection now.",
+            "truth": "It means \"three colours\".",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Sancai means three colours, mostly green, brown and a creamy white, as on this ewer.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How were the pictures on its sides made?",
+          "choices": [
+            {
+              "label": "Shaped in clay and stuck on, so they stand out",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Painted flat with a brush",
+              "next": "b2b"
+            },
+            {
+              "label": "Cut out with a knife",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The rider and the bird on the two sides are raised, made separately and applied, like low relief.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They are raised.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours look painted.",
+            "truth": "Shaped in clay and stuck on.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not carved away.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many later wares are carved.",
+            "truth": "Shaped in clay and stuck on.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does the ewer's shape come from?",
+          "choices": [
+            {
+              "label": "Chinese bronze ritual vessels",
+              "next": "b3a"
+            },
+            {
+              "label": "From abroad: Persian or Greek, sources differ",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A real bird the potter kept",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not bronze ritual shapes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Older Chinese vessels were bronze.",
+            "truth": "Foreign vessels: Persian, or Greek by way of Central Asia.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Palace Museum sees the style of Persian Sasanian vessels; Wikipedia says such shapes came mostly from foreign metalwork, some from Greek jugs by way of Central Asia."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The head looks lifelike.",
+            "truth": "Foreign vessels: Persian, or Greek by way of Central Asia.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

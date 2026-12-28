@@ -97,6 +97,13 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-gold-celestial-globe": "https://commons.wikimedia.org/wiki/File:Dianstia_qing%2C_regno_di_qianlong%2C_globo_celeste%2C_in_oro_e_perle%2C_1736-95_ca.jpg",
   "palace-museum-chenghua-chicken-cup": "https://commons.wikimedia.org/wiki/File:Urn-shaped_Cup_with_Chicken_Design_in_Contrasting_Colors%2C_2017-05-21_01.jpg",
   "palace-museum-dragon-throne": "https://commons.wikimedia.org/wiki/File:DragonThroneHallofSupremeHarmony.jpg",
+  "palace-museum-stone-drums-of-qin": "https://commons.wikimedia.org/wiki/File:Stone_Drum_Er_Shi.jpg",
+  "palace-museum-admonitions-scroll-song-copy": "https://commons.wikimedia.org/wiki/File:Admonitions_Scroll_Scene_1_%28Song_copy%29.jpg",
+  "palace-museum-ten-thousand-nations-coming-to-pay-tribute": "https://commons.wikimedia.org/wiki/File:%E4%B8%87%E5%9B%BD%E6%9D%A5%E6%9C%9D%E5%9B%BE%E8%BD%B4.%E6%B8%85.%E7%BB%A2%E6%9C%AC%E8%AE%BE%E8%89%B2.25319x35632.%E5%8C%97%E4%BA%AC%E6%95%85%E5%AE%AB%E5%8D%9A%E7%89%A9%E9%99%A2%E8%97%8F.jpg",
+  "palace-museum-sancai-ewer-with-a-phoenix-head": "https://commons.wikimedia.org/wiki/File:Tricolor_Pottery_Ewer_with_a_Phoenix-head_Spout_01.jpg",
+  "palace-museum-yaozhou-vase-with-carved-lotus": "https://commons.wikimedia.org/wiki/File:Celadon_Vase_with_Incised_Lotus_Design_and_Double_Ears%2C_Yaozhou_Ware.jpg",
+  "palace-museum-qingbai-ewer-and-warming-bowl": "https://commons.wikimedia.org/wiki/File:Bluish_white_Glazed_Ewer_and_Warming_Bowl_with_Carved_Floral_Design%2C_Jingdezhen_Ware.jpg",
+  "palace-museum-tiger-shaped-pillow": "https://commons.wikimedia.org/wiki/File:Painted_tiger-shaped_pillow.jpg",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

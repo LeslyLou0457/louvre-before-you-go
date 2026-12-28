@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-ten-thousand-nations-coming-to-pay-tribute",
+    "title": "Ten Thousand Nations Coming to Pay Tribute",
+    "artist": "Makers unknown",
+    "year": "Qing dynasty (1644–1911)",
+    "image": "/images/palace-museum-ten-thousand-nations-coming-to-pay-tribute.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on silk",
+    "dimensions": "299 × 207 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/228789.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-ten-thousand-nations-coming-to-pay-tribute-1",
+      "order": 1,
+      "title": "The world at the palace gate",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A huge court painting shows envoys from many lands crowding into the Forbidden City to greet the emperor, under winter snow.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/228789.html",
+        "https://en.wikipedia.org/wiki/Ten_Thousand_Nations_Coming_to_Pay_Tribute",
+        "https://www.ourchinastory.com/zh/4422"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A painting almost three metres tall: the Forbidden City seen from above, packed with visitors.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Find the bronze lions at the bottom, then climb the picture hall by hall."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are all these people in the courtyards?",
+          "choices": [
+            {
+              "label": "Soldiers on parade",
+              "next": "b1a"
+            },
+            {
+              "label": "Envoys from many lands coming to greet the emperor",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Ordinary townspeople at a festival",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not an army.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They march in long lines.",
+            "truth": "Envoys from many lands come to greet the emperor.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Delegations from other states and peoples bring their greetings to the emperor at the Forbidden City.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not townspeople.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a crowded fair.",
+            "truth": "Envoys from many lands come to greet the emperor.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was the painting meant to show?",
+          "choices": [
+            {
+              "label": "That China was closing its borders",
+              "next": "b2a"
+            },
+            {
+              "label": "That the emperor wanted to travel abroad",
+              "next": "b2b"
+            },
+            {
+              "label": "That the whole world came to the Qing court",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "So many foreigners might look like a threat.",
+            "truth": "That all nations came to honour the Qing court.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So many foreign lands are shown.",
+            "truth": "That all nations came to honour the Qing court.",
+            "evidence": "Hong Kong Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It was made to show the empire's glory, with nations from all sides arriving to pay their respects to the emperor.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who painted it?",
+          "choices": [
+            {
+              "label": "Court painters whose names are not recorded",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The emperor himself",
+              "next": "b3b"
+            },
+            {
+              "label": "A foreign envoy, as a souvenir",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The scroll has no signature or seal. Court painters made several versions of this subject, each a little different.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qing emperors did paint and write on paintings.",
+            "truth": "Unnamed court painters.",
+            "evidence": "Palace Museum; Hong Kong Palace Museum."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Envoys fill the picture.",
+            "truth": "Unnamed court painters.",
+            "evidence": "Palace Museum; Hong Kong Palace Museum."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What season is it in this version?",
+          "choices": [
+            {
+              "label": "Winter, with snow on every roof",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Spring, with blossoms",
+              "next": "b4b"
+            },
+            {
+              "label": "No season, it is a plan of the buildings",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The palace lies under heavy snow. Wikipedia notes there is also a second, summertime version."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No blossoms here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "New beginnings suit a grand welcome.",
+            "truth": "Winter, under snow.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is a lively scene, not a plan.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bird's-eye view looks like a map.",
+            "truth": "Winter, under snow.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-stone-drums-of-qin",
+    "title": "Stone Drums of Qin",
+    "artist": "Makers unknown",
+    "year": "TBD (scholars disagree)",
+    "image": "/images/palace-museum-stone-drums-of-qin.jpg",
+    "imageCredit": "Photo: Mlogic, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Ten granite drum-shaped stones with carved inscriptions",
+    "dimensions": "size TBD",
+    "museumUrl": "https://artsandculture.google.com/story/set-in-stone-the-earliest-known-stone-carved-chinese-texts/UQWhs7nAGZ-cKw"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-stone-drums-of-qin-1",
+      "order": 1,
+      "title": "Poems in stone",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Ten drum-shaped stones carry China's oldest known stone inscriptions: hunting poems from the state of Qin. Many characters are lost, and which Qin ruler made them is still argued.",
+      "sources": [
+        "https://artsandculture.google.com/story/set-in-stone-the-earliest-known-stone-carved-chinese-texts/UQWhs7nAGZ-cKw",
+        "https://en.wikipedia.org/wiki/Stone_Drums_of_Qin",
+        "https://www.thepaper.cn/newsDetail_forward_1894415",
+        "https://mediengeschichte.dnb.de/DBSMZBN/Content/EN/SoundsSymbolsScript/01-chinesische-steintrommel-en.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Ten round granite stones, each about 400 kg, shaped a little like drums.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Ten stones of about 400 kilograms each. They got the name drums from their round shape."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why are the drums famous?",
+          "choices": [
+            {
+              "label": "They were played at the emperor's court",
+              "next": "b1a"
+            },
+            {
+              "label": "They mark the tomb of the First Emperor",
+              "next": "b1b"
+            },
+            {
+              "label": "They carry China's oldest known stone inscriptions",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They are stones, named for their shape.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are called drums.",
+            "truth": "They carry the oldest known stone inscriptions in China.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They come from the state of Qin, like the First Emperor.",
+            "truth": "They carry the oldest known stone inscriptions in China.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Older writing survives on bronze, bone and pottery, but these are the oldest known texts carved in stone.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the carved poems mostly describe?",
+          "choices": [
+            {
+              "label": "Hunting and fishing",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A great battle",
+              "next": "b2b"
+            },
+            {
+              "label": "The laws of the Qin state",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Each drum carries a poem in lines of four characters, and the poems tell of royal hunts and fishing. Each drum is named after two characters of its poem.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not mainly war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Qin was a warlike state.",
+            "truth": "They tell of hunting and fishing.",
+            "evidence": "Wikipedia; a German museum page; The Paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They are poems, not laws.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qin was famous for its strict laws.",
+            "truth": "They tell of hunting and fishing.",
+            "evidence": "Wikipedia; a German museum page; The Paper."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How much of the writing can still be read?",
+          "choices": [
+            {
+              "label": "All of it, carved stone lasts for ever",
+              "next": "b3a"
+            },
+            {
+              "label": "Sources differ: about 600 or 700 at first, about 300 or 272 now",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "None at all, it is all worn away",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much is lost.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Stone looks permanent.",
+            "truth": "Sources say about 300 or 272 characters today.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Palace Museum says about 600 characters at first and about 300 readable today; Wikipedia says about 700 at first and 272 visible today. Either way, more than half is gone.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Some drums still have many characters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Palace Museum says one drum, \"Horse Presentation\", has no characters left.",
+            "truth": "Sources say about 300 or 272 characters today.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "One drum was later found hollowed out to grind grain.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Someone turned a 2,000-year-old poem into a kitchen mortar. A third of that drum was ground away."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When were the drums carved, and for whom?",
+          "choices": [
+            {
+              "label": "Under the First Emperor, after 221 BCE",
+              "next": "b4a"
+            },
+            {
+              "label": "For a Tang emperor, around 627",
+              "next": "b4b"
+            },
+            {
+              "label": "For a ruler of Qin, but scholars disagree which one",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Earlier than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Qin is best known for the First Emperor.",
+            "truth": "For a ruler of the state of Qin, but which one is argued.",
+            "evidence": "Palace Museum; Wikipedia; The Paper."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That is when they were found, not made.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The drums are first recorded in the Tang dynasty.",
+            "truth": "For a ruler of the state of Qin, but which one is argued.",
+            "evidence": "Palace Museum; Wikipedia; The Paper."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Most scholars agree the drums were made for a ruler of the state of Qin, long before the First Emperor, but the century and the ruler are still argued.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In the war with Japan in the 1930s, the Palace Museum packed the drums and moved them far south-west to Sichuan for safety. They came back to the museum after 1949.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Ten 400 kg stones, carried across China in wartime, and back again."
+          }
+        }
+      }
+    }
+  ]
+}
