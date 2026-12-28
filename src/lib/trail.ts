@@ -45,6 +45,15 @@ export const TRAILS: Record<string, readonly string[]> = {
     "palace-museum-night-revels-of-han-xizai-1",
     "palace-museum-ru-ware-tripod-censer-1",
   ],
+  // Five of MoMA's best-known works (28 Dec 2026), in walking order: Floor 5, Galleries 501, 502,
+  // 515 and 517, then down to Floor 4, Gallery 412. No close-up rounds for now.
+  moma: [
+    "moma-the-starry-night-1",
+    "moma-les-demoiselles-d-avignon-1",
+    "moma-water-lilies-1",
+    "moma-the-persistence-of-memory-1",
+    "moma-campbell-s-soup-cans-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

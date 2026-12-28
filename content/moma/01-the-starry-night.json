@@ -1,0 +1,301 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-starry-night",
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "June 1889",
+    "image": "/images/moma-the-starry-night.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "73.7 × 92.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79802"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-starry-night-1",
+      "order": 1,
+      "title": "A window before dawn",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Van Gogh painted it in June 1889 at the asylum near Saint-Rémy, from the view out of his east-facing window just before sunrise: the bright star is Venus, the morning star, and the village was added from elsewhere. MoMA acquired it in 1941.",
+      "sources": [
+        "https://www.moma.org/collection/works/79802",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/The_Starry_Night",
+        "https://blogs.futura-sciences.com/e-luminet/2021/01/08/the-starry-nights-of-vincent-van-gogh-3-the-starry-nigh-at-st-remy-de-provence/",
+        "https://www.theartstory.org/artist/van-gogh-vincent/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A night sky of swirls and huge stars over a sleeping village, a dark cypress like a flame on the left: painted in June 1889.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "I painted it in June 1889. Look at the sky before you look at me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Van Gogh living when he painted it?",
+          "choices": [
+            {
+              "label": "In a hotel room in Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "In an asylum near Saint-Rémy, which he had entered of his own will",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In his yellow house in Arles",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No, he had left Paris for the south.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had lived in Paris before.",
+            "truth": "In the asylum of Saint-Paul-de-Mausole, near Saint-Rémy-de-Provence.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. On 8 May 1889 he went into the asylum of Saint-Paul-de-Mausole, near Saint-Rémy-de-Provence, and stayed a year.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He had left Arles by then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His most famous southern home was in Arles.",
+            "truth": "The asylum near Saint-Rémy.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He was allowed a bedroom upstairs and a room downstairs to paint in.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "From my bedroom window I watched the same fields again and again."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which view does the painting start from?",
+          "choices": [
+            {
+              "label": "The view east from his bedroom window, just before sunrise",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The view west at sunset",
+              "next": "b2b"
+            },
+            {
+              "label": "An imaginary sky with no real view behind it",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The hills, the cypress and the sky are the view from his east-facing window, at the end of the night.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The light says otherwise.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sky glows.",
+            "truth": "East, just before dawn: the crescent moon is lit from below, as when the sun is still under the horizon.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The hills and cypress come from a real view.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The swirls look like a dream.",
+            "truth": "A real view from his window, with changes.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the brightest \"star\", just right of the cypress?",
+          "choices": [
+            {
+              "label": "The North Star",
+              "next": "b3a"
+            },
+            {
+              "label": "A comet",
+              "next": "b3b"
+            },
+            {
+              "label": "Venus, the morning star",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the North Star.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the best-known star.",
+            "truth": "The planet Venus, the morning star.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a comet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Comets were much talked about in the 1880s.",
+            "truth": "The planet Venus.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. In a letter to his brother Theo that spring he wrote that he had seen the countryside from his window long before sunrise, with only the morning star, which looked very big.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Which night is it? Scholars disagree. Art historian Albert Boime matched the sky to dawn on 19 June 1889, though that Moon was fatter than the painted crescent. Astrophysicist Jean-Pierre Luminet found a closer match, Moon included, before dawn on 25 May.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "And the village with its pointed steeple?",
+          "choices": [
+            {
+              "label": "He could see it straight out of his window",
+              "next": "b4a"
+            },
+            {
+              "label": "He added it: it could not be seen from his window",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It is his Dutch home village, painted from life",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not from his room.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sits right under the sky he saw.",
+            "truth": "The village could not be seen from his room; he added it.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n4"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The village is the one thing in the picture that was not in his view; it is based on a drawing made elsewhere.",
+          "next": "n4"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He was in Provence, not Holland.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some see a Dutch look in the steeple.",
+            "truth": "An added village, not in his view.",
+            "evidence": "Wikipedia; Jean-Pierre Luminet."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Was it painted from memory? Sources disagree. The Art Story says yes, from memory, not out in the landscape. Wikipedia says he painted it by day in his downstairs studio, from a view he had painted many times, so not simply from memory.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How did it come to MoMA?",
+          "choices": [
+            {
+              "label": "In 1941, through the Lillie P. Bliss Bequest",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Van Gogh sold it to an American collector",
+              "next": "b5b"
+            },
+            {
+              "label": "It was given at MoMA's opening in 1929",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. MoMA acquired it in 1941 through the bequest of Lillie P. Bliss, one of the museum's founders, by exchange."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "He sold almost nothing in his life.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many famous paintings went to America that way.",
+            "truth": "MoMA acquired it in 1941 through the Lillie P. Bliss Bequest.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is one of the museum's oldest stars.",
+            "truth": "1941.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
