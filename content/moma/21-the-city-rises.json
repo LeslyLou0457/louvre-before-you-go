@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-city-rises",
+    "title": "The City Rises",
+    "artist": "Umberto Boccioni",
+    "year": "1910",
+    "image": "/images/moma-the-city-rises.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "199.3 × 301 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79865"
+  },
+  "speakers": {
+    "boccioni": {
+      "name": "Umberto Boccioni",
+      "kind": "artist",
+      "avatar": "boccioni"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-city-rises-1",
+      "order": 1,
+      "title": "A horse that is the city",
+      "start": "n1",
+      "narrator": "boccioni",
+      "takeaway": "Boccioni's huge The City Rises (1910) is often called the first true Futurist painting. A giant red horse strains against the men holding it, while a new city goes up behind: the energy, labour and speed of the modern city that Futurism loved.",
+      "sources": [
+        "https://www.moma.org/collection/works/79865",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_City_Rises",
+        "https://www.theartstory.org/artist/boccioni-umberto/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Almost three metres wide. A huge red horse charges at us; men pull at its ropes. Behind them, scaffolding and factory chimneys.",
+          "voice": {
+            "speaker": "boccioni",
+            "kind": "imagined",
+            "text": "Paint the noise of the city, not its postcard."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What place does The City Rises hold in Futurism?",
+          "choices": [
+            {
+              "label": "The movement's last painting",
+              "next": "b1a"
+            },
+            {
+              "label": "Often called the first true Futurist painting",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A parody of Futurism",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It came at the start.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Big canvases often close a career.",
+            "truth": "It is often called the first true Futurist painting.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is his first major Futurist work, even if it still owes much to earlier styles.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Boccioni was a Futurist himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks chaotic.",
+            "truth": "Often called the first true Futurist painting.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look at the edges. The horse and the men are blurred into streaks; the buildings behind are painted more plainly.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the straining horse stand for?",
+          "choices": [
+            {
+              "label": "The energy and speed of the modern city",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Country life Boccioni missed",
+              "next": "b2b"
+            },
+            {
+              "label": "A cavalry battle",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The beast of burden overcoming its handlers stands for the violence, energy and speed of progress.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is about the city, not the farm.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Horses belong to the countryside.",
+            "truth": "The new city's energy.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Workers, not soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Charging horses suggest war.",
+            "truth": "Men at work building a city.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the people in the picture doing?",
+          "choices": [
+            {
+              "label": "Racing horses for sport",
+              "next": "b3a"
+            },
+            {
+              "label": "Escaping a fire",
+              "next": "b3b"
+            },
+            {
+              "label": "Working: men and horses building a new city",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a race.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Galloping horses.",
+            "truth": "Workers building a new city.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No fire, only work.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The red colour and the rush.",
+            "truth": "Building a new city.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It praises human work and the modern town built for modern needs."
+        }
+      }
+    }
+  ]
+}

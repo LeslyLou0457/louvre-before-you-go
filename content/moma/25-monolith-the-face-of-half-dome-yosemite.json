@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-monolith-the-face-of-half-dome-yosemite",
+    "title": "Monolith, the Face of Half Dome, Yosemite Valley",
+    "artist": "Ansel Adams",
+    "year": "1927",
+    "image": "/images/moma-monolith-the-face-of-half-dome-yosemite.jpg",
+    "imageCredit": "Wikimedia Commons · public domain in the US",
+    "medium": "Gelatin silver print",
+    "dimensions": "19.7 × 14.6 cm",
+    "museumUrl": "https://www.moma.org/collection/works/44066"
+  },
+  "speakers": {
+    "adams": {
+      "name": "Ansel Adams",
+      "kind": "artist",
+      "avatar": "adams"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-monolith-the-face-of-half-dome-yosemite-1",
+      "order": 1,
+      "title": "A black sky at noon",
+      "start": "n1",
+      "narrator": "adams",
+      "takeaway": "In 1927 Ansel Adams photographed the sheer face of Half Dome in Yosemite with his last glass plates. A deep red filter turned the sky nearly black, so the picture shows what he felt, not just what was there. It was in his first portfolio, Parmelian Prints of the High Sierras.",
+      "sources": [
+        "https://www.moma.org/collection/works/44066",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Monolith,_the_Face_of_Half_Dome",
+        "https://www.theartstory.org/artist/adams-ansel/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wall of granite rises like a tower, half in shadow. Snow below. The sky is almost black, though it was day.",
+          "voice": {
+            "speaker": "adams",
+            "kind": "imagined",
+            "text": "Not how it looked. How it felt to stand there."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is the sky so dark?",
+          "choices": [
+            {
+              "label": "He shot it at night",
+              "next": "b1a"
+            },
+            {
+              "label": "A storm was coming",
+              "next": "b1b"
+            },
+            {
+              "label": "A deep red filter on the lens",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was daytime.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Black skies mean night.",
+            "truth": "A deep red filter darkened the sky.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the weather.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dark skies suggest storms.",
+            "truth": "A filter.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The red filter turned the blue sky almost black and made the snow and granite gleam.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He had only two glass plates left. The first, with a yellow filter, kept the sky too light. The second was this one.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What changed for Adams with this picture?",
+          "choices": [
+            {
+              "label": "He showed his feeling, planning the print before he shot",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He switched from photography to painting",
+              "next": "b2b"
+            },
+            {
+              "label": "He began using colour film",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was his first photograph based on feeling, and led to his idea of visualizing the final print in advance.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He stayed a photographer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its drama looks painterly.",
+            "truth": "A turning point in his photography.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It is black and white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Turning points often mean new tools.",
+            "truth": "Visualizing the print in advance.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was Monolith first published?",
+          "choices": [
+            {
+              "label": "In a national newspaper",
+              "next": "b3a"
+            },
+            {
+              "label": "In his portfolio Parmelian Prints of the High Sierras, 1927",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On a national park poster",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a newspaper.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous photos often ran in papers.",
+            "truth": "In his 1927 portfolio.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was one of the prints in his 1927 portfolio of mountain pictures."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not first on a poster.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Yosemite and posters go together.",
+            "truth": "The 1927 portfolio.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

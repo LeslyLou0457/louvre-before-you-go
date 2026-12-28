@@ -432,6 +432,12 @@
 //                drooping moustache, round steel-rimmed glasses.
 //   lange        Dorothea Lange, photographs of the 1930s: short dark wavy bob, strong
 //                brows, dark jacket over an open collar.
+//   malevich     Kazimir Malevich, photographs of the 1910s-1920s: short-cropped dark
+//                hair receding at the temples, broad face, clean-shaven.
+//   weston       Edward Weston, photographs of the 1920s-1940s: dark hair receding
+//                from a high forehead, round face, clean-shaven.
+//   adams        Ansel Adams, photographs of the 1930s-1950s: full dark beard,
+//                broad-brimmed felt hat, open-collared work shirt.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

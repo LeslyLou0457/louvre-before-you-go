@@ -1998,6 +1998,42 @@ g += E(84, 116, 4.5, 2.8, "#E2A08C") + E(116, 116, 4.5, 2.8, "#E2A08C")
 g += nose(114, "#C89474")
 NEW["lange"] = (g, eyes(104, s=2.7, c="#2A2220"), mouth(133, "#B05A50"))
 
+# ---- MoMA heads, batch 5 (December 2026) ----
+# --- Kazimir Malevich: photographs of the 1910s-1920s: short-cropped dark hair receding at the
+# temples, broad face, strong jaw, clean-shaven; dark jacket, white shirt.
+g = P(SH, "#2A2A30") + P("M84,150 Q100,160 116,150 L112,138 Q100,148 88,138Z", "#F2EEE6") + P(NECK, "#E2BC9A")
+g += P("M64,98 C62,64 80,48 100,48 C120,48 138,64 136,98 C136,128 122,148 100,150 C78,148 64,128 64,98Z", "#E8C4A2")
+g += P("M66,86 C66,62 84,50 100,50 C118,50 134,62 134,86 C130,74 124,68 116,66 C110,72 90,72 84,66 C76,68 70,74 66,86Z", "#3A2E28")
+g += S("M80,95 C85,92 91,92 95,95", "#3A2E28", 2.8, .9) + S("M105,95 C109,92 115,92 120,95", "#3A2E28", 2.8, .9)
+g += E(84, 116, 4.5, 2.6, "#DA9C84") + E(116, 116, 4.5, 2.6, "#DA9C84")
+g += nose(115, "#C68C6E")
+NEW["malevich"] = (g, eyes(104, s=2.6, c="#3A3230"), mouth(135, "#A85A4E"))
+
+# --- Edward Weston: photographs of the 1920s-1940s: dark hair receding from a high forehead,
+# round face, clean-shaven; open-collared shirt under a dark jacket.
+g = P(SH, "#4A4038") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#EDE7DA") + P(NECK, "#E4BE9C")
+g += P(FACE, "#EAC4A2") + P("M76,90 C74,64 86,52 100,52 C114,52 126,64 124,90Z", "#EAC4A2")
+g += P("M66,92 C62,66 78,54 90,54 C84,62 82,70 82,76 C76,80 70,86 66,92Z", "#3A2C24") + P("M134,92 C138,66 122,54 110,54 C116,62 118,70 118,76 C124,80 130,86 134,92Z", "#3A2C24")
+g += P(blob(69, 98, 4, 8, 1641, .2, 8), "#3A2C24") + P(blob(131, 98, 4, 8, 1642, .2, 8), "#3A2C24")
+g += S("M80,95 C85,92 91,92 95,95", "#3A2C24", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#3A2C24", 2.6, .9)
+g += E(84, 116, 4.5, 2.8, "#DE9C88") + E(116, 116, 4.5, 2.8, "#DE9C88")
+g += nose(114, "#C68E70")
+NEW["weston"] = (g, eyes(104, s=2.6, c="#3A3028"), mouth(134, "#A8584A"))
+
+# --- Ansel Adams: photographs of the 1930s-1950s: a full dark beard, short dark hair under a
+# broad-brimmed felt hat; open-collared work shirt.
+g = P(SH, "#5A6A78") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#E8E2D4") + P(NECK, "#E2BC9A")
+g += P(FACE, "#E6C0A0")
+g += P("M70,108 C70,140 86,156 100,157 C114,156 130,140 130,108 C124,124 114,132 100,133 C86,132 76,124 70,108Z", "#3A2E26")
+g += P("M84,126 C90,119 96,120 100,123 C104,120 110,119 116,126 C110,129 104,127 100,127 C96,127 90,129 84,126Z", "#3A2E26")
+g += P(blob(69, 98, 4, 10, 1651, .2, 8), "#3A2E26") + P(blob(131, 98, 4, 10, 1652, .2, 8), "#3A2E26")
+g += P("M50,84 C60,76 140,76 150,84 C152,90 136,90 100,89 C64,90 48,90 50,84Z", "#6A5A48")
+g += P("M70,82 C68,58 82,46 100,46 C118,46 132,58 130,82Z", "#7A6A56") + S("M71,78 C90,72 110,72 129,78", "#4A3E32", 3, .9)
+g += S("M80,96 C85,93 91,93 95,96", "#3A2E26", 2.6, .9) + S("M105,96 C109,93 115,93 120,96", "#3A2E26", 2.6, .9)
+g += E(84, 114, 4.5, 2.6, "#DA9C84") + E(116, 114, 4.5, 2.6, "#DA9C84")
+g += nose(113, "#C48A6C")
+NEW["adams"] = (g, eyes(104, s=2.6, c="#3A3028"), mouth(134, "#A85A4E"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
