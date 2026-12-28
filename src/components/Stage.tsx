@@ -49,7 +49,9 @@ const HERO_MS = 2600;
 
 /** The one line the big head says, with the museum's greeting ("Bonjour!", "Hello!"). */
 export function heroLine(speaker: Pick<Speaker, "name" | "kind">, greeting = "Bonjour!"): string {
-  return speaker.kind === "guide" ? `${greeting} I'm ${speaker.name}, your guide.` : `${greeting} I'm ${speaker.name}.`;
+  // A full-width mark ("你好！") carries its own space.
+  const g = /[\u3000-\u303f\uff00-\uffef]$/.test(greeting) ? greeting : `${greeting} `;
+  return speaker.kind === "guide" ? `${g}I'm ${speaker.name}, your guide.` : `${g}I'm ${speaker.name}.`;
 }
 
 const reducedMotion = () =>
