@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-october-18-1977",
+    "title": "October 18, 1977 (one of fifteen paintings)",
+    "artist": "Gerhard Richter",
+    "year": "1988",
+    "image": "/images/moma-october-18-1977.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas, fifteen panels",
+    "dimensions": "Installation variable",
+    "museumUrl": "https://www.moma.org/collection/works/79037"
+  },
+  "speakers": {
+    "richter": {
+      "name": "Gerhard Richter",
+      "kind": "artist",
+      "avatar": "richter"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-october-18-1977-1",
+      "order": 1,
+      "title": "Painting a news photo",
+      "start": "n1",
+      "narrator": "richter",
+      "takeaway": "October 18, 1977 is a cycle of fifteen grey, blurred oil paintings that Gerhard Richter made in 1988 from police and press photographs. They show members of the Baader-Meinhof Group, radicals who died in jail. The blur keeps the faces hard to read. MoMA acquired the whole cycle in 1995.",
+      "sources": [
+        "https://www.moma.org/collection/works/79037",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/18._Oktober_1977",
+        "https://www.theartstory.org/artist/richter-gerhard/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman looks out at us, but her face slips out of focus. Everything is grey, like an old newspaper photo.",
+          "voice": {
+            "speaker": "richter",
+            "kind": "imagined",
+            "text": "I took photographs everyone had seen, and painted them out of focus."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Richter paint these canvases from?",
+          "choices": [
+            {
+              "label": "Police and press photographs",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Live models in his studio",
+              "next": "b1b"
+            },
+            {
+              "label": "His own memory, with no picture",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He chose his motifs from photos that had already appeared in police files and the press.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No one sat for him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a portrait.",
+            "truth": "Painted from photographs.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He worked from photos.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The blur feels like a fading memory.",
+            "truth": "Police and press photographs.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who are the people in the cycle?",
+          "choices": [
+            {
+              "label": "Richter's own family",
+              "next": "b2a"
+            },
+            {
+              "label": "Film stars of the 1960s",
+              "next": "b2b"
+            },
+            {
+              "label": "Members of the Baader-Meinhof Group",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not his family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The portrait looks like a family snapshot.",
+            "truth": "Members of the Baader-Meinhof Group.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not stars.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pop artists painted stars from photos.",
+            "truth": "Radicals who died in jail.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Radicals of the Baader-Meinhof Group, who died in jail.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why are the faces so hard to make out?",
+          "choices": [
+            {
+              "label": "The paint has faded with age",
+              "next": "b3a"
+            },
+            {
+              "label": "Richter blurred them on purpose",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The photographs were out of focus",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The blur was painted on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old pictures fade.",
+            "truth": "Richter blurred them.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The contours are blurred, so the people are hard to identify.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The blur is his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked from photos.",
+            "truth": "He blurred the paint himself.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When did Richter paint the cycle?",
+          "choices": [
+            {
+              "label": "In 1988, years after the deaths",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "On 18 October 1977 itself",
+              "next": "b4b"
+            },
+            {
+              "label": "In the 1960s",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The title is the date of the deaths, 18 October 1977; he painted the cycle in 1988."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The title is a date, but not the date it was painted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the title.",
+            "truth": "Painted in 1988.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Too early: the events were in the 1970s.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some photos date from the 1960s and early 1970s.",
+            "truth": "Painted in 1988.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

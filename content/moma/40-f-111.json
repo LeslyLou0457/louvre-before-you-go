@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-f-111",
+    "title": "F-111",
+    "artist": "James Rosenquist",
+    "year": "1964–65",
+    "image": "/images/moma-f-111.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas with aluminum, twenty-three sections",
+    "dimensions": "3.05 × 26.21 m",
+    "museumUrl": "https://www.moma.org/collection/works/79805"
+  },
+  "speakers": {
+    "rosenquist": {
+      "name": "James Rosenquist",
+      "kind": "artist",
+      "avatar": "rosenquist"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-f-111-1",
+      "order": 1,
+      "title": "A warplane in the supermarket",
+      "start": "n1",
+      "narrator": "rosenquist",
+      "takeaway": "F-111 (1964–65) is a painting 26 metres long, in 23 sections, made to fill all four walls of a room at the Castelli Gallery in New York. A life-size F-111 fighter-bomber runs through it, cut across by giant advertising images: a tyre, a cake, light bulbs, spaghetti, a girl under a hair dryer. Rosenquist, a former billboard painter, made it during the Vietnam War.",
+      "sources": [
+        "https://www.moma.org/collection/works/79805",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/James_Rosenquist",
+        "https://www.theartstory.org/artist/rosenquist-james/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "One painting runs along the whole gallery wall: a red warplane, cut across by bright images from adverts.",
+          "voice": {
+            "speaker": "rosenquist",
+            "kind": "imagined",
+            "text": "I used to paint billboards. Now I painted a plane as big as one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How big is the painting?",
+          "choices": [
+            {
+              "label": "The size of a poster",
+              "next": "b1a"
+            },
+            {
+              "label": "About 3 metres wide",
+              "next": "b1b"
+            },
+            {
+              "label": "About 26 metres long, in 23 sections",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Much bigger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pop art borrowed from posters.",
+            "truth": "About 26 metres long.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "3 metres is its height.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A big painting already.",
+            "truth": "3 metres high, 26 metres long.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. 86 feet, long enough to show the plane life-size.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it first meant to hang?",
+          "choices": [
+            {
+              "label": "On a billboard in Times Square",
+              "next": "b2a"
+            },
+            {
+              "label": "Round all four walls of a gallery room",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "On the side of an air force hangar",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He had painted billboards, but this was for a gallery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its size and his billboard past.",
+            "truth": "All four walls of one gallery room.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. It was made to wrap the main room of the Leo Castelli Gallery in Manhattan, leaving no bare wall.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not for the military.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The plane.",
+            "truth": "The Castelli Gallery in New York.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which image is painted across the plane?",
+          "choices": [
+            {
+              "label": "A girl under a hair dryer",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A map of Vietnam",
+              "next": "b3b"
+            },
+            {
+              "label": "Soldiers in uniform",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. With a tyre, a cake, light bulbs, bubbles and spaghetti, all from adverts of the day.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There is no map.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The war was in Vietnam.",
+            "truth": "Advertising images.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A war painting.",
+            "truth": "A tyre, a cake, spaghetti, a girl under a hair dryer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which war was going on when he painted it?",
+          "choices": [
+            {
+              "label": "The Second World War",
+              "next": "b4a"
+            },
+            {
+              "label": "The Korean War",
+              "next": "b4b"
+            },
+            {
+              "label": "The Vietnam War",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That ended in 1945.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old warplanes.",
+            "truth": "The Vietnam War.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That ended in 1953.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another Cold War conflict.",
+            "truth": "The Vietnam War, 1964–65.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Bright adverts set against a brand-new bomber."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-accumulation-no-1",
+    "title": "Accumulation No. 1",
+    "artist": "Yayoi Kusama",
+    "year": "1962",
+    "image": "/images/moma-accumulation-no-1.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Sewn stuffed fabric, paint, and chair fringe",
+    "dimensions": "94 × 99.1 × 109.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/163826"
+  },
+  "speakers": {
+    "kusama": {
+      "name": "Yayoi Kusama",
+      "kind": "artist",
+      "avatar": "kusama",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-accumulation-no-1-1",
+      "order": 1,
+      "title": "A chair you cannot sit in",
+      "start": "n1",
+      "narrator": "kusama",
+      "takeaway": "Accumulation No. 1 (1962) is the first of Yayoi Kusama's Accumulations: an ordinary armchair, painted white and covered all over with soft stuffed fabric shapes she sewed by hand, with fringe around the base. The shapes are phallic, and she tied them to a lifelong fear of sex. Kusama made it in New York, where she had settled in 1958.",
+      "sources": [
+        "https://www.moma.org/collection/works/163826",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Yayoi_Kusama",
+        "https://www.theartstory.org/artist/kusama-yayoi/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An armchair, but no one could sit in it. Seat, arms and back are buried under white, stuffed fabric lumps.",
+          "voice": {
+            "speaker": "kusama",
+            "kind": "imagined",
+            "text": "I sewed them one by one, until the chair disappeared."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is under all those white lumps?",
+          "choices": [
+            {
+              "label": "A stack of pillows",
+              "next": "b1a"
+            },
+            {
+              "label": "Nothing: it is solid foam",
+              "next": "b1b"
+            },
+            {
+              "label": "An ordinary armchair",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The lumps are soft, but there is a solid object underneath.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a heap of cushions.",
+            "truth": "An armchair.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is not a carved block.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From a distance it looks like one mass.",
+            "truth": "A real armchair, covered.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A found chair, painted white, with chair fringe still round the bottom.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How were the lumps made?",
+          "choices": [
+            {
+              "label": "Sewn and stuffed fabric, by hand",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Cast in white plaster",
+              "next": "b2b"
+            },
+            {
+              "label": "Bought ready-made in a shop",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Each one is a little sewn bag of fabric, stuffed and painted.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not plaster; they are soft.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The chalky white colour.",
+            "truth": "Sewn stuffed fabric and paint.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She made them herself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are so many of them.",
+            "truth": "Sewn by the artist.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What fear did she tie to these shapes?",
+          "choices": [
+            {
+              "label": "A fear of heights",
+              "next": "b3a"
+            },
+            {
+              "label": "A fear of sex",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A fear of furniture",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not heights.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists speak of phobias.",
+            "truth": "A fear of sex.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The shapes are phallic. She spoke of a lifelong aversion to sex, and the repeated forms were a way of facing it.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The chair is only the base.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She covered chairs, ladders and shoes.",
+            "truth": "The forms were about her fear of sex.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was Kusama living when she made it?",
+          "choices": [
+            {
+              "label": "Tokyo",
+              "next": "b4a"
+            },
+            {
+              "label": "Paris",
+              "next": "b4b"
+            },
+            {
+              "label": "New York",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "She was born in Japan, but had left.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is Japanese.",
+            "truth": "New York.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists moved to Paris.",
+            "truth": "New York, from 1958.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Born in Matsumoto, Japan, in 1929, she settled in New York in 1958 and made the Accumulations there in the early 1960s."
+        }
+      }
+    }
+  ]
+}
