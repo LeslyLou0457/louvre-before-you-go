@@ -2212,6 +2212,31 @@ g += E(84, 118, 4.5, 2.8, "#E0A08C") + E(116, 118, 4.5, 2.8, "#E0A08C")
 g += nose(114, "#C89276") + gl
 NEW["richter"] = (g, eyes(104, s=2.3, c="#5A6A78"), mouth(134, "#A8584A"))
 
+# ---- MoMA heads, batch 9 (December 2026) ----
+# --- Max Ernst: photographs of the 1930s-1950s: hair swept back, going white early, pale
+# blue eyes, long narrow face, sharp nose, clean-shaven; dark jacket, white shirt, tie.
+g = P(SH, "#2E3038") + P(NECK, "#ECCCB0") + P("M84,150 L100,162 L116,150 L111,142 L100,152 L89,142Z", "#F2EEE6") + P("M98,152 L100,170 L102,152Z", "#3A4A6A")
+g += P("M70,100 C68,66 84,52 100,52 C116,52 132,66 130,100 C130,128 118,150 100,152 C82,150 70,128 70,100Z", "#EECEB2")
+g += P("M70,88 C66,58 84,44 102,44 C120,44 136,58 130,88 C126,70 116,60 100,60 C86,60 74,70 70,88Z", "#E6E2DA")
+g += S("M80,52 C92,48 110,48 122,54", "#C8C4BC", 1.8, .8) + S("M78,60 C90,54 110,54 124,62", "#C8C4BC", 1.6, .7)
+g += S("M80,95 C85,92 91,92 95,95", "#A8A49C", 2.2, .9) + S("M105,95 C109,92 115,92 120,95", "#A8A49C", 2.2, .9)
+g += E(84, 118, 4.2, 2.6, "#E2A490") + E(116, 118, 4.2, 2.6, "#E2A490")
+g += P("M100,102 L105,117 L99,119Z", "#E4BEA2") + nose(116, "#C8947A")
+NEW["ernst"] = (g, eyes(104, s=2.4, c="#7A9CB8"), mouth(136, "#B0645A"))
+
+# --- Alberto Giacometti: photographs of the 1930s-1950s: thick, bushy curly dark hair, deep-set
+# eyes, heavy brows, broad furrowed face, clean-shaven; dusty grey jacket, open shirt.
+g = P(SH, "#7A7670") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#DCD8CE") + P(NECK, "#E2BC9C")
+g += P(FACE, "#E6C2A2")
+g += P("M64,94 C58,58 84,40 102,40 C124,40 144,58 136,94 C130,78 118,70 100,70 C84,70 70,78 64,94Z", "#3E3A36")
+for i, (x, y) in enumerate([(70, 62), (84, 46), (100, 40), (116, 44), (132, 60), (66, 82), (136, 82)]):
+    g += P(blob(x, y, 11, 9, 1901 + i, .45, 8), "#3E3A36")
+g += S("M80,94 C85,90 91,90 96,93", "#2E2A26", 3.2, .95) + S("M104,93 C109,90 115,90 120,94", "#2E2A26", 3.2, .95)
+g += S("M88,80 C96,78 104,78 112,80", "#B8906E", 1.4, .6) + S("M90,84 C96,83 104,83 110,84", "#B8906E", 1.2, .5)
+g += E(84, 118, 4.5, 2.8, "#D89A84") + E(116, 118, 4.5, 2.8, "#D89A84")
+g += nose(115, "#C08A6C")
+NEW["giacometti"] = (g, eyes(104, s=2.4, c="#2E2A26"), mouth(135, "#A0584A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

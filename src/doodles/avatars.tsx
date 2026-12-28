@@ -461,6 +461,8 @@
 //   lawrence     Jacob Lawrence, photographs of the early 1940s: short black hair, thin moustache.
 //   rosenquist   James Rosenquist, photographs of the 1960s: short light brown hair, side parting.
 //   richter      Gerhard Richter, photographs of the 1980s: fair receding hair, glasses.
+//   ernst        Max Ernst, photographs of the 1930s-50s: early white hair swept back, pale blue eyes.
+//   giacometti   Alberto Giacometti, photographs of the 1930s-50s: bushy curly dark hair, heavy brows.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

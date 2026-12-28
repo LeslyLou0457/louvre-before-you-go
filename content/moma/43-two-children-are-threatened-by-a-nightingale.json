@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-two-children-are-threatened-by-a-nightingale",
+    "title": "Two Children Are Threatened by a Nightingale",
+    "artist": "Max Ernst",
+    "year": "1924",
+    "image": "/images/moma-two-children-are-threatened-by-a-nightingale.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil with painted wood elements and cut-and-pasted printed paper on wood with wood frame",
+    "dimensions": "69.8 × 57.1 × 11.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79293"
+  },
+  "speakers": {
+    "ernst": {
+      "name": "Max Ernst",
+      "kind": "artist",
+      "avatar": "ernst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-two-children-are-threatened-by-a-nightingale-1",
+      "order": 1,
+      "title": "A nightmare with a garden gate",
+      "start": "n1",
+      "narrator": "ernst",
+      "takeaway": "Two Children Are Threatened by a Nightingale (1924) is a painting by Max Ernst that breaks out of its frame: real pieces of painted wood, among them a little gate, are fixed to it. Under a calm blue sky, two small figures flee or fall while a tiny bird hovers. Ernst, born in Germany, was a pioneer of Dada and Surrealism.",
+      "sources": [
+        "https://www.moma.org/collection/works/79293",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/Max_Ernst",
+        "https://www.theartstory.org/artist/ernst-max/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A blue sky, a lawn, a little red gate that juts out of the picture. Two small figures are in a panic, and a tiny bird flies above them.",
+          "voice": {
+            "speaker": "ernst",
+            "kind": "imagined",
+            "text": "A nightingale, the sweetest bird. And yet everyone is running."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What sticks out of the painting?",
+          "choices": [
+            {
+              "label": "A real mirror",
+              "next": "b1a"
+            },
+            {
+              "label": "Real pieces of painted wood, like a gate",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it only looks 3D",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Surrealists loved odd objects.",
+            "truth": "Painted wooden pieces.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A little gate and other pieces of painted wood, fixed onto the picture and its frame.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They are real objects, not an illusion.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters often fake depth.",
+            "truth": "The wood pieces really stick out.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which movements was Ernst a pioneer of?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b2a"
+            },
+            {
+              "label": "Pop art",
+              "next": "b2b"
+            },
+            {
+              "label": "Dada and Surrealism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Too early: Ernst was born in 1891.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous French movement.",
+            "truth": "Dada and Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He glued printed paper on, as Pop artists later did.",
+            "truth": "Dada and Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. This picture's mix of calm scene and nightmare is typical of Surrealist dream images.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did Ernst make it?",
+          "choices": [
+            {
+              "label": "In 1924",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In 1874",
+              "next": "b3b"
+            },
+            {
+              "label": "In 1964",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Ernst, born in 1891, was in his early thirties."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Ernst was not yet born; he was born in 1891.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The garden scene looks old-fashioned.",
+            "truth": "1924.",
+            "evidence": "MoMA's collection record; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Forty years too late.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Glued-on objects feel like later art.",
+            "truth": "1924.",
+            "evidence": "MoMA's collection record; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}
