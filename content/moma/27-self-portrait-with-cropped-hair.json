@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-self-portrait-with-cropped-hair",
+    "title": "Self-Portrait with Cropped Hair",
+    "artist": "Frida Kahlo",
+    "year": "1940",
+    "image": "/images/moma-self-portrait-with-cropped-hair.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas",
+    "dimensions": "40 × 27.9 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78333"
+  },
+  "speakers": {
+    "kahlo": {
+      "name": "Frida Kahlo",
+      "kind": "artist",
+      "avatar": "kahlo",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-self-portrait-with-cropped-hair-1",
+      "order": 1,
+      "title": "Scissors after the divorce",
+      "start": "n1",
+      "narrator": "kahlo",
+      "takeaway": "In 1940, after Diego Rivera asked her for a divorce, Frida Kahlo painted herself in a man's suit, scissors in hand, her long hair cut off and lying around her chair. Scholars read it as anger at Rivera, as a rejection of part of her old self, or both.",
+      "sources": [
+        "https://www.moma.org/collection/works/78333",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Frida_Kahlo",
+        "https://www.theartstory.org/artist/kahlo-frida/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small painting. She sits on a yellow chair in a dark man's suit, scissors in her hand, hair cut short. Locks of hair cover the floor.",
+          "voice": {
+            "speaker": "kahlo",
+            "kind": "imagined",
+            "text": "I cut it all. Look at what is left."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is she wearing?",
+          "choices": [
+            {
+              "label": "A man's dark suit",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A traditional Tehuana dress",
+              "next": "b1b"
+            },
+            {
+              "label": "A painter's smock",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A dark man's suit, where her portraits often show traditional Mexican dress.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is famous for those dresses.",
+            "truth": "A man's suit.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a smock.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a self-portrait of a painter.",
+            "truth": "A man's suit.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Her husband, the painter Diego Rivera, had asked for a divorce. She painted this soon after, in 1940.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did she cut her hair? Scholars read it differently.",
+          "choices": [
+            {
+              "label": "For a film role",
+              "next": "b2a"
+            },
+            {
+              "label": "Because of the summer heat",
+              "next": "b2b"
+            },
+            {
+              "label": "Anger at Rivera, or rejecting part of her old self",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not an actress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Haircuts often come with roles.",
+            "truth": "Readings link it to Rivera and the divorce.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Short hair is cooler.",
+            "truth": "Readings link it to Rivera and the divorce.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Both readings exist. The Art Story sees a response to Rivera's demand for a divorce and a rejection of part of her identity; Wikipedia reads the scissors as a threat to Rivera, or to herself.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What runs across the top of the painting?",
+          "choices": [
+            {
+              "label": "Her signature only",
+              "next": "b3a"
+            },
+            {
+              "label": "Lines of a song, with the music",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A map of Mexico",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "More than a name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sign their work.",
+            "truth": "Lines of a song, with music.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. She wrote a song's words and its musical notes above the scene."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No map.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She loved Mexico.",
+            "truth": "A song.",
+            "evidence": "The Art Story; the photo."
+          }
+        }
+      }
+    }
+  ]
+}

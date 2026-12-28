@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-abstraction-porch-shadows-connecticut",
+    "title": "Abstraction, Porch Shadows, Connecticut",
+    "artist": "Paul Strand",
+    "year": "1916",
+    "image": "/images/moma-abstraction-porch-shadows-connecticut.jpg",
+    "imageCredit": "Another print of the same negative (The Met), via Wikimedia Commons · Public Domain",
+    "medium": "Gelatin silver print, printed later",
+    "dimensions": "33.3 × 23 cm",
+    "museumUrl": "https://www.moma.org/collection/works/56142"
+  },
+  "speakers": {
+    "strand": {
+      "name": "Paul Strand",
+      "kind": "artist",
+      "avatar": "strand"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-abstraction-porch-shadows-connecticut-1",
+      "order": 1,
+      "title": "A table turned into shapes",
+      "start": "n1",
+      "narrator": "strand",
+      "takeaway": "In the summer of 1916, at a cottage in Twin Lakes, Connecticut, Paul Strand photographed a round porch table and the striped shadows of the sun, then turned the picture on its side. Inspired by Cubism, it is counted among the first abstract photographs.",
+      "sources": [
+        "https://www.moma.org/collection/works/56142",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Abstraction,_Porch_Shadows",
+        "https://www.theartstory.org/artist/strand-paul/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Stripes of light, a big pale triangle, a curved edge. It looks like a painting of shapes. It is a photograph.",
+          "voice": {
+            "speaker": "strand",
+            "kind": "imagined",
+            "text": "Forget the thing. See the shapes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What real object is in the picture?",
+          "choices": [
+            {
+              "label": "A staircase",
+              "next": "b1a"
+            },
+            {
+              "label": "A round table on a porch",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A wheel of a cart",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The stripes are shadows, not steps.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Parallel stripes look like stairs.",
+            "truth": "A round table on a porch.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. An ordinary porch table, tipped on its side in the picture, with sun coming through the slats.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a wheel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The curved edge looks like a wheel.",
+            "truth": "A round table.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Summer 1916, a cottage at Twin Lakes, Connecticut. Strand turned kitchen furniture and crockery into patterns.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Strand make the table hard to recognise?",
+          "choices": [
+            {
+              "label": "He cut the print into pieces",
+              "next": "b2a"
+            },
+            {
+              "label": "He painted over the photo",
+              "next": "b2b"
+            },
+            {
+              "label": "He turned the picture, so the table looks tilted",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "One single photograph.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cubists made collages.",
+            "truth": "He tilted the view.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a painting.",
+            "truth": "He rotated the image.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He dropped the usual photographic view and rotated the image, so the table seems to tip over.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which art movement inspired this way of seeing?",
+          "choices": [
+            {
+              "label": "Cubism",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Impressionism",
+              "next": "b3b"
+            },
+            {
+              "label": "Pop art",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Like the Cubist painters, he broke everyday things down into basic geometry. It is counted among the first abstract photographs."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not soft light effects.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is all about sunlight.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Pop came decades later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyday objects.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

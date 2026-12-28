@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-gold-marilyn-monroe",
+    "title": "Gold Marilyn Monroe",
+    "artist": "Andy Warhol",
+    "year": "1962",
+    "image": "/images/moma-gold-marilyn-monroe.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork © The Andy Warhol Foundation for the Visual Arts, Inc.",
+    "medium": "Silkscreen ink and acrylic on canvas",
+    "dimensions": "211.4 × 144.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79737"
+  },
+  "speakers": {
+    "warhol": {
+      "name": "Andy Warhol",
+      "kind": "artist",
+      "avatar": "warhol"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-gold-marilyn-monroe-1",
+      "order": 1,
+      "title": "A star on a gold ground",
+      "start": "n1",
+      "narrator": "warhol",
+      "takeaway": "In 1962, the year Marilyn Monroe died, Warhol silkscreened a publicity photo of her face from the film Niagara onto a big gold canvas. The small face floating on gold recalls Byzantine religious icons: a celebrity treated like a saint. Philip Johnson gave it to MoMA.",
+      "sources": [
+        "https://www.moma.org/collection/works/79737",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Gold_Marilyn_Monroe",
+        "https://www.theartstory.org/artist/warhol-andy/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Over two metres tall, almost all gold. In the middle, small, one bright face: yellow hair, turquoise eyelids, red lips.",
+          "voice": {
+            "speaker": "warhol",
+            "kind": "imagined",
+            "text": "Everyone knows that face. I just put it on gold."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Warhol get the picture of her face?",
+          "choices": [
+            {
+              "label": "A publicity photo for the film Niagara",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He painted her from life",
+              "next": "b1b"
+            },
+            {
+              "label": "A newspaper obituary photo",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A black-and-white publicity still from her 1953 film Niagara, silkscreened and then coloured.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not from life.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a portrait.",
+            "truth": "A publicity photo from Niagara.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A film still, not an obituary.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He made it the year she died.",
+            "truth": "A publicity photo from Niagara (1953).",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Marilyn Monroe died in August 1962. Warhol made this the same year.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What older kind of art does the gold ground recall?",
+          "choices": [
+            {
+              "label": "Egyptian tomb painting",
+              "next": "b2a"
+            },
+            {
+              "label": "Advertising billboards",
+              "next": "b2b"
+            },
+            {
+              "label": "Byzantine religious icons",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Gold, but not Egyptian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian art has gold too.",
+            "truth": "Byzantine religious icons.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Pop art, but this ground points to icons.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Warhol loved advertising.",
+            "truth": "Byzantine religious icons.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A face floating on gold, like a holy image: a film star treated like a saint.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did it come to MoMA?",
+          "choices": [
+            {
+              "label": "MoMA commissioned it",
+              "next": "b3a"
+            },
+            {
+              "label": "The architect Philip Johnson bought it and gave it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Warhol gave it after his death",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not commissioned.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums sometimes commission work.",
+            "truth": "A gift from Philip Johnson.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Johnson bought it in 1962 and gave it to MoMA, where it has stayed."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He died in 1987; it came in 1962.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists' estates give works.",
+            "truth": "Philip Johnson's gift.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

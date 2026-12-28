@@ -438,6 +438,14 @@
 //                from a high forehead, round face, clean-shaven.
 //   adams        Ansel Adams, photographs of the 1930s-1950s: full dark beard,
 //                broad-brimmed felt hat, open-collared work shirt.
+//   strand       Paul Strand, photographs of the 1910s-1920s: dark hair combed back,
+//                oval face, clean-shaven, dark tie.
+//   kahlo        Frida Kahlo, photographs of the 1930s-1940s: black hair pinned up in
+//                braids with red flowers, joined dark eyebrows, gold earrings.
+//   wyeth        Andrew Wyeth, photographs of the 1940s: light brown hair combed back,
+//                long slim face, brown jacket.
+//   pollock      Jackson Pollock, photographs of c. 1950: bald crown, furrowed brow,
+//                stubble, denim jacket over a white T-shirt.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

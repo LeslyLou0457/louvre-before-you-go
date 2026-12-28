@@ -2034,6 +2034,58 @@ g += E(84, 114, 4.5, 2.6, "#DA9C84") + E(116, 114, 4.5, 2.6, "#DA9C84")
 g += nose(113, "#C48A6C")
 NEW["adams"] = (g, eyes(104, s=2.6, c="#3A3028"), mouth(134, "#A85A4E"))
 
+# ---- MoMA heads, batch 6 (December 2026) ----
+# --- Paul Strand: photographs of the 1910s-1920s (e.g. by Alfred Stieglitz, 1917): dark hair
+# combed back, oval face, clean-shaven; dark jacket, white collar, dark tie.
+g = P(SH, "#2E2E34") + P("M84,150 Q100,160 116,150 L112,138 Q100,148 88,138Z", "#F2EEE6") + P("M97,148 L100,166 L103,148Z", "#3A2A2A") + P(NECK, "#E4BE9C")
+g += P(FACE, "#EAC4A2")
+g += P("M66,90 C62,58 84,46 102,46 C122,46 140,58 134,90 C128,74 116,66 100,66 C86,66 72,74 66,90Z", "#2E2420")
+g += P(blob(69, 98, 4, 8, 1661, .2, 8), "#2E2420") + P(blob(131, 98, 4, 8, 1662, .2, 8), "#2E2420")
+g += S("M80,95 C85,92 91,92 95,95", "#2E2420", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#2E2420", 2.6, .9)
+g += E(84, 116, 4.5, 2.8, "#DE9C88") + E(116, 116, 4.5, 2.8, "#DE9C88")
+g += nose(114, "#C68E70")
+NEW["strand"] = (g, eyes(104, s=2.6, c="#2E2622"), mouth(134, "#A8584A"))
+
+# --- Frida Kahlo: photographs of the 1930s-1940s (e.g. by Guillermo Kahlo, Nickolas Muray):
+# black hair parted in the middle and pinned up in braids with red flowers, joined dark
+# eyebrows, red lips, gold earrings; embroidered Tehuana blouse.
+g = P(SH, "#B8343A") + P("M78,146 Q100,162 122,146 L118,140 Q100,154 82,140Z", "#E8B23A") + P(NECK, "#D8A47E")
+g += P(FACE, "#DEAA84")
+g += P("M66,96 C60,62 82,46 100,46 C118,46 140,62 134,96 C128,80 116,70 100,70 C84,70 72,80 66,96Z", "#1A1414")
+g += S("M100,47 L100,70", "#3A2E2A", 1.4, .8)
+g += P(blob(80, 46, 14, 9, 1671, .3, 9), "#1A1414") + P(blob(120, 46, 14, 9, 1672, .3, 9), "#1A1414")
+for i, (x, y, c) in enumerate([(76, 44, "#D83A3A"), (90, 40, "#E86A2A"), (110, 40, "#D83A3A"), (124, 44, "#E8B23A")]):
+    g += P(blob(x, y, 7, 6, 1673 + i, .35, 8), c)
+g += S("M78,93 C86,88 94,89 100,92 C106,89 114,88 122,93", "#1A1414", 3.4, .95)
+g += E(70, 118, 3, 4, "#E8B23A") + E(130, 118, 3, 4, "#E8B23A")
+g += E(84, 116, 4.5, 2.8, "#CC8270") + E(116, 116, 4.5, 2.8, "#CC8270")
+g += nose(114, "#B87E5E")
+NEW["kahlo"] = (g, eyes(104, s=2.8, c="#1E1614"), mouth(134, "#B8303A"))
+
+# --- Andrew Wyeth: photographs of the 1940s: light brown hair combed back, long slim face,
+# clean-shaven; open-collared shirt under a brown jacket.
+g = P(SH, "#6A5440") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#E8E2D4") + P(NECK, "#E8C2A2")
+g += P("M66,98 C64,64 82,48 100,48 C118,48 136,64 134,98 C134,128 120,148 100,150 C80,148 66,128 66,98Z", "#EDC9A8")
+g += P("M66,90 C62,56 84,42 102,42 C122,42 140,56 134,90 C130,72 118,62 100,62 C86,62 72,70 66,90Z", "#9A7652")
+g += P(blob(70, 96, 4, 8, 1681, .2, 8), "#9A7652") + P(blob(130, 96, 4, 8, 1682, .2, 8), "#9A7652")
+g += S("M80,95 C85,92 91,92 95,95", "#7A5A3E", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#7A5A3E", 2.4, .9)
+g += E(84, 116, 4.5, 2.8, "#E0A08A") + E(116, 116, 4.5, 2.8, "#E0A08A")
+g += nose(115, "#CC9474")
+NEW["wyeth"] = (g, eyes(104, s=2.6, c="#4A6070"), mouth(135, "#AC5E50"))
+
+# --- Jackson Pollock: photographs of c. 1950 (e.g. by Hans Namuth): bald crown, short dark hair
+# at the sides, furrowed brow, stubble; dark denim jacket over a white T-shirt.
+g = P(SH, "#3A4A62") + P("M86,148 Q100,156 114,148 L112,142 Q100,150 88,142Z", "#F2EEE6") + P(NECK, "#DDB290")
+g += P("M64,96 C62,60 80,42 100,42 C120,42 138,60 136,96 C136,126 122,148 100,150 C78,148 64,126 64,96Z", "#E2B898")
+g += P(blob(66, 90, 6, 14, 1691, .3, 8), "#4A3A2E") + P(blob(134, 90, 6, 14, 1692, .3, 8), "#4A3A2E")
+g += P(blob(100, 58, 16, 8, 1693, .1, 8), "#ECC8AA", ".6")
+g += S("M84,82 C92,80 108,80 116,82", "#C89A78", 1.6, .8) + S("M88,87 C96,85 104,85 112,87", "#C89A78", 1.4, .7)
+g += S("M80,95 C86,93 91,94 95,97", "#3A2E26", 3, .95) + S("M105,97 C109,94 114,93 120,95", "#3A2E26", 3, .95)
+g += P("M78,118 C80,140 90,148 100,148 C110,148 120,140 122,118 C114,128 108,132 100,132 C92,132 86,128 78,118Z", "#9A8070", ".35")
+g += E(84, 116, 4.5, 2.6, "#D4927C") + E(116, 116, 4.5, 2.6, "#D4927C")
+g += nose(116, "#C08466")
+NEW["pollock"] = (g, eyes(104, s=2.5, c="#3A3430"), mouth(135, "#A45A4C"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

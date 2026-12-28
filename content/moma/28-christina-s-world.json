@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-christina-s-world",
+    "title": "Christina's World",
+    "artist": "Andrew Wyeth",
+    "year": "1948",
+    "image": "/images/moma-christina-s-world.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Tempera on panel",
+    "dimensions": "81.9 × 121.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78455"
+  },
+  "speakers": {
+    "wyeth": {
+      "name": "Andrew Wyeth",
+      "kind": "artist",
+      "avatar": "wyeth"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-christina-s-world-1",
+      "order": 1,
+      "title": "Looking up at the house",
+      "start": "n1",
+      "narrator": "wyeth",
+      "takeaway": "Christina's World (1948) shows Anna Christina Olson, Wyeth's neighbour in Cushing, Maine, who could not walk and moved by crawling, in a field below her farmhouse. The figure is not simply her: Wyeth's young wife Betsy also posed. It is painted in egg tempera, an unusual medium for a modern artist.",
+      "sources": [
+        "https://www.moma.org/collection/works/78455",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Christina%27s_World",
+        "https://www.theartstory.org/artist/wyeth-andrew/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a pink dress lies in a dry, tawny field, turned away from us, looking up at a grey house and barn on the hill.",
+          "voice": {
+            "speaker": "wyeth",
+            "kind": "imagined",
+            "text": "Her whole world is that field and that house."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is Christina on the ground?",
+          "choices": [
+            {
+              "label": "She is resting after a picnic",
+              "next": "b1a"
+            },
+            {
+              "label": "She has fallen from a horse",
+              "next": "b1b"
+            },
+            {
+              "label": "She could not walk, and crawled",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a rest.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A field on a sunny day.",
+            "truth": "She could not walk and moved by crawling.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No horse, no fall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her pose looks sudden.",
+            "truth": "A muscle disease left her unable to walk.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A degenerative muscular disease left her unable to walk; she would not use a wheelchair, and crawled.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The real house still stands: the Olson House in Cushing, Maine. Christina was Wyeth's neighbour there; she was 55.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who posed for the figure?",
+          "choices": [
+            {
+              "label": "Christina, and also Wyeth's young wife Betsy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Only Christina, painted from life",
+              "next": "b2b"
+            },
+            {
+              "label": "A professional model from New York",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The dress and thin limbs are Christina's, but Betsy Wyeth posed for the figure, so it fuses an older body with a young one.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not only her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title names her.",
+            "truth": "Betsy Wyeth posed too.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a hired model.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often hired models.",
+            "truth": "His wife Betsy.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What paint gives it such fine, dry detail?",
+          "choices": [
+            {
+              "label": "Oil paint",
+              "next": "b3a"
+            },
+            {
+              "label": "Egg tempera",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Spray paint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Most painters used oil; Wyeth did not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Oil was the usual choice.",
+            "truth": "Tempera.",
+            "evidence": "MoMA's collection record; Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Tempera on panel, an unusual medium for a modern artist, built up in fine strokes."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not sprayed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The smooth sky.",
+            "truth": "Tempera.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
