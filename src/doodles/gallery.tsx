@@ -194,6 +194,14 @@ function Architecture({
       );
       add(blob(x + 26, cb / 2 - 4, 8, 8, r, 0.6), "#d9b45a");
     }
+  } else if (look.ceiling === "light-panels") {
+    // A flat white ceiling with long light panels (MoMA).
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#E9E7E1");
+    for (let x = 30; x < width - 60; x += 130) add(blob(x, cb * 0.3, 80, cb * 0.3, r, 0.6), "#FFFFFF");
+  } else if (look.ceiling === "sky") {
+    // Open sky over the garden (MoMA's Sculpture Garden).
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#DCE9EF");
+    for (let x = 80; x < width; x += 300) add(blob(x, cb * 0.3, 70, cb * 0.3, r, 2), "#F4F8FA");
   } else if (look.ceiling === "eaves") {
     // Open sky over a courtyard, under the yellow glazed-tile eaves of a hall (the Palace Museum).
     add(blob(-6, -6, W, cb + 6, r, 1.2), "#dfe9ee");
@@ -210,6 +218,11 @@ function Architecture({
   if (look.walls === "plain") {
     add(blob(-6, cb, W, ch, r, 1.2), look.wall);
     add(blob(-6, cb + ch - 4, W, 3, r, 0.4), look.wain, 0.6);
+  } else if (look.walls === "glass-wall") {
+    // The museum's glass wall on the garden: a band of glass on slim mullions.
+    add(blob(-6, cb, W, g.floor - cb - 40, r, 1.2), look.trim);
+    for (let x = 20; x < width; x += 40) add(blob(x, cb, 2.5, g.floor - cb - 40, r, 0.3), "#5f6f75");
+    add(blob(-6, cb + (g.floor - cb - 40) / 2, W, 2.5, r, 0.3), "#5f6f75");
   } else if (look.walls === "red-columns") {
     // A painted architrave: green over blue, edged in gold.
     add(blob(-6, cb, W, ch, r, 1.2), "#3f7a5a");
@@ -267,7 +280,7 @@ function Architecture({
         add(blob(x + dx - 10, top, 20, 12, r, 0.6), look.trim);
         add(blob(x + dx - 10, bottom - 6, 20, 10, r, 0.6), look.cornice);
       }
-    } else if (look.walls !== "stone" && look.walls !== "plain" && look.feature !== "windows") {
+    } else if (look.walls !== "stone" && look.walls !== "plain" && look.walls !== "glass-wall" && look.feature !== "windows") {
       const pil = look.walls === "gilt-panels" ? look.trim : look.cornice;
       add(blob(x - 9, top + 10, 18, bottom - top - 10, r, 0.6), pil);
       add(blob(x - 14, top, 28, 12, r, 0.6), look.trim);
@@ -276,7 +289,13 @@ function Architecture({
   }
 
   // Dado rail and wainscot; a plain wall runs down to a low skirting.
-  if (look.walls === "plain") {
+  if (look.walls === "glass-wall") {
+    // Trees in front of the glass, between the bays.
+    for (const x of posts) {
+      add(blob(x - 3, g.floor - 110, 6, 112, r, 0.4), "#6b5a45");
+      add(blob(x - 40, g.floor - 190, 80, 90, r, 6), "#7E9A55");
+    }
+  } else if (look.walls === "plain") {
     add(blob(-6, g.floor - 10, W, 14, r, 0.8), look.wain);
   } else {
     add(blob(-6, g.dado, W, g.wainscot - g.dado, r, 1), look.trim === look.cornice ? look.cornice : look.trim);
@@ -325,6 +344,15 @@ function Architecture({
     const fh = g.height - g.floor;
     add(blob(-6, g.floor + fh / 2 - 1, W, 2, r, 0.4), "#4c4a46");
     for (let x = 0; x < width; x += 44) add(blob(x, g.floor + 2, 2, fh, r, 0.4), "#4c4a46");
+  } else if (look.floor === "concrete") {
+    // A pale grey gallery floor (MoMA).
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#CFC8BC");
+    for (const dy of [14, 30, 52]) add(blob(-6, g.floor + dy, W, 1.5, r, 0.3), "#B5AD9F");
+  } else if (look.floor === "garden") {
+    // Paving in long slabs, with the long pool (MoMA's Sculpture Garden).
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#D8D2C6");
+    for (let x = -40; x < width + 40; x += 36) add(`M${x} ${g.floor + 2}L${x + 2.5} ${g.floor + 2}L${x - 27.5} ${g.height}L${x - 30} ${g.height}Z`, "#B5AD9F");
+    add(blob(width * 0.1, g.floor + (g.height - g.floor) * 0.35, width * 0.35, (g.height - g.floor) * 0.3, r, 0.8), "#A9C6D0");
   } else if (look.floor === "courtyard") {
     // Paving stones of a courtyard, with the pale central stone path.
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#cfc6b4");
@@ -339,7 +367,8 @@ function Architecture({
 }
 
 /** The arched doorway at a room's start. */
-function doorway(x: number, w: number, top: number, floor: number) {
+function doorway(x: number, w: number, top: number, floor: number, square = false) {
+  if (square) return `M${x} ${floor + 2}L${x} ${top}L${x + w} ${top}L${x + w} ${floor + 2}Z`;
   return `M${x} ${floor + 2}L${x} ${top + 24}Q${x + 1} ${top - 6} ${x + w / 2} ${top - 8}Q${x + w - 1} ${top - 6} ${x + w} ${top + 24}L${x + w} ${floor + 2}Z`;
 }
 
@@ -375,8 +404,8 @@ export function GalleryRoomScene({ index, width, look, items, benches, featureX 
       <g filter={`url(#${fid})`}>
         <Architecture width={width} g={g} look={look} r={r} posts={benches} />
         {/* The doorway into this room. */}
-        <path d={doorway(doorX, S.doorW, S.doorTop, S.floor)} fill={look.cornice} />
-        <path d={doorway(doorX + 8, S.doorW - 16, S.doorTop + 8, S.floor)} fill="#9c876b" />
+        <path d={doorway(doorX, S.doorW, S.doorTop, S.floor, look.door === "square")} fill={look.cornice} />
+        <path d={doorway(doorX + 8, S.doorW - 16, S.doorTop + 8, S.floor, look.door === "square")} fill={look.door === "square" ? "#C9C4BA" : "#9c876b"} />
         {look.feature === "windows" &&
           benches.map((x, i) => (
             <g key={`w${i}`}>
@@ -703,7 +732,7 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
         <SceneFilter id={fid} />
         {doors.map((d, i) => (
           <clipPath key={i} id={`${fid}-c${i}`}>
-            <path d={doorway(d.cx - H.doorW / 2 + H.inset, H.doorW - 2 * H.inset, H.doorTop + H.inset, H.floor)} />
+            <path d={doorway(d.cx - H.doorW / 2 + H.inset, H.doorW - 2 * H.inset, H.doorTop + H.inset, H.floor, look.door === "square")} />
           </clipPath>
         ))}
       </defs>
@@ -716,11 +745,11 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
           return (
             <g key={i}>
               {/* The door frame, then the room beyond, seen through it. */}
-              <path d={doorway(x, H.doorW, H.doorTop, H.floor)} fill="#9c876b" />
+              <path d={doorway(x, H.doorW, H.doorTop, H.floor, look.door === "square")} fill={look.door === "square" ? "#C9C4BA" : "#9c876b"} />
               <g clipPath={`url(#${fid}-c${i})`}>
                 <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
                 <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : d.look.floor === "gold-brick" ? "#4c4a46" : "#b0a389"} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : d.look.floor === "gold-brick" ? "#4c4a46" : d.look.floor === "concrete" ? "#B5AD9F" : d.look.floor === "garden" ? "#B5AD9F" : "#b0a389"} />
               </g>
               {gl ? (
                 <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />

@@ -10,6 +10,7 @@
 // in their chapters; the map is never the only way in.
 
 import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/doodles/map";
+import { buildMomaMap, MOMA_BUILDINGS } from "@/doodles/map-moma";
 import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
 import { buildPalaceMap, PALACE_PARTS } from "@/doodles/map-palace";
 import { buildUffiziMap, UFFIZI_BUILDINGS } from "@/doodles/map-uffizi";
@@ -104,6 +105,12 @@ const WORDS: Record<string, Omit<MapWords, "namedFloors" | "roomWord">> = {
     start: "the Meridian Gate",
     aria: "Schematic map of the Palace Museum: the walled palace with its moat, the Outer Court in the south, the Inner Court behind it and the Palace of Tranquil Longevity in the north-east. Each part is a button.",
   },
+  moma: {
+    heading: "One walk through time, top to bottom",
+    unit: "building",
+    start: "the lobby on 53rd Street",
+    aria: "Schematic cut through MoMA from West 53rd Street: six floors, the collection on floors 5, 4 and 2 by period, the Sculpture Garden beside the ground floor. The building is a button.",
+  },
 };
 
 /** The museums whose map is drawn, for the map pages. */
@@ -174,12 +181,12 @@ export function getMapData(museum = "louvre"): MapData {
   });
 
   const names: readonly string[] =
-    museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : museum === "palace-museum" ? PALACE_PARTS : NGA_BUILDINGS;
+    museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : museum === "palace-museum" ? PALACE_PARTS : museum === "moma" ? MOMA_BUILDINGS : NGA_BUILDINGS;
   const text = Object.fromEntries(
     names.map((n) => {
       const w = wings.find((x) => x.name === n)!;
       const lo = Math.min(...w.floors.map((f) => f.floor)), hi = Math.max(...w.floors.map((f) => f.floor));
-      const levels = museum === "louvre" ? `Floors ${floorLabel(lo)} to ${floorLabel(hi)}` : [...w.floors].reverse().map((f) => f.label).join(" · ");
+      const levels = museum === "louvre" || museum === "moma" ? `Floors ${floorLabel(lo)} to ${floorLabel(hi)}` : [...w.floors].reverse().map((f) => f.label).join(" · ");
       return [n, { ariaLabel: w.ariaLabel, levels }];
     }),
   );
@@ -193,7 +200,9 @@ export function getMapData(museum = "louvre"): MapData {
           ? buildUffiziMap(text)
           : museum === "palace-museum"
             ? buildPalaceMap(text)
-            : buildNgaMap(text),
+            : museum === "moma"
+              ? buildMomaMap(text)
+              : buildNgaMap(text),
     wings,
     chapters,
     offMap: book.chapters.reduce((n, c) => n + c.works.length, 0) - onMap.length,

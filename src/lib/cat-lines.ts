@@ -47,6 +47,16 @@ export const TANGHULU_CAT_LINES = [
   "Full belly, happy cat. Xièxie for sharing the learning with me!",
 ] as const;
 
+/** MoMA's hot dog, with sauerkraut, said the New York way. */
+export const NEW_YORK_CAT_LINES = [
+  "Thanks! Extra mustard next time?",
+  "Every answer was one more bite. I'm stuffed, and you're a little wiser.",
+  "That was the whole hot dog, sauerkraut and all! Come back tomorrow and I'll be hungry again.",
+  "Mustard on my whiskers and a new story in your pocket. Not bad for a New York minute!",
+  "You learned, I munched. Talk about a great deal.",
+  "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
+] as const;
+
 const POOLS: Partial<Record<Bar, readonly string[]>> = {
   baguette: FULL_CAT_LINES,
   "hot-dog": HOT_DOG_CAT_LINES,
@@ -54,8 +64,9 @@ const POOLS: Partial<Record<Bar, readonly string[]>> = {
   tanghulu: TANGHULU_CAT_LINES,
 };
 
-export function fullCatLine(levelId: string, food: Bar = "baguette"): string {
-  const pool = POOLS[food] ?? FULL_CAT_LINES;
+/** `look` "newyork" (MoMA) has its own hot dog lines. */
+export function fullCatLine(levelId: string, food: Bar = "baguette", look?: string): string {
+  const pool = look === "newyork" ? NEW_YORK_CAT_LINES : (POOLS[food] ?? FULL_CAT_LINES);
   let h = 0;
   for (const ch of levelId) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return pool[h % pool.length];

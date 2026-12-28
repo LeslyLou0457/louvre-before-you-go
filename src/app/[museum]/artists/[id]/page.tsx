@@ -9,6 +9,7 @@ import { galleryStyle } from "@/doodles/gallery-style";
 import { artistParams, getArtistIndex } from "@/lib/artist-index";
 import { bookParams, getMuseum } from "@/lib/museum-registry";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
+import { theMuseum } from "@/lib/museums";
 
 export const dynamicParams = false;
 
@@ -47,7 +48,7 @@ export default async function ArtistPage({ params }: Params) {
       {n > 0 && (
         <section aria-labelledby="works-title" className="mt-6">
           <h2 id="works-title" className="font-hand text-[1.6rem] font-bold leading-none">
-            {n === 1 ? "One work" : `${n} works`} in the {reg.callName}&apos;s 100
+            {n === 1 ? "One work" : `${n} works`} in {theMuseum(reg.callName)}&apos;s 100
           </h2>
           <p className="mt-1 text-[14px] leading-snug text-muted">Tap a work for its label and its level.</p>
           <ArtistWorks artistId={artist.id} name={artist.name} works={artist.works} eyebrow={artist.name} />

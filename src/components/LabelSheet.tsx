@@ -11,6 +11,7 @@ import { CloseDoodle } from "@/doodles";
 import { DISPLAY_TEXT, floorLabel, formatDate, isOffView } from "@/lib/book";
 import type { BookWork } from "@/lib/catalogue";
 import { useMuseum } from "@/lib/museum-context";
+import { theMuseum } from "@/lib/museums";
 
 type Props = {
   work: BookWork | null;
@@ -93,7 +94,7 @@ export default function LabelSheet({ work, eyebrow, onClose, top, children }: Pr
                 rel="noopener noreferrer"
                 className="mt-1 inline-flex min-h-11 items-center text-ultramarine underline"
               >
-                View at the {callName}&nbsp;→
+                View at {theMuseum(callName)}&nbsp;→
               </a>
             ) : (
               <p className="mt-2 text-muted">No {callName} collections record for this work.</p>

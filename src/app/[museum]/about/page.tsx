@@ -5,6 +5,7 @@ import { closeUpSources, getRounds } from "@/lib/challenge";
 import { getLevels, museumLink } from "@/lib/content";
 import { IMAGE_SOURCE } from "@/lib/image-sources";
 import { getMuseum, bookParams } from "@/lib/museum-registry";
+import { theMuseum } from "@/lib/museums";
 
 export const generateStaticParams = bookParams;
 
@@ -104,14 +105,14 @@ export default async function AboutPage({ params }: MuseumParams) {
                 <p className="text-sm">
                   Close-ups: {round.zoomImage.credit} ·{" "}
                   <a href={round.zoomImage.commons ?? round.zoomImage.source} className="text-ultramarine underline" target="_blank" rel="noopener noreferrer">
-                    {round.zoomImage.commons ? "full-resolution file on Wikimedia Commons" : `full-resolution image from the ${reg.callName} (open access)`}
+                    {round.zoomImage.commons ? "full-resolution file on Wikimedia Commons" : `full-resolution image from ${theMuseum(reg.callName)} (open access)`}
                   </a>
                 </p>
               )}
               {louvre && (
                 <p className="text-sm">
                   <a href={louvre} className="font-hand text-base text-ultramarine underline" target="_blank" rel="noopener noreferrer">
-                    View at the {reg.callName} →
+                    View at {theMuseum(reg.callName)} →
                   </a>
                 </p>
               )}
