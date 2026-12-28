@@ -19,6 +19,7 @@
 // are styled in src/app/map.css.
 
 import type { Box, MapDrawing } from "./map";
+import { inkIn } from "./map-ink";
 
 type Pt = [number, number];
 
@@ -111,9 +112,9 @@ export function buildMomaMap(text: BuildingText): MapDrawing {
     const pad = 3;
     const hit = poly([[h[0][0] - pad, h[0][1] - pad], [h[1][0] + pad, h[1][1] - pad], [h[2][0] + pad, h[2][1] + pad], [h[3][0] - pad, h[3][1] + pad]]);
     const foot = poly(h.map(([x, y]) => [x + 2.5, y + 2] as Pt));
-    return `<g class="wing m-fadein" style="--d:300ms;--dl:${dl}ms" data-w="${esc(name)}" role="button" tabindex="0" aria-label="${esc(text[name].ariaLabel)}">
+    return `<g class="wing" data-w="${esc(name)}" role="button" tabindex="0" aria-label="${esc(text[name].ariaLabel)}">
       <path class="wshadow" d="${foot}"/>
-      <g class="lift"><path class="w-hit" d="${hit}"/>${inner}<path class="wash2" d="${poly(h)}"/><path class="w-focus" d="${wpoly(h, name + "f", 0.4)}"/></g>
+      <g class="lift"><path class="w-hit" d="${hit}"/>${inkIn(inner, dl)}<path class="wash2" d="${poly(h)}"/><path class="w-focus" d="${wpoly(h, name + "f", 0.4)}"/></g>
     </g>`;
   };
 
