@@ -2352,6 +2352,53 @@ g += E(84, 114, 4.2, 2.6, "#D89A84") + E(116, 114, 4.2, 2.6, "#D89A84")
 g += nose(114, "#C08A6C")
 NEW["rodin"] = (g, eyes(104, s=2.4, c="#4A4A50"), mouth(133, "#B07A6A"))
 
+# ---- MoMA heads, batch 13 (December 2026) ----
+# --- Eugène Atget: photograph of 1890 (BnF): broad clean-shaven face, thick tousled dark hair,
+# heavy brows; open-collared work shirt.
+g = P(SH, "#C8C0AE") + P(NECK, "#E0B898")
+g += P("M84,170 L100,186 L116,170 L112,192 L88,192Z", "#B0A896")
+g += P(FACE, "#E4BE9E")
+g += P("M64,96 C56,58 82,40 104,42 C126,40 146,58 136,96 C132,80 124,70 112,66 C104,74 90,72 80,68 C72,76 66,86 64,96Z", "#3E3228")
+g += P(blob(92, 50, 18, 10, 1301, .4, 9), "#3E3228") + P(blob(118, 54, 14, 9, 1302, .4, 9), "#4A3C30")
+g += S("M78,94 C84,90 91,90 96,93", "#3A2E24", 3.2, .95) + S("M104,93 C109,90 116,90 122,94", "#3A2E24", 3.2, .95)
+g += E(84, 118, 4.6, 2.8, "#D49A80") + E(116, 118, 4.6, 2.8, "#D49A80")
+g += nose(114, "#C48C6E")
+NEW["atget"] = (g, eyes(104, s=2.4, c="#3E3A36"), mouth(135, "#A8665A"))
+
+# --- Felix Gonzalez-Torres: photographs of the late 1980s-1990s: short dark hair, heavy brows,
+# dark stubble beard; dark T-shirt.
+g = P(SH, "#3A3C42") + P(NECK, "#D8A884")
+g += P(FACE, "#DCAC88")
+g += P("M72,118 C74,146 86,164 100,166 C114,164 126,146 128,118 C124,134 114,142 100,142 C86,142 76,134 72,118Z", "#3A2C24", .5)
+g += P("M84,128 C90,123 100,124 100,125 C100,124 110,123 116,128 C110,131 104,129 100,129 C96,129 90,131 84,128Z", "#3E2E24", .7)
+g += P("M66,92 C62,62 82,48 100,48 C120,48 138,62 134,92 C128,76 118,68 100,68 C84,68 72,76 66,92Z", "#22201E")
+g += S("M78,95 C84,90 91,90 96,94", "#1E1A18", 3.6, .95) + S("M104,94 C109,90 116,90 122,95", "#1E1A18", 3.6, .95)
+g += nose(114, "#B47E5E")
+NEW["gonzaleztorres"] = (g, eyes(104, s=2.4, c="#2E2622"), mouth(136, "#9A5A4E"))
+
+# --- Barbara Kruger: photograph of 1976 (Tallahassee Democrat) and later: a big cloud of dark curly
+# hair past the shoulders, slim face; knitted cardigan.
+g = P(SH, "#A89880") + P(NECK, "#EED0B4")
+g += P(blob(100, 120, 50, 58, 1303, .14, 18), "#2E2420")
+g += P(FACE, "#F0D4BA")
+g += P("M68,96 C62,60 84,46 104,46 C124,46 140,62 132,96 C126,80 116,72 104,70 C92,72 78,80 68,96Z", "#2E2420")
+g += P(blob(76, 72, 14, 12, 1304, .18, 10), "#3A2E28") + P(blob(124, 68, 14, 12, 1305, .18, 10), "#3A2E28")
+g += S("M80,95 C85,92 91,92 95,95", "#2E2420", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#2E2420", 2.4, .9)
+g += E(84, 118, 4.5, 2.8, "#E4A494") + E(116, 118, 4.5, 2.8, "#E4A494")
+g += nose(114, "#D09C82")
+NEW["kruger"] = (g, eyes(104, s=2.4, c="#4A3C34"), mouth(134, "#B0606A"))
+
+# ---- MoMA heads, batch 14 (December 2026) ----
+# --- El Lissitzky: self-portrait photograph "The Constructor" (1924): long narrow face, close-cropped
+# dark hair, dark brows; white knitted turtleneck.
+g = P(SH, "#E8E2D6") + P("M80,166 C86,178 114,178 120,166 L122,184 C110,192 90,192 78,184Z", "#D6CEC0")
+g += P(NECK, "#DEB698")
+g += P("M70,96 C68,134 82,168 100,170 C118,168 132,134 130,96 C130,74 118,60 100,60 C82,60 70,74 70,96Z", "#E2BC9C")
+g += P("M68,96 C64,64 82,46 100,46 C118,46 136,64 132,96 C128,80 120,68 100,66 C80,68 72,80 68,96Z", "#2A2420")
+g += S("M80,96 C85,92 91,92 96,95", "#221C18", 3.2, .95) + S("M104,95 C109,92 115,92 120,96", "#221C18", 3.2, .95)
+g += nose(116, "#C08A6C")
+NEW["lissitzky"] = (g, eyes(106, s=2.4, c="#2E2622"), mouth(140, "#A8665A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

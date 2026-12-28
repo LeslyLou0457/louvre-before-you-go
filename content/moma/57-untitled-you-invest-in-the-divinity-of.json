@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-untitled-you-invest-in-the-divinity-of",
+    "title": "Untitled (You Invest in the Divinity of the Masterpiece)",
+    "artist": "Barbara Kruger",
+    "year": "1982",
+    "image": "/images/moma-untitled-you-invest-in-the-divinity-of.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Gelatin silver print, mounted and framed",
+    "dimensions": "182.2 × 115.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79334"
+  },
+  "speakers": {
+    "kruger": {
+      "name": "Barbara Kruger",
+      "kind": "artist",
+      "avatar": "kruger",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-untitled-you-invest-in-the-divinity-of-1",
+      "order": 1,
+      "title": "Who made it a masterpiece?",
+      "start": "n1",
+      "narrator": "kruger",
+      "takeaway": "Kruger took part of Michelangelo's Sistine Chapel ceiling, the hands of God and Adam about to touch, and cut it with bands of words: \"You invest in the divinity of the masterpiece\". Like many of her works it pairs a black-and-white photograph with a caption that speaks to \"you\", the viewer. Before turning to art, Kruger worked as a magazine designer.",
+      "sources": [
+        "https://www.moma.org/collection/works/79334",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Barbara_Kruger",
+        "https://www.theartstory.org/artist/kruger-barbara/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two hands reach toward each other across a cracked ceiling. Black bands of words cut the picture: You invest in the ... divinity ... of the masterpiece.",
+          "voice": {
+            "speaker": "kruger",
+            "kind": "imagined",
+            "text": "The hands are Michelangelo's. The question is yours."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose famous picture did Kruger borrow?",
+          "choices": [
+            {
+              "label": "Michelangelo's Sistine Chapel ceiling",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Leonardo's Last Supper",
+              "next": "b1b"
+            },
+            {
+              "label": "A photo from a fashion magazine",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The hands of God and Adam from the Creation of Adam.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Another famous Renaissance wall painting, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both are famous Italian Renaissance murals.",
+            "truth": "Michelangelo's Sistine Chapel ceiling.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She often used magazine-style images, but not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Kruger worked in magazines.",
+            "truth": "Michelangelo's fresco.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is \"You\" in the words?",
+          "choices": [
+            {
+              "label": "Michelangelo",
+              "next": "b2a"
+            },
+            {
+              "label": "God",
+              "next": "b2b"
+            },
+            {
+              "label": "The person looking at it",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He is not being spoken to.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is his picture.",
+            "truth": "The viewer.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The picture shows God, but the words speak to someone else.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Divinity\" is in the words.",
+            "truth": "The viewer.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Kruger often uses words like \"you\" to speak straight to the viewer.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the work, physically?",
+          "choices": [
+            {
+              "label": "A painting in oils",
+              "next": "b3a"
+            },
+            {
+              "label": "A black-and-white photograph with words on it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A page torn from a book",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It looks graphic, but it is a photograph.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It copies a painting.",
+            "truth": "A large black-and-white photographic print with words.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A gelatin silver print, nearly two metres tall: her typical mix of photo and caption.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far too big for that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pictures of the Sistine ceiling fill art books.",
+            "truth": "A large photographic print.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What job did Kruger have before her art career?",
+          "choices": [
+            {
+              "label": "Magazine designer",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Fresco restorer in Rome",
+              "next": "b4b"
+            },
+            {
+              "label": "Advertising photographer",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. She worked as a designer at Mademoiselle magazine, soon becoming its head designer."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Fitting for this work, but not true.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The work uses a Roman fresco.",
+            "truth": "Magazine designer.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Close in spirit, but her job was design.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her work looks like ads.",
+            "truth": "Magazine designer at Mademoiselle.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

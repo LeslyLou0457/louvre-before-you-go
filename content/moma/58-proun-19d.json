@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-proun-19d",
+    "title": "Proun 19D",
+    "artist": "El Lissitzky",
+    "year": "1920 or 1921",
+    "image": "/images/moma-proun-19d.jpg",
+    "imageCredit": "Photo: Velvet, Wikimedia Commons · CC0 · work in the public domain",
+    "medium": "Gesso, oil, varnish, crayon, colored papers, sandpaper, graph paper, cardboard, metallic paint, and metal foil on plywood",
+    "dimensions": "97.5 × 97.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79040"
+  },
+  "speakers": {
+    "lissitzky": {
+      "name": "El Lissitzky",
+      "kind": "artist",
+      "avatar": "lissitzky"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-proun-19d-1",
+      "order": 1,
+      "title": "Shapes that float in space",
+      "start": "n1",
+      "narrator": "lissitzky",
+      "takeaway": "Proun 19D (1920 or 1921) belongs to Lissitzky's Proun series, his own version of Kazimir Malevich's Suprematism, an abstract art of flat geometric shapes. Lissitzky met Malevich at the art school in Vitebsk, where they worked together in the group UNOVIS. His Prouns tilt beams, discs and planes as if in real space, a step toward his later work in architecture and design, and he refused to give the word \"Proun\" a fixed definition.",
+      "sources": [
+        "https://www.moma.org/collection/works/79040",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/El_Lissitzky",
+        "https://www.theartstory.org/artist/lissitzky-el/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Beams, a pale disc and slabs of grey tilt across a white square, as if they float in space. Look closely: graph paper, sandpaper and metal foil are stuck into the paint.",
+          "voice": {
+            "speaker": "lissitzky",
+            "kind": "imagined",
+            "text": "Turn your head. There is no up or down here, only space to build in."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose abstract art did Lissitzky build his Prouns on?",
+          "choices": [
+            {
+              "label": "Picasso's Cubism",
+              "next": "b1a"
+            },
+            {
+              "label": "Kazimir Malevich's Suprematism",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Mondrian's De Stijl",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A big influence on the era, but not the root here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cubism also breaks things into shapes.",
+            "truth": "Malevich's Suprematism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Prouns were Lissitzky's own variant of Suprematism, an art of pure geometric shapes.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Straight lines and flat colour, but a Dutch movement.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both use geometry.",
+            "truth": "Malevich's Suprematism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Lissitzky and Malevich work together?",
+          "choices": [
+            {
+              "label": "At the art school in Vitebsk",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "At the Bauhaus in Germany",
+              "next": "b2b"
+            },
+            {
+              "label": "In a Paris café",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Both taught there, and together they led the group UNOVIS.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A famous modern school, but not theirs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lissitzky later moved to Germany.",
+            "truth": "The art school in Vitebsk.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Many movements began in Paris, not this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paris was the art capital.",
+            "truth": "Vitebsk.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What were the Prouns reaching toward?",
+          "choices": [
+            {
+              "label": "Portraits of Soviet leaders",
+              "next": "b3a"
+            },
+            {
+              "label": "Landscapes seen from a plane",
+              "next": "b3b"
+            },
+            {
+              "label": "Shapes built in real space, like architecture",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No faces here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Soviet art often showed leaders.",
+            "truth": "Shapes in three-dimensional space, toward architecture.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They feel airborne, but they show no place.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The shapes seem to float.",
+            "truth": "Abstract shapes in space, a bridge toward architecture.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Prouns treated flat painting as a problem of space; he later built a whole Proun Room and turned to architecture and design.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the word \"Proun\" mean?",
+          "choices": [
+            {
+              "label": "He never gave it a fixed definition",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Russian for \"square\"",
+              "next": "b4b"
+            },
+            {
+              "label": "The name of a Vitebsk street",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Lissitzky refused to pin it down; people still offer guesses."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The canvas is square.",
+            "truth": "He never fixed its meaning.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No such link is recorded.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked in Vitebsk.",
+            "truth": "He never fixed its meaning.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

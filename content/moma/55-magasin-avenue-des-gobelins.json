@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-magasin-avenue-des-gobelins",
+    "title": "Magasin, avenue des Gobelins",
+    "artist": "Eugène Atget",
+    "year": "1925",
+    "image": "/images/moma-magasin-avenue-des-gobelins.jpg",
+    "imageCredit": "MoMA's print · Wikimedia Commons · Public Domain",
+    "medium": "Gelatin silver printing-out-paper print",
+    "dimensions": "21.8 × 17.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/39301"
+  },
+  "speakers": {
+    "atget": {
+      "name": "Eugène Atget",
+      "kind": "artist",
+      "avatar": "atget"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-magasin-avenue-des-gobelins-1",
+      "order": 1,
+      "title": "Shop window, two worlds",
+      "start": "n1",
+      "narrator": "atget",
+      "takeaway": "Atget made this photograph of a Paris clothing shop's window in 1925, two years before he died. Mannequins and price cards stand behind the glass while the trees and buildings across the street reflect in it, so two scenes share one picture. He set out to record old Paris with a big wooden camera and glass plates; the Surrealists admired his pictures, and Berenice Abbott, who met him in 1925, later sold her Atget collection to MoMA.",
+      "sources": [
+        "https://www.moma.org/collection/works/39301",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Atget",
+        "https://www.theartstory.org/artist/atget-eugene/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A shop window on the avenue des Gobelins: children's mannequins in hats and sailor suits, price cards, and over it all the faint reflection of trees and buildings.",
+          "voice": {
+            "speaker": "atget",
+            "kind": "imagined",
+            "text": "I photograph what is in front of me. The glass adds the street behind me, free of charge."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Atget set out to photograph?",
+          "choices": [
+            {
+              "label": "Famous people of Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "The streets and buildings of old Paris",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Paris at night, under electric light",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Portraits were not his aim.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris photographers of his day often made portraits.",
+            "truth": "The streets and buildings of old Paris.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He wanted to record old Paris before modern changes swept it away.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his subject.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "1920s Paris was famous for its lights.",
+            "truth": "The streets and buildings of old Paris, by day.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did his camera record each picture on?",
+          "choices": [
+            {
+              "label": "A roll of film",
+              "next": "b2a"
+            },
+            {
+              "label": "A sheet of paper",
+              "next": "b2b"
+            },
+            {
+              "label": "A glass plate, 18 × 24 cm",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Roll film existed, but he kept to the old way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "By the 1920s hand-held cameras with film were common.",
+            "truth": "Glass plates, 18 × 24 cm.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Paper came later, for the print.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The print itself is on paper.",
+            "truth": "Glass plates.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He kept using a big wooden bellows camera and glass plates even after lighter cameras arrived.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which art movement admired his pictures?",
+          "choices": [
+            {
+              "label": "The Surrealists",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b3b"
+            },
+            {
+              "label": "The Futurists",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Pictures like this one, with real and reflected worlds mixed in the glass, appealed to the Surrealists, though Atget called his work documents.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Earlier painters, not his admirers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both pictured everyday Paris.",
+            "truth": "The Surrealists.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They loved speed and machines, not old Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Another movement of the 1910s–20s.",
+            "truth": "The Surrealists.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did his photographs come to MoMA?",
+          "choices": [
+            {
+              "label": "Atget gave them to MoMA himself",
+              "next": "b4a"
+            },
+            {
+              "label": "Through the American photographer Berenice Abbott",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They were found in a Paris flea market",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He died in 1927, two years after this picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many artists gave works to museums.",
+            "truth": "Through Berenice Abbott's collection, bought in 1968.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Abbott visited him in 1925, bought his photographs, promoted them after his death, and sold her Atget collection to MoMA in 1968."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A good story, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lost photographs do turn up that way.",
+            "truth": "Through Berenice Abbott.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
