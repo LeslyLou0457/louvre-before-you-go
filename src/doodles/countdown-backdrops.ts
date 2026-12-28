@@ -1,0 +1,173 @@
+// The backdrop behind TT on the visit countdown (PRODUCT.md "Visit countdown
+// per museum"): each museum gets its own city, drawn in the cats' style 3
+// (flat shapes, paper grain, no outlines, no gradients) on the 320 x 210
+// panel of `ttYarnScene` in ./cats3. Hand-typed SVG, no images.
+//
+// The panel keeps the same layout everywhere: the yarn number and its tag sit
+// on calm sky at the left (x 10 to 135, y 40 to 150), TT and his ball stand
+// on the ground at the bottom right. So each city puts one slender landmark
+// between the two (x about 150), one big landmark behind TT's back, a little
+// detail in the top band and its own ground. Landmark colours are kept close
+// to the sky so TT, the yarn and the tag stay in front.
+//
+//   paris     Louvre   ultramarine night: the glass pyramid, the Eiffel Tower,
+//                      zinc roofs with lit dormers, the moon
+//   florence  Uffizi   cypress-green dusk: Brunelleschi's dome, the tower of
+//                      the Palazzo Vecchio, terracotta roofs, a cypress
+//   usa       NGA      plum dusk: the Capitol dome, the Washington Monument,
+//                      a cherry-blossom branch with falling petals
+//   newyork   MoMA     night: skyscrapers with lit windows, the Chrysler
+//                      crown, a rooftop water tower, a crosswalk
+//   beijing   Palace   jade sky: a hall with a golden roof and red walls on a
+//                      white marble terrace, red lanterns
+
+import type { CatLook } from "@/lib/museums";
+
+const PANEL = `<rect x="2" y="2" width="316" height="206" rx="24"/>`;
+
+/** Sky colour per look; the tag and the strand read on all of them. */
+export const BACKDROP_SKY: Record<CatLook, string> = {
+  paris: "#2f55b0",
+  florence: "#3d6b57",
+  usa: "#6a4277",
+  newyork: "#262a45",
+  beijing: "#2a6a73",
+};
+
+const r = (n: number) => n.toFixed(1);
+
+/** Small 4-point twinkle. */
+const star = (x: number, y: number, s: number, c: string) =>
+  `<path d="M${x},${r(y - s)} Q${r(x + s * 0.18)},${r(y - s * 0.18)} ${r(x + s)},${y} Q${r(x + s * 0.18)},${r(y + s * 0.18)} ${x},${r(y + s)} Q${r(x - s * 0.18)},${r(y + s * 0.18)} ${r(x - s)},${y} Q${r(x - s * 0.18)},${r(y - s * 0.18)} ${x},${r(y - s)}Z" fill="${c}"/>`;
+
+function paris(): string {
+  const SKY2 = "#3e66c2", DEEP = "#22408c", GLASS = "#5c80d2", LIT = "#f2c14e";
+  // Zinc roofs with chimney pots and lit dormers, left of the ball.
+  const roofs = `<path d="M2,166 L14,150 L58,150 L70,166 L74,166 L84,154 L118,154 L130,166 L136,166 L136,208 L2,208Z" fill="${DEEP}"/>
+<path d="M22,150 v-8 h6 v8 M44,150 v-10 h5 v10 M96,154 v-7 h6 v7" fill="${DEEP}"/>
+<rect x="26" y="155" width="7" height="8" rx="3" fill="${LIT}" opacity=".9"/><rect x="46" y="155" width="7" height="8" rx="3" fill="${LIT}" opacity=".55"/><rect x="100" y="158" width="7" height="8" rx="3" fill="${LIT}" opacity=".9"/>`;
+  // The Eiffel Tower, slender, between the tag and TT.
+  const eiffel = `<path d="M149,12 h4 L155,40 L158,66 h4 v5 h-3 L164,100 h5 v5 h-3 L176,152 h-11 Q151,120 137,152 h-11 L136,105 h-3 v-5 h5 L143,71 h-3 v-5 h4 L147,40Z" fill="${DEEP}"/>
+<path d="M140,128 h22 M145,86 h12" stroke="${SKY2}" stroke-width="1.6"/>`;
+  // The glass pyramid behind TT's back: panes as a lattice.
+  const panes = [0.2, 0.4, 0.6, 0.8].map((t) => {
+    const yl = 48 + t * 148;
+    return `<path d="M${r(234 - t * 90)},${r(yl)} L${r(234 + t * 90)},${r(yl)}" />`;
+  }).join("") + [-60, -30, 0, 30, 60].map((dx) => `<path d="M234,48 L${234 + dx * 1.5},196"/>`).join("");
+  const pyramid = `<path d="M234,48 L144,196 L324,196Z" fill="${GLASS}"/><g stroke="#86a3e2" stroke-width="1.4" fill="none" opacity=".8">${panes}</g>`;
+  const sky = `<circle cx="30" cy="28" r="12" fill="#f6ecd2"/><circle cx="36" cy="24" r="11" fill="${BACKDROP_SKY.paris}"/>
+${star(70, 20, 4, "#f6ecd2")}${star(118, 30, 3, "#f6ecd2")}${star(196, 22, 3.5, "#f6ecd2")}${star(272, 14, 3, "#f6ecd2")}`;
+  const ground = `<path d="M2,190 Q160,184 318,190 L318,208 L2,208Z" fill="${DEEP}"/>`;
+  return sky + pyramid + eiffel + roofs + ground;
+}
+
+function florence(): string {
+  const STONE = "#cdb48c", TERRA = "#c0603e", TERRA2 = "#9e4a30", DARK = "#2c5242", RIB = "#f3ead8";
+  // Brunelleschi's dome behind TT: drum, ribbed terracotta shell, lantern.
+  const dome = `<rect x="176" y="110" width="116" height="40" fill="${STONE}"/>
+<path d="M186,112 Q186,52 234,40 Q282,52 282,112Z" fill="${TERRA}"/>
+<path d="M234,40 L234,112 M210,47 Q200,74 200,112 M258,47 Q268,74 268,112" stroke="${RIB}" stroke-width="3" fill="none"/>
+<rect x="226" y="22" width="16" height="20" fill="${RIB}"/><path d="M224,24 L234,10 L244,24Z" fill="${RIB}"/><path d="M234,10 v-6" stroke="${RIB}" stroke-width="2"/>
+<rect x="180" y="118" width="108" height="5" fill="${DARK}" opacity=".35"/>`;
+  // The tower of the Palazzo Vecchio: shaft, jutting crenellated top, belfry.
+  const tower = `<rect x="142" y="54" width="18" height="106" fill="${STONE}"/>
+<path d="M138,46 h26 v10 h-26Z" fill="${STONE}"/>
+<path d="M138,46 v-6 l3,3 l3,-3 v6 M146,46 v-6 l3,3 l3,-3 v6 M154,46 v-6 l3,3 l3,-3 v6" fill="${STONE}"/>
+<rect x="145" y="28" width="12" height="16" fill="${STONE}"/><path d="M143,28 L151,16 L159,28Z" fill="${TERRA2}"/>
+<circle cx="151" cy="66" r="4" fill="${RIB}"/><rect x="149" y="34" width="4" height="8" rx="2" fill="${DARK}"/>`;
+  // Terracotta roofs and ochre walls with green shutters, left of the ball.
+  const roofs = `<path d="M2,162 L30,150 L58,162 L62,162 L94,148 L126,162 L136,162 L136,208 L2,208Z" fill="#d9a46a"/>
+<path d="M2,162 L30,150 L58,162Z M62,162 L94,148 L126,162Z" fill="${TERRA}"/>
+<rect x="16" y="170" width="6" height="10" fill="${DARK}"/><rect x="36" y="170" width="6" height="10" fill="${DARK}"/><rect x="80" y="170" width="6" height="10" fill="${DARK}"/><rect x="104" y="170" width="6" height="10" fill="${DARK}"/>`;
+  // A cypress behind TT's hind leg.
+  const cypress = `<path d="M304,196 Q290,150 304,96 Q318,150 304,196Z" fill="${DARK}"/>`;
+  const sky = `<circle cx="276" cy="30" r="14" fill="#f2c88a" opacity=".9"/>${star(40, 22, 3, "#f3ead8")}${star(98, 16, 3.5, "#f3ead8")}`;
+  const ground = `<path d="M2,190 Q160,184 318,190 L318,208 L2,208Z" fill="${DARK}"/>`;
+  return sky + dome + cypress + tower + roofs + ground;
+}
+
+function usa(): string {
+  const MARBLE = "#ece3d6", SHADE = "#cfc2b4", DEEP = "#4f2f5c", PINK = "#f4bfd0", PINK2 = "#e894b0", BARK = "#3a2530";
+  // The Capitol dome behind TT: drum with columns, dome, lantern, statue.
+  const cols = Array.from({ length: 9 }, (_, i) => `<rect x="${186 + i * 12}" y="104" width="4" height="30" fill="${SHADE}"/>`).join("");
+  const capitol = `<rect x="160" y="134" width="156" height="30" fill="${MARBLE}"/>
+<rect x="180" y="100" width="112" height="36" fill="${MARBLE}"/>${cols}
+<path d="M186,100 Q186,52 236,46 Q286,52 286,100Z" fill="${MARBLE}"/>
+<path d="M200,90 Q204,66 236,58 M272,90 Q268,66 236,58" stroke="${SHADE}" stroke-width="2" fill="none"/>
+<rect x="228" y="30" width="16" height="18" fill="${MARBLE}"/><path d="M226,30 Q236,20 246,30Z" fill="${MARBLE}"/>
+<path d="M236,22 v-10 M233,14 h6" stroke="${MARBLE}" stroke-width="3" stroke-linecap="round"/>`;
+  // The Washington Monument, between the tag and TT.
+  const monument = `<path d="M146,28 L151,14 L156,28 L160,170 L142,170Z" fill="${MARBLE}"/><path d="M151,14 L156,28 L160,170 L151,170Z" fill="${SHADE}"/>`;
+  // A cherry-blossom branch from the top-left corner, petals drifting.
+  const bloom = (x: number, y: number, s: number) =>
+    `<circle cx="${x}" cy="${y}" r="${5 * s}" fill="${PINK}"/><circle cx="${x + 5 * s}" cy="${y + 3 * s}" r="${4 * s}" fill="${PINK2}"/><circle cx="${x - 4 * s}" cy="${y + 4 * s}" r="${3.5 * s}" fill="${PINK}"/><circle cx="${x}" cy="${y + 1}" r="${1.4 * s}" fill="#fff4f6"/>`;
+  const branch = `<path d="M2,14 Q40,20 70,16 Q96,12 124,24 M48,18 Q56,30 50,38 M92,14 Q104,4 116,6" stroke="${BARK}" stroke-width="4" fill="none" stroke-linecap="round"/>
+${bloom(20, 18, 1.2)}${bloom(46, 22, 1)}${bloom(52, 36, 0.9)}${bloom(74, 16, 1.1)}${bloom(98, 14, 0.9)}${bloom(116, 6, 1)}${bloom(124, 26, 1.1)}`;
+  const petals = [[176, 30], [276, 18], [30, 150], [304, 52], [196, 20]]
+    .map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="3.2" ry="2" transform="rotate(${i * 37} ${x} ${y})" fill="${PINK}"/>`).join("");
+  const ground = `<path d="M2,190 Q160,184 318,190 L318,208 L2,208Z" fill="${DEEP}"/>`;
+  return capitol + monument + branch + petals + ground;
+}
+
+function newyork(): string {
+  const B1 = "#363a5c", B2 = "#2f3352", LIT = "#f2c14e", ROAD = "#1c1f33";
+  // Lit windows on a building: a seeded scatter of yellow and cream panes.
+  let s = 7;
+  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const windows = (x: number, y: number, w: number, h: number) => {
+    let out = "";
+    for (let yy = y + 6; yy < h + y - 6; yy += 11) for (let xx = x + 5; xx < x + w - 6; xx += 9) {
+      const v = rnd();
+      if (v < 0.45) out += `<rect x="${xx}" y="${yy}" width="4" height="6" fill="${v < 0.12 ? "#fbf3e0" : LIT}" opacity="${v < 0.3 ? 0.9 : 0.55}"/>`;
+    }
+    return out;
+  };
+  const towers = `<rect x="176" y="60" width="44" height="140" fill="${B2}"/>${windows(176, 60, 44, 130)}
+<rect x="220" y="86" width="50" height="114" fill="${B1}"/>${windows(220, 86, 50, 104)}
+<rect x="270" y="44" width="48" height="156" fill="${B2}"/>${windows(270, 44, 48, 146)}
+<path d="M230,86 v-8 M260,86 v-8" stroke="${B1}" stroke-width="3"/>
+<g fill="#7a5a3c"><path d="M232,64 h26 v14 h-26Z"/><path d="M230,64 Q245,52 260,64Z"/></g><path d="M234,78 v8 M256,78 v8 M245,78 v8" stroke="#7a5a3c" stroke-width="2"/>`;
+  // The Chrysler Building's stepped crown of arches, between the tag and TT.
+  const arch = (y: number, w: number) => `<path d="M${151 - w},${y} Q151,${y - w * 1.3} ${151 + w},${y}Z" fill="#c9cdd8"/>`;
+  const chrysler = `<rect x="140" y="66" width="22" height="140" fill="${B1}"/>${windows(140, 70, 22, 120)}
+${arch(70, 11)}${arch(58, 9)}${arch(47, 7)}${arch(37, 5)}
+<g fill="${B1}"><path d="M144,70 l3,-6 l3,6 M152,70 l3,-6 l3,6"/></g><path d="M151,30 L151,8" stroke="#c9cdd8" stroke-width="2" stroke-linecap="round"/>`;
+  const sky = `<circle cx="34" cy="28" r="11" fill="#f6ecd2"/><circle cx="40" cy="24" r="10" fill="${BACKDROP_SKY.newyork}"/>${star(96, 18, 3, "#f6ecd2")}${star(222, 24, 3, "#f6ecd2")}`;
+  const low = `<rect x="2" y="168" width="60" height="40" fill="${B2}"/>${windows(2, 168, 60, 22)}<rect x="62" y="176" width="70" height="32" fill="${B1}"/>`;
+  const street = `<path d="M2,190 Q160,186 318,190 L318,208 L2,208Z" fill="${ROAD}"/>
+<g fill="#fbf3e0" opacity=".75">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${16 + i * 16}" y="196" width="9" height="5" rx="1"/>`).join("")}</g>`;
+  return sky + towers + chrysler + low + street;
+}
+
+function beijing(): string {
+  const GOLD = "#e2a52e", GOLD2 = "#b8821e", RED = "#a3302a", RED2 = "#7c221d", MARBLE = "#e6dfd2", MARBLE2 = "#c9c0b1";
+  // A palace hall behind TT: red walls and columns under a golden hip roof
+  // with upturned eaves and a row of little ridge figures.
+  const columns = [184, 214, 244, 274, 304].map((x) => `<rect x="${x}" y="108" width="6" height="64" fill="${RED}"/>`).join("");
+  const lattice = [192, 222, 252, 282].map((x) => `<rect x="${x}" y="116" width="18" height="50" fill="${RED2}"/><path d="M${x + 6},116 v50 M${x + 12},116 v50 M${x},132 h18 M${x},148 h18" stroke="${GOLD2}" stroke-width="1" opacity=".6"/>`).join("");
+  const hall = `<rect x="176" y="104" width="144" height="70" fill="${RED}"/>${lattice}${columns}
+<rect x="176" y="100" width="144" height="8" fill="#2f7a6e"/>
+<path d="M198,54 L320,54 L320,102 L176,102 Q160,102 148,94 Q166,96 176,88 Q192,72 198,54Z" fill="${GOLD}"/>
+<path d="M200,62 L184,98 M214,60 L200,100 M228,60 L218,100 M242,60 L236,100 M254,60 L246,100 M270,60 L264,100 M286,60 L282,100 M302,60 L300,100" stroke="${GOLD2}" stroke-width="2" opacity=".7"/>
+<rect x="194" y="50" width="126" height="8" rx="3" fill="${GOLD2}"/><path d="M196,50 q-6,-10 2,-14" stroke="${GOLD2}" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g fill="${GOLD2}">${[164, 171, 178].map((x, i) => `<circle cx="${x}" cy="${92 - i * 5}" r="2.6"/>`).join("")}</g>`;
+  // Red lanterns hanging from the top band, with gold caps and tassels.
+  const lantern = (x: number, len: number) => `<path d="M${x},2 v${len}" stroke="${GOLD2}" stroke-width="1.6"/>
+<rect x="${x - 6}" y="${len}" width="12" height="4" fill="${GOLD}"/><ellipse cx="${x}" cy="${len + 14}" rx="13" ry="11" fill="#d0372d"/>
+<path d="M${x - 5},${len + 4} Q${x - 9},${len + 14} ${x - 5},${len + 24} M${x + 5},${len + 4} Q${x + 9},${len + 14} ${x + 5},${len + 24}" stroke="#a3241f" stroke-width="1.4" fill="none"/>
+<rect x="${x - 6}" y="${len + 23}" width="12" height="4" fill="${GOLD}"/><path d="M${x - 3},${len + 27} v8 M${x},${len + 27} v9 M${x + 3},${len + 27} v8" stroke="${GOLD}" stroke-width="1.4"/>`;
+  // The white marble terrace with its balustrade.
+  const posts = Array.from({ length: 11 }, (_, i) => `<rect x="${6 + i * 30}" y="166" width="6" height="18" rx="2" fill="${MARBLE}"/>`).join("");
+  const terrace = `<rect x="2" y="174" width="316" height="6" fill="${MARBLE2}"/>${posts}<rect x="2" y="170" width="316" height="4" fill="${MARBLE}"/>
+<path d="M2,186 Q160,182 318,186 L318,208 L2,208Z" fill="${MARBLE}"/><path d="M2,196 Q160,193 318,196" stroke="${MARBLE2}" stroke-width="2" fill="none"/>`;
+  return hall + lantern(26, 8) + lantern(258, 6) + terrace;
+}
+
+const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing };
+
+/** The panel: sky, city and ground, clipped to the rounded card, under paper grain. Needs `filters(u)` in defs. */
+export function countdownBackdrop(u: string, look: CatLook): string {
+  return `<clipPath id="b${u}">${PANEL}</clipPath>
+<g filter="url(#p${u})"><rect x="2" y="2" width="316" height="206" rx="24" fill="${BACKDROP_SKY[look]}"/></g>
+<g clip-path="url(#b${u})"><g filter="url(#p${u})">${DRAW[look]()}</g></g>`;
+}
