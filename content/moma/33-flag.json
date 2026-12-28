@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-flag",
+    "title": "Flag",
+    "artist": "Jasper Johns",
+    "year": "1954–55 (dated on reverse 1954)",
+    "image": "/images/moma-flag.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Encaustic, oil, and collage on fabric mounted on plywood, three panels",
+    "dimensions": "107.3 × 153.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78805"
+  },
+  "speakers": {
+    "johns": {
+      "name": "Jasper Johns",
+      "kind": "artist",
+      "avatar": "johns"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-flag-1",
+      "order": 1,
+      "title": "A flag, or a painting?",
+      "start": "n1",
+      "narrator": "johns",
+      "takeaway": "Jasper Johns painted Flag in 1954–55 after dreaming of painting a large American flag. He built it in encaustic, hot wax with pigment, over scraps of newspaper that still show through. It shows the 48-star flag of the time and asks whether we are looking at a flag or a painting.",
+      "sources": [
+        "https://www.moma.org/collection/works/78805",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Flag_(painting)",
+        "https://www.theartstory.org/artist/johns-jasper/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The American flag, filling the whole picture. Up close the surface is lumpy wax, and under the stripes you can read bits of newspaper.",
+          "voice": {
+            "speaker": "johns",
+            "kind": "imagined",
+            "text": "Something everyone has seen, and no one has looked at."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did the idea come from, by his account?",
+          "choices": [
+            {
+              "label": "A dream of painting a large American flag",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A government commission",
+              "next": "b1b"
+            },
+            {
+              "label": "A flag he saw at a parade",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In 1954 he dreamt of painting the flag and began the next day.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No one ordered it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flags are official things.",
+            "truth": "A dream.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a parade.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flags fly at parades.",
+            "truth": "A dream.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is encaustic, the main medium?",
+          "choices": [
+            {
+              "label": "Spray paint",
+              "next": "b2a"
+            },
+            {
+              "label": "Pigment mixed into hot wax",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Watercolour on paper",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No spray.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flat colour areas.",
+            "truth": "Pigment in hot wax.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. As the coloured wax cooled, it fixed the scraps of newspaper in place.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It is on fabric, not paper.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many famous flags are drawings.",
+            "truth": "Encaustic, oil and collage on fabric.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How many stars does his flag have?",
+          "choices": [
+            {
+              "label": "50",
+              "next": "b3a"
+            },
+            {
+              "label": "13",
+              "next": "b3b"
+            },
+            {
+              "label": "48",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Today's flag, but not yet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The flag we know now.",
+            "truth": "48, the flag of 1954.",
+            "evidence": "Wikipedia; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "13 is the number of stripes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The original colonies.",
+            "truth": "48 stars.",
+            "evidence": "Wikipedia; the photo."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The flag of 1912 to 1959, before Alaska and Hawaii; and no two of his stars are exactly alike."
+        }
+      }
+    }
+  ]
+}

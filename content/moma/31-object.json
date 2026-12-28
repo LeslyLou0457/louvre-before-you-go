@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-object",
+    "title": "Object",
+    "artist": "Meret Oppenheim",
+    "year": "Paris, 1936",
+    "image": "/images/moma-object.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Fur-covered cup, saucer, and spoon",
+    "dimensions": "cup 10.9 cm across",
+    "museumUrl": "https://www.moma.org/collection/works/80997"
+  },
+  "speakers": {
+    "oppenheim": {
+      "name": "Meret Oppenheim",
+      "kind": "artist",
+      "avatar": "oppenheim",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-object-1",
+      "order": 1,
+      "title": "A teacup in fur",
+      "start": "n1",
+      "narrator": "oppenheim",
+      "takeaway": "In 1936 Meret Oppenheim covered an ordinary teacup, saucer and spoon with the fur of a Chinese gazelle. The idea came from a café conversation with Picasso and Dora Maar about her fur bracelet. It became the best-known Surrealist object: something to drink from that you would never want to touch with your lips.",
+      "sources": [
+        "https://www.moma.org/collection/works/80997",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Le_D%C3%A9jeuner_en_fourrure",
+        "https://www.theartstory.org/artist/oppenheim-meret/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A cup, a saucer, a spoon, all covered in soft, tawny fur. A teacup you cannot drink from.",
+          "voice": {
+            "speaker": "oppenheim",
+            "kind": "imagined",
+            "text": "Imagine the first sip."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose fur covers the cup?",
+          "choices": [
+            {
+              "label": "A mink coat",
+              "next": "b1a"
+            },
+            {
+              "label": "A Chinese gazelle",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Fake fur, made of nylon",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not mink.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mink was the famous fashion fur.",
+            "truth": "Chinese gazelle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Gazelle pelt, a wild animal's fur on a civilised tea set.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It is real animal fur.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fake fur sounds likely for art.",
+            "truth": "Chinese gazelle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Paris, a café. Oppenheim wore a bracelet covered in fur. Picasso and Dora Maar admired it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the bracelet conversation lead to?",
+          "choices": [
+            {
+              "label": "A fashion line of fur hats",
+              "next": "b2a"
+            },
+            {
+              "label": "A quarrel with Picasso",
+              "next": "b2b"
+            },
+            {
+              "label": "Talk of what else could be covered in fur, even a cup",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not hats.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It started with jewellery.",
+            "truth": "Talk of what else could be covered in fur.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No quarrel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous meetings make good drama.",
+            "truth": "A playful idea.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Picasso said anything could be covered in fur; Oppenheim answered, even this cup and saucer.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How is Object often described today?",
+          "choices": [
+            {
+              "label": "The definitive Surrealist object",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The first Pop art sculpture",
+              "next": "b3b"
+            },
+            {
+              "label": "A practical design for winter",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is the most often cited example of Surrealist sculpture."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Pop came decades later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Everyday objects.",
+            "truth": "The best-known Surrealist object.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not meant for use.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fur keeps things warm.",
+            "truth": "A Surrealist object.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

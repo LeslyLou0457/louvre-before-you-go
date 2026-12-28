@@ -2086,6 +2086,68 @@ g += E(84, 116, 4.5, 2.6, "#D4927C") + E(116, 116, 4.5, 2.6, "#D4927C")
 g += nose(116, "#C08466")
 NEW["pollock"] = (g, eyes(104, s=2.5, c="#3A3430"), mouth(135, "#A45A4C"))
 
+# ---- MoMA heads, batch 7 (December 2026) ----
+# --- Meret Oppenheim: photographs of the 1930s (e.g. by Man Ray): short, tousled dark hair with
+# a fringe, strong dark brows, pale skin; dark sweater.
+g = P(SH, "#2E2A30") + P(NECK, "#EDCDB0")
+g += P(FACE, "#F0D2B6")
+g += P("M64,98 C58,60 82,44 102,44 C124,44 144,60 136,98 C132,86 128,80 124,78 C112,82 92,82 76,78 C72,82 68,88 64,98Z", "#3A2C26")
+for i, (x, y) in enumerate([(80, 50), (100, 44), (120, 50), (86, 76), (104, 78), (120, 74)]):
+    g += P(blob(x, y, 9, 6, 1701 + i, .4, 8), "#3A2C26")
+g += S("M80,94 C85,90 91,90 95,93", "#2A201C", 3, .95) + S("M105,93 C109,90 115,90 120,94", "#2A201C", 3, .95)
+g += E(87, 104, 5, 4.2, "#F6F2EA") + E(113, 104, 5, 4.2, "#F6F2EA")
+g += E(84, 116, 4.5, 2.8, "#E4A492") + E(116, 116, 4.5, 2.8, "#E4A492")
+g += nose(114, "#CC9878")
+NEW["oppenheim"] = (g, eyes(104, s=2.7, c="#3A2E28"), mouth(133, "#B0585A"))
+
+# --- Roy Lichtenstein: photographs of the 1960s: short dark hair, long face, clean-shaven;
+# white shirt with an open collar under a dark jacket.
+g = P(SH, "#2C3440") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#F4F0E8") + P(NECK, "#E6C2A2")
+g += P("M66,98 C64,64 82,48 100,48 C118,48 136,64 134,98 C134,128 120,148 100,150 C80,148 66,128 66,98Z", "#EAC6A6")
+g += P("M66,90 C62,56 84,42 102,42 C122,42 140,56 134,90 C130,72 118,62 100,62 C86,62 72,70 66,90Z", "#3A2E28")
+g += P(blob(70, 96, 4, 8, 1711, .2, 8), "#3A2E28") + P(blob(130, 96, 4, 8, 1712, .2, 8), "#3A2E28")
+g += S("M80,95 C85,92 91,92 95,95", "#3A2E28", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#3A2E28", 2.6, .9)
+g += E(84, 116, 4.5, 2.8, "#DE9C88") + E(116, 116, 4.5, 2.8, "#DE9C88")
+g += nose(115, "#C68E70")
+NEW["lichtenstein"] = (g, eyes(104, s=2.6, c="#3A3430"), mouth(135, "#A8584A"))
+
+# --- Jasper Johns: photographs of the mid-1950s: short dark hair, narrow young face,
+# clean-shaven; white shirt.
+g = P(SH, "#E8E4DA") + P("M86,146 L100,158 L114,146 L110,140 L100,150 L90,140Z", "#F8F6F0") + P(NECK, "#EAC8AA")
+g += P(FACE, "#EECDAE")
+g += P("M68,88 C64,60 84,48 102,48 C120,48 138,60 132,88 C126,74 114,68 100,68 C86,68 74,74 68,88Z", "#2E2622")
+g += P(blob(70, 96, 3.5, 7, 1721, .2, 8), "#2E2622") + P(blob(130, 96, 3.5, 7, 1722, .2, 8), "#2E2622")
+g += S("M80,95 C85,92 91,92 95,95", "#2E2622", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#2E2622", 2.4, .9)
+g += E(84, 116, 4.5, 2.8, "#E2A08C") + E(116, 116, 4.5, 2.8, "#E2A08C")
+g += nose(114, "#CC9474")
+NEW["johns"] = (g, eyes(104, s=2.6, c="#3A4A58"), mouth(134, "#AC5E50"))
+
+# --- Robert Rauschenberg: photographs of the 1950s-1960s: thick wavy brown hair, broad face,
+# wide smile, clean-shaven; open-collared shirt.
+g = P(SH, "#7A5A3A") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#EDE7DA") + P(NECK, "#E4BE9C")
+g += P(FACE, "#EAC4A2")
+g += P("M64,92 C58,56 84,40 102,40 C124,40 144,56 136,92 C130,76 118,68 100,68 C84,68 70,76 64,92Z", "#6A4A30")
+for i, (x, y) in enumerate([(76, 56), (94, 44), (114, 44), (130, 58)]):
+    g += P(blob(x, y, 11, 8, 1731 + i, .4, 8), "#6A4A30")
+g += P(blob(68, 96, 4, 9, 1735, .2, 8), "#6A4A30") + P(blob(132, 96, 4, 9, 1736, .2, 8), "#6A4A30")
+g += S("M80,95 C85,92 91,92 95,95", "#5A3E28", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#5A3E28", 2.6, .9)
+g += E(84, 117, 5, 3, "#E09C88") + E(116, 117, 5, 3, "#E09C88")
+g += nose(114, "#C68E70")
+NEW["rauschenberg"] = (g, eyes(104, s=2.6, c="#4A3A2E"), mouth(134, "#A8504A"))
+
+# --- Willem de Kooning: photographs of the 1950s (e.g. by Hans Namuth): thick light hair swept
+# back, light blue eyes, clean-shaven, strong jaw; work shirt.
+g = P(SH, "#4A5A6A") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#DCD6C8") + P(NECK, "#E6C2A2")
+g += P(FACE, "#ECC6A6")
+g += P("M64,90 C58,54 84,38 102,38 C124,38 144,54 136,90 C130,72 118,62 100,62 C84,62 70,72 64,90Z", "#C8B48C")
+for i, (x, y) in enumerate([(74, 52), (92, 40), (112, 40), (130, 52)]):
+    g += P(blob(x, y, 11, 8, 1741 + i, .35, 8), "#C8B48C")
+g += S("M76,52 C90,46 110,46 126,52", "#A8946C", 2, .8)
+g += S("M80,95 C85,92 91,92 95,95", "#A08A64", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#A08A64", 2.6, .9)
+g += E(84, 116, 4.5, 2.8, "#E0A08A") + E(116, 116, 4.5, 2.8, "#E0A08A")
+g += nose(114, "#C8907A")
+NEW["dekooning"] = (g, eyes(104, s=2.6, c="#6A8CA8"), mouth(134, "#A8584A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
