@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-bed",
+    "title": "Bed",
+    "artist": "Robert Rauschenberg",
+    "year": "1955",
+    "image": "/images/moma-bed.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil and pencil on pillow, quilt, and sheet on wood supports",
+    "dimensions": "191.1 × 80 × 20.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78712"
+  },
+  "speakers": {
+    "rauschenberg": {
+      "name": "Robert Rauschenberg",
+      "kind": "artist",
+      "avatar": "rauschenberg"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-bed-1",
+      "order": 1,
+      "title": "A bed hung on the wall",
+      "start": "n1",
+      "narrator": "rauschenberg",
+      "takeaway": "For Bed (1955) Rauschenberg took a real quilt, sheet and pillow, drew on them in pencil, dripped and smeared paint over them and hung them upright like a painting. It is one of his first \"Combines\", works that join painting and sculpture.",
+      "sources": [
+        "https://www.moma.org/collection/works/78712",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Robert_Rauschenberg",
+        "https://www.theartstory.org/artist/rauschenberg-robert/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Standing up on the wall: a pillow, a sheet, a patchwork quilt. Across the top, splashes and drips of red and other paint.",
+          "voice": {
+            "speaker": "rauschenberg",
+            "kind": "imagined",
+            "text": "Paint on what you live with."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is under the paint?",
+          "choices": [
+            {
+              "label": "A canvas printed with a quilt pattern",
+              "next": "b1a"
+            },
+            {
+              "label": "A real quilt, sheet and pillow",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A theatre backdrop",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not printed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks too neat to be real.",
+            "truth": "A real quilt, sheet and pillow.",
+            "evidence": "MoMA's collection record; Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Real, well-worn bedding, stretched on a wooden support in place of a canvas.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not stage scenery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is tall and upright.",
+            "truth": "Real bedding.",
+            "evidence": "MoMA's collection record; Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Rauschenberg call works like this?",
+          "choices": [
+            {
+              "label": "Combines",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Readymades",
+              "next": "b2b"
+            },
+            {
+              "label": "Murals",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His word for works that combine painting and sculpture in one object; Bed is one of the first.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his word.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyday objects.",
+            "truth": "Combines.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not wall paintings.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs on the wall.",
+            "truth": "Combines.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The story goes that he had run out of canvas, so he used his own bedding. Even The Art Story calls this a legend.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do people read Bed? Views differ.",
+          "choices": [
+            {
+              "label": "As a hospital record",
+              "next": "b3a"
+            },
+            {
+              "label": "As an advert for bedding",
+              "next": "b3b"
+            },
+            {
+              "label": "As a self-portrait, or for some, violence",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No source says so.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Beds and illness.",
+            "truth": "A self-portrait, or something darker.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not an advert.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pop art used adverts.",
+            "truth": "A personal object, a self-portrait.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Both views exist. His own bedding makes it a kind of self-portrait; some critics read violence in the red paint. He called it one of his friendliest pictures."
+        }
+      }
+    }
+  ]
+}

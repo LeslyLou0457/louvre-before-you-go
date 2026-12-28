@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-drowning-girl",
+    "title": "Drowning Girl",
+    "artist": "Roy Lichtenstein",
+    "year": "1963",
+    "image": "/images/moma-drowning-girl.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil and acrylic on canvas",
+    "dimensions": "171.6 × 169.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80249"
+  },
+  "speakers": {
+    "lichtenstein": {
+      "name": "Roy Lichtenstein",
+      "kind": "artist",
+      "avatar": "lichtenstein"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-drowning-girl-1",
+      "order": 1,
+      "title": "Rather sink than call Brad",
+      "start": "n1",
+      "narrator": "lichtenstein",
+      "takeaway": "Lichtenstein based Drowning Girl (1963) on a panel from a DC romance comic. He cropped the scene, dropping the boyfriend, shortened the text and painted it big, with Ben-Day dots that imitate cheap printing. It is a key work of Pop art.",
+      "sources": [
+        "https://www.moma.org/collection/works/80249",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Drowning_Girl",
+        "https://www.theartstory.org/artist/lichtenstein-roy/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in tears, nearly under a blue wave. A thought bubble: \"I don't care! I'd rather sink, than call Brad for help!\"",
+          "voice": {
+            "speaker": "lichtenstein",
+            "kind": "imagined",
+            "text": "Comic-book feelings, painted big and cool."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did the image come from?",
+          "choices": [
+            {
+              "label": "A newspaper photo of a rescue",
+              "next": "b1a"
+            },
+            {
+              "label": "A film poster",
+              "next": "b1b"
+            },
+            {
+              "label": "A panel from a DC romance comic",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a photo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a news drama.",
+            "truth": "A DC comic-book panel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a poster.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Melodrama, like the movies.",
+            "truth": "A comic-book panel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A 1962 DC Comics page, cropped and reworked.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he leave out of the comic's scene?",
+          "choices": [
+            {
+              "label": "Her boyfriend, standing in a boat above her",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The thought bubble",
+              "next": "b2b"
+            },
+            {
+              "label": "The water",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He cropped the source image, so only the woman and the sea remain, and condensed the text.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He kept it, shortened.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often drop words.",
+            "truth": "He cut the boyfriend.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The wave is everywhere.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a close-up.",
+            "truth": "He cut the boyfriend.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look closely at her face. Tiny dots, in rows, like a cheap printed comic, painted by hand.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are those little dots called?",
+          "choices": [
+            {
+              "label": "Pointillist dots, like Seurat's",
+              "next": "b3a"
+            },
+            {
+              "label": "Ben-Day dots, from commercial printing",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pixels",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Seurat's kind.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both paint in dots.",
+            "truth": "Ben-Day dots.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Painting that imitates mechanical reproduction, one of Pop art's lessons."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not pixels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dots on a grid.",
+            "truth": "Ben-Day dots.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

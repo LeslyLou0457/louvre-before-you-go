@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-woman-i",
+    "title": "Woman I",
+    "artist": "Willem de Kooning",
+    "year": "1950–52",
+    "image": "/images/moma-woman-i.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil and metallic paint on canvas",
+    "dimensions": "192.7 × 147.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79810"
+  },
+  "speakers": {
+    "dekooning": {
+      "name": "Willem de Kooning",
+      "kind": "artist",
+      "avatar": "dekooning"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-woman-i-1",
+      "order": 1,
+      "title": "Two years and many restarts",
+      "start": "n1",
+      "narrator": "dekooning",
+      "takeaway": "De Kooning worked on Woman I from 1950 to 1952, starting over again and again. Shown in 1953 with his other Women paintings, its wild, wide-eyed, grinning figure caused outrage. MoMA bought it soon after.",
+      "sources": [
+        "https://www.moma.org/collection/works/79810",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Woman_I",
+        "https://www.theartstory.org/artist/de-kooning-willem/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge seated woman: staring eyes, a wide grin of teeth, all made of slashing, thick strokes of paint.",
+          "voice": {
+            "speaker": "dekooning",
+            "kind": "imagined",
+            "text": "Paint it, scrape it, paint it again."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How long did Woman I take?",
+          "choices": [
+            {
+              "label": "One afternoon",
+              "next": "b1a"
+            },
+            {
+              "label": "A week",
+              "next": "b1b"
+            },
+            {
+              "label": "About two years, with many restarts",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Much longer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The strokes look quick.",
+            "truth": "About two years, 1950 to 1952.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Much longer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is one canvas.",
+            "truth": "About two years.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Begun in 1950 and finished in 1952, after many revisions and new starts.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did people react when the Women paintings were shown?",
+          "choices": [
+            {
+              "label": "With outrage and controversy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "They were ignored",
+              "next": "b2b"
+            },
+            {
+              "label": "Everyone loved them at once",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Shown in 1953, they caused outrage; some called the figure a monstrous insult to women. Views have shifted since.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They caused a storm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "New art is often overlooked.",
+            "truth": "Outrage.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is famous now.",
+            "truth": "Outrage at first.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is Woman I a single painting or part of a series?",
+          "choices": [
+            {
+              "label": "His only picture of a woman",
+              "next": "b3a"
+            },
+            {
+              "label": "Part of a series of Women paintings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A copy of a famous old portrait",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He painted women often.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title sounds unique.",
+            "truth": "One of a series of Women paintings.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The \"I\" is a number: it is one of several canvases of women in the same style, at the centre of the 1953 show."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a copy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often copied masters.",
+            "truth": "Part of his Women series.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

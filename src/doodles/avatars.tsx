@@ -446,6 +446,16 @@
 //                long slim face, brown jacket.
 //   pollock      Jackson Pollock, photographs of c. 1950: bald crown, furrowed brow,
 //                stubble, denim jacket over a white T-shirt.
+//   oppenheim    Meret Oppenheim, photographs of the 1930s: short tousled dark hair with
+//                a fringe, strong dark brows, dark sweater.
+//   lichtenstein Roy Lichtenstein, photographs of the 1960s: short dark hair, long face,
+//                open white collar, dark jacket.
+//   johns        Jasper Johns, photographs of the mid-1950s: short dark hair, narrow
+//                young face, white shirt.
+//   rauschenberg Robert Rauschenberg, photographs of the 1950s-1960s: thick wavy brown
+//                hair, broad face, open-collared shirt.
+//   dekooning    Willem de Kooning, photographs of the 1950s: thick light hair swept
+//                back, light blue eyes, work shirt.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
