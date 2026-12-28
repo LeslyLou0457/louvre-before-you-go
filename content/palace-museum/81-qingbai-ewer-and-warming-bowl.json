@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-qingbai-ewer-and-warming-bowl",
+    "title": "Qingbai Ewer and Warming Bowl",
+    "artist": "Jingdezhen kilns",
+    "year": "Song dynasty",
+    "image": "/images/palace-museum-qingbai-ewer-and-warming-bowl.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Porcelain with qingbai (bluish-white) glaze",
+    "dimensions": "h. 24.3 cm (together)",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226960.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-qingbai-ewer-and-warming-bowl-1",
+      "order": 1,
+      "title": "Warm wine, Song style",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A Song wine set from Jingdezhen: the ewer of wine stands in a bowl of hot water. Its bluish-white glaze is called qingbai.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226960.html",
+        "https://en.wikipedia.org/wiki/Qingbai_ware",
+        "https://www.jjlally.com/exhibitions/song-dynasty-ceramics-the-ronald-w-longsdorf-collection/a-qingbai-glazed-porcelain-covered-wine-ewer-and-warming-basin/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pale bluish-white ewer standing inside a deep bowl, made at Jingdezhen in the Song dynasty.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two pieces that fit together, a jug sitting in its own bowl."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the set for?",
+          "choices": [
+            {
+              "label": "Keeping wine warm",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Making tea",
+              "next": "b1b"
+            },
+            {
+              "label": "Washing hands before a meal",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Wine went in the ewer, and the ewer stood in hot water in the bowl to keep it warm.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not tea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Song were great tea drinkers.",
+            "truth": "For keeping wine warm in hot water.",
+            "evidence": "Palace Museum; a New York dealer's catalogue."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A jug and a basin often go with hand-washing.",
+            "truth": "For keeping wine warm in hot water.",
+            "evidence": "Palace Museum; a New York dealer's catalogue."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does \"qingbai\" describe?",
+          "choices": [
+            {
+              "label": "The shape of the ewer",
+              "next": "b2a"
+            },
+            {
+              "label": "The name of the potter",
+              "next": "b2b"
+            },
+            {
+              "label": "Its bluish-white colour",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It is about colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ware names sometimes describe shapes.",
+            "truth": "A white body under a glaze with a pale blue-green tint.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some wares are named after families.",
+            "truth": "A white body under a glaze with a pale blue-green tint.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Qingbai means bluish-white: a white porcelain body under a glaze with a faint blue-green tint, as on this set.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where is the blue-green colour strongest?",
+          "choices": [
+            {
+              "label": "On the lid only",
+              "next": "b3a"
+            },
+            {
+              "label": "In the carved lines, where the glaze collects",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nowhere, the colour is painted on",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not only the lid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lid catches the eye.",
+            "truth": "Where the glaze collects in the carved lines.",
+            "evidence": "Wikipedia; Palace Museum."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The set is carved, and the glaze gathers thicker in the cuts, so the colour shows stronger there."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It comes from the glaze.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a wash of colour.",
+            "truth": "Where the glaze collects in the carved lines.",
+            "evidence": "Wikipedia; Palace Museum."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-tiger-shaped-pillow",
+    "title": "Tiger-Shaped Pillow",
+    "artist": "Makers unknown",
+    "year": "Jin dynasty (1115–1234)",
+    "image": "/images/palace-museum-tiger-shaped-pillow.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Glazed ceramic, painted in black",
+    "dimensions": "10.7 × 35.6 × 14 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226986.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-tiger-shaped-pillow-1",
+      "order": 1,
+      "title": "Sleeping on a tiger",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A Jin dynasty ceramic pillow shaped as a lying tiger, painted black on white in the Cizhou manner; such tiger pillows were common.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226986.html",
+        "https://en.wikipedia.org/wiki/Cizhou_ware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tiger lying down, with a flat back to rest your head on.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The tiger is the pillow. Its back is where your head goes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is it?",
+          "choices": [
+            {
+              "label": "A tomb guardian",
+              "next": "b1a"
+            },
+            {
+              "label": "A ceramic pillow",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A toy for a child",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is a pillow.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Tigers guard against evil.",
+            "truth": "A ceramic pillow, or head-rest.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Hard ceramic pillows, or head-rests, were common, and tiger shapes among them.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a toy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks playful.",
+            "truth": "A ceramic pillow, or head-rest.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How is the top decorated?",
+          "choices": [
+            {
+              "label": "Black painting on a white ground",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Blue painting on white porcelain",
+              "next": "b2b"
+            },
+            {
+              "label": "Gold leaf",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The top is white, painted in black with an autumn pond: lotus, reeds and birds. Black on white is the typical Cizhou look.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not blue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue and white is China's best-known look.",
+            "truth": "Black painting on a white ground.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tigers suggest power and wealth.",
+            "truth": "Black painting on a white ground.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where were pillows like this made?",
+          "choices": [
+            {
+              "label": "Only in the imperial workshops",
+              "next": "b3a"
+            },
+            {
+              "label": "At Jingdezhen in the south",
+              "next": "b3b"
+            },
+            {
+              "label": "At northern kilns, Cizhou among them",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not only there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is in the palace collection.",
+            "truth": "At northern kilns, Cizhou among them.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Jingdezhen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jingdezhen is the best-known kiln town.",
+            "truth": "At northern kilns, Cizhou among them.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Tiger pillows like this came from several kilns, Cizhou in Hebei among them, plus kilns in Henan and Shanxi."
+        }
+      }
+    }
+  ]
+}
