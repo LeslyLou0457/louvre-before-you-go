@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-springs-peaceful-message",
+    "title": "Spring's Peaceful Message",
+    "artist": "Giuseppe Castiglione (Lang Shining)",
+    "year": "Qing dynasty, Yongzheng reign (1723–1735)",
+    "image": "/images/palace-museum-springs-peaceful-message.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Hanging scroll, ink and colour on paper",
+    "dimensions": "68.8 × 40.8 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/paint/233347.html"
+  },
+  "speakers": {
+    "langshining": {
+      "name": "Giuseppe Castiglione",
+      "kind": "artist",
+      "avatar": "langshining"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-springs-peaceful-message-1",
+      "order": 1,
+      "title": "A portrait remembered",
+      "start": "n1",
+      "narrator": "langshining",
+      "takeaway": "Castiglione painted the future Qianlong Emperor as a young man. Decades later the emperor wrote a poem on it naming the painter, and the face shows Castiglione's light, shadowless modelling for Chinese taste.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/paint/233347.html",
+        "https://www.chinadaily.com.cn/a/202111/01/WS617f2a5ba310cdd39bc726c0_2.html",
+        "https://en.wikipedia.org/wiki/Giuseppe_Castiglione_(Jesuit_painter)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two men in Chinese dress pass a sprig of plum blossom between them, among bamboo and garden rocks.",
+          "voice": {
+            "speaker": "langshining",
+            "kind": "imagined",
+            "text": "Two figures and one branch of plum. Watch the hands."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How do we know Castiglione painted it?",
+          "choices": [
+            {
+              "label": "His signature is in the corner",
+              "next": "b1a"
+            },
+            {
+              "label": "The emperor wrote a poem on it naming him",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The museum bought it from his family",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is no signature.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many court painters signed their works.",
+            "truth": "The emperor's own poem on the painting names him.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The painting is unsigned, but the Qianlong Emperor later wrote a poem on it saying Castiglione had painted him when he was young.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some works come with family records.",
+            "truth": "The emperor's own poem on the painting names him.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the younger man?",
+          "choices": [
+            {
+              "label": "The future Qianlong Emperor",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Castiglione himself",
+              "next": "b2b"
+            },
+            {
+              "label": "A famous poet of the Tang dynasty",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The emperor's own poem says this is a portrait of him in his youth.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes slipped themselves into pictures.",
+            "truth": "The future Qianlong Emperor as a young man.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Plum blossom is a favourite subject of poets.",
+            "truth": "The future Qianlong Emperor as a young man.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is there almost no shadow on the faces?",
+          "choices": [
+            {
+              "label": "The paint has faded over time",
+              "next": "b3a"
+            },
+            {
+              "label": "Castiglione never learned shading",
+              "next": "b3b"
+            },
+            {
+              "label": "He toned shadows down to suit Chinese taste",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was painted that way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings do fade.",
+            "truth": "Castiglione toned down the light and shadow to suit Chinese taste.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was trained in European shading.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Chinese portraits look flat to European eyes.",
+            "truth": "Castiglione toned down the light and shadow to suit Chinese taste.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Trained in European modelling, Castiglione reduced light and shadow on faces, because heavy shadows on a face were disliked at the Chinese court."
+        }
+      }
+    }
+  ]
+}
