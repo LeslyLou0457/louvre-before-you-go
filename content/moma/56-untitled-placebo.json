@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-untitled-placebo",
+    "title": "\"Untitled\" (Placebo)",
+    "artist": "Felix Gonzalez-Torres",
+    "year": "1991",
+    "image": "/images/moma-untitled-placebo.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Candies in silver wrappers, endless supply",
+    "dimensions": "dimensions vary with installation",
+    "museumUrl": "https://www.moma.org/collection/works/80932"
+  },
+  "speakers": {
+    "gonzaleztorres": {
+      "name": "Felix Gonzalez-Torres",
+      "kind": "artist",
+      "avatar": "gonzaleztorres"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-untitled-placebo-1",
+      "order": 1,
+      "title": "Take one",
+      "start": "n1",
+      "narrator": "gonzaleztorres",
+      "takeaway": "\"Untitled\" (Placebo) (1991) is a carpet of sweets in silver wrappers spread on the floor. Visitors may take a sweet, the pile shrinks, and it is refilled from an endless supply; its shape changes with each installation. Gonzalez-Torres made it the year his partner Ross Laycock died of AIDS-related illness, and he built a series of these candy works from everyday things.",
+      "sources": [
+        "https://www.moma.org/collection/works/80932",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/F%C3%A9lix_Gonz%C3%A1lez-Torres",
+        "https://www.theartstory.org/artist/gonzalez-torres-felix/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A glittering floor of silver-wrapped sweets. One lies a little apart from the others, as if someone has just put it back.",
+          "voice": {
+            "speaker": "gonzaleztorres",
+            "kind": "imagined",
+            "text": "Go on. Take one. The work is not finished until you do."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the work made of?",
+          "choices": [
+            {
+              "label": "Silver-painted marble pebbles",
+              "next": "b1a"
+            },
+            {
+              "label": "Crumpled aluminium foil",
+              "next": "b1b"
+            },
+            {
+              "label": "Sweets in silver wrappers",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They look like stones, but they are sweets.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The shine looks hard and cold.",
+            "truth": "Candies in silver wrappers.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Foil wraps them; it is not the work on its own.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The wrappers are foil-like.",
+            "truth": "Wrapped candies.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A floor carpet of individually wrapped candies.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What may visitors do?",
+          "choices": [
+            {
+              "label": "Take a sweet away with them",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it is behind a rope",
+              "next": "b2b"
+            },
+            {
+              "label": "Swap a sweet for one of their own",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Taking a piece is part of the work; the pile shrinks as people do.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Most museum art is hands-off, but not this.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums usually forbid touching.",
+            "truth": "Visitors may take a sweet.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Nobody brings sweets; the museum refills it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pile is refilled somehow.",
+            "truth": "Visitors take; the supply is renewed.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happens as the sweets disappear?",
+          "choices": [
+            {
+              "label": "The work is over when the last one goes",
+              "next": "b3a"
+            },
+            {
+              "label": "The pile can be refilled: the supply is endless",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Visitors must pay for what they take",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It can be renewed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pile does shrink.",
+            "truth": "The supply is endless; the pile can be refilled.",
+            "evidence": "MoMA's collection record; Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The label says \"endless supply\", and the candies may be replenished at any time.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No shop here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Taking things usually costs money.",
+            "truth": "They are free to take; the supply is renewed.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Does the work always look the same?",
+          "choices": [
+            {
+              "label": "Yes: always one square, fixed size",
+              "next": "b4a"
+            },
+            {
+              "label": "Yes: it is glued to the floor",
+              "next": "b4b"
+            },
+            {
+              "label": "No: its shape changes with each installation",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not fixed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museum works usually have fixed measurements.",
+            "truth": "Its shape varies with each installation.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Then nobody could take one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It stays put on the floor.",
+            "truth": "It changes with each installation and as sweets are taken.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Its measurements \"vary with installation\", and whoever installs it may choose the layout."
+        }
+      }
+    }
+  ]
+}
