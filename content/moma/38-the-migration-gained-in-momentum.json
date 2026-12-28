@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-migration-gained-in-momentum",
+    "title": "The migration gained in momentum (The Migration Series, panel 18)",
+    "artist": "Jacob Lawrence",
+    "year": "1940–41",
+    "image": "/images/moma-the-migration-gained-in-momentum.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Casein tempera on hardboard",
+    "dimensions": "45.7 × 30.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78556"
+  },
+  "speakers": {
+    "lawrence": {
+      "name": "Jacob Lawrence",
+      "kind": "artist",
+      "avatar": "lawrence"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-migration-gained-in-momentum-1",
+      "order": 1,
+      "title": "Sixty pictures, one story",
+      "start": "n1",
+      "narrator": "lawrence",
+      "takeaway": "The migration gained in momentum is panel 18 of Jacob Lawrence's 60-panel series on the Great Migration, when African Americans left the rural South for the cities of the North. He painted all sixty in 1940–41 in casein tempera on hardboard, each with a caption, helped by a Julius Rosenwald Fund fellowship. His own parents had made the journey north.",
+      "sources": [
+        "https://www.moma.org/collection/works/78556",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Migration_Series",
+        "https://www.theartstory.org/artist/lawrence-jacob/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A crowd in dark coats leans forward in one stream, carrying bags and bundles. Each panel has a one-line caption; this one is its title.",
+          "voice": {
+            "speaker": "lawrence",
+            "kind": "imagined",
+            "text": "Not one picture. Sixty of them, read in order, like a book."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which journey does the series tell?",
+          "choices": [
+            {
+              "label": "Europeans sailing to America",
+              "next": "b1a"
+            },
+            {
+              "label": "African Americans leaving the South for the North",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Settlers going west in wagons",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A different migration.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The most famous American migration story.",
+            "truth": "African Americans moving from the South to the North.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Great Migration, which began in the 1910s: from the rural South to the cities of the North.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the Wild West.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crowds on the move with bundles.",
+            "truth": "The Great Migration, south to north.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many panels are in the series?",
+          "choices": [
+            {
+              "label": "12",
+              "next": "b2a"
+            },
+            {
+              "label": "1, a single mural",
+              "next": "b2b"
+            },
+            {
+              "label": "60",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Twelve feels like a set.",
+            "truth": "60.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is many small panels.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It tells one big story.",
+            "truth": "60 panels, about 46 × 30 cm each.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Sixty panels, painted in 1940–41; this one is number 18.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What paint did he use?",
+          "choices": [
+            {
+              "label": "Casein tempera, on hardboard",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Oil paint on canvas",
+              "next": "b3b"
+            },
+            {
+              "label": "Spray paint on a wall",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Casein tempera, on 60 small hardboard panels.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No canvas here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The usual museum painting.",
+            "truth": "Casein tempera on hardboard.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a wall painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flat bright colours, like street art.",
+            "truth": "Small hardboard panels.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why did the story matter to Lawrence?",
+          "choices": [
+            {
+              "label": "A newspaper paid him to report it",
+              "next": "b4a"
+            },
+            {
+              "label": "His own parents had come north",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He had never been to the South",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a newspaper job.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The captions read like headlines.",
+            "truth": "A Rosenwald Fund fellowship paid for the work; the story was his family's.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. His parents were from South Carolina and Virginia, and the family moved north to New Jersey, Pennsylvania and then Harlem."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That is not why.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He grew up in the North.",
+            "truth": "His family had made the journey.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

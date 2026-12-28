@@ -2148,6 +2148,70 @@ g += E(84, 116, 4.5, 2.8, "#E0A08A") + E(116, 116, 4.5, 2.8, "#E0A08A")
 g += nose(114, "#C8907A")
 NEW["dekooning"] = (g, eyes(104, s=2.6, c="#6A8CA8"), mouth(134, "#A8584A"))
 
+# ---- MoMA heads, batch 8 (December 2026) ----
+# --- Cindy Sherman: photographs of the late 1970s-1980s (out of costume): shoulder-length light
+# brown hair, slim face, light eyes, no make-up look; black top.
+g = P(SH, "#26262A") + P(NECK, "#F0D2B8")
+g += P(blob(70, 112, 10, 26, 1801, .3, 9), "#9A7A58") + P(blob(130, 112, 10, 26, 1802, .3, 9), "#9A7A58")
+g += P(FACE, "#F2D6BC")
+g += P("M66,96 C60,60 84,44 102,44 C124,44 142,60 134,96 C128,80 120,72 108,70 C96,76 80,80 70,90 C68,92 67,94 66,96Z", "#A8865E")
+g += S("M84,58 C94,52 110,52 120,60", "#8A6A48", 2, .7)
+g += S("M80,95 C85,92 91,92 95,95", "#7A5A3E", 2.2, .9) + S("M105,95 C109,92 115,92 120,95", "#7A5A3E", 2.2, .9)
+g += E(84, 117, 4.5, 2.8, "#E8A898") + E(116, 117, 4.5, 2.8, "#E8A898")
+g += nose(114, "#D09C82")
+NEW["sherman"] = (g, eyes(104, s=2.5, c="#5A6A78"), mouth(134, "#B8686A"))
+
+# --- Yayoi Kusama: photographs from the 1960s on, and her well-known later look: a bright red
+# bob with a straight fringe, dark eyes; a red dress with white polka dots.
+g = P(SH, "#D8282A")
+for i, (x, y) in enumerate([(72, 166), (90, 158), (110, 160), (128, 168), (82, 178), (118, 178), (100, 172)]):
+    g += E(x, y, 3.6, 3.6, "#F8F4EE")
+g += P(NECK, "#EFCFB2")
+g += P(blob(68, 110, 11, 26, 1811, .2, 9), "#E0322E") + P(blob(132, 110, 11, 26, 1812, .2, 9), "#E0322E")
+g += P(FACE, "#F0D2B6")
+g += P("M64,100 C58,60 82,42 100,42 C120,42 142,60 136,100 C134,92 132,88 130,86 L70,86 C68,88 66,92 64,100Z", "#E0322E")
+g += S("M72,86 L128,86", "#B8221E", 2, .6)
+g += E(84, 116, 4.5, 2.8, "#E8A090") + E(116, 116, 4.5, 2.8, "#E8A090")
+g += nose(114, "#CC9878")
+NEW["kusama"] = (g, eyes(103, s=2.7, c="#2A2220"), mouth(134, "#C2363A"))
+
+# --- Jacob Lawrence: photographs of the early 1940s: short black hair, dark brown skin, thin
+# moustache, clean jaw; white shirt, dark tie, jacket.
+g = P(SH, "#3A3A42") + P(NECK, "#7A5238") + P("M82,152 L100,164 L118,152 L113,144 L100,154 L87,144Z", "#F2EEE6") + P("M97,154 L100,176 L103,154Z", "#7A2A26")
+g += P(FACE, "#80583C")
+g += P("M66,92 C62,62 82,50 100,50 C120,50 138,62 134,92 C128,78 116,70 100,70 C86,70 74,78 66,92Z", "#1E1A18")
+g += P(blob(69, 98, 3.5, 7, 1821, .2, 8), "#1E1A18") + P(blob(131, 98, 3.5, 7, 1822, .2, 8), "#1E1A18")
+g += P("M90,125 C95,123 105,123 110,125 C105,126.5 95,126.5 90,125Z", "#1E1A18")
+g += S("M80,95 C85,92 91,92 95,95", "#1A1614", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#1A1614", 2.6, .9)
+g += E(84, 116, 4.5, 2.8, "#8E5A44") + E(116, 116, 4.5, 2.8, "#8E5A44")
+g += nose(113, "#5E3E2A")
+NEW["lawrence"] = (g, eyes(104, s=2.6, c="#1A1412"), mouth(135, "#6A3A30"))
+
+# --- James Rosenquist: photographs of the 1960s: short light brown hair with a side parting,
+# round open face, clean-shaven; open-collared shirt.
+g = P(SH, "#5A6E86") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#EAE6DC") + P(NECK, "#ECC6A6")
+g += P(FACE, "#F0CCAC")
+g += P("M66,90 C62,58 84,46 102,46 C122,46 140,58 134,90 C130,74 122,66 110,64 C96,64 76,70 66,90Z", "#9A7450")
+g += S("M90,48 C88,54 86,60 84,66", "#7A5838", 1.6, .7)
+g += P(blob(69, 96, 3.5, 7, 1831, .2, 8), "#9A7450") + P(blob(131, 96, 3.5, 7, 1832, .2, 8), "#9A7450")
+g += S("M80,95 C85,92 91,92 95,95", "#7A5838", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#7A5838", 2.4, .9)
+g += E(84, 117, 5, 3, "#E6A08C") + E(116, 117, 5, 3, "#E6A08C")
+g += nose(114, "#CC9476")
+NEW["rosenquist"] = (g, eyes(104, s=2.6, c="#4A5A6A"), mouth(134, "#AC5A4E"))
+
+# --- Gerhard Richter: photographs of the 1980s: short fair hair, receding at the temples,
+# clean-shaven, glasses; dark sweater over a collared shirt.
+g = P(SH, "#3A3C44") + P("M86,146 L100,156 L114,146 L110,140 L100,150 L90,140Z", "#DCDCD8") + P(NECK, "#EAC6A8")
+g += P(FACE, "#EECAAC")
+g += P("M68,92 C64,64 82,52 100,52 C118,52 136,64 132,92 C128,80 122,72 114,70 C108,66 92,66 86,70 C78,72 72,80 68,92Z", "#B8A07A")
+g += P(blob(69, 98, 3.5, 7, 1841, .2, 8), "#B8A07A") + P(blob(131, 98, 3.5, 7, 1842, .2, 8), "#B8A07A")
+g += S("M80,95 C85,92 91,92 95,95", "#8A7454", 2.2, .9) + S("M105,95 C109,92 115,92 120,95", "#8A7454", 2.2, .9)
+gl = '<rect x="79" y="98" width="16" height="12" rx="4" fill="none" stroke="#3A3A40" stroke-width="1.5"/><rect x="105" y="98" width="16" height="12" rx="4" fill="none" stroke="#3A3A40" stroke-width="1.5"/>'
+gl += S("M95,103 L105,103", "#3A3A40", 1.3, .9)
+g += E(84, 118, 4.5, 2.8, "#E0A08C") + E(116, 118, 4.5, 2.8, "#E0A08C")
+g += nose(114, "#C89276") + gl
+NEW["richter"] = (g, eyes(104, s=2.3, c="#5A6A78"), mouth(134, "#A8584A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

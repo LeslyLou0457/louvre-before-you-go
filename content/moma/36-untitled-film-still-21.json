@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-untitled-film-still-21",
+    "title": "Untitled Film Still #21",
+    "artist": "Cindy Sherman",
+    "year": "1978",
+    "image": "/images/moma-untitled-film-still-21.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Gelatin silver print",
+    "dimensions": "19.1 × 24.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/56618"
+  },
+  "speakers": {
+    "sherman": {
+      "name": "Cindy Sherman",
+      "kind": "artist",
+      "avatar": "sherman",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-untitled-film-still-21-1",
+      "order": 1,
+      "title": "A film that never existed",
+      "start": "n1",
+      "narrator": "sherman",
+      "takeaway": "Untitled Film Still #21 (1978) belongs to Cindy Sherman's series of black-and-white photographs, made from 1977 to 1980, in which she poses as herself in female roles borrowed from 1950s and 1960s movies. The stills look like publicity shots, but no film lies behind them. MoMA acquired the whole series in 1995.",
+      "sources": [
+        "https://www.moma.org/collection/works/56618",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Untitled_Film_Stills",
+        "https://www.theartstory.org/artist/sherman-cindy/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a small hat and a white collar, office towers behind her. She looks off to the side, at something we cannot see.",
+          "voice": {
+            "speaker": "sherman",
+            "kind": "imagined",
+            "text": "Who is she? Look again. It is me, in costume."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the woman in the photograph?",
+          "choices": [
+            {
+              "label": "A film star Sherman hired",
+              "next": "b1a"
+            },
+            {
+              "label": "Cindy Sherman herself",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A stranger caught on the street",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No actress was hired.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a movie publicity still.",
+            "truth": "Sherman herself, in costume.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In every picture of the series she is both the photographer and the model.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a snapshot of a passer-by.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The street, the city towers.",
+            "truth": "A staged pose by the artist.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which movie is this still taken from?",
+          "choices": [
+            {
+              "label": "None: there is no movie",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A 1950s Hollywood film noir",
+              "next": "b2b"
+            },
+            {
+              "label": "An early film Sherman directed",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right. The stills only borrow the look of 1950s and 1960s films; no real film stands behind them.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It looks like one, but it is not from one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The black-and-white, the mood, the clothes.",
+            "truth": "The roles are inspired by such films; there is no film.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She made no film for these stills.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Film still\" in the title.",
+            "truth": "Single photographs, staged as if from a film.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did Sherman make the Untitled Film Stills?",
+          "choices": [
+            {
+              "label": "In the 1950s, as a child actor",
+              "next": "b3a"
+            },
+            {
+              "label": "In the 1990s, for MoMA",
+              "next": "b3b"
+            },
+            {
+              "label": "From 1977 to 1980, in her twenties",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She was born in 1954.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The pictures look like the 1950s.",
+            "truth": "Late 1970s, in New York.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The 1990s is when MoMA bought them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "MoMA acquired them in 1995.",
+            "truth": "Made 1977 to 1980.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Number 21 is dated 1978; she was born in 1954.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How much of the series does MoMA own?",
+          "choices": [
+            {
+              "label": "Just this one picture",
+              "next": "b4a"
+            },
+            {
+              "label": "The whole series",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "None; this print is on loan",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "More than one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most museums own a single famous print.",
+            "truth": "The whole series.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. MoMA acquired all of the Untitled Film Stills in December 1995."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It belongs to MoMA.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous photographs travel on loan.",
+            "truth": "Acquired by MoMA in 1995.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

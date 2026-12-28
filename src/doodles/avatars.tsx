@@ -456,6 +456,11 @@
 //                hair, broad face, open-collared shirt.
 //   dekooning    Willem de Kooning, photographs of the 1950s: thick light hair swept
 //                back, light blue eyes, work shirt.
+//   sherman      Cindy Sherman, photographs of the late 1970s-80s: shoulder-length light brown hair.
+//   kusama       Yayoi Kusama, red bob with a fringe, red dress with white polka dots.
+//   lawrence     Jacob Lawrence, photographs of the early 1940s: short black hair, thin moustache.
+//   rosenquist   James Rosenquist, photographs of the 1960s: short light brown hair, side parting.
+//   richter      Gerhard Richter, photographs of the 1980s: fair receding hair, glasses.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
