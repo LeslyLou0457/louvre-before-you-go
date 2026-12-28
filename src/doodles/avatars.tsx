@@ -475,6 +475,7 @@
 //   atget        Eugène Atget, photograph of 1890: clean-shaven, tousled dark hair, work shirt.
 //   gonzaleztorres Felix Gonzalez-Torres, photographs of c. 1990: short dark hair, stubble beard.
 //   kruger       Barbara Kruger, photograph of 1976: big cloud of dark curly hair.
+//   lissitzky    El Lissitzky, self-portrait photograph 1924: narrow face, cropped dark hair, turtleneck.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

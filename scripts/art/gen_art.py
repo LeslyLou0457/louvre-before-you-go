@@ -2388,6 +2388,17 @@ g += E(84, 118, 4.5, 2.8, "#E4A494") + E(116, 118, 4.5, 2.8, "#E4A494")
 g += nose(114, "#D09C82")
 NEW["kruger"] = (g, eyes(104, s=2.4, c="#4A3C34"), mouth(134, "#B0606A"))
 
+# ---- MoMA heads, batch 14 (December 2026) ----
+# --- El Lissitzky: self-portrait photograph "The Constructor" (1924): long narrow face, close-cropped
+# dark hair, dark brows; white knitted turtleneck.
+g = P(SH, "#E8E2D6") + P("M80,166 C86,178 114,178 120,166 L122,184 C110,192 90,192 78,184Z", "#D6CEC0")
+g += P(NECK, "#DEB698")
+g += P("M70,96 C68,134 82,168 100,170 C118,168 132,134 130,96 C130,74 118,60 100,60 C82,60 70,74 70,96Z", "#E2BC9C")
+g += P("M68,96 C64,64 82,46 100,46 C118,46 136,64 132,96 C128,80 120,68 100,66 C80,68 72,80 68,96Z", "#2A2420")
+g += S("M80,96 C85,92 91,92 96,95", "#221C18", 3.2, .95) + S("M104,95 C109,92 115,92 120,96", "#221C18", 3.2, .95)
+g += nose(116, "#C08A6C")
+NEW["lissitzky"] = (g, eyes(106, s=2.4, c="#2E2622"), mouth(140, "#A8665A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
