@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-unique-forms-of-continuity-in-space",
+    "title": "Unique Forms of Continuity in Space",
+    "artist": "Umberto Boccioni",
+    "year": "1913 (cast 1931 or 1934)",
+    "image": "/images/moma-unique-forms-of-continuity-in-space.jpg",
+    "imageCredit": "Photo: Wmpearl, via Wikimedia Commons · Public Domain",
+    "medium": "Bronze",
+    "dimensions": "111.2 × 88.5 × 40 cm",
+    "museumUrl": "https://www.moma.org/collection/works/81179"
+  },
+  "speakers": {
+    "boccioni": {
+      "name": "Umberto Boccioni",
+      "kind": "artist",
+      "avatar": "boccioni"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-unique-forms-of-continuity-in-space-1",
+      "order": 1,
+      "title": "A body made of speed",
+      "start": "n1",
+      "narrator": "boccioni",
+      "takeaway": "Boccioni, a painter first and a leader of Italian Futurism, made this striding, armless figure in 1913 to show movement itself, which he called a \"synthetic continuity\". The missing arms recall Rodin's Walking Man and the Winged Victory of Samothrace. He left it in plaster; he died in 1916, aged 33, while serving in the army, and MoMA's bronze was cast years later.",
+      "sources": [
+        "https://www.moma.org/collection/works/81179",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Unique_Forms_of_Continuity_in_Space",
+        "https://www.theartstory.org/artist/boccioni-umberto/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A figure strides forward, its body streaming back in flame-like forms, as if pushing through wind. It stands on two blocks.",
+          "voice": {
+            "speaker": "boccioni",
+            "kind": "imagined",
+            "text": "We Futurists loved speed. I wanted a body made of it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Boccioni trained as?",
+          "choices": [
+            {
+              "label": "A stonecutter",
+              "next": "b1a"
+            },
+            {
+              "label": "An engineer",
+              "next": "b1b"
+            },
+            {
+              "label": "A painter",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a stonecutter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sculptors often start in workshops.",
+            "truth": "A painter.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not an engineer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figure looks machine-like.",
+            "truth": "A painter.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He was a painter first and foremost; his sculptures are a brief, important side of his work.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The figure has no arms. Why?",
+          "choices": [
+            {
+              "label": "They broke off in an accident",
+              "next": "b2a"
+            },
+            {
+              "label": "On purpose, perhaps in homage to Rodin's Walking Man and the Winged Victory",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "He ran out of bronze",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Never had any.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many ancient statues lost their arms by accident.",
+            "truth": "He left it armless on purpose, perhaps in homage to Rodin's Walking Man and the Winged Victory.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The armless figure recalls Rodin's Walking Man and the ancient Winged Victory of Samothrace.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He never cast it in bronze himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronze was costly.",
+            "truth": "An artistic choice.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Did Boccioni see this bronze?",
+          "choices": [
+            {
+              "label": "No: he left it in plaster, and died in 1916",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, he cast it himself in 1913",
+              "next": "b3b"
+            },
+            {
+              "label": "Yes, at MoMA's opening",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was never cast in bronze in his lifetime. He died in 1916, aged 33, while serving in the Italian army; MoMA's bronze was cast years later."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not in his lifetime.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The date 1913 is on the label.",
+            "truth": "1913 is the sculpture; the bronze is a later cast.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He died long before MoMA opened in 1929.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a MoMA icon.",
+            "truth": "He died in 1916.",
+            "evidence": "The Art Story; MoMA."
+          }
+        }
+      }
+    }
+  ]
+}

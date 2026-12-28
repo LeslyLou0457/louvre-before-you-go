@@ -418,6 +418,12 @@
 //                short reddish beard, round gold-rimmed glasses.
 //   mondrian     Piet Mondrian, photographs of the 1940s in New York: grey hair
 //                combed back, clean-shaven, round glasses, dark suit and tie.
+//   boccioni     Umberto Boccioni, photographs of c. 1912-1913: thick black hair
+//                brushed up, full dark moustache, high white collar.
+//   klee         Paul Klee, photographs of the 1910s-20s: dark hair, short dark
+//                beard and moustache, large dark eyes.
+//   stieglitz    Alfred Stieglitz, photographs of his later years: wild white-grey
+//                hair, grey moustache, small rimless glasses.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

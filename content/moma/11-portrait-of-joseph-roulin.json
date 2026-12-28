@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-portrait-of-joseph-roulin",
+    "title": "Portrait of Joseph Roulin",
+    "artist": "Vincent van Gogh",
+    "year": "Arles, early 1889",
+    "image": "/images/moma-portrait-of-joseph-roulin.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "64.4 × 55.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79105"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-portrait-of-joseph-roulin-1",
+      "order": 1,
+      "title": "The postman's beard",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Joseph Roulin was the postman at Arles railway station and Van Gogh's friend there. Van Gogh painted him and every member of his family. When Van Gogh cut off his ear and was taken to hospital in December 1888, Roulin stood by him and wrote to his brother Theo. This portrait dates from early 1889.",
+      "sources": [
+        "https://www.moma.org/collection/works/79105",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Roulin_Family",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/the-roulin-family-who-is-who",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/stories-overview/vincents-friends"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man with a huge forked beard, in a blue uniform cap and jacket with gold buttons, against a wall of flowers.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Look at that beard. I could not resist painting him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Roulin's job?",
+          "choices": [
+            {
+              "label": "Postman at the Arles railway station",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Station master",
+              "next": "b1b"
+            },
+            {
+              "label": "Soldier",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He handled the post carried by train at Arles station; Van Gogh, who sent paintings to his brother by post, came to know him there or at the café nearby.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not quite: he worked at the station, but for the post.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The uniform and cap look official.",
+            "truth": "A postman at the station.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No, a postman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Uniforms with gold buttons can look military.",
+            "truth": "A postman.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who else in the Roulin household did Van Gogh paint?",
+          "choices": [
+            {
+              "label": "Nobody else: only Joseph",
+              "next": "b2a"
+            },
+            {
+              "label": "Only the baby",
+              "next": "b2b"
+            },
+            {
+              "label": "The whole family: his wife and all the children",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Joseph is the famous one.",
+            "truth": "The whole family.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "More than the baby.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A baby, Marcelle, was born while he knew them.",
+            "truth": "The whole family.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He painted Joseph, his wife Augustine and the children, every member more than once.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Van Gogh cut off his ear in December 1888. What did Roulin do?",
+          "choices": [
+            {
+              "label": "Moved away and never saw him again",
+              "next": "b3a"
+            },
+            {
+              "label": "Stood by him and wrote to his brother Theo",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Sent him home to his family in Holland",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He was moved to Marseille later, but first he stood by him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Roulin did leave Arles soon after.",
+            "truth": "He visited and supported him, and wrote to Theo.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. When Van Gogh was taken to hospital, Roulin was one of the few who kept supporting him; he visited him and kept Theo informed."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Van Gogh stayed in the south.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Friends often send a sick man home.",
+            "truth": "Roulin visited and supported him, and wrote to Theo.",
+            "evidence": "Wikipedia; Van Gogh Museum."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-red-studio",
+    "title": "The Red Studio",
+    "artist": "Henri Matisse",
+    "year": "Issy-les-Moulineaux, fall 1911",
+    "image": "/images/moma-the-red-studio.jpg",
+    "imageCredit": "Wikimedia Commons · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "181 × 219.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78389"
+  },
+  "speakers": {
+    "matisse": {
+      "name": "Henri Matisse",
+      "kind": "artist",
+      "avatar": "matisse"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-red-studio-1",
+      "order": 1,
+      "title": "One colour for everything",
+      "start": "n1",
+      "narrator": "matisse",
+      "takeaway": "In autumn 1911 Matisse painted his own studio at Issy-les-Moulineaux, near Paris, with walls, floor and furniture all in one rusty red, and his own paintings and sculptures around the room. Its broad field of a single colour later inspired the Colour Field painters, such as Mark Rothko.",
+      "sources": [
+        "https://www.moma.org/collection/works/78389",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Red_Studio",
+        "https://www.theartstory.org/artist/matisse-henri/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Walls, floor, table and chairs dissolve in one red. Only thin pale lines show where the furniture is. Around the room hang and stand small, bright pictures and sculptures.",
+          "voice": {
+            "speaker": "matisse",
+            "kind": "imagined",
+            "text": "Find the tall clock in the middle, then look around the walls."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose studio is it, and whose art is in it?",
+          "choices": [
+            {
+              "label": "A rented studio, full of other artists' work",
+              "next": "b1a"
+            },
+            {
+              "label": "Matisse's own studio, with his own paintings and sculptures",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "An imaginary room",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not someone else's art.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Studios were often shared.",
+            "truth": "His own studio, with his own works.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is his studio at Issy-les-Moulineaux, near Paris, and the works around the room are his own.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was real.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The red makes it look unreal.",
+            "truth": "His own studio.",
+            "evidence": "MoMA; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Before this, Matisse had led a movement famous for bold, pure colour. Which?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b2a"
+            },
+            {
+              "label": "Cubism",
+              "next": "b2b"
+            },
+            {
+              "label": "Fauvism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That came a generation earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the best-known French movement.",
+            "truth": "Fauvism, the \"wild beasts\".",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was interested in Cubism but turned away from it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was the other new movement of those years, led by Picasso and Braque.",
+            "truth": "Fauvism.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Matisse first became famous as the leader of the Fauves; The Red Studio comes right after his Fauve years.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which later painters took up his big field of a single colour?",
+          "choices": [
+            {
+              "label": "The Colour Field painters, such as Mark Rothko",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b3b"
+            },
+            {
+              "label": "Nobody: it was forgotten",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Rothko and other Colour Field painters were taken with these broad fields of bright colour."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They came before him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are the best-known painters of colour.",
+            "truth": "Later Colour Field painters such as Rothko.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It became very influential.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A room painted all red can look like a one-off experiment.",
+            "truth": "It inspired the Colour Field painters.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

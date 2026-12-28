@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-steerage",
+    "title": "The Steerage",
+    "artist": "Alfred Stieglitz",
+    "year": "1907",
+    "image": "/images/moma-the-steerage.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Photogravure",
+    "dimensions": "19.7 × 15.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/51628"
+  },
+  "speakers": {
+    "stieglitz": {
+      "name": "Alfred Stieglitz",
+      "kind": "artist",
+      "avatar": "stieglitz"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-steerage-1",
+      "order": 1,
+      "title": "Looking down from first class",
+      "start": "n1",
+      "narrator": "stieglitz",
+      "takeaway": "In 1907 Stieglitz, sailing from New York to Europe, looked down from the upper deck at the crowded steerage, the cheapest part of the ship, and photographed it. Who the passengers were is debated. He did not publish it until 1911, in his magazine Camera Work; it became a landmark of modern photography.",
+      "sources": [
+        "https://www.moma.org/collection/works/51628",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Steerage",
+        "https://www.theartstory.org/artist/stieglitz-alfred/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Above, a gangway, men in straw hats, a stair. Below, crowded people: shawls, washing, a mother and child. A small print, not a painting.",
+          "voice": {
+            "speaker": "stieglitz",
+            "kind": "imagined",
+            "text": "Shapes first. Then people. Then the story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which way was the ship sailing?",
+          "choices": [
+            {
+              "label": "From New York to Europe",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "From Europe to New York, full of new arrivals",
+              "next": "b1b"
+            },
+            {
+              "label": "Along the American coast",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Stieglitz was travelling with his family from New York to Europe; the ship was not arriving in America.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The famous mistake.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crowds below deck make one think of immigrants arriving.",
+            "truth": "The ship was going from New York to Europe.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It crossed the Atlantic.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many steamers ran along the coast.",
+            "truth": "New York to Europe.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The steerage was the cheapest part of the ship. Stieglitz had a first-class cabin and looked down on it from above.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who were the people below? Sources disagree. Which is one reading?",
+          "choices": [
+            {
+              "label": "Tourists on holiday",
+              "next": "b2a"
+            },
+            {
+              "label": "Sailors of the ship's crew",
+              "next": "b2b"
+            },
+            {
+              "label": "Migrants turned back by the United States",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not tourists in either account.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a cruise for Stieglitz.",
+            "truth": "Either migrants turned back, or workers going home.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Passengers, not crew.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some wear caps.",
+            "truth": "Steerage passengers.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That is one reading: The Art Story says so. Wikipedia says that while some may have been turned back, most were more likely skilled workers going home after temporary jobs in America.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did Stieglitz first publish it?",
+          "choices": [
+            {
+              "label": "The same week, in a newspaper",
+              "next": "b3a"
+            },
+            {
+              "label": "In 1911, in his own magazine, Camera Work",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Only after his death",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He waited years.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "News photos were printed quickly.",
+            "truth": "In 1911, in his own magazine Camera Work.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Four years later, in an issue of Camera Work devoted to his own photographs."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He published it himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists' best work appears late.",
+            "truth": "1911, in Camera Work.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

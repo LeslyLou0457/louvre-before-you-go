@@ -1897,6 +1897,51 @@ g += E(84, 116, 4.5, 2.8, "#E4A896") + E(116, 116, 4.5, 2.8, "#E4A896")
 g += nose(114, "#CE9A80") + gl
 NEW["mondrian"] = (g, eyes(104, s=2.3, c="#3A3A40"), mouth(132, "#B0645A"))
 
+# ---- MoMA heads, batch 3 (December 2026) ----
+# --- Umberto Boccioni: photographs of c. 1912-1913 and his Self-Portrait, 1905: thick black hair
+# brushed up and back, a full dark moustache, olive skin, dark suit, high white collar, tie.
+g = P(SH, "#26262C") + P("M84,150 Q100,160 116,150 L112,138 Q100,148 88,138Z", "#F4F0E8") + P("M97,148 L100,166 L103,148Z", "#5A2A2A") + P(NECK, "#DDB48E")
+g += P(FACE, "#E2BA94")
+g += P("M66,92 C60,58 84,44 102,44 C124,44 142,58 134,92 C128,78 118,70 100,70 C84,70 72,78 66,92Z", "#1C1816")
+g += P(blob(80, 50, 12, 8, 1561, .4, 8), "#1C1816") + P(blob(112, 46, 14, 8, 1562, .4, 8), "#1C1816")
+g += P(blob(69, 98, 4, 9, 1563, .2, 8), "#1C1816") + P(blob(131, 98, 4, 9, 1564, .2, 8), "#1C1816")
+g += P("M80,125 C86,117 96,118 100,121 C104,118 114,117 120,125 C114,128 106,126 100,126 C94,126 86,128 80,125Z", "#1C1816")
+g += S("M79,96 C84,92 90,92 95,95", "#1C1816", 3, .95) + S("M105,95 C110,92 116,92 121,96", "#1C1816", 3, .95)
+g += E(84, 114, 5, 3, "#D88E78") + E(116, 114, 5, 3, "#D88E78")
+g += nose(113, "#BE8462")
+NEW["boccioni"] = (g, eyes(104, s=2.8, c="#1C1816"), mouth(133, "#A8504A"))
+
+# --- Paul Klee: photographs of the 1910s-20s (e.g. by Alexander Eliasberg, 1911): dark hair, a
+# short dark beard and moustache, large dark eyes, pale skin; dark jacket, open shirt collar.
+g = P(SH, "#3A3A44") + P("M86,148 L100,160 L114,148 L110,140 L100,150 L90,140Z", "#EDE8DC") + P(NECK, "#E9C8A8")
+g += P(FACE, "#EECDAE")
+g += P("M68,92 C64,64 84,52 100,52 C118,52 136,64 132,92 C126,78 114,72 100,72 C86,72 74,78 68,92Z", "#2A221E")
+g += P(blob(70, 98, 4, 8, 1571, .2, 8), "#2A221E") + P(blob(130, 98, 4, 8, 1572, .2, 8), "#2A221E")
+g += P("M72,114 C72,136 86,150 100,151 C114,150 128,136 128,114 C122,126 112,132 100,133 C88,132 78,126 72,114Z", "#2A221E")
+g += P("M86,126 C91,120 97,121 100,123 C103,121 109,120 114,126 C109,128 104,127 100,127 C96,127 91,128 86,126Z", "#2A221E")
+g += S("M80,96 C85,93 91,93 95,96", "#2A221E", 2.4, .9) + S("M105,96 C109,93 115,93 120,96", "#2A221E", 2.4, .9)
+g += E(87, 104, 5, 4.4, "#F6F2EA") + E(113, 104, 5, 4.4, "#F6F2EA")
+g += E(84, 115, 4.5, 2.8, "#E0A08C") + E(116, 115, 4.5, 2.8, "#E0A08C")
+g += nose(114, "#C89474")
+NEW["klee"] = (g, eyes(104, s=2.9, c="#1E1A18"), mouth(134, "#A85A4A"))
+
+# --- Alfred Stieglitz: photographs of his later years (e.g. by Carl Van Vechten, 1935; Library of
+# Congress, no known restrictions): bushy, wild white-grey hair, a grey moustache, small
+# rimless glasses; dark coat, white collar.
+g = P(SH, "#1E1E22") + P("M86,150 Q100,158 114,150 L111,142 Q100,150 89,142Z", "#F2EEE4") + P(NECK, "#E6C2A4")
+g += P(blob(66, 92, 14, 20, 1581, .35, 10), "#DCDAD4") + P(blob(134, 92, 14, 20, 1582, .35, 10), "#DCDAD4")
+g += P(FACE, "#EAC6A8")
+g += P("M64,90 C58,58 82,42 102,42 C124,42 144,58 136,90 C130,76 118,68 100,68 C84,68 70,76 64,90Z", "#DCDAD4")
+for i, (x, y) in enumerate([(70, 56), (88, 44), (110, 42), (130, 54), (60, 76), (140, 76)]):
+    g += P(blob(x, y, 10, 8, 1583 + i, .4, 8), "#DCDAD4")
+g += P("M82,124 C88,116 96,118 100,121 C104,118 112,116 118,124 C112,128 106,126 100,126 C94,126 88,128 82,124Z", "#BDB9B2")
+g += S("M80,96 C85,93 91,93 95,96", "#A8A49C", 2.6, .9) + S("M105,96 C109,93 115,93 120,96", "#A8A49C", 2.6, .9)
+gl = '<ellipse cx="87" cy="104" rx="7" ry="5.6" fill="none" stroke="#8A8680" stroke-width="1.1"/><ellipse cx="113" cy="104" rx="7" ry="5.6" fill="none" stroke="#8A8680" stroke-width="1.1"/>'
+gl += S("M94,104 L106,104", "#8A8680", 1.1, .9)
+g += E(84, 115, 4.5, 2.8, "#DE9C88") + E(116, 115, 4.5, 2.8, "#DE9C88")
+g += nose(113, "#C8957A") + gl
+NEW["stieglitz"] = (g, eyes(104, s=2.3, c="#3A3430"), mouth(132, "#A8584A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
