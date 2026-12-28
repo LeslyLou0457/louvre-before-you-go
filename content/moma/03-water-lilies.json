@@ -1,0 +1,241 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-water-lilies",
+    "title": "Water Lilies",
+    "artist": "Claude Monet",
+    "year": "1914–26",
+    "image": "/images/moma-water-lilies.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · Public Domain",
+    "medium": "Oil on canvas, three panels",
+    "dimensions": "Each 200 × 424.8 cm, overall 200 × 1276 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80220"
+  },
+  "speakers": {
+    "monet": {
+      "name": "Claude Monet",
+      "kind": "artist",
+      "avatar": "monet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-water-lilies-1",
+      "order": 1,
+      "title": "A pond with no shore",
+      "start": "n1",
+      "narrator": "monet",
+      "takeaway": "Monet painted these three panels in his last years, from the water-lily pond he had made himself in his garden at Giverny, while his eyesight failed from cataracts. Eight huge panels went to the Orangerie in Paris; MoMA bought this triptych in 1959, after a 1958 fire destroyed the museum's first large Water Lilies.",
+      "sources": [
+        "https://www.moma.org/collection/works/80220",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Water_Lilies_(Monet_series)",
+        "https://en.wikipedia.org/wiki/Museum_of_Modern_Art",
+        "https://www.theartstory.org/artist/monet-claude/",
+        "https://www.thedailybeast.com/the-moma-fire-that-destroyed-a-coveted-monet-painting/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three panels side by side, nearly thirteen metres of water, lily pads and reflected sky. No bank, no horizon.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "Stand in the middle and let the water go past you on both sides."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is this pond?",
+          "choices": [
+            {
+              "label": "In a public park in Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "Nowhere: he made it up",
+              "next": "b1b"
+            },
+            {
+              "label": "In his own garden at Giverny, where he made the pond himself",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris has famous park ponds.",
+            "truth": "In his own garden at Giverny.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It was real, and he made it, with a spade, not a brush.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture has no edges to anchor it.",
+            "truth": "A real pond in his garden at Giverny.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. At his home in Giverny he made a garden with a pond full of water lilies and an arched bridge, and painted it for the rest of his life.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was happening to Monet's eyes in these years?",
+          "choices": [
+            {
+              "label": "Cataracts were clouding his sight",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Nothing: his eyes were perfect to the end",
+              "next": "b2b"
+            },
+            {
+              "label": "He had gone colour-blind",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Many of the Water Lilies were painted while he had cataracts; one was removed by surgery.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The colours are so rich.",
+            "truth": "He had cataracts.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not colour-blind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some of his late colours look unusual.",
+            "truth": "Cataracts.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did France put its eight biggest Water Lilies panels?",
+          "choices": [
+            {
+              "label": "In the Louvre's Grand Gallery",
+              "next": "b3a"
+            },
+            {
+              "label": "In two oval rooms of the Musée de l'Orangerie, Paris",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On the walls of his house at Giverny",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Louvre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is France's most famous museum.",
+            "truth": "In two oval rooms of the Musée de l'Orangerie.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The French state built a pair of oval rooms at the Orangerie for eight large murals; they opened in 1927, a few months after Monet died.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They left Giverny.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted them there.",
+            "truth": "The Orangerie in Paris.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "MoMA had an earlier, single large Water Lilies, about eighteen feet long. On 15 April 1958, workmen on the second floor were smoking near sawdust and drop cloths.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to that first Water Lilies?",
+          "choices": [
+            {
+              "label": "It burned, and MoMA later bought this triptych to replace it",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Firefighters saved it with only smoke damage",
+              "next": "b4b"
+            },
+            {
+              "label": "It was sent back to France for repair",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The fire destroyed it; staff and volunteers carried other works to safety. MoMA bought this triptych in 1959 as its replacement."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Many works were saved, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Volunteers did rescue much of the collection.",
+            "truth": "It hung near where the fire broke out and was destroyed.",
+            "evidence": "Wikipedia; The Daily Beast."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It could not be repaired.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Damaged paintings are often restored.",
+            "truth": "It was destroyed.",
+            "evidence": "Wikipedia; The Daily Beast."
+          }
+        }
+      }
+    }
+  ]
+}

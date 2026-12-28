@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-campbell-s-soup-cans",
+    "title": "Campbell's Soup Cans",
+    "artist": "Andy Warhol",
+    "year": "1962",
+    "image": "/images/moma-campbell-s-soup-cans.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork © The Andy Warhol Foundation for the Visual Arts, Inc.",
+    "medium": "Acrylic with metallic enamel paint on canvas, 32 panels",
+    "dimensions": "Each canvas 50.8 × 40.6 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79809"
+  },
+  "speakers": {
+    "warhol": {
+      "name": "Andy Warhol",
+      "kind": "artist",
+      "avatar": "warhol"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-campbell-s-soup-cans-1",
+      "order": 1,
+      "title": "Thirty-two flavours",
+      "start": "n1",
+      "narrator": "warhol",
+      "takeaway": "Warhol's 32 soup-can canvases of 1962 each show a different Campbell's variety, hand-painted to look machine-made. They were first shown at the Ferus Gallery in Los Angeles in July 1962; the gallery's Irving Blum kept the set together, and MoMA acquired it in 1996, partly as his gift.",
+      "sources": [
+        "https://www.moma.org/collection/works/79809",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Campbell%27s_Soup_Cans",
+        "https://www.warholfoundation.org/warhol/",
+        "https://laist.com/news/kpcc-archive/display-la-50-years-ago-today-blurred-line-between"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Thirty-two canvases, each one soup can, front on, red and white, in a grid on the wall.",
+          "voice": {
+            "speaker": "warhol",
+            "kind": "imagined",
+            "text": "It is just soup. Look again anyway."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is different from one canvas to the next?",
+          "choices": [
+            {
+              "label": "The flavour: each can is a different variety",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The size: they get smaller",
+              "next": "b1b"
+            },
+            {
+              "label": "Nothing: it is one can copied 32 times",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Every canvas shows a different Campbell's soup variety, in the same format.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are all the same size.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A grid can play tricks on the eye.",
+            "truth": "Same size, different variety on each.",
+            "evidence": "Wikipedia; Andy Warhol Foundation."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Look at the labels.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "At a glance they all look the same.",
+            "truth": "Each shows a different variety.",
+            "evidence": "Wikipedia; Andy Warhol Foundation."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Warhol make them?",
+          "choices": [
+            {
+              "label": "With a silkscreen, like his later prints",
+              "next": "b2a"
+            },
+            {
+              "label": "With photographs glued to canvas",
+              "next": "b2b"
+            },
+            {
+              "label": "By hand, painted to look machine-made",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A common mix-up.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Warhol is famous for silkscreens, and some sources call these silkscreens.",
+            "truth": "They were painted by hand.",
+            "evidence": "Wikipedia; Andy Warhol Foundation."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No photographs on the canvas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look as flat as an ad.",
+            "truth": "Painted by hand.",
+            "evidence": "Wikipedia; Andy Warhol Foundation."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They were hand-painted to mimic the sameness of mass production, with a rubber stamp for small details.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1962 a dealer from Los Angeles, Irving Blum of the Ferus Gallery, visited Warhol's studio.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Blum offer?",
+          "choices": [
+            {
+              "label": "To buy them for a soup company",
+              "next": "b3a"
+            },
+            {
+              "label": "A solo show in Los Angeles, which opened in July 1962",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A place in a big group show in New York",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Campbell's had nothing to do with it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cans are an ad for Campbell's.",
+            "truth": "A solo show at the Ferus Gallery.",
+            "evidence": "Wikipedia; Andy Warhol Foundation."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He offered a solo show on the spot, and it opened at the Ferus Gallery in Los Angeles in July 1962.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not New York, and not a group show.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Warhol lived in New York.",
+            "truth": "A solo show in Los Angeles.",
+            "evidence": "Wikipedia; Andy Warhol Foundation; LAist."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Only a few sold. What happened to the set?",
+          "choices": [
+            {
+              "label": "It was split up and sold one by one",
+              "next": "b4a"
+            },
+            {
+              "label": "Warhol painted over them",
+              "next": "b4b"
+            },
+            {
+              "label": "Blum bought back the sold ones to keep all 32 together",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It nearly was.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A few canvases did sell at first.",
+            "truth": "Blum bought them back so the 32 stayed together.",
+            "evidence": "Wikipedia; LAist."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They survive, all 32.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists do reuse canvases.",
+            "truth": "Blum kept the set together.",
+            "evidence": "Wikipedia; LAist."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Blum asked the buyers to give theirs up and kept the full set. In 1996 MoMA acquired it, partly as Blum's gift."
+        }
+      }
+    }
+  ]
+}

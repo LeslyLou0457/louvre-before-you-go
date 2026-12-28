@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-persistence-of-memory",
+    "title": "The Persistence of Memory",
+    "artist": "Salvador Dalí",
+    "year": "1931",
+    "image": "/images/moma-the-persistence-of-memory.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US from 1 January 2027",
+    "medium": "Oil on canvas",
+    "dimensions": "24.1 × 33 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79018"
+  },
+  "speakers": {
+    "dali": {
+      "name": "Salvador Dalí",
+      "kind": "artist",
+      "avatar": "dali"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-persistence-of-memory-1",
+      "order": 1,
+      "title": "Soft watches, hard rocks",
+      "start": "n1",
+      "narrator": "dali",
+      "takeaway": "Dalí's small 1931 painting of melting watches came, he said, from Camembert melting in the sun, not from Einstein. Ants stand for decay, the soft creature in the middle is a version of his own face, and the rocks are the coast of his Catalonia. It was given to MoMA anonymously in 1934.",
+      "sources": [
+        "https://www.moma.org/collection/works/79018",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/The_Persistence_of_Memory",
+        "https://www.theartstory.org/artist/dali-salvador/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Watches droop like wet cloth over a branch, a box and a strange sleeping creature. Before you guess its size: it is about as big as a sheet of writing paper.",
+          "voice": {
+            "speaker": "dali",
+            "kind": "imagined",
+            "text": "Everyone expects a huge wall. It is small. Come closer."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Dalí say the melting watches came from?",
+          "choices": [
+            {
+              "label": "Einstein's theory of relativity",
+              "next": "b1a"
+            },
+            {
+              "label": "Camembert cheese melting in the sun",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A dream about his father's clock",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A famous reading, but Dalí said no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Critics have read the soft watches as time and space bending.",
+            "truth": "When asked, Dalí said the watches came from Camembert melting in the sun.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Asked whether relativity inspired them, Dalí said the soft watches came from a Camembert melting in the sun.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No such source.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Surrealists loved dreams.",
+            "truth": "Camembert in the sun, by Dalí's own account.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Ants crawl on the orange watch, bottom left. What do they mean in Dalí's art?",
+          "choices": [
+            {
+              "label": "Hard work",
+              "next": "b2a"
+            },
+            {
+              "label": "Good luck",
+              "next": "b2b"
+            },
+            {
+              "label": "Decay",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In fables, ants are hard workers.",
+            "truth": "Decay.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not in Dalí.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Small animals are lucky charms in some places.",
+            "truth": "Decay.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Ants for rot and decay come back again and again in Dalí's work.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And the soft, pale creature lying in the middle?",
+          "choices": [
+            {
+              "label": "A version of Dalí's own face",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A melted horse",
+              "next": "b3b"
+            },
+            {
+              "label": "A sea monster from a legend",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The fleshy shape, one eye closed under its lashes, is an approximation of his own face in profile, which makes the picture almost a self-portrait.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a horse.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its shape is long and strange.",
+            "truth": "An approximation of Dalí's face.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No legend.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It lies by the sea.",
+            "truth": "An approximation of Dalí's face.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Behind it, golden cliffs meet a calm sea.",
+          "voice": {
+            "speaker": "dali",
+            "kind": "imagined",
+            "text": "Those are my rocks, from the coast of Catalonia where I grew up."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did it come to MoMA?",
+          "choices": [
+            {
+              "label": "Dalí left it to the museum in his will",
+              "next": "b4a"
+            },
+            {
+              "label": "An anonymous donor gave it in 1934",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "MoMA bought it at auction in the 1980s",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He died in 1989; it was at MoMA long before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes leave works to museums.",
+            "truth": "An anonymous donor gave it in 1934.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was given anonymously in 1934, only three years after it was painted, and has been there ever since."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Far earlier, and not bought.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous paintings often change hands at auction.",
+            "truth": "Given anonymously in 1934.",
+            "evidence": "MoMA; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

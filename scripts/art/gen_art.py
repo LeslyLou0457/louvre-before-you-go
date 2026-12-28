@@ -1803,6 +1803,54 @@ g += P("M96,137 C96,147 98,152 100,154 C102,152 104,147 104,137 C102,140 98,140 
 g += futou("#1C1A1A")
 NEW["liusongnian"] = (g, eyes(108, c="#1E1A18"), mouth(131, "#A85A4A"))
 
+# ---- MoMA heads, batch 1 (December 2026) ----
+# --- Pablo Picasso: the well-known photographs of him in later life at his studios in the south
+# of France (e.g. by Robert Doisneau, 1952; Lucien Clergue): bald crown with a little white hair
+# at the sides, tanned skin, large very dark eyes under heavy brows, striped Breton sailor shirt.
+g = P(SH, "#F2EEE4")
+for y in (154, 162, 170, 178):
+    g += S(f"M60,{y} C80,{y-3} 120,{y-3} 140,{y}", "#1F2E5A", 3.4, .95)
+g += P(NECK, "#C98E62")
+g += P(FACE, "#D49A6C")
+g += P(blob(69, 98, 5, 8, 1501, .2, 8), "#E8E4DC") + P(blob(131, 98, 5, 8, 1502, .2, 8), "#E8E4DC")
+g += P(blob(100, 70, 26, 8, 1503, .08, 9), "#E0A47A", ".6")
+g += S("M79,95 C84,91 90,91 95,94", "#2A2420", 3.4, .95) + S("M105,94 C110,91 116,91 121,95", "#2A2420", 3.4, .95)
+g += E(87, 104, 6, 5.6, "#F6F2EA") + E(113, 104, 6, 5.6, "#F6F2EA")
+g += S("M86,123 C92,121 108,121 114,123", "#A86A48", 1.6, .6)
+g += E(83, 116, 5, 3, "#D47A5C") + E(117, 116, 5, 3, "#D47A5C")
+g += nose(114, "#B27450")
+NEW["picasso"] = (g, eyes(104, s=4, c="#14100E"), mouth(131, "#9A4A3A"))
+
+# --- Salvador Dalí: Carl Van Vechten's photographs, 1939 (Library of Congress, no known
+# restrictions; Commons "Salvador Dalí 1939.jpg"): dark hair slicked straight back, long face,
+# wide staring eyes, the thin waxed moustache turned up into points; dark suit, white collar, tie.
+g = P(SH, "#22242A") + P("M86,150 Q100,160 114,150 L110,140 Q100,148 90,140Z", "#F4F0E8") + P("M97,148 L100,168 L103,148Z", "#7A2A2A") + P(NECK, "#E3BC98")
+g += P(FACE, "#E8C4A0")
+g += P("M68,96 C64,64 84,50 100,50 C118,50 138,62 132,96 C128,80 118,70 100,69 C84,69 72,78 68,96Z", "#1E1A18")
+g += S("M76,64 C90,56 110,56 126,64", "#3E3834", 1.4, .6)
+g += S("M80,96 C85,92 91,92 95,95", "#1E1A18", 2.2, .9) + S("M105,95 C109,92 115,92 120,96", "#1E1A18", 2.2, .9)
+g += E(87, 104, 5.6, 5.2, "#F8F6F0") + E(113, 104, 5.6, 5.2, "#F8F6F0")
+# the moustache: thin, waxed, swept up into two long points
+g += '<g transform="translate(0,6)">' + P("M100,120 C94,119 88,121 84,119 C81,117 80,112 81,107 C82,113 85,116 89,116 C93,116 97,117 100,118 C103,117 107,116 111,116 C115,116 118,113 119,107 C120,112 119,117 116,119 C112,121 106,119 100,120Z", "#1E1A18") + "</g>"
+g += E(84, 116, 4.5, 3, "#DE9A84") + E(116, 116, 4.5, 3, "#DE9A84")
+g += nose(114, "#C48A6A")
+NEW["dali"] = (g, eyes(104, s=2.6, c="#1E1A18"), mouth(133, "#A8504A"))
+
+# --- Andy Warhol: photographs of the 1970s-80s (e.g. Jack Mitchell, 1973, Commons
+# "Andy Warhol by Jack Mitchell.jpg", CC BY-SA 4.0): a shaggy silver-white wig with a long fringe,
+# very pale skin, light eyes, a dark turtleneck.
+g = P(SH, "#16161A") + P("M84,150 Q100,140 116,150 L114,166 Q100,172 86,166Z", "#16161A") + P(NECK, "#F1D8C6")
+g += P(blob(70, 104, 12, 24, 1521, .3, 10), "#D9D6D0") + P(blob(130, 104, 12, 24, 1522, .3, 10), "#D9D6D0")
+g += P(FACE, "#F4DDCC")
+g += P("M64,100 C58,64 80,44 102,44 C126,44 144,64 136,100 C132,90 128,84 122,84 C116,90 108,86 104,82 C98,88 90,86 86,82 C80,88 74,88 64,100Z", "#E6E3DE")
+for i, (x, y) in enumerate([(74, 58), (92, 48), (112, 48), (128, 58), (66, 78), (136, 80)]):
+    g += P(blob(x, y, 9, 7, 1523 + i, .35, 8), "#E6E3DE")
+g += S("M80,66 C84,76 86,80 88,84", "#BEBAB4", 1.4, .7) + S("M100,60 C102,70 104,76 104,82", "#BEBAB4", 1.4, .7) + S("M118,64 C120,72 121,78 122,84", "#BEBAB4", 1.4, .7)
+g += S("M81,97 C85,95 90,95 94,97", "#B89A86", 1.8, .8) + S("M106,97 C110,95 115,95 119,97", "#B89A86", 1.8, .8)
+g += E(84, 117, 5, 3, "#F0B4A6") + E(116, 117, 5, 3, "#F0B4A6")
+g += nose(115, "#D8A890")
+NEW["warhol"] = (g, eyes(104, c="#5A6A78"), mouth(130, "#C88A80"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

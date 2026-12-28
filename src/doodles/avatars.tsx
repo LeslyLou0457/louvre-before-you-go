@@ -405,6 +405,13 @@
 //                small back wings, yellow dragon robe, drooping moustache, long beard.
 //   liusongnian  Liu Songnian, Southern Song academy painter: black futou,
 //                deep-green robe, short dark beard. Imagined portrait.
+//   picasso      Pablo Picasso, from photographs of his later years in the south of
+//                France: bald, white hair at the sides, tanned, huge dark eyes,
+//                striped Breton shirt.
+//   dali         Salvador Dalí, Carl Van Vechten's photographs, 1939: hair slicked
+//                back, wide eyes, thin waxed moustache turned up at the points.
+//   warhol       Andy Warhol, photographs of the 1970s-80s: shaggy silver-white wig,
+//                pale skin, black turtleneck.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

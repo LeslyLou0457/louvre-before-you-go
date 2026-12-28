@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-les-demoiselles-d-avignon",
+    "title": "Les Demoiselles d'Avignon",
+    "artist": "Pablo Picasso",
+    "year": "Paris, June–July 1907",
+    "image": "/images/moma-les-demoiselles-d-avignon.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York, via Wikipedia · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "243.9 × 233.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79766"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-les-demoiselles-d-avignon-1",
+      "order": 1,
+      "title": "Five faces that broke the rules",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "In 1907 Picasso painted five women of a brothel with flat, angular bodies and mask-like faces drawn from Iberian and African art. It shocked even his friends, was called immoral when first shown in 1916, and set Braque and Picasso on the road to Cubism. MoMA acquired it in 1939.",
+      "sources": [
+        "https://www.moma.org/collection/works/79766",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon",
+        "https://www.theartstory.org/artist/picasso-pablo/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Five nude women stare out of a big canvas, almost two and a half metres high, painted in Paris in 1907.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "I was twenty-five. I wanted a picture nobody could look at calmly."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the five women?",
+          "choices": [
+            {
+              "label": "Goddesses bathing, as in old paintings",
+              "next": "b1a"
+            },
+            {
+              "label": "Dancers waiting backstage",
+              "next": "b1b"
+            },
+            {
+              "label": "Women in a brothel",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not goddesses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Groups of nude women in art were usually goddesses or bathers.",
+            "truth": "Women in a brothel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not dancers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some of them pose with raised arms.",
+            "truth": "Women in a brothel.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Nudes were nothing new in art, but painting them as prostitutes, in bold poses, was.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the faces. Where did Picasso look for them?",
+          "choices": [
+            {
+              "label": "At Iberian sculpture and African masks",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "At Renaissance portraits in the Louvre",
+              "next": "b2b"
+            },
+            {
+              "label": "At photographs of his friends",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Two faces follow ancient Iberian sculpture from Picasso's Spain; the two on the right look like African masks.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The faces are the opposite of Renaissance portraits.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters in Paris often studied the Louvre.",
+            "truth": "Iberian sculpture and African masks.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No, they are masks, not likenesses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many portraits begin with real sitters.",
+            "truth": "Iberian sculpture and African masks.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The bodies are flat and angular, as if cut from paper, and the background breaks into sharp shards.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "My friends saw it in my studio. Even they stepped back."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When the public first saw it, in 1916, what did people say?",
+          "choices": [
+            {
+              "label": "That it was the finest painting in Paris",
+              "next": "b3a"
+            },
+            {
+              "label": "That it was immoral",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it was never shown in Picasso's lifetime",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Fame came much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is famous now.",
+            "truth": "Many thought it immoral.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It stayed in his studio for years; when it was finally shown in July 1916, it was widely thought immoral.",
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was shown, in 1916.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It did stay hidden in his studio for nine years.",
+            "truth": "First shown in July 1916.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "One painter who disliked it at first looked at it longest: Georges Braque.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did Braque's study of it lead?",
+          "choices": [
+            {
+              "label": "To Cubism, which he and Picasso then built together",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "To a lawsuit over the painting",
+              "next": "b4b"
+            },
+            {
+              "label": "To Impressionism",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. His study of the painting led straight into his Cubist work with Picasso.",
+          "next": "n4"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No lawsuit.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists' rivalries make good stories.",
+            "truth": "Cubism, made by Braque and Picasso together.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n4"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Impressionism came decades earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the best-known \"ism\" of French painting.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "MoMA acquired it in 1939, through the Lillie P. Bliss Bequest, the same gift that later brought in The Starry Night."
+        }
+      }
+    }
+  ]
+}
