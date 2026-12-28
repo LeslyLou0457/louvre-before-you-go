@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-palace-of-earthly-tranquility",
+    "title": "The Palace of Earthly Tranquility",
+    "artist": "Built for the Ming emperors",
+    "year": "Built 1420, rebuilt in the Ming and Qing",
+    "image": "/images/palace-museum-palace-of-earthly-tranquility.jpg",
+    "imageCredit": "Photo: N509FZ, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Nine bays wide, three bays deep",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236487.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-palace-of-earthly-tranquility-1",
+      "order": 1,
+      "title": "The empress's palace",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In the Ming the empress lived here; the Qing turned most of it into a hall for Manchu shamanist rites, with a kitchen for the offerings, yet emperors still married here.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236487.html",
+        "https://en.wikipedia.org/wiki/Palace_of_Earthly_Tranquility"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the Inner Court stands a great palace, nine bays wide under a double roof: the last of the three main halls of the Inner Court.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The last of three great halls. Whose home was this?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who lived here in the Ming dynasty?",
+          "choices": [
+            {
+              "label": "The crown prince",
+              "next": "b1a"
+            },
+            {
+              "label": "The empress",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The emperor's mother",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The prince lived close to his parents.",
+            "truth": "The empress.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In the Ming this was the empress's residence.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dowagers had grand palaces too.",
+            "truth": "The empress.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the Qing rulers turn most of it into?",
+          "choices": [
+            {
+              "label": "A place for Manchu shamanist rites",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A Buddhist temple",
+              "next": "b2b"
+            },
+            {
+              "label": "A treasury for the imperial seals",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Manchu Qing rebuilt much of the hall for shamanist worship.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Buddhist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace does have Buddhist halls.",
+            "truth": "A place for Manchu shamanist rites.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The seals were kept in the hall just in front.",
+            "truth": "A place for Manchu shamanist rites.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What unusual room did the rites need?",
+          "choices": [
+            {
+              "label": "A library of prayer books",
+              "next": "b3a"
+            },
+            {
+              "label": "A stable for horses",
+              "next": "b3b"
+            },
+            {
+              "label": "A kitchen, to cook the offerings",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a library.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many rites use written prayers.",
+            "truth": "A kitchen.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rites can involve animals.",
+            "truth": "A kitchen.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Stoves were set up inside the hall to kill and cook the animals offered in the rites.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "After the Yongzheng Emperor, what was it still used for?",
+          "choices": [
+            {
+              "label": "The emperor's daily meetings",
+              "next": "b4a"
+            },
+            {
+              "label": "Imperial weddings",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: it was sealed up",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Those were elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Halls on the central line held audiences.",
+            "truth": "Imperial weddings.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The empress no longer lived here, but emperors' weddings were still held in the hall."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The empress had moved out.",
+            "truth": "Imperial weddings.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

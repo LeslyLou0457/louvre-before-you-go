@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-pavilion-of-literary-profundity",
+    "title": "The Pavilion of Literary Profundity",
+    "artist": "Built for the Qianlong Emperor",
+    "year": "Completed 1776",
+    "image": "/images/palace-museum-pavilion-of-literary-profundity.jpg",
+    "imageCredit": "Photo: Gisling, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Two storeys outside, three inside",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236513.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-pavilion-of-literary-profundity-1",
+      "order": 1,
+      "title": "The emperor's library",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A library finished in 1776 behind the Hall of Literary Glory to hold a copy of the Complete Library of the Four Treasuries, patterned on the Tianyi Ge in Ningbo.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236513.html",
+        "https://en.wikipedia.org/wiki/Belvedere_of_Literary_Profundity"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Behind a hall of scholars stands a building in quiet colours: a dark roof, green columns, a marble railing in front.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No gold, no red walls. It was built to keep something safe."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the building?",
+          "choices": [
+            {
+              "label": "A temple to Confucius",
+              "next": "b1a"
+            },
+            {
+              "label": "An imperial library",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A guest house for scholars",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its name is about learning.",
+            "truth": "An imperial library.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was built as a library for the court's books.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Readers need somewhere to stay.",
+            "truth": "An imperial library.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which great collection was it built to hold?",
+          "choices": [
+            {
+              "label": "The emperor's paintings",
+              "next": "b2a"
+            },
+            {
+              "label": "The Buddhist canon",
+              "next": "b2b"
+            },
+            {
+              "label": "The Complete Library of the Four Treasuries",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not paintings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The palace holds many paintings.",
+            "truth": "The Complete Library of the Four Treasuries.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Palaces kept religious books too.",
+            "truth": "The Complete Library of the Four Treasuries.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The library was built to store a copy of this book collection, compiled on Qianlong's orders.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which building was it modelled on?",
+          "choices": [
+            {
+              "label": "The Tianyi Ge, a library in Ningbo",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Hall of Supreme Harmony",
+              "next": "b3b"
+            },
+            {
+              "label": "A library in Europe",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The emperor's library was patterned on the Tianyi Ge in Ningbo, in Zhejiang.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the throne hall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the palace's most famous building.",
+            "truth": "The Tianyi Ge in Ningbo.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some famous libraries are in Europe.",
+            "truth": "The Tianyi Ge in Ningbo.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When was it finished?",
+          "choices": [
+            {
+              "label": "1420, with the first palace",
+              "next": "b4a"
+            },
+            {
+              "label": "1776, under the Qianlong Emperor",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "1925, for the new museum",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Much later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most of the palace dates from 1420.",
+            "truth": "1776, under Qianlong.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was completed in 1776."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums need libraries.",
+            "truth": "1776, under Qianlong.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

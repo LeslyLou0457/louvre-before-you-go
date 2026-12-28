@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-lushan-ware-waist-drum",
+    "title": "Lushan Ware Waist Drum",
+    "artist": "Lushan kilns",
+    "year": "Tang dynasty (618–907)",
+    "image": "/images/palace-museum-lushan-ware-waist-drum.jpg",
+    "imageCredit": "Photo: Siyuwj, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stoneware with black glaze and blue-white splashes",
+    "dimensions": "l. 58.9 cm",
+    "museumUrl": "https://www.dpm.org.cn/collection/ceramic/226730.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-lushan-ware-waist-drum-1",
+      "order": 1,
+      "title": "A drum in stone",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The body of a Tang waist drum, a kind of drum that came from Central Asia, made in black-glazed ceramic with blue-white splashes at the Lushan kilns in Henan.",
+      "sources": [
+        "https://www.dpm.org.cn/collection/ceramic/226730.html",
+        "https://www.benjanssens.com/?p=7050",
+        "https://govt.chinadaily.com.cn/s/202210/18/WS634e54a2498ea274927a5eff/tang-dynasty-ceramic-waist-drum.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A long tube, narrow in the middle, glazed glossy black and splashed with pale blue.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stretch skin over each end and you would have a drum."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this kind of drum come from?",
+          "choices": [
+            {
+              "label": "From Central Asia, as a wooden drum",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "From the Japanese court",
+              "next": "b1b"
+            },
+            {
+              "label": "It was invented for Buddhist temples",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The waist drum came into China from the west, first made of wood, and Tang potters then made drum bodies in ceramic.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Japan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Japan has famous drums.",
+            "truth": "From Central Asia, first in wood.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Temples use drums.",
+            "truth": "From Central Asia, first in wood.",
+            "evidence": "Palace Museum; China Daily."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What makes the glaze special?",
+          "choices": [
+            {
+              "label": "Gold leaf pressed into it",
+              "next": "b2a"
+            },
+            {
+              "label": "It is painted with dragons",
+              "next": "b2b"
+            },
+            {
+              "label": "Pale blue splashes on glossy black",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The splashes catch the light.",
+            "truth": "Blue-white splashes on a black glaze.",
+            "evidence": "Palace Museum; a London dealer's catalogue; China Daily."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No pictures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many court pieces show dragons.",
+            "truth": "Blue-white splashes on a black glaze.",
+            "evidence": "Palace Museum; a London dealer's catalogue; China Daily."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Free splashes of milky blue-white float on a black glaze: a Tang \"splashed\" ware.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was it made?",
+          "choices": [
+            {
+              "label": "At Jingdezhen in the south",
+              "next": "b3a"
+            },
+            {
+              "label": "At the Lushan kilns in Henan",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In Persia, for the Tang court",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Jingdezhen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jingdezhen is the best-known kiln town.",
+            "truth": "At the Lushan kilns in Henan.",
+            "evidence": "Palace Museum; a London dealer's catalogue."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Splashed black wares like this were made in Henan, notably at the Lushan kilns, which gave the drum its name."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The drum type came from the west.",
+            "truth": "At the Lushan kilns in Henan.",
+            "evidence": "Palace Museum; a London dealer's catalogue."
+          }
+        }
+      }
+    }
+  ]
+}

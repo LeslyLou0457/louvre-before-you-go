@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-hall-of-literary-glory",
+    "title": "The Hall of Literary Glory",
+    "artist": "Built for the Ming emperors",
+    "year": "Early Ming, rebuilt 1683",
+    "image": "/images/palace-museum-hall-of-literary-glory.jpg",
+    "imageCredit": "Photo: Gisling, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Wood, brick and glazed tile",
+    "dimensions": "Five bays wide, three bays deep",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236531.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-hall-of-literary-glory-1",
+      "order": 1,
+      "title": "The hall of learning",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A hall on the east side of the Outer Court, first for the crown prince, then from 1536 an emperor's side hall where scholars lectured on the Confucian classics and palace examination papers were marked.",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236531.html",
+        "https://en.wikipedia.org/wiki/Hall_of_Literary_Brilliance"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "East of the great ceremonial halls, set apart from the main line of the palace, stands a hall with a long history of books and scholars.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Fewer thrones, more learning."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who used the hall in the early Ming?",
+          "choices": [
+            {
+              "label": "The empress",
+              "next": "b1a"
+            },
+            {
+              "label": "Foreign ambassadors",
+              "next": "b1b"
+            },
+            {
+              "label": "The crown prince",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She lived in the Inner Court.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many palace halls belonged to consorts.",
+            "truth": "The crown prince.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It stands apart from the main halls.",
+            "truth": "The crown prince.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was first the heir's hall; in 1536 it became a secondary hall for the emperor.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What were the grand lectures held here about?",
+          "choices": [
+            {
+              "label": "The Confucian classics",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Western astronomy",
+              "next": "b2b"
+            },
+            {
+              "label": "Buddhist sutras",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In both the Ming and Qing, officials lectured the emperor here on the Confucian classics.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not these lectures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scholars of many subjects served the court.",
+            "truth": "The Confucian classics.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lectures at court could be religious.",
+            "truth": "The Confucian classics.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which papers were marked in this hall?",
+          "choices": [
+            {
+              "label": "Tax records from the provinces",
+              "next": "b3a"
+            },
+            {
+              "label": "The palace examination papers",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Letters from foreign kings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not tax records.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The court checked many reports.",
+            "truth": "Palace examination papers.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Papers from the palace examination were read and marked here.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The court received many letters.",
+            "truth": "Palace examination papers.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did the hall give its name to?",
+          "choices": [
+            {
+              "label": "A kind of porcelain",
+              "next": "b4a"
+            },
+            {
+              "label": "A school for princes",
+              "next": "b4b"
+            },
+            {
+              "label": "A title for the highest officials",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The palace is full of porcelain.",
+            "truth": "A grand secretary's title.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a school.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The crown prince once used it.",
+            "truth": "A grand secretary's title.",
+            "evidence": "Palace Museum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. \"Grand Secretary of the Hall of Literary Glory\" was a title for the most senior officials."
+        }
+      }
+    }
+  ]
+}
