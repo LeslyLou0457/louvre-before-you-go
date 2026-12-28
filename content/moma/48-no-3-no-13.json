@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-no-3-no-13",
+    "title": "No. 3/No. 13",
+    "artist": "Mark Rothko",
+    "year": "1949",
+    "image": "/images/moma-no-3-no-13.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas",
+    "dimensions": "216.5 × 164.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79687"
+  },
+  "speakers": {
+    "rothko": {
+      "name": "Mark Rothko",
+      "kind": "artist",
+      "avatar": "rothko"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-no-3-no-13-1",
+      "order": 1,
+      "title": "Colours that float",
+      "start": "n1",
+      "narrator": "rothko",
+      "takeaway": "No. 3/No. 13 (1949) is from the year Mark Rothko found his signature style: soft-edged rectangles of colour stacked on a coloured ground, here magenta, black, white and green on orange. The canvas is tall and large, over two metres high, so that the colour surrounds the viewer. Rothko, born in Dvinsk in the Russian Empire (now Latvia), is linked with Abstract Expressionism and Color Field painting.",
+      "sources": [
+        "https://www.moma.org/collection/works/79687",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Mark_Rothko",
+        "https://www.theartstory.org/artist/rothko-mark/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Over two metres of colour: a wide black block, a thin green band, all floating on glowing orange. The edges are soft, like mist.",
+          "voice": {
+            "speaker": "rothko",
+            "kind": "imagined",
+            "text": "Come close. It is not a picture of anything. It is the colour itself."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What happened in Rothko's art in 1949?",
+          "choices": [
+            {
+              "label": "He began painting portraits",
+              "next": "b1a"
+            },
+            {
+              "label": "He found his style of floating rectangles",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He gave up painting",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The opposite: he left figures behind.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many painters turn to portraits.",
+            "truth": "He found his stacked-rectangle style.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. After the blurry \"multiforms\", he reduced his shapes to a few large rectangles of colour.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He painted these for the rest of his life.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His style became very simple.",
+            "truth": "1949 was his breakthrough.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the edges of the rectangles look like?",
+          "choices": [
+            {
+              "label": "Sharp, as if cut with tape",
+              "next": "b2a"
+            },
+            {
+              "label": "Outlined in black",
+              "next": "b2b"
+            },
+            {
+              "label": "Soft and blurred, as if floating",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not crisp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rectangles usually have hard edges.",
+            "truth": "Soft and blurred.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No outlines.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "One block is black.",
+            "truth": "Soft edges, where colour meets colour.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The coloured ground shows only at the borders, so the blocks seem to hover.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why paint so large?",
+          "choices": [
+            {
+              "label": "To surround the viewer with colour",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "To fill a church",
+              "next": "b3b"
+            },
+            {
+              "label": "Because big canvases were cheap",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He wanted the viewer to feel enveloped inside the painting.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not for a church.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rothko later made a chapel.",
+            "truth": "To envelop the viewer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Money was not the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Practical reasons.",
+            "truth": "To envelop the viewer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was Rothko born?",
+          "choices": [
+            {
+              "label": "New York",
+              "next": "b4a"
+            },
+            {
+              "label": "Dvinsk, in today's Latvia",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Paris",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He moved there later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked in New York.",
+            "truth": "Dvinsk, in the Russian Empire (now Latvia).",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Then in the Russian Empire; his family later emigrated to the United States."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So many modern painters came from Paris.",
+            "truth": "Dvinsk.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

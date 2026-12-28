@@ -2237,6 +2237,58 @@ g += E(84, 118, 4.5, 2.8, "#D89A84") + E(116, 118, 4.5, 2.8, "#D89A84")
 g += nose(115, "#C08A6C")
 NEW["giacometti"] = (g, eyes(104, s=2.4, c="#2E2A26"), mouth(135, "#A0584A"))
 
+# ---- MoMA heads, batch 10 (December 2026) ----
+# --- Barnett Newman: photographs of the 1950s-60s: balding head with dark hair at the sides, a
+# thick dark moustache, a monocle over one eye; dark suit, white shirt, tie.
+g = P(SH, "#2A2C34") + P(NECK, "#E8C4A4") + P("M84,150 L100,162 L116,150 L111,142 L100,152 L89,142Z", "#F2EEE6") + P("M98,152 L100,170 L102,152Z", "#8A2A2A")
+g += P(FACE, "#ECC8A8")
+g += P(blob(70, 94, 5, 12, 2001, .2, 8), "#3A3230") + P(blob(130, 94, 5, 12, 2002, .2, 8), "#3A3230")
+g += S("M80,95 C85,92 91,92 95,95", "#2E2622", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#2E2622", 2.6, .9)
+g += P("M84,126 C90,119 100,121 100,122 C100,121 110,119 116,126 C110,129 104,126 100,126 C96,126 90,129 84,126Z", "#3A3230")
+gl = '<circle cx="113" cy="104" r="7" fill="none" stroke="#3A3A40" stroke-width="1.5"/>' + S("M119,108 C124,118 124,132 120,146", "#3A3A40", 1, .7)
+g += E(84, 117, 4.5, 2.8, "#E0A08A") + E(116, 117, 4.5, 2.8, "#E0A08A")
+g += nose(114, "#C8907A") + gl
+NEW["newman"] = (g, eyes(104, s=2.4, c="#3A302A"), mouth(135, "#A8584A"))
+
+# --- Marianne Brandt: photographs of the 1920s (incl. her self-portraits): short dark bob with
+# a side parting, dark eyes, pale skin; dark high-necked top.
+g = P(SH, "#2C2C30") + P(NECK, "#EFD0B4")
+g += P(blob(70, 106, 9, 18, 2011, .2, 9), "#2A2220") + P(blob(130, 106, 9, 18, 2012, .2, 9), "#2A2220")
+g += P(FACE, "#F2D4B8")
+g += P("M64,100 C58,60 82,42 104,42 C124,42 142,60 136,100 C132,82 120,70 104,68 C96,72 82,74 72,82 C68,88 66,94 64,100Z", "#2A2220")
+g += S("M80,95 C85,92 91,92 95,95", "#2A2220", 2.4, .9) + S("M105,95 C109,92 115,92 120,95", "#2A2220", 2.4, .9)
+g += E(84, 117, 4.5, 2.8, "#E6A898") + E(116, 117, 4.5, 2.8, "#E6A898")
+g += nose(114, "#D09C82")
+NEW["brandt"] = (g, eyes(104, s=2.6, c="#2E2622"), mouth(134, "#B0585A"))
+
+# --- Faith Ringgold: photographs of the 1960s-70s: short natural dark hair, warm brown skin,
+# round face, smiling; bright patterned top.
+g = P(SH, "#D8862A")
+for i, (x, y) in enumerate([(74, 166), (94, 160), (116, 162), (130, 172), (86, 178), (110, 178)]):
+    g += P(blob(x, y, 4, 4, 2021 + i, .3, 6), "#2A5A8A")
+g += P(NECK, "#7E5236")
+g += P(FACE, "#86583A")
+g += P("M64,96 C56,58 84,40 102,40 C124,40 146,58 136,96 C132,80 120,70 100,70 C84,70 70,80 64,96Z", "#1E1816")
+for i, (x, y) in enumerate([(70, 66), (84, 48), (102, 42), (120, 48), (134, 66), (66, 86), (136, 86)]):
+    g += P(blob(x, y, 10, 9, 2031 + i, .18, 10), "#1E1816")
+g += S("M80,95 C85,92 91,92 95,95", "#1A1412", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#1A1412", 2.6, .9)
+g += E(83, 117, 5, 3, "#9A5E46") + E(117, 117, 5, 3, "#9A5E46")
+g += nose(114, "#5E3E2A")
+NEW["ringgold"] = (g, eyes(104, s=2.6, c="#1A1412"), mouth(134, "#8A3A34"))
+
+# --- Mark Rothko: photographs of the late 1940s-60s: receding dark hair, heavy face, round
+# glasses, clean-shaven; dark jacket, open shirt.
+g = P(SH, "#34363E") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#E2DED4") + P(NECK, "#E6C2A2")
+g += P("M66,102 C64,70 82,56 100,56 C118,56 136,70 134,102 C134,132 120,150 100,152 C80,150 66,132 66,102Z", "#EAC6A6")
+g += P(blob(70, 92, 5, 13, 2041, .2, 8), "#3A302A") + P(blob(130, 92, 5, 13, 2042, .2, 8), "#3A302A")
+g += P("M68,88 C66,66 84,56 100,56 C116,56 134,66 132,88 C126,74 116,70 110,70 C104,66 96,66 90,70 C84,70 74,74 68,88Z", "#3A302A")
+g += S("M80,95 C85,92 91,92 95,95", "#3A302A", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#3A302A", 2.6, .9)
+gl = '<circle cx="87" cy="104" r="7" fill="none" stroke="#2E2E34" stroke-width="1.8"/><circle cx="113" cy="104" r="7" fill="none" stroke="#2E2E34" stroke-width="1.8"/>'
+gl += S("M94,104 L106,104", "#2E2E34", 1.5, .9)
+g += E(84, 119, 5, 3, "#DE9C88") + E(116, 119, 5, 3, "#DE9C88")
+g += nose(115, "#C68E70") + gl
+NEW["rothko"] = (g, eyes(104, s=2.3, c="#3A302A"), mouth(136, "#A0544A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

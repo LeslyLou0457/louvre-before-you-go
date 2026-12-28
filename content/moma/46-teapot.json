@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-teapot",
+    "title": "Teapot",
+    "artist": "Marianne Brandt",
+    "year": "1924",
+    "image": "/images/moma-teapot.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Nickel silver and ebony",
+    "dimensions": "17.8 × 22.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/2438"
+  },
+  "speakers": {
+    "brandt": {
+      "name": "Marianne Brandt",
+      "kind": "artist",
+      "avatar": "brandt",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-teapot-1",
+      "order": 1,
+      "title": "A teapot made of circles",
+      "start": "n1",
+      "narrator": "brandt",
+      "takeaway": "Marianne Brandt made this teapot in 1924 in the metal workshop of the Bauhaus, the German art and design school, under László Moholy-Nagy. It is built from simple geometric shapes in nickel silver, with an ebony grip on the handle and no decoration. Brandt later became acting head of that workshop, rare for a woman at the Bauhaus.",
+      "sources": [
+        "https://www.moma.org/collection/works/2438",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Marianne_Brandt",
+        "https://www.theartstory.org/artist/brandt-marianne/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small, shiny metal pot: a half-sphere body on little feet, a round lid, a short spout and a tall arched handle with a dark grip.",
+          "voice": {
+            "speaker": "brandt",
+            "kind": "imagined",
+            "text": "Circles, cylinders, and nothing more. Every part has a job."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "At which school did Brandt make it?",
+          "choices": [
+            {
+              "label": "The Bauhaus",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Paris art academy",
+              "next": "b1b"
+            },
+            {
+              "label": "A London silversmith's shop",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In the Bauhaus metal workshop in Weimar, Germany, which she joined in 1924.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "She did visit Paris, but this is Bauhaus work.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She spent time in Paris.",
+            "truth": "The Bauhaus metal workshop.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fine teapots are a British tradition.",
+            "truth": "The Bauhaus in Germany.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the dark grip of the handle?",
+          "choices": [
+            {
+              "label": "Plastic",
+              "next": "b2a"
+            },
+            {
+              "label": "The same metal as the pot",
+              "next": "b2b"
+            },
+            {
+              "label": "Ebony, a dark wood",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not plastic.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many modern handles are plastic.",
+            "truth": "Ebony, a dark wood.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The arch is metal, but the grip is not.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks all one piece.",
+            "truth": "Ebony.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The pot is nickel silver; the grip is ebony.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How is it decorated?",
+          "choices": [
+            {
+              "label": "With flowers engraved all over",
+              "next": "b3a"
+            },
+            {
+              "label": "Not at all: just simple shapes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "With painted Bauhaus colours",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No ornament at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Older silver teapots often were.",
+            "truth": "Plain geometric shapes.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Its beauty is in the clean geometry: half-sphere, disc, cylinder.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Bauhaus loved primary colours.",
+            "truth": "Bare polished metal and dark wood.",
+            "evidence": "MoMA's collection record; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What job did Brandt later hold at the Bauhaus?",
+          "choices": [
+            {
+              "label": "School cook",
+              "next": "b4a"
+            },
+            {
+              "label": "Weaving teacher",
+              "next": "b4b"
+            },
+            {
+              "label": "Head of the metal workshop",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A teapot.",
+            "truth": "She led the metal workshop.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That is where many women were sent; she was not.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most Bauhaus women worked in weaving.",
+            "truth": "Metal workshop.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. She took it over after Moholy-Nagy left in 1928."
+        }
+      }
+    }
+  ]
+}
