@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-vir-heroicus-sublimis",
+    "title": "Vir Heroicus Sublimis",
+    "artist": "Barnett Newman",
+    "year": "1950–51",
+    "image": "/images/moma-vir-heroicus-sublimis.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas",
+    "dimensions": "242.2 × 541.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79250"
+  },
+  "speakers": {
+    "newman": {
+      "name": "Barnett Newman",
+      "kind": "artist",
+      "avatar": "newman"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-vir-heroicus-sublimis-1",
+      "order": 1,
+      "title": "Red, and a few thin lines",
+      "start": "n1",
+      "narrator": "newman",
+      "takeaway": "Vir Heroicus Sublimis (1950–51) is a huge red painting by Barnett Newman, about 2.4 metres high and 5.4 metres wide, his largest canvas up to then. A few thin vertical bands, which he called \"zips\", run through the red field. Newman was a leader of Abstract Expressionism and Color Field painting, where colour itself is the subject.",
+      "sources": [
+        "https://www.moma.org/collection/works/79250",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Vir_Heroicus_Sublimis",
+        "https://www.theartstory.org/artist/newman-barnett/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wall of red, almost five and a half metres wide. A few thin vertical stripes cut through it.",
+          "voice": {
+            "speaker": "newman",
+            "kind": "imagined",
+            "text": "Stand close. Let the red fill your eyes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Newman call the thin vertical stripes?",
+          "choices": [
+            {
+              "label": "Bars",
+              "next": "b1a"
+            },
+            {
+              "label": "Zips",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cracks",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his word.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look like bars.",
+            "truth": "Zips.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A vertical band of colour: Newman's own invention, and his signature.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They are painted on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Thin lines across a surface.",
+            "truth": "Painted bands he called zips.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How big is the painting?",
+          "choices": [
+            {
+              "label": "About 5.4 metres wide",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The size of a postcard",
+              "next": "b2b"
+            },
+            {
+              "label": "About 1 metre wide",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. 2.4 by 5.4 metres: his largest canvas at the time.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far bigger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A simple design could be small.",
+            "truth": "About 5.4 metres wide.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Five times bigger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An average painting size.",
+            "truth": "About 5.4 metres wide.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which movements is Newman part of?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b3a"
+            },
+            {
+              "label": "Pop art",
+              "next": "b3b"
+            },
+            {
+              "label": "Abstract Expressionism and Color Field painting",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A big field of colour, like Monet's Water Lilies.",
+            "truth": "Abstract Expressionism and Color Field painting.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No everyday images here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bright flat colour.",
+            "truth": "Abstract Expressionism and Color Field painting.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Colour is the main subject: no figures, no objects."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-ma-jolie",
+    "title": "\"Ma Jolie\"",
+    "artist": "Pablo Picasso",
+    "year": "Paris, winter 1911–12",
+    "image": "/images/moma-ma-jolie.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "100 × 64.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79051"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-ma-jolie-1",
+      "order": 1,
+      "title": "Words in the picture",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "\"Ma Jolie\" (1911–12) is a Cubist painting by Picasso in browns and greys, a figure broken into small facets. At the bottom he painted the words MA JOLIE in lettering like an advert. It was the refrain of a popular song and his nickname for his girlfriend.",
+      "sources": [
+        "https://www.moma.org/collection/works/79051",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Ma_Jolie_(Picasso,_New_York)",
+        "https://www.theartstory.org/artist/picasso-pablo/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Small brown and grey planes, stacked and overlapping. Near the bottom, two clear words: MA JOLIE.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "Find the woman if you can. The words, you can read."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which style is this painting in?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b1a"
+            },
+            {
+              "label": "Cubism",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Pop art",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No soft outdoor light here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An older modern style.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The figure is broken into small flat planes, in a few muted colours.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The words look like an advert, but Pop art came decades later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lettering borrowed from advertising.",
+            "truth": "Cubism, 1911–12.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did \"Ma Jolie\" mean to Picasso?",
+          "choices": [
+            {
+              "label": "A song refrain and his name for his girlfriend",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The name of his dog",
+              "next": "b2b"
+            },
+            {
+              "label": "The café where he painted it",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A line from a popular song of the day, and what he called his girlfriend.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a pet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Picasso did love his pets.",
+            "truth": "His nickname for his girlfriend.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a café sign.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cubist pictures often show café tables.",
+            "truth": "A song refrain and a nickname.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do the painted letters look like?",
+          "choices": [
+            {
+              "label": "Handwriting, like a signature",
+              "next": "b3a"
+            },
+            {
+              "label": "Gold letters, like a church icon",
+              "next": "b3b"
+            },
+            {
+              "label": "Printed capitals, like a poster",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not his handwriting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sign their pictures.",
+            "truth": "Lettering like an advert.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings had gold lettering.",
+            "truth": "Plain printed capitals, like a poster.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Plain capitals that make the canvas look a bit like a poster."
+        }
+      }
+    }
+  ]
+}

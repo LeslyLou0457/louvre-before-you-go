@@ -461,6 +461,17 @@
 //   lawrence     Jacob Lawrence, photographs of the early 1940s: short black hair, thin moustache.
 //   rosenquist   James Rosenquist, photographs of the 1960s: short light brown hair, side parting.
 //   richter      Gerhard Richter, photographs of the 1980s: fair receding hair, glasses.
+//   ernst        Max Ernst, photographs of the 1930s-50s: early white hair swept back, pale blue eyes.
+//   giacometti   Alberto Giacometti, photographs of the 1930s-50s: bushy curly dark hair, heavy brows.
+//   newman       Barnett Newman, photographs of the 1950s-60s: balding, dark moustache, monocle.
+//   brandt       Marianne Brandt, photographs of the 1920s: short dark bob with a side parting.
+//   ringgold     Faith Ringgold, photographs of the 1960s-70s: short natural dark hair, round face.
+//   rothko       Mark Rothko, photographs of the late 1940s-60s: receding dark hair, round glasses.
+//   signac       Paul Signac, photographs of the 1890s: dark hair, full dark beard.
+//   rietveld     Gerrit Rietveld, photographs of the 1920s-50s: combed brown hair, round glasses.
+//   mies         Ludwig Mies van der Rohe, photographs of the 1930s-60s: broad face, receding grey hair.
+//   breuer       Marcel Breuer, photographs of the 1920s: dark hair with a side parting.
+//   rodin        Auguste Rodin, photographs of the 1890s-1900s: cropped grey hair, long grey-white beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-opus-217-against-the-enamel-of-a",
+    "title": "Opus 217. Against the Enamel of a Background Rhythmic with Beats and Angles, Tones, and Tints, Portrait of M. Félix Fénéon in 1890",
+    "artist": "Paul Signac",
+    "year": "1890",
+    "image": "/images/moma-opus-217-against-the-enamel-of-a.jpg",
+    "imageCredit": "Wikimedia Commons · Public Domain",
+    "medium": "Oil on canvas",
+    "dimensions": "73.5 × 92.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78734"
+  },
+  "speakers": {
+    "signac": {
+      "name": "Paul Signac",
+      "kind": "artist",
+      "avatar": "signac"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-opus-217-against-the-enamel-of-a-1",
+      "order": 1,
+      "title": "A portrait with a very long name",
+      "start": "n1",
+      "narrator": "signac",
+      "takeaway": "In 1890 the Neo-Impressionist Paul Signac painted his friend Félix Fénéon, the art critic, in profile with goatee, top hat and cane, holding out a flower against a whirling, brightly patterned background. The long, music-like title, starting \"Opus 217\", plays on the colour theories of Charles Henry, which both men followed. It came to MoMA in 1991 as a gift from David Rockefeller and his wife.",
+      "sources": [
+        "https://www.moma.org/collection/works/78734",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Opus_217._Against_the_Enamel_of_a_Background_Rhythmic_with_Beats_and_Angles,_Tones,_and_Tints,_Portrait_of_M._Félix_Fénéon_in_1890",
+        "https://www.theartstory.org/artist/signac-paul/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A thin man in profile, with a pointed goatee, top hat and cane, holds out a tiny flower. Behind him, colour spins like a whirlpool.",
+          "voice": {
+            "speaker": "signac",
+            "kind": "imagined",
+            "text": "My friend stands still. The colours around him dance."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Félix Fénéon?",
+          "choices": [
+            {
+              "label": "A famous actor",
+              "next": "b1a"
+            },
+            {
+              "label": "An art critic, and Signac's friend",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Signac's father",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not an actor, though the pose looks theatrical.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The top hat and the flourish.",
+            "truth": "An art critic, Signac's friend.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He backed the Neo-Impressionists, and Signac painted him to thank and honour him.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Portraits are often of family.",
+            "truth": "A friend, the critic Fénéon.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which style is the painting in?",
+          "choices": [
+            {
+              "label": "Neo-Impressionism, in small dots of colour",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Cubism",
+              "next": "b2b"
+            },
+            {
+              "label": "Realism",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The whole surface is built from small touches of pure colour.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Cubism came almost 20 years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background is geometric.",
+            "truth": "Neo-Impressionism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The background is far from real.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The man is drawn quite carefully.",
+            "truth": "Neo-Impressionism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does \"Opus\" in the title suggest?",
+          "choices": [
+            {
+              "label": "A shop's catalogue number",
+              "next": "b3a"
+            },
+            {
+              "label": "A Latin prayer",
+              "next": "b3b"
+            },
+            {
+              "label": "Music, as in a composer's numbered work",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a price list.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "217 looks like a number in a list.",
+            "truth": "Music.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not religious.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Opus\" is Latin.",
+            "truth": "A musical work.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The title speaks of rhythm, beats, tones and tints, as if the colours were music.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Whose colour theories inspired the background?",
+          "choices": [
+            {
+              "label": "Charles Henry's",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Isaac Newton's",
+              "next": "b4b"
+            },
+            {
+              "label": "Leonardo da Vinci's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Henry's new ideas on colour and line, including a colour wheel, fascinated Signac and Fénéon."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Newton studied colour long before, but the source here is Henry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The famous colour scientist.",
+            "truth": "Charles Henry.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not Leonardo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The most famous artist-scientist.",
+            "truth": "Charles Henry.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-palace-at-4-a-m",
+    "title": "The Palace at 4 a.m.",
+    "artist": "Alberto Giacometti",
+    "year": "1932",
+    "image": "/images/moma-the-palace-at-4-a-m.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Wood, glass, wire, and string",
+    "dimensions": "63.5 × 71.8 × 40 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80928"
+  },
+  "speakers": {
+    "giacometti": {
+      "name": "Alberto Giacometti",
+      "kind": "artist",
+      "avatar": "giacometti"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-palace-at-4-a-m-1",
+      "order": 1,
+      "title": "A palace made of sticks",
+      "start": "n1",
+      "narrator": "giacometti",
+      "takeaway": "The Palace at 4 a.m. (1932) is a small sculpture by the Swiss artist Alberto Giacometti, made of wood, glass, wire and string: a thin open frame like an architectural model, with a few strange objects inside. It comes from his Surrealist years in the 1930s, when he made sculptures that look like toys, games and models.",
+      "sources": [
+        "https://www.moma.org/collection/works/80928",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/The_Palace_at_4_a.m.",
+        "https://www.theartstory.org/artist/giacometti-alberto/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A skeleton of a building made of thin sticks, open on every side. Inside, a few odd shapes: one like a bird, one like a standing figure.",
+          "voice": {
+            "speaker": "giacometti",
+            "kind": "imagined",
+            "text": "A palace you can see straight through, at the hour when nothing is solid."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the palace made of?",
+          "choices": [
+            {
+              "label": "Wood, glass, wire and string",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Carved marble",
+              "next": "b1b"
+            },
+            {
+              "label": "Cast bronze",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Thin sticks of wood, held with wire and string, with a pane of glass.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Nothing heavy here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Palace\" suggests stone.",
+            "truth": "Wood, glass, wire and string.",
+            "evidence": "MoMA's collection record and its 1942 catalogue."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Giacometti later worked in bronze, but not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His famous later figures are bronze.",
+            "truth": "Wood, glass, wire and string.",
+            "evidence": "MoMA's collection record and its 1942 catalogue."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which movement does this sculpture belong to?",
+          "choices": [
+            {
+              "label": "Cubism",
+              "next": "b2a"
+            },
+            {
+              "label": "Pop art",
+              "next": "b2b"
+            },
+            {
+              "label": "Surrealism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It has straight lines, but it is a dream image.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A geometric frame.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Thirty years too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a toy.",
+            "truth": "Surrealism, 1932.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In the 1930s Giacometti made some of the most important Surrealist sculpture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does it look like, by design?",
+          "choices": [
+            {
+              "label": "A finished doll's house",
+              "next": "b3a"
+            },
+            {
+              "label": "An architectural model or a toy",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A real building, shrunk exactly",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It has no walls or roof.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is small, like a toy house.",
+            "truth": "An open frame, like an architect's model.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His Surrealist pieces often look like games, toys and models, as if inviting us to play."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No real palace was copied.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is called a palace.",
+            "truth": "An open frame of sticks, like a model.",
+            "evidence": "The Art Story; the photo."
+          }
+        }
+      }
+    }
+  ]
+}

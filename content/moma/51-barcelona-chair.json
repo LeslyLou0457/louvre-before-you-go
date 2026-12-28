@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-barcelona-chair",
+    "title": "Barcelona Chair",
+    "artist": "Ludwig Mies van der Rohe",
+    "year": "Designed 1929 (this example 1953)",
+    "image": "/images/moma-barcelona-chair.jpg",
+    "imageCredit": "Another example of the design · Photo: Sailko, Wikimedia Commons · CC BY 2.5",
+    "medium": "Stainless-steel bars and leather upholstery",
+    "dimensions": "78.7 × 74.6 × 76.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/4369"
+  },
+  "speakers": {
+    "mies": {
+      "name": "Ludwig Mies van der Rohe",
+      "kind": "artist",
+      "avatar": "mies"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-barcelona-chair-1",
+      "order": 1,
+      "title": "A chair for a pavilion",
+      "start": "n1",
+      "narrator": "mies",
+      "takeaway": "Ludwig Mies van der Rohe and Lilly Reich designed the Barcelona Chair for the German Pavilion at the 1929 International Exposition in Barcelona. Two crossing curves of steel, an arc and an S-curve, carry thick leather cushions. It looks industrial but needs a lot of handwork, and its form is thought to come from Roman folding stools. MoMA's example was made in 1953, after the frame was redesigned in 1950.",
+      "sources": [
+        "https://www.moma.org/collection/works/4369",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Barcelona_chair",
+        "https://www.theartstory.org/artist/mies-van-der-rohe-ludwig/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two crossed curves of shining steel, like a pair of scissors, and two deep, buttoned leather cushions.",
+          "voice": {
+            "speaker": "mies",
+            "kind": "imagined",
+            "text": "Two curves, two cushions. Nothing more."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was it first designed for?",
+          "choices": [
+            {
+              "label": "The German Pavilion at the 1929 Barcelona exposition",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A Barcelona football club",
+              "next": "b1b"
+            },
+            {
+              "label": "The Bauhaus canteen",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Hence the name.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No football here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name.",
+            "truth": "The German Pavilion, 1929.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not for a school.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Steel and Bauhaus go together.",
+            "truth": "The German Pavilion in Barcelona.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who designed it with Mies?",
+          "choices": [
+            {
+              "label": "Walter Gropius",
+              "next": "b2a"
+            },
+            {
+              "label": "Nobody: he worked alone",
+              "next": "b2b"
+            },
+            {
+              "label": "Lilly Reich",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another Bauhaus architect, but not this chair.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The famous Bauhaus founder.",
+            "truth": "Lilly Reich.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a collaboration.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The chair carries only his name.",
+            "truth": "Mies and Lilly Reich.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The designer Lilly Reich worked with Mies on his furniture, until he moved to America in 1938.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Industrial look, but how is it made?",
+          "choices": [
+            {
+              "label": "Entirely by robots",
+              "next": "b3a"
+            },
+            {
+              "label": "With a great deal of handcraft",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Printed in one piece",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Shiny steel looks machine-made.",
+            "truth": "With a great deal of handwork.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. According to its maker Knoll, it needs much handwork, despite its machine-age look.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Steel frame and leather cushions, made separately.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The smooth frame.",
+            "truth": "Handcrafted steel and leather.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which old seat is its form thought to come from?",
+          "choices": [
+            {
+              "label": "The Roman folding stool",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "A medieval throne",
+              "next": "b4b"
+            },
+            {
+              "label": "A deckchair",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The curule stool of Roman aristocrats, with crossed legs."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a throne.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks grand.",
+            "truth": "The Roman curule stool.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a beach chair.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The low, tilted seat.",
+            "truth": "The Roman curule stool.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

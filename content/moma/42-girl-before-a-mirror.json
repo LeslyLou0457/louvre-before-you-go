@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-girl-before-a-mirror",
+    "title": "Girl before a Mirror",
+    "artist": "Pablo Picasso",
+    "year": "Paris, March 14, 1932",
+    "image": "/images/moma-girl-before-a-mirror.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas",
+    "dimensions": "162.3 × 130.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78311"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-girl-before-a-mirror-1",
+      "order": 1,
+      "title": "Two faces in one",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "Picasso painted Girl before a Mirror in Paris on 14 March 1932: a young woman, seen from the side, reaches toward a mirror where her reflection is darker and seen from the front. Flat, bright colours sit inside black lines against a diamond pattern. The soft, rounded forms belong to the years when his marriage to Olga Khokhlova was breaking down and his young lover Marie-Thérèse Walter was his model. MoMA has owned it since 1938.",
+      "sources": [
+        "https://www.moma.org/collection/works/78311",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://archive.org/details/in.ernet.dli.2015.214141",
+        "https://en.wikipedia.org/wiki/Girl_before_a_Mirror",
+        "https://www.theartstory.org/artist/picasso-pablo/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A girl in bright colours holds the frame of a tall mirror. Her reflection looks back, darker and stranger than she is.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "A mirror never shows only what is there."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How is the girl's face painted?",
+          "choices": [
+            {
+              "label": "In soft greys, like a photograph",
+              "next": "b1a"
+            },
+            {
+              "label": "Hidden behind her hair",
+              "next": "b1b"
+            },
+            {
+              "label": "Split into two halves of different colours",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Far from grey.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many portraits are true to life.",
+            "truth": "Flat, bright colour.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "We see her face.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is turned away from us.",
+            "truth": "Her face is split into two colours.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. One half a calm lilac, the other a bright yellow.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How does the reflection differ from the girl?",
+          "choices": [
+            {
+              "label": "We see her from the side, the reflection from the front",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is exactly the same",
+              "next": "b2b"
+            },
+            {
+              "label": "The reflection is a different woman",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A Cubist idea: two views of one person in the same picture.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a true mirror image.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is what mirrors do.",
+            "truth": "Darker, and seen from the front.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It is her own reflection.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks so unlike her.",
+            "truth": "Her reflection, changed.",
+            "evidence": "Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was happening in Picasso's life then?",
+          "choices": [
+            {
+              "label": "He had just arrived in Paris",
+              "next": "b3a"
+            },
+            {
+              "label": "His marriage to Olga Khokhlova was failing",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He had stopped painting for sculpture",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He had lived there for decades.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is dated \"Paris\".",
+            "truth": "His marriage was breaking down.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He had a young lover, Marie-Thérèse Walter, who appears in many of his pictures of these years.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "1932 was a busy painting year.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did make sculpture too.",
+            "truth": "He painted many pictures that year.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which movement shaped its soft, rounded forms?",
+          "choices": [
+            {
+              "label": "Surrealism",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Impressionism",
+              "next": "b4b"
+            },
+            {
+              "label": "Futurism",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. His encounter with the Surrealists encouraged the soft, curving forms of these years."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not soft brushwork in light.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Soft\" sounds Impressionist.",
+            "truth": "Surrealism, with Cubist elements.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No speed or machines here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another modern movement.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

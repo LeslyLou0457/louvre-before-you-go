@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-american-people-series-20-die",
+    "title": "American People Series #20: Die",
+    "artist": "Faith Ringgold",
+    "year": "1967",
+    "image": "/images/moma-american-people-series-20-die.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Oil on canvas, two panels",
+    "dimensions": "182.9 × 365.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/199915"
+  },
+  "speakers": {
+    "ringgold": {
+      "name": "Faith Ringgold",
+      "kind": "artist",
+      "avatar": "ringgold",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-american-people-series-20-die-1",
+      "order": 1,
+      "title": "A riot, painted big",
+      "start": "n1",
+      "narrator": "ringgold",
+      "takeaway": "Die (1967) is number 20 of Faith Ringgold's American People Series (1963–67), about race in America in the years of the Civil Rights Movement. On two panels, 3.7 metres wide, well-dressed Black and white men and women fight, fall and flee in a race riot, while two children, one Black and one white, cling together at the centre. Ringgold drew inspiration from Jacob Lawrence.",
+      "sources": [
+        "https://www.moma.org/collection/works/199915",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Faith_Ringgold",
+        "https://www.theartstory.org/artist/ringgold-faith/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Grown-ups in smart clothes, Black and white, tangle and fall across a grey ground spattered with red. In the middle, two children hold on to each other.",
+          "voice": {
+            "speaker": "ringgold",
+            "kind": "imagined",
+            "text": "I painted what the news showed every night, as big as I could."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the painting show?",
+          "choices": [
+            {
+              "label": "A dance party",
+              "next": "b1a"
+            },
+            {
+              "label": "A sports match",
+              "next": "b1b"
+            },
+            {
+              "label": "A race riot of the 1960s",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The bodies move wildly, but this is violence, not dancing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flying limbs, smart clothes.",
+            "truth": "A race riot.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No game here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A crowd in motion.",
+            "truth": "A race riot of the 1960s.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Black and white people fighting and fleeing, in the years of the Civil Rights Movement.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is at the centre of the picture?",
+          "choices": [
+            {
+              "label": "Two children, one Black and one white",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A policeman",
+              "next": "b2b"
+            },
+            {
+              "label": "Ringgold herself",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They huddle together while the adults fight around them.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No uniform at the centre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Riots bring police.",
+            "truth": "Two children.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She is not in it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes paint themselves in.",
+            "truth": "Two children.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which series does Die belong to?",
+          "choices": [
+            {
+              "label": "The Migration Series",
+              "next": "b3a"
+            },
+            {
+              "label": "The American People Series",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Tar Beach",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That is Jacob Lawrence's series, which inspired her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lawrence inspired Ringgold.",
+            "truth": "Her own American People Series.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Number 20, painted in 1967, the series' last year.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Tar Beach is a famous later work of hers, a story quilt of 1988.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her best-known work.",
+            "truth": "American People Series #20.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How big is it?",
+          "choices": [
+            {
+              "label": "3.7 metres wide, on two panels",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The size of a magazine page",
+              "next": "b4b"
+            },
+            {
+              "label": "About 1 metre wide",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. About 1.8 by 3.7 metres: mural size."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Far larger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a news picture.",
+            "truth": "About 1.8 by 3.7 metres.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "More than three times wider.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An average canvas.",
+            "truth": "3.7 metres, two panels.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
