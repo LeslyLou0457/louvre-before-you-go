@@ -104,6 +104,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "palace-museum-yaozhou-vase-with-carved-lotus": "https://commons.wikimedia.org/wiki/File:Celadon_Vase_with_Incised_Lotus_Design_and_Double_Ears%2C_Yaozhou_Ware.jpg",
   "palace-museum-qingbai-ewer-and-warming-bowl": "https://commons.wikimedia.org/wiki/File:Bluish_white_Glazed_Ewer_and_Warming_Bowl_with_Carved_Floral_Design%2C_Jingdezhen_Ware.jpg",
   "palace-museum-tiger-shaped-pillow": "https://commons.wikimedia.org/wiki/File:Painted_tiger-shaped_pillow.jpg",
+  "palace-museum-imperial-garden": "https://commons.wikimedia.org/wiki/File:%E6%95%85%E5%AE%AB%E5%BE%A1%E8%8A%B1%E5%9B%AD_-_panoramio.jpg",
+  "palace-museum-springs-peaceful-message": "https://commons.wikimedia.org/wiki/File:%E9%83%8E%E4%B8%96%E5%AE%81%E5%B9%B3%E5%AE%89%E6%98%A5%E4%BF%A1%E5%9B%BE%E8%BD%B4.png",
   // Uffizi (PRODUCT.md "05 · Five museums"): faithful public-domain reproductions on Wikimedia Commons.
   "uffizi-birth-of-venus": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
   "uffizi-annunciation-leonardo": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_Annunciazione_-_Google_Art_Project.jpg",

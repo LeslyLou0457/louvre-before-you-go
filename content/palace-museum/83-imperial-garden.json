@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "palace-museum",
+    "name": "The Palace Museum",
+    "city": "Beijing"
+  },
+  "artwork": {
+    "id": "palace-museum-imperial-garden",
+    "title": "The Imperial Garden",
+    "artist": "Makers unknown",
+    "year": "Ming dynasty, Yongle reign (1417 or 1420, sources differ)",
+    "image": "/images/palace-museum-imperial-garden.jpg",
+    "imageCredit": "Photo: 江上清风1961, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Garden with halls, pavilions, rockeries and old trees",
+    "dimensions": "80 × 140 m",
+    "museumUrl": "https://www.dpm.org.cn/explore/building/236519.html"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "palace-museum-imperial-garden-1",
+      "order": 1,
+      "title": "The emperor's back garden",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A small, tightly planned garden at the north end of the palace, for the emperor and his consorts, with a Taoist hall at its centre. It dates from the Yongle reign (1417 or 1420).",
+      "sources": [
+        "https://www.dpm.org.cn/explore/building/236519.html",
+        "https://www.dpm.org.cn/explore/building/236494.html",
+        "https://en.wikipedia.org/wiki/Forbidden_City",
+        "https://paper.people.com.cn/fcyym/html/2023-06/09/content_25994067.htm"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "After the great halls, a garden: pavilions, rocks and old trees packed into a space of about 80 by 140 metres.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small for an emperor, but every corner is used."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where in the palace is the garden?",
+          "choices": [
+            {
+              "label": "Just inside the main south gate",
+              "next": "b1a"
+            },
+            {
+              "label": "Outside the palace walls",
+              "next": "b1b"
+            },
+            {
+              "label": "At the north end, behind the inner palaces",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The other end.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many palaces greet visitors with a garden.",
+            "truth": "At the north end, behind the inner palaces.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is inside.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Beijing's big imperial parks lie outside the walls.",
+            "truth": "At the north end, behind the inner palaces.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It lies on the palace's central line behind the last of the inner halls, just south of the northern gate, the Gate of Divine Might.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the garden for?",
+          "choices": [
+            {
+              "label": "The emperor, his consorts and family",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Visiting foreign envoys",
+              "next": "b2b"
+            },
+            {
+              "label": "Anyone in Beijing, on festival days",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was built for the imperial family to rest and stroll in.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not for guests.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gardens impress visitors.",
+            "truth": "For the emperor and his family.",
+            "evidence": "Palace Museum; People's Daily paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is open to everyone today.",
+            "truth": "For the emperor and his family.",
+            "evidence": "Palace Museum; People's Daily paper."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What stands in the hall at the garden's centre?",
+          "choices": [
+            {
+              "label": "A library of the emperor's books",
+              "next": "b3a"
+            },
+            {
+              "label": "A shrine to a Taoist god",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A throne for audiences",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the centre hall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The garden has a library building.",
+            "truth": "A shrine to a Taoist god.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Hall of Imperial Peace in the middle of the garden honours a Taoist god, the Supreme Emperor of the Dark Heaven, and Taoist rites were held there at festivals.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No throne room here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most big halls in the palace have thrones.",
+            "truth": "A shrine to a Taoist god.",
+            "evidence": "Palace Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When was the garden first built?",
+          "choices": [
+            {
+              "label": "In the Yongle reign: 1417 or 1420, sources differ",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Under the Qianlong Emperor, in the 1700s",
+              "next": "b4b"
+            },
+            {
+              "label": "After 1925, for the museum's visitors",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The Palace Museum says 1420; a 2023 People's Daily paper says 1417. Both put it in the Yongle reign of the Ming, and its basic plan survives."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Much earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Qianlong built many palace gardens.",
+            "truth": "In the Yongle reign of the Ming (1417 or 1420).",
+            "evidence": "Palace Museum; People's Daily paper."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks well kept.",
+            "truth": "In the Yongle reign of the Ming (1417 or 1420).",
+            "evidence": "Palace Museum; People's Daily paper."
+          }
+        }
+      }
+    }
+  ]
+}
