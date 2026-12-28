@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-red-blue-chair",
+    "title": "Red Blue Chair",
+    "artist": "Gerrit Rietveld",
+    "year": "1918–1923",
+    "image": "/images/moma-red-blue-chair.jpg",
+    "imageCredit": "Another example of the design · Photo: Sailko, Wikimedia Commons · CC BY 3.0",
+    "medium": "Painted wood",
+    "dimensions": "86.7 × 66 × 83.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/4044"
+  },
+  "speakers": {
+    "rietveld": {
+      "name": "Gerrit Rietveld",
+      "kind": "artist",
+      "avatar": "rietveld"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-red-blue-chair-1",
+      "order": 1,
+      "title": "A chair made of lines",
+      "start": "n1",
+      "narrator": "rietveld",
+      "takeaway": "Gerrit Rietveld designed this chair around 1918 as plain wood and painted it in the early 1920s in the colours of De Stijl: a red back, a blue seat, black rails with yellow ends. Built from standard straight pieces of wood that never quite cross, it is one of the first works to take De Stijl's flat lines and primary colours into three dimensions.",
+      "sources": [
+        "https://www.moma.org/collection/works/4044",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Red_and_Blue_Chair",
+        "https://www.theartstory.org/movement/de-stijl/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tilted red board for a back, a blue board for a seat, and black sticks with yellow tips holding it all together.",
+          "voice": {
+            "speaker": "rietveld",
+            "kind": "imagined",
+            "text": "Not soft, not cosy. Look at it the way you look at a painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which art movement does the chair belong to?",
+          "choices": [
+            {
+              "label": "Art Nouveau",
+              "next": "b1a"
+            },
+            {
+              "label": "Bauhaus",
+              "next": "b1b"
+            },
+            {
+              "label": "De Stijl",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No curving plant forms here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Art Nouveau also designed furniture.",
+            "truth": "De Stijl.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close in spirit, but Rietveld was Dutch De Stijl.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bauhaus chairs hang nearby.",
+            "truth": "De Stijl.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Dutch movement of Mondrian: straight lines and primary colours. This chair was one of its first works in three dimensions.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Was it always red and blue?",
+          "choices": [
+            {
+              "label": "No: it was first plain wood",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Yes, from the very first day",
+              "next": "b2b"
+            },
+            {
+              "label": "No: it was first all white",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right. He designed it around 1918 and painted it in the De Stijl colours only in the early 1920s.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The colours came later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name says red and blue.",
+            "truth": "Painted around 1923.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not white: unpainted wood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Modern design often starts in white.",
+            "truth": "Unstained wood, then colour.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What kind of wood did Rietveld build it from?",
+          "choices": [
+            {
+              "label": "Rare carved hardwood",
+              "next": "b3a"
+            },
+            {
+              "label": "Standard straight pieces of lumber",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Bent plywood",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Nothing carved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fine chairs are often carved.",
+            "truth": "Standard straight pieces.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Ordinary sizes of the time, so that the chair could be made in series, not by hand.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Nothing is bent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later modern chairs used bent plywood.",
+            "truth": "Straight standard lumber.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is the chair in the photo MoMA's own?",
+          "choices": [
+            {
+              "label": "Yes, it is MoMA's",
+              "next": "b4a"
+            },
+            {
+              "label": "There is only one Red Blue Chair",
+              "next": "b4b"
+            },
+            {
+              "label": "No: several versions exist",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "This photo shows another example.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the same design.",
+            "truth": "Several versions exist; MoMA owns one.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "There are many.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous artworks are usually unique.",
+            "truth": "Several versions, in several museums.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. Rietveld made a number of them, and they are in several collections, MoMA included; the photo shows another one."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-club-chair-model-b3-wassily",
+    "title": "Club Chair (Model B3, \"Wassily\")",
+    "artist": "Marcel Breuer",
+    "year": "1927–1928",
+    "image": "/images/moma-club-chair-model-b3-wassily.jpg",
+    "imageCredit": "Later examples of the design, Bauhaus Dessau · Photo: Kai Oswald Seidler, Wikimedia Commons · CC BY 2.0",
+    "medium": "Chrome-plated tubular steel and canvas",
+    "dimensions": "71.8 × 78.1 × 71.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/2851"
+  },
+  "speakers": {
+    "breuer": {
+      "name": "Marcel Breuer",
+      "kind": "artist",
+      "avatar": "breuer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-club-chair-model-b3-wassily-1",
+      "order": 1,
+      "title": "A chair from a bicycle",
+      "start": "n1",
+      "narrator": "breuer",
+      "takeaway": "Marcel Breuer designed this club chair at the Bauhaus in the mid-1920s, inspired by the light tubular steel of his bicycle. It became possible because the steel maker Mannesmann had just perfected seamless tubing that could be bent without collapsing. First made by Thonet as Model B3, it is now called the \"Wassily\", after the painter Kandinsky, though the sources disagree about how it got that name.",
+      "sources": [
+        "https://www.moma.org/collection/works/2851",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Wassily_chair",
+        "https://www.theartstory.org/artist/breuer-marcel/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A chair drawn in the air: bent steel tubes for a frame, and taut strips of cloth to sit on.",
+          "voice": {
+            "speaker": "breuer",
+            "kind": "imagined",
+            "text": "If a bicycle can be this light, why not a chair?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What inspired the steel frame?",
+          "choices": [
+            {
+              "label": "A car engine",
+              "next": "b1a"
+            },
+            {
+              "label": "A bicycle",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Scaffolding",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a car.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The machine age.",
+            "truth": "A bicycle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Breuer was struck by how light his bicycle's tubular steel frame was.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not building poles.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Steel tubes on building sites.",
+            "truth": "A bicycle frame.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What new technology made it possible?",
+          "choices": [
+            {
+              "label": "Seamless steel tubing that could be bent",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Plastic moulding",
+              "next": "b2b"
+            },
+            {
+              "label": "Laser cutting",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Mannesmann had just perfected seamless tubes; older tubes had a welded seam that collapsed when bent.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Plastic chairs came decades later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Modern furniture is often plastic.",
+            "truth": "Seamless bent steel tube.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not invented yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precise modern shapes.",
+            "truth": "Seamless steel tubing.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At which school did Breuer design it?",
+          "choices": [
+            {
+              "label": "The Royal College of Art, London",
+              "next": "b3a"
+            },
+            {
+              "label": "MIT",
+              "next": "b3b"
+            },
+            {
+              "label": "The Bauhaus",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A great design school.",
+            "truth": "The Bauhaus.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Breuer moved to America only later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He became American.",
+            "truth": "The Bauhaus in Germany.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He studied there and later led its cabinet-making workshop.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why is it called the \"Wassily\"?",
+          "choices": [
+            {
+              "label": "Breuer's first name was Wassily",
+              "next": "b4a"
+            },
+            {
+              "label": "After Kandinsky: the sources tell it differently",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "After a Russian factory",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "His name was Marcel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Designers often give chairs their names.",
+            "truth": "Wassily Kandinsky, the painter.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Kandinsky admired the chair and Breuer made him one. The Art Story says Breuer named it for him; Wikipedia says the name was added decades later by the Italian maker Gavina."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a factory.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wassily is a Russian name.",
+            "truth": "The painter Wassily Kandinsky.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

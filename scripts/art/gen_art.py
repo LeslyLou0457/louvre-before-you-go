@@ -2289,6 +2289,55 @@ g += E(84, 119, 5, 3, "#DE9C88") + E(116, 119, 5, 3, "#DE9C88")
 g += nose(115, "#C68E70") + gl
 NEW["rothko"] = (g, eyes(104, s=2.3, c="#3A302A"), mouth(136, "#A0544A"))
 
+# ---- MoMA heads, batch 11 (December 2026) ----
+# --- Paul Signac: photographs of the 1890s: short dark hair, full dark beard and moustache;
+# dark jacket, white collar.
+g = P(SH, "#2E2C30") + P(NECK, "#E8C4A4") + P("M84,150 L100,160 L116,150 L111,142 L100,152 L89,142Z", "#F2EEE6")
+g += P(FACE, "#ECC8A8")
+g += P("M66,90 C62,60 82,48 100,48 C120,48 138,60 134,90 C128,76 116,68 100,68 C86,68 74,76 66,90Z", "#3A2C24")
+g += P(blob(69, 98, 4, 9, 2101, .2, 8), "#3A2C24") + P(blob(131, 98, 4, 9, 2102, .2, 8), "#3A2C24")
+g += P("M72,112 C74,134 86,152 100,154 C114,152 126,134 128,112 C122,124 112,128 100,128 C88,128 78,124 72,112Z", "#3A2C24")
+g += P("M84,126 C90,120 100,122 100,123 C100,122 110,120 116,126 C110,128 104,127 100,127 C96,127 90,128 84,126Z", "#2E221C")
+g += S("M80,95 C85,92 91,92 95,95", "#2E221C", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#2E221C", 2.6, .9)
+g += E(84, 114, 4.2, 2.6, "#E0A08A") + E(116, 114, 4.2, 2.6, "#E0A08A")
+g += nose(113, "#C8907A")
+NEW["signac"] = (g, eyes(104, s=2.5, c="#2E2622"), mouth(134, "#C07A6A"))
+
+# --- Gerrit Rietveld: photographs of the 1920s-50s: short, neatly combed brown hair, long thin
+# face, clean-shaven, round glasses; dark jacket, white shirt, tie.
+g = P(SH, "#2E3038") + P(NECK, "#EAC6A6") + P("M84,150 L100,162 L116,150 L111,142 L100,152 L89,142Z", "#F2EEE6") + P("M98,152 L100,170 L102,152Z", "#2A3A6A")
+g += P("M70,100 C68,66 84,52 100,52 C116,52 132,66 130,100 C130,128 118,150 100,152 C82,150 70,128 70,100Z", "#ECC8A8")
+g += P("M70,90 C66,60 84,46 102,46 C120,46 136,60 130,90 C126,72 116,64 102,64 C88,64 76,72 70,90Z", "#7A5A40")
+g += S("M84,52 C96,48 112,50 122,58", "#5A4030", 1.6, .7)
+g += S("M80,95 C85,92 91,92 95,95", "#5A4030", 2.2, .9) + S("M105,95 C109,92 115,92 120,95", "#5A4030", 2.2, .9)
+gl = '<circle cx="87" cy="104" r="6.6" fill="none" stroke="#3A3A40" stroke-width="1.4"/><circle cx="113" cy="104" r="6.6" fill="none" stroke="#3A3A40" stroke-width="1.4"/>' + S("M93.6,104 L106.4,104", "#3A3A40", 1.2, .9)
+g += E(84, 118, 4.2, 2.6, "#E0A08A") + E(116, 118, 4.2, 2.6, "#E0A08A")
+g += nose(115, "#C8907A") + gl
+NEW["rietveld"] = (g, eyes(104, s=2.3, c="#4A5A6A"), mouth(136, "#A8584A"))
+
+# --- Ludwig Mies van der Rohe: photographs of the 1930s-60s: heavy, broad face, receding hair
+# combed back, clean-shaven; dark suit, white shirt, dark tie.
+g = P(SH, "#26282E") + P(NECK, "#E6C0A0") + P("M82,150 L100,162 L118,150 L113,142 L100,152 L87,142Z", "#F2EEE6") + P("M98,152 L100,172 L102,152Z", "#2A2A30")
+g += P("M62,102 C60,70 80,54 100,54 C120,54 140,70 138,102 C138,132 124,150 100,152 C76,150 62,132 62,102Z", "#EAC4A4")
+g += P("M66,86 C66,64 84,54 100,54 C116,54 134,64 134,86 C128,74 120,70 112,70 C104,64 96,64 88,70 C80,70 72,74 66,86Z", "#8A8478")
+g += S("M80,95 C85,92 91,92 95,95", "#6A645A", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#6A645A", 2.6, .9)
+g += E(82, 120, 6, 3.4, "#DE9C88") + E(118, 120, 6, 3.4, "#DE9C88")
+g += S("M80,140 C90,146 110,146 120,140", "#D2A88A", 1.4, .6)
+g += nose(116, "#C68E70")
+NEW["mies"] = (g, eyes(104, s=2.3, c="#3A3430"), mouth(134, "#A8584A"))
+
+# --- Marcel Breuer: photographs of the 1920s at the Bauhaus: short dark hair with a side parting,
+# long face, clean-shaven; dark jacket, open collar.
+g = P(SH, "#3A3A40") + P("M84,148 L100,160 L116,148 L111,140 L100,150 L89,140Z", "#DCD8CE") + P(NECK, "#E8C4A4")
+g += P(FACE, "#ECC8A8")
+g += P("M66,90 C62,58 84,44 102,44 C122,44 140,58 134,90 C130,74 120,66 108,64 C94,62 76,70 66,90Z", "#2E2622")
+g += S("M92,46 C90,52 88,58 86,64", "#1E1814", 1.6, .7)
+g += P(blob(69, 96, 3.5, 7, 2131, .2, 8), "#2E2622") + P(blob(131, 96, 3.5, 7, 2132, .2, 8), "#2E2622")
+g += S("M80,95 C85,92 91,92 95,95", "#2E2622", 2.6, .9) + S("M105,95 C109,92 115,92 120,95", "#2E2622", 2.6, .9)
+g += E(84, 117, 4.5, 2.8, "#E0A08A") + E(116, 117, 4.5, 2.8, "#E0A08A")
+g += nose(114, "#C8907A")
+NEW["breuer"] = (g, eyes(104, s=2.5, c="#2E2622"), mouth(134, "#A8584A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
