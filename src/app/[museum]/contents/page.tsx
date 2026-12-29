@@ -24,7 +24,7 @@ export default async function ContentsPage({ params }: MuseumParams) {
     <main className={`soft-fade pt-8 ${TAB_BAR_SPACE}`}>
       <h1 className="font-hand text-[2.25rem] font-bold leading-none">Contents</h1>
       <p className="mt-1 text-sm leading-normal text-muted">
-        {modules} chapters{hasAppendix ? " and an appendix" : ""}. The numbers on the right are {numbers}: your page
+        {modules} chapters{hasAppendix ? " and an appendix" : ""}{book.bonus ? ", plus a bonus next door" : ""}. The numbers on the right are {numbers}: your page
         numbers.
       </p>
       <ContentsList book={book} />

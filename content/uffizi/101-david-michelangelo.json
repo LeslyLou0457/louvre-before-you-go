@@ -1,0 +1,313 @@
+{
+  "museum": {
+    "id": "uffizi",
+    "name": "Uffizi Galleries",
+    "city": "Florence"
+  },
+  "artwork": {
+    "id": "uffizi-david-michelangelo",
+    "title": "David",
+    "artist": "Michelangelo",
+    "year": "1501–1504",
+    "image": "/images/uffizi-david-michelangelo.jpg",
+    "imageCredit": "Photo: Jörg Bittner Unna, denoised by Wilfredor, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "White marble",
+    "dimensions": "517 cm (height, with its base)",
+    "museumUrl": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+    "venue": {
+      "name": "Galleria dell'Accademia",
+      "callName": "Accademia"
+    }
+  },
+  "speakers": {
+    "michelangelo": {
+      "name": "Michelangelo",
+      "kind": "artist",
+      "avatar": "michelangelo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "uffizi-david-michelangelo-1",
+      "order": 1,
+      "title": "A giant from a spoiled block",
+      "start": "n1",
+      "narrator": "michelangelo",
+      "takeaway": "Michelangelo carved the David in 1501–1504 from an old, spoiled block. Artists, Leonardo and Botticelli among them, argued over where it should stand; it guarded the town hall door as a sign of Florence's independence until it moved to the Accademia in 1873.",
+      "sources": [
+        "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
+        "https://www.galleriaaccademiafirenze.it/en/the-galleria/",
+        "https://www.gutenberg.org/ebooks/32362",
+        "https://www.gutenberg.org/ebooks/31938",
+        "https://www.gutenberg.org/ebooks/11242",
+        "https://en.wikipedia.org/wiki/David_(Michelangelo)",
+        "https://www.uffizi.it/en/artworks/holy-family-known-as-the-doni-tondo",
+        "https://en.wikipedia.org/wiki/Doni_Tondo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A nude youth in white marble, 5.17 metres tall with his base. A sling hangs over his left shoulder and runs down his back.",
+          "voice": {
+            "speaker": "michelangelo",
+            "kind": "imagined",
+            "text": "They gave me a spoiled block nobody wanted. I carved a giant from it, without adding a single piece."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When Michelangelo took on the marble in 1501, what was it?",
+          "choices": [
+            {
+              "label": "A fresh block, just cut at Carrara for him",
+              "next": "b1a"
+            },
+            {
+              "label": "An old block another sculptor had started and spoiled",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Several blocks, to be joined into one figure",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. The block was already old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The marble did come from the Carrara quarries.",
+            "truth": "It was an old block, begun and spoiled by another sculptor, that had lain in the cathedral workshop for years.",
+            "evidence": "The 1501 contract, quoted by Symonds (1893); Vasari, Life of Michelangelo (1568)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Florentines called it the Giant. The 1501 contract says Master Agostino had blocked it out badly; Vasari, writing later, blamed one Simone da Fiesole.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That was the other offer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sculptor Andrea Sansovino asked for the block and planned to add pieces to it.",
+            "truth": "Michelangelo carved the whole figure from the one block, adding no pieces.",
+            "evidence": "Vasari (1568); Condivi (1553), quoted by Symonds (1893)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The cathedral's board of works and the wool guild gave him the job on 16 August 1501, with two years to finish it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In January 1504, artists met to choose its spot. Where did Leonardo want it?",
+          "choices": [
+            {
+              "label": "In front of the cathedral",
+              "next": "b2a"
+            },
+            {
+              "label": "Inside the town hall, out of public view",
+              "next": "b2b"
+            },
+            {
+              "label": "Under the Loggia dei Lanzi, out of the weather",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That was Botticelli's vote, not Leonardo's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The statue was ordered for the cathedral, and Botticelli and Cosimo Rosselli backed that spot.",
+            "truth": "Leonardo sided with the architect Giuliano da Sangallo: under the Loggia dei Lanzi, the open arcade on the square.",
+            "evidence": "Minutes of the meeting, in Symonds (1893); Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No one at the meeting wanted to hide it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Precious things are often kept indoors.",
+            "truth": "Leonardo voted for the Loggia dei Lanzi, an open arcade on the square, where the statue would be sheltered but seen.",
+            "evidence": "Minutes of the meeting, in Symonds (1893); Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He sided with the architect Giuliano da Sangallo, who feared the marble would suffer in the open air. Botticelli wanted it by the cathedral.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In the end it went by the door of the Palazzo Vecchio, the town hall, in the place of Donatello's bronze Judith. It was unveiled on 8 September 1504.",
+          "next": "n3b"
+        },
+        "n3b": {
+          "type": "story",
+          "text": "Vasari tells how Piero Soderini, head of the government, found the nose too thick. Michelangelo climbed up, let a little marble dust fall as if carving, and changed nothing. Soderini said he liked it better.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why put a giant-killer at the door of the town hall?",
+          "choices": [
+            {
+              "label": "To honour the Medici family",
+              "next": "b3a"
+            },
+            {
+              "label": "As a sign that Florence would defend itself",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Because David was Florence's patron saint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Medici.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici family ran Florence for much of the 1400s.",
+            "truth": "Florence was a republic then; it had driven the Medici out in 1494.",
+            "evidence": "Symonds (1893); Wikipedia."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Accademia calls it a symbol of the strength and independence of the Florentines. Vasari says David defended his people, as the city's rulers should defend Florence.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Close, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Florence did set religious heroes in its squares and churches.",
+            "truth": "David was a civic hero, the one who stood up to the giant. Florence's patron saint is John the Baptist.",
+            "evidence": "Uffizi and Wikipedia (Doni Tondo); Galleria dell'Accademia; Wikipedia."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In 1527, in a fight over the palace, an arm of the statue was smashed into three pieces. Two boys gathered them up: young Giorgio Vasari, who tells the story, and his friend Francesco Salviati.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What broke the arm?",
+          "choices": [
+            {
+              "label": "Frost, after years out in the cold",
+              "next": "b4a"
+            },
+            {
+              "label": "Something thrown in the fight: a bench, or a stone",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A bolt of lightning",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Weather did wear it, but not this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rain and frost did wear the statue during its centuries outdoors.",
+            "truth": "The arm broke in the 1527 fight, hit by something thrown.",
+            "evidence": "Vasari, Life of Salviati (1568); Symonds (1893)."
+          },
+          "next": "n5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes, and the accounts differ. Vasari, who was there, says defenders threw a bench down on the attackers and it hit the arm. Symonds, in 1893, writes of a big stone. Duke Cosimo later had the pieces put back.",
+          "next": "n5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No lightning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A tall statue out in the open sounds like a target for storms.",
+            "truth": "The arm was hit by something thrown in the 1527 fight over the palace.",
+            "evidence": "Vasari, Life of Salviati (1568); Symonds (1893)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Some details once shone with gold: a garland on his head, the tree stump behind his right leg, and the sling.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why did the David move indoors, to the Galleria dell'Accademia, in 1873?",
+          "choices": [
+            {
+              "label": "To protect it after centuries outdoors",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "The Medici took it back",
+              "next": "b5b"
+            },
+            {
+              "label": "It was too big for the square",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. After more than three hundred years in the open, it went indoors in 1873. It still stands there, in the Accademia, not the Uffizi."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Medici collected much of the art you see in Florence.",
+            "truth": "It moved indoors in 1873 to protect it, after more than three hundred years in the open.",
+            "evidence": "Galleria dell'Accademia; Symonds (1893); Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It had stood there since 1504.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "At more than five metres, it is huge.",
+            "truth": "It moved indoors in 1873 to protect it, after more than three hundred years in the open.",
+            "evidence": "Galleria dell'Accademia; Symonds (1893); Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

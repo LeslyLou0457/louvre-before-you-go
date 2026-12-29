@@ -32,6 +32,7 @@ const WORK_KEYS = new Set([
 ]);
 const LOCATION_KEYS = new Set(["wing", "floor", "room", "roomName", "place"]);
 const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "checkedOn", "works"]);
+const BONUS_KEYS = new Set(["id", "slug", "title", "intro", "venue", "linkFrom", "works"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /**
  * A room number: digits, optionally one capital letter after ("711", "50A"),
@@ -76,6 +77,7 @@ export type CatalogueSummary = {
   withLevel: number;
   notOnView: number;
   appendix: number;
+  bonus: number;
 };
 
 export type CatalogueReport = { errors: string[]; warnings: string[]; summary: CatalogueSummary };
@@ -125,7 +127,7 @@ export function validateCatalogue(
 ): CatalogueReport {
   const errors: string[] = [];
   const warnings: string[] = [];
-  const summary: CatalogueSummary = { modules: 0, works: 0, withLevel: 0, notOnView: 0, appendix: 0 };
+  const summary: CatalogueSummary = { modules: 0, works: 0, withLevel: 0, notOnView: 0, appendix: 0, bonus: 0 };
   const err = (m: string) => errors.push(`${file}: ${m}`);
   const warn = (m: string) => warnings.push(`${file}: ${m}`);
 
@@ -167,7 +169,7 @@ export function validateCatalogue(
   if (!modules.length || modules.length !== count) err(`${modules.length} modules, expected ${rules.moduleCount ?? "at least 1"}`);
   if (d.roomWord !== undefined && !(isText(d.roomWord?.one) && isText(d.roomWord?.many))) err("roomWord needs one and many");
   const slugs = new Set<string>();
-  const groups: { at: string; works: unknown }[] = [];
+  const groups: { at: string; works: unknown; bonus?: { urlPrefix: string } }[] = [];
   modules.forEach((m: Partial<CatalogueModule>, i) => {
     const want = String(i + 1).padStart(2, "0");
     const at = `module ${isText(m?.id) ? m.id : `#${i + 1}`}`;
@@ -197,6 +199,29 @@ export function validateCatalogue(
     if (!isText(ap.slug) || !SLUG.test(ap.slug) || slugs.has(ap.slug)) err("appendix: slug is missing, not URL-safe or taken");
     groups.push({ at: "appendix", works: ap.works });
   }
+  // The bonus page (PRODUCT.md "Bonus: a small museum next door").
+  const bo = d.bonus;
+  if (bo !== undefined) {
+    if (!bo || typeof bo !== "object") err("bonus must be an object");
+    else {
+      for (const k of Object.keys(bo)) if (!BONUS_KEYS.has(k)) err(`bonus: unknown field "${k}"`);
+      if (bo.id !== "bonus") err('bonus: id should be "bonus"');
+      if (!isText(bo.title)) err("bonus: title is missing");
+      if (!isText(bo.intro)) err("bonus: intro is missing");
+      if (!isText(bo.slug) || !SLUG.test(bo.slug) || slugs.has(bo.slug)) err("bonus: slug is missing, not URL-safe or taken");
+      const v = bo.venue;
+      if (!v || typeof v !== "object") err("bonus: venue is missing");
+      else {
+        for (const k of ["name", "callName", "city", "place", "url", "urlPrefix"] as const) if (!isText(v[k])) err(`bonus: venue.${k} is missing`);
+        for (const k of ["url", "urlPrefix"] as const) if (isText(v[k]) && !v[k].startsWith("https://")) err(`bonus: venue.${k} must start with https://`);
+      }
+      const ids = new Set(modules.map((m) => m?.id));
+      if (!Array.isArray(bo.linkFrom)) err("bonus: linkFrom must be a list of module ids (it may be empty)");
+      else for (const id of bo.linkFrom) if (!ids.has(id)) err(`bonus: linkFrom names "${String(id)}", which is not a module`);
+      if (!Array.isArray(bo.works) || !bo.works.length) err("bonus: needs at least one work");
+      groups.push({ at: "bonus", works: bo.works, bonus: { urlPrefix: isText(v?.urlPrefix) ? v.urlPrefix : "https://" } });
+    }
+  }
   summary.modules = modules.length;
 
   // Works: exactly one place each, well formed, in module order.
@@ -216,9 +241,10 @@ export function validateCatalogue(
       }
       summary.works++;
       if (g.at === "appendix") summary.appendix++;
+      if (g.bonus) summary.bonus++;
       for (const k of Object.keys(w)) if (!WORK_KEYS.has(k)) err(`${at}: unknown field "${k}"`);
       if (!isText(w.id) || !SLUG.test(w.id)) err(`${at}: id is missing or not URL-safe`);
-      else if (seen.has(w.id)) err(`${at}: also in ${seen.get(w.id)}; every work belongs to exactly one module or the appendix`);
+      else if (seen.has(w.id)) err(`${at}: also in ${seen.get(w.id)}; every work belongs to exactly one module, the appendix or the bonus`);
       else seen.set(w.id, g.at);
       for (const k of ["title", "artist", "date", "medium", "department", "inventory"] as const) {
         if (!isText(w[k])) err(`${at}: ${k} is missing (write "TBD" when the record doesn't confirm it)`);
@@ -242,14 +268,18 @@ export function validateCatalogue(
         if (days < -1) err(`${at}: checkedOn ${w.checkedOn} is in the future`);
         else if (days > RECHECK_DAYS) warn(`${at}: record checked ${days} days ago (${w.checkedOn}); recheck it`);
       }
-      if (w.museumUrl !== null && !(isText(w.museumUrl) && w.museumUrl.startsWith(rules.urlPrefix))) {
-        err(`${at}: museumUrl must start with ${rules.urlPrefix}, or be null`);
+      const prefix = g.bonus ? g.bonus.urlPrefix : rules.urlPrefix;
+      if (w.museumUrl !== null && !(isText(w.museumUrl) && w.museumUrl.startsWith(prefix))) {
+        err(`${at}: museumUrl must start with ${prefix}, or be null`);
       }
       if (w.note !== undefined && !isText(w.note)) err(`${at}: note is empty`);
 
-      // Location.
+      // Location. A bonus work is on view in the other museum: no place in this one.
       const loc = w.location;
-      if (loc === null) {
+      if (g.bonus) {
+        if (loc !== null) err(`${at}: a bonus work has location null (its place is the bonus venue's)`);
+        if (display !== "on-display") err(`${at}: a bonus work is "on-display" (in the bonus venue)`);
+      } else if (loc === null) {
         if (!NO_LOCATION.includes(display)) err(`${at}: location is null, but display "${display}" needs one`);
       } else if (!loc || typeof loc !== "object") {
         err(`${at}: location is missing (an object, or null when the work is not on view)`);
@@ -299,7 +329,7 @@ export function validateCatalogue(
   // Every level's artwork is in the catalogue, linked by levelId.
   const withLevel = new Set(linked.values());
   for (const [lessonId, artworkId] of levels) {
-    if (!seen.has(artworkId)) err(`level "${lessonId}": its artwork "${artworkId}" is in no module or the appendix`);
+    if (!seen.has(artworkId)) err(`level "${lessonId}": its artwork "${artworkId}" is in no module, the appendix or the bonus`);
     else if (!withLevel.has(artworkId)) err(`level "${lessonId}": the work "${artworkId}" has no levelId`);
   }
 

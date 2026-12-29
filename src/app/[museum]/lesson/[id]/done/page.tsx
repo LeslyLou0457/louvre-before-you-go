@@ -6,7 +6,7 @@ import ClearedNext, { type ChapterLevels } from "@/components/ClearedNext";
 import type { CSSProperties } from "react";
 import { StarDoodle, UnderlineDoodle } from "@/doodles";
 import { Head } from "@/doodles/avatars";
-import { getBook } from "@/lib/catalogue";
+import { allChapters } from "@/lib/catalogue";
 import { getRoundForLevel } from "@/lib/challenge";
 import { getLevel, getLevels, museumLink, narratorOf, nextTrailLevel } from "@/lib/content";
 import { isTrailLevel } from "@/lib/trail";
@@ -37,8 +37,8 @@ export default async function DonePage({ params }: Params) {
   // from a chapter (ClearedNext picks by the URL's `?from` and progress).
   const trail = isTrailLevel(level.lesson.id);
   const nextTrail = nextTrailLevel(level, museum);
-  const chapters: ChapterLevels[] = getBook(museum)
-    .chapters.map((c) => ({
+  const chapters: ChapterLevels[] = allChapters(museum)
+    .map((c) => ({
       id: c.id,
       levels: c.works.flatMap((w) => (w.level ? [{ levelId: w.level.id, title: w.title }] : [])),
     }))

@@ -20,6 +20,11 @@ export type Artwork = {
   dimensions?: string;
   /** Link to the work on the museum's own site. */
   museumUrl?: string;
+  /**
+   * A bonus work kept in another museum nearby (PRODUCT.md "Bonus: a small
+   * museum next door"): its label names that museum and links there.
+   */
+  venue?: { name: string; callName: string };
 };
 
 /** Someone who can speak in a content file (optional `speakers` map). */
@@ -325,4 +330,37 @@ export type Catalogue = {
   modules: CatalogueModule[];
   /** "Beyond the 15": the Louvre's; optional for other museums. */
   appendix?: { id: "beyond"; slug: string; title: string; works: CatalogueWork[] };
+  /** Optional bonus page: works from a small museum next door, outside the museum's 100. */
+  bonus?: CatalogueBonus;
+};
+
+/**
+ * PRODUCT.md "Bonus: a small museum next door": a small museum whose few
+ * famous works are merged into a bigger museum's book as a starred bonus page
+ * (the Galleria dell'Accademia's David in the Uffizi's book). Its works are
+ * not counted in the 100, not on the map and not in the gallery walk.
+ */
+export type CatalogueBonus = {
+  id: "bonus";
+  slug: string;
+  title: string;
+  /** One or two sentences under the title: where the works really are. */
+  intro: string;
+  venue: {
+    /** "Galleria dell'Accademia" */
+    name: string;
+    /** In running text and on the label link: "Accademia" ("View at the Accademia"). */
+    callName: string;
+    city: string;
+    /** The room or spot in that museum ("Tribune"), from its own site. */
+    place: string;
+    /** That museum's home page. */
+    url: string;
+    /** Every bonus work's museumUrl starts with this. */
+    urlPrefix: string;
+  };
+  /** Chapters whose page ends with a card pointing here ("08"). */
+  linkFrom: string[];
+  /** Each bonus work has location null and display "on-display" (it is on view, just elsewhere). */
+  works: CatalogueWork[];
 };

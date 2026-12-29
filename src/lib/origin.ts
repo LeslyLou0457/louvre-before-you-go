@@ -1,7 +1,7 @@
 // Where a level was opened from, so finishing or leaving it goes back there
 // (PRODUCT.md "Structure and navigation": "A level or round finished from a
 // module returns to that module"). Carried in the URL as `?from=09`,
-// `?from=beyond` or `?from=cover`, or a chapter's gallery walk as
+// `?from=beyond`, `?from=bonus` (the bonus page) or `?from=cover`, or a chapter's gallery walk as
 // `?from=gallery-09` (a chapter origin that returns to the corridor), or an
 // artist's page in the artist index as `?from=artist-caravaggio`; no `from` means the "Start here" trail,
 // which is where every level opened before 0.6 returns. Nothing is stored.
@@ -13,7 +13,7 @@ export type Origin =
   | { kind: "chapter"; id: string; gallery?: boolean }
   | { kind: "artist"; id: string };
 
-const CHAPTER = /^(0[1-9]|1[0-5]|beyond)$/;
+const CHAPTER = /^(0[1-9]|1[0-5]|beyond|bonus)$/;
 const GALLERY = /^gallery-(0[1-9]|1[0-5]|beyond)$/;
 const ARTIST = /^artist-([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
@@ -51,7 +51,7 @@ export function originLabel(o: Origin): string {
   if (o.kind === "cover") return "Back to the cover";
   if (o.kind === "artist") return "Back to the artist";
   if (o.kind === "chapter" && o.gallery) return "Back to the gallery";
-  if (o.kind === "chapter") return o.id === "beyond" ? "Back to the appendix" : `Back to Chapter ${o.id}`;
+  if (o.kind === "chapter") return o.id === "beyond" ? "Back to the appendix" : o.id === "bonus" ? "Back to the bonus" : `Back to Chapter ${o.id}`;
   return "Back to the journey";
 }
 

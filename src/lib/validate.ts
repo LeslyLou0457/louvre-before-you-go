@@ -50,6 +50,11 @@ export function validateContent(data: unknown, file: string): Report {
     const v = d.artwork?.[k];
     if (v !== undefined && typeof v !== "string") err(`artwork.${k} must be a string`);
   }
+  // Optional venue: a bonus work kept in another museum (PRODUCT.md "Bonus: a small museum next door").
+  const venue = (d.artwork as { venue?: { name?: unknown; callName?: unknown } } | undefined)?.venue;
+  if (venue !== undefined && !(venue && isNonEmptyString(venue.name) && isNonEmptyString(venue.callName))) {
+    err("artwork.venue needs name and callName");
+  }
   // Optional speakers map.
   const speakers = d.speakers ?? {};
   if (d.speakers !== undefined && (typeof d.speakers !== "object" || Array.isArray(d.speakers))) {
