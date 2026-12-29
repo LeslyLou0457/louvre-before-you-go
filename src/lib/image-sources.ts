@@ -510,4 +510,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-the-yellow-house": "https://www.vangoghmuseum.nl/en/collection/s0032V1962",
   "vgm-gauguins-chair": "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
   "vgm-irises": "https://www.vangoghmuseum.nl/en/collection/s0050V1962",
+  "vgm-wheatfield-under-thunderclouds": "https://www.vangoghmuseum.nl/en/collection/s0106V1962",
 };
