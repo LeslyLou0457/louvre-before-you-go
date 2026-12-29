@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-evening-after-millet",
+    "title": "Evening (after Millet)",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "image": "/images/vgm-evening-after-millet.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "74.2 × 93 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0174V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-evening-after-millet-1",
+      "order": 1,
+      "title": "Translating Millet",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A peasant couple in the evening. He weaves a basket; she sews. Between them a baby sleeps in a cradle, and a lamp hangs from a pole.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saint-Rémy, autumn 1889. A quiet evening, in someone else's design and my own colours."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "At the clinic in Saint-Rémy, Theo sent Vincent reproductions of works by Jean-François Millet, the French painter of peasant life he had long admired.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What would he do with a black-and-white print?",
+          "choices": [
+            {
+              "label": "Copy it exactly, in shades of grey",
+              "next": "b1a"
+            },
+            {
+              "label": "Improvise colour on it",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Trace it for an etching",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not grey.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A copy usually keeps the original's look.",
+            "truth": "He put the black-and-white print in front of him and improvised colour on it, searching his memory of the painters' own colours.",
+            "evidence": "His letter of 19 September 1889 (letter 607), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He put the black-and-white print in front of him and improvised colour on it, searching his memory of the painters' own colours.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not an etching.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Prints are often made from prints.",
+            "truth": "He put the black-and-white print in front of him and improvised colour on it, searching his memory of the painters' own colours.",
+            "evidence": "His letter of 19 September 1889 (letter 607), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Start with the light.",
+          "spot": {
+            "say": "Find the lamp.",
+            "box": {
+              "x": 0.46,
+              "y": 0.06,
+              "w": 0.18,
+              "h": 0.18
+            },
+            "found": "A small oil lamp, with rings of light around it."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "He said this was less like copying and more like what?",
+          "choices": [
+            {
+              "label": "Translating into another language",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Practising scales on a piano",
+              "next": "b2a"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not music.",
+          "correction": {
+            "verdict": "Translating",
+            "tempting": "Practice is what copies are for.",
+            "truth": "Painting from Millet's drawings, he wrote, was much more translating them into another tongue than copying them.",
+            "evidence": "His letter of c. 2 November 1889 (letter 613), in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Painting from Millet's drawings, he wrote, was much more translating them into another tongue than copying them.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "When it was done, he wrote to Theo:",
+          "letter": {
+            "postmark": [
+              "Saint-Rémy",
+              "Nov",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "it seems to me that painting from these drawings of Millet's is much more translating them into another tongue than copying them",
+            "cite": "Vincent to Theo, Saint-Rémy, c. 2 November 1889 (letter 613), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/20/613.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the same letter, what colour did he give the lamplight?",
+          "choices": [
+            {
+              "label": "Deep red",
+              "next": "b3a"
+            },
+            {
+              "label": "Pale lemon",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pure white",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The red is elsewhere.",
+          "correction": {
+            "verdict": "Pale lemon",
+            "tempting": "Lamplight can glow red.",
+            "truth": "Violets and tender lilacs, he wrote, with the lamplight pale lemon, the orange glow of the fire and the man in red ochre.",
+            "evidence": "His letter of c. 2 November 1889 (letter 613), in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Violets and tender lilacs, he wrote, with the lamplight pale lemon, the orange glow of the fire and the man in red ochre.",
+          "next": "s2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Warmer than white.",
+          "correction": {
+            "verdict": "Pale lemon",
+            "tempting": "A bright light looks white.",
+            "truth": "Violets and tender lilacs, he wrote, with the lamplight pale lemon, the orange glow of the fire and the man in red ochre.",
+            "evidence": "His letter of c. 2 November 1889 (letter 613), in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "One more member of the family, by the fire.",
+          "spot": {
+            "say": "Find the cat.",
+            "box": {
+              "x": 0.04,
+              "y": 0.46,
+              "w": 0.1,
+              "h": 0.13
+            },
+            "found": "A cat, keeping warm."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He hoped Jo would see it. Today his evening after Millet belongs to the Van Gogh Museum.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Millet gave me the words. I gave them violets, lilacs and a lemon-yellow lamp."
+          }
+        }
+      },
+      "takeaway": "At Saint-Rémy in 1889 he painted Millet's black-and-white Evening in colour: violets, lilacs, a pale lemon lamp. Not copying, he said, but translating into another tongue.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0174V1962",
+        "https://www.webexhibits.org/vangogh/letter/20/607.htm",
+        "https://www.webexhibits.org/vangogh/letter/20/611.htm",
+        "https://www.webexhibits.org/vangogh/letter/20/613.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

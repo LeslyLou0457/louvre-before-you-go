@@ -536,4 +536,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-the-langlois-bridge": "https://www.vangoghmuseum.nl/en/collection/s0027V1962",
   "vgm-view-of-arles-with-irises": "https://www.vangoghmuseum.nl/en/collection/s0037V1962",
   "vgm-self-portrait-or-portrait-of-theo-van": "https://www.vangoghmuseum.nl/en/collection/s0157V1962",
+  "vgm-evening-after-millet": "https://www.vangoghmuseum.nl/en/collection/s0174V1962",
 };
