@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-maiastra",
+    "title": "Maiastra",
+    "artist": "Constantin Brancusi",
+    "year": "1910–12",
+    "image": "/images/moma-maiastra.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "White marble on three-part limestone pedestal (middle section: Double Caryatid, c. 1908)",
+    "dimensions": "bird 55.9 cm; pedestal 177.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/81018"
+  },
+  "speakers": {
+    "brancusi": {
+      "name": "Constantin Brancusi",
+      "kind": "artist",
+      "avatar": "brancusi"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-maiastra-1",
+      "order": 1,
+      "title": "A magic bird on a tower",
+      "start": "n1",
+      "narrator": "brancusi",
+      "takeaway": "Maiastra (1910–12) is Brancusi's first bird sculpture, named after a magical bird of Romanian folklore. The white marble bird, with breast swelling and beak open, stands on a tall limestone pedestal whose middle part is another sculpture of his, Double Caryatid. Over the following decades his birds grew ever simpler, ending in the sleek Bird in Space. MoMA received Maiastra in 1953 from the estate of Katherine S. Dreier.",
+      "sources": [
+        "https://www.moma.org/collection/works/81018",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://www.theartstory.org/artist/brancusi-constantin/",
+        "https://www.westsidespirit.com/city-arts/pure-sculpture-PVNP1320180810180819996",
+        "https://www.themagazineantiques.com/article/radical-modernist-and-a-shepherd-at-heart/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a tall stack of pale stone stands a small white marble bird. It puffs out its breast and lifts its head, beak open, as if about to sing.",
+          "voice": {
+            "speaker": "brancusi",
+            "kind": "imagined",
+            "text": "In the stories of my village, there was a magic bird. I gave it a body of marble."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who or what is Maiastra?",
+          "choices": [
+            {
+              "label": "A Roman goddess",
+              "next": "b1a"
+            },
+            {
+              "label": "A magical bird of Romanian folklore",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Brancusi's pet canary",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No; it's a bird from folk tales.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds grand and ancient.",
+            "truth": "A magical bird of Romanian folklore.",
+            "evidence": "The Art Story; West Side Spirit."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Brancusi, born in rural Romania, named it after the magic bird of folk tales.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A real bird, maybe, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a lifelike little bird.",
+            "truth": "A magical bird of Romanian folklore.",
+            "evidence": "The Art Story; West Side Spirit."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where does Maiastra stand among Brancusi's birds?",
+          "choices": [
+            {
+              "label": "It is his first bird",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is his last bird",
+              "next": "b2b"
+            },
+            {
+              "label": "It is his only bird",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Later birds lost their details step by step, ending in the sleek Bird in Space.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite: it comes first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks finished and grand.",
+            "truth": "It is his first bird.",
+            "evidence": "The Art Story; West Side Spirit."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He made many birds over decades.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the one here.",
+            "truth": "It is his first bird.",
+            "evidence": "The Art Story; West Side Spirit."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the tall base the bird stands on?",
+          "choices": [
+            {
+              "label": "A plain museum plinth",
+              "next": "b3a"
+            },
+            {
+              "label": "A tree trunk",
+              "next": "b3b"
+            },
+            {
+              "label": "Stone blocks around another of his sculptures",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Brancusi made it; it is part of the work.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums put sculptures on plinths.",
+            "truth": "Limestone blocks with another sculpture of his.",
+            "evidence": "MoMA; West Side Spirit."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is stone, not wood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A bird on a trunk would be natural.",
+            "truth": "Limestone blocks with another sculpture of his.",
+            "evidence": "MoMA; West Side Spirit."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The middle part is his Double Caryatid, between two limestone blocks.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Maiastra come to MoMA?",
+          "choices": [
+            {
+              "label": "Brancusi sold it to MoMA",
+              "next": "b4a"
+            },
+            {
+              "label": "Bequeathed by Katherine S. Dreier",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "As a gift from Romania",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It came from a collector's estate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes sold to museums.",
+            "truth": "Bequeathed by Katherine S. Dreier.",
+            "evidence": "MoMA; West Side Spirit; The Magazine Antiques."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The collector left it to MoMA; it arrived in 1953."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Brancusi was Romanian.",
+            "truth": "Bequeathed by Katherine S. Dreier.",
+            "evidence": "MoMA; West Side Spirit; The Magazine Antiques."
+          }
+        }
+      }
+    }
+  ]
+}

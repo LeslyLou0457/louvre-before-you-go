@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-moon",
+    "title": "The Moon",
+    "artist": "Tarsila do Amaral",
+    "year": "1928",
+    "image": "/images/moma-the-moon.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "110 × 110 cm",
+    "museumUrl": "https://www.moma.org/collection/works/199984"
+  },
+  "speakers": {
+    "tarsila": {
+      "name": "Tarsila do Amaral",
+      "kind": "artist",
+      "avatar": "tarsila",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-moon-1",
+      "order": 1,
+      "title": "A moon over Brazil",
+      "start": "n1",
+      "narrator": "tarsila",
+      "takeaway": "Tarsila do Amaral painted The Moon in 1928, the same year as Abaporu, the painting that set off the anthropophagic movement: Brazilian art that \"devours\" European modernism and makes something new. She had studied with Fernand Léger in Paris. MoMA bought The Moon in 2019, after its 2018 Tarsila retrospective; it was the first painting by her in the collection.",
+      "sources": [
+        "https://www.moma.org/collection/works/199984",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Tarsila_do_Amaral",
+        "https://en.wikipedia.org/wiki/Abaporu",
+        "https://en.wikipedia.org/wiki/Anthropophagic_movement",
+        "https://www.theartnewspaper.com/gallery/top-five-acquisitions-of-the-month",
+        "https://www.jb.com.br/cultura/2019/02/985258-moma-compra--a-lua---de-tarsila-do-amaral.html",
+        "https://diariodonordeste.verdesmares.com.br/verso/museu-de-arte-moderna-de-nova-york-compra-obra-a-lua-de-tarsila-do-amaral-1.2069301"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Waves of blue, green and white roll under a night sky. A yellow crescent moon hangs in the dark. One lone green shape stands on the hill.",
+          "voice": {
+            "speaker": "tarsila",
+            "kind": "imagined",
+            "text": "A moon, a night, a figure. In 1928 I painted Brazil the way I dreamed it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which famous painting did Tarsila also make in 1928?",
+          "choices": [
+            {
+              "label": "The Scream",
+              "next": "b1a"
+            },
+            {
+              "label": "The Persistence of Memory",
+              "next": "b1b"
+            },
+            {
+              "label": "Abaporu",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is Edvard Munch, 1893.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Another strange, dreamlike figure.",
+            "truth": "Abaporu.",
+            "evidence": "Wikipedia; Jornal do Brasil."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Dalí's melting clocks came in 1931.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Also dreamlike, also at MoMA.",
+            "truth": "Abaporu.",
+            "evidence": "Wikipedia; Jornal do Brasil."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. 1928 also gave us Abaporu, a huge figure with enormous feet beside a cactus.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Abaporu inspired a manifesto. What was it called?",
+          "choices": [
+            {
+              "label": "The Anthropophagic (Cannibal) Manifesto",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Futurist Manifesto",
+              "next": "b2b"
+            },
+            {
+              "label": "The Surrealist Manifesto",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Brazilian art should \"devour\" European modernism and make something new.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was Italian, 1909.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The most famous art manifesto.",
+            "truth": "The Anthropophagic Manifesto.",
+            "evidence": "Wikipedia; Jornal do Brasil; MoMA."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That was André Breton, Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tarsila did meet Surrealism in Paris.",
+            "truth": "The Anthropophagic Manifesto.",
+            "evidence": "Wikipedia; Jornal do Brasil; MoMA."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whose student was Tarsila in Paris?",
+          "choices": [
+            {
+              "label": "Pablo Picasso",
+              "next": "b3a"
+            },
+            {
+              "label": "Fernand Léger",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She knew his art, but studied with Léger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The most famous modernist in Paris.",
+            "truth": "Fernand Léger.",
+            "evidence": "Wikipedia; MoMA."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Look at the smooth, rounded forms; she learned from him.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Monet was old and painting water lilies at Giverny.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A big name in French painting.",
+            "truth": "Fernand Léger.",
+            "evidence": "Wikipedia; MoMA."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When did The Moon come to MoMA?",
+          "choices": [
+            {
+              "label": "In 1929, the year MoMA opened",
+              "next": "b4a"
+            },
+            {
+              "label": "In the 1950s",
+              "next": "b4b"
+            },
+            {
+              "label": "In 2019",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Far later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "MoMA was born just after it was painted.",
+            "truth": "2019.",
+            "evidence": "The Art Newspaper; MoMA."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That is when the Feffer family in São Paulo acquired it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many MoMA icons arrived then.",
+            "truth": "2019.",
+            "evidence": "The Art Newspaper; Jornal do Brasil; MoMA."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. After MoMA's 2018 Tarsila retrospective, it bought The Moon: its first painting by her."
+        }
+      }
+    }
+  ]
+}

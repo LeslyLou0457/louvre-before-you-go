@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-dutch-interior-i",
+    "title": "Dutch Interior (I)",
+    "artist": "Joan Miró",
+    "year": "1928",
+    "image": "/images/moma-dutch-interior-i.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "91.8 × 73 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79023"
+  },
+  "speakers": {
+    "miro": {
+      "name": "Joan Miró",
+      "kind": "artist",
+      "avatar": "miro"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-dutch-interior-i-1",
+      "order": 1,
+      "title": "A lute player, transformed",
+      "start": "n1",
+      "narrator": "miro",
+      "takeaway": "On a 1928 trip to the Netherlands Miró saw Dutch Golden Age paintings and bought postcard reproductions. Back at his family's farm at Montroig in Catalonia he turned Hendrick Sorgh's Lute Player into Dutch Interior (I): the lute player becomes a huge white shape with a red face, and the dog and cat become floating creatures in flat, bright colour. It is the first of three Dutch Interiors.",
+      "sources": [
+        "https://www.moma.org/collection/works/79023",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://www.theartstory.org/artist/miro-joan/",
+        "https://en.wikipedia.org/wiki/Dutch_Interiors",
+        "https://www.codart.nl/guide/agenda/mir-jan-steen/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A giant white shape with a small red face plays an orange lute. Around it float a dog, a cat, birds and strange little creatures on green and brown.",
+          "voice": {
+            "speaker": "miro",
+            "kind": "imagined",
+            "text": "I started from a quiet Dutch room. Then I let everything in it grow, shrink and float."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which old painting is this based on?",
+          "choices": [
+            {
+              "label": "Vermeer's The Milkmaid",
+              "next": "b1a"
+            },
+            {
+              "label": "Hendrick Sorgh's Lute Player",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt's Night Watch",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Famous and Dutch, but not this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The best-known Dutch interior.",
+            "truth": "Hendrick Sorgh's Lute Player.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A young man plays the lute to a woman, with a dog and a cat nearby.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Also in the Rijksmuseum, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Rijksmuseum's star painting.",
+            "truth": "Hendrick Sorgh's Lute Player.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Miró take the Dutch paintings home with him?",
+          "choices": [
+            {
+              "label": "He made careful copies in the museum",
+              "next": "b2a"
+            },
+            {
+              "label": "From photographs in a book",
+              "next": "b2b"
+            },
+            {
+              "label": "As postcards",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He drew later, at home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Art students copied in museums.",
+            "truth": "As postcards.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a book: picture postcards.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists often worked from books.",
+            "truth": "As postcards.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He bought colour postcard reproductions on his 1928 trip.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Miró paint it?",
+          "choices": [
+            {
+              "label": "On his family's farm in Catalonia",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In Amsterdam",
+              "next": "b3b"
+            },
+            {
+              "label": "In a Paris studio",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. At Montroig, near Barcelona, in the second half of 1928.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He only visited the Netherlands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title says Dutch.",
+            "truth": "On his family's farm in Catalonia.",
+            "evidence": "MoMA; The Art Story; Rijksmuseum."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He worked in Paris too, but not on this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris was the centre of Surrealism.",
+            "truth": "On his family's farm in Catalonia.",
+            "evidence": "MoMA; The Art Story; Rijksmuseum."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many Dutch Interiors did Miró paint?",
+          "choices": [
+            {
+              "label": "One",
+              "next": "b4a"
+            },
+            {
+              "label": "Twelve",
+              "next": "b4b"
+            },
+            {
+              "label": "Three",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The \"(I)\" in the title gives it away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We only see one here.",
+            "truth": "Three.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists often made long series.",
+            "truth": "Three.",
+            "evidence": "The Art Story; Wikipedia; Rijksmuseum."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Today they are at MoMA, the Peggy Guggenheim Collection in Venice and the Met."
+        }
+      }
+    }
+  ]
+}

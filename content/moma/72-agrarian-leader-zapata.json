@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-agrarian-leader-zapata",
+    "title": "Agrarian Leader Zapata",
+    "artist": "Diego Rivera",
+    "year": "1931",
+    "image": "/images/moma-agrarian-leader-zapata.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Fresco on reinforced cement in galvanized-steel framework",
+    "dimensions": "238.1 × 188 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80682"
+  },
+  "speakers": {
+    "rivera": {
+      "name": "Diego Rivera",
+      "kind": "artist",
+      "avatar": "rivera"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-agrarian-leader-zapata-1",
+      "order": 1,
+      "title": "A wall you can carry",
+      "start": "n1",
+      "narrator": "rivera",
+      "takeaway": "For his 1931 MoMA show, Diego Rivera painted \"portable\" frescoes: wet plaster on heavy cement panels in steel frames, made in a studio inside the museum in about six weeks. Agrarian Leader Zapata shows Emiliano Zapata, hero of the Mexican Revolution, dressed in white like the farmworkers he led, holding a machete and the reins of a white horse; a dead enemy lies at his feet. The show drew some 57,000 to 60,000 visitors.",
+      "sources": [
+        "https://www.moma.org/collection/works/80682",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Diego_Rivera",
+        "https://www.theartstory.org/artist/rivera-diego/",
+        "https://www.theartnewspaper.com/2011/11/01/riveras-moma-murals-revisited",
+        "https://wnyc.org/story/206596-diego-rivera-murals-museum-modern-art/",
+        "https://theweek.com/articles/479618/exhibit-week-diego-rivera-murals-museum-modern-art",
+        "https://www.wsws.org/en/articles/2011/12/rive-d21.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in white farm clothes holds a curved blade and the reins of a tall white horse. Men with tools crowd behind him. At his feet lies a fallen man.",
+          "voice": {
+            "speaker": "rivera",
+            "kind": "imagined",
+            "text": "My walls could not travel to New York. So I painted new ones that could."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How could a fresco, painted on a wall, go to a museum?",
+          "choices": [
+            {
+              "label": "It was cut out of a wall in Mexico",
+              "next": "b1a"
+            },
+            {
+              "label": "It is really a painting on canvas",
+              "next": "b1b"
+            },
+            {
+              "label": "He painted it on a movable panel",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No; he painted it new, in New York.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some old frescoes were moved that way.",
+            "truth": "He painted it on a movable panel.",
+            "evidence": "MoMA; WNYC; The Art Newspaper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is true fresco, on cement.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It hangs like a big painting.",
+            "truth": "He painted it on a movable panel.",
+            "evidence": "MoMA; WNYC."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Fresco on reinforced cement in a steel frame: a \"portable mural\" weighing hundreds of pounds.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Rivera paint his MoMA murals?",
+          "choices": [
+            {
+              "label": "In a studio inside MoMA",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In his studio in Mexico City",
+              "next": "b2b"
+            },
+            {
+              "label": "Outdoors on Fifth Avenue",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. On the museum's sixth floor, in about six weeks before the 1931 show.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The heavy panels were made in New York.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lived and worked in Mexico.",
+            "truth": "In a studio inside MoMA.",
+            "evidence": "The Art Newspaper; WNYC; WSWS."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No; indoors, upstairs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Murals are often painted on outside walls.",
+            "truth": "In a studio inside MoMA.",
+            "evidence": "The Art Newspaper; WNYC; WSWS."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was Emiliano Zapata?",
+          "choices": [
+            {
+              "label": "A Spanish conquistador",
+              "next": "b3a"
+            },
+            {
+              "label": "A hero of the Mexican Revolution",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A famous bullfighter",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite: he fought for Mexico's farmers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A man with a horse and a blade.",
+            "truth": "A hero of the Mexican Revolution.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A revolutionary leader of the peasants; Rivera painted him again and again.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The white outfit and the drama.",
+            "truth": "A hero of the Mexican Revolution.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Besides the machete, what is Zapata holding?",
+          "choices": [
+            {
+              "label": "A rifle",
+              "next": "b4a"
+            },
+            {
+              "label": "A flag",
+              "next": "b4b"
+            },
+            {
+              "label": "The reins of a white horse",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The men behind carry tools, not rifles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Revolutionaries carried guns.",
+            "truth": "The reins of a white horse.",
+            "evidence": "The photo; The Week (The New Yorker)."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No flag here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A classic hero pose.",
+            "truth": "The reins of a white horse.",
+            "evidence": "The photo; The Week (The New Yorker)."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The horse belonged to the enemy lying dead at his feet."
+        }
+      }
+    }
+  ]
+}

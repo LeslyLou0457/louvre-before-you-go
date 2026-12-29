@@ -479,6 +479,14 @@
 //   guimard      Hector Guimard, photograph of 1907: wavy dark hair, short greying beard, bow tie.
 //   leger        Fernand Léger, photograph of c. 1916-20s: broad face, short dark hair, thick moustache.
 //   schiele      Egon Schiele, photographs of 1914: dark hair brushed up, gaunt face.
+//   delaunay     Robert Delaunay, portrait photograph of the 1910s: dark hair swept back in a wave.
+//   kandinsky    Wassily Kandinsky, photographs of the 1910s-20s: greying hair, pince-nez, short beard.
+//   tarsila      Tarsila do Amaral, 1920s photographs and self-portraits: sleek parted black hair, drop earrings, red coat.
+//   iwatani      Toru Iwatani, 2000s-2010s photographs: short grey hair, dark-framed glasses.
+//   rivera       Diego Rivera, 1920s-30s photographs: heavy-set, round face, big heavy-lidded eyes, swept-back dark hair.
+//   miro         Joan Miró, 1920s-30s photographs: round face, dark hair combed back, clean-shaven, neat suit.
+//   brancusi     Constantin Brancusi, 1920s-50s studio photographs: bushy grey hair, long full beard, white smock.
+//   balla        Giacomo Balla, 1910s photographs: moustache, short pointed beard; Futurist "antineutral" clothes.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

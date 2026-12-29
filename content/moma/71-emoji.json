@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-emoji",
+    "title": "Emoji",
+    "artist": "Shigetaka Kurita",
+    "year": "1998–1999",
+    "image": "/images/moma-emoji.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Digital image",
+    "dimensions": "dimensions variable",
+    "museumUrl": "https://www.moma.org/collection/works/196070"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-emoji-1",
+      "order": 1,
+      "title": "176 tiny pictures",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Shigetaka Kurita, on NTT DoCoMo's i-mode team in Japan, designed a set of 176 emoji, released in 1999, each on a grid of just 12 × 12 pixels. He drew ideas from manga, weather symbols, Chinese characters and signs. \"Emoji\" is Japanese for picture + character; it has nothing to do with \"emotion\". Short phone messages could sound cold, and a little picture softened the tone. MoMA received the set from NTT DOCOMO in 2016.",
+      "sources": [
+        "https://www.moma.org/collection/works/196070",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Emoji",
+        "https://en.wikipedia.org/wiki/Shigetaka_Kurita",
+        "https://www.hurriyetdailynews.com/smiley-faced-success-for-japans-emoji-creator--107400",
+        "https://www.ksl.com/article/45882737",
+        "https://www.dazeddigital.com/artsandculture/article/33492/1/moma-adds-the-original-emojis-to-its-permanent-collection",
+        "https://livescience.com/56664-original-emoji-acquired-by-museum-of-modern-art.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A sun, an umbrella, a heart, a little face with a box mouth. Each tiny picture is made of a handful of coloured squares. Phones in Japan showed them from 1999.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "These 176 little pictures started a language the whole world now types."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the Japanese word \"emoji\" mean?",
+          "choices": [
+            {
+              "label": "Emotion icon",
+              "next": "b1a"
+            },
+            {
+              "label": "Picture + character",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Small face",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It sounds like \"emotion\", but that's a coincidence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many emoji show feelings.",
+            "truth": "Picture + character.",
+            "evidence": "Wikipedia; AP."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. \"E\" means picture and \"moji\" means letter or character.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Faces are only a few of them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The smiley is the most famous.",
+            "truth": "Picture + character.",
+            "evidence": "Wikipedia; AP."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How big was each of Kurita's emoji?",
+          "choices": [
+            {
+              "label": "100 × 100 pixels",
+              "next": "b2a"
+            },
+            {
+              "label": "One single pixel",
+              "next": "b2b"
+            },
+            {
+              "label": "12 × 12 pixels",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far too big for 1999 phone screens.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Today's emoji look smooth and detailed.",
+            "truth": "12 × 12 pixels.",
+            "evidence": "Wikipedia; AP; Dazed; Live Science."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "You could not draw anything with one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are tiny.",
+            "truth": "12 × 12 pixels.",
+            "evidence": "Wikipedia; AP; Dazed; Live Science."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Just 144 squares each, for small phone screens.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Kurita find ideas for his pictures?",
+          "choices": [
+            {
+              "label": "Manga, weather symbols and signs",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Egyptian hieroglyphs",
+              "next": "b3b"
+            },
+            {
+              "label": "Famous paintings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Comic-book symbols, weather icons, Chinese characters and public signs.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Picture writing, but not his source.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The oldest picture writing.",
+            "truth": "Manga, weather symbols, kanji and signs.",
+            "evidence": "Wikipedia; AFP; AP."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are in an art museum now.",
+            "truth": "Manga, weather symbols, kanji and signs.",
+            "evidence": "Wikipedia; AFP; AP."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why did short phone messages need emoji?",
+          "choices": [
+            {
+              "label": "To save money on texts",
+              "next": "b4a"
+            },
+            {
+              "label": "To soften the tone",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Because phones had no letters",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The real problem was tone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Messages were short and limited.",
+            "truth": "To soften the tone.",
+            "evidence": "AP; AFP."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A blunt line could sound rude; a smiley or heart made it friendly."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Phones could show text.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Early phones had few characters.",
+            "truth": "To soften the tone.",
+            "evidence": "AP; AFP."
+          }
+        }
+      }
+    }
+  ]
+}

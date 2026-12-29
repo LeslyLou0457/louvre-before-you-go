@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-guitar",
+    "title": "Guitar",
+    "artist": "Pablo Picasso",
+    "year": "1914",
+    "image": "/images/moma-guitar.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Ferrous sheet metal and wire",
+    "dimensions": "77.5 × 35 × 19.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80934"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-guitar-1",
+      "order": 1,
+      "title": "A guitar you can't play",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "Picasso's Guitar (1914) is cut and bent from sheet metal and held with wire. It remakes in metal his earlier cardboard Maquette for Guitar (1912), the first sculpture assembled from separate parts instead of carved or modelled. Picasso gave both guitars to MoMA; in 2011 the museum built a whole exhibition around them.",
+      "sources": [
+        "https://www.moma.org/collection/works/80934",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://www.theartstory.org/artist/picasso-pablo/",
+        "https://www.studiointernational.com/picasso-guitars-1912-1914/",
+        "https://artobserved.com/2011/03/go-see-new-york-picasso-guitars-1912-1914-at-the-moma-through-june-06-2011/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Flat brown panels, bent and joined, make a guitar shape on the wall. Its round sound hole sticks out instead of going in.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "No wood, no strings, no music. And still, you see a guitar."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is this Guitar made of?",
+          "choices": [
+            {
+              "label": "Carved wood",
+              "next": "b1a"
+            },
+            {
+              "label": "Cast bronze",
+              "next": "b1b"
+            },
+            {
+              "label": "Sheet metal and wire",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Real guitars are wood, but this one is not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is what guitars are made of.",
+            "truth": "Sheet metal and wire.",
+            "evidence": "MoMA; Studio International; Art Observed."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Metal, yes, but cut sheets, not a casting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most metal sculptures were bronze casts.",
+            "truth": "Sheet metal and wire.",
+            "evidence": "MoMA; Studio International; Art Observed."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Ferrous (iron-based) sheet metal, cut, bent and wired together.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What came before this metal Guitar?",
+          "choices": [
+            {
+              "label": "A cardboard version",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A real guitar he took apart",
+              "next": "b2b"
+            },
+            {
+              "label": "A marble statue",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His Maquette for Guitar, of cardboard, paper, string and wire, also at MoMA.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No; he built it from scratch.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like guitar pieces.",
+            "truth": "A cardboard version.",
+            "evidence": "The Art Story; Studio International; Art Observed."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Nothing carved here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sculptors often made a version in stone.",
+            "truth": "A cardboard version.",
+            "evidence": "The Art Story; Studio International; Art Observed."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why were Picasso's guitars so new as sculpture?",
+          "choices": [
+            {
+              "label": "They were the biggest sculptures yet",
+              "next": "b3a"
+            },
+            {
+              "label": "They were assembled from separate parts",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They could actually be played",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Small: this one is under 80 cm tall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Groundbreaking\" can sound like huge.",
+            "truth": "They were assembled from separate parts.",
+            "evidence": "The Art Story; Studio International; Art Observed."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Not carved or modelled, but built up from pieces, like a 3D collage.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No strings, no music.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are guitars.",
+            "truth": "They were assembled from separate parts.",
+            "evidence": "The Art Story; Studio International; Art Observed."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the metal Guitar come to MoMA?",
+          "choices": [
+            {
+              "label": "MoMA bought it at auction",
+              "next": "b4a"
+            },
+            {
+              "label": "It was found after his death",
+              "next": "b4b"
+            },
+            {
+              "label": "Picasso gave it himself",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Picassos sold at auction.",
+            "truth": "Picasso gave it.",
+            "evidence": "MoMA; Studio International; Art Observed."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He gave it while alive, in 1971.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many works surfaced after artists died.",
+            "truth": "Picasso gave it.",
+            "evidence": "MoMA; Studio International; Art Observed."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The metal and the cardboard guitars were both gifts of the artist."
+        }
+      }
+    }
+  ]
+}

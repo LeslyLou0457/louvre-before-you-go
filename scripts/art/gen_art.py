@@ -2439,6 +2439,114 @@ g += S("M84,124 C88,130 92,132 96,132", "#C8A088", 1.4, .5) + S("M116,124 C112,1
 g += nose(114, "#C89478")
 NEW["schiele"] = (g, eyes(104, s=2.6, c="#3A3A40"), mouth(138, "#A86A62"))
 
+# --- Robert Delaunay: portrait photograph of the 1910s: thick dark hair swept back in a high wave,
+# clean-shaven oval face, dark eyes; knitted collar and tweed jacket.
+g = P(SH, "#4A4038") + P("M84,166 C90,176 110,176 116,166 L118,182 C108,188 92,188 82,182Z", "#8A8278")
+g += P(NECK, "#E2BEA0")
+g += P(FACE, "#E6C4A6")
+g += P("M64,98 C56,62 76,36 104,38 C130,38 146,60 136,98 C132,80 122,70 106,68 C92,70 80,76 70,90 C68,92 66,95 64,98Z", "#28221E")
+g += P("M66,80 C64,56 80,40 100,40 C116,38 132,42 140,56 C144,66 140,78 136,90 C130,70 116,60 98,60 C84,60 72,68 66,80Z", "#28221E")
+g += S("M79,95 C85,91 91,91 96,94", "#28221E", 3, .95) + S("M104,94 C109,91 115,91 121,95", "#28221E", 3, .95)
+g += nose(114, "#C8947A")
+NEW["delaunay"] = (g, eyes(104, s=2.6, c="#2E2622"), mouth(135, "#A86A62"))
+
+# --- Wassily Kandinsky: photographs of the 1910s-20s: short side-parted greying hair, rimless
+# pince-nez glasses, neat moustache and short pointed beard; dark suit, white collar, tie.
+g = P(SH, "#2A2C32") + P("M86,168 L100,180 L114,168 L112,184 L88,184Z", "#EEEAE2") + P("M97,174 L103,174 L104,190 L96,190Z", "#4A3A5A")
+g += P(NECK, "#E2C0A2")
+g += P(FACE, "#E6C6A8")
+g += P("M66,94 C60,62 82,48 102,48 C122,48 140,62 134,94 C130,78 120,68 106,66 C92,68 80,74 72,86 C70,88 68,91 66,94Z", "#6A605A")
+g += P("M82,140 C86,152 94,160 100,162 C106,160 114,152 118,140 C112,146 106,148 100,148 C94,148 88,146 82,140Z", "#7A6A5E")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,131 104,129 100,129 C96,129 90,131 84,128Z", "#6A5A50")
+g += S("M80,95 C85,92 91,92 96,95", "#5A4E46", 2.4, .9) + S("M104,95 C109,92 115,92 120,95", "#5A4E46", 2.4, .9)
+g += E(88, 104, 9, 7, "none") + S("M79,104 C79,98 97,98 97,104 C97,110 79,110 79,104Z", "#8A8A90", 1.2, .9) + S("M103,104 C103,98 121,98 121,104 C121,110 103,110 103,104Z", "#8A8A90", 1.2, .9) + S("M97,103 C99,101 101,101 103,103", "#8A8A90", 1.2, .9)
+g += nose(114, "#C8967C")
+NEW["kandinsky"] = (g, eyes(104, s=2.2, c="#3A3A44"), mouth(135, "#A86A62"))
+
+# --- Tarsila do Amaral: photographs of the 1920s and her self-portraits: glossy black hair
+# drawn tightly back from a middle parting, strong dark eyebrows, red lips, large drop
+# earrings; red coat (Self-portrait "Manteau rouge", 1923).
+g = P(SH, "#B8303A") + P(NECK, "#E6C2A0")
+g += "".join(P(blob(x, y, 13, 9, 1802 + i, .35, 9), c) for i, (x, y, c) in enumerate([(70, 168, "#9A2028"), (86, 176, "#C8404A"), (114, 176, "#C8404A"), (130, 168, "#9A2028")]))
+g += P(FACE, "#EAC6A4")
+g += P("M66,98 C60,60 82,44 100,44 C118,44 140,60 134,98 C130,78 118,66 100,66 C82,66 70,78 66,98Z", "#141012")
+g += S("M100,45 L100,66", "#3A3034", 1.6, .8) + S("M84,52 C90,50 96,50 99,52", "#3A3438", 1.2, .6) + S("M116,52 C110,50 104,50 101,52", "#3A3438", 1.2, .6)
+g += S("M78,95 C83,87 91,86 96,91", "#141012", 2.8, .95) + S("M104,91 C109,86 117,87 122,95", "#141012", 2.8, .95)
+g += E(69, 121, 2.6, 2.6, "#E8C25A") + E(69, 136, 3.4, 9, "#E8C25A") + E(131, 121, 2.6, 2.6, "#E8C25A") + E(131, 136, 3.4, 9, "#E8C25A")
+g += E(84, 118, 4.5, 2.8, "#D08A76") + E(116, 118, 4.5, 2.8, "#D08A76")
+g += nose(114, "#BC8A68")
+NEW["tarsila"] = (g, eyes(104, s=2.7, c="#1E1614"), mouth(134, "#B8202E"))
+
+# --- Toru Iwatani: press photographs of the 2000s-2010s: short neat grey-black hair, glasses
+# with dark frames, friendly round face, dark jacket and open shirt. (Drawn from well-known
+# photos; a small yellow Pac-Man pin as his badge.)
+g = P(SH, "#2E3440") + P("M88,166 L100,182 L112,166 L110,186 L90,186Z", "#E8E4DC")
+g += P(NECK, "#E4C09C")
+g += P(FACE, "#E8C6A2")
+g += P("M66,94 C62,60 84,48 100,48 C118,48 140,60 134,94 C130,76 120,66 100,64 C84,66 72,76 66,94Z", "#4A4448")
+g += S("M70,74 C80,62 96,58 112,60", "#6A6468", 1.4, .7)
+g += S("M80,94 C85,91 91,91 96,94", "#3A3436", 2.6, .9) + S("M104,94 C109,91 115,91 120,94", "#3A3436", 2.6, .9)
+g += S("M78,104 C78,97 98,97 98,104 C98,111 78,111 78,104Z", "#2A2628", 2.4, .95) + S("M102,104 C102,97 122,97 122,104 C122,111 102,111 102,104Z", "#2A2628", 2.4, .95) + S("M98,103 L102,103", "#2A2628", 2.2, .95)
+g += E(84, 118, 4.5, 2.6, "#D69A84") + E(116, 118, 4.5, 2.6, "#D69A84")
+g += nose(114, "#C6967A")
+g += P("M132,184 L132,184 A7,7 0 1,1 138,178 L132,184Z", "#F2C81E")
+NEW["iwatani"] = (g, eyes(104, s=2.4, c="#2A2422"), mouth(134, "#A8645C"))
+
+# --- Diego Rivera: photographs of the 1920s-30s: very large, heavy-set, broad round face with
+# full cheeks and jowls, big heavy-lidded bulging eyes, dark wavy hair swept back, clean-shaven;
+# loose jacket, wide tie (and often a wide-brimmed hat, left off here).
+g = P("M24,200 C26,168 50,150 100,148 C150,150 174,168 176,200Z", "#5A4A3A") + P("M88,152 L100,170 L112,152 L110,174 L90,174Z", "#EAE2D4") + P("M96,160 L104,160 L106,190 L94,190Z", "#3A5A6A")
+g += P("M70,150 C76,160 124,160 130,150 L128,138 L72,138Z", "#C9966E")
+g += P("M58,104 C56,64 78,48 100,48 C122,48 144,64 142,104 C142,132 126,154 100,156 C74,154 58,132 58,104Z", "#D6A47C")
+g += P("M60,92 C56,58 80,42 102,42 C126,42 146,58 140,94 C136,72 124,60 104,58 C86,58 70,68 64,82 C62,86 61,89 60,92Z", "#2A2220")
+g += S("M72,62 C86,50 104,48 122,54", "#4A3C36", 1.6, .7) + S("M78,56 C92,48 108,48 124,58", "#4A3C36", 1.4, .6)
+g += S("M76,92 C82,88 89,88 94,91", "#2A2220", 3.0, .95) + S("M106,91 C111,88 118,88 124,92", "#2A2220", 3.0, .95)
+g += E(85, 103, 8.5, 6.5, "#F2EEE6") + E(115, 103, 8.5, 6.5, "#F2EEE6")
+g += S("M76,99 C80,95 90,95 94,99", "#9A6A4E", 2.2, .9) + S("M106,99 C110,95 120,95 124,99", "#9A6A4E", 2.2, .9)
+g += E(80, 124, 6, 4, "#D08A70") + E(120, 124, 6, 4, "#D08A70")
+g += S("M70,132 C76,146 88,152 100,152 C112,152 124,146 130,132", "#B88660", 1.6, .6)
+g += nose(118, "#B47E5C")
+NEW["rivera"] = (g, eyes(104, s=3.4, c="#1E1614"), mouth(137, "#9A5A50"))
+
+# --- Joan Miró: photographs of the 1920s-30s (e.g. Man Ray portraits): small and dapper, round
+# face, dark hair combed flat and back from a high forehead, clean-shaven, wide-set dark eyes;
+# neat dark suit, white collar and tie.
+g = P(SH, "#2C2A30") + P("M86,166 L100,180 L114,166 L112,184 L88,184Z", "#F0ECE4") + P("M97,172 L103,172 L105,192 L95,192Z", "#B83A2E")
+g += P(NECK, "#E6C2A0")
+g += P(FACE, "#ECCAA8")
+g += P("M66,92 C62,62 82,50 100,50 C120,50 138,62 134,92 C132,80 126,72 118,68 C106,64 92,64 82,68 C74,72 68,82 66,92Z", "#241E1C")
+g += S("M74,72 C88,62 110,60 128,70", "#4A403C", 1.4, .6)
+g += S("M79,94 C84,91 90,91 95,93", "#241E1C", 2.6, .9) + S("M105,93 C110,91 116,91 121,94", "#241E1C", 2.6, .9)
+g += E(83, 118, 4.5, 2.8, "#D69A84") + E(117, 118, 4.5, 2.8, "#D69A84")
+g += nose(114, "#C6967A")
+NEW["miro"] = (g, eyes(104, s=2.8, c="#1E1614"), mouth(134, "#A8645C"))
+
+# --- Constantin Brancusi: photographs of the 1920s-50s in his Paris studio: thick grey-white hair,
+# long full bushy beard, heavy brows; white workman's smock.
+g = P(SH, "#E2DCCE") + S("M70,168 C80,176 120,176 130,168", "#C8C0B0", 1.6, .8) + P(NECK, "#D8B08C")
+g += P(FACE, "#DEB896")
+g += P("M64,100 C56,62 80,44 100,44 C122,44 146,62 136,100 C134,80 124,66 100,64 C78,66 66,80 64,100Z", "#B4B0A8")
+g += P(blob(70, 70, 10, 14, 1901, .3, 9), "#B4B0A8") + P(blob(130, 70, 10, 14, 1902, .3, 9), "#B4B0A8")
+g += P("M70,118 C70,140 78,170 100,184 C122,170 130,140 130,118 C124,128 116,132 100,132 C84,132 76,128 70,118Z", "#9E9A94")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#86827C")
+g += S("M80,140 C84,156 92,168 100,176", "#7A7670", 1.4, .7) + S("M120,140 C116,156 108,168 100,176", "#7A7670", 1.4, .7)
+g += S("M78,93 C84,88 91,88 96,92", "#8A8680", 4.0, .95) + S("M104,92 C109,88 116,88 122,93", "#8A8680", 4.0, .95)
+g += nose(114, "#B48A6A")
+NEW["brancusi"] = (g, eyes(104, s=2.6, c="#2A2420"), mouth(137, "#9A6A60"))
+
+# --- Giacomo Balla: photographs of the 1910s: dark hair brushed up, neat moustache and short
+# pointed beard; dressed in his own Futurist "antineutral" clothes (bright, clashing colours).
+g = P(SH, "#E8B020") + P("M72,184 C74,174 80,168 88,164 L100,184Z", "#D8402A") + P("M128,184 C126,174 120,168 112,164 L100,184Z", "#2A7AB8")
+g += P("M94,166 L100,174 L106,166 L108,184 L92,184Z", "#1E8A4A")
+g += P(NECK, "#E0BC98")
+g += P(FACE, "#E6C4A0")
+g += P("M66,90 C62,58 82,42 100,42 C120,42 140,56 134,90 C130,72 120,62 104,60 C88,60 76,66 70,78 C68,82 67,86 66,90Z", "#3A2E28")
+g += P("M88,140 C92,156 96,166 100,170 C104,166 108,156 112,140 C108,146 104,148 100,148 C96,148 92,146 88,140Z", "#4A3A32")
+g += P("M84,128 C90,123 100,125 100,126 C100,125 110,123 116,128 C110,131 104,130 100,130 C96,130 90,131 84,128Z", "#4A3A32")
+g += S("M79,94 C84,90 90,90 95,93", "#3A2E28", 2.6, .9) + S("M105,93 C110,90 116,90 121,94", "#3A2E28", 2.6, .9)
+g += nose(114, "#C29274")
+NEW["balla"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#A06058"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

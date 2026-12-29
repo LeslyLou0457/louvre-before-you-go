@@ -1,0 +1,236 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-birth-of-the-world",
+    "title": "The Birth of the World",
+    "artist": "Joan Miró",
+    "year": "1925",
+    "image": "/images/moma-the-birth-of-the-world.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "250.8 × 200 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79321"
+  },
+  "speakers": {
+    "miro": {
+      "name": "Joan Miró",
+      "kind": "artist",
+      "avatar": "miro"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-birth-of-the-world-1",
+      "order": 1,
+      "title": "A world out of stains",
+      "start": "n1",
+      "narrator": "miro",
+      "takeaway": "Miró painted The Birth of the World in 1925 at his family's farm in Montroig. On a huge, partly unprimed canvas he poured, brushed and flung thin paint, then set a few crisp shapes floating on top: a red circle with a yellow string, a black triangle, a stick figure. Decades before Jackson Pollock, this kind of free, stained painting pointed toward Abstract Expressionism. MoMA acquired it in 1972, partly as a gift from Miró himself.",
+      "sources": [
+        "https://www.moma.org/collection/works/79321",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Birth_of_the_World",
+        "https://www.haberarts.com/jmiro2.htm",
+        "https://www.highbrowmagazine.com/9984-joan-miro-catalan-magician-remakes-world",
+        "https://claremontreviewofbooks.com/digital/poetry-in-painting/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge grey-brown canvas, stained and dripping like a foggy sky. On it float a red circle with a yellow tail, a black triangle and a little figure with a white head.",
+          "voice": {
+            "speaker": "miro",
+            "kind": "imagined",
+            "text": "First I let the paint run where it wanted. Then I gave the world a few things to hold on to."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Miró put paint on this canvas?",
+          "choices": [
+            {
+              "label": "He poured, brushed and flung it",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "With a palette knife, very thick",
+              "next": "b1b"
+            },
+            {
+              "label": "With a spray gun",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. On partly unprimed canvas, so the thin paint soaked in and spread.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The opposite: thin, runny paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some modern painters loved thick paint.",
+            "truth": "He poured, brushed and flung it.",
+            "evidence": "Haber; Highbrow; MoMA."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No spray guns here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The misty, soft background.",
+            "truth": "He poured, brushed and flung it.",
+            "evidence": "Haber; Highbrow; MoMA."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Miró paint it?",
+          "choices": [
+            {
+              "label": "In Paris, among the Surrealists",
+              "next": "b2a"
+            },
+            {
+              "label": "In New York",
+              "next": "b2b"
+            },
+            {
+              "label": "At his family's farm in Catalonia",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He belonged to the Paris scene, but painted this at home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Surrealism was born in Paris.",
+            "truth": "At his family's farm in Montroig, Catalonia.",
+            "evidence": "MoMA; Haber."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not yet; it came to MoMA in 1972.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs at MoMA now.",
+            "truth": "At his family's farm in Montroig, Catalonia.",
+            "evidence": "MoMA; Haber."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. At Montroig, in late summer and fall 1925.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which later American painters does it seem to point toward?",
+          "choices": [
+            {
+              "label": "The Hudson River School",
+              "next": "b3a"
+            },
+            {
+              "label": "The Abstract Expressionists, like Pollock",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pop artists like Warhol",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They came long before, in the 1800s.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "American landscape painters.",
+            "truth": "The Abstract Expressionists, like Pollock.",
+            "evidence": "Haber; Highbrow; Claremont Review."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Its pouring and staining came decades before Jackson Pollock's \"action painting\".",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Pop art was crisp and commercial, not stained.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another big MoMA movement.",
+            "truth": "The Abstract Expressionists, like Pollock.",
+            "evidence": "Haber; Highbrow; Claremont Review."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did MoMA get the painting?",
+          "choices": [
+            {
+              "label": "Bought it, partly as a gift from Miró",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Bought it new in 1925",
+              "next": "b4b"
+            },
+            {
+              "label": "Confiscated in wartime",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. In 1972, with museum funds and a gift from the artist."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "MoMA did not exist until 1929.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some MoMA works came straight from artists.",
+            "truth": "In 1972, partly as Miró's gift.",
+            "evidence": "MoMA; Highbrow."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artworks moved during the wars.",
+            "truth": "In 1972, partly as Miró's gift.",
+            "evidence": "MoMA; Highbrow."
+          }
+        }
+      }
+    }
+  ]
+}
