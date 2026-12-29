@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-musical-company",
+    "title": "Musical Company",
+    "artist": "Rembrandt van Rijn",
+    "year": "1626",
+    "image": "/images/rijksmuseum-musical-company.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "63.5 × 48 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4674--4105653475611e18aa52560284964200"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-musical-company-1",
+      "order": 1,
+      "title": "A riddle in music",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "The young Rembrandt painted this music party in 1626, with old-fashioned costumes, some with an Eastern touch, and a picture of Lot fleeing Sodom on the wall. What it means is still a mystery: scholars have offered several readings, and none is certain.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4674--4105653475611e18aa52560284964200",
+        "https://www.rijksmuseum.nl/en/story/musical-company",
+        "https://www.dbnl.org/tekst/jong076totl01_01/jong076totl01_01_0058.php"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman sings from a songbook. A man in a turban plays a viola da gamba, a young man plucks a harp, and an old woman listens.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "I signed it RH, 1626. What it means, I leave to you."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does this scene mean?",
+          "choices": [
+            {
+              "label": "A family portrait, making music at home",
+              "next": "b1a"
+            },
+            {
+              "label": "No one knows for sure: it is a mystery",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A scene from a famous play",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It hints at music-making at home, but it is not a normal family portrait, and its meaning is unclear.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Four people make music together in a room.",
+            "truth": "Its meaning is a mystery.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Right. It may be a call to praise God with music, an allegory, or something else. Scholars still disagree.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. Its meaning is a mystery.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They wear costumes.",
+            "truth": "Its meaning is a mystery.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What hangs on the wall behind the musicians?",
+          "choices": [
+            {
+              "label": "A map",
+              "next": "b2a"
+            },
+            {
+              "label": "A mirror",
+              "next": "b2b"
+            },
+            {
+              "label": "A painting of Lot fleeing Sodom",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. It is a painting of a Bible story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something framed hangs on the wall.",
+            "truth": "A painting of Lot fleeing Sodom.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is a mirror in the picture, but it stands on the table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A mirror stands on the table.",
+            "truth": "A painting of Lot fleeing Sodom.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A picture within the picture shows Lot being led out of Sodom, from the Book of Genesis.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What kind of clothes are they wearing?",
+          "choices": [
+            {
+              "label": "Old-fashioned costumes, some with an Eastern touch",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The latest fashions of 1626",
+              "next": "b3b"
+            },
+            {
+              "label": "Church robes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The man with the viola da gamba wears Eastern dress and a turban, and the clothes look older than 1626."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. The costumes are old-fashioned.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was painted in 1626.",
+            "truth": "Old-fashioned costumes, some Eastern.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. They wear old-fashioned costumes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There is a Bible picture on the wall.",
+            "truth": "Old-fashioned costumes, some Eastern.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          }
+        }
+      }
+    }
+  ]
+}
