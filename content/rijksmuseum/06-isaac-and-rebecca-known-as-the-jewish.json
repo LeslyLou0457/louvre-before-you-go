@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-isaac-and-rebecca-known-as-the-jewish",
+    "title": "Isaac and Rebecca, Known as ‘The Jewish Bride’",
+    "artist": "Rembrandt van Rijn",
+    "year": "c. 1665 – c. 1669",
+    "image": "/images/rijksmuseum-isaac-and-rebecca-known-as-the-jewish.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "121.5 × 166.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-216--019c1265e6dbf108d4587ab2b7c02c66"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-isaac-and-rebecca-known-as-the-jewish-1",
+      "order": 1,
+      "title": "Two hands, one secret",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Late in life Rembrandt painted a couple in a tender moment, his hand on her breast, hers on his. The museum names them Isaac and Rebecca, whose love gave them away when they thought no one was watching; other scholars find the couple uncertain. Either way, the painting is about love.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-216--019c1265e6dbf108d4587ab2b7c02c66",
+        "https://www.rijksmuseum.nl/en/story/jewish-bride",
+        "https://en.wikipedia.org/wiki/The_Jewish_Bride",
+        "https://en.wikipedia.org/wiki/Rembrandt",
+        "https://www.biblegateway.com/passage/?search=Genesis%2026%3A6-9&version=KJV"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man and a woman in rich red and gold stand close. Notice their gazes, and the tender way their hands touch.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "No crowd, no story around them. Only two people, and their hands."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The label says Isaac and Rebecca. Is that certain?",
+          "choices": [
+            {
+              "label": "Yes: Rembrandt wrote their names on the canvas",
+              "next": "b1a"
+            },
+            {
+              "label": "Not quite: the museum names them, but scholars have suggested other couples too",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "No: they are definitely a Jewish bride and her father",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No names are painted on it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum's title names them.",
+            "truth": "The museum names them; other scholars say the couple's identity is uncertain.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A Rembrandt drawing of Isaac and Rebecca supports the museum's reading, but other ideas have ranged from Rembrandt's son Titus and his bride to other Old Testament couples.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That old reading is not the museum's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The nickname \"The Jewish Bride\" suggests it.",
+            "truth": "The museum names them Isaac and Rebecca; the nickname is only a nickname.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the Bible, why did Isaac hide that Rebecca was his wife?",
+          "choices": [
+            {
+              "label": "He feared the men of the place would kill him to take her",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Their families had forbidden the marriage",
+              "next": "b2b"
+            },
+            {
+              "label": "He had promised to marry someone else",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In the land of King Abimelech, Isaac said she was his sister. Then the king saw them being tender together, and the secret was out.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is not the story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Secret love stories often start that way.",
+            "truth": "He feared he would be killed so that she could be taken.",
+            "evidence": "Rijksmuseum; the Book of Genesis."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "There was no other bride.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a reason to hide a marriage.",
+            "truth": "He feared he would be killed for her.",
+            "evidence": "Rijksmuseum; the Book of Genesis."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Rembrandt painted it in the last years of his life, in the 1660s, with great freedom in the clothes.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does the painting want you to look?",
+          "choices": [
+            {
+              "label": "At the jewels on her dress",
+              "next": "b3a"
+            },
+            {
+              "label": "At a spy hidden in the background",
+              "next": "b3b"
+            },
+            {
+              "label": "At their hands: his on her breast, hers resting on his",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They glitter, but they are not the heart of it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold sleeves catch the light.",
+            "truth": "Their hands and their gazes.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No one else is in the picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "In the Bible story, the king watched them.",
+            "truth": "Only the two of them, with their hands at the centre.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Their touching hands are the centre of the picture, a sign of their love."
+        }
+      }
+    }
+  ]
+}

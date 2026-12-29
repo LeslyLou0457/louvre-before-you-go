@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-merry-drinker",
+    "title": "The Merry Drinker",
+    "artist": "Frans Hals",
+    "year": "c. 1628 – c. 1630",
+    "image": "/images/rijksmuseum-the-merry-drinker.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "81 × 66.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-135--884b50ad9157e0b12a90e4a5e8acf336"
+  },
+  "speakers": {
+    "hals": {
+      "name": "Frans Hals",
+      "kind": "artist",
+      "avatar": "hals"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-merry-drinker-1",
+      "order": 1,
+      "title": "Cheers, quickly painted",
+      "start": "n1",
+      "narrator": "hals",
+      "takeaway": "Frans Hals caught a man about to raise his glass to us, painted with loose, criss-crossing strokes that make the moment feel fast and alive; his lace collar is just a jumble of white streaks. Who he was is still debated: a guardsman or soldier by his clothes, or a \"merry drinker\" type rather than a portrait at all.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-135--884b50ad9157e0b12a90e4a5e8acf336",
+        "https://www.rijksmuseum.nl/en/story/merry-drinker",
+        "https://en.wikipedia.org/wiki/The_Merry_Drinker"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a tilted hat turns to you, glass in one hand, the other raised, his mouth open as if about to speak.",
+          "voice": {
+            "speaker": "hals",
+            "kind": "imagined",
+            "text": "I paint fast, so the moment cannot get away. Look at him: he has not finished his sentence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is he about to do?",
+          "choices": [
+            {
+              "label": "Throw the glass at someone",
+              "next": "b1a"
+            },
+            {
+              "label": "Pour the wine away",
+              "next": "b1b"
+            },
+            {
+              "label": "Raise his glass to toast with us",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He is friendly, not angry.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His hand is raised suddenly.",
+            "truth": "He is about to raise his glass to us, mid-conversation.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He is holding it up, not emptying it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The glass is tipped slightly.",
+            "truth": "He is about to toast, turning to us.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He turns straight to the viewer, as if we were sitting at his table.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at his lace collar up close. What is it made of?",
+          "choices": [
+            {
+              "label": "A jumble of quick white streaks of paint",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Real lace glued onto the canvas",
+              "next": "b2b"
+            },
+            {
+              "label": "Thousands of tiny, careful dots",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Hals is known for short, swift strokes: close up, the collar is loose streaks; from a step back, it is unmistakably lace.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Only paint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From a distance it looks like real lace.",
+            "truth": "Loose white streaks of paint.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Fast, not careful.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine lace seems to need fine detail.",
+            "truth": "Quick, loose streaks.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Hals painted it around 1628–1630, and it became one of the Rijksmuseum's best-loved paintings.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was he?",
+          "choices": [
+            {
+              "label": "Frans Hals himself",
+              "next": "b3a"
+            },
+            {
+              "label": "No one is sure: perhaps a guardsman or soldier, or a \"merry drinker\" type rather than a portrait",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A famous Dutch admiral",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a self-portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often put themselves in their pictures.",
+            "truth": "No one has identified him as Hals; who he was is debated.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum thinks his clothes suggest a civic guardsman or military man. Others have argued it is a genre piece, a type of jolly drinker, and not a portrait of anyone."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No such identification.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dutch heroes were often painted in those years.",
+            "truth": "He is unidentified, and scholars disagree whether it is a portrait at all.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

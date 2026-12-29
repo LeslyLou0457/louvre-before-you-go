@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-self-portrait-as-the-apostle-paul",
+    "title": "Self-Portrait as the Apostle Paul",
+    "artist": "Rembrandt van Rijn",
+    "year": "1661",
+    "image": "/images/rijksmuseum-self-portrait-as-the-apostle-paul.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "91 × 77 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4050--4faa97ed774e6e3f81b76cf3aed6226d"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-self-portrait-as-the-apostle-paul-1",
+      "order": 1,
+      "title": "Rembrandt in costume",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "At 55, Rembrandt painted himself as the Apostle Paul, recognisable by the sword in his cloak and the manuscript in his hands. Dressing up as a Bible figure let viewers meet the saint through a real, ageing face, one of the many self-portraits he made.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4050--4faa97ed774e6e3f81b76cf3aed6226d",
+        "https://www.rijksmuseum.nl/en/story/rembrandt-self-portrait-apostle-paul",
+        "https://en.wikipedia.org/wiki/Self-Portrait_as_the_Apostle_Paul",
+        "https://en.wikipedia.org/wiki/Rembrandt"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man in a turban looks up from a manuscript, his forehead creased, his eyebrows raised.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Yes, it is my face again. Today I am playing a part."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How old was Rembrandt when he painted this?",
+          "choices": [
+            {
+              "label": "About 35",
+              "next": "b1a"
+            },
+            {
+              "label": "About 75, his last year",
+              "next": "b1b"
+            },
+            {
+              "label": "55",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Much older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bright light on his face hides some of his age.",
+            "truth": "He was 55.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He never reached 75.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks worn and grey.",
+            "truth": "He was 55.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Born in 1606, he painted this in 1661, aged 55, and he still looked at himself candidly.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How can you tell he is playing Paul?",
+          "choices": [
+            {
+              "label": "By the sword in his cloak and the manuscript in his hands",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "By the halo over his head",
+              "next": "b2b"
+            },
+            {
+              "label": "By the keys at his belt",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Those were the apostle's usual attributes, the signs painters used to show it was Paul.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is no halo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Saints often wear one in paintings.",
+            "truth": "The sword and the manuscript.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "There are no keys here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saints are often shown holding an object.",
+            "truth": "Paul's attributes are a sword and a manuscript.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Rembrandt painted himself again and again, from his early twenties to old age. Here he goes further and turns himself into someone from the Bible.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why give the apostle his own face?",
+          "choices": [
+            {
+              "label": "Because he could not afford a model",
+              "next": "b3a"
+            },
+            {
+              "label": "To bring viewers close to the saint through a real face, and perhaps because he felt akin to Paul",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Because the Church ordered it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Scholars doubt it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often used themselves to save money.",
+            "truth": "The choice seems deliberate: his own face made the saint personal.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum says his own face invites us to engage personally with the saint; other scholars add that Rembrandt may have felt a kinship with the apostle, a teacher of scripture."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Nothing suggests that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Bible paintings were made for churches.",
+            "truth": "It reads as his own choice, to make the saint personal.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
