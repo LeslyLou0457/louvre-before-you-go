@@ -500,4 +500,7 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "boscoreale-treasure-skeleton-cup":
     "https://archive.org/details/letresordeboscor00hero/page/n312/mode/2up",
   "palissy-basin-with-rustic-figulines": "https://collections.louvre.fr/en/ark:/53355/cl010116968",
+  // Van Gogh Museum: the museum's own images of these public-domain paintings (iiif.micr.io, 1800 px wide,
+  // recompressed only), credited as each record asks; the entry is the work's vangoghmuseum.nl record.
+  "vgm-the-bedroom": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
 };
