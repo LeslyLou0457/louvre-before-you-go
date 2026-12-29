@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-wheatfield-with-crows",
+    "title": "Wheatfield with Crows",
+    "artist": "Vincent van Gogh",
+    "year": "1890",
+    "image": "/images/vgm-wheatfield-with-crows.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "50.5 × 103 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0149V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-wheatfield-with-crows-1",
+      "order": 1,
+      "title": "The last painting myth",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A yellow wheatfield under a dark blue sky. Black birds flap over it, and red paths run into the wheat.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Auvers, July 1890. Wheat, a stormy sky, and the crows."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This is one of his most famous paintings. People often say it was the very last thing he painted.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Was it his last painting?",
+          "choices": [
+            {
+              "label": "Yes, the very last",
+              "next": "b1a"
+            },
+            {
+              "label": "No, he painted more after it",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That's the famous story, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The dark sky, the crows and the paths that go nowhere seem to say goodbye.",
+            "truth": "He painted it around 10 July 1890 and made several more works after it. That it was his last is a persistent myth.",
+            "evidence": "The Van Gogh Museum's page for the painting; Martin Bailey in The Art Newspaper (2021); Teio Meedendorp in Hyperallergic (2019)."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He painted it around 10 July 1890, and made several more works after it. The Van Gogh Museum calls the 'last painting' story a persistent myth.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at the ground.",
+          "spot": {
+            "say": "Find the path in the middle.",
+            "box": {
+              "x": 0.38,
+              "y": 0.5,
+              "w": 0.3,
+              "h": 0.5
+            },
+            "found": "A red path that bends and stops in the wheat."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which colour did he run beside the red path?",
+          "choices": [
+            {
+              "label": "Blue",
+              "next": "b2a"
+            },
+            {
+              "label": "Green",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Yellow",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The blue is up in the sky.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Blue is everywhere in the top half.",
+            "truth": "Green bands of grass run beside the red path. Next to each other, the two opposites look stronger.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Green beside red, and blue sky against yellow-orange wheat: pairs of opposites that make each other stronger, the Van Gogh Museum notes.",
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The yellow is the wheat around it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The wheat fills most of the field.",
+            "truth": "Green bands of grass run beside the red path. Next to each other, the two opposites look stronger.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Some people read the stormy sky, the crows and the dead-end paths as signs that his life was ending. Vincent wrote about these fields himself.",
+          "quiet": true,
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What did he want fields like these to show?",
+          "choices": [
+            {
+              "label": "Only darkness and despair",
+              "next": "b3a"
+            },
+            {
+              "label": "A goodbye to his brother",
+              "next": "b3b"
+            },
+            {
+              "label": "Loneliness, and the healthy countryside too",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not only that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sky is dark and stormy.",
+            "truth": "He wrote of sadness and extreme loneliness, and also of how healthy and invigorating he found the countryside.",
+            "evidence": "Vincent's letter of c. 10 July 1890, in the English translation and the French original; the Van Gogh Museum's page quotes it too."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No goodbye.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The 'last painting' story makes it sound like a farewell.",
+            "truth": "He wrote of sadness and extreme loneliness, and also of how healthy and invigorating he found the countryside.",
+            "evidence": "Vincent's letter of c. 10 July 1890, in the English translation and the French original; the Van Gogh Museum's page quotes it too."
+          },
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Open his letter.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Back in Auvers after a visit to Paris, he wrote to Theo and Jo about three large new canvases.",
+          "letter": {
+            "postmark": [
+              "Auvers",
+              "c. 10 Jul",
+              "1890"
+            ],
+            "to": "To Theo and Jo van Gogh, Paris",
+            "quote": "They are vast stretches of corn under troubled skies … to try to express sadness and extreme loneliness.",
+            "cite": "Vincent to Theo and Jo, Auvers-sur-Oise, c. 10 July 1890 (letter 649), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/21/649.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "In the same letter he wrote that these canvases would show how healthy and invigorating he found the countryside. Sadness and strength, side by side, like the colours.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Vincent died at the end of July 1890. His last painting was probably Tree Roots, which the Van Gogh Museum also holds.",
+          "quiet": true
+        }
+      },
+      "takeaway": "Wheatfield with Crows was not his last painting: he made it around 10 July 1890 and painted more after it. He set opposite colours side by side, and in his letter, sadness beside the healthy countryside.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0149V1962",
+        "https://www.theartnewspaper.com/2021/09/03/van-goghs-mysterious-wheatfield-with-crowswhat-does-it-really-mean",
+        "https://hyperallergic.com/486142/contrary-to-popular-belief-wheatfield-with-crows-was-not-vincent-van-goghs-last-painting/",
+        "https://www.webexhibits.org/vangogh/letter/21/649.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
