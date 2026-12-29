@@ -515,4 +515,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-congregation-leaving-the-reformed-church": "https://www.vangoghmuseum.nl/en/collection/s0003V1962",
   "vgm-still-life-with-bible": "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
   "vgm-shoes": "https://www.vangoghmuseum.nl/en/collection/s0011V1962",
+  "vgm-the-harvest": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
 };
