@@ -2427,6 +2427,18 @@ g += S("M78,95 C84,91 91,91 96,94", "#2A2220", 3.4, .95) + S("M104,94 C109,91 11
 g += nose(114, "#B8806A")
 NEW["leger"] = (g, eyes(104, s=2.3, c="#3A3230"), mouth(136, "#A06058"))
 
+# ---- MoMA heads, batch 16 (December 2026) ----
+# --- Egon Schiele: photographs of 1914 (Anton Josef Trcka): thick dark hair brushed straight up,
+# gaunt angular face, intense eyes, clean-shaven; dark jacket, white collar.
+g = P(SH, "#2C2A2E") + P("M86,168 L100,180 L114,168 L112,184 L88,184Z", "#EEEAE2")
+g += P(NECK, "#E0BCA0")
+g += P("M72,98 C70,136 84,166 100,168 C116,166 130,136 128,98 C128,74 116,62 100,62 C84,62 72,74 72,98Z", "#E6C4A8")
+g += P("M70,96 C62,72 70,50 80,40 C84,36 88,40 90,42 C92,34 98,30 102,36 C106,32 112,32 114,40 C118,36 124,38 126,44 C134,56 136,76 130,96 C124,80 114,72 100,72 C86,72 76,80 70,96Z", "#2E2620")
+g += S("M80,95 C85,91 91,91 96,94", "#2A221C", 3, .95) + S("M104,94 C109,91 115,91 120,95", "#2A221C", 3, .95)
+g += S("M84,124 C88,130 92,132 96,132", "#C8A088", 1.4, .5) + S("M116,124 C112,130 108,132 104,132", "#C8A088", 1.4, .5)
+g += nose(114, "#C89478")
+NEW["schiele"] = (g, eyes(104, s=2.6, c="#3A3A40"), mouth(138, "#A86A62"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

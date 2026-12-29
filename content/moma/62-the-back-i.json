@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-back-i",
+    "title": "The Back (I)",
+    "artist": "Henri Matisse",
+    "year": "Paris and Issy-les-Moulineaux, spring 1908–late 1909",
+    "image": "/images/moma-the-back-i.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Bronze",
+    "dimensions": "188.9 × 113 × 16.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80762"
+  },
+  "speakers": {
+    "matisse": {
+      "name": "Henri Matisse",
+      "kind": "artist",
+      "avatar": "matisse"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-back-i-1",
+      "order": 1,
+      "title": "A back against a wall",
+      "start": "n1",
+      "narrator": "matisse",
+      "takeaway": "The Back (I) is a relief: a life-size woman seen from behind, modelled so that she seems to grow out of the slab behind her. It is the first of four large Back reliefs that Matisse worked on over some two decades, and MoMA holds the whole set in bronze. Matisse is famous as a painter, but sculpture mattered to him too.",
+      "sources": [
+        "https://www.moma.org/collection/works/80762",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Back_Series",
+        "https://www.theartstory.org/artist/matisse-henri/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall slab of dark bronze, and on it a woman seen from behind, one arm raised against the wall, her body half sunk into the surface.",
+          "voice": {
+            "speaker": "matisse",
+            "kind": "imagined",
+            "text": "Painters always show faces. I wanted the back to speak."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What kind of sculpture is it?",
+          "choices": [
+            {
+              "label": "A statue you can walk all the way around",
+              "next": "b1a"
+            },
+            {
+              "label": "A carving in marble",
+              "next": "b1b"
+            },
+            {
+              "label": "A relief: the figure stands out from a flat background",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No: the figure is fixed to a slab.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Most museum sculptures are free-standing.",
+            "truth": "A relief.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is bronze.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Classical nudes are often marble.",
+            "truth": "A bronze relief.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A bas-relief, where the figure rises from the slab behind it.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many Back reliefs did Matisse make?",
+          "choices": [
+            {
+              "label": "Four",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Two",
+              "next": "b2b"
+            },
+            {
+              "label": "Just this one",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Back (I) is the first of four, made over about twenty years.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "More than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists made a pair.",
+            "truth": "Four.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The \"(I)\" in the title is the clue.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks complete on its own.",
+            "truth": "Four.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Matisse is best known as a painter. Was sculpture just a sideline?",
+          "choices": [
+            {
+              "label": "Yes: he only tried it once",
+              "next": "b3a"
+            },
+            {
+              "label": "No: sculpture mattered to him; this series took him about twenty years",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No: he was trained only as a sculptor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He made a whole series, over decades.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We remember his colourful paintings.",
+            "truth": "Sculpture was important to him.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He kept returning to the Back reliefs for some two decades."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He trained and worked as a painter first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The reliefs are so assured.",
+            "truth": "A painter for whom sculpture also mattered.",
+            "evidence": "The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

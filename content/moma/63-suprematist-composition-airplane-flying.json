@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-suprematist-composition-airplane-flying",
+    "title": "Suprematist Composition: Airplane Flying",
+    "artist": "Kazimir Malevich",
+    "year": "1915 (dated on reverse 1914)",
+    "image": "/images/moma-suprematist-composition-airplane-flying.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "58.1 × 48.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79269"
+  },
+  "speakers": {
+    "malevich": {
+      "name": "Kazimir Malevich",
+      "kind": "artist",
+      "avatar": "malevich"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-suprematist-composition-airplane-flying-1",
+      "order": 1,
+      "title": "Flight without a plane",
+      "start": "n1",
+      "narrator": "malevich",
+      "takeaway": "Malevich painted Airplane Flying in 1915, the year he launched Suprematism, his system of pure geometric shapes on a plain ground. There is no aeroplane to see: yellow and black rectangles with thin red and blue bars tilt across a white field to give the idea and feeling of flight.",
+      "sources": [
+        "https://www.moma.org/collection/works/79269",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Kazimir_Malevich",
+        "https://www.theartstory.org/artist/malevich-kasimir/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Yellow and black rectangles, two thin red bars and two blue ones, all tilting upward across a white ground.",
+          "voice": {
+            "speaker": "malevich",
+            "kind": "imagined",
+            "text": "You will not find wings or a propeller. Look for the lift."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Suprematism?",
+          "choices": [
+            {
+              "label": "Art made only of pure geometric shapes",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Painting real machines in exact detail",
+              "next": "b1b"
+            },
+            {
+              "label": "Painting in dots of pure colour",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Squares, rectangles and lines on a plain ground, with no picture of real things.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The title mentions a plane, but nothing is drawn realistically.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Futurists loved machines.",
+            "truth": "Pure geometric abstraction.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That was Pointillism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both use pure colour.",
+            "truth": "Pure geometric shapes.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "When did Malevich launch Suprematism?",
+          "choices": [
+            {
+              "label": "In 1890, in Kiev",
+              "next": "b2a"
+            },
+            {
+              "label": "In 1930, after his arrest",
+              "next": "b2b"
+            },
+            {
+              "label": "In 1915, the year he painted this",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was born in Kiev.",
+            "truth": "1915, the year of this painting.",
+            "evidence": "Wikipedia; MoMA's collection record."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Much later, and not then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was briefly arrested in 1930.",
+            "truth": "1915.",
+            "evidence": "Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Airplane Flying belongs to the first year of Suprematism.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where is the airplane in the picture?",
+          "choices": [
+            {
+              "label": "Hidden in the black rectangle",
+              "next": "b3a"
+            },
+            {
+              "label": "Nowhere: the shapes give the idea of flight",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In the corner, drawn small",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No secret picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The black shape is the biggest.",
+            "truth": "There is no plane to see: the shapes suggest flight.",
+            "evidence": "The Art Story; the photo."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The painting aims at the idea and feeling of a plane in flight, not its picture."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Titles often name what is shown.",
+            "truth": "No plane at all.",
+            "evidence": "The Art Story; the photo."
+          }
+        }
+      }
+    }
+  ]
+}

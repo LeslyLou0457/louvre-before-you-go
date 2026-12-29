@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-park",
+    "title": "The Park",
+    "artist": "Gustav Klimt",
+    "year": "1910 or earlier",
+    "image": "/images/moma-the-park.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "110.4 × 110.4 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78411"
+  },
+  "speakers": {
+    "klimt": {
+      "name": "Gustav Klimt",
+      "kind": "artist",
+      "avatar": "klimt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-park-1",
+      "order": 1,
+      "title": "A wall of leaves",
+      "start": "n1",
+      "narrator": "klimt",
+      "takeaway": "In The Park (1910 or earlier) Klimt let a mass of foliage fill about nine-tenths of a square canvas, so the leaves read as a flat, textured patchwork; only the tree trunks at the bottom show that this is a park. Landscapes were the one subject besides figures that held his interest, and in them he flattened deep space into a single decorative plane.",
+      "sources": [
+        "https://www.moma.org/collection/works/78411",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Gustav_Klimt",
+        "https://www.theartstory.org/artist/klimt-gustav/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A square almost entirely filled with dabs of green, like a mosaic. Only at the very bottom do thin tree trunks and a strip of ground appear.",
+          "voice": {
+            "speaker": "klimt",
+            "kind": "imagined",
+            "text": "Look up into the leaves long enough, and the sky disappears. That is what I painted."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What fills most of the picture?",
+          "choices": [
+            {
+              "label": "The sky above the park",
+              "next": "b1a"
+            },
+            {
+              "label": "A mass of leaves",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A lake with reflections",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No sky shows at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Landscapes usually have a lot of sky.",
+            "truth": "A mass of leaves, about nine-tenths of the canvas.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Foliage covers about nine-tenths of the canvas; trunks appear only at the bottom.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He painted lakes elsewhere, but not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Klimt often painted the Attersee lake.",
+            "truth": "Leaves.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What shape is the canvas?",
+          "choices": [
+            {
+              "label": "Tall and narrow, like a door",
+              "next": "b2a"
+            },
+            {
+              "label": "Wide, like a panorama",
+              "next": "b2b"
+            },
+            {
+              "label": "A square",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Klimt did paint tall formats, but not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Trees are tall.",
+            "truth": "An exact square.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Landscapes are often wide.",
+            "truth": "A square, 110.4 cm each way.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. 110.4 × 110.4 cm.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Besides figures, which subject seriously interested Klimt?",
+          "choices": [
+            {
+              "label": "Landscapes",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Battle scenes",
+              "next": "b3b"
+            },
+            {
+              "label": "Still lifes of fruit",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Landscapes were the only other subject he took seriously; he flattened their depth into one decorative surface."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not at all his world.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Big history paintings were prized in Vienna.",
+            "truth": "Landscapes.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That was Cézanne's subject, not Klimt's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A classic subject for painters of his time.",
+            "truth": "Landscapes.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}
