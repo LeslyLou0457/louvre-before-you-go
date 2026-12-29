@@ -369,6 +369,52 @@ export function MomaDoodle(p: DoodleProps) {
   );
 }
 
+/** The Met's cover drawing: the Fifth Avenue front, a raised centre with three arches between paired columns, banners, the wings either side, the steps. */
+export function MetDoodle(p: DoodleProps) {
+  const lime = "#E4DCC8", limed = "#CFC4AA", arch = "#2b2b2b";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 16 C9 9 23 6 37 6.6 C48 7 58 9.4 59.8 14.2 C57 15.6 51 14.2 46 15.2 C39 16.6 32 15 25 16.2 C17 17.6 9 20.2 4 16 Z" fill="#c4dcf2" />
+      {/* autumn trees of Central Park behind */}
+      {[[8, 22, "#d9822b"], [14, 20, "#c9532f"], [52, 21, "#e0b03a"], [58, 23, "#c9532f"]].map(([x, y, c]) => (
+        <circle key={`${x}`} cx={x as number} cy={y as number} r="4.2" fill={c as string} />
+      ))}
+      {/* the wings either side */}
+      <rect x="4" y="25" width="16" height="13.6" fill={lime} />
+      <rect x="44" y="25" width="16" height="13.6" fill={lime} />
+      {[6.5, 11, 15.5, 46.5, 51, 55.5].map((x) => (
+        <rect key={x} x={x} y="28" width="2.4" height="4.4" fill="#BFD3DA" />
+      ))}
+      {/* the raised centre: cornice, paired columns, three arches */}
+      <rect x="18" y="12.4" width="28" height="26.2" fill={lime} />
+      <rect x="17" y="10.8" width="30" height="2.4" fill={limed} />
+      {[19, 26.5, 34, 41.5].map((x) => (
+        <g key={x}>
+          <rect x={x} y="14" width="1.2" height="24.6" fill="#f4efe2" />
+          <rect x={x + 1.8} y="14" width="1.2" height="24.6" fill="#f4efe2" />
+        </g>
+      ))}
+      {[24.3, 31.8, 39.3].map((x) => (
+        <path key={x} d={`M${x - 2.4} 38.6 V26 Q${x} 22.4 ${x + 2.4} 26 V38.6 Z`} fill={arch} />
+      ))}
+      {/* banners between the columns */}
+      <path d="M23.4 15 h2 v7 l-1 -1 l-1 1 Z" fill="#cf3a2c" />
+      <path d="M30.9 15 h2 v7 l-1 -1 l-1 1 Z" fill="#2357a8" />
+      <path d="M38.4 15 h2 v7 l-1 -1 l-1 1 Z" fill="#2f6b4a" />
+      {/* the ground band with the avenue's name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#ece8de" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="7" fontWeight="700" letterSpacing="0.6" fill={ink} style={{ fontFamily: "var(--font-hand)" }}>
+        FIFTH AVENUE
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        NEW YORK
+      </text>
+    </Svg>
+  );
+}
+
 /** The Rijksmuseum's cover drawing: Cuypers' red-brick front with two spired towers, arched windows, the passage, a bike. (No street name: decoration only.) */
 export function RijksDoodle(p: DoodleProps) {
   const brick = "#A4472F", slate = "#4A5563", stone = "#E4D8C0", glass = "#BFD3DA";
