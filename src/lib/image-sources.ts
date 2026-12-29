@@ -528,4 +528,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-daubignys-garden": "https://www.vangoghmuseum.nl/en/collection/s0104V1962",
   "vgm-ears-of-wheat": "https://www.vangoghmuseum.nl/en/collection/s0088V1962",
   "vgm-landscape-at-twilight": "https://www.vangoghmuseum.nl/en/collection/s0107V1962",
+  "vgm-self-portrait-with-portrait-of-bernard": "https://www.vangoghmuseum.nl/en/collection/s0224V1962",
 };
