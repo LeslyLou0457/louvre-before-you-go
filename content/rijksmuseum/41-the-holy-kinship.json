@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-holy-kinship",
+    "title": "The Holy Kinship",
+    "artist": "Workshop of Geertgen tot Sint Jans",
+    "year": "c. 1495",
+    "image": "/images/rijksmuseum-the-holy-kinship.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "137.2 × 105.8 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-500--09989386babd85228b78f4363c76cde9"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-holy-kinship-1",
+      "order": 1,
+      "title": "A family in a church",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Around 1495 a Haarlem workshop painted Christ's family gathered in an imaginary church: Mary with Jesus beside her mother Anne, their husbands Joachim and Joseph behind, and Mary's cousin Elizabeth with the baby John the Baptist. In the back, a boy lights the candles on the choir screen.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-500--09989386babd85228b78f4363c76cde9",
+        "https://www.rijksmuseum.nl/en/story/the-holy-kinship",
+        "https://en.wikipedia.org/wiki/The_Holy_Kinship_(Geertgen_tot_Sint_Jans)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A church full of people: women seated with babies in front, men standing behind, children busy among the columns.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "One big family, two generations, all in one church. Let's find who is who."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who sits beside Mary, the woman in blue?",
+          "choices": [
+            {
+              "label": "Mary Magdalene",
+              "next": "b1a"
+            },
+            {
+              "label": "Elizabeth",
+              "next": "b1b"
+            },
+            {
+              "label": "Her mother, Anne",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A different Mary.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a famous Mary in Christian art.",
+            "truth": "Mary's mother, Anne.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "She sits on the right, with her son John.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is also a mother with a baby.",
+            "truth": "Anne, Mary's mother.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Mary holds Jesus beside Anne; their husbands Joachim and Joseph stand behind them.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the boy in the back doing?",
+          "choices": [
+            {
+              "label": "Lighting the candles on the choir screen",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Ringing the church bell",
+              "next": "b2b"
+            },
+            {
+              "label": "Stealing the offerings",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Among all the holy figures, a boy with a long stick tends the candles: one of the panel's many fine details.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No bell rope here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Boys often rang church bells.",
+            "truth": "He tends the candles on the choir screen.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Nothing so naughty.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes hid jokes in the background.",
+            "truth": "He tends the candles.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was the workshop?",
+          "choices": [
+            {
+              "label": "Antwerp",
+              "next": "b3a"
+            },
+            {
+              "label": "Haarlem",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Venice",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A great art city, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Antwerp was the art capital of the Low Countries.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was the workshop of Geertgen tot Sint Jans, a master of Haarlem."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Northern, not Italian.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venice was famous for oil painting around 1500.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -3003,6 +3003,34 @@ g += P("M97,139 C99,145 101,145 103,139Z", "#5A4030")
 g += nose(118, "#C8907A")
 NEW["post"] = (g, eyes(106, s=2.4, c="#2A2420"), mouth(135, "#A06058"))
 
+# --- Adam van Vianen: after the engraved portrait by Theodor Matham after Jan van Bijlert (Rijksmuseum
+# RP-P-OB-47): short dark hair, full greying beard and moustache, a big millstone ruff, dark gown.
+g = P(SH, "#3A3430")
+g += P(NECK, "#DEB896")
+g += P(blob(100, 160, 44, 14, 3601, .15, 22), "#F4F0E8")
+g += S("M64,152 C80,146 120,146 136,152", "#D8D0C0", 1.6, .8) + S("M68,158 C84,152 116,152 132,158", "#D8D0C0", 1.4, .7)
+g += P(FACE, "#E2BC9A")
+g += P("M70,118 C72,138 86,150 100,152 C114,150 128,138 130,118 C122,128 110,134 100,134 C90,134 78,128 70,118Z", "#5A4C44")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#5A4C44")
+g += P("M68,96 C64,70 80,60 100,60 C120,60 136,70 132,96 C126,82 114,76 100,76 C86,76 74,82 68,96Z", "#2E2824")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2824", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2824", 2.4, .9)
+g += nose(116, "#C08A70")
+NEW["vanvianen"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#9A5850"))
+
+# --- Joseph Paelinck: after lithographed portraits of him (Rijksmuseum RP-P-OB-40): curly dark hair
+# swept forward, long sideburns, a high white collar and cravat, dark coat (1820s).
+g = P(SH, "#2A2C34")
+g += P(NECK, "#E6C2A2")
+g += P("M84,144 L96,140 L100,156 L104,140 L116,144 L112,164 C104,168 96,168 88,164Z", "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P(blob(70, 110, 5, 14, 3701, .2, 9), "#3A2C22") + P(blob(130, 110, 5, 14, 3702, .2, 9), "#3A2C22")
+g += P("M66,96 C62,70 80,56 100,56 C120,56 138,70 134,96 C128,84 118,80 108,82 C100,76 90,78 82,82 C76,84 70,90 66,96Z", "#3A2C22")
+for (x,y,sd) in [(78,66,3703),(96,60,3704),(116,64,3705),(86,80,3706)]:
+    g += P(blob(x, y, 8, 7, sd, .35, 9), "#3A2C22")
+g += S("M80,96 C85,93 90,93 95,95", "#3A2C22", 2.2, .9) + S("M105,95 C110,93 115,93 120,96", "#3A2C22", 2.2, .9)
+g += nose(118, "#CC9478")
+NEW["paelinck"] = (g, eyes(106, s=2.3, c="#2A2420"), mouth(135, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

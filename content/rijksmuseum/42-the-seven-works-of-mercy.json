@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-seven-works-of-mercy",
+    "title": "The Seven Works of Mercy",
+    "artist": "Master of Alkmaar",
+    "year": "1504",
+    "image": "/images/rijksmuseum-the-seven-works-of-mercy.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel, seven panels",
+    "dimensions": "101 × 54 cm each",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2815--14aaec41ef8d5849daa5f6a4d08978bf"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-seven-works-of-mercy-1",
+      "order": 1,
+      "title": "How to help",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 1504 an unknown painter, called the Master of Alkmaar, showed in seven panels how a good Christian should help the needy, from feeding the hungry to burying the dead, set in a Dutch town of around 1500. Christ stands among the onlookers. The panels were badly damaged in the Iconoclasm of 1566.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2815--14aaec41ef8d5849daa5f6a4d08978bf",
+        "https://www.rijksmuseum.nl/en/story/seven-works-mercy",
+        "https://en.wikipedia.org/wiki/The_Seven_Works_of_Mercy_(Master_of_Alkmaar)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Seven tall panels in a row. In each, townspeople hand out bread, drink or clothes to the poor, while a crowd looks on.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Seven scenes, one lesson: how to help someone in need. And look for a familiar face in the crowd."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which of these is one of the seven works of mercy?",
+          "choices": [
+            {
+              "label": "Building a church",
+              "next": "b1a"
+            },
+            {
+              "label": "Feeding the hungry",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Going on crusade",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A pious act, but not one of the seven.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Churches were built as good works.",
+            "truth": "Feeding the hungry, among others.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. With giving drink, clothing the naked, sheltering travellers, visiting the sick, freeing prisoners and burying the dead.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a work of mercy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crusades were once called holy deeds.",
+            "truth": "Feeding the hungry, among others.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who appears among the onlookers?",
+          "choices": [
+            {
+              "label": "Christ",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The painter himself, holding a brush",
+              "next": "b2b"
+            },
+            {
+              "label": "The king of Spain",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He stands in the crowd in almost every panel, watching the good deeds.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No such self-portrait is known.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes slipped into their own crowds.",
+            "truth": "Christ.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No ruler here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Low Countries were under Habsburg rule.",
+            "truth": "Christ.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened to the panels in 1566?",
+          "choices": [
+            {
+              "label": "They were sold to Spain",
+              "next": "b3a"
+            },
+            {
+              "label": "They were hidden in a cellar and forgotten",
+              "next": "b3b"
+            },
+            {
+              "label": "They were badly damaged in the Iconoclasm",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They stayed in Alkmaar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many treasures left the country.",
+            "truth": "They were damaged in the Iconoclasm.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hidden-treasure stories are common.",
+            "truth": "Iconoclasts damaged them.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. In 1566 Protestants attacked images in Catholic churches, and these panels were damaged, most likely in those riots."
+        }
+      }
+    }
+  ]
+}

@@ -518,6 +518,8 @@
 //   terborch     Gerard ter Borch, after his self-portrait (Mauritshuis): long dark curls, thin moustache, cravat.
 //   delelie      Adriaan de Lelie, after a portrait drawing (RP-T-00-3160): white powdered hair, round face.
 //   post         Frans Post, after Frans Hals's portrait (engraved, RP-P-OB-60): tall black hat, curly hair.
+//   vanvianen    Adam van Vianen, after the engraved portrait (RP-P-OB-47): dark hair, greying beard, millstone ruff.
+//   paelinck     Joseph Paelinck, after lithographed portraits (RP-P-OB-40): curly dark hair, sideburns, high collar.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
