@@ -516,4 +516,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-still-life-with-bible": "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
   "vgm-shoes": "https://www.vangoghmuseum.nl/en/collection/s0011V1962",
   "vgm-the-harvest": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
+  "vgm-portrait-of-camille-roulin": "https://www.vangoghmuseum.nl/en/collection/s0166V1962",
 };

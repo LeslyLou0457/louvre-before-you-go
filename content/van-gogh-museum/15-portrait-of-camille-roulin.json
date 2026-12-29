@@ -1,0 +1,227 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-portrait-of-camille-roulin",
+    "title": "Portrait of Camille Roulin",
+    "artist": "Vincent van Gogh",
+    "year": "November–December 1888",
+    "image": "/images/vgm-portrait-of-camille-roulin.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "40.5 × 32.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0166V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-portrait-of-camille-roulin-1",
+      "order": 1,
+      "title": "The postman's boy",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy in a big blue cap and a green jacket, against a bright yellow background. He looks straight out at us.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, late 1888. This is Camille, my friend the postman's boy."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent's good friend in Arles was the postman Joseph Roulin. Models were hard to find, so it was a stroke of luck when the whole Roulin family agreed to sit for him.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He told Theo about it.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Dec",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "portraits of a whole family, that of the postman whose head I had done previously - the man, his wife, the baby, the young boy, and the son of sixteen",
+            "cite": "Vincent to Theo, Arles, c. 4 December 1888 (letter 560), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/560.htm"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which one of them is Camille?",
+          "choices": [
+            {
+              "label": "The son of sixteen",
+              "next": "b1a"
+            },
+            {
+              "label": "The baby",
+              "next": "b1b"
+            },
+            {
+              "label": "The young boy",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Younger than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks quite grown-up in his cap.",
+            "truth": "Camille was the young boy, about eleven. The son of sixteen was his older brother, Armand.",
+            "evidence": "The Van Gogh Museum's page for the painting (Camille, the youngest son), and Wikipedia's article on the Roulin portraits (born 1877)."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Older than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The baby is the youngest child.",
+            "truth": "The baby was his little sister, Marcelle. Camille was the young boy, about eleven.",
+            "evidence": "Wikipedia's article on the Roulin portraits, and the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Camille, the youngest son, was about eleven.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "The colours are bold and simple.",
+          "spot": {
+            "say": "Find Camille's blue cap.",
+            "box": {
+              "x": 0.02,
+              "y": 0.14,
+              "w": 0.86,
+              "h": 0.32
+            },
+            "found": "A big blue cap, painted in quick strokes."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "One small spot of red hides in all that green.",
+          "spot": {
+            "say": "Find the red button.",
+            "box": {
+              "x": 0.44,
+              "y": 0.79,
+              "w": 0.14,
+              "h": 0.1
+            },
+            "found": "A red button, the one warm spot in the green coat."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the same letter, how did he hope to pay for more sittings?",
+          "choices": [
+            {
+              "label": "With portraits",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "With money from Theo",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He hoped for more careful sittings, paid for with portraits.",
+          "next": "n4"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not in money.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Theo was already supporting him with an allowance.",
+            "truth": "He hoped to get more careful sittings, paid for with portraits.",
+            "evidence": "His letter of c. 4 December 1888, in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In the end he painted more than twenty portraits of the Roulins.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "He painted Camille twice. What happened to the two versions?",
+          "choices": [
+            {
+              "label": "One for Theo, one for the Roulins",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Both sold in Arles",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He sent this one to Theo and gave the other to the Roulin family. A very similar version is now in the Philadelphia Museum of Art.",
+          "next": "n5"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No buyers, as far as we know.",
+          "correction": {
+            "verdict": "Not sold",
+            "tempting": "Two versions sound like a sale.",
+            "truth": "He sent this one to Theo and gave the other to the Roulin family. A very similar version is now in the Philadelphia Museum of Art.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on the Roulin portraits."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Theo's copy is the one you can see in the Van Gogh Museum today.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A blue cap, a green coat, a yellow wall. Painting a whole family put me in my element."
+          }
+        }
+      },
+      "takeaway": "Camille, eleven, youngest son of the postman Joseph Roulin, who let Vincent paint the whole family: more than twenty portraits. He made two Camilles, one for Theo and one for the Roulins.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0166V1962",
+        "https://en.wikipedia.org/wiki/Portraits_of_the_Roulin_family",
+        "https://www.webexhibits.org/vangogh/letter/18/560.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
