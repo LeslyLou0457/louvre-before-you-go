@@ -1,0 +1,212 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-pieta-after-delacroix",
+    "title": "Pietà (after Delacroix)",
+    "artist": "Vincent van Gogh",
+    "year": "September 1889",
+    "image": "/images/vgm-pieta-after-delacroix.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "73 × 60.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0168V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-pieta-after-delacroix-1",
+      "order": 1,
+      "title": "A spoiled print",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a deep blue cloak opens her arms over a red-haired man lying limp against a rock. Behind them, a yellow evening sky.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saint-Rémy, September 1889. A picture by a master I love, in my own colours."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A pietà shows a famous scene. Which?",
+          "choices": [
+            {
+              "label": "Mary mourning the dead Christ",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A mother rescuing her son from the sea",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The Virgin Mary with the body of Christ.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a rescue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The rocks and the outstretched arms suggest a shore.",
+            "truth": "A pietà shows the Virgin Mary mourning the dead Christ.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on it."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The design is not his. He took it from a print of a painting by Eugène Delacroix, the French painter he admired.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Why did he suddenly paint his own version?",
+          "choices": [
+            {
+              "label": "A church in Saint-Rémy ordered one",
+              "next": "b2a"
+            },
+            {
+              "label": "His print of it was ruined by accident",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No church was involved.",
+          "correction": {
+            "verdict": "An accident",
+            "tempting": "Religious scenes were often commissioned.",
+            "truth": "His lithograph of Delacroix's Pietà fell into oil and paint and was spoiled, so he painted it himself.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter of 7 or 8 September 1889."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. An accident.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He told Theo what happened.",
+          "letter": {
+            "postmark": [
+              "St-Rémy",
+              "Sep",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "that lithograph of Delacroix's, La Pietà along with some other sheets, fell into some oil and paint and was ruined. I was very sad about it",
+            "cite": "Vincent to Theo, Saint-Rémy, 7 or 8 September 1889 (letter 605), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/20/605.htm"
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The lithograph itself survived, stain and all. So did his painting of it.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "The hardest part of the design is in the foreground.",
+          "spot": {
+            "say": "Find Christ's hand.",
+            "box": {
+              "x": 0.36,
+              "y": 0.76,
+              "w": 0.14,
+              "h": 0.14
+            },
+            "found": "One of four hands and arms reaching forward."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did he draw those four hands and arms?",
+          "choices": [
+            {
+              "label": "With a grid of squares, as for his Japanese copies",
+              "next": "b3a"
+            },
+            {
+              "label": "Without taking a single measurement",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not this time.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did use a grid to enlarge a Japanese print in Paris.",
+            "truth": "He told Theo he drew it without taking a single measurement, though the hands and arms were not easy.",
+            "evidence": "His letter of 7 or 8 September 1889, in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Without a single measurement, he told Theo, proud of his sure hand.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "And look at the colour he chose for her.",
+          "spot": {
+            "say": "Find Mary's blue cloak.",
+            "box": {
+              "x": 0.0,
+              "y": 0.08,
+              "w": 0.45,
+              "h": 0.52
+            },
+            "found": "A cloak in many blues, swirling around her."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Today his Pietà hangs in the Van Gogh Museum.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Delacroix's figures, my brushstrokes. A spoiled print gave me a new picture."
+          }
+        }
+      },
+      "takeaway": "Mary mourning Christ, after a Delacroix lithograph that fell into his paint. He drew it without a single measurement and made it his own in colour.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0168V1962",
+        "https://en.wikipedia.org/wiki/Piet%C3%A0_(after_Delacroix)",
+        "https://www.webexhibits.org/vangogh/letter/20/605.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
