@@ -2599,6 +2599,20 @@ g += S("M79,94 C84,91 90,91 95,93", "#6A4E36", 2.4, .9) + S("M105,93 C110,91 116
 g += nose(114, "#C8987C")
 NEW["munch"] = (g, eyes(104, s=2.4, c="#2A3A4A"), mouth(135, "#A86A62"))
 
+# --- René Magritte: photographs of the 1930s-60s: round, clean-shaven face, neat dark hair under
+# his trademark black bowler hat; dark suit, white shirt, tie.
+g = P(SH, "#22242A") + P("M88,166 L100,180 L112,166 L110,184 L90,184Z", "#F2EEE6") + P("M97,172 L103,172 L104,188 L96,188Z", "#7A2A2A")
+g += P(NECK, "#E6C4A2")
+g += P(FACE, "#ECCCAA")
+g += P("M66,90 C64,80 70,72 80,70 L120,70 C130,72 136,80 134,90 C128,84 118,80 100,80 C82,80 72,84 66,90Z", "#3A302A")
+g += P("M52,72 C60,64 80,62 100,62 C120,62 140,64 148,72 C140,78 120,78 100,78 C80,78 60,78 52,72Z", "#141416")
+g += P("M70,66 C70,40 84,28 100,28 C116,28 130,40 130,66 C120,70 80,70 70,66Z", "#141416")
+g += S("M72,62 C86,66 114,66 128,62", "#3A3A40", 1.4, .7)
+g += S("M79,96 C84,93 90,93 95,95", "#3A302A", 2.6, .9) + S("M105,95 C110,93 116,93 121,96", "#3A302A", 2.6, .9)
+g += E(84, 120, 4.5, 2.8, "#D69A84") + E(116, 120, 4.5, 2.8, "#D69A84")
+g += nose(115, "#C6967A")
+NEW["magritte"] = (g, eyes(105, s=2.6, c="#2A2420"), mouth(136, "#A8645C"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

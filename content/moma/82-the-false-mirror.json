@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-false-mirror",
+    "title": "The False Mirror",
+    "artist": "René Magritte",
+    "year": "1929",
+    "image": "/images/moma-the-false-mirror.jpg",
+    "imageCredit": "Image: en.wikipedia (The False Mirror.jpg) · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "54 × 80.9 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78938"
+  },
+  "speakers": {
+    "magritte": {
+      "name": "René Magritte",
+      "kind": "artist",
+      "avatar": "magritte"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-false-mirror-1",
+      "order": 1,
+      "title": "An eye full of sky",
+      "start": "n1",
+      "narrator": "magritte",
+      "takeaway": "In The False Mirror (1929) René Magritte paints a huge human eye whose iris is a blue sky with white clouds, a Surrealist puzzle about seeing and being seen. The image is widely linked to the CBS television \"eye\" logo of 1951–52: one early print version of the logo even had clouds behind the eye.",
+      "sources": [
+        "https://www.moma.org/collection/works/78938",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_False_Mirror",
+        "https://www.cbsnews.com/news/after-64-years-the-cbs-eye-still-resonates/",
+        "https://journalpanorama.org/wp-content/uploads/2015/11/Kim-Revolution-of-the-Eye-Modern-Art-and-the-Birth-of-American-Television.pdf"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A giant eye fills the canvas. Where the coloured iris should be, there is a calm blue sky with drifting white clouds, and a black pupil floating in it.",
+          "voice": {
+            "speaker": "magritte",
+            "kind": "imagined",
+            "text": "Is the eye looking at the sky, or is the sky looking at you?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What takes the place of the iris in this eye?",
+          "choices": [
+            {
+              "label": "A tiny portrait of Magritte",
+              "next": "b1a"
+            },
+            {
+              "label": "A cloudy blue sky",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A clock face",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No face, just sky.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Eyes reflect what they see.",
+            "truth": "A cloudy blue sky.",
+            "evidence": "Wikipedia; CBS News."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. White clouds drift where the coloured iris should be.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No clock here, just sky and a pupil.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Surrealists loved odd swaps like this.",
+            "truth": "A cloudy blue sky.",
+            "evidence": "Wikipedia; CBS News."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous TV logo is linked to this painting?",
+          "choices": [
+            {
+              "label": "NBC's peacock",
+              "next": "b2a"
+            },
+            {
+              "label": "The MGM lion",
+              "next": "b2b"
+            },
+            {
+              "label": "The CBS eye",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another network, another bird.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A colourful TV logo of the same era.",
+            "truth": "The CBS eye.",
+            "evidence": "Wikipedia; CBS News; Panorama."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That's a film studio, and a lion.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous screen logo.",
+            "truth": "The CBS eye.",
+            "evidence": "Wikipedia; CBS News; Panorama."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Writers have long connected Magritte's eye to CBS's 1950s eye logo.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which art movement did Magritte belong to?",
+          "choices": [
+            {
+              "label": "Surrealism",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Cubism",
+              "next": "b3b"
+            },
+            {
+              "label": "Impressionism",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Surrealists played with dreams, the unconscious and impossible images."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No facets here: everything is smooth and clear.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another big modern movement.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; Panorama."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Clouds and sky, but painted crisp and flat.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Impressionists loved skies.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; Panorama."
+          }
+        }
+      }
+    }
+  ]
+}

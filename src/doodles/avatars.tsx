@@ -491,6 +491,7 @@
 //   gris         Juan Gris, 1910s-20s photographs: thick dark wavy hair, broad clean-shaven face.
 //   cezanne      Paul Cézanne, photographs and self-portraits 1880s-1900s: bald dome, grey fringe, full grey beard.
 //   munch        Edvard Munch, early-1890s photographs: light-brown hair swept back, thin moustache.
+//   magritte     René Magritte, 1930s-60s photographs: round clean-shaven face, black bowler hat, suit and tie.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
