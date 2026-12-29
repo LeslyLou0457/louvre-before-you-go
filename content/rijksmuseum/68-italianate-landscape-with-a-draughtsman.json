@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-italianate-landscape-with-a-draughtsman",
+    "title": "Italianate Landscape with a Draughtsman",
+    "artist": "Jan Both",
+    "year": "c. 1650–1652",
+    "image": "/images/rijksmuseum-italianate-landscape-with-a-draughtsman.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "188.5 × 240.4 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-109--48d0777cb584f20d6f4aee79b356989f"
+  },
+  "speakers": {
+    "both": {
+      "name": "Jan Both",
+      "kind": "artist",
+      "avatar": "both"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-italianate-landscape-with-a-draughtsman-1",
+      "order": 1,
+      "title": "Italy, painted in Utrecht",
+      "start": "n1",
+      "narrator": "both",
+      "takeaway": "Jan Both of Utrecht, a glass-painter's son, worked in Rome, where he painted landscapes for King Philip IV of Spain's Buen Retiro Palace alongside Claude Lorrain. Back in Utrecht he painted imaginary Italian landscapes in golden light. The draughtsman by the bridge suggests drawing from life, but the picture was made in his Dutch studio.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-109--48d0777cb584f20d6f4aee79b356989f",
+        "https://www.rijksmuseum.nl/en/story/italianate-landscape-with-draughtsman",
+        "https://en.wikipedia.org/wiki/Jan_Dirksz_Both"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A road winds past tall trees to a bridge over a waterfall. Travellers and mules cross it. Far off, everything glows in golden evening light.",
+          "voice": {
+            "speaker": "both",
+            "kind": "imagined",
+            "text": "I saw Italy with my own eyes in Rome. Back home in Utrecht, I painted its golden light from memory and imagination."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was this Italian landscape painted?",
+          "choices": [
+            {
+              "label": "In Both's studio at home in Utrecht",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On the spot, beside the waterfall",
+              "next": "b1b"
+            },
+            {
+              "label": "In Rome, from his window",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He painted it in his Dutch studio, from imagination, after he had come back from Rome.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The draughtsman makes it look that way, but it was painted in his studio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A draughtsman sits drawing near the bridge.",
+            "truth": "In his studio in Utrecht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He had lived in Rome, but he painted this back in Utrecht.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did live in Rome for some years.",
+            "truth": "In his studio in Utrecht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Jan and his brother Andries were sons of what kind of craftsman?",
+          "choices": [
+            {
+              "label": "A landscape painter",
+              "next": "b2a"
+            },
+            {
+              "label": "A sculptor in Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "A glass-painter in Utrecht",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Both sons became painters, but their father painted glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both sons became painters.",
+            "truth": "A glass-painter.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. Their father was a glass-painter in Utrecht.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The brothers both went to Rome.",
+            "truth": "A glass-painter.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Jan was born in Utrecht, the son of a glass-painter, and the younger brother of the painter Andries Both.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In Rome, who ordered large landscapes from Both, alongside Claude Lorrain?",
+          "choices": [
+            {
+              "label": "The pope, for the Vatican",
+              "next": "b3a"
+            },
+            {
+              "label": "King Philip IV of Spain, for a palace in Madrid",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Prince of Orange, for The Hague",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Both was in Rome, but the order came from the King of Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was working in Rome.",
+            "truth": "King Philip IV of Spain, for the Buen Retiro Palace in Madrid.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Philip IV ordered landscapes for the Buen Retiro Palace in Madrid. Claude Lorrain and Herman van Swanevelt worked on the same project."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. The order came from Spain.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both was a Dutch painter.",
+            "truth": "King Philip IV of Spain, for the Buen Retiro Palace in Madrid.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -3228,6 +3228,23 @@ g += P("M97,140 C98,145 100,147 100,147 C100,147 102,145 103,140 C101,141 99,141
 g += nose(116, "#C8907A")
 NEW["everdingen"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(134, "#B0625A"))
 
+# --- Jan Both: Meyssens's engraved portrait after Abraham Willaerts, 1649 (Rijksmuseum
+# RP-P-OB-61.246, "Iean Boot"). Full, fleshy face; thick wavy dark-brown hair to the shoulders;
+# upturned moustache and a small chin tuft; plain square white collar over a buttoned dark doublet.
+g = P(SH, "#24201E") + S("M100,160 L100,184", "#4A4440", 2, .6) + E(100, 166, 1.6, 1.6, "#8A7A60") + E(100, 176, 1.6, 1.6, "#8A7A60")
+g += P(blob(64, 116, 14, 32, 401, .18, 8), "#4A3424") + P(blob(136, 116, 14, 32, 402, .18, 8), "#4A3424")
+g += P(NECK, "#E0B898")
+g += P("M70,150 C82,144 118,144 130,150 L126,164 L100,158 L74,164Z", "#F4F0E8")
+g += P("M66,104 C64,82 78,62 100,62 C122,62 136,82 134,104 C134,128 122,148 100,150 C78,148 66,128 66,104Z", "#EAC2A0")
+g += E(82, 120, 6, 3.6, "#E0A08A") + E(118, 120, 6, 3.6, "#E0A08A")
+g += P("M64,98 C58,68 80,50 100,50 C122,50 144,68 136,98 C130,80 116,70 100,70 C84,70 70,80 64,98Z", "#4A3424")
+g += P(blob(80, 60, 12, 8, 403, .3, 8), "#4A3424") + P(blob(120, 60, 12, 8, 404, .3, 8), "#4A3424")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2818", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2818", 2.3, .9)
+g += P("M99,127 C94,125 88,126 84,124 C86,129 94,131 99,129Z", "#3A2818") + P("M101,127 C106,125 112,126 116,124 C114,129 106,131 101,129Z", "#3A2818")
+g += P("M97,142 C98,146 100,148 100,148 C100,148 102,146 103,142 C101,143 99,143 97,142Z", "#3A2818")
+g += nose(116, "#C8907A")
+NEW["both"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(136, "#B0625A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
