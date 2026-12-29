@@ -2399,6 +2399,22 @@ g += S("M80,96 C85,92 91,92 96,95", "#221C18", 3.2, .95) + S("M104,95 C109,92 11
 g += nose(116, "#C08A6C")
 NEW["lissitzky"] = (g, eyes(106, s=2.4, c="#2E2622"), mouth(140, "#A8665A"))
 
+# ---- MoMA heads, batch 15 (December 2026) ----
+# --- Hector Guimard: photograph of 1907: wavy dark hair swept up, short greying beard and moustache,
+# heavy-lidded eyes; dark coat, white collar, bow tie.
+g = P(SH, "#26262C") + P(NECK, "#E4BE9E")
+g += P("M84,168 L100,182 L116,168 L114,178 L100,188 L86,178Z", "#F2EEE6")
+g += P("M90,176 L100,182 L110,176 L110,186 L100,182 L90,186Z", "#1E1E24")
+g += P(FACE, "#E8C4A4")
+g += P("M76,122 C76,142 86,156 100,157 C114,156 124,142 124,122 C120,132 112,138 100,138 C88,138 80,132 76,122Z", "#8E857C")
+g += P("M84,128 C90,121 100,123 100,124 C100,123 110,121 116,128 C110,131 104,129 100,129 C96,129 90,131 84,128Z", "#5A4E46")
+g += P("M64,96 C56,60 80,40 102,42 C126,40 146,60 136,96 C132,80 124,70 110,66 C96,70 80,74 68,90Z", "#3A302A")
+g += P(blob(80, 54, 14, 10, 1501, .3, 9), "#3A302A") + P(blob(104, 46, 16, 9, 1502, .3, 9), "#3A302A") + P(blob(126, 56, 13, 10, 1503, .3, 9), "#3A302A")
+g += S("M79,95 C85,92 91,92 96,95", "#3A302A", 2.8, .9) + S("M104,95 C109,92 115,92 121,95", "#3A302A", 2.8, .9)
+g += S("M79,102 C85,99 91,99 96,102", "#C89C80", 1.6, .7) + S("M104,102 C109,99 115,99 121,102", "#C89C80", 1.6, .7)
+g += nose(114, "#C8907A")
+NEW["guimard"] = (g, eyes(105, s=2.2, c="#3A3230"), mouth(133, "#A8665A"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

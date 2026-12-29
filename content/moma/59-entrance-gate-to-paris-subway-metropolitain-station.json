@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-entrance-gate-to-paris-subway-metropolitain-station",
+    "title": "Entrance Gate to Paris Subway (Métropolitain) Station, Paris, France",
+    "artist": "Hector Guimard",
+    "year": "c. 1900",
+    "image": "/images/moma-entrance-gate-to-paris-subway-metropolitain-station.jpg",
+    "imageCredit": "MoMA's gate, seen from inside the museum · Photo: Allison Meier, Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Painted cast iron, glazed lava, and glass",
+    "dimensions": "424.2 × 543.6 × 81.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/2393"
+  },
+  "speakers": {
+    "guimard": {
+      "name": "Hector Guimard",
+      "kind": "artist",
+      "avatar": "guimard"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-entrance-gate-to-paris-subway-metropolitain-station-1",
+      "order": 1,
+      "title": "A gate that grows",
+      "start": "n1",
+      "narrator": "guimard",
+      "takeaway": "Around 1900 Hector Guimard designed the entrances of the new Paris Métro in Art Nouveau style: cast-iron stems that curl like plants of no real species, lamps, and a \"Métropolitain\" sign in lettering he invented himself. The parts were standard and made in series, so the design could be repeated across the city. Art Nouveau later fell out of fashion and many entrances were pulled down; this one stands in MoMA's Sculpture Garden.",
+      "sources": [
+        "https://www.moma.org/collection/works/2393",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Hector_Guimard",
+        "https://www.theartstory.org/artist/guimard-hector/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two green iron stems rise and bend like plant stalks, each holding a lamp, with a sign between them: Métropolitain.",
+          "voice": {
+            "speaker": "guimard",
+            "kind": "imagined",
+            "text": "A railway under the ground deserved a garden on top of it. So I grew one, in iron."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What style is this gate?",
+          "choices": [
+            {
+              "label": "Art Deco",
+              "next": "b1a"
+            },
+            {
+              "label": "Art Nouveau",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Gothic Revival",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Art Deco came later, with straighter lines.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both are decorative styles of early 20th-century Paris.",
+            "truth": "Art Nouveau.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The entrances are classic emblems of Art Nouveau, with its curving, plant-like lines.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Iron Gothic existed, but this is not it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cast-iron Gothic was common in the 1800s.",
+            "truth": "Art Nouveau.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which plant is the gate modelled on?",
+          "choices": [
+            {
+              "label": "The lily",
+              "next": "b2a"
+            },
+            {
+              "label": "The plane tree of Paris streets",
+              "next": "b2b"
+            },
+            {
+              "label": "None: an invented plant",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A favourite Art Nouveau flower, but not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lilies are everywhere in Art Nouveau.",
+            "truth": "No real plant: he invented the forms.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A neat idea, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Plane trees line Paris boulevards.",
+            "truth": "No real plant.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The stems and pods look natural but match no particular species.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is special about the lettering on the sign?",
+          "choices": [
+            {
+              "label": "Guimard invented the typeface",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It was copied from Roman inscriptions",
+              "next": "b3b"
+            },
+            {
+              "label": "It was the standard French road-sign font",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The lettering is his own design, now known as Métropolitain.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Its curves are anything but Roman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many official signs used Roman capitals.",
+            "truth": "Guimard invented it.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a public sign.",
+            "truth": "Guimard invented it.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is the gate mainly made of?",
+          "choices": [
+            {
+              "label": "Carved stone",
+              "next": "b4a"
+            },
+            {
+              "label": "Cast iron, painted",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Bronze",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Paris buildings are stone; this is not.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stone is the classic Paris material.",
+            "truth": "Painted cast iron.",
+            "evidence": "MoMA's collection record; The Art Story."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. An industrial material, cast in parts that could be made in series.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is green, like old bronze, but it is painted iron.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The green looks like bronze patina.",
+            "truth": "Painted cast iron.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What happened to many of Guimard's entrances later?",
+          "choices": [
+            {
+              "label": "They were all gilded for 1937",
+              "next": "b5a"
+            },
+            {
+              "label": "They were all moved to museums",
+              "next": "b5b"
+            },
+            {
+              "label": "Many were pulled down as the style went out of fashion",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "No such thing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paris held a big exhibition in 1937.",
+            "truth": "Many were pulled down.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Only a few went to museums; many still stand in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This one is in a museum.",
+            "truth": "Many were pulled down as Art Nouveau went out of fashion.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Art Nouveau fell from favour, and demolitions went on into the 1960s."
+        }
+      }
+    }
+  ]
+}

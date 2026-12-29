@@ -210,6 +210,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["gonzaleztorres", "Felix Gonzalez-Torres", /\bGonzalez-Torres\b/],
   ["kruger", "Barbara Kruger", /\bKruger\b/],
   ["lissitzky", "El Lissitzky", /\bLissitzky\b/],
+  ["guimard", "Hector Guimard", /\bGuimard\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
