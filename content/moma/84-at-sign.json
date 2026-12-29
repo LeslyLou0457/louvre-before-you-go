@@ -1,0 +1,236 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-at-sign",
+    "title": "@",
+    "artist": "Ray Tomlinson",
+    "year": "1971",
+    "image": "/images/moma-at-sign.jpg",
+    "imageCredit": "Image: the @ character set in FreeSerif (a free font) · no artwork rights",
+    "medium": "ITC American Typewriter Medium",
+    "dimensions": "dimensions variable",
+    "museumUrl": "https://www.moma.org/collection/works/134555"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-at-sign-1",
+      "order": 1,
+      "title": "A museum collects a keystroke",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 2010 MoMA added the @ sign to its design collection, crediting Ray Tomlinson, who in 1971 used it in the first network email addresses. The museum took home no object at all: nobody owns @. The sign itself is far older: in the 1500s it stood for the amphora, a unit of measure used by merchants.",
+      "sources": [
+        "https://www.moma.org/collection/works/134555",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/At_sign",
+        "https://www.artnews.com/art-news/news/where-its-321/",
+        "https://nzherald.co.nz/world/much-ado-about-being-proclaimed-work-of-art/FYCOGU4BHRASN66R4EPV3DLC4Y",
+        "https://design.sva.edu/blog/pola-gets-sign/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On the wall of a design museum there is no chair, no teapot: just one small typed sign, @, the one in every email address.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "MoMA collected a sign that lives on every keyboard. So what exactly did it take home?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whom does MoMA credit as the maker of its @?",
+          "choices": [
+            {
+              "label": "Ray Tomlinson, a computer engineer",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Steve Jobs",
+              "next": "b1b"
+            },
+            {
+              "label": "No one: it's credited to anonymous",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In 1971 he picked @ to send messages to a person on another computer.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Famous in tech, but not the @ man.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A household name in computing.",
+            "truth": "Ray Tomlinson, in 1971.",
+            "evidence": "MoMA's record; Wikipedia; ARTnews; NZ Herald."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "MoMA does name someone, though the sign is older.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sign is centuries old.",
+            "truth": "MoMA credits Ray Tomlinson.",
+            "evidence": "MoMA's record; NZ Herald."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In which year did MoMA add @ to its collection?",
+          "choices": [
+            {
+              "label": "1971",
+              "next": "b2a"
+            },
+            {
+              "label": "1990",
+              "next": "b2b"
+            },
+            {
+              "label": "2010",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That's when Tomlinson used it, not when MoMA collected it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's the date on the label.",
+            "truth": "2010.",
+            "evidence": "Wikipedia; ARTnews; SVA."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The web boom came later than email.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Feels like the start of the internet age.",
+            "truth": "2010.",
+            "evidence": "Wikipedia; ARTnews; SVA."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Curator Paola Antonelli announced it in March 2010.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What object did MoMA actually take home?",
+          "choices": [
+            {
+              "label": "The first keyboard with an @ key",
+              "next": "b3a"
+            },
+            {
+              "label": "Nothing physical: nobody owns @",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Tomlinson's original computer",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No machine came with it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Design museums do collect keyboards.",
+            "truth": "No physical object at all.",
+            "evidence": "ARTnews; NZ Herald."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. MoMA said owning a physical object was no longer needed to collect something.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No computer either.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like the obvious relic.",
+            "truth": "No physical object at all.",
+            "evidence": "ARTnews; NZ Herald."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Long before email, what could @ stand for?",
+          "choices": [
+            {
+              "label": "A dollar",
+              "next": "b4a"
+            },
+            {
+              "label": "A kiss at the end of a letter",
+              "next": "b4b"
+            },
+            {
+              "label": "An amphora, a unit of measure",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It shows a price per unit, but isn't money itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "@ shows prices, like \"3 @ $1\".",
+            "truth": "The amphora, a unit of measure.",
+            "evidence": "Wikipedia; ARTnews."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No: @ began as a merchants' mark.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Letters often end with symbols.",
+            "truth": "The amphora, a unit of measure.",
+            "evidence": "Wikipedia; ARTnews."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. In the 1500s merchants used @ for the amphora, a unit based on a big storage jar."
+        }
+      }
+    }
+  ]
+}
