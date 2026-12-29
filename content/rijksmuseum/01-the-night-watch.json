@@ -1,0 +1,291 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-night-watch",
+    "title": "The Night Watch",
+    "artist": "Rembrandt van Rijn",
+    "year": "1642",
+    "image": "/images/rijksmuseum-the-night-watch.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "379.5 × 453.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-5--3137deb45cd7765f9a76084a16c99544"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-night-watch-1",
+      "order": 1,
+      "title": "A company on the move",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Rembrandt painted Captain Frans Banninck Cocq's militia company in 1642 for their hall, the Kloveniersdoelen, not standing in rows but setting off. \"The Night Watch\" is a later nickname; the canvas was cut down when it moved to the Town Hall in 1715, and it survived the war rolled up in a cave in Maastricht.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-5--3137deb45cd7765f9a76084a16c99544",
+        "https://www.rijksmuseum.nl/en/story/10-things-about-rembrandt-s-night-watch",
+        "https://www.rijksmuseum.nl/en/story/the-night-watch-dog-up-close",
+        "https://www.rijksmuseum.nl/en/story/organised-chaos",
+        "https://en.wikipedia.org/wiki/The_Night_Watch"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Amsterdam's civic guard was the city's militia and police. In 1642 Rembrandt finished this giant canvas of one of its companies, led by Captain Frans Banninck Cocq, in black.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "The guardsmen wanted a group portrait. I gave them a moment instead. Look at the captain's hand."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the men doing?",
+          "choices": [
+            {
+              "label": "Standing still in neat rows for their portrait",
+              "next": "b1a"
+            },
+            {
+              "label": "Setting off: the captain tells his lieutenant to start the company marching",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Keeping watch over the city at night",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That was the usual way, but not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Group portraits of guardsmen normally showed them posed in rows.",
+            "truth": "The company is setting off: the captain tells his lieutenant to start the march.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Rembrandt was the first to show the figures in a group portrait actually doing something. The guardsmen are getting into formation behind Banninck Cocq and his lieutenant, Willem van Ruytenburch, in yellow.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The famous name misleads here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting is called The Night Watch.",
+            "truth": "A company moving out, by day.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Look for the girl lit up behind the lieutenant: she stands for the company itself, its mascot. And the barking dog at the bottom right was borrowed from a 1619 drawing by Adriaen van de Venne.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Is \"The Night Watch\" the painting's real name?",
+          "choices": [
+            {
+              "label": "Yes, Rembrandt chose it",
+              "next": "b2a"
+            },
+            {
+              "label": "Yes, because the guard patrolled at night",
+              "next": "b2b"
+            },
+            {
+              "label": "No, it is a later nickname: the official title names the captain's company",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He did not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the only name most people know.",
+            "truth": "The painting had no title at first; \"The Night Watch\" is a later nickname.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is not a night scene.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A civic guard did keep the city safe.",
+            "truth": "The scene is not set at night; the nickname came later.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Originally it had no title. Today's official title is Militia Company of District II under the Command of Captain Frans Banninck Cocq, and it does not show a night scene at all.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was it made to hang?",
+          "choices": [
+            {
+              "label": "In the great hall of the Kloveniersdoelen, the arquebusiers' meeting hall",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In Amsterdam's Town Hall on the Dam",
+              "next": "b3b"
+            },
+            {
+              "label": "In the Rijksmuseum, built for it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was painted for the hall of the arquebusiers, one of the headquarters of Amsterdam's civic guard.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It went there later, in 1715.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It did hang in the Town Hall for a time.",
+            "truth": "It was made for the Kloveniersdoelen and moved to the Town Hall in 1715.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The museum came much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Today it has a gallery of its own there.",
+            "truth": "It was made for the Kloveniersdoelen in the 1640s; the Rijksmuseum's building was finished in 1885.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1715 the painting moved to the Town Hall. What happened to it there?",
+          "choices": [
+            {
+              "label": "It was enlarged with a new strip of canvas",
+              "next": "b4a"
+            },
+            {
+              "label": "It was trimmed on all four sides to fit its new place, most of all on the left",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was painted over to look darker",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old paintings were sometimes added to.",
+            "truth": "It was cut down on all four sides.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The biggest piece came off the left side. The pieces have never been found.",
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No one painted it darker on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The nickname makes people imagine a dark picture.",
+            "truth": "It was cut down to fit.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "It has had a rough life since: attacked with a knife in 1911 and again in 1975, and sprayed with acid in 1990. Each time it was restored.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where was The Night Watch during the Second World War?",
+          "choices": [
+            {
+              "label": "On its wall in the museum, behind sandbags",
+              "next": "b5a"
+            },
+            {
+              "label": "Taken to Germany and brought back after the war",
+              "next": "b5b"
+            },
+            {
+              "label": "Taken off its frame, rolled up and hidden in a cave in Maastricht",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It left the museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some buildings protected art where it hung.",
+            "truth": "It was taken out in September 1939 and later hidden in a cave in Maastricht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It never left the Netherlands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many artworks were looted in the war.",
+            "truth": "It stayed hidden in the Netherlands, in a cave in Maastricht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It left the Rijksmuseum in September 1939, rolled up, and from 1942 it was kept in a cave in the St Pietersberg near Maastricht."
+        }
+      }
+    }
+  ]
+}

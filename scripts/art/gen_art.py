@@ -2672,6 +2672,27 @@ g += nose(116, "#C49274")
 NEW["dechirico"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(138, "#A06058"))
 
 HEADS = {}
+# --- Rijksmuseum heads ---
+# --- Jan Asselijn: Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553, inscribed "Crabbetje
+# alias Asselin"): tall black hat with a band, shoulder-length wavy brown hair, thin moustache, small
+# tuft under the lip, narrow face; plain white falling collar tied at the throat, dark cloak.
+g = P(SH, "#24201E")
+g += P("M62,130 C56,108 60,84 72,72 L128,72 C140,84 144,108 138,130 C144,140 140,150 132,154 C128,146 126,152 120,150 C124,128 122,100 100,96 C78,100 76,128 80,150 C74,152 72,146 68,154 C60,150 56,140 62,130Z", "#5A3E2A")
+g += S("M66,104 C62,116 66,126 62,138", "#3E2A1C", 2.2, .7) + S("M134,104 C138,116 134,126 138,138", "#3E2A1C", 2.2, .7)
+g += P(NECK, "#E0BC9A")
+g += P("M78,152 C86,146 114,146 122,152 L116,170 C108,164 92,164 84,170Z", "#F2EEE6")
+g += S("M96,152 L100,162 L104,152", "#B8B0A4", 1.6, .9)
+g += P(FACE, "#E6C4A2")
+g += P("M72,84 C74,74 84,68 100,68 C116,68 126,74 128,84 C118,78 110,76 100,76 C90,76 80,78 72,84Z", "#5A3E2A")
+g += P("M40,74 C56,64 80,60 100,60 C122,60 146,64 160,74 C146,82 122,80 100,80 C78,80 54,82 40,74Z", "#1A1614")
+g += P("M70,66 L76,14 C90,10 112,10 126,14 L132,66 C116,70 86,70 70,66Z", "#1E1A18")
+g += P("M71,60 C88,64 114,64 131,60 L132,66 C114,70 88,70 70,66Z", "#4A4038")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3424", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3424", 2.4, .9)
+g += S("M88,129 C93,126 98,127 100,128 C102,127 107,126 112,129", "#5A3E2A", 2.2, .9)
+g += P("M97,139 C99,143 101,143 103,139Z", "#5A3E2A")
+g += nose(116, "#C6967A")
+NEW["asselijn"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A06058"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
