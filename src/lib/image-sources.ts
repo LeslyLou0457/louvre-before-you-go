@@ -540,4 +540,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-flowering-plum-orchard-after-hiroshige": "https://www.vangoghmuseum.nl/en/collection/s0115V1962",
   "vgm-farm-with-stacks-of-peat": "https://www.vangoghmuseum.nl/en/collection/s0130V1962",
   "vgm-self-portrait-with-portrait-of-gauguin": "https://www.vangoghmuseum.nl/en/collection/s0206V1962",
+  "vgm-portrait-of-vincent-van-gogh": "https://www.vangoghmuseum.nl/en/collection/s0273V1962",
 };

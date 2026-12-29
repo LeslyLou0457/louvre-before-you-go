@@ -1,0 +1,247 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-portrait-of-vincent-van-gogh",
+    "title": "Portrait of Vincent van Gogh",
+    "artist": "John Peter Russell",
+    "year": "1886",
+    "image": "/images/vgm-portrait-of-vincent-van-gogh.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "60.1 × 45.6 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0273V1962"
+  },
+  "speakers": {
+    "russell": {
+      "name": "John Peter Russell",
+      "kind": "artist",
+      "avatar": "russell"
+    },
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-portrait-of-vincent-van-gogh-1",
+      "order": 1,
+      "title": "A friend's portrait",
+      "start": "n1",
+      "narrator": "russell",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A red-bearded man turns his head and looks sideways out of a dark picture. This is Vincent, painted by someone else.",
+          "voice": {
+            "speaker": "russell",
+            "kind": "imagined",
+            "text": "Hallo! Paris, 1886. I'm John Peter Russell, a painter from Australia, and my friend Vincent is sitting for me."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Russell and Vincent got to know each other at the studio of the painter Fernand Cormon, in Paris, where young artists came to learn.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Another painter who knew Vincent judged this portrait. His verdict?",
+          "choices": [
+            {
+              "label": "Too kind: Vincent never looked so calm",
+              "next": "b1a"
+            },
+            {
+              "label": "Truer to life than his self-portraits",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Unfinished: Vincent wouldn't sit still",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his verdict.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The quiet, careful painting looks calmer than Vincent's own pictures.",
+            "truth": "Hartrick called it the truest likeness of Vincent, more than any of his self-portraits or Gauguin's portrait of him.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the NGV essay 'Amitié: Russell and Van Gogh', both quoting Archibald Standish Hartrick."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Archibald Standish Hartrick called it the most accurate portrait of Vincent, truer than Vincent's own self-portraits or Gauguin's.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Parts of it are loosely brushed.",
+            "truth": "Hartrick called it the truest likeness of Vincent, more than any of his self-portraits or Gauguin's portrait of him.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the NGV essay 'Amitié: Russell and Van Gogh', both quoting Archibald Standish Hartrick."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Russell painted his friend as a working artist.",
+          "spot": {
+            "say": "Find what Vincent is holding.",
+            "box": {
+              "x": 0.2,
+              "y": 0.6,
+              "w": 0.28,
+              "h": 0.22
+            },
+            "found": "A pencil, held close to his chest."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Analysis found red words painted over his head. What do they say?",
+          "choices": [
+            {
+              "label": "The price, in francs",
+              "next": "b2a"
+            },
+            {
+              "label": "Russell's address in Paris",
+              "next": "b2b"
+            },
+            {
+              "label": "A word of friendship for Vincent",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a price.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did sell portraits.",
+            "truth": "Red words of friendship: the Van Gogh Museum reads 'Vincent, in friendship'; the NGV records 'Vincent Pictor' and 'Amitié', friendship.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the NGV essay 'Amitié: Russell and Van Gogh'."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not an address.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Russell did sign it, with the place and the year.",
+            "truth": "Red words of friendship: the Van Gogh Museum reads 'Vincent, in friendship'; the NGV records 'Vincent Pictor' and 'Amitié', friendship.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the NGV essay 'Amitié: Russell and Van Gogh'."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Van Gogh Museum reads 'Vincent, in friendship'. The NGV records 'Vincent Pictor', Vincent the painter, and 'Amitié', friendship, beside Russell's name.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The Van Gogh Museum thinks Russell gave the portrait to Vincent that autumn. In 1888 Vincent left Paris for the south.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Who looked after the portrait while Vincent was away?",
+          "choices": [
+            {
+              "label": "His brother Theo, in Paris",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Russell took it back",
+              "next": "b3b"
+            },
+            {
+              "label": "Vincent carried it with him",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Open the letter.",
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No, it stayed with the Van Goghs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Russell painted it and signed it.",
+            "truth": "Vincent left it at Theo's apartment in Paris, and from Saint-Rémy he asked Theo to take good care of it.",
+            "evidence": "The Van Gogh Museum's record of where the portrait went, and Vincent's letter to Theo of September 1889."
+          },
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No, he didn't take it south.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He treasured it.",
+            "truth": "Vincent left it at Theo's apartment in Paris, and from Saint-Rémy he asked Theo to take good care of it.",
+            "evidence": "The Van Gogh Museum's record of where the portrait went, and Vincent's letter to Theo of September 1889."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In September 1889, from Saint-Rémy, Vincent wrote to Theo about the pictures in his care.",
+          "letter": {
+            "postmark": [
+              "Saint-Rémy",
+              "Sept",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "take good care of my portrait by Russell which I'm so fond of.",
+            "cite": "Vincent to Theo, Saint-Rémy, 5 or 6 September 1889 (letter 604), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/20/604.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The Van Gogh Museum notes that the picture has darkened: it was not so dark when Russell painted it.",
+          "voice": {
+            "speaker": "russell",
+            "kind": "imagined",
+            "text": "I wrote friendship on it, and I meant it."
+          }
+        }
+      },
+      "takeaway": "In Paris in 1886 the Australian John Peter Russell painted his friend Vincent and wrote friendship on it. A fellow artist called it Vincent's truest likeness, and Vincent asked Theo to take good care of it.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0273V1962",
+        "https://www.ngv.vic.gov.au/essay/amitie-russell-and-van-gogh/",
+        "https://www.webexhibits.org/vangogh/letter/20/604.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

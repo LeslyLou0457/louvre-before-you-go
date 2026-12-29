@@ -2737,7 +2737,7 @@ g += E(84, 115, 4.6, 3, "#E4A48E") + E(116, 115, 4.6, 3, "#E4A48E")
 g += nose(116, "#C99272")
 NEW["bernard"] = (g, eyes(104, c="#2E3A40"), mouth(134, "#A8584A"))
 
-# --- John Peter Russell: photograph of c. 1883 (reproduced on his Wikipedia page; a lead for the
+# --- John Peter Russell: photograph of c. 1883 or c. 1888 (Commons, from the Art Gallery of NSW; a lead for the
 # likeness only): wide pale felt hat, moustache with turned-up ends, a pointed beard on the chin,
 # white shirt open at the neck with a loose knotted neckerchief. (Black-and-white photo: the brown
 # hair and beard are a reading, not a documented colour.)
