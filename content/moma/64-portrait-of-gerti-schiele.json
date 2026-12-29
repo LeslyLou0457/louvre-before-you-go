@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-portrait-of-gerti-schiele",
+    "title": "Portrait of Gerti Schiele",
+    "artist": "Egon Schiele",
+    "year": "1909",
+    "image": "/images/moma-portrait-of-gerti-schiele.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil, silver, gold-bronze paint, and pencil on canvas",
+    "dimensions": "139.5 × 140.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79721"
+  },
+  "speakers": {
+    "schiele": {
+      "name": "Egon Schiele",
+      "kind": "artist",
+      "avatar": "schiele"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-portrait-of-gerti-schiele-1",
+      "order": 1,
+      "title": "My sister, in silver",
+      "start": "n1",
+      "narrator": "schiele",
+      "takeaway": "Schiele painted his younger sister Gerti in 1909, when she was a teenager and his favourite model. The flat patches of pattern with silver and gold-bronze accents show how close the young Schiele still was to Gustav Klimt, while the stiff, muted figure already points to a style of his own.",
+      "sources": [
+        "https://www.moma.org/collection/works/79721",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Egon_Schiele",
+        "https://www.theartstory.org/artist/schiele-egon/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A slim young woman stands sideways in a dark, patterned dress, set against an almost empty pale ground; silver and gold glints in the pattern.",
+          "voice": {
+            "speaker": "schiele",
+            "kind": "imagined",
+            "text": "Gerti stood still for me more patiently than anyone. So I gave her silver."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is Gerti?",
+          "choices": [
+            {
+              "label": "A Viennese actress",
+              "next": "b1a"
+            },
+            {
+              "label": "Schiele's younger sister",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Schiele's wife",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No, a family member.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Society portraits often showed performers.",
+            "truth": "His younger sister.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Gerti (Gertrude) was his younger sister and his favourite early model.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He married Edith Harms years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often portrayed their wives.",
+            "truth": "His younger sister.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which older Viennese painter does this early work recall?",
+          "choices": [
+            {
+              "label": "Gustav Klimt",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Vincent van Gogh",
+              "next": "b2b"
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Schiele's works of 1907–09 are close to Klimt's: flat patterned areas with metallic accents.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No thick, swirling brushwork here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was much admired around 1909.",
+            "truth": "Klimt.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Viennese, and no Impressionist light here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous painter of the time.",
+            "truth": "Klimt.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What gives the dress its glints?",
+          "choices": [
+            {
+              "label": "Real jewels sewn onto the canvas",
+              "next": "b3a"
+            },
+            {
+              "label": "Varnish that has yellowed",
+              "next": "b3b"
+            },
+            {
+              "label": "Silver and gold-bronze paint",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Nothing is attached.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sparkles.",
+            "truth": "Silver and gold-bronze paint.",
+            "evidence": "MoMA's collection record; The Art Story."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The shine is deliberate metallic paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old varnish can glow.",
+            "truth": "Silver and gold-bronze paint.",
+            "evidence": "MoMA's collection record; The Art Story."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He mixed metallic paints with oil and pencil."
+        }
+      }
+    }
+  ]
+}
