@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-clock-and-gunpowder-horn",
+    "title": "Clock and Gunpowder Horn",
+    "artist": "Anonymous",
+    "year": "c. 1590–1596",
+    "image": "/images/rijksmuseum-clock-and-gunpowder-horn.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Iron",
+    "dimensions": "38.9 × 20.5 × 16.4 cm (clock)",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/NG-NM-7687--761b560cb51ca15970ff3564d4160d0f"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-clock-and-gunpowder-horn-1",
+      "order": 1,
+      "title": "A letter in a powder horn",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 1596–97 Willem Barentsz, Jacob van Heemskerck and their crew were stranded on Nova Zembla (Novaya Zemlya) and wintered in a shelter there, with this clock. When they left, they put a letter about their winter into the gunpowder horn. It was found again in 1876, nearly three centuries later.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/NG-NM-7687--761b560cb51ca15970ff3564d4160d0f",
+        "https://www.rijksmuseum.nl/en/story/clock-and-gunpowder-horn",
+        "https://en.wikipedia.org/wiki/Willem_Barentsz"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A rusted iron clockwork, its face lost, with one hand left. Beside it, an old gunpowder horn.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nobody knows who made this clock. But we know where it spent one very cold winter."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this clock spend the winter of 1596–97?",
+          "choices": [
+            {
+              "label": "In a shelter on Nova Zembla, in the Arctic",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On a ship in Amsterdam harbour",
+              "next": "b1b"
+            },
+            {
+              "label": "In a church tower",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Barentsz and his crew were stranded on Nova Zembla (Novaya Zemlya) and wintered in a shelter there, with this clock.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. It was in the Arctic, in the shelter where Barentsz's crew wintered on Nova Zembla.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The expedition was Dutch.",
+            "truth": "In the crew's shelter on Nova Zembla.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It was in the crew's shelter on Nova Zembla.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a large iron clockwork.",
+            "truth": "In the crew's shelter on Nova Zembla.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the crew leave inside the gunpowder horn?",
+          "choices": [
+            {
+              "label": "Gold coins",
+              "next": "b2a"
+            },
+            {
+              "label": "Gunpowder for hunting",
+              "next": "b2b"
+            },
+            {
+              "label": "A letter about their winter",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. They left a letter describing their winter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something precious was hidden inside.",
+            "truth": "A letter about their winter, for whoever came next.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was its normal use, but here they left a letter inside.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a gunpowder horn.",
+            "truth": "A letter about their winter, for whoever came next.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Barentsz and Van Heemskerck put a letter in the horn when they left, describing their wintering.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When was the horn found again, letter and all?",
+          "choices": [
+            {
+              "label": "The next summer, by a rescue ship",
+              "next": "b3a"
+            },
+            {
+              "label": "In 1876, nearly three centuries later",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was never found",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. It lay there for nearly three centuries, until 1876.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They left it for whoever came next.",
+            "truth": "In 1876, nearly three centuries later.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A visitor to the site in 1876 recovered the letter. The finds later went to the Rijksmuseum."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was found, in 1876, and the horn is in the Rijksmuseum. The letter is too fragile to show.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The site lies far in the Arctic.",
+            "truth": "In 1876, nearly three centuries later.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
