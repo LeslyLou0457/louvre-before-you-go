@@ -540,6 +540,7 @@
 //   jamnitzer    Wenzel Jamnitzer (after the Neufchatel portrait, c. 1562): grey hair, very long beard, black gown.
 //   xavery       Jan Baptist Xavery (after the drawn portrait of 1742): long light wig, round face, loose gown.
 //   troost       Cornelis Troost (after his self-portrait of 1745): white curled wig, white cravat, blue-grey coat.
+//   cornelisvanhaarlem Cornelis Cornelisz. van Haarlem (after the Hondius print, 1610): dark hair, small beard, millstone ruff.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

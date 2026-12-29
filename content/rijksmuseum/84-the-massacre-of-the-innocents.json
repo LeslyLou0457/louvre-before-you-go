@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-massacre-of-the-innocents",
+    "title": "The Massacre of the Innocents",
+    "artist": "Cornelis Cornelisz. van Haarlem",
+    "year": "1590",
+    "image": "/images/rijksmuseum-the-massacre-of-the-innocents.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "245 × 358 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-128--4de79860d4800b1e1e8f785960c41e86"
+  },
+  "speakers": {
+    "cornelisvanhaarlem": {
+      "name": "Cornelis Cornelisz. van Haarlem",
+      "kind": "artist",
+      "avatar": "cornelisvanhaarlem"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-massacre-of-the-innocents-1",
+      "order": 1,
+      "title": "A nightmare in paint",
+      "start": "n1",
+      "narrator": "cornelisvanhaarlem",
+      "takeaway": "Cornelis van Haarlem painted King Herod's order to kill the boys of Bethlehem as a nightmare of naked soldiers and desperate mothers. As a boy he stayed in Haarlem during the Spanish siege, raised by his first teacher, the painter Pieter Pietersz; later he trained in Antwerp with Gillis Coignet.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-128--4de79860d4800b1e1e8f785960c41e86",
+        "https://www.rijksmuseum.nl/en/story/massacre-of-the-innocents",
+        "https://www.dbnl.org/tekst/mand001schi01_01/mand001schi01_01_0266.php",
+        "https://en.wikipedia.org/wiki/Massacre_of_the_Innocents",
+        "https://en.wikipedia.org/wiki/Cornelis_van_Haarlem"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Outside a city gate, naked soldiers attack with knives and swords while mothers fight to save their children.",
+          "voice": {
+            "speaker": "cornelisvanhaarlem",
+            "kind": "imagined",
+            "text": "I was born in Haarlem in 1562. Here is King Herod's order, carried out in all its horror."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who gave the order for the massacre?",
+          "choices": [
+            {
+              "label": "The mayor of Bethlehem",
+              "next": "b1a"
+            },
+            {
+              "label": "King Herod of Judea",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The soldiers' captain",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. King Herod of Judea gave the order.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It took place at Bethlehem.",
+            "truth": "King Herod.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Herod, king of Judea, ordered it after hearing that a \"King of the Jews\" would be born in Bethlehem.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The soldiers did the killing, but the order came from King Herod.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Soldiers carry out the killing.",
+            "truth": "King Herod.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which children did Herod order killed?",
+          "choices": [
+            {
+              "label": "All boys aged two and under, around Bethlehem",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Every firstborn child in the land",
+              "next": "b2b"
+            },
+            {
+              "label": "Only the children of soldiers",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. All the boys aged two and under.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The order was for the boys aged two and under, around Bethlehem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The victims were young children.",
+            "truth": "Boys aged two and under, around Bethlehem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It was all boys aged two and under, around Bethlehem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Soldiers fill the scene.",
+            "truth": "Boys aged two and under, around Bethlehem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "As a boy, during the Spanish siege of Haarlem, what happened to Cornelis?",
+          "choices": [
+            {
+              "label": "He fled abroad with his parents",
+              "next": "b3a"
+            },
+            {
+              "label": "He joined the city's defenders",
+              "next": "b3b"
+            },
+            {
+              "label": "He stayed, with a painter who became his first teacher",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "His parents did leave, but Cornelis stayed in Haarlem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His parents left the city.",
+            "truth": "He stayed, and was raised by the painter Pieter Pietersz.",
+            "evidence": "Van Mander; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. He was a boy. He stayed in the city with the painter Pieter Pietersz.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The city was fighting a siege.",
+            "truth": "He stayed, and was raised by the painter Pieter Pietersz.",
+            "evidence": "Van Mander; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His parents left to avoid the war; Cornelis stayed with the painter Pieter Pietersz, his first teacher.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did he go on to train, as a young painter?",
+          "choices": [
+            {
+              "label": "In Rome, with Michelangelo's pupils",
+              "next": "b4a"
+            },
+            {
+              "label": "In Antwerp, with Gillis Coignet",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In Paris",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No. After Rouen he went to Antwerp, to Gillis Coignet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His nudes look Italian.",
+            "truth": "Antwerp, with Gillis Coignet.",
+            "evidence": "Van Mander; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He went to Rouen in France, then to Antwerp, where he worked with Gillis Coignet, before returning to Haarlem."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He did go to France, to Rouen, but he trained in Antwerp with Gillis Coignet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did go to France first.",
+            "truth": "Antwerp, with Gillis Coignet.",
+            "evidence": "Van Mander; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
