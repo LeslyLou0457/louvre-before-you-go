@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-self-portrait-schardt",
+    "title": "Self-Portrait",
+    "artist": "Johan Gregor van der Schardt",
+    "year": "c. 1573",
+    "image": "/images/rijksmuseum-self-portrait-schardt.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Painted terracotta",
+    "dimensions": "23 × 28 × 14 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-2000-17--a02682bf512a1d9aeb7e00289f100ff0"
+  },
+  "speakers": {
+    "schardt": {
+      "name": "Johan Gregor van der Schardt",
+      "kind": "artist",
+      "avatar": "schardt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-self-portrait-schardt-1",
+      "order": 1,
+      "title": "A sculptor sculpts himself",
+      "start": "n1",
+      "narrator": "schardt",
+      "takeaway": "Around 1573 in Nuremberg, the Nijmegen-born sculptor Johan Gregor van der Schardt made this small bust of himself in terracotta and painted it to look alive. Sculptors almost never made self-portraits, and this is one of the earliest. His bare shoulders recall the busts of ancient Rome.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-2000-17--a02682bf512a1d9aeb7e00289f100ff0",
+        "https://www.rijksmuseum.nl/en/story/self-portrait-van-der-schardt",
+        "https://en.wikipedia.org/wiki/Johan_Gregor_van_der_Schardt",
+        "https://canon.codart.nl/artwork/self-portrait-3/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small clay bust of a bearded man, painted in lifelike colours. His shoulders are bare.",
+          "voice": {
+            "speaker": "schardt",
+            "kind": "imagined",
+            "text": "Painters paint themselves all the time. I wanted a sculptor's self-portrait, in clay and colour."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What makes this bust rare?",
+          "choices": [
+            {
+              "label": "It is made of gold",
+              "next": "b1a"
+            },
+            {
+              "label": "It is a sculptor's self-portrait, one of the earliest",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It is the only bust from the 1500s",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Clay, painted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The glossy paint can catch the light like metal.",
+            "truth": "It is a sculptor's self-portrait, which was very rare.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Painters often portrayed themselves, but sculptors hardly ever did. This is one of the earliest examples.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He made many busts; the rarity is that it shows himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is more than 400 years old.",
+            "truth": "Self-portraits by sculptors were rare.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why are his shoulders bare?",
+          "choices": [
+            {
+              "label": "He was too poor to own a shirt",
+              "next": "b2a"
+            },
+            {
+              "label": "The clothes were painted on and have worn off",
+              "next": "b2b"
+            },
+            {
+              "label": "To look like a bust from ancient Rome",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He was a successful court sculptor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bare shoulders can look like a man with nothing to wear.",
+            "truth": "He copied the look of ancient Roman busts.",
+            "evidence": "Rijksmuseum; CODART."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The paint is still there; the bare chest was meant.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bust is more than 400 years old.",
+            "truth": "A deliberate look borrowed from antiquity.",
+            "evidence": "Rijksmuseum; CODART."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The bare upper body alludes to classical sculpture: he placed himself in an age-old tradition.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was van der Schardt born?",
+          "choices": [
+            {
+              "label": "Nijmegen, in the Netherlands",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Florence",
+              "next": "b3b"
+            },
+            {
+              "label": "Nuremberg",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He was born in Nijmegen, worked in Italy, and made his best work in Nuremberg, yet was always known as a Dutchman."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He worked in Italy, but was born in the Netherlands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He toured Italy in the 1560s.",
+            "truth": "Nijmegen.",
+            "evidence": "Wikipedia; CODART."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He worked there, but was not born there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He made this bust in Nuremberg.",
+            "truth": "Nijmegen.",
+            "evidence": "Wikipedia; CODART."
+          }
+        }
+      }
+    }
+  ]
+}

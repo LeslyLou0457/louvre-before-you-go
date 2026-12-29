@@ -3076,6 +3076,49 @@ g += S("M80,96 C85,93 90,93 95,95", "#3A2C22", 2.2, .9) + S("M105,95 C110,93 115
 g += nose(118, "#CC9478")
 NEW["paelinck"] = (g, eyes(106, s=2.3, c="#2A2420"), mouth(135, "#B0645C"))
 
+# --- Johan Gregor van der Schardt: after his own painted terracotta self-portrait bust (Rijksmuseum
+# BK-2000-17): short dark hair receding at the temples, full dark-grey beard, bare shoulders all'antica.
+g = P(SH, "#E0B896")
+g += P(NECK, "#E0B896")
+g += P(FACE, "#E6C0A0")
+g += P("M70,116 C72,140 86,154 100,156 C114,154 128,140 130,116 C122,128 110,134 100,134 C90,134 78,128 70,116Z", "#4A4644")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#4A4644")
+g += P("M68,98 C64,72 80,60 100,60 C120,60 136,72 132,98 C128,86 122,80 114,78 C110,74 90,74 86,78 C78,80 72,86 68,98Z", "#3A3634")
+g += S("M80,94 C85,91 90,91 95,93", "#3A3634", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A3634", 2.4, .9)
+g += nose(116, "#C8907A")
+NEW["schardt"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B05A50"))
+
+# --- Godfried Schalcken: after Pieter Schenk's mezzotint of his self-portrait (Rijksmuseum RP-P-1907-1370)
+# and Jacob Houbraken's drawing (RP-T-1939-82): a full light-brown curled periwig, a smooth young face,
+# a faint smile, a lace cravat, a deep red cloak.
+g = P(SH, "#7A2E2A")
+g += P("M52,142 C42,108 50,74 70,60 L130,60 C150,74 158,108 148,142 C154,164 140,176 126,172 C128,140 126,100 100,96 C74,100 72,140 74,172 C60,176 46,164 52,142Z", "#B08A5E")
+for (x,y,sd) in [(56,108,3201),(52,132,3202),(56,156,3203),(64,174,3208),(144,108,3204),(148,132,3205),(144,156,3206),(136,174,3209)]:
+    g += P(blob(x, y, 11, 12, sd, .3, 9), "#B08A5E")
+g += P(NECK, "#EED0B4")
+g += P(blob(100, 162, 13, 11, 3207, .3, 12), "#F6F2EA")
+g += P(FACE, "#F0D2B8")
+g += P("M66,92 C62,64 80,52 100,52 C120,52 138,64 134,92 C126,76 114,70 100,70 C86,70 74,76 66,92Z", "#B08A5E")
+g += S("M80,94 C85,91 90,91 95,93", "#8A6A48", 2.0, .9) + S("M105,93 C110,91 115,91 120,94", "#8A6A48", 2.0, .9)
+g += nose(116, "#D49C84")
+NEW["schalcken"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B8645C"))
+
+# --- Willem van de Velde the Elder: IMAGINED (no portrait of the Elder found; the Rijksmuseum's
+# "Portret van Willem van de Velde" prints show his son). Dutch 1650s dress: broad black hat,
+# shoulder-length hair, moustache and small chin tuft, plain white falling collar, dark coat.
+g = P(SH, "#33302E")
+g += P("M66,96 C60,118 62,140 70,150 L80,150 C76,130 76,112 80,98Z", "#6A4A30") + P("M134,96 C140,118 138,140 130,150 L120,150 C124,130 124,112 120,98Z", "#6A4A30")
+g += P(NECK, "#E2BC9C")
+g += P("M66,156 C80,150 120,150 134,156 L128,176 C112,170 88,170 72,176Z", "#F4F0E8")
+g += P(FACE, "#E6C2A2")
+g += P("M44,74 C60,66 140,66 156,74 C150,80 128,82 100,82 C72,82 50,80 44,74Z", "#22201E")
+g += P("M70,74 C70,50 84,40 100,40 C116,40 130,50 130,74Z", "#22201E")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.2, .9)
+g += nose(116, "#C8907A")
+g += P("M86,128 C92,124 100,126 100,127 C100,126 108,124 114,128 C108,131 104,130 100,130 C96,130 92,131 86,128Z", "#6A4A30")
+g += P(blob(100, 146, 4, 5, 3301, .2, 8), "#6A4A30")
+NEW["vandevelde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

@@ -520,6 +520,9 @@
 //   post         Frans Post, after Frans Hals's portrait (engraved, RP-P-OB-60): tall black hat, curly hair.
 //   vanvianen    Adam van Vianen, after the engraved portrait (RP-P-OB-47): dark hair, greying beard, millstone ruff.
 //   paelinck     Joseph Paelinck, after lithographed portraits (RP-P-OB-40): curly dark hair, sideburns, high collar.
+//   schardt      Johan Gregor van der Schardt, after his own painted terracotta bust (BK-2000-17): dark beard, bare shoulders.
+//   schalcken    Godfried Schalcken, after Schenk's mezzotint of his self-portrait (RP-P-1907-1370): curled periwig, red cloak.
+//   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is
