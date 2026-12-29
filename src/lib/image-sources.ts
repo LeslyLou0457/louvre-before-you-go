@@ -518,4 +518,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-the-harvest": "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
   "vgm-portrait-of-camille-roulin": "https://www.vangoghmuseum.nl/en/collection/s0166V1962",
   "vgm-self-portrait-as-a-painter": "https://www.vangoghmuseum.nl/en/collection/s0022V1962",
+  "vgm-in-the-cafe-agostina-segatori": "https://www.vangoghmuseum.nl/en/collection/s0017V1962",
 };
