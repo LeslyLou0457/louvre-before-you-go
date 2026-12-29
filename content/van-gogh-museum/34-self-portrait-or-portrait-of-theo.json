@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-self-portrait-or-portrait-of-theo-van",
+    "title": "Self-Portrait or Portrait of Theo van Gogh",
+    "artist": "Vincent van Gogh",
+    "year": "1887",
+    "image": "/images/vgm-self-portrait-or-portrait-of-theo-van.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on cardboard",
+    "dimensions": "19 × 14.1 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0157V1962"
+  },
+  "speakers": {
+    "theo": {
+      "name": "Theo van Gogh",
+      "kind": "person",
+      "avatar": "theo"
+    },
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-self-portrait-or-portrait-of-theo-van-1",
+      "order": 1,
+      "title": "Vincent or Theo?",
+      "start": "n1",
+      "narrator": "theo",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small portrait of a man in a straw hat and a dark blue jacket, with a pale blue bow at his neck.",
+          "voice": {
+            "speaker": "theo",
+            "kind": "imagined",
+            "text": "Hallo! Paris, summer 1887. My brother painted this little head. Is it Vincent, or is it me?"
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1886 and 1887 Vincent lived with his brother Theo in Paris. The two looked strikingly alike.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "For years this was called a self-portrait. What was announced in 2011?",
+          "choices": [
+            {
+              "label": "That it is a fake",
+              "next": "b1a"
+            },
+            {
+              "label": "That it shows Theo",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "That Gauguin painted it",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is by Vincent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous paintings do get unmasked as fakes.",
+            "truth": "In 2011 the museum's researchers, led by Louis van Tilborgh, announced that the sitter is Theo, not Vincent.",
+            "evidence": "CBS News (AP) and International Business Times, both 23 June 2011, reporting the Van Gogh Museum's announcement."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In 2011 the museum's researchers, led by Louis van Tilborgh, announced that the sitter is Theo, not Vincent.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Gauguin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gauguin did paint Vincent, in Arles.",
+            "truth": "In 2011 the museum's researchers, led by Louis van Tilborgh, announced that the sitter is Theo, not Vincent.",
+            "evidence": "CBS News (AP) and International Business Times, both 23 June 2011, reporting the Van Gogh Museum's announcement."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "The researchers put it beside another small portrait from 1887: a similar man in a suit, against a blue background.",
+          "spot": {
+            "say": "Find one clue they compared.",
+            "box": {
+              "x": 0.58,
+              "y": 0.34,
+              "w": 0.13,
+              "h": 0.13
+            },
+            "found": "The ear, under the brim of the hat."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was different about the ears?",
+          "choices": [
+            {
+              "label": "This man's ears are rounder",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "This man has a pierced ear",
+              "next": "b2a"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No earring here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters did wear earrings sometimes.",
+            "truth": "Theo's ears were rounder. Another portrait shows Vincent with long, angular ears.",
+            "evidence": "CBS News (AP) and International Business Times, both 23 June 2011, reporting the Van Gogh Museum's announcement."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Theo's ears were rounder. Another portrait shows Vincent with long, angular ears.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "If they were right, this would be the only known painting of Theo.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So what does the Van Gogh Museum call it today?",
+          "choices": [
+            {
+              "label": "Portrait of Theo van Gogh",
+              "next": "b3a"
+            },
+            {
+              "label": "Self-Portrait",
+              "next": "b3c"
+            },
+            {
+              "label": "Self-Portrait or Portrait of Theo van Gogh",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not quite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That was the 2011 conclusion.",
+            "truth": "Today the museum calls it Self-Portrait or Portrait of Theo van Gogh. There is no decisive evidence either way, so it keeps a double title.",
+            "evidence": "The Van Gogh Museum's record and page for the painting."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Scholars still disagree, so it keeps a double title.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not any more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That was its title for years.",
+            "truth": "Today the museum calls it Self-Portrait or Portrait of Theo van Gogh. There is no decisive evidence either way, so it keeps a double title.",
+            "evidence": "The Van Gogh Museum's record and page for the painting."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "It is tiny, about 19 by 14 centimetres, and painted in close detail. The museum thinks he was competing with portrait photographs. In Antwerp he had written:",
+          "letter": {
+            "postmark": [
+              "Antwerp",
+              "Dec",
+              "1885"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "to show people that there is more in them than the photographer can possibly get out of them with his machine",
+            "cite": "Vincent to Theo, Antwerp, December 1885 (letter 439), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/16/439.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Brother or brother? Look closely when you meet it, and decide for yourself.",
+          "voice": {
+            "speaker": "theo",
+            "kind": "imagined",
+            "text": "We shared a flat, a beard and a face. No wonder people still cannot tell us apart."
+          }
+        }
+      },
+      "takeaway": "A tiny Paris portrait of 1887. In 2011 researchers said it shows Theo, by the rounder ears; today the museum keeps a double title, because no evidence is decisive.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0157V1962",
+        "https://www.cbsnews.com/news/van-gogh-self-portrait-is-really-brother-theo",
+        "https://ibtimes.com/van-gogh-painting-not-self-portrait-his-brother-museum-292867",
+        "https://www.webexhibits.org/vangogh/letter/16/439.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://archive.org/details/brievenaanzijnbr01gogh"
+      ]
+    }
+  ]
+}
