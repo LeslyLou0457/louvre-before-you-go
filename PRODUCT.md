@@ -1,6 +1,6 @@
 # Louvre Before You Go · Product Spec
 
-> Product spec · version 0.6 (Museum framework), with the five-museum plan for 0.7 · last revised 24 Dec 2026
+> Product spec · version 0.6 (Museum framework), with the five-museum plan for 0.7 · last revised 29 Dec 2026
 > Taopai Studio · live at https://leslylou0457.github.io/louvre-before-you-go/
 >
 > This file is the source of truth for what the product is and how it is built. It describes the product as it is now and the road ahead; how each rule was reached is in git and, in short, in "Decision log" at the end. When a requirement changes, this file changes first, then the code.
@@ -948,12 +948,51 @@ The same steps that built the Louvre, in order. Steps 1–3 happen once per muse
 
 ---
 
+## 06 · THE VAN GOGH MUSEUM — one life, told in letters (approved 29 Dec 2026)
+
+Added 29 Dec 2026. The product owner asked for the Van Gogh Museum in Amsterdam to be told differently from the other museums, with more first-person narrative, storytelling and intriguing interaction, and approved the concept and its playable sample level (*The Bedroom*, 1888) the same day. Concept, sample and the sample's fact-to-source table: `/mnt/project-files/museums/van-gogh/CONCEPT.md`.
+
+### What is different here
+
+- **One life, in order.** The other books are 100 works in topics. This one is Vincent van Gogh's life, told in order, in chapters that follow the museum's own chronological display (its gallery texts: "Rural Life", "Painter of Peasant Life", "New Perspectives", "Artistic Flourishing", "Dreaming of Japan"; rechecked against the galleries before the list ships). Draft road: the Netherlands (1880–85), Paris (1886–88), Arles (1888–89), Saint-Rémy (1889–90), Auvers (1890), and an epilogue, "After Vincent", for Theo, Jo van Gogh-Bonger and the museum.
+- **About 45 works**, not 100, under the small-museum rule ("Bonus: a small museum next door"). Mostly Van Gogh's own, plus a few works by friends from his letters that the museum owns. The list goes to the product owner before levels are built.
+- **Vincent narrates in the first person.** Short excerpts from his real letters carry most of the story, under the quote rule ("Narrators and voices"): a published English translation (Johanna van Gogh-Bonger's by default), an independent printing of the original Dutch or French, at most 30 words, with the letter's date and number in `cite`. His other lines are imagined, tagged and sourced as everywhere else, and he never speaks about anything after July 1890 (his fame, faded paint, the museum).
+- **Theo and Jo narrate some parts**, each with a painted head drawn from photographs: Theo where the story is his (his support, the letters he answered), Jo in the epilogue (publishing the letters, keeping the collection together). Jo's imagined lines carry "not her own words".
+- **Local look and words:** the progress bar is a stack of stroopwafels; narrators greet the player with "Hallo!".
+
+### New ways to play (used in this museum first)
+
+| Interaction | What the player does | Rule |
+|---|---|---|
+| Open the letter | Taps an envelope with a postmark (place, date) to read an excerpt from that day | Place and date from the letter's edition; the excerpt follows the quote rule |
+| Find it in the painting | The letter names a thing; the player taps where it is on the real photo. After three misses the place is shown | Each target box is set on the level's photo; the thing must be visible, and two sources must name it |
+| Then and now | Two colour chips: what he described, what we see today | Only where two sources document the change (faded pigments); labelled "Colour chips for comparison only, not a reconstruction"; the photo is never recoloured |
+| What happened next? | A question about the next turn in his life | The right answer is the documented outcome; it never asks what he should have done |
+| His road | The book's progress is his route on a map; each cleared level stamps a postmark | Places and dates from two sources |
+
+Questions, branches, correction cards, close-up rounds, the two-source rule and the 10-minute cap stay exactly as in every other museum.
+
+### His illness and death
+
+- The museum's own wording: "psychiatric disorder"; the cause can no longer be determined. No diagnosis game and no "tortured genius": he painted despite his illness, not because of it.
+- No methods. The ear is one plain sentence. His death is "he died by suicide in July 1890, aged 37"; the doubt raised by a 2011 biography and the museum's 2013 answer are shown as a debate ("Facts and sources").
+- Vincent's imagined voice never narrates his crises or his death; those screens are plain text on a quieter stage, and the player never chooses what he should do.
+- Chapters that touch on this end with one gentle line pointing to support, as the museum's own website does.
+
+### Build steps
+
+1. This section (done 29 Dec 2026).
+2. The ~45-work list in life order, with the museum's record links and photo rights, to the product owner.
+3. The new pieces in the app: node types `letter`, a `spot` question and a `compare` screen, a `predict` flag on questions, all checked by `npm run check-content`; the stroopwafel bar; Theo's and Jo's heads; the road map. Shown to the product owner before levels use them.
+4. Levels in batches, one PR per work, as in "The workflow, restated for every museum".
+
 ## Decision log
 
 The decisions behind this spec, newest first. The details live in the sections named.
 
 | Date | Decision |
 |---|---|
+| 29 Dec 2026 | The Van Gogh Museum is told as one life in order, mostly in Vincent’s own letters: about 45 works, Vincent narrating in the first person with Theo and Jo for some parts, four new interactions (open the letter, find it in the painting, then and now, what happened next) and his road as progress, a stroopwafel bar and "Hallo!"; his illness and death handled under the care rules ("06 · The Van Gogh Museum"). Approved by the product owner with the sample level *The Bedroom* |
 | 29 Dec 2026 | A small museum can have fewer than 100 works, or be merged into a bigger museum's book as a bonus. First: Michelangelo's *David* (Galleria dell'Accademia) as a starred bonus page in the Uffizi's book, after the topics and linked from Chapter 08, outside the 100. Product owner, 29 Dec 2026 (the bonus page and its place were chosen for him and are easy to change) ("Bonus: a small museum next door") |
 | 29 Dec 2026 | MoMA opens on the world map (status `live`) with 92 of its 100 works playable. The other eight (Cézanne's The Bather and Pines and Rocks, Braque's Man with a Guitar, Kandinsky's Panel for Edwin R. Campbell No. 1, Kirchner's Street, Dresden, Brancusi's Bird in Space, Schlemmer's Bauhaus Stairway and Steichen's The Flatiron) stay in the book without a level: no second independent source group, or no photo of MoMA's own example, was found for them. Product owner, 29 Dec 2026 ("Keep them without levels" on the decision card; "it's ready for MOMA") |
 | 28 Dec 2026 | Palace Museum: the little Chinese in its lines is written in characters, not pinyin ("你好！", "走吧！", "谢谢！", "加油！"); the rest stays English. The handwriting font has no Chinese, so the characters use Long Cang (SIL OFL 1.1), a thin pen hand close to Gaegu, as a font subset to the characters the site uses. Product owner, 28 Dec 2026 |
