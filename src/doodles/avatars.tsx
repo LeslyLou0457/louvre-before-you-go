@@ -531,6 +531,7 @@
 //   jacobcornelisz Jacob Cornelisz van Oostsanen, after the Rijksmuseum portrait SK-A-1405: huge black beret, fur collar.
 //   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
 //   dirckhals    Dirck Hals (imagined: no likeness known): low plumed hat, red doublet, lace collar.
+//   florisvandijck Floris van Dijck, after Hondius's engraving of 1610 (RP-P-1940-502): ruff, pointed beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

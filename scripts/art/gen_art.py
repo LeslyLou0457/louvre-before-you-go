@@ -3195,6 +3195,23 @@ g += P("M88,129 C94,125 100,127 100,128 C100,127 106,125 112,129 C106,128 103,12
 g += nose(116, "#C8907A")
 NEW["dirckhals"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#B0625A"))
 
+# --- Floris Claesz van Dijck: Hendrick Hondius's engraved portrait, 1610 ("Florentius Dikius,
+# Harlemens Pictor", Rijksmuseum RP-P-1940-502). Short curly greying hair, full pointed beard and
+# moustache, a big millstone ruff, slashed light doublet.
+g = P(SH, "#B8A88A") + S("M70,160 L70,184 M84,154 L84,186 M116,154 L116,186 M130,160 L130,184", "#8A7A60", 2.2, .7)
+g += P(NECK, "#E2BA9A")
+# millstone ruff
+g += P("M52,150 C60,136 140,136 148,150 C152,160 136,170 100,170 C64,170 48,160 52,150Z", "#F4F0E8")
+g += S("M60,152 C80,160 120,160 140,152 M66,146 C84,152 116,152 134,146", "#C8C0B0", 1.4, .7)
+g += P(FACE, "#E8C0A0")
+g += P("M70,90 C66,70 84,58 100,58 C118,58 134,70 130,90 C124,80 112,74 100,74 C88,74 76,80 70,90Z", "#7A6A5A")
+g += P(blob(76, 76, 9, 8, 381, .3, 8), "#7A6A5A") + P(blob(124, 76, 9, 8, 382, .3, 8), "#7A6A5A") + P(blob(100, 64, 14, 7, 383, .3, 8), "#7A6A5A")
+g += P("M78,124 C80,140 90,156 100,162 C110,156 120,140 122,124 C114,130 108,132 100,132 C92,132 86,130 78,124Z", "#8A7A68")
+g += P("M86,128 C92,122 100,124 100,125 C100,124 108,122 114,128 C108,127 104,128 100,129 C96,128 92,127 86,128Z", "#6A5A4C")
+g += S("M80,92 C85,89 90,89 95,91", "#5A4C40", 2.3, .9) + S("M105,91 C110,89 115,89 120,92", "#5A4C40", 2.3, .9)
+g += nose(114, "#C8907A")
+NEW["florisvandijck"] = (g, eyes(102, s=2.4, c="#2A2420"), mouth(133, "#A85A50"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
