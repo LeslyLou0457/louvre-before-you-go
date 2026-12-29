@@ -2642,6 +2642,21 @@ g += P("M90,164 L100,158 L110,164 L100,176Z", "#C8402A")
 g += P("M90,134 C96,140 104,140 110,134 C104,137 96,137 90,134Z", "#A84E4A")
 NEW["popova"] = (g, eyes(106, s=2.5, c="#2A2020"), mouth(137, "#B05A54"))
 
+# --- Georges Seurat: photograph of 1888: thick curly dark-brown hair piled high, full dark beard
+# and moustache, calm heavy-lidded eyes; dark coat, white collar.
+g = P(SH, "#26242A") + P("M90,160 L100,170 L110,160 L108,154 L92,154Z", "#F0ECE4")
+g += P(NECK, "#E2BE9E")
+g += P(FACE, "#ECCAAA")
+g += P("M62,96 C56,64 76,40 102,40 C130,40 146,62 138,96 C134,82 126,74 112,70 C98,68 84,70 74,78 C68,84 64,90 62,96Z", "#4A3428")
+for i,(x,y) in enumerate([(70,64),(84,50),(100,44),(116,48),(130,60),(64,82),(136,80)]):
+    g += P(blob(x, y, 9, 8, 2300+i, .35, 9), "#4A3428")
+g += S("M84,58 C88,54 94,54 96,58", "#6A4C3A", 1.6, .7) + S("M108,56 C112,52 118,54 120,58", "#6A4C3A", 1.6, .7)
+g += P("M70,114 C68,140 80,160 100,164 C120,160 132,140 130,114 C126,126 116,132 100,132 C84,132 74,126 70,114Z", "#3E2C22")
+g += P("M82,128 C90,121 100,124 100,125 C100,124 110,121 118,128 C110,133 104,132 100,132 C96,132 90,133 82,128Z", "#33241C")
+g += S("M78,96 C84,93 90,93 95,95", "#3E2C22", 3, .95) + S("M105,95 C110,93 116,93 122,96", "#3E2C22", 3, .95)
+g += nose(114, "#C29276")
+NEW["seurat"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(138, "#9A5E54"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
