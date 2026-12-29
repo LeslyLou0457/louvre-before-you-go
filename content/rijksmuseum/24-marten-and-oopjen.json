@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-marten-and-oopjen",
+    "title": "Portrait of Marten Soolmans",
+    "artist": "Rembrandt van Rijn",
+    "year": "1634",
+    "image": "/images/rijksmuseum-marten-and-oopjen.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "207.5 × 132 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-5033--8e1e37eae253bf0f528928483b8ca933"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-marten-and-oopjen-1",
+      "order": 1,
+      "title": "A wedding, life-size",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Rembrandt painted Marten Soolmans and Oopjen Coppit in 1634 as a pair of wedding portraits, life-size and full length, the only couple he ever painted that way. Marten died young, in 1641. In 2016 the Netherlands and France bought the pair together for €160 million, and the two still hang side by side.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-5033--8e1e37eae253bf0f528928483b8ca933",
+        "https://www.rijksmuseum.nl/en/story/marten-and-oopjen",
+        "https://en.wikipedia.org/wiki/Pendant_portraits_of_Maerten_Soolmans_and_Oopjen_Coppit"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man in black silk and lace stands life-size, head to toe. His wife Oopjen hangs beside him in a matching portrait.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Two newlyweds, life-size, standing, head to toe. I never painted another couple like that."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why were the two portraits made?",
+          "choices": [
+            {
+              "label": "To mark their marriage",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "To remember them after they died",
+              "next": "b1b"
+            },
+            {
+              "label": "As a lesson in fashion for tailors",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Marten and Oopjen married in 1633; Rembrandt painted the pair of wedding portraits in 1634.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They were painted while both were young and alive.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marten did die young.",
+            "truth": "They are wedding portraits.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The fine clothes show their wealth, but these are portraits.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The clothes are spectacular.",
+            "truth": "They are wedding portraits.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who owns the pair today?",
+          "choices": [
+            {
+              "label": "A private collector in London",
+              "next": "b2a"
+            },
+            {
+              "label": "The Rijksmuseum alone",
+              "next": "b2b"
+            },
+            {
+              "label": "The Netherlands and France together, through the Rijksmuseum and the Louvre",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "For over a century they belonged to the Rothschild family, but not any more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Rembrandts are in private hands.",
+            "truth": "The Netherlands and France bought them together.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Only half.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "You see them in the Rijksmuseum.",
+            "truth": "The Rijksmuseum and the Louvre share them.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In 2016 the two countries each paid half of €160 million, a record for Rembrandt. The two paintings are never split up.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened to Marten?",
+          "choices": [
+            {
+              "label": "He became mayor of Amsterdam",
+              "next": "b3a"
+            },
+            {
+              "label": "He died young, about eight years after the wedding",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He sailed to Asia and never came back",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He did not live long enough.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rich young Amsterdammers often went into politics.",
+            "truth": "He died in 1641, only eight years after the wedding.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Marten was born in 1613 and died in 1641."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No record of that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Amsterdam's trade reached Asia.",
+            "truth": "He died in 1641, aged about 28.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

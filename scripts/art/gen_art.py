@@ -2829,6 +2829,36 @@ g += S("M80,94 C85,91 90,91 95,93", "#6A4A30", 2.2, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9478")
 NEW["coorte"] = (g, eyes(104, s=2.4, c="#3A3028"), mouth(134, "#B0645C"))
 
+# --- Adriaen van de Venne: after his self-portrait engraved by Wenceslaus Hollar: curly brown hair swept
+# back from a high forehead, upturned moustache and pointed goatee, falling white collar, dark cloak.
+g = P(SH, "#2A2624")
+g += P(NECK, "#E2BE9C")
+g += P("M66,150 C76,142 90,144 100,150 C110,144 124,142 134,150 L126,168 C116,164 108,160 100,158 C92,160 84,164 74,168Z", "#F4F0E8")
+g += P(FACE, "#E6C2A0")
+for (x,y,sd) in [(70,88,2701),(66,104,2702),(130,88,2703),(134,104,2704),(82,60,2705),(118,60,2706),(100,54,2707)]:
+    g += P(blob(x, y, 10, 11, sd, .3, 9), "#6A4A30")
+g += P("M68,92 C64,66 82,52 100,52 C118,52 136,66 132,92 C126,80 116,72 108,70 C102,74 96,74 90,70 C82,74 72,80 68,92Z", "#6A4A30")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.4, .9)
+g += P("M84,128 C90,122 98,125 100,127 C102,125 110,122 116,128 C110,126 104,129 100,130 C96,129 90,126 84,128Z", "#5A3E28")
+g += P("M94,138 C96,150 100,158 100,158 C100,158 104,150 106,138 C102,141 98,141 94,138Z", "#5A3E28")
+g += nose(116, "#C8907A")
+NEW["vandevenne"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A06058"))
+
+# --- Gerrit Berckheyde: after the portrait by his brother Job Berckheyde (Frans Hals Museum): long dark
+# wavy hair to the shoulders, clean-shaven, a broad flat white collar with tassels, dark coat.
+g = P(SH, "#22201E")
+g += P("M58,134 C48,108 54,80 70,66 L130,66 C146,80 152,108 142,134 C148,152 138,162 126,160 C128,136 126,100 100,96 C74,100 72,136 74,160 C62,162 52,152 58,134Z", "#3A2C22")
+for (x,y,sd) in [(62,122,2801),(60,146,2802),(138,122,2803),(140,146,2804)]:
+    g += P(blob(x, y, 9, 12, sd, .3, 9), "#3A2C22")
+g += P(NECK, "#E6C0A0")
+g += P("M56,156 C72,146 128,146 144,156 L138,176 C120,170 80,170 62,176Z", "#F4F0E8")
+g += S("M100,160 L100,172", "#C8C0B0", 2.0, .9)
+g += P(FACE, "#EAC6A6")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,78 112,72 100,72 C88,72 76,78 68,92Z", "#3A2C22")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2C22", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2C22", 2.4, .9)
+g += nose(116, "#CC9478")
+NEW["berckheyde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

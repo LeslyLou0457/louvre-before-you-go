@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-fishing-for-souls",
+    "title": "Fishing for Souls",
+    "artist": "Adriaen Pietersz van de Venne",
+    "year": "1614",
+    "image": "/images/rijksmuseum-fishing-for-souls.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "98.5 × 187.8 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-447--2d91c5ede924aa0edd45beedc5272a0c"
+  },
+  "speakers": {
+    "vandevenne": {
+      "name": "Adriaen van de Venne",
+      "kind": "artist",
+      "avatar": "vandevenne"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-fishing-for-souls-1",
+      "order": 1,
+      "title": "Two boats, one river",
+      "start": "n1",
+      "narrator": "vandevenne",
+      "takeaway": "In 1614 Adriaen van de Venne painted the split between Protestants and Catholics as a fishing contest on a river: Protestants on the left bank, with Prince Maurice of Orange, Catholics on the right. Both sides fish for souls in the water, and the painter clearly took the Protestant side.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-447--2d91c5ede924aa0edd45beedc5272a0c",
+        "https://www.rijksmuseum.nl/en/story/fishing-for-souls",
+        "https://en.wikipedia.org/wiki/Fishing_for_Souls"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wide river splits the picture. Crowds stand on both banks, and men in boats pull swimmers out of the water.",
+          "voice": {
+            "speaker": "vandevenne",
+            "kind": "imagined",
+            "text": "Faith and politics, all in one river. Look closely at who fishes on which side."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is on the two banks?",
+          "choices": [
+            {
+              "label": "Dutch on one side, English on the other",
+              "next": "b1a"
+            },
+            {
+              "label": "Protestants on the left, Catholics on the right",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Rich on one side, poor on the other",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The split here is about faith.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are many foreign rulers in the crowd.",
+            "truth": "Protestants left, Catholics right.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The river stands for the split between the Protestant North and the Catholic South of the Netherlands.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Both banks are full of powerful people.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings often contrast rich and poor.",
+            "truth": "The contrast is Protestant and Catholic.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the water, people swim for their lives while the boats try to haul them in.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose side does the painter take?",
+          "choices": [
+            {
+              "label": "Neither: he paints both sides as equal",
+              "next": "b2a"
+            },
+            {
+              "label": "The Catholics",
+              "next": "b2b"
+            },
+            {
+              "label": "The Protestants",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He clearly picks a side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both sides are shown at the same size.",
+            "truth": "He favours the Protestants.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Catholic bank is crowded with churchmen.",
+            "truth": "He favours the Protestants.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Whoever wants to be saved, the picture says, had better swim to a Protestant boat.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which leader stands on the Protestant bank?",
+          "choices": [
+            {
+              "label": "Prince Maurice of Orange",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The pope",
+              "next": "b3b"
+            },
+            {
+              "label": "The king of Spain",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Maurice, a prince of Orange, stands among the leaders of the Dutch Republic."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He is on the other bank.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous figure in the crowd.",
+            "truth": "The pope is carried on the Catholic side; Maurice is on the Protestant side.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Spain's side is the South.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Dutch had fought Spain.",
+            "truth": "Maurice of Orange stands on the Protestant bank.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
