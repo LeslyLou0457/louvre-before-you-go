@@ -1,0 +1,215 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-self-portrait-as-a-painter",
+    "title": "Self-Portrait as a Painter",
+    "artist": "Vincent van Gogh",
+    "year": "December 1887–February 1888",
+    "image": "/images/vgm-self-portrait-as-a-painter.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "65.1 × 50 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0022V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-self-portrait-as-a-painter-1",
+      "order": 1,
+      "title": "A self-portrait in words",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a blue smock stands behind an easel, brushes and a palette in his hand. His beard is bright orange.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, winter 1887. Here I am at work: a painter, nothing else."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He shows himself as what he is: a painter, at his easel. And a modern one, with bright, almost unblended colours.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "His tools are right there.",
+          "spot": {
+            "say": "Find his palette.",
+            "box": {
+              "x": 0.06,
+              "y": 0.8,
+              "w": 0.56,
+              "h": 0.19
+            },
+            "found": "A palette crowded with bright dabs of paint."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Months later he listed the colours on that palette. Which?",
+          "choices": [
+            {
+              "label": "Umber, black, grey and white",
+              "next": "b1a"
+            },
+            {
+              "label": "Citron yellow, vermilion, malachite green, cobalt blue",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Those were his Dutch colours. Not any more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In Nuenen he painted dark, earthy pictures.",
+            "truth": "He listed citron yellow, vermilion, malachite green and cobalt blue: the same bright colours he used for the painting itself.",
+            "evidence": "His letter to his sister Wil of c. 22 June 1888, which the Van Gogh Museum and the Courtauld both quote."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Bright, pure colours, the same ones he used for the painting itself.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "He also signed and dated it.",
+          "spot": {
+            "say": "Find his name on the canvas.",
+            "box": {
+              "x": 0.7,
+              "y": 0.8,
+              "w": 0.22,
+              "h": 0.12
+            },
+            "found": "Vincent 88: early 1888."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Writing from the south to his sister Wil, he tried to paint this self-portrait in words.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did he describe his own face?",
+          "choices": [
+            {
+              "label": "Stiff and wooden, wrinkled, a very red beard, mournful",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Rosy and cheerful, a man at ease",
+              "next": "b2b"
+            },
+            {
+              "label": "Pale and clean-shaven, a city gentleman",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A pinkish-grey face, green eyes, wrinkles on the forehead and around the mouth, stiff, wooden, a very red beard, neglected and mournful.",
+          "next": "n4"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not how he saw himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bright colours make the picture look cheerful.",
+            "truth": "He wrote of wrinkles, a stiff, wooden look, a very red beard, neglected and mournful.",
+            "evidence": "His letter to his sister Wil of c. 22 June 1888, which the Van Gogh Museum and the Courtauld both quote."
+          },
+          "next": "n4"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Look at the beard again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was living in Paris, after all.",
+            "truth": "He wrote of wrinkles, a stiff, wooden look, a very red beard, neglected and mournful.",
+            "evidence": "His letter to his sister Wil of c. 22 June 1888, which the Van Gogh Museum and the Courtauld both quote."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "This was one of the last pictures he painted in Paris. He left it behind at Theo's apartment.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "In February 1888, where does he go next?",
+          "choices": [
+            {
+              "label": "Back home to the Netherlands",
+              "next": "b3a"
+            },
+            {
+              "label": "South, to Arles in Provence",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not back north.",
+          "correction": {
+            "verdict": "South",
+            "tempting": "He had family in the Netherlands.",
+            "truth": "He went south, to Arles in Provence.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the Courtauld's page on it."
+          },
+          "next": "n5"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. South, to Arles in Provence.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The painter at the easel was ready for the sun.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Wrinkles, a red beard, a palette full of colour. Now, to the south."
+          }
+        }
+      },
+      "takeaway": "One of his last Paris paintings: Vincent as a modern painter, with a palette of pure colours. Later he described it to his sister: wrinkled, stiff, a very red beard, mournful. Then he went south to Arles.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0022V1962",
+        "https://virtualtour.courtauld.ac.uk/gal-hotspot/self-portrait-as-a-painter/",
+        "https://www.webexhibits.org/vangogh/letter/18/W04.htm"
+      ]
+    }
+  ]
+}
