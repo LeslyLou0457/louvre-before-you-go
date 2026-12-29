@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-self-portrait-gogh",
+    "title": "Self-Portrait",
+    "artist": "Vincent van Gogh",
+    "year": "1887",
+    "image": "/images/rijksmuseum-self-portrait-gogh.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on cardboard",
+    "dimensions": "42 × 34 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3262--72f97ac66c33f86b161cd51d62f7d365"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-self-portrait-gogh-1",
+      "order": 1,
+      "title": "Painting like a Frenchman",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "Van Gogh moved to Paris in 1886, where his brother Theo lived and where new, colourful French painting was being shown. Short of models, he tried the new style out on himself: this 1887 self-portrait is built of bright, rhythmic strokes of colour, a turning point in his work.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3262--72f97ac66c33f86b161cd51d62f7d365",
+        "https://www.rijksmuseum.nl/en/story/a-new-era",
+        "https://en.wikipedia.org/wiki/Vincent_van_Gogh",
+        "https://en.wikipedia.org/wiki/Portraits_of_Vincent_van_Gogh"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a grey hat looks out at you, his beard red, his face built from short strokes of colour.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A model cost money I did not have. I had a face, though, and new colours to try."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Van Gogh living when he painted it?",
+          "choices": [
+            {
+              "label": "In Arles, in the south of France",
+              "next": "b1a"
+            },
+            {
+              "label": "In his parents' village in the Netherlands",
+              "next": "b1b"
+            },
+            {
+              "label": "In Paris, where he had moved in 1886",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That came next.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many of his most famous paintings were made in the south.",
+            "truth": "Paris, where he had moved in 1886.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He had left the Netherlands.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was Dutch and had painted there for years.",
+            "truth": "Paris, where he moved in 1886.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He arrived in Paris in 1886, and 1887 was his second year there.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who drew him to Paris and its new painting?",
+          "choices": [
+            {
+              "label": "His brother Theo, who already lived there",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A fellow Dutch painter already working in Paris",
+              "next": "b2b"
+            },
+            {
+              "label": "An art school that offered him a scholarship",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Theo told him about the new, colourful style of French painting, and Vincent joined him in Paris, sharing his flat.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close: it was family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris drew painters from all over Europe.",
+            "truth": "His brother Theo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No scholarship brought him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many young painters went to Paris to study.",
+            "truth": "His brother Theo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did he paint so many portraits of himself in Paris?",
+          "choices": [
+            {
+              "label": "He wanted to be famous for his face",
+              "next": "b3a"
+            },
+            {
+              "label": "Models were costly and hard to find, and he was free",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A gallery ordered a set of them",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He was not famous then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His face is famous today.",
+            "truth": "Models cost money and were hard to get; he was always available.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The museum says he did it mostly to avoid paying for a model; a Van Gogh scholar points to his difficulty getting models to sit for him.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No one commissioned them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often made portraits to order.",
+            "truth": "He painted himself to save on models.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What changed in his painting in Paris?",
+          "choices": [
+            {
+              "label": "He switched to smooth, careful brushwork with no visible strokes",
+              "next": "b4a"
+            },
+            {
+              "label": "He gave up colour and painted in black and white",
+              "next": "b4b"
+            },
+            {
+              "label": "His colours became brighter, laid on in short strokes and dots",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris had famous academic painters with smooth surfaces.",
+            "truth": "Bright colours and short, visible, rhythmic strokes.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He did the reverse.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His grey hat and brown coat look muted at first.",
+            "truth": "His palette became much brighter.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He took up the new colourful French painting, including small dabs of colour placed side by side. Look at the strokes of blue, orange and green in his face and background."
+        }
+      }
+    }
+  ]
+}

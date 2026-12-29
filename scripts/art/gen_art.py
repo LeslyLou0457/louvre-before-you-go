@@ -2717,6 +2717,46 @@ g += nose(115, "#D49A82")
 NEW["jo"] = (g, eyes(104, c="#3A3430"), mouth(128, "#C25A50"))
 
 HEADS = {}
+# --- Rijksmuseum heads ---
+# --- Jan Asselijn: Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553, inscribed "Crabbetje
+# alias Asselin"): tall black hat with a band, shoulder-length wavy brown hair, thin moustache, small
+# tuft under the lip, narrow face; plain white falling collar tied at the throat, dark cloak.
+g = P(SH, "#24201E")
+g += P("M62,130 C56,108 60,84 72,72 L128,72 C140,84 144,108 138,130 C144,140 140,150 132,154 C128,146 126,152 120,150 C124,128 122,100 100,96 C78,100 76,128 80,150 C74,152 72,146 68,154 C60,150 56,140 62,130Z", "#5A3E2A")
+g += S("M66,104 C62,116 66,126 62,138", "#3E2A1C", 2.2, .7) + S("M134,104 C138,116 134,126 138,138", "#3E2A1C", 2.2, .7)
+g += P(NECK, "#E0BC9A")
+g += P("M78,152 C86,146 114,146 122,152 L116,170 C108,164 92,164 84,170Z", "#F2EEE6")
+g += S("M96,152 L100,162 L104,152", "#B8B0A4", 1.6, .9)
+g += P(FACE, "#E6C4A2")
+g += P("M72,84 C74,74 84,68 100,68 C116,68 126,74 128,84 C118,78 110,76 100,76 C90,76 80,78 72,84Z", "#5A3E2A")
+g += P("M40,74 C56,64 80,60 100,60 C122,60 146,64 160,74 C146,82 122,80 100,80 C78,80 54,82 40,74Z", "#1A1614")
+g += P("M70,66 L76,14 C90,10 112,10 126,14 L132,66 C116,70 86,70 70,66Z", "#1E1A18")
+g += P("M71,60 C88,64 114,64 131,60 L132,66 C114,70 88,70 70,66Z", "#4A4038")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3424", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3424", 2.4, .9)
+g += S("M88,129 C93,126 98,127 100,128 C102,127 107,126 112,129", "#5A3E2A", 2.2, .9)
+g += P("M97,139 C99,143 101,143 103,139Z", "#5A3E2A")
+g += nose(116, "#C6967A")
+NEW["asselijn"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A06058"))
+
+# --- Frans Hals: no sure self-portrait survives; drawn after the usual likeness, known through copies of
+# a lost portrait (e.g. Cornelis van Noorde's mezzotint, Rijksmuseum RP-P-1908-391): soft black hat,
+# long wavy grey-brown hair, moustache and short pointed beard, broad white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M62,128 C56,106 60,84 72,72 L128,72 C140,84 144,106 138,128 C142,140 136,150 128,152 C126,144 124,148 120,146 C124,126 122,100 100,96 C78,100 76,126 80,146 C76,148 74,144 72,152 C64,150 58,140 62,128Z", "#7A6A5A")
+g += S("M66,100 C60,114 66,124 62,136", "#5A4C40", 2.2, .7) + S("M134,100 C140,114 134,124 138,136", "#5A4C40", 2.2, .7)
+g += P(NECK, "#E0B896")
+g += P("M70,150 C80,142 120,142 130,150 C126,164 112,168 100,162 C88,168 74,164 70,150Z", "#F4F0E8")
+g += P(FACE, "#E8C2A0")
+g += E(82, 118, 5, 3, "#D8907A") + E(118, 118, 5, 3, "#D8907A")
+g += P("M70,84 C72,74 84,68 100,68 C116,68 128,74 130,84 C120,78 110,76 100,76 C90,76 80,78 70,84Z", "#7A6A5A")
+g += P("M46,74 C60,62 82,56 100,56 C120,56 142,62 154,74 C140,82 120,80 100,80 C80,80 60,82 46,74Z", "#1C1A1A")
+g += P("M66,70 C64,46 80,30 100,30 C122,30 138,46 134,70 C116,74 84,74 66,70Z", "#242222")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4C40", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4C40", 2.4, .9)
+g += P("M86,130 C92,124 100,126 100,127 C100,126 108,124 114,130 C108,128 104,129 100,130 C96,129 92,128 86,130Z", "#6A5A4C")
+g += P("M95,138 C97,148 100,152 100,152 C100,152 103,148 105,138 C102,140 98,140 95,138Z", "#6A5A4C")
+g += nose(116, "#C8907A")
+NEW["hals"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(134, "#A85A50"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

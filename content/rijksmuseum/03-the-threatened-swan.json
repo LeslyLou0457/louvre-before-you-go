@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-threatened-swan",
+    "title": "The Threatened Swan",
+    "artist": "Jan Asselijn",
+    "year": "c. 1650",
+    "image": "/images/rijksmuseum-the-threatened-swan.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "144 × 171 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4--22040f90565e730131983a44a85b989f"
+  },
+  "speakers": {
+    "asselijn": {
+      "name": "Jan Asselijn",
+      "kind": "artist",
+      "avatar": "asselijn"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-threatened-swan-1",
+      "order": 1,
+      "title": "A swan becomes a statesman",
+      "start": "n1",
+      "narrator": "asselijn",
+      "takeaway": "Asselijn painted a swan fiercely defending its nest against a dog around 1650. About a century later someone painted words on it that turned the swan into the statesman Johan de Witt defending Holland. With that meaning it became the very first purchase of the national art gallery, the forerunner of the Rijksmuseum, in 1800.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4--22040f90565e730131983a44a85b989f",
+        "https://www.rijksmuseum.nl/en/story/political-swan",
+        "https://en.wikipedia.org/wiki/The_Threatened_Swan",
+        "https://en.wikipedia.org/wiki/Jan_Asselijn"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge white swan rears up, wings spread, against an intruder in the water.",
+          "voice": {
+            "speaker": "asselijn",
+            "kind": "imagined",
+            "text": "I painted a swan, nothing more. Others found much more in her later."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is threatening the swan?",
+          "choices": [
+            {
+              "label": "A dog, swimming towards her",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A fox creeping out of the reeds",
+              "next": "b1b"
+            },
+            {
+              "label": "A hunter with a gun",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Find its head in the water at the left: the swan flies up to chase it away.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close, but it is a dog.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Foxes do raid nests.",
+            "truth": "A dog swimming towards the nest.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There is no person in the picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hunting scenes with birds were common.",
+            "truth": "A dog.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "And what is the swan protecting?",
+          "choices": [
+            {
+              "label": "Her cygnets, already hatched",
+              "next": "b2a"
+            },
+            {
+              "label": "A crown floating in the water",
+              "next": "b2b"
+            },
+            {
+              "label": "Her nest with eggs",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not hatched yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Swans fight hard for their young.",
+            "truth": "Her nest with eggs.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No crown; the politics came later, in words.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting is famous as a political picture.",
+            "truth": "Her nest with eggs.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Look at the bottom right for the eggs. One of them will matter in a moment.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "About a century after it was painted, someone added words in white paint, and the picture became political.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the added words turn the swan into?",
+          "choices": [
+            {
+              "label": "The Dutch Republic's navy",
+              "next": "b3a"
+            },
+            {
+              "label": "Johan de Witt, the grand pensionary, defending Holland against its enemies",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Asselijn himself, by his own hand",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The swan became a person, not a fleet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Republic was a sea power.",
+            "truth": "Johan de Witt, the grand pensionary, defending Holland.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Between the swan's legs: \"the grand pensionary\"; over the dog: \"the enemy of the state\"; on an egg: \"Holland\". De Witt was killed in 1672, twenty years after Asselijn died.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He was long dead.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The words are on the canvas, so they look as old as the swan.",
+            "truth": "The words were added about a century later and the swan stands for Johan de Witt.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1800 the painting made museum history. How?",
+          "choices": [
+            {
+              "label": "It was the very first purchase of the national art gallery, forerunner of the Rijksmuseum",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "It was the first painting stolen from it",
+              "next": "b4b"
+            },
+            {
+              "label": "It was the first painting given to the nation by its prince",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It entered the national collection in 1800, still read as the allegory of De Witt."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Nothing was stolen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous paintings attract famous thefts.",
+            "truth": "It was the first acquisition.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was bought, not given.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many national collections began with a ruler's gift.",
+            "truth": "It was bought for the Dutch national gallery, its first acquisition.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

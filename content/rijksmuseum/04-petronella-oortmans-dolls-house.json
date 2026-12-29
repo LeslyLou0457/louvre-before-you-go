@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-petronella-oortmans-dolls-house",
+    "title": "Petronella Oortman’s Doll’s House",
+    "artist": "Anonymous (Amsterdam)",
+    "year": "c. 1686 – c. 1710",
+    "image": "/images/rijksmuseum-petronella-oortmans-dolls-house.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oak cabinet with tortoiseshell and pewter",
+    "dimensions": "255 × 190 × 78 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-NM-1010--62700ab4ff22218345de76f77d58ad39"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-petronella-oortmans-dolls-house-1",
+      "order": 1,
+      "title": "A canal house in a cupboard",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Petronella Oortman, a wealthy Amsterdam woman married to the merchant Johannes Brandt, had this doll's house furnished between about 1686 and 1710. It was no toy but a show of wealth and taste, made by many craftsmen to exact scale and worth about as much as a real canal house. Of its dolls only a baby survives, and a painting by Jacob Appel shows how it first looked.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-NM-1010--62700ab4ff22218345de76f77d58ad39",
+        "https://www.rijksmuseum.nl/en/story/10-things-about-petronella-s-doll-house",
+        "https://en.wikipedia.org/wiki/Petronella_Oortman"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Petronella Oortman was a wealthy Amsterdam woman, married to the merchant Johannes Brandt. From about 1686 she spent years filling this cabinet with rooms.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Open the doors and count the rooms. Every pot, chair and painting inside was made to scale, from real materials."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was this doll's house for?",
+          "choices": [
+            {
+              "label": "Her children, to play with",
+              "next": "b1a"
+            },
+            {
+              "label": "Petronella herself: a showpiece of wealth and good taste",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A carpenter's guild, as a test piece",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a toy at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Today we think of doll's houses as children's toys.",
+            "truth": "It was made for Petronella herself, to show her wealth and taste.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In her time, doll's houses like this were costly objects that rich Amsterdam women had made to display their wealth and taste.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Many craftsmen worked on it, but for her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dozens of tradespeople made its contents.",
+            "truth": "It was hers, a showpiece.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was it worth in her day?",
+          "choices": [
+            {
+              "label": "About as much as a real house on an Amsterdam canal",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "About as much as a good horse",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing: the craftsmen gave their work as a gift",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It was valued at 20,000 to 30,000 florins (guilders), about the price of a canal house.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is only a piece of furniture.",
+            "truth": "About the price of a canal house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Everything was paid for.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is hard to imagine paying so much for miniatures.",
+            "truth": "It cost a fortune, about a canal house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Many specialists worked on it for her: woodcarvers, silversmiths and glassblowers made the miniatures, and real painters decorated the rooms.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The house once had a whole household of wax dolls. How many survive?",
+          "choices": [
+            {
+              "label": "All of them, in their original clothes",
+              "next": "b3a"
+            },
+            {
+              "label": "About half",
+              "next": "b3b"
+            },
+            {
+              "label": "Just one: a swaddled baby with a wax face and hands",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Most are gone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The furniture survives so well.",
+            "truth": "Only one doll is left, a baby.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Fewer than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some losses seem likely over 300 years.",
+            "truth": "Just one, the baby.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The only doll left is the infant in the nursery, in a christening gown.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How do we know what the house looked like when it was new?",
+          "choices": [
+            {
+              "label": "From Petronella's own diary",
+              "next": "b4a"
+            },
+            {
+              "label": "A painter, Jacob Appel, made a portrait of the doll's house itself",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "From a photograph taken when it was finished",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No diary is the source.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Owners sometimes wrote about their houses.",
+            "truth": "A painting of the doll's house by Jacob Appel.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. His painting, of about 1710, shows the rooms much as they are today, and it shows that yellow curtains once covered the front."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Too early for photography.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We are used to old photos of interiors.",
+            "truth": "A painting by Jacob Appel.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

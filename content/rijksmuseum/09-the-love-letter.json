@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-love-letter",
+    "title": "The Love Letter",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1669 – c. 1670",
+    "image": "/images/rijksmuseum-the-love-letter.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "44 × 38.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1595--508513eb7ee162ec2f68ea3d3138d912"
+  },
+  "speakers": {
+    "vermeer": {
+      "name": "Johannes Vermeer",
+      "kind": "artist",
+      "avatar": "vermeer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-love-letter-1",
+      "order": 1,
+      "title": "A letter, a sea, a theft",
+      "start": "n1",
+      "narrator": "vermeer",
+      "takeaway": "Vermeer let us peek from a dim room into a bright one, where a maid has just handed her mistress a letter; the seascape behind them hints that it is about love. In 1971 the painting was stolen on loan in Brussels and cut from its frame by a thief who wanted money for refugees from East Pakistan; it came back within weeks and took almost a year to restore.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1595--508513eb7ee162ec2f68ea3d3138d912",
+        "https://www.rijksmuseum.nl/en/story/the-love-letter",
+        "https://en.wikipedia.org/wiki/The_Love_Letter_(Vermeer)",
+        "https://www.thedailystar.net/wide-angle/vermeer-thefts-1971-the-love-letter-137680"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "We stand in a dark room and look through a doorway into another, where a woman in gold looks up at her maid.",
+          "voice": {
+            "speaker": "vermeer",
+            "kind": "imagined",
+            "text": "Keep your distance. You are looking in from the next room, past a curtain."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What has just happened?",
+          "choices": [
+            {
+              "label": "The woman has written a letter and asks the maid to post it",
+              "next": "b1a"
+            },
+            {
+              "label": "The maid has just handed her mistress a letter",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The maid has caught her mistress reading a secret letter",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She sits with the maid beside her, as if giving orders.",
+            "truth": "The maid has just handed her a letter.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The elegantly dressed woman looks up at the maid, who has just given it to her.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She delivered it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene feels secret, seen through a doorway.",
+            "truth": "The maid has just handed it over.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which picture on the wall hints that the letter is about love?",
+          "choices": [
+            {
+              "label": "The seascape: the sea stood for love, and the lover for a ship",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A portrait of a young man",
+              "next": "b2b"
+            },
+            {
+              "label": "A map of the world",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In the 17th century the sea was often compared to love, and the lover to a ship. Above it hangs a landscape.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is no portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A lover's portrait would fit a love letter.",
+            "truth": "The seascape, with a landscape above it.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No map in this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Maps hang in several other Vermeer interiors.",
+            "truth": "The seascape.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In September 1971 the painting was on loan in Brussels for an exhibition. One evening it vanished.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the thief do with it?",
+          "choices": [
+            {
+              "label": "Sold it to a secret collector",
+              "next": "b3a"
+            },
+            {
+              "label": "Hid it in the museum and came back for it later",
+              "next": "b3b"
+            },
+            {
+              "label": "Cut it out with a potato peeler, then demanded money for refugees from East Pakistan",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was never sold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is how art thefts go in films.",
+            "truth": "He cut it from its frame and demanded money for refugees.",
+            "evidence": "Wikipedia; The Daily Star."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He took it out that night.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thieves sometimes leave their loot nearby until things calm down.",
+            "truth": "He cut the canvas out with a potato peeler and took it away.",
+            "evidence": "Wikipedia; The Daily Star."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The frame would not fit through a window, so he cut the canvas out. Calling himself Tijl van Limburg, he asked for 200 million Belgian francs for refugees from East Pakistan (now Bangladesh).",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the story end?",
+          "choices": [
+            {
+              "label": "The painting was lost for twenty years",
+              "next": "b4a"
+            },
+            {
+              "label": "He was caught within weeks; the damaged canvas took almost a year to restore",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It came back unharmed",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Much quicker.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many stolen paintings stay missing for decades.",
+            "truth": "The thief was caught within about two weeks and the painting came back.",
+            "evidence": "Wikipedia; The Daily Star."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The police arrested him on his deadline day, soon after he phoned a newspaper, and the painting went back to the Rijksmuseum. He was sentenced to two years in prison and served six months."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was badly damaged.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks perfect today.",
+            "truth": "Cut roughly from its frame, it needed almost a year of restoration.",
+            "evidence": "Wikipedia; The Daily Star."
+          }
+        }
+      }
+    }
+  ]
+}
