@@ -3074,6 +3074,21 @@ g += P("M86,128 C92,124 100,126 100,127 C100,126 108,124 114,128 C108,131 104,13
 g += P(blob(100, 146, 4, 5, 3301, .2, 8), "#6A4A30")
 NEW["vandevelde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
 
+# --- Rombout Verhulst: IMAGINED (no portrait of him in the Rijksmuseum, only photographs of his
+# tombs). A Flemish sculptor of the 1670s: long dark-brown hair, thin moustache, plain white band,
+# a dark coat with a clay-grey smudge of the workshop.
+g = P(SH, "#2E3236")
+g += P(blob(84, 178, 8, 4, 3401, .3, 8), "#B8A890")
+g += P("M56,140 C46,110 54,76 72,62 L128,62 C146,76 154,110 144,140 C148,160 136,170 124,168 C126,140 124,100 100,96 C76,100 74,140 76,168 C64,170 52,160 56,140Z", "#4A3426")
+g += P(NECK, "#E4BE9C")
+g += P("M84,158 L116,158 L112,174 L88,174Z", "#F4F0E8")
+g += P(FACE, "#E8C4A2")
+g += P("M66,92 C62,66 80,54 100,54 C120,54 138,66 134,92 C126,78 114,72 100,72 C86,72 74,78 66,92Z", "#4A3426")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2A1E", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2A1E", 2.2, .9)
+g += nose(116, "#C8907A")
+g += S("M87,129 C93,125 100,126 100,128 C100,126 107,125 113,129", "#3A2A1E", 3.0, .95)
+NEW["verhulst"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
