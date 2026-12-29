@@ -532,6 +532,8 @@
 //   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
+//   bernard      Émile Bernard, after his Self-Portrait with Portrait of Gauguin (1888, Van Gogh Museum): grey-blue hat, black band, thin moustache.
+//   russell      John Peter Russell, after a photograph of c. 1883: wide pale hat, turned-up moustache, pointed beard, neckerchief.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

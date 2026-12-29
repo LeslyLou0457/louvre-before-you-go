@@ -2716,6 +2716,49 @@ g += E(84, 116, 5, 3.4, "#EFA9A0") + E(116, 116, 5, 3.4, "#EFA9A0")
 g += nose(115, "#D49A82")
 NEW["jo"] = (g, eyes(104, c="#3A3430"), mouth(128, "#C25A50"))
 
+# --- Émile Bernard: his own Self-Portrait with Portrait of Gauguin (Pont-Aven, 1888; Van Gogh Museum
+# s0206V1962): a young narrow face, wide-brimmed grey-blue hat with a broad black band, dark brown hair
+# at the sides, a thin red-brown moustache and a sparse beard on the chin, pale collar, brown jacket.
+g = P(SH, "#6A4E36") + P("M80,150 L100,166 L120,150 L118,140 L82,140Z", "#D8D2C2")
+g += S("M84,148 L100,162 L116,148", "#9A9282", 1.6, .8)
+g += P(NECK, "#E6C6A6")
+g += P(blob(71, 100, 4, 9, 631, .14, 8), "#4A3424") + P(blob(129, 100, 4, 9, 632, .14, 8), "#4A3424")
+g += P(FACE, "#EAC9A8")
+g += P("M70,96 C68,84 72,76 78,74 L80,100 C76,104 72,102 70,96Z", "#4A3424") + P("M130,96 C132,84 128,76 122,74 L120,100 C124,104 128,102 130,96Z", "#4A3424")
+# hat: wide soft brim, low crown, broad black band
+g += P("M30,80 C46,68 76,64 100,64 C126,64 156,68 170,80 C156,88 128,86 100,86 C72,86 44,88 30,80Z", "#7E9AA2")
+g += P("M70,70 C70,46 82,36 100,36 C118,36 130,46 130,70 C116,74 84,74 70,70Z", "#8AA6AC")
+g += P("M70,58 C84,62 116,62 130,58 L130,70 C116,74 84,74 70,70Z", "#1E1E26")
+g += S("M36,80 C60,72 140,72 164,80", "#5E7A82", 1.6, .7)
+g += S("M80,96 C85,93 90,93 95,95", "#3A2A1C", 2.4, .9) + S("M105,95 C110,93 115,93 120,96", "#3A2A1C", 2.4, .9)
+g += P("M88,129 C93,124 98,125 100,126 C102,125 107,124 112,129 C107,129 103,128 100,128 C97,128 93,129 88,129Z", "#A0623A")
+g += S("M95,140 l1,4 M100,141 l0,5 M105,140 l-1,4 M98,137 l0,3 M102,137 l0,3", "#8E5634", 1.6, .8)
+g += E(84, 115, 4.6, 3, "#E4A48E") + E(116, 115, 4.6, 3, "#E4A48E")
+g += nose(116, "#C99272")
+NEW["bernard"] = (g, eyes(104, c="#2E3A40"), mouth(134, "#A8584A"))
+
+# --- John Peter Russell: photograph of c. 1883 (reproduced on his Wikipedia page; a lead for the
+# likeness only): wide pale felt hat, moustache with turned-up ends, a pointed beard on the chin,
+# white shirt open at the neck with a loose knotted neckerchief. (Black-and-white photo: the brown
+# hair and beard are a reading, not a documented colour.)
+g = P(SH, "#F2EEE4") + S("M74,160 C80,170 88,176 94,180 M126,160 C120,170 112,176 106,180", "#CFC8BA", 1.6, .8)
+g += P(NECK, "#E8C29E")
+g += P("M84,146 L100,160 L116,146 L112,140 L88,140Z", "#F2EEE4")
+g += P("M90,152 C94,150 98,152 100,156 C102,152 106,150 110,152 C112,158 108,162 104,160 L108,176 L100,166 L92,176 L96,160 C92,162 88,158 90,152Z", "#B98A6A")
+g += P(blob(71, 100, 4, 8, 641, .14, 8), "#5A3E28") + P(blob(129, 100, 4, 8, 642, .14, 8), "#5A3E28")
+g += P(FACE, "#EBC6A2")
+g += P("M100,138 C93,138 91,142 94,150 C96,156 99,160 100,162 C101,160 104,156 106,150 C109,142 107,138 100,138Z", "#5A3E28")
+g += P("M84,124 C88,118 96,119 100,122 C104,119 112,118 116,124 C120,122 122,118 122,116 C122,124 116,128 110,128 C106,128 102,126 100,126 C98,126 94,128 90,128 C84,128 78,124 78,116 C78,118 80,122 84,124Z", "#5A3E28")
+# hat: a wide pale brim tilted, high dented crown
+g += P("M24,76 C40,62 72,58 100,58 C130,58 160,62 176,76 C160,86 130,82 100,82 C70,82 40,86 24,76Z", "#E2D8C2")
+g += P("M70,66 C68,40 82,26 100,28 C118,26 132,40 130,66 C114,70 86,70 70,66Z", "#EAE0CC")
+g += S("M92,34 C98,44 102,44 108,34", "#C4B89E", 2, .8) + P("M70,58 C86,62 114,62 130,58 L130,66 C114,70 86,70 70,66Z", "#B8AC92")
+g += S("M30,76 C60,68 140,68 170,76", "#C4B89E", 1.6, .7)
+g += S("M80,96 C85,93 90,93 95,95", "#4A3220", 2.4, .9) + S("M105,95 C110,93 115,93 120,96", "#4A3220", 2.4, .9)
+g += E(84, 113, 4.6, 3, "#E2A088") + E(116, 113, 4.6, 3, "#E2A088")
+g += nose(114, "#C68E6E")
+NEW["russell"] = (g, eyes(104, c="#3A3430"), mouth(132, "#A85848"))
+
 HEADS = {}
 # --- Rijksmuseum heads ---
 # --- Jan Asselijn: Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553, inscribed "Crabbetje
