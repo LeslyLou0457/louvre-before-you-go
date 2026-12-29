@@ -1,0 +1,212 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-old-church-tower-at-nuenen",
+    "title": "The Old Church Tower at Nuenen ('The Peasants' Churchyard')",
+    "artist": "Vincent van Gogh",
+    "year": "1885",
+    "image": "/images/vgm-the-old-church-tower-at-nuenen.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "65 × 80 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0002V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-old-church-tower-at-nuenen-1",
+      "order": 1,
+      "title": "The peasants' churchyard",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A ruined brick tower with no spire stands in a field. Around it, plain wooden crosses in the grass. Crows circle overhead.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Nuenen, May 1885. The old tower in the fields. Look at it while you can."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Near where Vincent lived, an old church tower stood alone in the fields, with the village's peasant graves around it.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "In May 1885, what was about to happen to the tower?",
+          "choices": [
+            {
+              "label": "It was to be restored as a church",
+              "next": "b1a"
+            },
+            {
+              "label": "It was to be pulled down",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It was to become a windmill",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No restoration.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Old churches are often restored.",
+            "truth": "The old tower will be pulled down next week, he wrote; the spire had already gone. Its woodwork, slates and old iron, the cross too, were sold off.",
+            "evidence": "His letter of c. 11 May 1885 (letter 408), in the English translation and the Dutch original; the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The old tower will be pulled down next week, he wrote; the spire had already gone. Its woodwork, slates and old iron, the cross too, were sold off. He was painting it just in time.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a windmill.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Brabant has plenty of windmills.",
+            "truth": "The old tower will be pulled down next week, he wrote; the spire had already gone. Its woodwork, slates and old iron, the cross too, were sold off.",
+            "evidence": "His letter of c. 11 May 1885 (letter 408), in the English translation and the Dutch original; the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He called the painting the peasants' churchyard.",
+          "spot": {
+            "say": "Find the graves.",
+            "box": {
+              "x": 0.0,
+              "y": 0.64,
+              "w": 0.3,
+              "h": 0.2
+            },
+            "found": "Plain wooden crosses in the grass."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he want those simple graves to say?",
+          "choices": [
+            {
+              "label": "That the village was very poor",
+              "next": "b2a"
+            },
+            {
+              "label": "That death and burial are simple, like a falling leaf",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not poverty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wooden crosses are the cheapest kind.",
+            "truth": "He wanted to show that for ages the peasants had been laid to rest in the fields they dug when alive, and how simple death and burial is.",
+            "evidence": "His letter of early June 1885 (letter 411), in the English translation and the Dutch original; the Van Gogh Museum's page for the painting."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. For ages the peasants had been laid to rest in the very fields they dug when alive.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He sent the painting to Theo with a letter.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "Jun",
+              "1885"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "I wanted to express what a simple thing death and burial is, just as simple as the falling of an autumn leaf",
+            "cite": "Vincent to Theo, Nuenen, early June 1885 (letter 411), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/15/411.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And the ruined tower itself: what did it tell him?",
+          "choices": [
+            {
+              "label": "That a faith can moulder away, while peasant life stays the same",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "That the church would always rule the village",
+              "next": "b3a"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A church tower usually stands for lasting power.",
+            "truth": "The ruins told him how a faith and a religion mouldered away, while the life and death of the peasants stayed the same, like the grass and flowers in the churchyard.",
+            "evidence": "His letter of early June 1885 (letter 411), in the English translation and the Dutch original; the Van Gogh Museum's page for the painting."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The ruins told him how a faith and a religion mouldered away, while the life and death of the peasants stayed the same, like the grass and flowers in the churchyard.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He added a saying of Victor Hugo, who had just been laid to rest: religions pass away, God remains.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The painting did not come easily. His first try failed, so he scraped it off and began again from another side, painting early in the morning instead of in the evening.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A wooden cross, a little earth, grass growing back. The tower goes; the fields stay."
+          }
+        }
+      },
+      "takeaway": "Painted in May and June 1885, as the old tower in the fields at Nuenen was being pulled down. For Vincent the ruin showed a faith mouldering away, while peasant life and death stayed as simple as a falling leaf.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0002V1962",
+        "https://www.webexhibits.org/vangogh/letter/15/408.htm",
+        "https://www.webexhibits.org/vangogh/letter/15/411.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh"
+      ]
+    }
+  ]
+}
