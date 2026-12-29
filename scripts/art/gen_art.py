@@ -3260,6 +3260,22 @@ g += E(84, 120, 5, 3.2, "#E8A898") + E(116, 120, 5, 3.2, "#E8A898")
 g += nose(116, "#D0987C")
 NEW["vanmour"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
 
+# --- Gerrit Schouten: IMAGINED PORTRAIT. No likeness is known (none in the Rijksmuseum's collection
+# data or on en.wikipedia). Dress of a man in Paramaribo around 1830: short dark curly hair, short
+# sideburns, high white shirt collar and white cravat, dark blue tailcoat with brass buttons.
+g = P(SH, "#2A3550") + E(100, 168, 1.8, 1.8, "#C8A040") + E(100, 180, 1.8, 1.8, "#C8A040")
+g += P(NECK, "#9A6A4A")
+g += P("M84,146 L96,160 L100,150 L104,160 L116,146 L114,138 L86,138Z", "#F4F0E8")
+g += P(blob(100, 164, 7, 5, 430, .25, 8), "#FFFFFF")
+g += P(FACE, "#A87454")
+g += P("M64,96 C60,62 82,46 100,46 C118,46 140,62 136,96 C132,78 120,70 100,70 C80,70 68,78 64,96Z", "#1E1814")
+for i,(x,y) in enumerate([(72,64),(84,54),(100,50),(116,54),(128,64),(66,80),(134,80)]):
+    g += P(blob(x, y, 9, 8, 420+i, .35, 8), "#1E1814")
+g += P("M64,94 C64,104 66,112 70,118 L72,100Z", "#1E1814") + P("M136,94 C136,104 134,112 130,118 L128,100Z", "#1E1814")
+g += S("M80,94 C85,91 90,91 95,93", "#1E1814", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#1E1814", 2.4, .9)
+g += nose(116, "#8A5A3E")
+NEW["schouten"] = (g, eyes(104, s=2.5, c="#1A1412"), mouth(132, "#7A3A34"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
