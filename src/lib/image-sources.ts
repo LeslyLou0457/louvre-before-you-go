@@ -538,4 +538,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-self-portrait-or-portrait-of-theo-van": "https://www.vangoghmuseum.nl/en/collection/s0157V1962",
   "vgm-evening-after-millet": "https://www.vangoghmuseum.nl/en/collection/s0174V1962",
   "vgm-flowering-plum-orchard-after-hiroshige": "https://www.vangoghmuseum.nl/en/collection/s0115V1962",
+  "vgm-farm-with-stacks-of-peat": "https://www.vangoghmuseum.nl/en/collection/s0130V1962",
 };

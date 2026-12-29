@@ -1,0 +1,224 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-farm-with-stacks-of-peat",
+    "title": "Farm with Stacks of Peat",
+    "artist": "Vincent van Gogh",
+    "year": "1883",
+    "image": "/images/vgm-farm-with-stacks-of-peat.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "37.5 × 55 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0130V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-farm-with-stacks-of-peat-1",
+      "order": 1,
+      "title": "Peat country",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A dark farmhouse with a low, heavy roof stands on flat land under a grey sky. To the left and right, dark stacks of peat.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Drenthe, autumn 1883. Heath, peat and sky, and a farm that grows out of the ground."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In September 1883 Vincent travelled alone to Drenthe, in the north of the Netherlands: a country of heath and peat bogs.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What were roofs like this one made of?",
+          "choices": [
+            {
+              "label": "Red clay tiles",
+              "next": "b1a"
+            },
+            {
+              "label": "Sods and moss",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Slate",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not tiles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch towns are full of tiled roofs.",
+            "truth": "A thick roof of sods and moss. He wrote of a cottage made entirely of turf and sticks, and painted a large moss-roofed farm.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letters from Drenthe of September and October 1883 (letters 324 and 330)."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A thick roof of sods and moss. He wrote of a cottage made entirely of turf and sticks, and painted a large moss-roofed farm.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not slate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Slate makes a dark roof too.",
+            "truth": "A thick roof of sods and moss. He wrote of a cottage made entirely of turf and sticks, and painted a large moss-roofed farm.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letters from Drenthe of September and October 1883 (letters 324 and 330)."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "The museum points out how loosely he worked here, with broad brushes, giving just enough detail.",
+          "spot": {
+            "say": "Find the stacks of peat.",
+            "box": {
+              "x": 0.0,
+              "y": 0.52,
+              "w": 0.19,
+              "h": 0.18
+            },
+            "found": "A dark stack of peat, cut from the bog to burn."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Huts like this at dusk reminded him of a painting. By whom?",
+          "choices": [
+            {
+              "label": "Rembrandt",
+              "next": "b2a"
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b2c"
+            },
+            {
+              "label": "Jules Dupré",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Rembrandt.",
+          "correction": {
+            "verdict": "Jules Dupré",
+            "tempting": "Rembrandt is the great Dutch master of darkness.",
+            "truth": "Jules Dupré: a painting of two cottages whose mossy roofs stand out deep in tone against a misty evening sky.",
+            "evidence": "His letter of c. 15 September 1883 (letter 324), in the English translation and the Dutch original."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Jules Dupré: a painting of two cottages whose mossy roofs stand out deep in tone against a misty evening sky.",
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Monet, not yet.",
+          "correction": {
+            "verdict": "Jules Dupré",
+            "tempting": "Monet painted plenty of skies.",
+            "truth": "Jules Dupré: a painting of two cottages whose mossy roofs stand out deep in tone against a misty evening sky.",
+            "evidence": "His letter of c. 15 September 1883 (letter 324), in the English translation and the Dutch original."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He wrote to Theo about his first walks on the heath:",
+          "letter": {
+            "postmark": [
+              "Drenthe",
+              "Sep",
+              "1883"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "A cottage made entirely of turfs and sticks.",
+            "cite": "Vincent to Theo, Drenthe, c. 15 September 1883 (letter 324), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/13/324.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What passed by constantly on the canals of the peat country?",
+          "choices": [
+            {
+              "label": "Barges loaded with peat or bulrushes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Steamboats full of tourists",
+              "next": "b3a"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No tourists here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Steamboats were new and fashionable.",
+            "truth": "Barges passed by all the time, loaded with peat or with bulrushes from the marshes.",
+            "evidence": "His letter of c. 3 October 1883 (letter 330), in the English translation and the Dutch original."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Barges passed by all the time, loaded with peat or with bulrushes from the marshes.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In December 1883 he left Drenthe and moved back in with his parents, now living in Nuenen.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Moss roofs, black peat, a grey sky. Dupré would have understood."
+          }
+        }
+      },
+      "takeaway": "Drenthe, autumn 1883: a farm with a roof of sods and moss, painted with broad brushes. Huts at dusk reminded him of Jules Dupré; barges carried peat past. In December he left for Nuenen.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0130V1962",
+        "https://www.webexhibits.org/vangogh/letter/13/324.htm",
+        "https://www.webexhibits.org/vangogh/letter/13/330.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://archive.org/details/brievenaanzijnbr01gogh",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter"
+      ]
+    }
+  ]
+}
