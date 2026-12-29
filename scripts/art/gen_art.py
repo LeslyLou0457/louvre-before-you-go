@@ -3321,6 +3321,21 @@ g += E(84, 120, 5, 3, "#E8A898") + E(116, 120, 5, 3, "#E8A898")
 g += nose(116, "#D49A80")
 NEW["xavery"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
 
+# --- Cornelis Troost: after his self-portrait of 1745 (Mauritshuis; Commons "Cornelis Troost -
+# Zelfportret.jpg"): white powdered wig with curls over the ears, clean-shaven, white cravat,
+# blue-grey coat with a row of buttons.
+g = P(SH, "#6E7E92") + E(100, 170, 1.8, 1.8, "#4E5C6E") + E(100, 180, 1.8, 1.8, "#4E5C6E")
+g += P(NECK, "#F0CDB0")
+g += P("M90,146 L110,146 L106,166 C102,170 98,170 94,166Z", "#FAF8F4")
+g += P(FACE, "#F2D2B6")
+g += P("M66,92 C62,60 82,44 100,44 C118,44 138,60 134,92 C128,72 116,62 100,62 C84,62 72,72 66,92Z", "#F4F2EE")
+for k,(x,y) in enumerate([(64,90),(62,106),(66,120),(136,90),(138,106),(134,120)]):
+    g += P(blob(x, y, 8, 7, 470+k, .25, 8), "#F4F2EE")
+g += S("M80,94 C85,91 90,91 95,93", "#9A8A78", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#9A8A78", 2.2, .85)
+g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
+g += nose(116, "#D8A488")
+NEW["troost"] = (g, eyes(104, s=2.5, c="#4A3A2A"), mouth(132, "#C06A60"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
