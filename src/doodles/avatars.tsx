@@ -514,6 +514,10 @@
 //   vanderhelst  Bartholomeus van der Helst, after his self-portrait (1667): long grey-brown hair, thin moustache, smiling.
 //   dehooch      Pieter de Hooch, after the Rijksmuseum's possible self-portrait (SK-A-181): long brown hair, square collar.
 //   hondecoeter  Melchior d'Hondecoeter, after the Houbraken portrait drawing (RP-T-1897-A-3432): light-brown curled wig, cravat.
+//   israels      Jozef Israëls, after studio photographs (RP-F-00-20): balding, white hair and full white beard.
+//   terborch     Gerard ter Borch, after his self-portrait (Mauritshuis): long dark curls, thin moustache, cravat.
+//   delelie      Adriaan de Lelie, after a portrait drawing (RP-T-00-3160): white powdered hair, round face.
+//   post         Frans Post, after Frans Hals's portrait (engraved, RP-P-OB-60): tall black hat, curly hair.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

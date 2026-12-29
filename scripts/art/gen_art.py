@@ -2945,6 +2945,64 @@ g += S("M80,94 C85,91 90,91 95,93", "#9A7656", 2.2, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9478")
 NEW["hondecoeter"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
 
+# --- Jozef Israels: after studio photographs of him in old age (e.g. Rijksmuseum RP-F-00-20): balding,
+# white hair at the sides, full white beard and moustache, dark suit.
+g = P(SH, "#2A2826")
+g += P(NECK, "#E2BC9C")
+g += P("M90,146 L100,156 L110,146 L108,162 L92,162Z", "#F4F0E8")
+g += P(FACE, "#E6C0A0")
+g += P(blob(72, 96, 7, 14, 3201, .3, 9), "#E8E4DC") + P(blob(128, 96, 7, 14, 3202, .3, 9), "#E8E4DC")
+g += P("M70,118 C72,144 86,158 100,160 C114,158 128,144 130,118 C122,130 110,134 100,134 C90,134 78,130 70,118Z", "#EEEAE2")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#E8E4DC")
+g += S("M80,94 C85,91 90,91 95,93", "#C8C0B4", 2.6, .9) + S("M105,93 C110,91 115,91 120,94", "#C8C0B4", 2.6, .9)
+g += nose(116, "#C8907A")
+NEW["israels"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(137, "#A06058"))
+
+# --- Gerard ter Borch: after his self-portrait (Mauritshuis) and later prints after it: long dark curly
+# hair, thin moustache, a white cravat, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M58,136 C48,110 54,80 70,66 L130,66 C146,80 152,110 142,136 C148,156 136,166 124,164 C126,136 124,100 100,96 C76,100 74,136 76,164 C64,166 52,156 58,136Z", "#2E2620")
+for (x,y,sd) in [(60,118,3301),(58,144,3302),(140,118,3303),(142,144,3304)]:
+    g += P(blob(x, y, 9, 12, sd, .3, 9), "#2E2620")
+g += P(NECK, "#E4BE9E")
+g += P("M90,148 C96,144 104,144 110,148 L106,168 C102,170 98,170 94,168Z", "#F4F0E8")
+g += P(FACE, "#E8C2A0")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#2E2620")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2620", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2620", 2.4, .9)
+g += S("M88,128 C93,125 98,126 100,127 C102,126 107,125 112,128", "#2E2620", 2.0, .9)
+g += nose(116, "#C8907A")
+NEW["terborch"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(135, "#A86058"))
+
+# --- Adriaan de Lelie: after a portrait drawing of him (Rijksmuseum RP-T-00-3160): an older, round face,
+# white powdered hair rolled at the sides, white neckcloth, dark coat.
+g = P(SH, "#3A3A44")
+g += P(NECK, "#E6C2A4")
+g += P("M88,146 C94,142 106,142 112,146 L110,166 C104,170 96,170 90,166Z", "#F4F0E8")
+g += P("M64,118 C62,140 76,150 100,150 C124,150 138,140 136,118 C138,96 130,76 100,74 C70,76 62,96 64,118Z", "#ECC8A8")
+g += E(82, 120, 6, 3.5, "#E0907A") + E(118, 120, 6, 3.5, "#E0907A")
+g += P("M66,96 C64,70 80,56 100,56 C120,56 136,70 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#ECEAE4")
+g += P(blob(66, 104, 7, 9, 3401, .2, 9), "#ECEAE4") + P(blob(134, 104, 7, 9, 3402, .2, 9), "#ECEAE4")
+g += S("M80,96 C85,93 90,93 95,95", "#B8A898", 2.2, .9) + S("M105,95 C110,93 115,93 120,96", "#B8A898", 2.2, .9)
+g += nose(118, "#CC9478")
+NEW["delelie"] = (g, eyes(106, s=2.3, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Frans Post: after Frans Hals's portrait of him (Worcester Art Museum; engraved, Rijksmuseum RP-P-OB-60):
+# a tall black hat, long curly brown hair, small moustache and tuft, white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M60,134 C52,110 58,86 70,74 L130,74 C142,86 148,110 140,134 C144,150 134,158 124,156 C126,134 124,104 100,100 C76,104 74,134 76,156 C66,158 56,150 60,134Z", "#5A4030")
+for (x,y,sd) in [(62,120,3501),(60,142,3502),(138,120,3503),(140,142,3504)]:
+    g += P(blob(x, y, 8, 11, sd, .3, 9), "#5A4030")
+g += P(NECK, "#E2BC9A")
+g += P("M70,150 C82,144 118,144 130,150 L124,164 C112,160 88,160 76,164Z", "#F4F0E8")
+g += P(FACE, "#E6C09E")
+g += P("M50,80 C64,72 84,70 100,70 C116,70 136,72 150,80 C136,88 116,86 100,86 C84,86 64,88 50,80Z", "#1A1818")
+g += P("M70,78 L74,40 C86,34 114,34 126,40 L130,78 C112,82 88,82 70,78Z", "#222020")
+g += S("M80,96 C85,93 90,93 95,95", "#4A3424", 2.4, .9) + S("M105,95 C110,93 115,93 120,96", "#4A3424", 2.4, .9)
+g += P("M88,129 C94,125 100,126 100,127 C100,126 106,125 112,129 C106,128 104,129 100,130 C96,129 94,128 88,129Z", "#5A4030")
+g += P("M97,139 C99,145 101,145 103,139Z", "#5A4030")
+g += nose(118, "#C8907A")
+NEW["post"] = (g, eyes(106, s=2.4, c="#2A2420"), mouth(135, "#A06058"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
