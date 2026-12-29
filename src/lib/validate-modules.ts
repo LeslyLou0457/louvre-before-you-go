@@ -36,12 +36,17 @@ const BONUS_KEYS = new Set(["id", "slug", "title", "intro", "venue", "linkFrom",
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /**
  * A room number: digits, optionally one capital letter after ("711", "50A"),
- * or one capital letter before, as the Uffizi numbers its rooms ("A12", "D23").
+ * or one capital letter before, as the Uffizi numbers its rooms ("A12", "D23");
+ * or floor, dot, room, as the Rijksmuseum numbers them ("2.30", "0.6").
  */
 const ROOM = /^([A-Z]?)(\d{1,4})([A-Z]?)$/;
+const DOTTED = /^(\d)\.(\d{1,2})$/;
+const isRoom = (r: string) => ROOM.test(r) || DOTTED.test(r);
 
-/** A room number as a sortable number: "50" → 50, "50A" → 50.01, "A12" → 1012, "D23" → 4023. */
+/** A room number as a sortable number: "50" → 50, "50A" → 50.01, "A12" → 1012, "D23" → 4023, "2.30" → 230. */
 export function roomOrder(room: string): number {
+  const d = DOTTED.exec(room);
+  if (d) return Number(d[1]) * 100 + Number(d[2]);
   const m = ROOM.exec(room);
   if (!m || (m[1] && m[3])) return 0;
   return (m[1] ? (m[1].charCodeAt(0) - 64) * 1000 : 0) + Number(m[2]) + (m[3] ? (m[3].charCodeAt(0) - 64) / 100 : 0);
@@ -53,7 +58,7 @@ export function roomOrder(room: string): number {
  * rooms keep their letter.
  */
 export function roomSpan(rooms: string[]): string {
-  const keys = rooms.flatMap((r) => (/^[A-Z]\d/.test(r) ? [{ o: roomOrder(r), t: r }] : /^\d+/.test(r) ? [{ o: parseInt(r, 10), t: String(parseInt(r, 10)) }] : []));
+  const keys = rooms.flatMap((r) => (/^[A-Z]\d/.test(r) || DOTTED.test(r) ? [{ o: roomOrder(r), t: r }] : /^\d+/.test(r) ? [{ o: parseInt(r, 10), t: String(parseInt(r, 10)) }] : []));
   if (!keys.length) return "";
   keys.sort((a, b) => a.o - b.o);
   const lo = keys[0], hi = keys[keys.length - 1];
@@ -291,8 +296,8 @@ export function validateCatalogue(
         if (loc.room === null) {
           if (!isText(loc.place)) err(`${at}: a location without a room number needs a place`);
           if (loc.roomName !== undefined) err(`${at}: roomName needs a room number; use place`);
-        } else if (typeof loc.room !== "string" || !ROOM.test(loc.room) || /^[A-Z]\d+[A-Z]$/.test(loc.room)) {
-          err(`${at}: room must be a room number written as a string ("711", "50A", "A12"), or null with a place`);
+        } else if (typeof loc.room !== "string" || !isRoom(loc.room) || /^[A-Z]\d+[A-Z]$/.test(loc.room)) {
+          err(`${at}: room must be a room number written as a string ("711", "50A", "A12", "2.30"), or null with a place`);
         }
         if (loc.roomName !== undefined && !isText(loc.roomName)) err(`${at}: roomName is empty`);
       }

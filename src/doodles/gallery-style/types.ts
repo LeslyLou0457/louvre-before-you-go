@@ -17,7 +17,8 @@ export type Ceiling =
   | "painted-beams" // beams painted blue and green with gold (the Palace Museum's halls)
   | "eaves" // open sky under yellow glazed-tile eaves (the Palace Museum's courtyards)
   | "light-panels" // a flat white ceiling with long light panels (MoMA's galleries)
-  | "sky"; // open sky (MoMA's Sculpture Garden)
+  | "sky" // open sky (MoMA's Sculpture Garden)
+  | "painted-vault"; // a cream vault with gold ribs and small red rosettes (the Rijksmuseum)
 
 /** How the wall between the cornice and the dado is dressed. */
 export type Walls =
@@ -28,12 +29,14 @@ export type Walls =
   | "stone" // dressed stone courses
   | "plain" // smooth white walls, no mouldings (a modern gallery)
   | "red-columns" // red walls and lacquered columns under a painted architrave, lattice panels (the Palace Museum)
-  | "glass-wall"; // the museum's glass wall on a garden, with trees in front (MoMA's Sculpture Garden)
+  | "glass-wall" // the museum's glass wall on a garden, with trees in front (MoMA's Sculpture Garden)
+  | "stencil"; // moulded panels under a painted stencil band of small lilies (the Rijksmuseum)
 
 // green-grey: the NGA Rotunda's green and grey marble; inlaid: coloured marble set in a pale floor (the Uffizi's Tribune)
 // gold-brick: the large dark grey floor bricks of the Palace Museum's halls; courtyard: its paved courtyards
 // concrete: MoMA's pale grey gallery floor; garden: the Sculpture Garden's paving, with its long pool
-export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid" | "gold-brick" | "courtyard" | "concrete" | "garden";
+// checker: black and white marble tiles set on the diagonal (the Rijksmuseum)
+export type Floor = "parquet" | "marble" | "stone" | "triangles" | "green-grey" | "inlaid" | "gold-brick" | "courtyard" | "concrete" | "garden" | "checker";
 
 /** One feature a single room is known for, drawn once in that room. */
 export type Feature =

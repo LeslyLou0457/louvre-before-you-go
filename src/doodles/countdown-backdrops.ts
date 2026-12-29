@@ -20,6 +20,10 @@
 //                      crown, a rooftop water tower, a crosswalk
 //   beijing   Palace   jade sky: a hall with a golden roof and red walls on a
 //                      white marble terrace, red lanterns
+//   amsterdam Rijks    canal dusk: step, bell and neck gables with lit
+//                      windows and flower boxes, a slim gable house between
+//                      tag and TT, gulls, a canal with a houseboat, a brick
+//                      quay (approved Rijksmuseum mockup, 29 Dec 2026)
 
 import type { CatLook } from "@/lib/museums";
 
@@ -32,6 +36,7 @@ export const BACKDROP_SKY: Record<CatLook, string> = {
   usa: "#6a4277",
   newyork: "#262a45",
   beijing: "#2a6a73",
+  amsterdam: "#34507e",
 };
 
 const r = (n: number) => n.toFixed(1);
@@ -163,7 +168,42 @@ function beijing(): string {
   return hall + lantern(26, 8) + lantern(258, 6) + terrace;
 }
 
-const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing };
+function amsterdam(): string {
+  const LIT = "#f3e3a6", BRICK = ["#7e3b2c", "#5b2f2a", "#8c4a33", "#3e4b5e", "#6a2e3a"], WATER = "#2b4466", QUAY = "#6e3a2c";
+  const win = (x: number, y: number, w: number) => `<rect x="${x}" y="${y}" width="${w}" height="9" fill="${LIT}" opacity=".85"/>`;
+  // One canal house: a gable shape (0 step, 1 bell, 2 neck, 3 point), lit windows, a hoist beam, sometimes a flower box.
+  const house = (x: number, bw: number, top: number, g: number, c: string, box: boolean) => {
+    const b = 190;
+    const d =
+      g === 0
+        ? `M${x},${b} V${top + 18} H${x + bw * 0.15} V${top + 12} H${x + bw * 0.3} V${top + 6} H${x + bw * 0.45} V${top} H${x + bw * 0.55} V${top + 6} H${x + bw * 0.7} V${top + 12} H${x + bw * 0.85} V${top + 18} H${x + bw} V${b}Z`
+        : g === 1
+          ? `M${x},${b} V${top + 18} Q${x + bw * 0.12},${top + 18} ${x + bw * 0.2},${top + 10} Q${x + bw * 0.3},${top} ${x + bw * 0.5},${top} Q${x + bw * 0.7},${top} ${x + bw * 0.8},${top + 10} Q${x + bw * 0.88},${top + 18} ${x + bw},${top + 18} V${b}Z`
+          : g === 2
+            ? `M${x},${b} V${top + 20} H${x + bw * 0.25} V${top + 6} H${x + bw * 0.75} V${top + 20} H${x + bw} V${b}Z`
+            : `M${x},${b} V${top + 14} L${x + bw / 2},${top} L${x + bw},${top + 14} V${b}Z`;
+    let w = "";
+    for (let y = top + 24; y < 176; y += 16) w += win(x + bw * 0.16, y, bw * 0.24) + win(x + bw * 0.6, y, bw * 0.24);
+    const flowers = box
+      ? `<rect x="${x + bw * 0.14}" y="${top + 34}" width="${bw * 0.72}" height="4" fill="#4a2e1e"/>` +
+        [0, 1, 2, 3].map((k) => `<circle cx="${x + bw * 0.2 + k * bw * 0.17}" cy="${top + 33}" r="2.4" fill="${["#d8402e", "#ef7d1a", "#f2c230", "#d8402e"][k]}"/>`).join("")
+      : "";
+    return `<path d="${d}" fill="${c}"/>${w}<circle cx="${x + bw / 2}" cy="${top + 12}" r="2.6" fill="${LIT}"/><path d="M${x + bw / 2},${top + 3} h6" stroke="#2a1c17" stroke-width="1.4" opacity=".5"/>${flowers}`;
+  };
+  const row =
+    house(176, 34, 70, 1, BRICK[0], true) + house(210, 36, 52, 0, BRICK[3], false) + house(246, 32, 78, 2, BRICK[2], true) + house(278, 40, 60, 3, BRICK[1], false);
+  // A slim gable house between the tag and TT.
+  const slim = house(140, 24, 46, 1, BRICK[4], false);
+  const sky =
+    `<path d="M30,26 q6,-10 16,-4 q8,-8 16,2 q10,0 8,8 h-42 q-6,0 2,-6Z" fill="#e9eef8" opacity=".55"/>` +
+    [[96, 22], [110, 16], [232, 30]].map(([x, y]) => `<path d="M${x},${y} q4,-4 8,0 q4,-4 8,0" fill="none" stroke="#f6f4ee" stroke-width="1.6" stroke-linecap="round"/>`).join("");
+  const canal = `<rect x="2" y="168" width="136" height="40" fill="${WATER}"/>${[14, 52, 92].map((x, i) => `<path d="M${x},${182 + (i % 2) * 8} h18" stroke="#6f8fb5" stroke-width="2" stroke-linecap="round"/>`).join("")}
+<rect x="14" y="160" width="74" height="12" rx="3" fill="#2f5a3a"/><rect x="22" y="148" width="44" height="13" fill="#e9dfc9"/>${win(28, 151, 8)}${win(44, 151, 8)}`;
+  const quay = `<path d="M138,190 Q230,186 318,190 L318,208 L138,208Z" fill="${QUAY}"/><path d="M138,198 H318" stroke="#5a2e22" stroke-width="1.5" opacity=".7"/>`;
+  return sky + row + slim + canal + quay;
+}
+
+const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam };
 
 /** The panel: sky, city and ground, clipped to the rounded card, under paper grain. Needs `filters(u)` in defs. */
 export function countdownBackdrop(u: string, look: CatLook): string {

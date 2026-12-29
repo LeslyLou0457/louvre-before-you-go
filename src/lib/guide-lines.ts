@@ -41,6 +41,11 @@ const LINES: Record<CatLook, GuideLines> = {
     next: (where, title) => `Keep moving, folks! Next stop: ${title}${where ? `, ${where}` : ""}.`,
     done: "You made it! All five met. The close-ups are open.",
   },
+  amsterdam: {
+    start: "Hallo! Follow my flag: five masterpieces, one a day. This way, please.",
+    next: (where, title) => `Goed zo! Next stop: ${title}${where ? `, ${where}` : ""}.`,
+    done: "Gefeliciteerd! All five met. The close-ups are open.",
+  },
 };
 
 export function guideLines(look: CatLook): GuideLines {
