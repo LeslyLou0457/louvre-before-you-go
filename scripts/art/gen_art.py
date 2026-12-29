@@ -3245,6 +3245,21 @@ g += P("M97,142 C98,146 100,148 100,148 C100,148 102,146 103,142 C101,143 99,143
 g += nose(116, "#C8907A")
 NEW["both"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(136, "#B0625A"))
 
+# --- Jean Baptiste Vanmour: IMAGINED PORTRAIT. No likeness is known (none in the Rijksmuseum's
+# collection data or on en.wikipedia). Dress of a French painter around 1720: clean-shaven, a long
+# full-bottomed light-brown wig, white lace cravat, deep-red coat.
+g = P(SH, "#8A2A24")
+g += P(blob(64, 124, 16, 36, 411, .2, 8), "#A88A64") + P(blob(136, 124, 16, 36, 412, .2, 8), "#A88A64")
+g += P(NECK, "#E8C4A4")
+g += P("M90,148 L110,148 L114,176 C106,172 94,172 86,176Z", "#F4F0E8")
+g += P(FACE, "#EECDAE")
+g += P("M62,100 C56,66 80,46 100,46 C120,46 144,66 138,100 C132,80 118,68 100,68 C82,68 68,80 62,100Z", "#A88A64")
+g += P(blob(76, 60, 12, 9, 413, .3, 8), "#A88A64") + P(blob(124, 60, 12, 9, 414, .3, 8), "#A88A64")
+g += S("M80,94 C85,91 90,91 95,93", "#6A5038", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#6A5038", 2.2, .85)
+g += E(84, 120, 5, 3.2, "#E8A898") + E(116, 120, 5, 3.2, "#E8A898")
+g += nose(116, "#D0987C")
+NEW["vanmour"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
