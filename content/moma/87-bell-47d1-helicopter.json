@@ -1,0 +1,236 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-bell-47d1-helicopter",
+    "title": "Bell-47D1 Helicopter",
+    "artist": "Arthur Young",
+    "year": "1945",
+    "image": "/images/moma-bell-47d1-helicopter.jpg",
+    "imageCredit": "MoMA's helicopter in the museum · Photo: MayorBatman, Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Aluminum, steel, and acrylic plastic",
+    "dimensions": "281.3 × 302 × 1271.9 cm",
+    "museumUrl": "https://www.moma.org/collection/works/2234"
+  },
+  "speakers": {
+    "young": {
+      "name": "Arthur Young",
+      "kind": "artist",
+      "avatar": "young"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-bell-47d1-helicopter-1",
+      "order": 1,
+      "title": "A helicopter in the lobby",
+      "start": "n1",
+      "narrator": "young",
+      "takeaway": "Arthur Young designed Bell's helicopters in the 1940s; in 1946 the Bell Model 47 became the first helicopter certified for civilian use in the United States. Its clear plastic bubble and open tail boom made it a design classic: MoMA bought this Bell-47D1 in 1984 and hangs it inside the museum. Young himself left Bell in 1947 and turned to philosophy.",
+      "sources": [
+        "https://www.moma.org/collection/works/2234",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Bell_47",
+        "https://en.wikipedia.org/wiki/Arthur_M._Young",
+        "https://airandspace.si.edu/collection-objects/bell-47b/nasm_A20050066000",
+        "https://paw.princeton.edu/memorial/arthur-m-young-27"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Look up: a real helicopter hangs inside the museum, its long rotor blades stretched across the space and a clear bubble for a cockpit.",
+          "voice": {
+            "speaker": "young",
+            "kind": "imagined",
+            "text": "I built model helicopters for years before Bell hired me. Now one of mine flies over museum visitors."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was special about the Bell 47 in 1946?",
+          "choices": [
+            {
+              "label": "The first helicopter to fly at all",
+              "next": "b1a"
+            },
+            {
+              "label": "The fastest helicopter of its day",
+              "next": "b1b"
+            },
+            {
+              "label": "The first helicopter certified for civilian use",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Helicopters had flown before; this one was a first for civilians.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"First\" sounds like first ever.",
+            "truth": "First helicopter certified for civilian use.",
+            "evidence": "Wikipedia; Smithsonian."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Speed wasn't it: its \"first\" was a certificate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Record-breaking is a common \"first\".",
+            "truth": "First helicopter certified for civilian use.",
+            "evidence": "Wikipedia; Smithsonian."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. US authorities certified it in March 1946, so private buyers could fly one.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the round cockpit made of?",
+          "choices": [
+            {
+              "label": "Clear plastic, like a bubble",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Glass panes in a metal frame",
+              "next": "b2b"
+            },
+            {
+              "label": "Canvas stretched over wood",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A see-through plastic \"soap bubble\" canopy; MoMA lists acrylic plastic.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It's one smooth curve, not framed panes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Older aircraft had framed windows.",
+            "truth": "A clear plastic bubble.",
+            "evidence": "MoMA's record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That's early biplanes; this is see-through.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Early aircraft used fabric.",
+            "truth": "A clear plastic bubble.",
+            "evidence": "MoMA's record; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did MoMA add this helicopter to its collection?",
+          "choices": [
+            {
+              "label": "1946, brand new",
+              "next": "b3a"
+            },
+            {
+              "label": "1984",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "2019, for the new building",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That's when the type was certified.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The famous date in its story.",
+            "truth": "1984.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Almost forty years after it was designed, MoMA bought it for its design collection.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was in the collection long before.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "MoMA reopened bigger in 2019.",
+            "truth": "1984.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did Arthur Young do after leaving Bell?",
+          "choices": [
+            {
+              "label": "He wrote books on philosophy",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He founded an airline",
+              "next": "b4b"
+            },
+            {
+              "label": "He designed the first space rockets",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He left Bell in 1947 and spent his later life as a philosopher and author."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No airline: he turned to ideas, not business.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Aircraft designers often went into aviation business.",
+            "truth": "He wrote books on philosophy.",
+            "evidence": "Princeton Alumni Weekly; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He left engineering behind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A 1940s flight pioneer.",
+            "truth": "He wrote books on philosophy.",
+            "evidence": "Princeton Alumni Weekly; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

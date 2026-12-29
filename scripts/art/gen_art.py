@@ -2613,6 +2613,19 @@ g += E(84, 120, 4.5, 2.8, "#D69A84") + E(116, 120, 4.5, 2.8, "#D69A84")
 g += nose(115, "#C6967A")
 NEW["magritte"] = (g, eyes(105, s=2.6, c="#2A2420"), mouth(136, "#A8645C"))
 
+# --- Arthur M. Young: photograph flying his model helicopter (Bell, 1940s): light brown hair
+# combed back from a high forehead, clean-shaven oval face; light work shirt with braces.
+g = P(SH, "#C9C2B2") + S("M78,150 L74,184", "#4A3A2E", 5, 1) + S("M122,150 L126,184", "#4A3A2E", 5, 1)
+g += P("M88,160 L100,174 L112,160 L108,150 L92,150Z", "#B8B0A0")
+g += P(NECK, "#E6C2A0")
+g += P(FACE, "#EECDAE")
+g += P("M64,94 C60,70 72,50 100,48 C128,50 140,70 136,94 C132,80 124,72 112,70 C100,68 86,70 78,74 C70,80 66,86 64,94Z", "#8A6A48")
+g += S("M80,66 C92,58 112,58 124,66", "#A4825C", 2, .8)
+g += S("M80,97 C85,94 91,94 95,96", "#7A5C40", 2.4, .9) + S("M105,96 C109,94 115,94 120,97", "#7A5C40", 2.4, .9)
+g += E(84, 121, 4.5, 2.8, "#D89C86") + E(116, 121, 4.5, 2.8, "#D89C86")
+g += nose(116, "#C8987C")
+NEW["young"] = (g, eyes(106, s=2.5, c="#3A4A5A"), mouth(137, "#A8645C"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
