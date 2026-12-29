@@ -494,6 +494,7 @@ Optional fields (a file without them still works, and the app must not require t
 | `story` node | `letter` | "Open the letter" (Van Gogh Museum): `postmark` (lines, e.g. `["Arles", "16 Oct", "1888"]`), `to` (written on the envelope), `quote` (the excerpt, at most 30 words, under the quote rule), `cite` and `source` (also in the level's `sources`). The screen shows a closed envelope; its Continue appears once the letter is opened |
 | `story` node | `spot` | "Find it in the painting": `say` (the words that name the thing), `box` (`x`, `y`, `w`, `h` as fractions of the level photo) and `found` (shown once found). The photo shows full width; a tap inside the box (with a small margin) finds it, and after three misses the place is shown. Continue appears once it is found |
 | `story` node | `compare` | "Then and now": `then` and `now`, each `{ "label", "color" }` (a `#rrggbb` chip), only where two sources document the change; the screen says the chips are not a reconstruction |
+| `story` node | `quiet` | `true` on a screen about his illness or death (Van Gogh Museum, "06"): the text alone on a calm grey panel, with no head, no voice, no task and no motion; it cannot carry `voice`, `letter`, `spot` or `compare` |
 | `question` node | `ask` | `"predict"` heads the question "What happened next?"; the right answer is the documented outcome |
 | question choice | `chip` | A `#rrggbb` colour chip shown beside the option's label |
 
@@ -983,7 +984,7 @@ Questions, branches, correction cards, close-up rounds, the two-source rule and 
 
 - The museum's own wording: "psychiatric disorder"; the cause can no longer be determined. No diagnosis game and no "tortured genius": he painted despite his illness, not because of it.
 - No methods. The ear is one plain sentence. His death is "he died by suicide in July 1890, aged 37"; the doubt raised by a 2011 biography and the museum's 2013 answer are shown as a debate ("Facts and sources").
-- Vincent's imagined voice never narrates his crises or his death; those screens are plain text on a quieter stage, and the player never chooses what he should do.
+- Vincent's imagined voice never narrates his crises or his death; those screens are plain text on a quieter stage (`quiet` on the story node: no head, a calm grey panel), and the player never chooses what he should do.
 - Chapters that touch on this end with one gentle line pointing to support, as the museum's own website does: the module's `careNote`, shown quietly below the works (Arles, Saint-Rémy and Auvers). It names no country's number; it points to findahelpline.com, which lists free helplines by country.
 
 ### Build steps

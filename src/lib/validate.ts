@@ -159,6 +159,12 @@ export function validateContent(data: unknown, file: string): Report {
       const used = ["letter", "spot", "compare"].filter((k) => (extra as Record<string, unknown>)[k] !== undefined);
       if (used.length && node.type !== "story") err(`${at}: ${used.join(", ")} only works on a story node`);
       if (used.length > 1) err(`${at}: use one of letter, spot, compare per screen`);
+      const quiet = (node as { quiet?: unknown }).quiet;
+      if (quiet !== undefined) {
+        if (quiet !== true) err(`${at}: quiet must be true or left out`);
+        if (node.type !== "story") err(`${at}: quiet only works on a story node`);
+        else if (node.voice || used.length) err(`${at}: a quiet screen has no voice, letter, spot or compare`);
+      }
       if (extra.letter !== undefined) {
         const l = extra.letter;
         if (!Array.isArray(l?.postmark) || l.postmark.length === 0 || !l.postmark.every(isNonEmptyString)) err(`${at}: letter.postmark needs lines`);

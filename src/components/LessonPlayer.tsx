@@ -269,6 +269,15 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
               </span>
             )}
           </div>
+        ) : node.type === "story" && node.quiet ? (
+          // A screen about his illness or death (PRODUCT.md "06"): no head, no voice,
+          // nothing moves; the plain text on a calm panel, then Continue.
+          <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
+            <p className="rounded-2xl bg-quiet px-5 py-6 leading-relaxed">{node.text}</p>
+            <span className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-auto flex justify-end bg-paper px-4 pt-2 pb-2">
+              <span className="btn-primary">{node.next ? "Continue →" : "Finish level"}</span>
+            </span>
+          </button>
         ) : (
           <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
             <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} intro={intro} />
