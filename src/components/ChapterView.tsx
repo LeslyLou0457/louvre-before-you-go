@@ -12,6 +12,9 @@
 // like the heads on the trail card); works without a level show none.
 // A not-on-view work with a rowNote (the reason in plain words) shows it under its
 // chip, level or not; the record's own wording stays in the label.
+// The bonus page (PRODUCT.md "Bonus: a small museum next door") uses the same
+// view: "★", the venue next door instead of wings and rooms, and its intro. A
+// chapter named in the bonus's linkFrom ends with a card pointing to it.
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -25,15 +28,16 @@ import { floorLabel, formatDate, hangsInRoom, isOffView, nextUpId, roundState, s
 import { useProgress } from "@/lib/book-progress";
 import { fromContents, readChapterOrigin } from "@/lib/chapter-origin";
 import type { BookChapter, BookWork } from "@/lib/catalogue";
-import { useMuseumBase } from "@/lib/museum-context";
+import { useMuseum, useMuseumBase } from "@/lib/museum-context";
+import { theMuseum } from "@/lib/museums";
 
 type Group = { key: string; works: BookWork[] };
 
 /** Consecutive on-view works sharing a room (or a numberless place), in module order. */
-function roomGroups(works: BookWork[]): Group[] {
+function roomGroups(works: BookWork[], fallback = "TBD"): Group[] {
   const groups: Group[] = [];
   for (const w of works) {
-    const key = w.location?.room ?? w.location?.place ?? "TBD";
+    const key = w.location?.room ?? w.location?.place ?? fallback;
     const last = groups[groups.length - 1];
     if (last && last.key === key) last.works.push(w);
     else groups.push({ key, works: [w] });
@@ -41,8 +45,12 @@ function roomGroups(works: BookWork[]): Group[] {
   return groups;
 }
 
-export default function ChapterView({ chapter }: { chapter: BookChapter }) {
+/** The card at the end of a chapter that points to the bonus page. */
+export type BonusLink = { title: string; venue: string; works: string[] };
+
+export default function ChapterView({ chapter, bonusLink }: { chapter: BookChapter; bonusLink?: BonusLink }) {
   const base = useMuseumBase();
+  const { callName } = useMuseum();
   const progress = useProgress(chapter.works);
   const [open, setOpen] = useState<BookWork | null>(null);
   // Back returns to where the chapter was opened from: the contents, or a wing and floor of the map.
@@ -54,11 +62,12 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
   // In rooms: works on view, or every work with a location where the museum hangs off-view works too.
   const onView = chapter.works.filter((w) => hangsInRoom(w, chapter.hangOffView) || (!isOffView(w) && !w.location));
   const offView = chapter.works.filter((w) => !onView.includes(w));
-  const name = chapter.appendix ? "Appendix" : `Chapter ${chapter.id}`;
+  const bonus = chapter.bonus;
+  const name = chapter.appendix ? "Appendix" : bonus ? "Bonus" : `Chapter ${chapter.id}`;
   const closed = chapter.status === "rooms-closed";
 
   const meta = [
-    chapter.wingsFloors || (closed ? "Rooms closed" : ""),
+    bonus ? `${bonus.venue.name} · ${bonus.venue.city}` : chapter.wingsFloors || (closed ? "Rooms closed" : ""),
     chapter.roomRangeLabel,
   ]
     .filter(Boolean)
@@ -103,7 +112,9 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
         )}
         {chapter.works.length > 0 && (
           <p className="wobbly-alt mt-3 bg-stage px-3 py-2.5 text-[13.5px] leading-normal text-[#3d3a35]">
-            {chapter.appendix
+            {bonus
+              ? bonus.intro
+              : chapter.appendix
               ? "Works that fit no chapter: the Gallery of Five Continents (room and display not confirmed) and drawings seen by appointment only."
               : "Listed by room number, like page numbers. It is not a walking route: stairs, passages and closed rooms can change the way. Check on the day."}
           </p>
@@ -121,7 +132,7 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
         </div>
       )}
 
-      {roomGroups(onView).map((g, i) => {
+      {roomGroups(onView, bonus?.venue.place).map((g, i) => {
         const l = g.works[0].location;
         const numbered = !!l?.room;
         return (
@@ -130,6 +141,13 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
               <h2 id={`room-${i}`} className="font-hand text-2xl font-bold leading-none">
                 {numbered ? l.roomLabel : g.key}
               </h2>
+              {!l && bonus && (
+                <span className="text-[12.5px] text-muted">
+                  <a href={bonus.venue.url} target="_blank" rel="noopener noreferrer" className="text-ultramarine underline">
+                    {bonus.venue.name}
+                  </a>
+                </span>
+              )}
               {l && (
                 <span className="text-[12.5px] text-muted">
                   {numbered && l.roomName && (
@@ -159,6 +177,23 @@ export default function ChapterView({ chapter }: { chapter: BookChapter }) {
       )}
 
       <CloseUps chapterId={chapter.id} works={chapter.works.filter((w) => w.round)} progress={progress} />
+
+      {bonusLink && (
+        <Link
+          href={`${base}/chapter/bonus/`}
+          className="wobbly-alt mt-8 flex min-h-16 items-center gap-3 border-2 border-dashed border-ink bg-mat px-4 py-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
+        >
+          <span className="font-hand text-[2.4rem] font-bold leading-none text-ultramarine" aria-hidden="true">
+            ★
+          </span>
+          <span className="min-w-0">
+            <span className="block font-hand text-[1.3rem] font-bold leading-[1.05]">Bonus next door: {bonusLink.works.join(", ")}</span>
+            <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">
+              In the {bonusLink.venue}, not one of {theMuseum(callName)}&apos;s 100. Open the bonus →
+            </span>
+          </span>
+        </Link>
+      )}
 
       <LabelSheet work={open} eyebrow={name} onClose={() => setOpen(null)} />
       <TabBar active={origin.tab} />

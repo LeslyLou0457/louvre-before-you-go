@@ -88,6 +88,16 @@ export type BookChapter = {
   /** The museum's registry hangOffView: off-view works with a location hang in their rooms. */
   hangOffView: boolean;
   works: BookWork[];
+  /** Only on the bonus page: the museum next door that holds its works. */
+  bonus?: BookBonusInfo;
+};
+
+/** PRODUCT.md "Bonus: a small museum next door". */
+export type BookBonusInfo = {
+  intro: string;
+  venue: { name: string; callName: string; city: string; place: string; url: string };
+  /** Chapter ids whose page points to the bonus page. */
+  linkFrom: string[];
 };
 
 export type Book = {
@@ -97,6 +107,11 @@ export type Book = {
   /** The museum's registry hangOffView (see BookChapter). */
   hangOffView: boolean;
   chapters: BookChapter[];
+  /**
+   * The bonus page ("bonus", shown as "★"), or null. Kept out of `chapters` on
+   * purpose: its works are not in the museum's 100, its counts, map or gallery walk.
+   */
+  bonus: BookChapter | null;
 };
 
 const cache = new Map<string, Book>();
@@ -186,7 +201,7 @@ export function getBook(museum = "louvre"): Book {
     const range = roomRange(works);
     return {
       id: m.id,
-      number: appendix ? "+" : m.id,
+      number: appendix ? "+" : m.id === "bonus" ? "★" : m.id,
       title: m.title,
       appendix,
       status: m.status ?? "open",
@@ -206,18 +221,42 @@ export function getBook(museum = "louvre"): Book {
     wings: data.wings.map((w) => ({ id: w.id, name: w.name })),
     hangOffView,
     chapters: [...data.modules.map((m) => chapter(m, false)), ...(data.appendix ? [chapter(data.appendix, true)] : [])],
+    bonus: data.bonus
+      ? {
+          ...chapter(data.bonus, false),
+          bonus: {
+            intro: data.bonus.intro,
+            venue: {
+              name: data.bonus.venue.name,
+              callName: data.bonus.venue.callName,
+              city: data.bonus.venue.city,
+              place: data.bonus.venue.place,
+              url: data.bonus.venue.url,
+            },
+            linkFrom: data.bonus.linkFrom,
+          },
+        }
+      : null,
   };
   cache.set(museum, book);
   return book;
 }
 
+/** A chapter, the appendix ("beyond") or the bonus page ("bonus"). */
 export function getChapter(id: string, museum = "louvre"): BookChapter | undefined {
-  return getBook(museum).chapters.find((c) => c.id === id);
+  const book = getBook(museum);
+  return id === "bonus" ? (book.bonus ?? undefined) : book.chapters.find((c) => c.id === id);
+}
+
+/** The chapter and the bonus page, for pages that list every place a level can sit. */
+export function allChapters(museum = "louvre"): BookChapter[] {
+  const book = getBook(museum);
+  return [...book.chapters, ...(book.bonus ? [book.bonus] : [])];
 }
 
 /** The chapter holding a work, and the next work after it (in module order) that has a level. */
 export function nextInChapter(workId: string, museum = "louvre"): { chapterId: string; next?: BookWork } | undefined {
-  for (const c of getBook(museum).chapters) {
+  for (const c of allChapters(museum)) {
     const i = c.works.findIndex((w) => w.id === workId);
     if (i >= 0) return { chapterId: c.id, next: c.works.slice(i + 1).find((w) => w.level) };
   }

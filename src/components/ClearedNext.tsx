@@ -34,7 +34,7 @@ type Props = {
 };
 
 function chapterName(id: string): string {
-  return id === "beyond" ? "the appendix" : `Chapter ${id}`;
+  return id === "beyond" ? "the appendix" : id === "bonus" ? "the bonus" : `Chapter ${id}`;
 }
 
 export default function ClearedNext({ levelId, trailNext, trail, chapter, chapters, hasRound }: Props) {

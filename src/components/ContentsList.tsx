@@ -3,7 +3,9 @@
 // The contents page (PRODUCT.md "Structure and navigation", "Contents"): the
 // 15 chapters and the appendix, each with its wings and floors, its progress
 // and its room range on the right like page numbers in a book, and a wing
-// filter. The whole row is the link to the chapter.
+// filter. The whole row is the link to the chapter. A museum with a bonus page
+// (PRODUCT.md "Bonus: a small museum next door") lists it last, with a star,
+// under every filter: it is in no wing of this museum.
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -16,7 +18,7 @@ import { useMuseumBase } from "@/lib/museum-context";
 
 export default function ContentsList({ book }: { book: Book }) {
   const base = useMuseumBase();
-  const all = useMemo(() => book.chapters.flatMap((c) => c.works), [book]);
+  const all = useMemo(() => [...book.chapters, ...(book.bonus ? [book.bonus] : [])].flatMap((c) => c.works), [book]);
   const progress = useProgress(all);
   const [wing, setWing] = useState<WingId | null>(null);
 
@@ -79,6 +81,26 @@ export default function ContentsList({ book }: { book: Book }) {
           );
         })}
       </ol>
+
+      {book.bonus?.bonus && (
+        <Link
+          href={`${base}/chapter/bonus/`}
+          className="wobbly-alt mt-4 grid min-h-16 w-full grid-cols-[40px_1fr] gap-2.5 border-2 border-dashed border-ink bg-mat px-3 py-3 text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ultramarine"
+        >
+          <span className="font-hand text-[1.75rem] font-bold leading-none text-ultramarine">
+            <span className="sr-only">Bonus </span>
+            <span aria-hidden="true">★</span>
+          </span>
+          <span className="min-w-0">
+            <span className="block font-hand text-[1.3rem] font-bold leading-[1.05]">{book.bonus.title}</span>
+            <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] leading-snug text-muted">
+              <span>Bonus · {book.bonus.bonus.venue.name}</span>
+              <ProgressDots states={book.bonus.works.map((w) => workState(w, progress))} />
+              <span>{summary(book.bonus.works.map((w) => workState(w, progress)))}</span>
+            </span>
+          </span>
+        </Link>
+      )}
     </>
   );
 }
