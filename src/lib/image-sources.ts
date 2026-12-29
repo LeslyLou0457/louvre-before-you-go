@@ -523,4 +523,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-courtesan-after-eisen": "https://www.vangoghmuseum.nl/en/collection/s0116V1962",
   "vgm-giant-peacock-moth": "https://www.vangoghmuseum.nl/en/collection/s0189V1962",
   "vgm-pieta-after-delacroix": "https://www.vangoghmuseum.nl/en/collection/s0168V1962",
+  "vgm-view-from-theos-apartment": "https://www.vangoghmuseum.nl/en/collection/s0057V1962",
 };

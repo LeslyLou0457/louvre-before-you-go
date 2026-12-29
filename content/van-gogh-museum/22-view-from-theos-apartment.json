@@ -1,0 +1,204 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-view-from-theos-apartment",
+    "title": "View from Theo's Apartment",
+    "artist": "Vincent van Gogh",
+    "year": "March–April 1887",
+    "image": "/images/vgm-view-from-theos-apartment.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "45.9 × 38.1 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0057V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-view-from-theos-apartment-1",
+      "order": 1,
+      "title": "Dots over the rooftops",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Rooftops, chimneys and shuttered windows, seen from high up, under a pale sky. A tall building fills the right edge.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, spring 1887. This is the view from our window."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "When Vincent came to Paris in 1886 he lived with Theo. That June the brothers moved into an apartment on the Rue Lepic.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which part of Paris is the Rue Lepic in?",
+          "choices": [
+            {
+              "label": "Next to the Louvre",
+              "next": "b1a"
+            },
+            {
+              "label": "Montmartre, up on the hill",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the Champs-Élysées",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Further north.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Louvre is the most famous address in Paris.",
+            "truth": "The apartment was high up in Montmartre, which is why it had such a view over the roofs.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on his views from the Rue Lepic apartment."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A fourth-floor apartment in Montmartre, with a view over the roofs.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not so grand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like a fine Paris address.",
+            "truth": "The apartment was high up in Montmartre, which is why it had such a view over the roofs.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on his views from the Rue Lepic apartment."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Now look very closely at the sky.",
+          "spot": {
+            "say": "Find a patch of sky made of little dots.",
+            "box": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.76,
+              "h": 0.36
+            },
+            "found": "Tiny touches of blue, white and pink, side by side."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Painting in small dots of colour has a name. Which?",
+          "choices": [
+            {
+              "label": "Cubism",
+              "next": "b2a"
+            },
+            {
+              "label": "Pointillism",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not that one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is another famous Paris -ism.",
+            "truth": "Small separate dots of colour are the technique of the Pointillists, which Vincent tried out in Paris.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on his views from the Rue Lepic apartment."
+          },
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. He tried out the Pointillists' technique here.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "But compare the roofs lower down.",
+          "spot": {
+            "say": "Find the red chimney pots.",
+            "box": {
+              "x": 0.1,
+              "y": 0.35,
+              "w": 0.2,
+              "h": 0.08
+            },
+            "found": "Red chimney pots, sketched in quick lines."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So did he use the dots all over the canvas?",
+          "choices": [
+            {
+              "label": "Yes, every inch",
+              "next": "b3a"
+            },
+            {
+              "label": "No, only in parts; the rest is loose and free",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look again at the roofs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sky is all dots.",
+            "truth": "He used dots only in parts and painted the rest loosely. The Van Gogh Museum thinks the dots felt too slow and rigid for his quick way of working.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. The Van Gogh Museum thinks the dots felt too slow and rigid for his quick way of working.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He took what he needed from the new styles in Paris, and moved on.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Dots for the sky, quick lines for the roofs. I try everything, then keep what is mine."
+          }
+        }
+      },
+      "takeaway": "The view from the brothers' apartment on the Rue Lepic in Montmartre, 1887. He tried the Pointillists' dots in parts and painted the rest loosely: taking from new styles what suited him.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0057V1962",
+        "https://en.wikipedia.org/wiki/View_of_Paris_from_Vincent%27s_Room_in_the_Rue_Lepic",
+        "https://artsandculture.google.com/asset/fwFkCOoCZu2L0w"
+      ]
+    }
+  ]
+}
