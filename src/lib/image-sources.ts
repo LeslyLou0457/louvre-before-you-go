@@ -520,4 +520,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-self-portrait-as-a-painter": "https://www.vangoghmuseum.nl/en/collection/s0022V1962",
   "vgm-in-the-cafe-agostina-segatori": "https://www.vangoghmuseum.nl/en/collection/s0017V1962",
   "vgm-the-zouave": "https://www.vangoghmuseum.nl/en/collection/s0067V1962",
+  "vgm-courtesan-after-eisen": "https://www.vangoghmuseum.nl/en/collection/s0116V1962",
 };
