@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-william-i-prince-of-orange",
+    "title": "Portrait of William I, Prince of Orange",
+    "artist": "Adriaen Thomasz Key",
+    "year": "c. 1579",
+    "image": "/images/rijksmuseum-portrait-of-william-i-prince-of-orange.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "48 × 35 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3148--54cee9179bc5ea9dec3484debdb6546f"
+  },
+  "speakers": {
+    "key": {
+      "name": "Adriaen Thomasz Key",
+      "kind": "artist",
+      "avatar": "key"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-william-i-prince-of-orange-1",
+      "order": 1,
+      "title": "The rebel in his best clothes",
+      "start": "n1",
+      "narrator": "key",
+      "takeaway": "William of Orange led the Dutch Revolt against Spanish rule, the start of the Dutch Republic. Yet Key painted him around 1579 not in armour but in fine civilian clothes and a white ruff. At least three versions of the portrait are known, in the Rijksmuseum, the Mauritshuis and the Thyssen in Madrid.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3148--54cee9179bc5ea9dec3484debdb6546f",
+        "https://www.rijksmuseum.nl/en/story/portrait-william-the-first",
+        "https://en.wikipedia.org/wiki/Portrait_of_William_the_Silent",
+        "https://www.museothyssen.org/en/node/16493",
+        "https://www.codart.nl/?p=131041"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man with a short beard looks out from a dark background, a white ruff at his neck.",
+          "voice": {
+            "speaker": "key",
+            "kind": "imagined",
+            "text": "Everyone expects a warrior. I painted the man."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is William of Orange famous for?",
+          "choices": [
+            {
+              "label": "Founding the city of Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "Conquering Spain",
+              "next": "b1b"
+            },
+            {
+              "label": "Leading the Dutch Revolt against Spanish rule",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Amsterdam is much older.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is a founding figure of the Netherlands.",
+            "truth": "He led the Dutch Revolt against Spanish rule.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He rebelled against Spain; he did not conquer it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The revolt was against Spain.",
+            "truth": "He led the revolt of the Netherlands against Spanish rule.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Of the noblemen who rebelled against Philip II of Spain, he became the great leader of the revolt, and his resistance laid the basis for the Dutch Republic.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Key dress the rebel leader?",
+          "choices": [
+            {
+              "label": "In neat, rich civilian clothes with a white ruff, not armour",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In full armour with a sword",
+              "next": "b2b"
+            },
+            {
+              "label": "In a monk's robe",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. At the height of his career, he is shown in elegant clothes with grey and gold decoration. Here he does not look much like a fighter.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No armour here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He led a war.",
+            "truth": "Fine civilian clothes and a ruff.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Plain dark tones, but rich clothes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background and clothes are dark.",
+            "truth": "Elegant civilian dress.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He became the figurehead of the uprising against Spain.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is this the only version of the portrait?",
+          "choices": [
+            {
+              "label": "Yes, the only one",
+              "next": "b3a"
+            },
+            {
+              "label": "No: there are at least three, in Amsterdam, The Hague and Madrid",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No: hundreds of printed copies are the only ones left",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "There are at least three.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous portraits often feel unique.",
+            "truth": "At least three versions are known.",
+            "evidence": "Wikipedia; Museo Thyssen-Bornemisza."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The others hang in the Mauritshuis and the Museo Thyssen-Bornemisza,."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Painted versions survive.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous faces were spread by prints.",
+            "truth": "At least three painted versions.",
+            "evidence": "Wikipedia; Museo Thyssen-Bornemisza."
+          }
+        }
+      }
+    }
+  ]
+}

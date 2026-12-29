@@ -504,6 +504,8 @@
 //   ruisdael     Jacob van Ruisdael, imagined portrait (no reliable likeness): long dark hair, thin moustache, tasselled collar.
 //   schwartze    Thérèse Schwartze, her pastel self-portraits (Rijksmuseum RP-T-2023-36): auburn curls piled up, pince-nez, ochre jacket.
 //   breitner     George Hendrik Breitner, self-portrait drawing (RP-T-1948-624) and Witsen's etching: short dark beard, bowler hat.
+//   key          Adriaen Thomasz Key, imagined portrait (no reliable likeness): black cap, small ruff, short brown beard.
+//   coorte       Adriaen Coorte, imagined portrait (no likeness survives): long brown curled wig, white cravat.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

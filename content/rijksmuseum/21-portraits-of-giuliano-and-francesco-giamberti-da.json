@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portraits-of-giuliano-and-francesco-giamberti-da",
+    "title": "Portraits of Giuliano and Francesco Giamberti da Sangallo",
+    "artist": "Piero di Cosimo",
+    "year": "1482 – 1485",
+    "image": "/images/rijksmuseum-portraits-of-giuliano-and-francesco-giamberti-da.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "47.5 × 33.5 cm each",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-1367--ecf669da18531a3f30b41aa715a64428"
+  },
+  "speakers": {
+    "pierodicosimo": {
+      "name": "Piero di Cosimo",
+      "kind": "artist",
+      "avatar": "pierodicosimo"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portraits-of-giuliano-and-francesco-giamberti-da-1",
+      "order": 1,
+      "title": "Father and son, by their tools",
+      "start": "n1",
+      "narrator": "pierodicosimo",
+      "takeaway": "Piero di Cosimo painted a pair of portraits in Florence in the 1480s: the architect Giuliano da Sangallo and his recently dead father Francesco. They show the sitters by their professions, pen and compass for architecture, sheet music for music, two arts built on harmony and proportion.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-1367--ecf669da18531a3f30b41aa715a64428",
+        "https://www.rijksmuseum.nl/en/story/portrait-giuliano-francesco-giamberti-da-sangallo",
+        "https://en.wikipedia.org/wiki/Portrait_of_Francesco_Giamberti",
+        "https://en.wikipedia.org/wiki/Giuliano_da_Sangallo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two men face each other across two panels, blue Italian hills behind them.",
+          "voice": {
+            "speaker": "pierodicosimo",
+            "kind": "imagined",
+            "text": "Giuliano asked me for two faces: his own, and his father's, who had just died."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How are the two men related?",
+          "choices": [
+            {
+              "label": "Father and son: Francesco had recently died",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Two brothers",
+              "next": "b1b"
+            },
+            {
+              "label": "Master and pupil, no relation",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Giuliano, the son, was a leading Florentine architect; his father Francesco had died shortly before.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "One generation apart.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are shown as a matching pair.",
+            "truth": "Father and son.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Workshops paired masters and pupils.",
+            "truth": "Father and son.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which city did the Sangallo family work in?",
+          "choices": [
+            {
+              "label": "Venice",
+              "next": "b2a"
+            },
+            {
+              "label": "Florence, where Giuliano was a leading architect",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Rome, for the pope only",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another great city, but not theirs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice was famous for portraits too.",
+            "truth": "Florence.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Giuliano was one of Florence's leading architects, and the pair were painted there in the 1480s.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Their home city was Florence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Renaissance artists worked in Rome.",
+            "truth": "Florence.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which objects tell us their professions?",
+          "choices": [
+            {
+              "label": "A sword and a helmet",
+              "next": "b3a"
+            },
+            {
+              "label": "A paintbrush and a palette",
+              "next": "b3b"
+            },
+            {
+              "label": "Pen and compass for architecture, sheet music for music",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No soldiers here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Renaissance portraits often show arms.",
+            "truth": "Pen and compass, and sheet music.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They were not painters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Piero di Cosimo was a painter.",
+            "truth": "Pen and compass for architecture; sheet music for music.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Giuliano was an architect; Francesco was a craftsman-architect who also composed music. Both arts rest on harmony and proportion."
+        }
+      }
+    }
+  ]
+}
