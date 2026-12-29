@@ -1,0 +1,207 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-landscape-at-twilight",
+    "title": "Landscape at Twilight",
+    "artist": "Vincent van Gogh",
+    "year": "June 1890",
+    "image": "/images/vgm-landscape-at-twilight.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "50.2 × 101 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0107V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-landscape-at-twilight-1",
+      "order": 1,
+      "title": "A long canvas at dusk",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wide evening landscape: dark trees against a glowing yellow sky, a path, green fields, and a blue-roofed building far behind.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Auvers, June 1890. Evening in the fields, and a canvas wider than ever."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at its shape. How big is it?",
+          "choices": [
+            {
+              "label": "About 1 metre wide, 50 centimetres high",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "About 50 centimetres each way",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A long 'double square': twice as wide as it is high.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Much wider than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many of his Auvers studies were small.",
+            "truth": "It is about a metre wide and only 50 centimetres high: a 'double square'.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2021)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "From June 1890 he painted thirteen pictures in this long shape, almost all of them landscapes.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Which of the thirteen came first, perhaps?",
+          "choices": [
+            {
+              "label": "This evening landscape",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A city street in Paris",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. One expert thinks this may well have been the first.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was in the countryside by then.",
+          "correction": {
+            "verdict": "This one",
+            "tempting": "Paris was only a short train ride away.",
+            "truth": "Martin Bailey thinks this evening landscape may well have been the first of the thirteen.",
+            "evidence": "Martin Bailey in The Art Newspaper (2021); the Van Gogh Museum counts the thirteen."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He described it to Theo.",
+          "letter": {
+            "postmark": [
+              "Auvers",
+              "Jun",
+              "1890"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "an evening effect - two pear trees all black against a yellowing sky, with some wheat, and in the violet background the château surrounded by somber greenery",
+            "cite": "Vincent to Theo, Auvers-sur-Oise, 24 or 25 June 1890 (letter 644), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/21/644.htm"
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "First the trees.",
+          "spot": {
+            "say": "Find the black pear tree on the left.",
+            "box": {
+              "x": 0.12,
+              "y": 0.12,
+              "w": 0.32,
+              "h": 0.5
+            },
+            "found": "Tangled branches in a flurry of dark strokes."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look into the distance.",
+          "spot": {
+            "say": "Find the château.",
+            "box": {
+              "x": 0.5,
+              "y": 0.42,
+              "w": 0.15,
+              "h": 0.16
+            },
+            "found": "The château of Auvers, half hidden in dark greenery."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did he get canvases this long?",
+          "choices": [
+            {
+              "label": "He sewed two square canvases together",
+              "next": "b3a"
+            },
+            {
+              "label": "He cut them himself from a large roll",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No seam here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A double square sounds like two squares joined.",
+            "truth": "He cut the canvases himself from a large roll, a metre wide.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2021)."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He cut them himself from a large roll, a metre wide.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Black trees against a bright yellow sky, violet in the distance: the contrast does the work.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Two black pear trees, a yellow sky, a château in violet. A long canvas for a long evening."
+          }
+        }
+      },
+      "takeaway": "Evening near Auvers, June 1890: black pear trees against a yellowing sky, the château in violet distance. A 'double square' cut from a roll, perhaps the first of thirteen in that shape.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0107V1962",
+        "https://www.theartnewspaper.com/2021/09/24/70-paintings-in-70-days-van-goghs-astonishing-achievement-at-the-end-of-his-life",
+        "https://www.webexhibits.org/vangogh/letter/21/644.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

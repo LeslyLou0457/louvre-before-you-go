@@ -527,4 +527,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-garden-of-the-asylum": "https://www.vangoghmuseum.nl/en/collection/s0196V1962",
   "vgm-daubignys-garden": "https://www.vangoghmuseum.nl/en/collection/s0104V1962",
   "vgm-ears-of-wheat": "https://www.vangoghmuseum.nl/en/collection/s0088V1962",
+  "vgm-landscape-at-twilight": "https://www.vangoghmuseum.nl/en/collection/s0107V1962",
 };
