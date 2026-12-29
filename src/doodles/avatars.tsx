@@ -525,6 +525,7 @@
 //   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
 //   verhulst     Rombout Verhulst, IMAGINED: no portrait found; Flemish sculptor of the 1670s.
 //   verspronck   Johannes Verspronck, IMAGINED: no portrait found; Haarlem portraitist of the 1640s.
+//   heda         Willem Claesz Heda, IMAGINED: no portrait found; Haarlem still-life painter of the 1630s.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

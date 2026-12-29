@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-still-life-with-a-gilt-cup",
+    "title": "Still Life with a Gilt Cup",
+    "artist": "Willem Claesz Heda",
+    "year": "1635",
+    "image": "/images/rijksmuseum-still-life-with-a-gilt-cup.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "87.8 × 112.6 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4830--4617db9a8506653eb2437fc6bde903fd"
+  },
+  "speakers": {
+    "heda": {
+      "name": "Willem Claesz Heda",
+      "kind": "artist",
+      "avatar": "heda"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-still-life-with-a-gilt-cup-1",
+      "order": 1,
+      "title": "Painting in greys",
+      "start": "n1",
+      "narrator": "heda",
+      "takeaway": "Willem Claesz Heda of Haarlem painted almost nothing but still lifes of laid tables. He worked in a near-monochrome range of greys with a few warm accents, and the Haarlem poet Samuel Ampzing praised him alongside Pieter Claesz as early as 1628.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4830--4617db9a8506653eb2437fc6bde903fd",
+        "https://www.rijksmuseum.nl/en/story/still-life-gilt-cup",
+        "https://en.wikipedia.org/wiki/Willem_Claesz._Heda"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A table with oysters, bread, a gilt cup, glass and pewter, all in silvery greys.",
+          "voice": {
+            "speaker": "heda",
+            "kind": "imagined",
+            "text": "Pewter, silver, glass, a white cloth. I painted them almost all in grey."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What kind of painter was Heda?",
+          "choices": [
+            {
+              "label": "A portrait painter",
+              "next": "b1a"
+            },
+            {
+              "label": "A still-life painter, of breakfast and banquet tables",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A painter of flowers",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. He painted almost only still lifes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Haarlem had famous portrait painters, like Frans Hals.",
+            "truth": "A still-life painter.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Almost all his known paintings are still lifes, mostly breakfast and banquet pieces.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A still-life painter, yes, but of laid tables, not flowers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flowers are a kind of still life.",
+            "truth": "Breakfast and banquet pieces.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is special about his colours?",
+          "choices": [
+            {
+              "label": "He used only bright primary colours",
+              "next": "b2a"
+            },
+            {
+              "label": "He painted on a black background only",
+              "next": "b2b"
+            },
+            {
+              "label": "Almost all greys, with a few warm accents",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The opposite: mostly greys.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There is a gilt cup on the table.",
+            "truth": "A near-monochrome range of greys.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The background is a soft brownish grey, not black.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background is dark.",
+            "truth": "Greys, with a few warm accents.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Heda specialized in near-monochrome still lifes, so-called \"tonal banquet pieces\", with a few touches of yellow and ochre.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who praised Heda in a book about Haarlem in 1628?",
+          "choices": [
+            {
+              "label": "The poet Samuel Ampzing",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b3b"
+            },
+            {
+              "label": "Frans Hals",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In his 1628 book praising the city of Haarlem, Ampzing named Heda with Pieter Claesz as painters of banquet pieces."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. The praise came from a Haarlem poet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rembrandt is a famous Dutch name.",
+            "truth": "Samuel Ampzing.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A Haarlem painter, but the book was by the poet and minister Samuel Ampzing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hals worked in Haarlem too.",
+            "truth": "Samuel Ampzing.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

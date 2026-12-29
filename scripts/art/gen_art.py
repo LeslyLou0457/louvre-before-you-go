@@ -3105,6 +3105,19 @@ g += S("M84,126 C82,122 80,121 78,122", "#6A3E26", 2.6, .95)
 g += P(blob(100, 146, 5, 6, 3501, .2, 8), "#6A3E26")
 NEW["verspronck"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
 
+# --- Willem Claesz Heda: IMAGINED (no portrait of him found). A Haarlem still-life painter of the
+# 1630s: short greying brown hair, pointed beard and moustache, white millstone ruff, black doublet.
+g = P(SH, "#24232A")
+g += P(NECK, "#E6C2A2")
+g += P(FACE, "#EAC6A6")
+g += P("M84,128 C90,124 100,126 100,127 C100,126 110,124 116,128 C112,146 106,156 100,158 C94,156 88,146 84,128Z", "#7A6A5A")
+for (x,sd) in [(70,3601),(85,3602),(100,3603),(115,3604),(130,3605)]:
+    g += P(blob(x, 160, 11, 8, sd, .25, 10), "#F6F2EA")
+g += P("M66,94 C62,68 80,56 100,56 C120,56 138,68 134,94 C128,80 116,74 100,74 C84,74 72,80 66,94Z", "#7A6A5A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4A3A", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4A3A", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["heda"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
