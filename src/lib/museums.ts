@@ -4,7 +4,7 @@
 // `npm run check-content`. The pages of every museum with a catalogue are built under /<id>/.
 // Keep this file free of runtime imports so Node can run it directly.
 
-export const BARS = ["baguette", "spaghetti", "hot-dog", "tanghulu"] as const;
+export const BARS = ["baguette", "spaghetti", "hot-dog", "tanghulu", "stroopwafel"] as const;
 export type Bar = (typeof BARS)[number];
 
 export const MUSEUM_STATUSES = ["live", "next", "planned"] as const;
@@ -16,7 +16,7 @@ export function theMuseum(callName: string): string {
   return callName === "MoMA" ? callName : `the ${callName}`;
 }
 
-export const CAT_LOOKS = ["paris", "usa", "florence", "beijing", "newyork"] as const;
+export const CAT_LOOKS = ["paris", "usa", "florence", "beijing", "newyork", "amsterdam"] as const;
 export type CatLook = (typeof CAT_LOOKS)[number];
 
 export type Museum = {
@@ -42,7 +42,7 @@ export type Museum = {
   architecture: string;
   /** The word narrators say hello with, in the museum's country: "Bonjour!", "Hello!". */
   greeting: string;
-  /** How Lesly, TT and Lulu dress here: "paris" (beret, turban), "usa" (baseball caps), "florence" (straw hat, violet scarf, red headscarf), "beijing" (tiger-head hat, knotted red scarf, porcelain headscarf) or "newyork" (taxi-yellow beanie, grid tie, Boogie Woogie headscarf). Null until the museum is built. */
+  /** How Lesly, TT and Lulu dress here: "paris" (beret, turban), "usa" (baseball caps), "florence" (straw hat, violet scarf, red headscarf), "beijing" (tiger-head hat, knotted red scarf, porcelain headscarf) "newyork" (taxi-yellow beanie, grid tie, Boogie Woogie headscarf) or "amsterdam" (orange beanie with a tulip, Delft-blue tile tie, turban with a tulip). Null until the museum is built. */
   cats: CatLook | null;
   status: MuseumStatus;
   /** Catalogue file in content/, or null before the museum is built in. */

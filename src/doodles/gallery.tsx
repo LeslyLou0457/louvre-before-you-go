@@ -194,6 +194,11 @@ function Architecture({
       );
       add(blob(x + 26, cb / 2 - 4, 8, 8, r, 0.6), "#d9b45a");
     }
+  } else if (look.ceiling === "painted-vault") {
+    // A painted vault: cream, with gold ribs and rows of small red rosettes (the Rijksmuseum).
+    add(blob(-6, -6, W, cb + 6, r, 1.2), "#e3d3ae");
+    for (let x = -40; x < width + 40; x += 120) add(`M${x} ${cb}Q${x + 60} ${-cb * 0.6} ${x + 120} ${cb}L${x + 116} ${cb}Q${x + 60} ${-cb * 0.5} ${x + 4} ${cb}Z`, "#c9a35a");
+    for (let x = 14; x < width; x += 24) add(blob(x, cb * 0.45, 5, 5, r, 0.4), "#b0402c");
   } else if (look.ceiling === "light-panels") {
     // A flat white ceiling with long light panels (MoMA).
     add(blob(-6, -6, W, cb + 6, r, 1.2), "#E9E7E1");
@@ -247,13 +252,23 @@ function Architecture({
     for (let y = top; y < g.dado - 20; y += 34, row++)
       for (let x = (row % 2) * 36 + 10; x < width; x += 72) add(blob(x, y + 2, 2.5, 26, r, 0.4), look.wain);
   }
-  if (panels && (look.walls === "panels" || look.walls === "red-gold" || look.walls === "gilt-panels")) {
+  if (look.walls === "stencil") {
+    // A painted stencil band under the cornice: small lilies on a coloured ground, thin rules either side.
+    add(blob(-6, g.cornice, W, 16, r, 0.6), look.trim);
+    add(blob(-6, g.cornice, W, 2.5, r, 0.3), look.wain);
+    add(blob(-6, g.cornice + 14, W, 2.5, r, 0.3), look.wain);
+    for (let x = 10; x < width; x += 24) {
+      add(`M${x} ${g.cornice + 12}Q${x - 5} ${g.cornice + 8} ${x} ${g.cornice + 3}Q${x + 5} ${g.cornice + 8} ${x} ${g.cornice + 12}Z`, look.wain);
+      add(blob(x + 10, g.cornice + 6, 3, 3, r, 0.3), look.wain);
+    }
+  }
+  if (panels && (look.walls === "panels" || look.walls === "red-gold" || look.walls === "gilt-panels" || look.walls === "stencil")) {
     const edges = [0, ...posts, width];
-    const trim = look.walls === "panels" ? look.wain : look.trim;
+    const trim = look.walls === "panels" || look.walls === "stencil" ? look.wain : look.trim;
     for (let i = 0; i + 1 < edges.length; i++) {
       const x0 = edges[i] + 22, x1 = edges[i + 1] - 22;
       if (x1 - x0 < 40) continue;
-      add(blob(x0, top + 14, x1 - x0, bottom - top - 28, r, 0.8), trim, look.walls === "panels" ? 0.55 : 1);
+      add(blob(x0, top + 14, x1 - x0, bottom - top - 28, r, 0.8), trim, look.walls === "panels" || look.walls === "stencil" ? 0.55 : 1);
       add(blob(x0 + 4, top + 18, x1 - x0 - 8, bottom - top - 36, r, 0.8), look.wall);
     }
   }
@@ -344,6 +359,13 @@ function Architecture({
     const fh = g.height - g.floor;
     add(blob(-6, g.floor + fh / 2 - 1, W, 2, r, 0.4), "#4c4a46");
     for (let x = 0; x < width; x += 44) add(blob(x, g.floor + 2, 2, fh, r, 0.4), "#4c4a46");
+  } else if (look.floor === "checker") {
+    // Black and white marble tiles set on the diagonal, as in a Dutch interior.
+    add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#ece6da");
+    const fh = g.height - g.floor, t = fh / 3;
+    for (let row = 0; row < 3; row++)
+      for (let x = -t + (row % 2) * t, i = 0; x < width + t; x += t * 2, i++)
+        add(`M${x + t} ${g.floor + row * t}L${x + 2 * t} ${g.floor + (row + 0.5) * t}L${x + t} ${g.floor + (row + 1) * t}L${x} ${g.floor + (row + 0.5) * t}Z`, "#3a3632");
   } else if (look.floor === "concrete") {
     // A pale grey gallery floor (MoMA).
     add(blob(-6, g.floor, W, g.height - g.floor + 6, r, 1), "#CFC8BC");
@@ -749,7 +771,7 @@ export function GalleryHallScene({ width, look, doors }: { width: number; look: 
               <g clipPath={`url(#${fid}-c${i})`}>
                 <rect x={x} y={H.doorTop - 10} width={H.doorW} height={H.floor - H.doorTop + 14} fill={d.look.wall} />
                 <rect x={x} y={H.floor - 30} width={H.doorW} height={10} fill={d.look.trim} />
-                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : d.look.floor === "gold-brick" ? "#4c4a46" : d.look.floor === "concrete" ? "#B5AD9F" : d.look.floor === "garden" ? "#B5AD9F" : "#b0a389"} />
+                <rect x={x} y={H.floor - 20} width={H.doorW} height={24} fill={d.look.floor === "parquet" ? "#b88a58" : d.look.floor === "marble" ? "#9c6e5e" : d.look.floor === "triangles" ? "#d8c2b6" : d.look.floor === "inlaid" ? "#9e3b33" : d.look.floor === "gold-brick" ? "#4c4a46" : d.look.floor === "concrete" ? "#B5AD9F" : d.look.floor === "checker" ? "#3a3632" : d.look.floor === "garden" ? "#B5AD9F" : "#b0a389"} />
               </g>
               {gl ? (
                 <path d={blob(d.cx - gl.w / 2 - b, H.glimpseCentreY - gl.h / 2 - b, gl.w + 2 * b, gl.h + 2 * b, r, 0.8)} fill="#d4a94f" />

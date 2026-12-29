@@ -57,11 +57,22 @@ export const NEW_YORK_CAT_LINES = [
   "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
 ] as const;
 
+/** The Netherlands' stroopwafels, with a little Dutch (the Rijksmuseum mockup, 29 Dec 2026). */
+export const STROOPWAFEL_CAT_LINES = [
+  "Dank je wel! Next one warm on the coffee cup?",
+  "Every answer was one more stroopwafel. I'm stuffed, and you're a little wiser.",
+  "That was the whole stack! Come back tomorrow and I'll be hungry again. Tot morgen!",
+  "Caramel on my whiskers and a new story in your pocket. Lekker!",
+  "You learned, I munched. A very good deal for both of us.",
+  "Full belly, happy cat. Dank je wel for sharing the learning with me!",
+] as const;
+
 const POOLS: Partial<Record<Bar, readonly string[]>> = {
   baguette: FULL_CAT_LINES,
   "hot-dog": HOT_DOG_CAT_LINES,
   spaghetti: SPAGHETTI_CAT_LINES,
   tanghulu: TANGHULU_CAT_LINES,
+  stroopwafel: STROOPWAFEL_CAT_LINES,
 };
 
 /** `look` "newyork" (MoMA) has its own hot dog lines. */

@@ -369,6 +369,50 @@ export function MomaDoodle(p: DoodleProps) {
   );
 }
 
+/** The Rijksmuseum's cover drawing: Cuypers' red-brick front with two spired towers, arched windows, the passage, a bike. (No street name: decoration only.) */
+export function RijksDoodle(p: DoodleProps) {
+  const brick = "#A4472F", slate = "#4A5563", stone = "#E4D8C0", glass = "#BFD3DA";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 16 C9 9 23 6 37 6.6 C48 7 58 9.4 59.8 14.2 C57 15.6 51 14.2 46 15.2 C39 16.6 32 15 25 16.2 C17 17.6 9 20.2 4 16 Z" fill="#c4dcf2" />
+      {/* the two towers with slate spires */}
+      {[18, 40].map((x) => (
+        <g key={x}>
+          <rect x={x} y="13" width="7" height="26" fill={brick} />
+          <path d={`M${x - 0.6} 13.4 L${x + 3.5} 3 L${x + 7.6} 13.4 Z`} fill={slate} />
+          <path d={`M${x + 3.5} 3 L${x + 3.5} 0.8`} stroke={ink} strokeWidth="0.6" />
+          <circle cx={x + 3.5} cy="0.8" r="0.8" fill="#D9A93A" />
+          <path d={`M${x + 2} 17 h3 v4 h-3 Z M${x + 2} 24 h3 v4 h-3 Z`} fill={glass} />
+        </g>
+      ))}
+      {/* the front between and beside the towers */}
+      <rect x="6" y="22" width="52" height="17" fill={brick} />
+      <path d="M25 22 L32 15.6 L39 22 Z" fill={brick} />
+      <path d="M6 22 L58 22" stroke={stone} strokeWidth="1.2" />
+      {[9, 13, 47, 51].map((x) => (
+        <path key={x} d={`M${x} 31 V27 Q${x + 1.5} 25 ${x + 3} 27 V31 Z`} fill={glass} />
+      ))}
+      {/* the passage: three arches */}
+      {[26.5, 30.5, 34.5].map((x) => (
+        <path key={x} d={`M${x} 39 V33.5 Q${x + 1.5} 31.4 ${x + 3} 33.5 V39 Z`} fill="#2b2b2b" />
+      ))}
+      <circle cx="32" cy="18.8" r="1.6" fill="#D9A93A" />
+      {/* the ground band with the city's name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#ece8de" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <g stroke={ink} strokeWidth="0.7" fill="none">
+        <circle cx="27" cy="45" r="2.4" />
+        <circle cx="35" cy="45" r="2.4" />
+        <path d="M27 45 L30.4 41.8 L34.2 41.8 L35 45 M30.4 41.8 L29.8 40.4 M34.2 41.8 L34.8 40.2" />
+      </g>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        AMSTERDAM
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;

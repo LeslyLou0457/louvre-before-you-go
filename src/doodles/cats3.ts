@@ -32,6 +32,12 @@
 // necktie in Mondrian's grid, and Lesly a headscarf in the colours of
 // Broadway Boogie Woogie (pearl kept). Drawn for the approved MoMA mockup
 // (project files, museums/moma/design/cats-ny/sheet.ts, 28 Dec 2026).
+// "amsterdam" (the Rijksmuseum) gives Lulu a knit beanie in Dutch orange with
+// a tulip pinned on, TT a necktie of Delft blue-and-white tiles with a little
+// windmill, and Lesly her own Vermeer turban and pearl (the look already
+// comes from a Dutch painter) with a tulip tucked in. Drawn for the approved
+// Rijksmuseum mockup (project files, museums/rijksmuseum/design/cats-nl/
+// sheet.ts, 29 Dec 2026).
 
 import { countdownBackdrop } from "./countdown-backdrops";
 
@@ -323,6 +329,35 @@ ${dot(64, 48, "#cf3a2c")}${dot(90, 41, "#2a4fb0")}${dot(112, 41, "#9b9893")}${do
 <path d="M160,90 Q172,108 162,124 Q156,110 154,98Z" fill="#cf3a2c"/></g>`;
 }
 
+/** A small red tulip on a short stem with one leaf (Amsterdam). Centred on its cup at (x, y). */
+export function tulip(x: number, y: number, s = 1, rot = 0, col = "#d8402e"): string {
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0,6 Q-2,22 2,34" stroke="#4f7d34" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1,26 Q12,18 14,8 Q6,14 1,20Z" fill="#5e8c3a"/>
+<path d="M-9,-6 Q-10,8 0,9 Q10,8 9,-6 L5,-1 L0,-9 L-5,-1Z" fill="${col}"/><path d="M0,-9 L-2,4 M0,-9 L3,4" stroke="#9e2a20" stroke-width="1.2" opacity=".6"/></g>`;
+}
+
+/** Lulu's knit beanie in Dutch orange with a white rib and a red tulip pinned on (Amsterdam). Centred on (x, y). */
+export function oranjeBeanie(x: number, y: number, s: number, u: string, rot = -8): string {
+  return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+<circle cx="0" cy="-40" r="9" fill="#f08a24"/><path d="M-6,-44 l12,8 M6,-44 l-12,8" stroke="#c96b12" stroke-width="2"/>
+<path d="M-36,6 Q-38,-36 0,-38 Q38,-36 36,6Z" fill="#ef7d1a"/>
+<path d="M-24,-26 v28 M-12,-32 v34 M0,-34 v36 M12,-32 v34 M24,-26 v28" stroke="#c96b12" stroke-width="2" opacity=".7"/>
+<rect x="-37" y="-4" width="74" height="12" fill="#fbf9f5"/><path d="M-30,-4 v12 M-20,-4 v12 M-10,-4 v12 M0,-4 v12 M10,-4 v12 M20,-4 v12 M30,-4 v12" stroke="#e2ddd2" stroke-width="2"/>
+${tulip(24, -18, 0.8, 18)}</g>`;
+}
+
+/** TT's necktie in Delft blue: white tiles with blue corner flourishes and a little windmill (in place of his tie, Amsterdam). Same space as TIE; `s` enlarges it from the knot. */
+export function delftTie(u: string, s = 1): string {
+  const d = "M92,110 L108,110 L104,118 L110,148 L100,160 L90,148 L96,118Z";
+  return `<g transform="translate(100 112) scale(${s}) translate(-100 -112)"><clipPath id="dt${u}"><path d="${d}"/></clipPath>
+<path d="${d}" fill="#f6f4ee"/>
+<g clip-path="url(#dt${u})"><path d="M88,122 h24 M88,136 h24 M88,150 h24 M100,108 v56" stroke="#9fb3d9" stroke-width="1"/>
+<path d="M90,124 q3,3 0,6 M110,124 q-3,3 0,6 M90,138 q3,3 0,6 M110,138 q-3,3 0,6" stroke="#2a4fa0" stroke-width="1.4" fill="none"/>
+<g stroke="#2a4fa0" stroke-width="1.6" fill="none"><path d="M100,142 v-10 M95,132 l10,6 M105,132 l-10,6"/><path d="M98,148 h4 v-6 h-4z" fill="#2a4fa0"/></g>
+<circle cx="100" cy="116" r="3" fill="#2a4fa0"/></g>
+<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.2"/></g>`;
+}
+
 /** Lulu's hat in each look, on the sitting body or the head (top near (100, 50)). */
 const luluHat = (u: string, look: CatLook, y = 44) =>
   look === "usa"
@@ -333,7 +368,9 @@ const luluHat = (u: string, look: CatLook, y = 44) =>
         ? tigerHat(100, y + 10, 1.2, u)
         : look === "newyork"
           ? taxiBeanie(100, y - 6, 1.1, u)
-          : beret(104, 34, 1, u);
+          : look === "amsterdam"
+            ? oranjeBeanie(100, y - 6, 1.1, u)
+            : beret(104, 34, 1, u);
 
 const svgOpen = (vb: string, title: string, extra = "") =>
   `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'} ${extra}>`;
@@ -372,7 +409,8 @@ export function luluSvg(u: string, title = ""): string {
  * and red pennant; USA: cap and a striped pennant with a star; Florence:
  * straw hat and a white pennant with the red lily; Beijing: tiger-head hat
  * and a yellow pennant edged in red with a little red knot; New York:
- * taxi-yellow beanie and a white pennant in Mondrian's grid). No background.
+ * taxi-yellow beanie and a white pennant in Mondrian's grid; Amsterdam:
+ * orange beanie and a pennant in the Dutch red, white and blue). No background.
  */
 export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): string {
   const pennant =
@@ -384,6 +422,8 @@ export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): st
       ? `<path d="M0,0 L40,13 L0,26Z" fill="#fbf9f5"/><g transform="translate(12 13) scale(.62)">${LILY.replace('<circle r="11" fill="#fbf9f5"/>', "")}</g>`
       : look === "newyork"
       ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><path d="M0,0 L40,13 L0,26Z" fill="#fbf9f5"/><g clip-path="url(#f${u})"><rect x="0" y="0" width="9" height="9" fill="#cf3a2c"/><rect x="9" y="15" width="9" height="11" fill="#2a4fb0"/><rect x="18" y="9" width="8" height="6" fill="#f2c230"/><path d="M0,9 h40 M0,15 h40 M9,0 v26 M18,0 v26 M26,0 v26" stroke="#2A1C17" stroke-width="1.6"/></g>`
+      : look === "amsterdam"
+      ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="40" height="8.7" fill="#cf3a2c"/><rect x="0" y="8.7" width="40" height="8.6" fill="#fbf9f5"/><rect x="0" y="17.3" width="40" height="8.7" fill="#2a4fa0"/></g>`
       : look === "beijing"
       ? `<path d="M0,0 L40,13 L0,26Z" fill="#e3a92f"/><path d="M0,0 L40,13 L0,26" fill="none" stroke="#c8302a" stroke-width="3"/><g transform="translate(13 13) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#c8302a"/></g>`
       : `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="14" height="26" fill="#2a3f8f"/><rect x="14" y="0" width="13" height="26" fill="#fbf9f5"/><rect x="27" y="0" width="13" height="26" fill="#cf3a2c"/></g>`;
@@ -451,7 +491,8 @@ export function leslyAvatar(u: string, look: CatLook = "paris") {
       ? `<g transform="translate(100 38) scale(1.07 1.29) translate(-100 -20)">${boogieScarf(u)}</g>`
       : `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
         `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
-        `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/></g>`) +
+        `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/></g>` +
+        (look === "amsterdam" ? `<g filter="url(#p${u})">${tulip(152, 58, 1.1, 24)}</g>` : "")) +
     `<g filter="url(#p${u})">${muzzle(x, y, s, "#fffaf0")}</g>` +
     nose(x, y, s) +
     whiskers(x, y, s) +
@@ -536,7 +577,7 @@ ${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18,
 <g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
 <g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
 <g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
-<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF_SHORT : look === "newyork" ? gridTie(u) : TIE}</g></g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF_SHORT : look === "newyork" ? gridTie(u) : look === "amsterdam" ? delftTie(u) : TIE}</g></g>
 ${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
 ${look === "usa" ? cap(96, 52, 1.3, u, TT_CAP) : ""}
 </g></g>
