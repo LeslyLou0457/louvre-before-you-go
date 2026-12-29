@@ -2773,6 +2773,34 @@ g += S("M89,129 C94,126 98,127 100,128 C102,127 106,126 111,129", "#3A2A20", 2, 
 g += nose(116, "#C8907A")
 NEW["ruisdael"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A85A50"))
 
+# --- Therese Schwartze: her self-portraits (pastel, Rijksmuseum RP-T-2023-36; 1919 pastel RP-T-2009-41):
+# auburn-brown curly hair piled up, pince-nez, oval face; ochre-yellow jacket over a dark high collar.
+g = P(SH, "#C8962E") + P("M88,150 C94,146 106,146 112,150 L110,170 C104,174 96,174 90,170Z", "#1E1E24")
+g += P(NECK, "#EECCB0")
+g += P(FACE, "#F0D0B4")
+g += E(82, 120, 5, 3, "#E8A890") + E(118, 120, 5, 3, "#E8A890")
+g += P("M64,100 C58,70 76,52 100,52 C124,52 142,70 136,100 C132,84 122,74 110,72 C100,76 88,76 80,72 C72,78 66,88 64,100Z", "#8A5230")
+g += P(blob(84, 50, 14, 10, 2401, .3, 10), "#8A5230") + P(blob(104, 42, 16, 11, 2402, .3, 10), "#8A5230") + P(blob(122, 52, 12, 9, 2403, .3, 10), "#8A5230")
+g += S("M80,93 C85,90 90,90 95,92", "#6A3E22", 2.2, .9) + S("M105,92 C110,90 115,90 120,93", "#6A3E22", 2.2, .9)
+g += f'<circle cx="87" cy="104" r="7" fill="none" stroke="#4A4038" stroke-width="1.4" opacity=".9"/><circle cx="113" cy="104" r="7" fill="none" stroke="#4A4038" stroke-width="1.4" opacity=".9"/>'
+g += S("M94,104 L106,104", "#4A4038", 1.4, .9)
+g += nose(117, "#D4A088")
+NEW["schwartze"] = (g, eyes(104, s=2.3, c="#3A3028"), mouth(134, "#B8645C"))
+
+# --- George Hendrik Breitner: his charcoal self-portrait (Rijksmuseum RP-T-1948-624) and Willem Witsen's
+# etched portrait (RP-P-1897-A-19437): dark hair, short dark beard and moustache, bowler hat, dark suit.
+g = P(SH, "#2A2A30") + P("M90,150 L100,164 L110,150 L108,170 L92,170Z", "#F0ECE4")
+g += P(NECK, "#E2BC9C")
+g += P(FACE, "#E6C2A2")
+g += P("M70,124 C74,140 86,150 100,150 C114,150 126,140 130,124 C126,132 116,136 100,136 C84,136 74,132 70,124Z", "#2E241E")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#2E241E")
+g += P("M68,96 C66,80 76,70 86,68 L114,68 C124,70 134,80 132,96 C126,84 116,80 100,80 C84,80 74,84 68,96Z", "#2E241E")
+g += P("M50,76 C62,70 82,66 100,66 C118,66 138,70 150,76 C140,84 120,82 100,82 C80,82 60,84 50,76Z", "#1A1A1C")
+g += P("M68,72 C66,46 82,32 100,32 C118,32 134,46 132,72 C118,76 82,76 68,72Z", "#202022")
+g += S("M80,94 C85,91 90,91 95,93", "#2E241E", 2.6, .9) + S("M105,93 C110,91 115,91 120,94", "#2E241E", 2.6, .9)
+g += nose(115, "#C8907A")
+NEW["breitner"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#9A5A50"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

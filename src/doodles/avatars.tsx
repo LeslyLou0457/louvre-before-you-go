@@ -502,6 +502,8 @@
 //   pieneman     Jan Willem Pieneman, portrait prints (Rijksmuseum RP-P-1905-3813): grey-brown wavy hair, side whiskers, black stock.
 //   avercamp     Hendrick Avercamp, imagined portrait (no likeness survives): winter cap, small ruff, red cheeks, scarf.
 //   ruisdael     Jacob van Ruisdael, imagined portrait (no reliable likeness): long dark hair, thin moustache, tasselled collar.
+//   schwartze    Thérèse Schwartze, her pastel self-portraits (Rijksmuseum RP-T-2023-36): auburn curls piled up, pince-nez, ochre jacket.
+//   breitner     George Hendrik Breitner, self-portrait drawing (RP-T-1948-624) and Witsen's etching: short dark beard, bowler hat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

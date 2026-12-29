@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-corpses-of-the-de-witt-brothers",
+    "title": "The Corpses of the De Witt Brothers",
+    "artist": "attributed to Jan de Baen",
+    "year": "c. 1672 – c. 1675",
+    "image": "/images/rijksmuseum-the-corpses-of-the-de-witt-brothers.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "69.5 × 56 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-15--0d03d4d842f68678a6e7272e168acd37"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-corpses-of-the-de-witt-brothers-1",
+      "order": 1,
+      "title": "The Disaster Year",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 1672, the Dutch \"Disaster Year\", the brothers Johan and Cornelis de Witt were blamed for the Republic's defeats and murdered in The Hague by their political opponents; their bodies were hung up in public. Johan had led the Republic for about twenty years. This small painting records the humiliation, and it links to the swan that later stood for him.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-15--0d03d4d842f68678a6e7272e168acd37",
+        "https://www.rijksmuseum.nl/en/story/the-corpses-of-the-de-witt-brothers",
+        "https://en.wikipedia.org/wiki/Johan_de_Witt"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Near darkness, a ladder against a post at the execution place in The Hague. This small painting records the aftermath of a murder.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A hard picture to look at. Remember the swan defending Holland? This is the man it later stood for."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Johan de Witt?",
+          "choices": [
+            {
+              "label": "The stadholder, a prince of Orange",
+              "next": "b1a"
+            },
+            {
+              "label": "A general who lost a battle",
+              "next": "b1b"
+            },
+            {
+              "label": "The most powerful man in the Dutch Republic for about twenty years",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a prince.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The princes of Orange were the best-known Dutch leaders.",
+            "truth": "He was the Grand Pensionary, the Republic's leading statesman, for about twenty years.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He was a statesman, not a general.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was blamed for the defeats of 1672.",
+            "truth": "The leading statesman of the Republic.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. As Grand Pensionary of Holland he led the Republic from around 1650, steadily supported by his brother Cornelis.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why were the brothers killed?",
+          "choices": [
+            {
+              "label": "They were blamed for everything that went wrong in the \"Disaster Year\" of 1672",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "They were caught spying for England",
+              "next": "b2b"
+            },
+            {
+              "label": "They were executed after a fair trial",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In 1672 the Republic was attacked and suffered early defeats, and the brothers were held responsible.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They were blamed, not caught spying.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "England was one of the enemies that year.",
+            "truth": "They were blamed for the disasters of 1672.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "There was no trial for their deaths.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Their bodies hung at the execution place.",
+            "truth": "They were murdered by their political opponents.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The murder happened in The Hague on 20 August 1672.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was done with their bodies?",
+          "choices": [
+            {
+              "label": "They were buried in secret that night",
+              "next": "b3a"
+            },
+            {
+              "label": "They were hung up on public display at the execution place in The Hague",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They were given a state funeral",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "First they were shown in public.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Murderers often hide their victims.",
+            "truth": "The bodies were hung up on public display at the execution place in The Hague.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Stripped and mutilated, the bodies were strung up on the public gibbet for all to see."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Johan had led the Republic for twenty years.",
+            "truth": "Their bodies were put on public display as a humiliation.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
