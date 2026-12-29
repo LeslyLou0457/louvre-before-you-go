@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-simultaneous-contrasts-sun-and-moon",
+    "title": "Simultaneous Contrasts: Sun and Moon",
+    "artist": "Robert Delaunay",
+    "year": "Paris 1913 (dated on painting 1912)",
+    "image": "/images/moma-simultaneous-contrasts-sun-and-moon.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "134.5 cm in diameter",
+    "museumUrl": "https://www.moma.org/collection/works/78302"
+  },
+  "speakers": {
+    "delaunay": {
+      "name": "Robert Delaunay",
+      "kind": "artist",
+      "avatar": "delaunay"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-simultaneous-contrasts-sun-and-moon-1",
+      "order": 1,
+      "title": "Two lights in one circle",
+      "start": "n1",
+      "narrator": "delaunay",
+      "takeaway": "Delaunay painted Simultaneous Contrasts: Sun and Moon on a round canvas about 1.35 metres across, with a sun and a moon made only of rings and arcs of colour. He and his wife, the artist Sonia Delaunay, co-founded Orphism, a movement of strong colour and geometric shapes; the poet Guillaume Apollinaire gave it its name.",
+      "sources": [
+        "https://www.moma.org/collection/works/78302",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Robert_Delaunay",
+        "https://www.theartstory.org/artist/delaunay-robert/",
+        "https://www.theartstory.org/movement/orphism/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big circle of colour: on the left, a pale moon inside a rainbow ring; across the rest, curved slices of orange, green, blue and pink, like light breaking apart.",
+          "voice": {
+            "speaker": "delaunay",
+            "kind": "imagined",
+            "text": "The sun and the moon in one sky. Colour alone tells you which is which."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What shape is the canvas?",
+          "choices": [
+            {
+              "label": "A square",
+              "next": "b1a"
+            },
+            {
+              "label": "An oval",
+              "next": "b1b"
+            },
+            {
+              "label": "A circle",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many modern abstractions are square.",
+            "truth": "A circle, 134.5 cm across.",
+            "evidence": "MoMA's collection record; the photo."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close, but it is a true circle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Round shapes can look oval in photos.",
+            "truth": "A circle.",
+            "evidence": "MoMA's collection record."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A round canvas 134.5 cm in diameter.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which movement did Delaunay co-found?",
+          "choices": [
+            {
+              "label": "Orphism",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Futurism",
+              "next": "b2b"
+            },
+            {
+              "label": "Surrealism",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. With his wife Sonia and others he founded Orphism.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was Italian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both loved modern life and movement.",
+            "truth": "Orphism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That came a decade later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous Paris movement.",
+            "truth": "Orphism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who gave Orphism its name?",
+          "choices": [
+            {
+              "label": "Pablo Picasso",
+              "next": "b3a"
+            },
+            {
+              "label": "The poet Guillaume Apollinaire",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Sonia Delaunay",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Picasso was the best-known painter in Paris.",
+            "truth": "The poet Guillaume Apollinaire.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He coined the name, after the Greek god Orpheus.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She co-founded it, but did not name it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She was a founder.",
+            "truth": "Apollinaire.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What is Orphism known for?",
+          "choices": [
+            {
+              "label": "Strong colour and geometric shapes",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Dark, muddy browns",
+              "next": "b4b"
+            },
+            {
+              "label": "Exact copies of nature",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Bright colours in faceted, geometric forms."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Quite the opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Early Cubism was brown and grey.",
+            "truth": "Strong colour.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not copies: colour and shape come first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title names the sun and the moon.",
+            "truth": "Strong colour and geometric shapes.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

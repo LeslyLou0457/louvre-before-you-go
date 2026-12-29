@@ -479,6 +479,7 @@
 //   guimard      Hector Guimard, photograph of 1907: wavy dark hair, short greying beard, bow tie.
 //   leger        Fernand Léger, photograph of c. 1916-20s: broad face, short dark hair, thick moustache.
 //   schiele      Egon Schiele, photographs of 1914: dark hair brushed up, gaunt face.
+//   delaunay     Robert Delaunay, portrait photograph of the 1910s: dark hair swept back in a wave.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -2439,6 +2439,17 @@ g += S("M84,124 C88,130 92,132 96,132", "#C8A088", 1.4, .5) + S("M116,124 C112,1
 g += nose(114, "#C89478")
 NEW["schiele"] = (g, eyes(104, s=2.6, c="#3A3A40"), mouth(138, "#A86A62"))
 
+# --- Robert Delaunay: portrait photograph of the 1910s: thick dark hair swept back in a high wave,
+# clean-shaven oval face, dark eyes; knitted collar and tweed jacket.
+g = P(SH, "#4A4038") + P("M84,166 C90,176 110,176 116,166 L118,182 C108,188 92,188 82,182Z", "#8A8278")
+g += P(NECK, "#E2BEA0")
+g += P(FACE, "#E6C4A6")
+g += P("M64,98 C56,62 76,36 104,38 C130,38 146,60 136,98 C132,80 122,70 106,68 C92,70 80,76 70,90 C68,92 66,95 64,98Z", "#28221E")
+g += P("M66,80 C64,56 80,40 100,40 C116,38 132,42 140,56 C144,66 140,78 136,90 C130,70 116,60 98,60 C84,60 72,68 66,80Z", "#28221E")
+g += S("M79,95 C85,91 91,91 96,94", "#28221E", 3, .95) + S("M104,94 C109,91 115,91 121,95", "#28221E", 3, .95)
+g += nose(114, "#C8947A")
+NEW["delaunay"] = (g, eyes(104, s=2.6, c="#2E2622"), mouth(135, "#A86A62"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
