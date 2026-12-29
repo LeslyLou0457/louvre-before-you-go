@@ -523,6 +523,8 @@
 //   schardt      Johan Gregor van der Schardt, after his own painted terracotta bust (BK-2000-17): dark beard, bare shoulders.
 //   schalcken    Godfried Schalcken, after Schenk's mezzotint of his self-portrait (RP-P-1907-1370): curled periwig, red cloak.
 //   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
+//   verhulst     Rombout Verhulst, IMAGINED: no portrait found; Flemish sculptor of the 1670s.
+//   verspronck   Johannes Verspronck, IMAGINED: no portrait found; Haarlem portraitist of the 1640s.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

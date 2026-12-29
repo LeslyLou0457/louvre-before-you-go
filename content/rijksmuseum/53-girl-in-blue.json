@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-girl-in-blue",
+    "title": "Portrait of a Girl Dressed in Blue",
+    "artist": "Johannes Verspronck",
+    "year": "1641",
+    "image": "/images/rijksmuseum-girl-in-blue.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "82 × 66.7 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3064--3cf51ea4e1336fd4cf075b3e29a1e519"
+  },
+  "speakers": {
+    "verspronck": {
+      "name": "Johannes Verspronck",
+      "kind": "artist",
+      "avatar": "verspronck"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-girl-in-blue-1",
+      "order": 1,
+      "title": "A girl nobody can name",
+      "start": "n1",
+      "narrator": "verspronck",
+      "takeaway": "The Haarlem portraitist Johannes Verspronck painted this girl in 1641, with the fine lace and jewellery he was known for. Nobody knows who she was. In 1945 her face went onto the Dutch 25-guilder banknote.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3064--3cf51ea4e1336fd4cf075b3e29a1e519",
+        "https://www.rijksmuseum.nl/en/story/portrait-girl-in-blue",
+        "https://en.wikipedia.org/wiki/Girl_in_a_Blue_Dress",
+        "https://en.wikipedia.org/wiki/Johannes_Cornelisz_Verspronck",
+        "https://www.denieuweschatkamer.nl/en/money-collection/exhibition-and-online-collection/national-numismatic-collection/detail/DNB-30587"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A little girl in a stiff blue dress with lace and jewels stands holding a fan.",
+          "voice": {
+            "speaker": "verspronck",
+            "kind": "imagined",
+            "text": "In Haarlem I painted portraits. Lace, pearls, gold: I painted every detail."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the girl?",
+          "choices": [
+            {
+              "label": "Nobody knows",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Verspronck's daughter",
+              "next": "b1b"
+            },
+            {
+              "label": "A princess of Orange",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Her name and her family are unknown.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Nothing says so. Her identity is unknown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She looks like a much-loved child.",
+            "truth": "Nobody knows who she was.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She is dressed like a little lady, but no one knows her name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her clothes and jewels are rich.",
+            "truth": "Nobody knows who she was.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did she come to the Rijksmuseum?",
+          "choices": [
+            {
+              "label": "Bought at an auction in Paris",
+              "next": "b2a"
+            },
+            {
+              "label": "Found in a Haarlem attic",
+              "next": "b2b"
+            },
+            {
+              "label": "The collector Mari Paul Voûte bought her and left her to the Vereniging Rembrandt",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. She came from a German duke's collection, through a Dutch collector.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Auctions are one way museums buy art.",
+            "truth": "Through Mari Paul Voûte and the Vereniging Rembrandt, in 1928.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She was painted in Haarlem, but she was for a long time in the Grand Duke of Oldenburg's collection.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Haarlem was Verspronck's town.",
+            "truth": "From the Oldenburg collection, through Voûte.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Voûte bought her from the Grand Duke of Oldenburg's collection. After his death, the Vereniging Rembrandt (a society that helps museums buy art) gave her to the Rijksmuseum in 1928.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did her face appear in 1945?",
+          "choices": [
+            {
+              "label": "On a postage stamp",
+              "next": "b3a"
+            },
+            {
+              "label": "On the 25-guilder banknote",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On a tin of Dutch cocoa",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close: on paper money, not a stamp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stamps can show paintings too.",
+            "truth": "On the 25-guilder banknote.",
+            "evidence": "Wikipedia; De Nederlandsche Bank."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In 1945 De Nederlandsche Bank issued a 25-guilder note with her face, nicknamed \"Meisje in 't blauw\", the girl in blue."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. She appeared on money.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She has a friendly, familiar face.",
+            "truth": "On the 25-guilder banknote.",
+            "evidence": "Wikipedia; De Nederlandsche Bank."
+          }
+        }
+      }
+    }
+  ]
+}

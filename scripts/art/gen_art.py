@@ -3119,6 +3119,37 @@ g += P("M86,128 C92,124 100,126 100,127 C100,126 108,124 114,128 C108,131 104,13
 g += P(blob(100, 146, 4, 5, 3301, .2, 8), "#6A4A30")
 NEW["vandevelde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
 
+# --- Rombout Verhulst: IMAGINED (no portrait of him in the Rijksmuseum, only photographs of his
+# tombs). A Flemish sculptor of the 1670s: long dark-brown hair, thin moustache, plain white band,
+# a dark coat with a clay-grey smudge of the workshop.
+g = P(SH, "#2E3236")
+g += P(blob(84, 178, 8, 4, 3401, .3, 8), "#B8A890")
+g += P("M56,140 C46,110 54,76 72,62 L128,62 C146,76 154,110 144,140 C148,160 136,170 124,168 C126,140 124,100 100,96 C76,100 74,140 76,168 C64,170 52,160 56,140Z", "#4A3426")
+g += P(NECK, "#E4BE9C")
+g += P("M84,158 L116,158 L112,174 L88,174Z", "#F4F0E8")
+g += P(FACE, "#E8C4A2")
+g += P("M66,92 C62,66 80,54 100,54 C120,54 138,66 134,92 C126,78 114,72 100,72 C86,72 74,78 66,92Z", "#4A3426")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2A1E", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2A1E", 2.2, .9)
+g += nose(116, "#C8907A")
+g += S("M87,129 C93,125 100,126 100,128 C100,126 107,125 113,129", "#3A2A1E", 3.0, .95)
+NEW["verhulst"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Johannes Verspronck: IMAGINED (no portrait of him found; the Rijksmuseum prints of a
+# "Geeraert Verspronck" show an older namesake). A Haarlem portraitist of the 1640s: short
+# reddish-brown hair, upturned moustache and small beard, wide flat white collar, black doublet.
+g = P(SH, "#26262A")
+g += P("M60,156 C78,148 122,148 140,156 C134,172 116,178 100,178 C84,178 66,172 60,156Z", "#F6F2EA")
+g += P(NECK, "#E8C4A4")
+g += P(FACE, "#ECC8A8")
+g += P("M66,96 C62,68 80,56 100,56 C120,56 138,68 134,96 C130,84 124,78 116,76 C110,72 90,72 84,76 C76,78 70,84 66,96Z", "#7A4A2E")
+g += P("M66,96 C64,104 64,112 68,118 L72,98Z", "#7A4A2E") + P("M134,96 C136,104 136,112 132,118 L128,98Z", "#7A4A2E")
+g += S("M80,94 C85,91 90,91 95,93", "#6A3E26", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A3E26", 2.2, .9)
+g += nose(116, "#CC9478")
+g += S("M84,126 C90,124 96,126 100,128 C104,126 110,124 116,126 C118,122 120,121 122,122", "#6A3E26", 2.6, .95)
+g += S("M84,126 C82,122 80,121 78,122", "#6A3E26", 2.6, .95)
+g += P(blob(100, 146, 5, 6, 3501, .2, 8), "#6A3E26")
+NEW["verspronck"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
