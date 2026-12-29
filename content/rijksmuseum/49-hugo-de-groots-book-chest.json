@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-hugo-de-groots-book-chest",
+    "title": "Book Chest, possibly belonging to Hugo de Groot",
+    "artist": "Anonymous (Northern Netherlands)",
+    "year": "c. 1600–1615",
+    "image": "/images/rijksmuseum-hugo-de-groots-book-chest.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Pinewood, lined with leather",
+    "dimensions": "73 × 160 × 75 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/NG-KOG-1208--d6123584ae5db435c9c07137f8345afc"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-hugo-de-groots-book-chest-1",
+      "order": 1,
+      "title": "Escape in a box",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 1621 the jurist Hugo de Groot, jailed for life in Loevestein Castle, escaped hidden in the chest that carried his books in and out, a plan devised by his wife Maria van Reigersberch. This chest was long believed to be the one, but the museum now calls it only \"possibly\" his, and at least two museums claim the original.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/NG-KOG-1208--d6123584ae5db435c9c07137f8345afc",
+        "https://www.rijksmuseum.nl/en/story/book-chest-hugo-de-groot",
+        "https://en.wikipedia.org/wiki/Hugo_Grotius",
+        "https://en.wikipedia.org/wiki/Loevestein_Castle",
+        "https://www.canonvannederland.nl/nl/hugodegroot"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big leather-covered chest with iron bands. In 1621 a prisoner escaped in a chest like this one.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A grown man folded himself into a box this size to get out of prison. The question is: was it this box?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who came up with the escape plan?",
+          "choices": [
+            {
+              "label": "Prince Maurice",
+              "next": "b1a"
+            },
+            {
+              "label": "The castle guards, for a bribe",
+              "next": "b1b"
+            },
+            {
+              "label": "His wife, Maria van Reigersberch",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. Maurice was his political enemy, who had him locked up.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was the most powerful man in the Republic.",
+            "truth": "The plan was his wife's.",
+            "evidence": "Rijksmuseum; Canon van Nederland."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. The plan was his wife's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone had to carry the chest out.",
+            "truth": "His wife planned it.",
+            "evidence": "Rijksmuseum; Canon van Nederland."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. His wife devised the plan, helped by their maidservant Elsje van Houwening.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did nobody check the chest?",
+          "choices": [
+            {
+              "label": "It was locked with the king's seal",
+              "next": "b2a"
+            },
+            {
+              "label": "It went in and out regularly with his books",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "It was too heavy to open",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. The chest was a familiar sight.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The chest has locks.",
+            "truth": "It came and went all the time with his books.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Books were brought to him in this kind of chest from Gorinchem and taken back again, so it was carried out as usual, with him inside.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. The trick was that the chest was a routine delivery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A chest this big looks hard to open.",
+            "truth": "It came and went all the time.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is this the real escape chest?",
+          "choices": [
+            {
+              "label": "No one knows: at least two museums claim the original",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it has been proven",
+              "next": "b3b"
+            },
+            {
+              "label": "No, it was proven fake",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The Rijksmuseum now calls it \"possibly\" his chest. It was long believed to be the one, and Museum Het Prinsenhof in Delft also shows a chest said to be the original."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. The museum's own title says \"possibly\".",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was believed for a long time.",
+            "truth": "It is not proven.",
+            "evidence": "Rijksmuseum; Wikipedia; Canon van Nederland."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not proven either way. It is \"possibly\" his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The museum changed its title.",
+            "truth": "Unknown: other chests are claimed too.",
+            "evidence": "Rijksmuseum; Wikipedia; Canon van Nederland."
+          }
+        }
+      }
+    }
+  ]
+}

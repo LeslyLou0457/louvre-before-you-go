@@ -3058,6 +3058,22 @@ g += S("M80,94 C85,91 90,91 95,93", "#8A6A48", 2.0, .9) + S("M105,93 C110,91 115
 g += nose(116, "#D49C84")
 NEW["schalcken"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B8645C"))
 
+# --- Willem van de Velde the Elder: IMAGINED (no portrait of the Elder found; the Rijksmuseum's
+# "Portret van Willem van de Velde" prints show his son). Dutch 1650s dress: broad black hat,
+# shoulder-length hair, moustache and small chin tuft, plain white falling collar, dark coat.
+g = P(SH, "#33302E")
+g += P("M66,96 C60,118 62,140 70,150 L80,150 C76,130 76,112 80,98Z", "#6A4A30") + P("M134,96 C140,118 138,140 130,150 L120,150 C124,130 124,112 120,98Z", "#6A4A30")
+g += P(NECK, "#E2BC9C")
+g += P("M66,156 C80,150 120,150 134,156 L128,176 C112,170 88,170 72,176Z", "#F4F0E8")
+g += P(FACE, "#E6C2A2")
+g += P("M44,74 C60,66 140,66 156,74 C150,80 128,82 100,82 C72,82 50,80 44,74Z", "#22201E")
+g += P("M70,74 C70,50 84,40 100,40 C116,40 130,50 130,74Z", "#22201E")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.2, .9)
+g += nose(116, "#C8907A")
+g += P("M86,128 C92,124 100,126 100,127 C100,126 108,124 114,128 C108,131 104,130 100,130 C96,130 92,131 86,128Z", "#6A4A30")
+g += P(blob(100, 146, 4, 5, 3301, .2, 8), "#6A4A30")
+NEW["vandevelde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

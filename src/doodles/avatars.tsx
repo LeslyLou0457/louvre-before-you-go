@@ -522,6 +522,7 @@
 //   paelinck     Joseph Paelinck, after lithographed portraits (RP-P-OB-40): curly dark hair, sideburns, high collar.
 //   schardt      Johan Gregor van der Schardt, after his own painted terracotta bust (BK-2000-17): dark beard, bare shoulders.
 //   schalcken    Godfried Schalcken, after Schenk's mezzotint of his self-portrait (RP-P-1907-1370): curled periwig, red cloak.
+//   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
