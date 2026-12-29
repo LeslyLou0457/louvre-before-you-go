@@ -533,4 +533,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-avenue-of-poplars-in-autumn": "https://www.vangoghmuseum.nl/en/collection/s0141M1977",
   "vgm-fishing-boats-on-the-beach": "https://www.vangoghmuseum.nl/en/collection/s0028V1962",
   "vgm-the-old-church-tower-at-nuenen": "https://www.vangoghmuseum.nl/en/collection/s0002V1962",
+  "vgm-the-langlois-bridge": "https://www.vangoghmuseum.nl/en/collection/s0027V1962",
 };

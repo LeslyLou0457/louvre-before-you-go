@@ -1,0 +1,240 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-langlois-bridge",
+    "title": "The Langlois Bridge",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "image": "/images/vgm-the-langlois-bridge.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "59.6 × 73.6 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0027V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-langlois-bridge-1",
+      "order": 1,
+      "title": "Call me Vincent",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wooden drawbridge over a canal, with a sandy road running beside the water. A few small figures cross the bridge; a boat lies by the far bank.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, spring 1888. A drawbridge over the canal, and a road to walk along."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent reached Arles in February 1888, to find deep snow. The white landscapes, he wrote, were just like winter scenes by the Japanese. Soon he was out painting this bridge.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "He painted the bridge more than once. What did another version show?",
+          "choices": [
+            {
+              "label": "A steam train crossing",
+              "next": "b1a"
+            },
+            {
+              "label": "Fishing boats under sail",
+              "next": "b1c"
+            },
+            {
+              "label": "Women washing linen",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No train.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Arles did have a railway.",
+            "truth": "An earlier version had a group of women washing linen at the water's edge, and a little yellow cart on the bridge.",
+            "evidence": "His letters of c. 14 March and c. 2 April 1888 (letters 469 and 473), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. An earlier version had a group of women washing linen at the water's edge, and a little yellow cart on the bridge.",
+          "next": "n3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No sails here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is a boat in this picture.",
+            "truth": "An earlier version had a group of women washing linen at the water's edge, and a little yellow cart on the bridge.",
+            "evidence": "His letters of c. 14 March and c. 2 April 1888 (letters 469 and 473), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He described that one to Theo:",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Apr",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "It is the drawbridge with the little yellow cart and the group of washerwomen, a study in which the ground is bright orange",
+            "cite": "Vincent to Theo, Arles, c. 2 April 1888 (letter 473), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/473.htm"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In his letters, that bridge had a blue sky. What sky does this one have?",
+          "choices": [
+            {
+              "label": "A grey sky",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "A bright yellow sky",
+              "next": "b2a"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He loved yellow skies in the south.",
+            "truth": "This time the sky is grey. The washerwomen are gone too.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "s1"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. This time the sky is grey. The washerwomen are gone too.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Now find the people.",
+          "spot": {
+            "say": "Find the figures on the bridge.",
+            "box": {
+              "x": 0.3,
+              "y": 0.22,
+              "w": 0.14,
+              "h": 0.1
+            },
+            "found": "A few small dark figures crossing."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "And down in the corner:",
+          "spot": {
+            "say": "Find his signature.",
+            "box": {
+              "x": 0.0,
+              "y": 0.88,
+              "w": 0.22,
+              "h": 0.12
+            },
+            "found": "Vincent, in blue paint."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did he sign with just his first name?",
+          "choices": [
+            {
+              "label": "Nobody in Arles could pronounce Van Gogh",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "To look humble",
+              "next": "b3a"
+            },
+            {
+              "label": "Theo already signed Van Gogh",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not modesty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A first name feels humble.",
+            "truth": "He signed Vincent, not Van Gogh, because people in Arles did not know how to pronounce Van Gogh.",
+            "evidence": "His letter of 24 March 1888 (letter 471), in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He signed Vincent, not Van Gogh, because people in Arles did not know how to pronounce Van Gogh. He asked that catalogues use Vincent too.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Theo was a dealer, not a painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The brothers shared a name.",
+            "truth": "He signed Vincent, not Van Gogh, because people in Arles did not know how to pronounce Van Gogh.",
+            "evidence": "His letter of 24 March 1888 (letter 471), in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He called the bridge the Pont de l'Anglais. Today this version, grey sky and all, is in the Van Gogh Museum.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Call me Vincent. Here in Arles, that is a name people can say."
+          }
+        }
+      },
+      "takeaway": "A drawbridge at Arles, spring 1888. Another version had washerwomen under a blue sky; this one is grey. He signed it Vincent, because no one in Arles could pronounce Van Gogh.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0027V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/463.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/469.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/471.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/473.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/500.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
