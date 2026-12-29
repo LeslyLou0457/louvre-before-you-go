@@ -3409,6 +3409,39 @@ g += E(84, 120, 5, 3, "#E8A898") + E(116, 120, 5, 3, "#E8A898")
 g += nose(116, "#D49A80")
 NEW["xavery"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
 
+# --- Cornelis Troost: after his self-portrait of 1745 (Mauritshuis; Commons "Cornelis Troost -
+# Zelfportret.jpg"): white powdered wig with curls over the ears, clean-shaven, white cravat,
+# blue-grey coat with a row of buttons.
+g = P(SH, "#6E7E92") + E(100, 170, 1.8, 1.8, "#4E5C6E") + E(100, 180, 1.8, 1.8, "#4E5C6E")
+g += P(NECK, "#F0CDB0")
+g += P("M90,146 L110,146 L106,166 C102,170 98,170 94,166Z", "#FAF8F4")
+g += P(FACE, "#F2D2B6")
+g += P("M66,92 C62,60 82,44 100,44 C118,44 138,60 134,92 C128,72 116,62 100,62 C84,62 72,72 66,92Z", "#F4F2EE")
+for k,(x,y) in enumerate([(64,90),(62,106),(66,120),(136,90),(138,106),(134,120)]):
+    g += P(blob(x, y, 8, 7, 470+k, .25, 8), "#F4F2EE")
+g += S("M80,94 C85,91 90,91 95,93", "#9A8A78", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#9A8A78", 2.2, .85)
+g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
+g += nose(116, "#D8A488")
+NEW["troost"] = (g, eyes(104, s=2.5, c="#4A3A2A"), mouth(132, "#C06A60"))
+
+# --- Cornelis Cornelisz. van Haarlem: after the Hondius print of 1610, "Cornel. Cornelii, Harlemensis,
+# Pictor" (Rijksmuseum RP-P-OB-55.206; showing him aged 22 in 1584): short dark hair, thin moustache
+# and small chin beard, a large white millstone ruff, a dark patterned doublet.
+g = P(SH, "#4A3A30") + S("M84,166 C90,170 96,166 102,170 C108,174 114,168 120,172", "#6A5444", 1.8, .8)
+g += P(NECK, "#E6BC9C")
+g += P(FACE, "#EAC2A2")
+g += P("M66,94 C62,62 82,46 100,46 C118,46 138,62 134,94 C130,76 118,66 100,66 C82,66 70,76 66,94Z", "#2E2420")
+g += P(blob(100, 56, 30, 12, 480, .25, 8), "#2E2420")
+g += P("M88,124 C92,121 97,121 100,123 C103,121 108,121 112,124 C108,125 104,125 100,126 C96,125 92,125 88,124Z", "#3A2C24")
+g += P(blob(100, 141, 5, 4, 481, .25, 8), "#3A2C24")
+g += P("M78,152 L122,152 L128,180 L72,180Z", "#4A3A30")
+for k in range(9):
+    x = 64 + k*9
+    g += P(blob(x, 150, 8, 10, 482+k, .2, 8), "#F6F4EE")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2420", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2420", 2.4, .9)
+g += nose(116, "#CC9878")
+NEW["cornelisvanhaarlem"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(131, "#B06058"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

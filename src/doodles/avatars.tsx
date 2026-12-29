@@ -539,6 +539,8 @@
 //   roentgen     Abraham Roentgen (after the Juncker portrait): grey side-curled wig, ruddy face, brown coat.
 //   jamnitzer    Wenzel Jamnitzer (after the Neufchatel portrait, c. 1562): grey hair, very long beard, black gown.
 //   xavery       Jan Baptist Xavery (after the drawn portrait of 1742): long light wig, round face, loose gown.
+//   troost       Cornelis Troost (after his self-portrait of 1745): white curled wig, white cravat, blue-grey coat.
+//   cornelisvanhaarlem Cornelis Cornelisz. van Haarlem (after the Hondius print, 1610): dark hair, small beard, millstone ruff.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   bernard      Émile Bernard, after his Self-Portrait with Portrait of Gauguin (1888, Van Gogh Museum): grey-blue hat, black band, thin moustache.

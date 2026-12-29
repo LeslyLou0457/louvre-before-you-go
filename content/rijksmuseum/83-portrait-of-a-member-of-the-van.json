@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-a-member-of-the-van",
+    "title": "Portrait of a Member of the Van der Mersch Family",
+    "artist": "Cornelis Troost",
+    "year": "1736",
+    "image": "/images/rijksmuseum-portrait-of-a-member-of-the-van.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "72 × 57 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3948--83bf5d1568a2d10b03d44476b92e3a95"
+  },
+  "speakers": {
+    "troost": {
+      "name": "Cornelis Troost",
+      "kind": "artist",
+      "avatar": "troost"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-a-member-of-the-van-1",
+      "order": 1,
+      "title": "From the stage to the easel",
+      "start": "n1",
+      "narrator": "troost",
+      "takeaway": "Cornelis Troost began as an actor, acting with his wife, before he turned to painting. He made his name in 1724 with a group portrait of Amsterdam's Collegium Medicum inspectors, and was especially skilled in pastel. Here a cheerful art and music lover welcomes us in.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3948--83bf5d1568a2d10b03d44476b92e3a95",
+        "https://www.rijksmuseum.nl/en/story/portrait-member-van-der-mersch-family",
+        "https://www.rijksmuseum.nl/en/story/cornelis-troost",
+        "https://en.wikipedia.org/wiki/Cornelis_Troost"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A cheerful young man sits at a table, a drawing in his hand. A music book lies on the table and a cello leans nearby.",
+          "voice": {
+            "speaker": "troost",
+            "kind": "imagined",
+            "text": "Before I painted, I was an actor in Amsterdam. Look: he holds a drawing, and a cello waits nearby."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Troost before he became a painter?",
+          "choices": [
+            {
+              "label": "A sailor",
+              "next": "b1a"
+            },
+            {
+              "label": "A musician",
+              "next": "b1b"
+            },
+            {
+              "label": "An actor",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. He was an actor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He came from Amsterdam.",
+            "truth": "An actor.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Music fills this portrait, but Troost was an actor, on stage with his wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The portrait is full of music.",
+            "truth": "An actor.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He trained as an actor and acted with his wife, the actress Susanna Maria van der Duyn, before turning to painting.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which medium was Troost especially good at?",
+          "choices": [
+            {
+              "label": "Pastel",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Fresco",
+              "next": "b2b"
+            },
+            {
+              "label": "Stained glass",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was a master of pastel. His famous NELRI series is in pastel.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He did paint decorations, for the theatre too, but his special skill was pastel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted theatre decorations.",
+            "truth": "Pastel.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. His special skill was pastel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He worked in many techniques.",
+            "truth": "Pastel.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which painting first made his name, in 1724?",
+          "choices": [
+            {
+              "label": "A portrait of the stadtholder",
+              "next": "b3a"
+            },
+            {
+              "label": "A group portrait of Amsterdam's medical inspectors",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A scene from a comedy",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. He made his name with a group portrait of Amsterdam's Collegium Medicum inspectors.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted many portraits.",
+            "truth": "A group portrait of the Collegium Medicum inspectors.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His group portrait of the inspectors of the Collegium Medicum, 1724, made his name."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did paint many theatre scenes, but his name was made by a group portrait of the Collegium Medicum inspectors.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted many theatre scenes.",
+            "truth": "A group portrait of the Collegium Medicum inspectors.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
