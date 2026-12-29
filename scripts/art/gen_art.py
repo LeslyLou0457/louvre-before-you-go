@@ -3306,6 +3306,21 @@ g += S("M80,94 C85,91 90,91 95,93", "#6E6A64", 2.4, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9878")
 NEW["jamnitzer"] = (g, eyes(104, s=2.5, c="#3A2A20"), mouth(124, "#A0605A"))
 
+# --- Jan Baptist Xavery: after the anonymous drawn portrait of 1742 (Haags Gemeentearchief kl. A 2102;
+# Commons "Jan_Baptist_Xavery_(1697-1748).jpg"): long light wig to the shoulders, round clean-shaven
+# face, plain neckband, loose gown. The drawing has no colour: the tints are our choice.
+g = P(SH, "#7E8A9A")
+g += P(blob(66, 120, 16, 34, 460, .2, 8), "#CDBE9E") + P(blob(134, 120, 16, 34, 461, .2, 8), "#CDBE9E")
+g += P(NECK, "#EEC8A8")
+g += P("M88,144 L112,144 L110,152 L90,152Z", "#F6F2EA")
+g += P(FACE, "#F0CCAC")
+g += P("M64,98 C58,64 80,44 100,44 C120,44 142,64 136,98 C130,78 118,66 100,66 C82,66 70,78 64,98Z", "#CDBE9E")
+g += P(blob(80, 58, 11, 8, 462, .3, 8), "#CDBE9E") + P(blob(120, 58, 11, 8, 463, .3, 8), "#CDBE9E")
+g += S("M80,94 C85,91 90,91 95,93", "#8A7458", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#8A7458", 2.2, .85)
+g += E(84, 120, 5, 3, "#E8A898") + E(116, 120, 5, 3, "#E8A898")
+g += nose(116, "#D49A80")
+NEW["xavery"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

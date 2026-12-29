@@ -538,6 +538,7 @@
 //   schouten     Gerrit Schouten (imagined: no likeness known): curly hair, high collar, white cravat, blue tailcoat.
 //   roentgen     Abraham Roentgen (after the Juncker portrait): grey side-curled wig, ruddy face, brown coat.
 //   jamnitzer    Wenzel Jamnitzer (after the Neufchatel portrait, c. 1562): grey hair, very long beard, black gown.
+//   xavery       Jan Baptist Xavery (after the drawn portrait of 1742): long light wig, round face, loose gown.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

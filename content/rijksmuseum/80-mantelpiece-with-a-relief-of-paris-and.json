@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-mantelpiece-with-a-relief-of-paris-and",
+    "title": "Mantelpiece with a Relief of Paris and Oenone",
+    "artist": "Jan Baptist Xavery",
+    "year": "1739",
+    "image": "/images/rijksmuseum-mantelpiece-with-a-relief-of-paris-and.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "White Carrara marble and red-grey Belgian marble",
+    "dimensions": "461 × 252 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-1995-3--e25da859a1768a59f8c76db43dc60673"
+  },
+  "speakers": {
+    "xavery": {
+      "name": "Jan Baptist Xavery",
+      "kind": "artist",
+      "avatar": "xavery"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-mantelpiece-with-a-relief-of-paris-and-1",
+      "order": 1,
+      "title": "Names in a tree",
+      "start": "n1",
+      "narrator": "xavery",
+      "takeaway": "In 1739 Jan Baptist Xavery, a sculptor born in Antwerp, made this marble mantelpiece for the Leiden house of Diederik, Baron van Leyden. In the relief, the lovers Paris and Oenone carve their names in a tree.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-1995-3--e25da859a1768a59f8c76db43dc60673",
+        "https://www.rijksmuseum.nl/en/story/mantelpiece-relief-paris-oenone",
+        "https://en.wikipedia.org/wiki/Jan_Baptist_Xavery"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall marble fireplace with a carved panel above it. High up, a young couple and a tree.",
+          "voice": {
+            "speaker": "xavery",
+            "kind": "imagined",
+            "text": "I carved this for a baron's grand room in Leiden. Look up at the two lovers by the tree."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose house was it made for?",
+          "choices": [
+            {
+              "label": "The Prince of Orange",
+              "next": "b1a"
+            },
+            {
+              "label": "The city of Amsterdam",
+              "next": "b1b"
+            },
+            {
+              "label": "Diederik, Baron van Leyden, in Leiden",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Xavery did work for Prince William IV, but this mantelpiece was for Diederik, Baron van Leyden, in Leiden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Xavery worked on projects for Prince William IV.",
+            "truth": "Diederik, Baron van Leyden, in Leiden.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. It is in Amsterdam now, but it was made for the home of Diederik, Baron van Leyden, in Leiden.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is in Amsterdam today.",
+            "truth": "Diederik, Baron van Leyden, in Leiden.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was made in 1739 for the main room of his house in Leiden.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the relief, what is Paris doing?",
+          "choices": [
+            {
+              "label": "Carving names in a tree",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Playing the flute",
+              "next": "b2b"
+            },
+            {
+              "label": "Writing a letter",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The lovers Paris and Oenone carve their names in a tree.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is music in this mantelpiece, but up in the relief Paris is carving names in a tree.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Music-making figures are part of the mantelpiece.",
+            "truth": "Carving names in a tree.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. He is carving names in a tree, with Oenone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is busy with his hands.",
+            "truth": "Carving names in a tree.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was Xavery born?",
+          "choices": [
+            {
+              "label": "Leiden",
+              "next": "b3a"
+            },
+            {
+              "label": "Antwerp",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Rome",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He made this for a house in Leiden, but he was born in Antwerp and settled in The Hague.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mantelpiece was made for Leiden.",
+            "truth": "Antwerp.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He was born in Antwerp, trained there, and settled in The Hague."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He spent time in Rome, but he was born in Antwerp.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did spend time in Rome.",
+            "truth": "Antwerp.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
