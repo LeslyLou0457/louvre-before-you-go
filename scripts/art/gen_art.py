@@ -2521,6 +2521,19 @@ g += E(83, 118, 4.5, 2.8, "#D69A84") + E(117, 118, 4.5, 2.8, "#D69A84")
 g += nose(114, "#C6967A")
 NEW["miro"] = (g, eyes(104, s=2.8, c="#1E1614"), mouth(134, "#A8645C"))
 
+# --- Constantin Brancusi: photographs of the 1920s-50s in his Paris studio: thick grey-white hair,
+# long full bushy beard, heavy brows; white workman's smock.
+g = P(SH, "#E2DCCE") + S("M70,168 C80,176 120,176 130,168", "#C8C0B0", 1.6, .8) + P(NECK, "#D8B08C")
+g += P(FACE, "#DEB896")
+g += P("M64,100 C56,62 80,44 100,44 C122,44 146,62 136,100 C134,80 124,66 100,64 C78,66 66,80 64,100Z", "#B4B0A8")
+g += P(blob(70, 70, 10, 14, 1901, .3, 9), "#B4B0A8") + P(blob(130, 70, 10, 14, 1902, .3, 9), "#B4B0A8")
+g += P("M70,118 C70,140 78,170 100,184 C122,170 130,140 130,118 C124,128 116,132 100,132 C84,132 76,128 70,118Z", "#9E9A94")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#86827C")
+g += S("M80,140 C84,156 92,168 100,176", "#7A7670", 1.4, .7) + S("M120,140 C116,156 108,168 100,176", "#7A7670", 1.4, .7)
+g += S("M78,93 C84,88 91,88 96,92", "#8A8680", 4.0, .95) + S("M104,92 C109,88 116,88 122,93", "#8A8680", 4.0, .95)
+g += nose(114, "#B48A6A")
+NEW["brancusi"] = (g, eyes(104, s=2.6, c="#2A2420"), mouth(137, "#9A6A60"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
