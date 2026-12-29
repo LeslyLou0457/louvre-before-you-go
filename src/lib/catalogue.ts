@@ -117,6 +117,11 @@ export type Book = {
 const cache = new Map<string, Book>();
 
 /** One museum's book (the Louvre by default). */
+/** How many works the museum's book holds: 100 for most museums, fewer for a small one (the Van Gogh Museum's 47). */
+export function bookTotal(museum = "louvre"): number {
+  return getBook(museum).chapters.reduce((n, c) => n + c.works.length, 0);
+}
+
 export function getBook(museum = "louvre"): Book {
   const hit = cache.get(museum);
   if (hit) return hit;

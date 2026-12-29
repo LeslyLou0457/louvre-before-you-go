@@ -7,7 +7,7 @@ import { Avatar } from "@/doodles/avatars";
 import type { IndexArtist } from "@/lib/artist-index";
 import { theMuseum } from "@/lib/museums";
 
-export default function ArtistsEntry({ museum, artists, callName }: { museum: string; artists: IndexArtist[]; callName: string }) {
+export default function ArtistsEntry({ museum, artists, callName, total = 100 }: { museum: string; artists: IndexArtist[]; callName: string; total?: number }) {
   if (!artists.length) return null;
   const faces = artists.filter((a) => a.head).slice(0, 6);
   const names = faces.slice(0, 3).map((a) => a.name);
@@ -21,7 +21,7 @@ export default function ArtistsEntry({ museum, artists, callName }: { museum: st
           Meet the artists
         </h2>
         <p className="mt-1 text-[14px] leading-snug text-muted">
-          {artists.length} artists made {theMuseum(callName)}&apos;s 100: {names.join(", ")} and more. Pick a face, see every work of
+          {artists.length} artists made {theMuseum(callName)}&apos;s {total}: {names.join(", ")} and more. Pick a face, see every work of
           theirs in the book.
         </p>
         <span className="mt-3 flex items-center" aria-hidden="true">

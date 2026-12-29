@@ -5,6 +5,7 @@ import TabBar from "@/components/TabBar";
 import { BackDoodle, UnderlineDoodle } from "@/doodles";
 import { galleryStyle } from "@/doodles/gallery-style";
 import { getArtistIndex } from "@/lib/artist-index";
+import { bookTotal } from "@/lib/catalogue";
 import { bookParams, getMuseum } from "@/lib/museum-registry";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import { theMuseum } from "@/lib/museums";
@@ -38,7 +39,7 @@ export default async function ArtistsPage({ params }: MuseumParams) {
       <h1 className="mt-1 font-hand text-[2.5rem] font-bold leading-none">Meet the artists</h1>
       <UnderlineDoodle className="mt-1 h-3 w-44" />
       <p className="mt-2 text-[15.5px] leading-[1.55] text-[#3d3a35]">
-        {index.length} artists made {theMuseum(reg.callName)}&apos;s 100. Tap a face to meet the artist and see every work of theirs
+        {index.length} artists made {theMuseum(reg.callName)}&apos;s {bookTotal(museum)}. Tap a face to meet the artist and see every work of theirs
         in the book.
       </p>
 

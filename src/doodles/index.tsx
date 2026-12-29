@@ -413,6 +413,51 @@ export function RijksDoodle(p: DoodleProps) {
   );
 }
 
+/** The Van Gogh Museum's cover drawing: the Rietveld building with its band of windows, the oval exhibition wing, the glass entrance hall, sunflowers and almond blossom (approved mockup, 29 Dec 2026; decoration only). */
+export function VgmDoodle(p: DoodleProps) {
+  const glass = "#BFD8E0", band = "#2D4A6A", stone = "#B9C4C8";
+  const petals = (x: number, y: number, r: number) =>
+    [0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={x} cy={y - r} rx={r * 0.62} ry={r * 0.8} fill="#fbf7f1" transform={`rotate(${a} ${x} ${y})`} />);
+  const sun = (x: number, y: number) => (
+    <g>
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <ellipse key={a} cx={x} cy={y - 2.6} rx="1.1" ry="2" fill="#e89c12" transform={`rotate(${a} ${x} ${y})`} />)}
+      <circle cx={x} cy={y} r="1.6" fill="#6b4320" />
+    </g>
+  );
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* swirling sky */}
+      <path d="M4 15 C9 8 23 5 37 5.6 C48 6 58 8.4 59.8 13.2 C57 14.6 51 13.2 46 14.2 C39 15.6 32 14 25 15.2 C17 16.6 9 19.2 4 15 Z" fill="#9fcfcf" />
+      <path d="M10 11 q3 -3 6 -1 q2 2 -1 3 M40 9 q3 -3 6 -1" stroke="#4c9696" strokeWidth="0.7" fill="none" strokeLinecap="round" />
+      {/* the oval exhibition wing */}
+      <path d="M38 39 L38 25 Q48 20 59 25 L59 39 Z" fill={stone} />
+      <ellipse cx="48.5" cy="25" rx="10.5" ry="2.4" fill="#d3dbde" />
+      {/* the Rietveld building: a flat block with a band of windows */}
+      <rect x="6" y="20" width="28" height="19" fill="#ece8de" />
+      <rect x="5.4" y="18.6" width="29.2" height="1.8" fill="#5b5a58" />
+      <rect x="6" y="24" width="28" height="5" fill={band} />
+      {[10, 14, 18, 22, 26, 30].map((x) => <path key={x} d={`M${x} 24 v5`} stroke="#ece8de" strokeWidth="0.6" />)}
+      {/* the glass entrance hall between them */}
+      <path d="M30 39 L31.4 31 Q36 29 40.6 31 L42 39 Z" fill={glass} />
+      {/* almond blossom along the top left */}
+      <path d="M2 6 Q9 10 16 8 Q20 7 24 4" stroke="#3a2a20" strokeWidth="0.8" fill="none" strokeLinecap="round" />
+      {petals(6, 7.6, 1.6)}
+      {petals(13, 9, 1.8)}
+      {petals(20, 6.4, 1.5)}
+      {/* the ground band with sunflowers and the city's name */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#dfe9cf" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      {sun(9, 44)}
+      {sun(16, 46)}
+      {sun(49, 45)}
+      {sun(56, 43.6)}
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        AMSTERDAM
+      </text>
+    </Svg>
+  );
+}
+
 /** Hand-drawn underline under a headline. `draw`: it draws itself once, left to right. */
 export function UnderlineDoodle(p: DoodleProps & { draw?: boolean }) {
   const { draw, ...rest } = p;

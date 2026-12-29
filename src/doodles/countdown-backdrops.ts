@@ -24,6 +24,11 @@
 //                      windows and flower boxes, a slim gable house between
 //                      tag and TT, gulls, a canal with a houseboat, a brick
 //                      quay (approved Rijksmuseum mockup, 29 Dec 2026)
+//   vgm       Van Gogh almond-blossom sky: a blossom branch across the top,
+//                      one tall sunflower, the Rietveld building (a block
+//                      with a band of windows) and the Kurokawa wing (an
+//                      oval) behind TT, a wheat-field floor (approved Van
+//                      Gogh Museum mockup, 29 Dec 2026)
 
 import type { CatLook } from "@/lib/museums";
 
@@ -37,6 +42,7 @@ export const BACKDROP_SKY: Record<CatLook, string> = {
   newyork: "#262a45",
   beijing: "#2a6a73",
   amsterdam: "#34507e",
+  vgm: "#3f8a8c",
 };
 
 const r = (n: number) => n.toFixed(1);
@@ -203,7 +209,27 @@ function amsterdam(): string {
   return sky + row + slim + canal + quay;
 }
 
-const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam };
+function vgm(): string {
+  const DEEP = "#2d6f72", PALE = "#5ea3a2", WHEAT = "#e0b443", WHEAT2 = "#c9952c";
+  const twig = `<path d="M150,-2 Q200,30 246,24 Q284,20 322,34 M206,24 Q216,8 232,4 M262,22 Q270,36 286,42" stroke="#3a2a20" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  const fl = (x: number, y: number, rr: number) =>
+    Array.from({ length: 5 }, (_, i) => `<ellipse cx="${x}" cy="${r(y - rr)}" rx="${r(rr * 0.62)}" ry="${r(rr * 0.8)}" fill="#fbf7f1" transform="rotate(${i * 72} ${x} ${y})"/>`).join("") +
+    `<circle cx="${x}" cy="${y}" r="${r(rr * 0.36)}" fill="#e9a3a8"/>`;
+  const blossoms = [[178, 16, 6], [214, 26, 7], [232, 6, 5.5], [250, 24, 6.5], [282, 22, 6], [290, 42, 5], [308, 30, 6.5], [196, 8, 4.5]].map(([x, y, rr]) => fl(x, y, rr)).join("");
+  const sunflower =
+    `<path d="M150,190 Q146,140 152,84" stroke="#4f7d34" stroke-width="4" fill="none"/><path d="M149,150 Q132,140 128,126 Q142,130 149,142Z M151,120 Q168,112 172,98 Q158,102 151,114Z" fill="#5e8c3a"/>` +
+    Array.from({ length: 14 }, (_, i) => `<ellipse cx="152" cy="70" rx="4" ry="9" fill="${i % 2 ? "#f2b822" : "#e89c12"}" transform="rotate(${r(i * 25.7)} 152 82)"/>`).join("") +
+    `<circle cx="152" cy="82" r="8" fill="#6b4320"/>`;
+  const cube = `<rect x="248" y="50" width="72" height="130" fill="${DEEP}"/><rect x="248" y="70" width="72" height="18" fill="${PALE}"/><path d="M260,70 v18 M274,70 v18 M288,70 v18 M302,70 v18" stroke="${DEEP}" stroke-width="2"/><rect x="244" y="46" width="76" height="6" fill="#24595c"/>`;
+  const oval = `<rect x="168" y="84" width="84" height="96" fill="#4c9696"/><ellipse cx="210" cy="84" rx="44" ry="14" fill="#5aa4a3"/><path d="M168,104 Q210,116 252,104 M168,124 Q210,136 252,124" stroke="${PALE}" stroke-width="2.4" fill="none"/>`;
+  const ground =
+    `<path d="M2,180 Q160,172 318,180 L318,208 L2,208Z" fill="${WHEAT}"/>` +
+    Array.from({ length: 22 }, (_, i) => `<path d="M${8 + i * 14},${192 + (i % 3) * 5} q4,-6 8,-2" stroke="${WHEAT2}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("");
+  const swirl = `<path d="M24,26 q10,-10 22,-2 q8,8 -2,12 M60,16 q8,-6 14,0" stroke="${PALE}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  return oval + cube + twig + blossoms + sunflower + ground + swirl;
+}
+
+const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam, vgm };
 
 /** The panel: sky, city and ground, clipped to the rounded card, under paper grain. Needs `filters(u)` in defs. */
 export function countdownBackdrop(u: string, look: CatLook): string {

@@ -41,6 +41,8 @@ const leslyIntro = (callName: string, museum: string) =>
     ? `你好！Hello, friend! I'm Lesly, a UVA student on a semester in Beijing, and today I'll be your guide through the ${callName}'s treasures!`
     : museum === "rijksmuseum"
     ? `Hallo! I'm Lesly, a UVA student on a trip to Amsterdam, and your guide through the Rijksmuseum!`
+    : museum === "van-gogh-museum"
+    ? `Hallo! I'm Lesly, a UVA student on a trip to Amsterdam, and I'll walk with you through Vincent's life, one letter at a time!`
     : museum === "moma"
     ? `Hello! I'm Lesly, a UVA student on a weekend in New York, and your guide through modern art!`
     : `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
