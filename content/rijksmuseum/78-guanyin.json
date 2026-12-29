@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-guanyin",
+    "title": "Guanyin",
+    "artist": "Anonymous (Shanxi)",
+    "year": "c. 1100–1200",
+    "image": "/images/rijksmuseum-guanyin.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Willow and paulownia wood with paint and gilding",
+    "dimensions": "117 × 111 × 74 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/AK-MAK-84--f0a89d281d74f34cb0df0f13a22d4e00"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-guanyin-1",
+      "order": 1,
+      "title": "Moon in the water",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Guanyin, known in India as Avalokiteshvara, is the bodhisattva of compassion. This one sits at ease, as in the legend where he meditated on the moon reflected in water. Early Chinese images show Guanyin as a man; from about the 12th century Guanyin was more and more shown as a woman.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/AK-MAK-84--f0a89d281d74f34cb0df0f13a22d4e00",
+        "https://www.rijksmuseum.nl/en/story/guanyin-statue",
+        "https://en.wikipedia.org/wiki/Guanyin",
+        "https://www.verenigingrembrandt.nl/nl/kunst/bodhisattva-guanyin-1"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A figure sits at ease on a rock, one knee drawn up, an arm resting loosely on it. Traces of paint and gold still cling to the wood.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nobody knows who carved him. Look how calm that face is."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Guanyin is the bodhisattva of what?",
+          "choices": [
+            {
+              "label": "Wealth",
+              "next": "b1a"
+            },
+            {
+              "label": "War",
+              "next": "b1b"
+            },
+            {
+              "label": "Compassion",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. Guanyin is the bodhisattva of compassion.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The statue was once covered in gold.",
+            "truth": "Compassion.",
+            "evidence": "Rijksmuseum; Wikipedia; Vereniging Rembrandt."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. Guanyin is the bodhisattva of compassion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sits on a rock like a lookout.",
+            "truth": "Compassion.",
+            "evidence": "Rijksmuseum; Wikipedia; Vereniging Rembrandt."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Guanyin, called Avalokiteshvara in India, is the bodhisattva of compassion.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the legend, what was Guanyin meditating on, in this pose?",
+          "choices": [
+            {
+              "label": "The moon reflected in water",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A lotus flower",
+              "next": "b2b"
+            },
+            {
+              "label": "The rising sun",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was found meditating on the reflection of the moon in water, a Buddhist symbol.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. In the legend he meditated on the moon's reflection in water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Water plays a part in the legend.",
+            "truth": "The moon reflected in water.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It was the moon, reflected in water.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was something in the sky.",
+            "truth": "The moon reflected in water.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "This Guanyin is a man. How did Chinese images of Guanyin change?",
+          "choices": [
+            {
+              "label": "Guanyin became an animal",
+              "next": "b3a"
+            },
+            {
+              "label": "Guanyin was more and more shown as a woman",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Guanyin was shown older, with a long beard",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. From about the 12th century, Guanyin was more and more shown as a woman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Guanyin can take many forms.",
+            "truth": "More and more often shown as a woman.",
+            "evidence": "Wikipedia; Vereniging Rembrandt."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Early Chinese images are masculine; from about the 12th century Guanyin was more and more shown as a woman."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Guanyin did change, but into a woman, from about the 12th century.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Images of Guanyin did change over time.",
+            "truth": "More and more often shown as a woman.",
+            "evidence": "Wikipedia; Vereniging Rembrandt."
+          }
+        }
+      }
+    }
+  ]
+}

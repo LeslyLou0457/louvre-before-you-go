@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-two-temple-guardians",
+    "title": "Two Temple Guardians",
+    "artist": "Anonymous (Japan)",
+    "year": "c. 1300–1400",
+    "image": "/images/rijksmuseum-two-temple-guardians.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Wood with traces of polychromy",
+    "dimensions": "239.5 × 131.5 × 62 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/AK-RAK-2007-1-A--b8cced196476f97ecbec409e65ba07f1"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-two-temple-guardians-1",
+      "order": 1,
+      "title": "Open mouth, closed mouth",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These two 14th-century guardians once stood on either side of the entrance to the Iwayaji temple in Japan, to keep evil out. One \"speaks\" the first sound of the sacred script with his mouth open, the other the last with his mouth closed: together, everything. Their weapon, the vajra, is for crushing ignorance.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/AK-RAK-2007-1-A--b8cced196476f97ecbec409e65ba07f1",
+        "https://www.rijksmuseum.nl/en/story/two-temple-guardians",
+        "https://www.verenigingrembrandt.nl/nl/kunst/een-paar-tempelwachters",
+        "https://en.wikipedia.org/wiki/Nio_(Buddhism)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A muscled figure lunges forward, one arm raised, his face furious.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Nobody knows who carved this pair. They look terrifying, and that is the point."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did they once stand?",
+          "choices": [
+            {
+              "label": "Inside a samurai castle",
+              "next": "b1a"
+            },
+            {
+              "label": "At a temple entrance, one on each side",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Beside the Buddha, inside the main hall",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. They stood at the entrance of a Buddhist temple, the Iwayaji in western Japan.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look like warriors.",
+            "truth": "At the entrance of a temple, one on each side.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. They stood on either side of the entrance to the Iwayaji temple.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They guard the Buddha's temple, but from outside: they stood at the entrance gate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are guardians of the Buddha.",
+            "truth": "At the entrance of a temple, one on each side.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was their job?",
+          "choices": [
+            {
+              "label": "To keep evil out",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To collect money from visitors",
+              "next": "b2b"
+            },
+            {
+              "label": "To scare away birds",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. As guardians of the temple they had to keep evil away.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. They were there to keep evil out.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They stood where visitors came in.",
+            "truth": "To keep evil out.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Scaring is right, but not birds: they were there to keep evil out.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are meant to look terrifying.",
+            "truth": "To keep evil out.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One guardian has his mouth open, the other closed. Why?",
+          "choices": [
+            {
+              "label": "One is shouting, the other is sulking",
+              "next": "b3a"
+            },
+            {
+              "label": "One is eating, the other has finished",
+              "next": "b3b"
+            },
+            {
+              "label": "They make the first and last sound of a sacred script",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. They \"speak\" the first and the last sound of the sacred script.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Their faces look full of feeling.",
+            "truth": "First and last sound: together, everything.",
+            "evidence": "Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. The open mouth makes the first sound, \"a\"; the closed mouth makes the last.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An open mouth can mean eating.",
+            "truth": "First and last sound: together, everything.",
+            "evidence": "Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Together, the first and the last sound stand for every sound, and so for everything.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "They hold a ritual weapon, a vajra. What is it for?",
+          "choices": [
+            {
+              "label": "Hunting wild animals",
+              "next": "b4a"
+            },
+            {
+              "label": "Crushing ignorance",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Ringing a temple bell",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No. The vajra is for crushing ignorance.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is held like a club.",
+            "truth": "Crushing ignorance.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The vajra is used to crush stupidity: to destroy ignorance."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is a ritual object, but it is a weapon, used to crush ignorance.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a ritual object.",
+            "truth": "Crushing ignorance.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        }
+      }
+    }
+  ]
+}

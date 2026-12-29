@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-bust-of-william-iv",
+    "title": "Bust of William IV",
+    "artist": "Jan Baptist Xavery",
+    "year": "1733",
+    "image": "/images/rijksmuseum-bust-of-william-iv.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Terracotta",
+    "dimensions": "74 cm high",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-1959-78--08a439082980f531a08948204b3f947e"
+  },
+  "speakers": {
+    "xavery": {
+      "name": "Jan Baptist Xavery",
+      "kind": "artist",
+      "avatar": "xavery"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-bust-of-william-iv-1",
+      "order": 1,
+      "title": "A prince in clay",
+      "start": "n1",
+      "narrator": "xavery",
+      "takeaway": "Jan Baptist Xavery made a marble bust of Prince William IV in 1733, and in 1736 a bust of his wife, Princess Anne. William IV later became stadtholder. Xavery, born in Antwerp, worked in The Hague.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-1959-78--08a439082980f531a08948204b3f947e",
+        "https://www.rijksmuseum.nl/en/story/bust-of-william-the-forth",
+        "https://en.wikipedia.org/wiki/Jan_Baptist_Xavery"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young prince in armour and an ermine-lined cloak, the Order of the Garter on his chest, turns his head.",
+          "voice": {
+            "speaker": "xavery",
+            "kind": "imagined",
+            "text": "I worked in The Hague. I made the prince in marble, and later his wife."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Three years later, Xavery made a matching marble bust. Of whom?",
+          "choices": [
+            {
+              "label": "The prince's father",
+              "next": "b1a"
+            },
+            {
+              "label": "His wife, Princess Anne",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The King of England",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close, it was family, but it was his wife, Princess Anne.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a member of his family.",
+            "truth": "His wife, Princess Anne.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In 1736 Xavery made a bust of Princess Anne, whom William IV had married in 1734.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It was his wife, Princess Anne.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was someone important.",
+            "truth": "His wife, Princess Anne.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Prince William IV later become?",
+          "choices": [
+            {
+              "label": "King of the Netherlands",
+              "next": "b2a"
+            },
+            {
+              "label": "Governor of the East Indies",
+              "next": "b2b"
+            },
+            {
+              "label": "Stadtholder",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. He became stadtholder.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He wears royal regalia.",
+            "truth": "Stadtholder.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. He became stadtholder at home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He wears armour, like a commander.",
+            "truth": "Stadtholder.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Prince of Orange later became stadtholder: in 1747 The Hague celebrated his installation.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In which city did Xavery settle and work?",
+          "choices": [
+            {
+              "label": "The Hague",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Antwerp",
+              "next": "b3b"
+            },
+            {
+              "label": "Vienna",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Born in Antwerp, he settled in The Hague, where he made this bust."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was born in Antwerp, but he settled and worked in The Hague.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was born in Antwerp.",
+            "truth": "The Hague.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He passed through Vienna, but he settled in The Hague.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He travelled through Vienna.",
+            "truth": "The Hague.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

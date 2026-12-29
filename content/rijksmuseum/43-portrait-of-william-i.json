@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-william-i",
+    "title": "Portrait of William I, King of the Netherlands",
+    "artist": "Joseph Paelinck",
+    "year": "1819",
+    "image": "/images/rijksmuseum-portrait-of-william-i.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "227 × 155.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-1460--475e80f783c46edc9d16e2dc7fbba58b"
+  },
+  "speakers": {
+    "paelinck": {
+      "name": "Joseph Paelinck",
+      "kind": "artist",
+      "avatar": "paelinck"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-william-i-1",
+      "order": 1,
+      "title": "A king for Java",
+      "start": "n1",
+      "narrator": "paelinck",
+      "takeaway": "After Napoleon's fall, William became king of the Netherlands. In 1819 Joseph Paelinck painted him full length in a general's uniform under an ermine royal robe, pointing to a map of Java in the Dutch East Indies. From 1821 the portrait hung in the governor's palace there.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-1460--475e80f783c46edc9d16e2dc7fbba58b",
+        "https://www.rijksmuseum.nl/en/story/portrait-of-william-the-first",
+        "https://en.wikipedia.org/wiki/Portrait_of_William_I_of_the_Netherlands"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A king stands full length in a dark uniform, a heavy ermine-lined robe around him. His hand points to a map.",
+          "voice": {
+            "speaker": "paelinck",
+            "kind": "imagined",
+            "text": "Uniform, ermine and a map. Each tells you something about this king."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the king wear under his royal robe?",
+          "choices": [
+            {
+              "label": "A general's uniform",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A painter's smock",
+              "next": "b1b"
+            },
+            {
+              "label": "A judge's gown",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The full-dress uniform of a general, with the ermine royal cloak over it.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a painter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painter might have joked.",
+            "truth": "A general's uniform.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Dark, but military.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kings also stood for justice.",
+            "truth": "A general's uniform.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where is the map he points to?",
+          "choices": [
+            {
+              "label": "Amsterdam",
+              "next": "b2a"
+            },
+            {
+              "label": "Brazil",
+              "next": "b2b"
+            },
+            {
+              "label": "Java, in the Dutch East Indies",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Much further away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the Dutch capital.",
+            "truth": "Java, in the Dutch East Indies.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Brazil.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dutch maps often showed faraway lands.",
+            "truth": "Java.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The island was then part of the Dutch East Indies.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the portrait hang from 1821?",
+          "choices": [
+            {
+              "label": "In the royal palace in Amsterdam",
+              "next": "b3a"
+            },
+            {
+              "label": "In the governor's palace on Java",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In a church in Brussels",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It travelled much further.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Royal portraits often hang in palaces at home.",
+            "truth": "In the governor's palace on Java.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The king's portrait was sent to hang in the colony's seat of government."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not in a church.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Royal portraits were sometimes given to churches.",
+            "truth": "The governor's palace on Java.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

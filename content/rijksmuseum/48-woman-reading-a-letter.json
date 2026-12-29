@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-woman-reading-a-letter",
+    "title": "Woman Reading a Letter",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1663",
+    "image": "/images/rijksmuseum-woman-reading-a-letter.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "46.5 × 39 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-251--8e9e02c8045362ffb2171b2fb52953ba"
+  },
+  "speakers": {
+    "vermeer": {
+      "name": "Johannes Vermeer",
+      "kind": "artist",
+      "avatar": "vermeer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-woman-reading-a-letter-1",
+      "order": 1,
+      "title": "Blue from a stone",
+      "start": "n1",
+      "narrator": "vermeer",
+      "takeaway": "Vermeer painted this woman's jacket with expensive blue made from the stone lapis lazuli, and lit her from a window we never see. The map behind her shows Holland and West Friesland, a map he used in more than one painting. Studies of the paint show he first made her jacket wider.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-251--8e9e02c8045362ffb2171b2fb52953ba",
+        "https://www.rijksmuseum.nl/en/story/woman-reading-letter",
+        "https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-vermeer-woman-reading-letter",
+        "https://en.wikipedia.org/wiki/Woman_Reading_a_Letter_(Vermeer)",
+        "https://dailyartmagazine.com/johannes-vermeer-woman-reading-a-letter"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a blue jacket stands reading a letter. The light falls on her from a window we cannot see.",
+          "voice": {
+            "speaker": "vermeer",
+            "kind": "imagined",
+            "text": "The blue cost me dearly. It is ground from a precious stone."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did Vermeer use to make this blue?",
+          "choices": [
+            {
+              "label": "Blue flowers",
+              "next": "b1a"
+            },
+            {
+              "label": "The stone lapis lazuli",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Blue sea glass",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. It is a mineral, not a plant.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flowers can be blue.",
+            "truth": "He ground the stone lapis lazuli.",
+            "evidence": "Rijksmuseum; DailyArt Magazine."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He used the semiprecious stone lapis lazuli, an expensive material.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It is a stone, not glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Glass can be a deep blue too.",
+            "truth": "It is lapis lazuli, a semiprecious stone.",
+            "evidence": "Rijksmuseum; DailyArt Magazine."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the map on the wall show?",
+          "choices": [
+            {
+              "label": "Holland and West Friesland",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The whole world",
+              "next": "b2b"
+            },
+            {
+              "label": "A sea chart of Asia",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A printed map of the Dutch provinces of Holland and West Friesland, by Balthasar van Berckenrode, published by Willem Blaeu. Vermeer used the same map in more than one painting.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is a map of part of the Dutch Republic, not the world.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A map on a wall could show anywhere.",
+            "truth": "Holland and West Friesland.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It shows Dutch provinces.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A letter could come from far away.",
+            "truth": "Holland and West Friesland.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did studies of the paint reveal?",
+          "choices": [
+            {
+              "label": "A hidden man behind her",
+              "next": "b3a"
+            },
+            {
+              "label": "She first held a book, not a letter",
+              "next": "b3b"
+            },
+            {
+              "label": "Her jacket was first painted wider, maybe with fur",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No figure was found. The change was to her jacket.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hidden things under paint make good stories.",
+            "truth": "Her jacket was first wider.",
+            "evidence": "Rijksmuseum; DailyArt Magazine."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. The change was to her jacket.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer did change things as he worked.",
+            "truth": "Her jacket was first wider.",
+            "evidence": "Rijksmuseum; DailyArt Magazine."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Vermeer first painted a wider jacket, perhaps with fur, and then made it simpler."
+        }
+      }
+    }
+  ]
+}

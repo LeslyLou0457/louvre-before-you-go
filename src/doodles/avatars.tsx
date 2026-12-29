@@ -496,6 +496,51 @@
 //   popova       Liubov Popova, 1920s photograph: dark wavy bob, strong brows, wide smile; red pin for her textiles.
 //   seurat       Georges Seurat, 1888 photograph: curly dark hair piled high, full dark beard, white collar.
 //   dechirico    Giorgio de Chirico, Van Vechten photo 1936: broad clean-shaven face, grey-blond hair back, tweed jacket.
+//   asselijn     Jan Asselijn, Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553): tall black hat, wavy brown hair, white collar.
+//   hals         Frans Hals, after copies of a lost portrait (Van Noorde mezzotint, Rijksmuseum RP-P-1908-391): black hat, wavy hair, white collar.
+//   steen        Jan Steen, Self-Portrait (c. 1670, Rijksmuseum SK-A-383): long dark hair, round clean-shaven face, white bands.
+//   pieneman     Jan Willem Pieneman, portrait prints (Rijksmuseum RP-P-1905-3813): grey-brown wavy hair, side whiskers, black stock.
+//   avercamp     Hendrick Avercamp, imagined portrait (no likeness survives): winter cap, small ruff, red cheeks, scarf.
+//   ruisdael     Jacob van Ruisdael, imagined portrait (no reliable likeness): long dark hair, thin moustache, tasselled collar.
+//   schwartze    Thérèse Schwartze, her pastel self-portraits (Rijksmuseum RP-T-2023-36): auburn curls piled up, pince-nez, ochre jacket.
+//   breitner     George Hendrik Breitner, self-portrait drawing (RP-T-1948-624) and Witsen's etching: short dark beard, bowler hat.
+//   key          Adriaen Thomasz Key, imagined portrait (no reliable likeness): black cap, small ruff, short brown beard.
+//   coorte       Adriaen Coorte, imagined portrait (no likeness survives): long brown curled wig, white cravat.
+//   vandevenne   Adriaen van de Venne, after his self-portrait engraved by Hollar: curly brown hair, high forehead, moustache, goatee.
+//   berckheyde   Gerrit Berckheyde, after Job Berckheyde's portrait (Frans Hals Museum): long dark hair, clean-shaven, broad white collar.
+//   metsu        Gabriël Metsu, after his self-portrait with his wife: broad black hat, long brown hair, thin moustache.
+//   saenredam    Pieter Saenredam, after Jacob van Campen's drawing (1628): tousled brown hair, clean-shaven, white ruff.
+//   beuckelaer   Joachim Beuckelaer, after his engraved portrait (RP-P-1907-353): balding, long pointed beard.
+//   vanderhelst  Bartholomeus van der Helst, after his self-portrait (1667): long grey-brown hair, thin moustache, smiling.
+//   dehooch      Pieter de Hooch, after the Rijksmuseum's possible self-portrait (SK-A-181): long brown hair, square collar.
+//   hondecoeter  Melchior d'Hondecoeter, after the Houbraken portrait drawing (RP-T-1897-A-3432): light-brown curled wig, cravat.
+//   israels      Jozef Israëls, after studio photographs (RP-F-00-20): balding, white hair and full white beard.
+//   terborch     Gerard ter Borch, after his self-portrait (Mauritshuis): long dark curls, thin moustache, cravat.
+//   delelie      Adriaan de Lelie, after a portrait drawing (RP-T-00-3160): white powdered hair, round face.
+//   post         Frans Post, after Frans Hals's portrait (engraved, RP-P-OB-60): tall black hat, curly hair.
+//   vanvianen    Adam van Vianen, after the engraved portrait (RP-P-OB-47): dark hair, greying beard, millstone ruff.
+//   paelinck     Joseph Paelinck, after lithographed portraits (RP-P-OB-40): curly dark hair, sideburns, high collar.
+//   schardt      Johan Gregor van der Schardt, after his own painted terracotta bust (BK-2000-17): dark beard, bare shoulders.
+//   schalcken    Godfried Schalcken, after Schenk's mezzotint of his self-portrait (RP-P-1907-1370): curled periwig, red cloak.
+//   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
+//   verhulst     Rombout Verhulst, IMAGINED: no portrait found; Flemish sculptor of the 1670s.
+//   verspronck   Johannes Verspronck, IMAGINED: no portrait found; Haarlem portraitist of the 1640s.
+//   heda         Willem Claesz Heda, IMAGINED: no portrait found; Haarlem still-life painter of the 1630s.
+//   cuyp         Aelbert Cuyp, after Maurin's 19th-century lithograph (RP-P-OB-40.629): long brown hair, lace collar.
+//   lucas        Lucas van Leyden, after Stock's engraving of his painted self-portrait (RP-P-H-H-1250): black beret.
+//   jacobcornelisz Jacob Cornelisz van Oostsanen, after the Rijksmuseum portrait SK-A-1405: huge black beret, fur collar.
+//   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
+//   dirckhals    Dirck Hals (imagined: no likeness known): low plumed hat, red doublet, lace collar.
+//   florisvandijck Floris van Dijck, after Hondius's engraving of 1610 (RP-P-1940-502): ruff, pointed beard.
+//   everdingen   Caesar van Everdingen (imagined: no likeness known): long dark hair, white falling band.
+//   both         Jan Both, after Meyssens's print after Willaerts, 1649 (RP-P-OB-61.246): wavy hair, moustache.
+//   vanmour      Jean Baptiste Vanmour (imagined: no likeness known): full-bottomed wig, red coat.
+//   schouten     Gerrit Schouten (imagined: no likeness known): curly hair, high collar, white cravat, blue tailcoat.
+//   roentgen     Abraham Roentgen (after the Juncker portrait): grey side-curled wig, ruddy face, brown coat.
+//   jamnitzer    Wenzel Jamnitzer (after the Neufchatel portrait, c. 1562): grey hair, very long beard, black gown.
+//   xavery       Jan Baptist Xavery (after the drawn portrait of 1742): long light wig, round face, loose gown.
+//   troost       Cornelis Troost (after his self-portrait of 1745): white curled wig, white cravat, blue-grey coat.
+//   cornelisvanhaarlem Cornelis Cornelisz. van Haarlem (after the Hondius print, 1610): dark hair, small beard, millstone ruff.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
@@ -520,8 +565,8 @@ const INK = "#1f1f1f";
 type Drawing = { body: string; eyes: string; mouth: string; mouthOpen: string };
 
 const AVATARS: Record<AvatarId, Drawing> = { ...HEADS, guide: leslyAvatar("lesly") };
-/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi, her porcelain headscarf at the Palace Museum, her Boogie Woogie headscarf at MoMA). */
-const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence"), beijing: leslyAvatar("leslycn", "beijing"), newyork: leslyAvatar("leslyny", "newyork") };
+/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi, her porcelain headscarf at the Palace Museum, her Boogie Woogie headscarf at MoMA, her own turban with a tulip at the Rijksmuseum). */
+const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence"), beijing: leslyAvatar("leslycn", "beijing"), newyork: leslyAvatar("leslyny", "newyork"), amsterdam: leslyAvatar("leslynl", "amsterdam") };
 
 /** The part of the 200-unit drawing that fills the circle. Lesly's ears and wrap need more room. */
 const VIEW: Partial<Record<AvatarId, string>> = { guide: "translate(32 32) scale(0.37) translate(-100 -106)" };

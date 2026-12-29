@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-first-day-of-school",
+    "title": "The First Day of School",
+    "artist": "Jean Baptiste Vanmour",
+    "year": "c. 1720–c. 1737",
+    "image": "/images/rijksmuseum-the-first-day-of-school.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "38.5 × 53 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2005--444b9f05840eb831c27b68e16ecfee25"
+  },
+  "speakers": {
+    "vanmour": {
+      "name": "Jean Baptiste Vanmour",
+      "kind": "artist",
+      "avatar": "vanmour"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-first-day-of-school-1",
+      "order": 1,
+      "title": "School day in Istanbul",
+      "start": "n1",
+      "narrator": "vanmour",
+      "takeaway": "Jean Baptiste Vanmour painted everyday life in Istanbul, here a mother bringing her daughter to school. The Dutch ambassador Cornelis Calkoen collected his \"Turkish paintings\", and Vanmour also painted Calkoen's audience with Sultan Ahmed III in 1727. Those paintings are now in the Rijksmuseum.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2005--444b9f05840eb831c27b68e16ecfee25",
+        "https://www.rijksmuseum.nl/en/story/first-day-school",
+        "https://www.rijksmuseum.nl/en/collection/object/Ambassadeur-Cornelis-Calkoen-op-audientie-bij-sultan-Ahmed-III--8788c91c96969b8d504362fe386ef302",
+        "https://en.wikipedia.org/wiki/Jean_Baptiste_Vanmour"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A mother in colourful clothes walks her little daughter to school. A group of women goes with them, and a servant carries the girl's things.",
+          "voice": {
+            "speaker": "vanmour",
+            "kind": "imagined",
+            "text": "I painted the people of Istanbul: their clothes, their customs, a little girl's first day at school."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In which city does this first day of school take place?",
+          "choices": [
+            {
+              "label": "Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "Cairo",
+              "next": "b1b"
+            },
+            {
+              "label": "Istanbul",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The painting belonged to a Dutch ambassador, but the scene is in Istanbul.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A Dutch ambassador collected it.",
+            "truth": "Istanbul.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. The women are Turkish, and the city is Istanbul.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Their clothes look Eastern.",
+            "truth": "Istanbul.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Vanmour lived and worked in Istanbul, then called Constantinople, the capital of the Ottoman Empire.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who collected Vanmour's paintings like this one and brought them to the Netherlands?",
+          "choices": [
+            {
+              "label": "Cornelis Calkoen, the Dutch ambassador to the sultan",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The sultan himself",
+              "next": "b2b"
+            },
+            {
+              "label": "The girl's family, as a keepsake",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Calkoen collected Vanmour's \"Turkish paintings\". After his death the collection stayed together and is now in the Rijksmuseum.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Vanmour painted the sultan receiving the ambassador, but the collector was Calkoen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vanmour painted the sultan.",
+            "truth": "Ambassador Cornelis Calkoen.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. The paintings were collected by the Dutch ambassador.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows a family moment.",
+            "truth": "Ambassador Cornelis Calkoen.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1727 Vanmour painted the Dutch ambassador's audience with which ruler?",
+          "choices": [
+            {
+              "label": "Louis XV, King of France",
+              "next": "b3a"
+            },
+            {
+              "label": "Sultan Ahmed III",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Prince of Orange",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. The audience was with the Ottoman sultan in Istanbul.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vanmour came from a town that belonged to France.",
+            "truth": "Sultan Ahmed III.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Vanmour went into the palace with the ambassador and painted Calkoen giving his speech before Sultan Ahmed III."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. Calkoen was the Dutch envoy to the Ottoman sultan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Calkoen was a Dutch ambassador.",
+            "truth": "Sultan Ahmed III.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

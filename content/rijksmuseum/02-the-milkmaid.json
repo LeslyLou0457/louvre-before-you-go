@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-milkmaid",
+    "title": "The Milkmaid",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1660",
+    "image": "/images/rijksmuseum-the-milkmaid.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "45.5 × 41 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2344--42dd0e658c2979aec8e144d2357c55c0"
+  },
+  "speakers": {
+    "vermeer": {
+      "name": "Johannes Vermeer",
+      "kind": "artist",
+      "avatar": "vermeer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-milkmaid-1",
+      "order": 1,
+      "title": "Everything still but the milk",
+      "start": "n1",
+      "narrator": "vermeer",
+      "takeaway": "Vermeer made a kitchen maid pouring milk into a monumental picture. Light falls on the bread as hundreds of small dots of paint, and tiny flaws such as a cracked window pane make the room feel real. He painted daily life in his home town, Delft.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2344--42dd0e658c2979aec8e144d2357c55c0",
+        "https://www.rijksmuseum.nl/en/story/10-things-about-johannes-vermeer",
+        "https://www.rijksmuseum.nl/en/story/extraordinary-ordinary",
+        "https://en.wikipedia.org/wiki/The_Milkmaid_(Vermeer)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman pours milk, absorbed in her work. Apart from the thin stream of milk, nothing moves. She stands like a statue in the brightly lit room.",
+          "voice": {
+            "speaker": "vermeer",
+            "kind": "imagined",
+            "text": "One woman, one jug, one window. Watch the milk: it is the only thing moving."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The painting is called The Milkmaid. Who is she really?",
+          "choices": [
+            {
+              "label": "A farm girl who milks the cows",
+              "next": "b1a"
+            },
+            {
+              "label": "The lady of the house, cooking for her family",
+              "next": "b1b"
+            },
+            {
+              "label": "A maidservant, a kitchen maid at work in a house",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is what the title suggests.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A milkmaid, in the old sense, milked cows.",
+            "truth": "She is a maidservant, a kitchen maid working in a house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Her clothes say she works there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is the only person in the kitchen.",
+            "truth": "A maidservant, with a work apron and her sleeves pushed up.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. In Vermeer's day she would have been called a kitchen maid. Look at her linen cap, blue apron and pushed-up work sleeves.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the bread and the basket. How did Vermeer paint the light on them?",
+          "choices": [
+            {
+              "label": "With hundreds of small dots of paint",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "With gold leaf laid on the paint",
+              "next": "b2b"
+            },
+            {
+              "label": "By tracing a photograph",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The light seems to sparkle on the crusts and the woven basket, made of little dots of colour.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No metal, only paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bread really does glitter.",
+            "truth": "Small dots of paint.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Photography did not exist yet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture looks almost like a photo.",
+            "truth": "He built up the light with small dots of paint.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vermeer placed every object with great care: the jug, the bread, the basket, the woman. The picture is carefully balanced.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which small flaw makes the room look real?",
+          "choices": [
+            {
+              "label": "A mouse under the table",
+              "next": "b3a"
+            },
+            {
+              "label": "A crack in one of the window panes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Spilt milk on the floor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "There is no mouse.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kitchens had mice, and Dutch painters liked small animals.",
+            "truth": "A crack in one window pane.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. One pane of the window is cracked. Mould stains on the whitewashed wall add to the feeling that this is a real room.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She is careful: nothing is spilt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pouring milk often ends in a spill.",
+            "truth": "A cracked window pane.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Vermeer painted ordinary days in one town. Which?",
+          "choices": [
+            {
+              "label": "Amsterdam",
+              "next": "b4a"
+            },
+            {
+              "label": "Antwerp",
+              "next": "b4b"
+            },
+            {
+              "label": "Delft, his home town",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Amsterdam, though the painting is there today.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Milkmaid hangs in Amsterdam.",
+            "truth": "Delft, his home town.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Antwerp was famous for kitchen scenes, not Vermeer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Antwerp painters made many kitchen and market scenes with maids.",
+            "truth": "Delft.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Vermeer specialised in painting daily life in his home town, Delft."
+        }
+      }
+    }
+  ]
+}

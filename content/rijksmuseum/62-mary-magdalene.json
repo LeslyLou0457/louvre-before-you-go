@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-mary-magdalene",
+    "title": "Mary Magdalene",
+    "artist": "Jan van Scorel",
+    "year": "c. 1530",
+    "image": "/images/rijksmuseum-mary-magdalene.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "66.3 × 76 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-372--9f57e2dc4c3c546e1ddef2246281e0dd"
+  },
+  "speakers": {
+    "scorel": {
+      "name": "Jan van Scorel",
+      "kind": "artist",
+      "avatar": "scorel"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-mary-magdalene-1",
+      "order": 1,
+      "title": "Italy comes north",
+      "start": "n1",
+      "narrator": "scorel",
+      "takeaway": "Jan van Scorel travelled to Venice, Jerusalem and Rome, where the Dutch pope Adrian VI put him in charge of the Vatican's antiquities. He brought the Italian manner home to the northern Netherlands. Whether his companion Agatha van Schoonhoven posed for this Magdalene is an old idea that scholars question.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-372--9f57e2dc4c3c546e1ddef2246281e0dd",
+        "https://www.rijksmuseum.nl/en/story/mary-magdalene",
+        "https://www.dbnl.org/tekst/mand001schi01_01/mand001schi01_01_0222.php",
+        "https://en.wikipedia.org/wiki/Jan_van_Scorel"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in rich, glowing clothes sits before a wide landscape and turns to look at you. She holds a small jar.",
+          "voice": {
+            "speaker": "scorel",
+            "kind": "imagined",
+            "text": "I drew the statues and paintings of Rome, then carried what I learned home to the North."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Scorel learn the Italian look you see in her clothes?",
+          "choices": [
+            {
+              "label": "On his long stay in Italy, in Venice and Rome",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In Nuremberg, with Albrecht Dürer",
+              "next": "b1b"
+            },
+            {
+              "label": "He never travelled: he copied it from books",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He spent years in Venice and Rome, and Italian painting shaped his style.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He did stop in Nuremberg on his way south, but the Italian manner came from Venice and Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did visit Nuremberg.",
+            "truth": "Venice and Rome.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. He made a long journey to Italy and the Holy Land.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He spent most of his life in the northern Netherlands.",
+            "truth": "Venice and Rome.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In Rome, what job did the Dutch pope Adrian VI give him?",
+          "choices": [
+            {
+              "label": "Painter of the Sistine Chapel",
+              "next": "b2a"
+            },
+            {
+              "label": "Keeper of the pope's library",
+              "next": "b2b"
+            },
+            {
+              "label": "Overseer of the Vatican's ancient sculptures",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. He looked after the pope's antiquities.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He worked for the pope in Rome.",
+            "truth": "Overseer of the antiquities in the Belvedere.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close: he did look after a papal collection, but it was of ancient sculpture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looked after a papal collection.",
+            "truth": "Overseer of the antiquities in the Belvedere.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Adrian VI, born in Utrecht, put him in charge of the antiquities in the Belvedere.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was this Magdalene painted from Scorel's companion, Agatha van Schoonhoven?",
+          "choices": [
+            {
+              "label": "Yes, it is her exact portrait",
+              "next": "b3a"
+            },
+            {
+              "label": "Perhaps, but it is uncertain",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No, he never painted real people",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Older writers thought so, but the Rijksmuseum's catalogue argues against an exact likeness.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She looks like a real person, and she looks at us.",
+            "truth": "An old idea, now questioned.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. Scorel lived with Agatha for many years, and she may have posed for some of his women. Older writers saw her in this Magdalene; the Rijksmuseum's catalogue argues it is not an exact likeness."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He left many portraits; even the pope sat for him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a saint, not a sitter.",
+            "truth": "An old idea, now questioned.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

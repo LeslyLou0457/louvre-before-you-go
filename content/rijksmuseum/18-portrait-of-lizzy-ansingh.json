@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-lizzy-ansingh",
+    "title": "Portrait of Lizzy Ansingh",
+    "artist": "Thérèse Schwartze",
+    "year": "1902",
+    "image": "/images/rijksmuseum-portrait-of-lizzy-ansingh.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "78 × 62 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4700--8bfc9e2c1ededf49efd6b5b59761d8d4"
+  },
+  "speakers": {
+    "schwartze": {
+      "name": "Thérèse Schwartze",
+      "kind": "artist",
+      "avatar": "schwartze",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-lizzy-ansingh-1",
+      "order": 1,
+      "title": "My niece, the painter",
+      "start": "n1",
+      "narrator": "schwartze",
+      "takeaway": "Thérèse Schwartze was the most sought-after portrait painter of Amsterdam's high society, yet she liked painting the people closest to her best. In 1902 she painted her niece Lizzy Ansingh, a painter too, whom she had taught to draw: strong light and dark, lively brushwork and a fiery red against green.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4700--8bfc9e2c1ededf49efd6b5b59761d8d4",
+        "https://www.rijksmuseum.nl/en/story/portrait-of-lizzy-ansingh",
+        "https://en.wikipedia.org/wiki/Th%C3%A9r%C3%A8se_Schwartze",
+        "https://en.wikipedia.org/wiki/Lizzy_Ansingh"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in green looks out from the shadows, a flash of red at her throat.",
+          "voice": {
+            "speaker": "schwartze",
+            "kind": "imagined",
+            "text": "I painted the rich of Amsterdam for a living. For love, I painted my family."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Lizzy Ansingh to the painter?",
+          "choices": [
+            {
+              "label": "Her niece, and a painter herself",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Her daughter",
+              "next": "b1b"
+            },
+            {
+              "label": "A rich client",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Lizzy was Thérèse's niece, and she grew up to be a painter too.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Family, but one step further.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were very close.",
+            "truth": "Her niece.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Family, not a client.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most of Schwartze's sitters were wealthy clients.",
+            "truth": "Her niece and fellow artist.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who were most of Schwartze's sitters?",
+          "choices": [
+            {
+              "label": "Fishermen and farmers from the countryside",
+              "next": "b2a"
+            },
+            {
+              "label": "Only the royal family",
+              "next": "b2b"
+            },
+            {
+              "label": "Amsterdam's high society, who sought her out",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Wealthy city people.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Dutch painters of her time painted country people.",
+            "truth": "Amsterdam's high society.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A wider circle than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous portraitists often worked for courts.",
+            "truth": "Mostly Amsterdam's elite.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She was the most sought-after portraitist of Dutch high society, and her portraits are mostly of Amsterdam's elite.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Of all her portraits, the museum counts this one of her niece among her best.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How does the painting create its mood?",
+          "choices": [
+            {
+              "label": "Soft, even light with every detail sharp",
+              "next": "b3a"
+            },
+            {
+              "label": "Strong light and dark, and energetic brushwork with a fiery red on green",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Gold leaf around the figure, like an icon",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Strong contrast instead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many society portraits were smooth and evenly lit.",
+            "truth": "Strong light and dark, with lively brushwork.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The contrast makes it intimate, while the lively strokes and the red accent give it a powerful aura."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No gold leaf.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some painters around 1900 did use gold.",
+            "truth": "Light, shadow and lively brushwork.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

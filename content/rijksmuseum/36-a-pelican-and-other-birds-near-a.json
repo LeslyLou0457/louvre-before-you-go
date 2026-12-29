@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-a-pelican-and-other-birds-near-a",
+    "title": "A Pelican and other Birds near a Pool, Known as 'The Floating Feather'",
+    "artist": "Melchior d'Hondecoeter",
+    "year": "c. 1680",
+    "image": "/images/rijksmuseum-a-pelican-and-other-birds-near-a.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "159 × 144 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-175--01bb30d2f6e625c798fcc40e8dd554de"
+  },
+  "speakers": {
+    "hondecoeter": {
+      "name": "Melchior d'Hondecoeter",
+      "kind": "artist",
+      "avatar": "hondecoeter"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-a-pelican-and-other-birds-near-a-1",
+      "order": 1,
+      "title": "The bird painter",
+      "start": "n1",
+      "narrator": "hondecoeter",
+      "takeaway": "Around 1680 Melchior d'Hondecoeter, the bird painter of his age, painted a pelican with ducks, geese and exotic birds, a cassowary, a flamingo and a crowned crane, for a palace of the Dutch ruler William III. One tiny feather floating on the water gave the painting its popular name.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-175--01bb30d2f6e625c798fcc40e8dd554de",
+        "https://www.rijksmuseum.nl/en/story/pelican-and-other-birds",
+        "https://en.wikipedia.org/wiki/The_Floating_Feather"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big white pelican stands by a pool. Around it: ducks, geese, a flamingo, a crane and a strange dark bird.",
+          "voice": {
+            "speaker": "hondecoeter",
+            "kind": "imagined",
+            "text": "Birds were my whole trade. Look at the pelican's feathers: not one white is like another."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was the painting made for?",
+          "choices": [
+            {
+              "label": "A zoo in Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "A bird dealer's shop sign",
+              "next": "b1b"
+            },
+            {
+              "label": "The Dutch ruler, William III, for one of his palaces",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a zoo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is full of exotic birds.",
+            "truth": "A palace of William III.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Far too grand for a shop.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows many kinds of birds, like a catalogue.",
+            "truth": "A palace of the country's ruler.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was probably made for Het Loo, the palace of William and Mary.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which of these birds is in the painting?",
+          "choices": [
+            {
+              "label": "A cassowary",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A peacock",
+              "next": "b2b"
+            },
+            {
+              "label": "A penguin",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The big dark bird behind the pelican is a cassowary, near a flamingo and a black crowned crane.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Peacocks were popular in grand gardens and paintings.",
+            "truth": "A cassowary, a flamingo and a crowned crane.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No penguins.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a scene of water birds.",
+            "truth": "A cassowary, a flamingo and a crowned crane.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is it called \"The Floating Feather\"?",
+          "choices": [
+            {
+              "label": "The painter signed with a feather",
+              "next": "b3a"
+            },
+            {
+              "label": "A single feather floats on the water, painted in fine detail",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The pelican is losing its feathers",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a signature.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes hid signs of themselves.",
+            "truth": "A finely painted feather floats on the water.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Look on the pool's surface. The detail was so admired that the nickname replaced the real title."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The pelican is in fine shape.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A loose feather must come from somewhere.",
+            "truth": "The name comes from the single feather on the water.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

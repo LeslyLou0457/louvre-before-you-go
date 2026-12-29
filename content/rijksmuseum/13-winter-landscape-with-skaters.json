@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-winter-landscape-with-skaters",
+    "title": "Winter Landscape with Skaters",
+    "artist": "Hendrick Avercamp",
+    "year": "c. 1608",
+    "image": "/images/rijksmuseum-winter-landscape-with-skaters.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "77.3 × 131.9 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1718--918895dc18da94e357c6763adda8882f"
+  },
+  "speakers": {
+    "avercamp": {
+      "name": "Hendrick Avercamp",
+      "kind": "artist",
+      "avatar": "avercamp"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-winter-landscape-with-skaters-1",
+      "order": 1,
+      "title": "A whole winter on one panel",
+      "start": "n1",
+      "narrator": "avercamp",
+      "takeaway": "Around 1608 Avercamp painted a frozen river from high up, so we can see hundreds of people at once, skating for fun or working out of necessity, down to a dead horse in the corner. He made his winter scenes in the studio from sketches, so popular that he painted them even in summer.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1718--918895dc18da94e357c6763adda8882f",
+        "https://www.rijksmuseum.nl/en/story/winter-landscape-skaters",
+        "https://en.wikipedia.org/wiki/Winter_Landscape_with_Skaters",
+        "https://en.wikipedia.org/wiki/Hendrick_Avercamp"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A frozen river under a pale sky, and people everywhere: skating, falling, chatting, pulling sledges.",
+          "voice": {
+            "speaker": "avercamp",
+            "kind": "imagined",
+            "text": "Climb up with me and look down. Everybody in town is on the ice today."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How does Avercamp fit so many people in?",
+          "choices": [
+            {
+              "label": "He painted them all very tiny, as dots",
+              "next": "b1a"
+            },
+            {
+              "label": "He glued several smaller paintings together",
+              "next": "b1b"
+            },
+            {
+              "label": "He looks down from high up, with a high horizon, like a sampler of winter life",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They are small, but each is a little figure with a story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many figures are small in the distance.",
+            "truth": "A high viewpoint shows the whole scene at once.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is one panel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like many scenes in one.",
+            "truth": "One panel, seen from high up.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. From a high viewpoint the whole river spreads out before us, full of people.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the bottom left corner. What grim detail did Avercamp include?",
+          "choices": [
+            {
+              "label": "A dead horse, with crows and a dog feeding on it",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A skater who has fallen through the ice",
+              "next": "b2b"
+            },
+            {
+              "label": "A gallows",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Not everyone survived the harsh winter: a horse has frozen to death.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look again: an animal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Thin ice was a real danger.",
+            "truth": "The carcass of a horse, with a dog and crows.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not in this picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some old landscapes do show gallows.",
+            "truth": "A dead horse.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Not everyone is out for fun. Some people work on the ice: fishermen try to free a sailing boat frozen in the river.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Avercamp paint his winter scenes?",
+          "choices": [
+            {
+              "label": "Out on the ice, with his easel frozen in",
+              "next": "b3a"
+            },
+            {
+              "label": "In his studio, from winter sketches, sometimes even in summer",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From memory only, years after one cold winter",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not on the ice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scenes look painted on the spot.",
+            "truth": "In his studio, from sketches.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His winter landscapes were so popular that he painted them all year round, working from drawings made in the cold."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He worked from sketches.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Winters were harsh in those years, and people remembered them.",
+            "truth": "Studio work from sketches.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

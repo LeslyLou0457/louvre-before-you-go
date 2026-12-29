@@ -16,10 +16,11 @@ export const metadata: Metadata = {
 /** Where each pin's name sits beside its dot, so close pins don't collide. */
 const LABEL_OFFSET: Record<string, { dx: string; dy: string }> = {
   louvre: { dx: "-58px", dy: "-26px" },
-  uffizi: { dx: "8px", dy: "6px" },
+  uffizi: { dx: "-50px", dy: "9px" },
   nga: { dx: "-40px", dy: "10px" },
   moma: { dx: "-6px", dy: "-28px" },
-  "palace-museum": { dx: "-96px", dy: "-30px" },
+  "palace-museum": { dx: "-112px", dy: "16px" },
+  rijksmuseum: { dx: "6px", dy: "-22px" },
 };
 
 /** The row titles from the approved mockup: the short name, spelled out where it is only initials. */

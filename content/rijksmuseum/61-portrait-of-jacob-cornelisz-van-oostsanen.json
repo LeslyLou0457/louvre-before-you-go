@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-jacob-cornelisz-van-oostsanen",
+    "title": "Portrait of Jacob Cornelisz van Oostsanen",
+    "artist": "Workshop of Jacob Cornelisz van Oostsanen",
+    "year": "c. 1533",
+    "image": "/images/rijksmuseum-portrait-of-jacob-cornelisz-van-oostsanen.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "37.8 × 29.4 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1405--a4cb22ad2b3d04e3b84be97f1373363a"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-jacob-cornelisz-van-oostsanen-1",
+      "order": 1,
+      "title": "Jacob of Amsterdam",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Jacob Cornelisz, born in Oostsanen, became one of the first important artists in Amsterdam. He designed woodcuts as well as paintings and ran a busy workshop, where the young Jan van Scorel worked. His monogram ends \"v A\", for \"van Amsterdam\".",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1405--a4cb22ad2b3d04e3b84be97f1373363a",
+        "https://www.rijksmuseum.nl/en/story/portrait-jacob-cornelisz-oostsanen",
+        "https://www.dbnl.org/tekst/mand001schi01_01/mand001schi01_01_0190.php",
+        "https://www.dbnl.org/tekst/mand001schi01_01/mand001schi01_01_0222.php",
+        "https://en.wikipedia.org/wiki/Jacob_Cornelisz_van_Oostsanen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a huge black beret looks straight at you. On a scrap of paper beside him: a monogram and the year 1533.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He came from a village north of Amsterdam and made his name in the city. Look at his little paper: it says so."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "His monogram ends with \"v A\". What does it stand for?",
+          "choices": [
+            {
+              "label": "Anno, \"in the year\"",
+              "next": "b1a"
+            },
+            {
+              "label": "\"van Amsterdam\", of Amsterdam",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "\"Artist\"",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A date does follow, but \"v A\" means \"van Amsterdam\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The year 1533 is written right below it.",
+            "truth": "\"van Amsterdam\", of Amsterdam.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He lived and worked in Amsterdam, and is sometimes called Jacob Cornelisz van Amsterdam.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It names his city.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sits beside the painter's own face.",
+            "truth": "\"van Amsterdam\", of Amsterdam.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Besides paintings, what was Jacob known for making?",
+          "choices": [
+            {
+              "label": "Gold and silver work",
+              "next": "b2a"
+            },
+            {
+              "label": "Tapestries",
+              "next": "b2b"
+            },
+            {
+              "label": "Woodcuts",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "His early style may hint at that training, but he is known for woodcuts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His early paintings look as if a craftsman drew them.",
+            "truth": "Woodcuts.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. He designed woodcuts.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He ran a large workshop.",
+            "truth": "Woodcuts.",
+            "evidence": "Karel van Mander, 1604; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He designed woodcut prints, such as series on the Passion of Christ. About 200 are known.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which young painter, later famous, worked in Jacob's workshop?",
+          "choices": [
+            {
+              "label": "Jan van Scorel",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Lucas van Leyden",
+              "next": "b3b"
+            },
+            {
+              "label": "Nobody: Jacob worked alone",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Van Scorel came to Amsterdam to work with Jacob, and later Jacob's own work shows his influence."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A great painter of the same years, but he worked in Leiden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lucas van Leyden was working at the same time.",
+            "truth": "Jan van Scorel.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He had a sizable workshop with assistants.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Little is known about his life.",
+            "truth": "A busy workshop, with Jan van Scorel among the assistants.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2672,6 +2672,688 @@ g += nose(116, "#C49274")
 NEW["dechirico"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(138, "#A06058"))
 
 HEADS = {}
+# --- Rijksmuseum heads ---
+# --- Jan Asselijn: Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553, inscribed "Crabbetje
+# alias Asselin"): tall black hat with a band, shoulder-length wavy brown hair, thin moustache, small
+# tuft under the lip, narrow face; plain white falling collar tied at the throat, dark cloak.
+g = P(SH, "#24201E")
+g += P("M62,130 C56,108 60,84 72,72 L128,72 C140,84 144,108 138,130 C144,140 140,150 132,154 C128,146 126,152 120,150 C124,128 122,100 100,96 C78,100 76,128 80,150 C74,152 72,146 68,154 C60,150 56,140 62,130Z", "#5A3E2A")
+g += S("M66,104 C62,116 66,126 62,138", "#3E2A1C", 2.2, .7) + S("M134,104 C138,116 134,126 138,138", "#3E2A1C", 2.2, .7)
+g += P(NECK, "#E0BC9A")
+g += P("M78,152 C86,146 114,146 122,152 L116,170 C108,164 92,164 84,170Z", "#F2EEE6")
+g += S("M96,152 L100,162 L104,152", "#B8B0A4", 1.6, .9)
+g += P(FACE, "#E6C4A2")
+g += P("M72,84 C74,74 84,68 100,68 C116,68 126,74 128,84 C118,78 110,76 100,76 C90,76 80,78 72,84Z", "#5A3E2A")
+g += P("M40,74 C56,64 80,60 100,60 C122,60 146,64 160,74 C146,82 122,80 100,80 C78,80 54,82 40,74Z", "#1A1614")
+g += P("M70,66 L76,14 C90,10 112,10 126,14 L132,66 C116,70 86,70 70,66Z", "#1E1A18")
+g += P("M71,60 C88,64 114,64 131,60 L132,66 C114,70 88,70 70,66Z", "#4A4038")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3424", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3424", 2.4, .9)
+g += S("M88,129 C93,126 98,127 100,128 C102,127 107,126 112,129", "#5A3E2A", 2.2, .9)
+g += P("M97,139 C99,143 101,143 103,139Z", "#5A3E2A")
+g += nose(116, "#C6967A")
+NEW["asselijn"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A06058"))
+
+# --- Frans Hals: no sure self-portrait survives; drawn after the usual likeness, known through copies of
+# a lost portrait (e.g. Cornelis van Noorde's mezzotint, Rijksmuseum RP-P-1908-391): soft black hat,
+# long wavy grey-brown hair, moustache and short pointed beard, broad white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M62,128 C56,106 60,84 72,72 L128,72 C140,84 144,106 138,128 C142,140 136,150 128,152 C126,144 124,148 120,146 C124,126 122,100 100,96 C78,100 76,126 80,146 C76,148 74,144 72,152 C64,150 58,140 62,128Z", "#7A6A5A")
+g += S("M66,100 C60,114 66,124 62,136", "#5A4C40", 2.2, .7) + S("M134,100 C140,114 134,124 138,136", "#5A4C40", 2.2, .7)
+g += P(NECK, "#E0B896")
+g += P("M70,150 C80,142 120,142 130,150 C126,164 112,168 100,162 C88,168 74,164 70,150Z", "#F4F0E8")
+g += P(FACE, "#E8C2A0")
+g += E(82, 118, 5, 3, "#D8907A") + E(118, 118, 5, 3, "#D8907A")
+g += P("M70,84 C72,74 84,68 100,68 C116,68 128,74 130,84 C120,78 110,76 100,76 C90,76 80,78 70,84Z", "#7A6A5A")
+g += P("M46,74 C60,62 82,56 100,56 C120,56 142,62 154,74 C140,82 120,80 100,80 C80,80 60,82 46,74Z", "#1C1A1A")
+g += P("M66,70 C64,46 80,30 100,30 C122,30 138,46 134,70 C116,74 84,74 66,70Z", "#242222")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4C40", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4C40", 2.4, .9)
+g += P("M86,130 C92,124 100,126 100,127 C100,126 108,124 114,130 C108,128 104,129 100,130 C96,129 92,128 86,130Z", "#6A5A4C")
+g += P("M95,138 C97,148 100,152 100,152 C100,152 103,148 105,138 C102,140 98,140 95,138Z", "#6A5A4C")
+g += nose(116, "#C8907A")
+NEW["hals"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(134, "#A85A50"))
+
+# --- Jan Steen: his Self-Portrait (c. 1670, Rijksmuseum SK-A-383): long dark-brown hair to the shoulders,
+# round fleshy clean-shaven face, faint moustache, broad white falling bands, black coat.
+g = P(SH, "#1A1818")
+g += P("M60,132 C52,108 58,80 72,68 L128,68 C142,80 148,108 140,132 C144,146 136,156 126,156 C128,130 124,98 100,94 C76,98 72,130 74,156 C64,156 56,146 60,132Z", "#4A3020")
+g += S("M64,100 C58,116 64,128 60,140", "#2E1C12", 2.2, .7) + S("M136,100 C142,116 136,128 140,140", "#2E1C12", 2.2, .7)
+g += P(NECK, "#E4BE9C")
+g += P("M84,150 C92,146 108,146 116,150 L120,178 C112,182 88,182 80,178Z", "#F4F0E8")
+g += S("M100,150 L100,178", "#C8C0B4", 1.4, .8)
+g += P("M64,106 C64,80 78,62 100,62 C122,62 136,80 136,106 C136,128 124,146 100,148 C76,146 64,128 64,106Z", "#EAC2A0")
+g += E(82, 120, 6, 4, "#E09A84") + E(118, 120, 6, 4, "#E09A84")
+g += P("M66,86 C70,66 86,58 102,58 C118,58 132,68 134,86 C124,74 112,70 100,70 C88,70 74,76 66,86Z", "#4A3020")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3020", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3020", 2.4, .9)
+g += S("M92,129 C96,128 104,128 108,129", "#9A6A54", 1.6, .6)
+g += nose(117, "#CC9478")
+NEW["steen"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(135, "#B0605A"))
+
+# --- Jan Willem Pieneman: portrait prints (Rijksmuseum RP-P-1905-3813, RP-P-1903-A-24181): grey-brown
+# wavy hair, high forehead, side whiskers, clean-shaven round face; black coat, black stock, white collar.
+g = P(SH, "#1C1E22")
+g += P(NECK, "#E6C2A2")
+g += P("M80,148 L96,158 L92,166 L76,156Z", "#F2F0EA") + P("M120,148 L104,158 L108,166 L124,156Z", "#F2F0EA")
+g += P("M84,152 C92,160 108,160 116,152 L114,166 C106,170 94,170 86,166Z", "#141414")
+g += P(FACE, "#ECC8A8")
+g += P("M66,100 C60,78 72,62 84,60 C80,70 76,84 74,100 C72,110 72,120 74,128 C68,122 66,110 66,100Z", "#8A7A68")
+g += P("M134,100 C140,78 128,62 116,60 C120,70 124,84 126,100 C128,110 128,120 126,128 C132,122 134,110 134,100Z", "#8A7A68")
+g += P("M68,92 C66,70 80,56 100,56 C120,56 134,70 132,92 C128,80 122,72 114,70 C108,74 92,74 86,70 C78,72 72,80 68,92Z", "#8A7A68")
+g += S("M84,64 C90,60 96,62 100,60 C106,62 112,60 118,64", "#6E604E", 2, .7)
+g += E(82, 118, 5, 3, "#E0A08A") + E(118, 118, 5, 3, "#E0A08A")
+g += S("M80,94 C85,91 90,91 95,93", "#6A5A4A", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#6A5A4A", 2.4, .9)
+g += nose(116, "#CC9478")
+NEW["pieneman"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(134, "#B0645C"))
+
+# --- Hendrick Avercamp (imagined portrait: no likeness of him survives): a young man of c. 1610 in a
+# fur-trimmed winter cap and a small white ruff, cheeks red from the cold, a scarf for the ice.
+g = P(SH, "#4A3A2E") + P("M70,154 C84,146 116,146 130,154 C126,162 112,166 100,164 C88,166 74,162 70,154Z", "#B83A2E")
+g += P(NECK, "#EAC6A6")
+g += P(blob(100, 146, 20, 6, 2301, .2, 14), "#F4F0E8")
+g += P(FACE, "#EECCAE")
+g += E(82, 118, 7, 4.5, "#E8846E") + E(118, 118, 7, 4.5, "#E8846E")
+g += P("M70,90 C70,70 84,62 100,62 C116,62 130,70 130,90 C120,84 110,82 100,82 C90,82 80,84 70,90Z", "#7A5232")
+g += P("M60,84 C60,56 80,40 100,40 C120,40 140,56 140,84 C124,78 112,76 100,76 C88,76 76,78 60,84Z", "#3A4A6A")
+g += P("M58,86 C74,76 126,76 142,86 C142,94 130,96 100,94 C70,96 58,94 58,86Z", "#8A6A4A")
+g += S("M64,88 C80,82 120,82 136,88", "#6A4E34", 2, .6)
+g += S("M80,96 C85,93 90,93 95,95", "#5A3A22", 2.4, .9) + S("M105,95 C110,93 115,93 120,96", "#5A3A22", 2.4, .9)
+g += nose(116, "#D08470")
+NEW["avercamp"] = (g, eyes(105, s=2.5, c="#2A2420"), mouth(134, "#B04A44"))
+
+# --- Jacob van Ruisdael (imagined portrait: no reliable likeness of him survives): a Haarlem man of the
+# 1660s, long dark wavy hair, thin moustache, plain white collar with tassels, dark coat.
+g = P(SH, "#2A2A2E")
+g += P("M60,130 C54,106 58,80 72,68 L128,68 C142,80 146,106 140,130 C144,144 136,154 126,154 C128,128 124,98 100,94 C76,98 72,128 74,154 C64,154 56,144 60,130Z", "#3A2A20")
+g += P(NECK, "#E2BE9C")
+g += P("M78,150 C88,144 112,144 122,150 C118,160 108,164 100,162 C92,164 82,160 78,150Z", "#F2EEE6")
+g += S("M96,154 L94,168", "#C8C0B4", 1.6, .9) + S("M104,154 L106,168", "#C8C0B4", 1.6, .9)
+g += P(FACE, "#E6C2A0")
+g += P("M70,86 C72,72 84,64 100,64 C116,64 128,72 130,86 C120,78 110,76 100,76 C90,76 80,78 70,86Z", "#3A2A20")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2A20", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2A20", 2.4, .9)
+g += S("M89,129 C94,126 98,127 100,128 C102,127 106,126 111,129", "#3A2A20", 2, .9)
+g += nose(116, "#C8907A")
+NEW["ruisdael"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A85A50"))
+
+# --- Therese Schwartze: her self-portraits (pastel, Rijksmuseum RP-T-2023-36; 1919 pastel RP-T-2009-41):
+# auburn-brown curly hair piled up, pince-nez, oval face; ochre-yellow jacket over a dark high collar.
+g = P(SH, "#C8962E") + P("M88,150 C94,146 106,146 112,150 L110,170 C104,174 96,174 90,170Z", "#1E1E24")
+g += P(NECK, "#EECCB0")
+g += P(FACE, "#F0D0B4")
+g += E(82, 120, 5, 3, "#E8A890") + E(118, 120, 5, 3, "#E8A890")
+g += P("M64,100 C58,70 76,52 100,52 C124,52 142,70 136,100 C132,84 122,74 110,72 C100,76 88,76 80,72 C72,78 66,88 64,100Z", "#8A5230")
+g += P(blob(84, 50, 14, 10, 2401, .3, 10), "#8A5230") + P(blob(104, 42, 16, 11, 2402, .3, 10), "#8A5230") + P(blob(122, 52, 12, 9, 2403, .3, 10), "#8A5230")
+g += S("M80,93 C85,90 90,90 95,92", "#6A3E22", 2.2, .9) + S("M105,92 C110,90 115,90 120,93", "#6A3E22", 2.2, .9)
+g += f'<circle cx="87" cy="104" r="7" fill="none" stroke="#4A4038" stroke-width="1.4" opacity=".9"/><circle cx="113" cy="104" r="7" fill="none" stroke="#4A4038" stroke-width="1.4" opacity=".9"/>'
+g += S("M94,104 L106,104", "#4A4038", 1.4, .9)
+g += nose(117, "#D4A088")
+NEW["schwartze"] = (g, eyes(104, s=2.3, c="#3A3028"), mouth(134, "#B8645C"))
+
+# --- George Hendrik Breitner: his charcoal self-portrait (Rijksmuseum RP-T-1948-624) and Willem Witsen's
+# etched portrait (RP-P-1897-A-19437): dark hair, short dark beard and moustache, bowler hat, dark suit.
+g = P(SH, "#2A2A30") + P("M90,150 L100,164 L110,150 L108,170 L92,170Z", "#F0ECE4")
+g += P(NECK, "#E2BC9C")
+g += P(FACE, "#E6C2A2")
+g += P("M70,124 C74,140 86,150 100,150 C114,150 126,140 130,124 C126,132 116,136 100,136 C84,136 74,132 70,124Z", "#2E241E")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#2E241E")
+g += P("M68,96 C66,80 76,70 86,68 L114,68 C124,70 134,80 132,96 C126,84 116,80 100,80 C84,80 74,84 68,96Z", "#2E241E")
+g += P("M50,76 C62,70 82,66 100,66 C118,66 138,70 150,76 C140,84 120,82 100,82 C80,82 60,84 50,76Z", "#1A1A1C")
+g += P("M68,72 C66,46 82,32 100,32 C118,32 134,46 132,72 C118,76 82,76 68,72Z", "#202022")
+g += S("M80,94 C85,91 90,91 95,93", "#2E241E", 2.6, .9) + S("M105,93 C110,91 115,91 120,94", "#2E241E", 2.6, .9)
+g += nose(115, "#C8907A")
+NEW["breitner"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#9A5A50"))
+
+# --- Adriaen Thomasz Key (imagined portrait: no reliable likeness survives): an Antwerp painter of
+# the 1570s in a flat black cap, a small white ruff, a short brown beard, a dark doublet.
+g = P(SH, "#2A2624")
+g += P(NECK, "#E2BE9C")
+g += P(blob(100, 148, 22, 7, 2501, .18, 16), "#F4F0E8")
+g += P(FACE, "#E6C2A0")
+g += P("M72,124 C76,142 88,152 100,152 C112,152 124,142 128,124 C122,132 112,136 100,136 C88,136 78,132 72,124Z", "#6A4A30")
+g += P("M86,129 C92,124 100,126 100,127 C100,126 108,124 114,129 C108,132 104,131 100,131 C96,131 92,132 86,129Z", "#6A4A30")
+g += P("M70,90 C70,74 82,66 100,66 C118,66 130,74 130,90 C120,84 110,82 100,82 C90,82 80,84 70,90Z", "#6A4A30")
+g += P("M60,74 C62,58 80,50 100,50 C120,50 138,58 140,74 C126,80 74,80 60,74Z", "#1C1A1A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.4, .9)
+g += nose(116, "#C8907A")
+NEW["key"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(137, "#A05A50"))
+
+# --- Adriaen Coorte (imagined portrait: no likeness survives, and little is known of his life): a
+# Middelburg painter of the 1690s in a long brown curled wig, white cravat and plain dark coat.
+g = P(SH, "#3A3430")
+g += P("M56,140 C46,112 52,80 70,66 L130,66 C148,80 154,112 144,140 C150,158 138,170 124,168 C126,140 124,100 100,96 C76,100 74,140 76,168 C62,170 50,158 56,140Z", "#7A5434")
+for (x,y,sd) in [(62,120,2601),(60,146,2602),(138,120,2603),(140,146,2604)]:
+    g += P(blob(x, y, 9, 12, sd, .25, 9), "#7A5434")
+g += P(NECK, "#E8C4A4")
+g += P("M90,150 C96,146 104,146 110,150 L108,172 C104,176 96,176 92,172Z", "#F4F0E8")
+g += P(FACE, "#ECC8A8")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#7A5434")
+g += S("M80,94 C85,91 90,91 95,93", "#6A4A30", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A4A30", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["coorte"] = (g, eyes(104, s=2.4, c="#3A3028"), mouth(134, "#B0645C"))
+
+# --- Adriaen van de Venne: after his self-portrait engraved by Wenceslaus Hollar: curly brown hair swept
+# back from a high forehead, upturned moustache and pointed goatee, falling white collar, dark cloak.
+g = P(SH, "#2A2624")
+g += P(NECK, "#E2BE9C")
+g += P("M66,150 C76,142 90,144 100,150 C110,144 124,142 134,150 L126,168 C116,164 108,160 100,158 C92,160 84,164 74,168Z", "#F4F0E8")
+g += P(FACE, "#E6C2A0")
+for (x,y,sd) in [(70,88,2701),(66,104,2702),(130,88,2703),(134,104,2704),(82,60,2705),(118,60,2706),(100,54,2707)]:
+    g += P(blob(x, y, 10, 11, sd, .3, 9), "#6A4A30")
+g += P("M68,92 C64,66 82,52 100,52 C118,52 136,66 132,92 C126,80 116,72 108,70 C102,74 96,74 90,70 C82,74 72,80 68,92Z", "#6A4A30")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.4, .9)
+g += P("M84,128 C90,122 98,125 100,127 C102,125 110,122 116,128 C110,126 104,129 100,130 C96,129 90,126 84,128Z", "#5A3E28")
+g += P("M94,138 C96,150 100,158 100,158 C100,158 104,150 106,138 C102,141 98,141 94,138Z", "#5A3E28")
+g += nose(116, "#C8907A")
+NEW["vandevenne"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A06058"))
+
+# --- Gerrit Berckheyde: after the portrait by his brother Job Berckheyde (Frans Hals Museum): long dark
+# wavy hair to the shoulders, clean-shaven, a broad flat white collar with tassels, dark coat.
+g = P(SH, "#22201E")
+g += P("M58,134 C48,108 54,80 70,66 L130,66 C146,80 152,108 142,134 C148,152 138,162 126,160 C128,136 126,100 100,96 C74,100 72,136 74,160 C62,162 52,152 58,134Z", "#3A2C22")
+for (x,y,sd) in [(62,122,2801),(60,146,2802),(138,122,2803),(140,146,2804)]:
+    g += P(blob(x, y, 9, 12, sd, .3, 9), "#3A2C22")
+g += P(NECK, "#E6C0A0")
+g += P("M56,156 C72,146 128,146 144,156 L138,176 C120,170 80,170 62,176Z", "#F4F0E8")
+g += S("M100,160 L100,172", "#C8C0B0", 2.0, .9)
+g += P(FACE, "#EAC6A6")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,78 112,72 100,72 C88,72 76,78 68,92Z", "#3A2C22")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2C22", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2C22", 2.4, .9)
+g += nose(116, "#CC9478")
+NEW["berckheyde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
+# --- Gabriel Metsu: after his self-portrait with his wife (c. 1661): broad black hat, long brown hair,
+# thin moustache, a laughing face, brown coat with a small white collar.
+g = P(SH, "#6A4A32")
+g += P("M60,132 C52,110 58,88 70,76 L130,76 C142,88 148,110 140,132 C144,148 134,156 124,154 C126,134 124,104 100,100 C76,104 74,134 76,154 C66,156 56,148 60,132Z", "#5A3C26")
+g += P(NECK, "#E6C0A0")
+g += P("M84,150 C92,146 108,146 116,150 L112,162 C104,158 96,158 88,162Z", "#F4F0E8")
+g += P(FACE, "#EAC4A2")
+g += E(82, 118, 6, 3.5, "#E0907A") + E(118, 118, 6, 3.5, "#E0907A")
+g += P("M50,78 C62,68 82,64 100,64 C118,64 138,68 150,78 C136,86 118,84 100,84 C82,84 64,86 50,78Z", "#1A1818")
+g += P("M70,74 C68,52 84,44 100,44 C118,44 134,52 130,74 C112,78 88,78 70,74Z", "#222020")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.4, .9)
+g += S("M88,128 C93,126 98,127 100,128 C102,127 107,126 112,128", "#4A3220", 2.0, .9)
+g += nose(116, "#CC9478")
+NEW["metsu"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(135, "#B05A50"))
+
+# --- Pieter Saenredam: after Jacob van Campen's drawing of him (1628): short tousled brown hair,
+# clean-shaven, a pleated white ruff, plain dark doublet.
+g = P(SH, "#3A3430")
+g += P(NECK, "#E4BE9E")
+g += P(blob(100, 150, 30, 9, 2901, .2, 18), "#F4F0E8")
+g += S("M76,150 C88,146 112,146 124,150", "#D8D0C0", 1.6, .8)
+g += P(FACE, "#E8C4A4")
+g += P("M68,96 C62,70 78,56 100,56 C122,56 138,70 132,96 C128,84 118,76 108,74 C100,78 90,76 84,74 C76,80 70,88 68,96Z", "#7A5A3A")
+for (x,y,sd) in [(76,66,2902),(96,58,2903),(116,62,2904),(130,80,2905)]:
+    g += P(blob(x, y, 9, 8, sd, .35, 9), "#7A5A3A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4028", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4028", 2.2, .9)
+g += nose(116, "#C8907A")
+NEW["saenredam"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A86058"))
+
+# --- Joachim Beuckelaer: after his portrait in Hondius's 1610 series of Netherlandish painters (Rijksmuseum
+# RP-P-1907-353): balding, short dark hair, long pointed beard and moustache, small white collar.
+g = P(SH, "#2E2A28")
+g += P(NECK, "#DDB894")
+g += P("M86,150 C94,146 106,146 114,150 L110,160 C104,156 96,156 90,160Z", "#F4F0E8")
+g += P(FACE, "#E0BA98")
+g += P(blob(71, 98, 5, 12, 2911, .25, 9), "#3A2E26") + P(blob(129, 98, 5, 12, 2912, .25, 9), "#3A2E26")
+g += P("M72,122 C76,140 90,148 100,174 C110,148 124,140 128,122 C120,132 110,136 100,136 C90,136 80,132 72,122Z", "#4A3A30")
+g += P("M84,129 C90,123 100,125 100,127 C100,125 110,123 116,129 C110,132 104,131 100,131 C96,131 90,132 84,129Z", "#4A3A30")
+g += S("M80,94 C85,90 90,90 95,93", "#3A2E26", 2.4, .9) + S("M105,93 C110,90 115,90 120,94", "#3A2E26", 2.4, .9)
+g += S("M84,80 C92,78 108,78 116,80", "#C8A080", 1.4, .5)
+g += nose(116, "#C08A70")
+NEW["beuckelaer"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(137, "#9A5850"))
+
+# --- Bartholomeus van der Helst: after his self-portrait (1667, Rijksmuseum): long grey-brown hair, thin
+# moustache, a smiling face, loose white cravat, warm brown robe.
+g = P(SH, "#6A3E2A")
+g += P("M56,138 C46,110 52,80 70,66 L130,66 C148,80 154,110 144,138 C150,158 138,168 124,166 C126,138 124,100 100,96 C76,100 74,138 76,166 C62,168 50,158 56,138Z", "#8A7A68")
+for (x,y,sd) in [(58,124,3001),(56,150,3002),(142,124,3003),(144,150,3004)]:
+    g += P(blob(x, y, 9, 13, sd, .3, 9), "#8A7A68")
+g += P(NECK, "#E2BC9A")
+g += P("M90,148 C96,144 104,144 110,148 L114,170 C106,174 94,174 86,170Z", "#F2ECDE")
+g += P(FACE, "#E8C0A0")
+g += E(82, 118, 6, 3.5, "#E0907A") + E(118, 118, 6, 3.5, "#E0907A")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#8A7A68")
+g += S("M80,94 C85,91 90,91 95,93", "#6A5A4A", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A5A4A", 2.2, .9)
+g += S("M88,128 C93,126 98,127 100,128 C102,127 107,126 112,128", "#6A5A4A", 1.8, .9)
+g += nose(116, "#C8907A")
+NEW["vanderhelst"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(135, "#B05A50"))
+
+# --- Pieter de Hooch: after the portrait of a young man in the Rijksmuseum (SK-A-181) that may be his
+# self-portrait: shoulder-length brown hair parted in the middle, clean-shaven, square white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M62,132 C54,108 58,82 72,68 L128,68 C142,82 146,108 138,132 C142,148 132,154 122,152 C124,132 122,102 100,98 C78,102 76,132 78,152 C68,154 58,148 62,132Z", "#5A3C26")
+g += P(NECK, "#E4BE9C")
+g += P("M66,152 L100,146 L134,152 L128,170 L100,164 L72,170Z", "#F4F0E8")
+g += S("M100,164 L100,174", "#C8C0B0", 2.2, .9)
+g += P(FACE, "#E8C4A2")
+g += P("M70,94 C66,70 82,58 100,58 C118,58 134,70 130,94 C126,80 112,72 100,70 C88,72 74,80 70,94Z", "#5A3C26")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.2, .9)
+g += nose(116, "#C8907A")
+NEW["dehooch"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A86058"))
+
+# --- Melchior d'Hondecoeter: after his portrait drawing for Houbraken's Schouwburg (Rijksmuseum
+# RP-T-1897-A-3432): a long light-brown curled wig, an older face, a loose white cravat; grey-blue coat.
+g = P(SH, "#4A5866")
+g += P("M54,140 C44,110 50,78 68,64 L132,64 C150,78 156,110 146,140 C152,160 140,172 126,170 C128,140 126,100 100,96 C74,100 72,140 74,170 C60,172 48,160 54,140Z", "#9A7656")
+for (x,y,sd) in [(58,112,3101),(56,138,3102),(60,162,3103),(142,112,3104),(144,138,3105),(140,162,3106)]:
+    g += P(blob(x, y, 10, 11, sd, .3, 9), "#9A7656")
+g += P(NECK, "#E6C2A2")
+g += P(blob(100, 160, 12, 12, 3107, .3, 12), "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P("M66,92 C64,68 80,56 100,56 C120,56 136,68 134,92 C124,78 112,72 100,72 C88,72 76,78 66,92Z", "#9A7656")
+g += S("M80,94 C85,91 90,91 95,93", "#9A7656", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#9A7656", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["hondecoeter"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
+# --- Jozef Israels: after studio photographs of him in old age (e.g. Rijksmuseum RP-F-00-20): balding,
+# white hair at the sides, full white beard and moustache, dark suit.
+g = P(SH, "#2A2826")
+g += P(NECK, "#E2BC9C")
+g += P("M90,146 L100,156 L110,146 L108,162 L92,162Z", "#F4F0E8")
+g += P(FACE, "#E6C0A0")
+g += P(blob(72, 96, 7, 14, 3201, .3, 9), "#E8E4DC") + P(blob(128, 96, 7, 14, 3202, .3, 9), "#E8E4DC")
+g += P("M70,118 C72,144 86,158 100,160 C114,158 128,144 130,118 C122,130 110,134 100,134 C90,134 78,130 70,118Z", "#EEEAE2")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#E8E4DC")
+g += S("M80,94 C85,91 90,91 95,93", "#C8C0B4", 2.6, .9) + S("M105,93 C110,91 115,91 120,94", "#C8C0B4", 2.6, .9)
+g += nose(116, "#C8907A")
+NEW["israels"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(137, "#A06058"))
+
+# --- Gerard ter Borch: after his self-portrait (Mauritshuis) and later prints after it: long dark curly
+# hair, thin moustache, a white cravat, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M58,136 C48,110 54,80 70,66 L130,66 C146,80 152,110 142,136 C148,156 136,166 124,164 C126,136 124,100 100,96 C76,100 74,136 76,164 C64,166 52,156 58,136Z", "#2E2620")
+for (x,y,sd) in [(60,118,3301),(58,144,3302),(140,118,3303),(142,144,3304)]:
+    g += P(blob(x, y, 9, 12, sd, .3, 9), "#2E2620")
+g += P(NECK, "#E4BE9E")
+g += P("M90,148 C96,144 104,144 110,148 L106,168 C102,170 98,170 94,168Z", "#F4F0E8")
+g += P(FACE, "#E8C2A0")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#2E2620")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2620", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2620", 2.4, .9)
+g += S("M88,128 C93,125 98,126 100,127 C102,126 107,125 112,128", "#2E2620", 2.0, .9)
+g += nose(116, "#C8907A")
+NEW["terborch"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(135, "#A86058"))
+
+# --- Adriaan de Lelie: after a portrait drawing of him (Rijksmuseum RP-T-00-3160): an older, round face,
+# white powdered hair rolled at the sides, white neckcloth, dark coat.
+g = P(SH, "#3A3A44")
+g += P(NECK, "#E6C2A4")
+g += P("M88,146 C94,142 106,142 112,146 L110,166 C104,170 96,170 90,166Z", "#F4F0E8")
+g += P("M64,118 C62,140 76,150 100,150 C124,150 138,140 136,118 C138,96 130,76 100,74 C70,76 62,96 64,118Z", "#ECC8A8")
+g += E(82, 120, 6, 3.5, "#E0907A") + E(118, 120, 6, 3.5, "#E0907A")
+g += P("M66,96 C64,70 80,56 100,56 C120,56 136,70 134,96 C126,82 114,76 100,76 C86,76 74,82 66,96Z", "#ECEAE4")
+g += P(blob(66, 104, 7, 9, 3401, .2, 9), "#ECEAE4") + P(blob(134, 104, 7, 9, 3402, .2, 9), "#ECEAE4")
+g += S("M80,96 C85,93 90,93 95,95", "#B8A898", 2.2, .9) + S("M105,95 C110,93 115,93 120,96", "#B8A898", 2.2, .9)
+g += nose(118, "#CC9478")
+NEW["delelie"] = (g, eyes(106, s=2.3, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Frans Post: after Frans Hals's portrait of him (Worcester Art Museum; engraved, Rijksmuseum RP-P-OB-60):
+# a tall black hat, long curly brown hair, small moustache and tuft, white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M60,134 C52,110 58,86 70,74 L130,74 C142,86 148,110 140,134 C144,150 134,158 124,156 C126,134 124,104 100,100 C76,104 74,134 76,156 C66,158 56,150 60,134Z", "#5A4030")
+for (x,y,sd) in [(62,120,3501),(60,142,3502),(138,120,3503),(140,142,3504)]:
+    g += P(blob(x, y, 8, 11, sd, .3, 9), "#5A4030")
+g += P(NECK, "#E2BC9A")
+g += P("M70,150 C82,144 118,144 130,150 L124,164 C112,160 88,160 76,164Z", "#F4F0E8")
+g += P(FACE, "#E6C09E")
+g += P("M50,80 C64,72 84,70 100,70 C116,70 136,72 150,80 C136,88 116,86 100,86 C84,86 64,88 50,80Z", "#1A1818")
+g += P("M70,78 L74,40 C86,34 114,34 126,40 L130,78 C112,82 88,82 70,78Z", "#222020")
+g += S("M80,96 C85,93 90,93 95,95", "#4A3424", 2.4, .9) + S("M105,95 C110,93 115,93 120,96", "#4A3424", 2.4, .9)
+g += P("M88,129 C94,125 100,126 100,127 C100,126 106,125 112,129 C106,128 104,129 100,130 C96,129 94,128 88,129Z", "#5A4030")
+g += P("M97,139 C99,145 101,145 103,139Z", "#5A4030")
+g += nose(118, "#C8907A")
+NEW["post"] = (g, eyes(106, s=2.4, c="#2A2420"), mouth(135, "#A06058"))
+
+# --- Adam van Vianen: after the engraved portrait by Theodor Matham after Jan van Bijlert (Rijksmuseum
+# RP-P-OB-47): short dark hair, full greying beard and moustache, a big millstone ruff, dark gown.
+g = P(SH, "#3A3430")
+g += P(NECK, "#DEB896")
+g += P(blob(100, 160, 44, 14, 3601, .15, 22), "#F4F0E8")
+g += S("M64,152 C80,146 120,146 136,152", "#D8D0C0", 1.6, .8) + S("M68,158 C84,152 116,152 132,158", "#D8D0C0", 1.4, .7)
+g += P(FACE, "#E2BC9A")
+g += P("M70,118 C72,138 86,150 100,152 C114,150 128,138 130,118 C122,128 110,134 100,134 C90,134 78,128 70,118Z", "#5A4C44")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#5A4C44")
+g += P("M68,96 C64,70 80,60 100,60 C120,60 136,70 132,96 C126,82 114,76 100,76 C86,76 74,82 68,96Z", "#2E2824")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2824", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2824", 2.4, .9)
+g += nose(116, "#C08A70")
+NEW["vanvianen"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#9A5850"))
+
+# --- Joseph Paelinck: after lithographed portraits of him (Rijksmuseum RP-P-OB-40): curly dark hair
+# swept forward, long sideburns, a high white collar and cravat, dark coat (1820s).
+g = P(SH, "#2A2C34")
+g += P(NECK, "#E6C2A2")
+g += P("M84,144 L96,140 L100,156 L104,140 L116,144 L112,164 C104,168 96,168 88,164Z", "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P(blob(70, 110, 5, 14, 3701, .2, 9), "#3A2C22") + P(blob(130, 110, 5, 14, 3702, .2, 9), "#3A2C22")
+g += P("M66,96 C62,70 80,56 100,56 C120,56 138,70 134,96 C128,84 118,80 108,82 C100,76 90,78 82,82 C76,84 70,90 66,96Z", "#3A2C22")
+for (x,y,sd) in [(78,66,3703),(96,60,3704),(116,64,3705),(86,80,3706)]:
+    g += P(blob(x, y, 8, 7, sd, .35, 9), "#3A2C22")
+g += S("M80,96 C85,93 90,93 95,95", "#3A2C22", 2.2, .9) + S("M105,95 C110,93 115,93 120,96", "#3A2C22", 2.2, .9)
+g += nose(118, "#CC9478")
+NEW["paelinck"] = (g, eyes(106, s=2.3, c="#2A2420"), mouth(135, "#B0645C"))
+
+# --- Johan Gregor van der Schardt: after his own painted terracotta self-portrait bust (Rijksmuseum
+# BK-2000-17): short dark hair receding at the temples, full dark-grey beard, bare shoulders all'antica.
+g = P(SH, "#E0B896")
+g += P(NECK, "#E0B896")
+g += P(FACE, "#E6C0A0")
+g += P("M70,116 C72,140 86,154 100,156 C114,154 128,140 130,116 C122,128 110,134 100,134 C90,134 78,128 70,116Z", "#4A4644")
+g += P("M84,128 C90,122 100,125 100,127 C100,125 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#4A4644")
+g += P("M68,98 C64,72 80,60 100,60 C120,60 136,72 132,98 C128,86 122,80 114,78 C110,74 90,74 86,78 C78,80 72,86 68,98Z", "#3A3634")
+g += S("M80,94 C85,91 90,91 95,93", "#3A3634", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A3634", 2.4, .9)
+g += nose(116, "#C8907A")
+NEW["schardt"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B05A50"))
+
+# --- Godfried Schalcken: after Pieter Schenk's mezzotint of his self-portrait (Rijksmuseum RP-P-1907-1370)
+# and Jacob Houbraken's drawing (RP-T-1939-82): a full light-brown curled periwig, a smooth young face,
+# a faint smile, a lace cravat, a deep red cloak.
+g = P(SH, "#7A2E2A")
+g += P("M52,142 C42,108 50,74 70,60 L130,60 C150,74 158,108 148,142 C154,164 140,176 126,172 C128,140 126,100 100,96 C74,100 72,140 74,172 C60,176 46,164 52,142Z", "#B08A5E")
+for (x,y,sd) in [(56,108,3201),(52,132,3202),(56,156,3203),(64,174,3208),(144,108,3204),(148,132,3205),(144,156,3206),(136,174,3209)]:
+    g += P(blob(x, y, 11, 12, sd, .3, 9), "#B08A5E")
+g += P(NECK, "#EED0B4")
+g += P(blob(100, 162, 13, 11, 3207, .3, 12), "#F6F2EA")
+g += P(FACE, "#F0D2B8")
+g += P("M66,92 C62,64 80,52 100,52 C120,52 138,64 134,92 C126,76 114,70 100,70 C86,70 74,76 66,92Z", "#B08A5E")
+g += S("M80,94 C85,91 90,91 95,93", "#8A6A48", 2.0, .9) + S("M105,93 C110,91 115,91 120,94", "#8A6A48", 2.0, .9)
+g += nose(116, "#D49C84")
+NEW["schalcken"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B8645C"))
+
+# --- Willem van de Velde the Elder: IMAGINED (no portrait of the Elder found; the Rijksmuseum's
+# "Portret van Willem van de Velde" prints show his son). Dutch 1650s dress: broad black hat,
+# shoulder-length hair, moustache and small chin tuft, plain white falling collar, dark coat.
+g = P(SH, "#33302E")
+g += P("M66,96 C60,118 62,140 70,150 L80,150 C76,130 76,112 80,98Z", "#6A4A30") + P("M134,96 C140,118 138,140 130,150 L120,150 C124,130 124,112 120,98Z", "#6A4A30")
+g += P(NECK, "#E2BC9C")
+g += P("M66,156 C80,150 120,150 134,156 L128,176 C112,170 88,170 72,176Z", "#F4F0E8")
+g += P(FACE, "#E6C2A2")
+g += P("M44,74 C60,66 140,66 156,74 C150,80 128,82 100,82 C72,82 50,80 44,74Z", "#22201E")
+g += P("M70,74 C70,50 84,40 100,40 C116,40 130,50 130,74Z", "#22201E")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.2, .9)
+g += nose(116, "#C8907A")
+g += P("M86,128 C92,124 100,126 100,127 C100,126 108,124 114,128 C108,131 104,130 100,130 C96,130 92,131 86,128Z", "#6A4A30")
+g += P(blob(100, 146, 4, 5, 3301, .2, 8), "#6A4A30")
+NEW["vandevelde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Rombout Verhulst: IMAGINED (no portrait of him in the Rijksmuseum, only photographs of his
+# tombs). A Flemish sculptor of the 1670s: long dark-brown hair, thin moustache, plain white band,
+# a dark coat with a clay-grey smudge of the workshop.
+g = P(SH, "#2E3236")
+g += P(blob(84, 178, 8, 4, 3401, .3, 8), "#B8A890")
+g += P("M56,140 C46,110 54,76 72,62 L128,62 C146,76 154,110 144,140 C148,160 136,170 124,168 C126,140 124,100 100,96 C76,100 74,140 76,168 C64,170 52,160 56,140Z", "#4A3426")
+g += P(NECK, "#E4BE9C")
+g += P("M84,158 L116,158 L112,174 L88,174Z", "#F4F0E8")
+g += P(FACE, "#E8C4A2")
+g += P("M66,92 C62,66 80,54 100,54 C120,54 138,66 134,92 C126,78 114,72 100,72 C86,72 74,78 66,92Z", "#4A3426")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2A1E", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2A1E", 2.2, .9)
+g += nose(116, "#C8907A")
+g += S("M87,129 C93,125 100,126 100,128 C100,126 107,125 113,129", "#3A2A1E", 3.0, .95)
+NEW["verhulst"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Johannes Verspronck: IMAGINED (no portrait of him found; the Rijksmuseum prints of a
+# "Geeraert Verspronck" show an older namesake). A Haarlem portraitist of the 1640s: short
+# reddish-brown hair, upturned moustache and small beard, wide flat white collar, black doublet.
+g = P(SH, "#26262A")
+g += P("M60,156 C78,148 122,148 140,156 C134,172 116,178 100,178 C84,178 66,172 60,156Z", "#F6F2EA")
+g += P(NECK, "#E8C4A4")
+g += P(FACE, "#ECC8A8")
+g += P("M66,96 C62,68 80,56 100,56 C120,56 138,68 134,96 C130,84 124,78 116,76 C110,72 90,72 84,76 C76,78 70,84 66,96Z", "#7A4A2E")
+g += P("M66,96 C64,104 64,112 68,118 L72,98Z", "#7A4A2E") + P("M134,96 C136,104 136,112 132,118 L128,98Z", "#7A4A2E")
+g += S("M80,94 C85,91 90,91 95,93", "#6A3E26", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A3E26", 2.2, .9)
+g += nose(116, "#CC9478")
+g += S("M84,126 C90,124 96,126 100,128 C104,126 110,124 116,126 C118,122 120,121 122,122", "#6A3E26", 2.6, .95)
+g += S("M84,126 C82,122 80,121 78,122", "#6A3E26", 2.6, .95)
+g += P(blob(100, 146, 5, 6, 3501, .2, 8), "#6A3E26")
+NEW["verspronck"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Willem Claesz Heda: IMAGINED (no portrait of him found). A Haarlem still-life painter of the
+# 1630s: short greying brown hair, pointed beard and moustache, white millstone ruff, black doublet.
+g = P(SH, "#24232A")
+g += P(NECK, "#E6C2A2")
+g += P(FACE, "#EAC6A6")
+g += P("M84,128 C90,124 100,126 100,127 C100,126 110,124 116,128 C112,146 106,156 100,158 C94,156 88,146 84,128Z", "#7A6A5A")
+for (x,sd) in [(70,3601),(85,3602),(100,3603),(115,3604),(130,3605)]:
+    g += P(blob(x, 160, 11, 8, sd, .25, 10), "#F6F2EA")
+g += P("M66,94 C62,68 80,56 100,56 C120,56 138,68 134,94 C128,80 116,74 100,74 C84,74 72,80 66,94Z", "#7A6A5A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4A3A", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4A3A", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["heda"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
+# --- Aelbert Cuyp: after Nicolas Maurin's lithograph portrait (Rijksmuseum RP-P-OB-40.629), a
+# 19th-century likeness: long straight brown hair parted in the middle, thin moustache, white lace
+# collar over a dark cloak. Treated like Hals: likeness known only through later copies.
+g = P(SH, "#2C2826")
+g += P("M58,140 C48,112 54,80 72,64 L128,64 C146,80 152,112 142,140 C140,150 132,154 124,152 C126,130 124,100 100,96 C76,100 74,130 76,152 C68,154 60,150 58,140Z", "#5A3E2A")
+g += P(NECK, "#E4C0A0")
+g += P("M64,156 C80,148 120,148 136,156 L128,174 C112,166 88,166 72,174Z", "#F4F0E8")
+g += P(FACE, "#E8C4A2")
+g += P("M66,96 C62,70 80,56 100,56 C120,56 138,70 134,96 C128,82 114,74 100,72 C86,74 72,82 66,96Z", "#5A3E2A")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.2, .9)
+g += nose(116, "#C8907A")
+g += S("M88,128 C94,125 100,126 100,127 C100,126 106,125 112,128", "#4A3220", 2.4, .9)
+NEW["cuyp"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
+# --- Lucas van Leyden: Andries Jacobsz. Stock's engraving after Lucas's own painted self-portrait
+# (Rijksmuseum RP-P-H-H-1250). Young and beardless; big soft black beret pulled down on one side;
+# straight brown hair to the jaw; dark coat over a white shirt edge.
+g = P(SH, "#1E1C1E") + P("M86,150 Q100,156 114,150 L112,144 Q100,150 88,144Z", "#F2EEE4") + P(NECK, "#EBC8A8")
+g += P(blob(72, 116, 9, 24, 351, .14, 8), "#6A4A2E") + P(blob(128, 116, 9, 24, 352, .14, 8), "#6A4A2E")
+g += P(FACE, "#EECDB0")
+g += P("M66,98 C64,78 82,66 100,66 C118,66 136,78 134,98 C126,88 114,84 100,84 C86,84 74,88 66,98Z", "#6A4A2E")
+# the beret: wide, soft, black, tipped low over the right brow
+g += P("M62,90 C58,70 76,56 102,54 C128,52 146,64 144,84 C136,80 126,78 112,79 C94,80 78,84 62,90Z", "#141214")
+g += P(blob(116, 60, 16, 7, 353, .2, 7), "#141214")
+g += E(85, 118, 5, 3.4, "#E4A48E") + E(115, 118, 5, 3.4, "#E4A48E")
+g += nose(116, "#C89478")
+NEW["lucas"] = (g, eyes(104, s=2.5, c="#2A2220"), mouth(132, "#B85A52"))
+
+# --- Jacob Cornelisz van Oostsanen: the Rijksmuseum portrait (SK-A-1405), workshop copy of his lost
+# self-portrait, 1533. Clean-shaven, lined older face; a huge soft black beret pulled wide over the
+# brow; dark hair under it; black coat with a broad dark fur collar, white shirt at the throat.
+g = P(SH, "#1A1818") + P("M58,160 C66,146 84,144 94,150 L92,186 L60,186Z", "#2E2620") + P("M142,160 C134,146 116,144 106,150 L108,186 L140,186Z", "#2E2620")
+g += P("M94,150 L100,166 L106,150 L103,146 L97,146Z", "#F0ECE2") + P(NECK, "#DDB094")
+g += P(blob(72, 112, 7, 16, 361, .14, 8), "#3A2C22") + P(blob(128, 112, 7, 16, 362, .14, 8), "#3A2C22")
+g += P(FACE, "#E6B898")
+g += S("M80,88 C86,86 92,86 96,88", "#3A2C22", 2.2, .85) + S("M104,88 C108,86 114,86 120,88", "#3A2C22", 2.2, .85)
+g += S("M78,96 C82,94 86,94 90,96", "#B9876C", 1.2, .6) + S("M110,96 C114,94 118,94 122,96", "#B9876C", 1.2, .6)
+g += S("M84,128 C88,132 92,134 96,134", "#B9876C", 1.2, .55) + S("M116,128 C112,132 108,134 104,134", "#B9876C", 1.2, .55)
+# the beret: very wide and soft, sitting low over the brow
+g += P("M50,86 C44,58 70,40 102,40 C134,40 158,56 152,84 C144,80 128,76 112,78 C94,76 70,78 50,86Z", "#141214")
+g += P(blob(88, 46, 20, 9, 363, .2, 7), "#141214") + P(blob(66, 70, 12, 14, 364, .2, 7), "#141214")
+g += nose(116, "#C48A6C")
+NEW["jacobcornelisz"] = (g, eyes(104, s=2.4, c="#4A5048"), mouth(132, "#B86A5E"))
+
+# --- Jan van Scorel: Lampsonius portrait print attributed to Johannes Wierix, 1572 (Rijksmuseum
+# RP-P-1907-610), after Antonis Mor's portrait. Older, clean-shaven, long face; a flat cleric's cap
+# (he was a canon) over a close coif framing the face and tied under the chin; wide fur collar.
+g = P(SH, "#3A3430") + P("M56,166 C62,146 80,142 96,152 L96,186 L58,186Z", "#8A6A48") + P("M144,166 C138,146 120,142 104,152 L104,186 L142,186Z", "#8A6A48")
+g += P(NECK, "#DDB094")
+g += P("M64,104 C62,74 80,58 100,58 C120,58 138,74 136,104 C136,128 124,146 100,148 C76,146 64,128 64,104Z", "#D9D2C4")
+g += P(FACE, "#E6BC9C")
+g += S("M80,90 C85,88 91,88 95,90", "#5A4636", 2.0, .8) + S("M105,90 C109,88 115,88 120,90", "#5A4636", 2.0, .8)
+g += S("M84,128 C88,132 92,134 96,134", "#B9876C", 1.2, .5) + S("M116,128 C112,132 108,134 104,134", "#B9876C", 1.2, .5)
+# the flat cap
+g += P("M60,72 C62,56 80,48 100,48 C120,48 138,56 140,72 C128,68 114,66 100,66 C86,66 72,68 60,72Z", "#2A2626")
+g += P("M70,66 C72,58 86,54 100,54 C114,54 128,58 130,66 C120,70 80,70 70,66Z", "#3A3434")
+g += nose(116, "#C48A6C")
+NEW["scorel"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(132, "#B06A5E"))
+
+# --- Dirck Hals: IMAGINED PORTRAIT. No likeness is known (no portrait in the Rijksmuseum's
+# collection data). Drawn unlike his brother Frans on purpose. Period dress of a Haarlem merry-company painter of the 1620s: broad low hat
+# with a pale plume, red doublet; hat tipped to one side, shoulder-length wavy brown hair, small moustache, wide falling lace collar.
+g = P(SH, "#8A3A2C")
+g += P(blob(70, 118, 10, 26, 371, .16, 8), "#7A5434") + P(blob(130, 118, 10, 26, 372, .16, 8), "#7A5434")
+g += P(NECK, "#E2BC9C")
+g += P("M60,152 C74,142 126,142 140,152 L134,172 C116,162 84,162 66,172Z", "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P("M68,94 C66,76 82,64 100,64 C118,64 134,76 132,94 C124,84 112,80 100,80 C88,80 76,84 68,94Z", "#7A5434")
+# broad hat, brim tipped down on the left
+g += P("M40,82 C54,66 82,60 104,60 C128,60 150,66 160,76 C146,84 122,82 100,82 C78,82 58,88 40,82Z", "#1E1C1C")
+g += P("M72,68 C72,52 86,46 104,46 C122,46 134,54 132,68 C116,72 88,72 72,68Z", "#262222")
+g += P("M118,54 C132,40 150,38 160,46 C150,48 138,54 128,62Z", "#E8DCC0")
+g += S("M80,94 C85,91 90,91 95,93", "#6A4A30", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#6A4A30", 2.3, .9)
+g += P("M88,129 C94,125 100,127 100,128 C100,127 106,125 112,129 C106,128 103,129 100,130 C97,129 94,128 88,129Z", "#6A4A30")
+g += nose(116, "#C8907A")
+NEW["dirckhals"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#B0625A"))
+
+# --- Floris Claesz van Dijck: Hendrick Hondius's engraved portrait, 1610 ("Florentius Dikius,
+# Harlemens Pictor", Rijksmuseum RP-P-1940-502). Short curly greying hair, full pointed beard and
+# moustache, a big millstone ruff, slashed light doublet.
+g = P(SH, "#B8A88A") + S("M70,160 L70,184 M84,154 L84,186 M116,154 L116,186 M130,160 L130,184", "#8A7A60", 2.2, .7)
+g += P(NECK, "#E2BA9A")
+# millstone ruff
+g += P("M52,150 C60,136 140,136 148,150 C152,160 136,170 100,170 C64,170 48,160 52,150Z", "#F4F0E8")
+g += S("M60,152 C80,160 120,160 140,152 M66,146 C84,152 116,152 134,146", "#C8C0B0", 1.4, .7)
+g += P(FACE, "#E8C0A0")
+g += P("M70,90 C66,70 84,58 100,58 C118,58 134,70 130,90 C124,80 112,74 100,74 C88,74 76,80 70,90Z", "#7A6A5A")
+g += P(blob(76, 76, 9, 8, 381, .3, 8), "#7A6A5A") + P(blob(124, 76, 9, 8, 382, .3, 8), "#7A6A5A") + P(blob(100, 64, 14, 7, 383, .3, 8), "#7A6A5A")
+g += P("M78,124 C80,140 90,156 100,162 C110,156 120,140 122,124 C114,130 108,132 100,132 C92,132 86,130 78,124Z", "#8A7A68")
+g += P("M86,128 C92,122 100,124 100,125 C100,124 108,122 114,128 C108,127 104,128 100,129 C96,128 92,127 86,128Z", "#6A5A4C")
+g += S("M80,92 C85,89 90,89 95,91", "#5A4C40", 2.3, .9) + S("M105,91 C110,89 115,89 120,92", "#5A4C40", 2.3, .9)
+g += nose(114, "#C8907A")
+NEW["florisvandijck"] = (g, eyes(102, s=2.4, c="#2A2420"), mouth(133, "#A85A50"))
+
+# --- Caesar van Everdingen: IMAGINED PORTRAIT. No likeness is known (no "Portret van Caesar van
+# Everdingen" in the Rijksmuseum's collection data). Period dress of a classicist painter around
+# 1650: bare-headed, long dark wavy hair to the shoulders, thin moustache and chin tuft, plain white
+# falling band over a black coat.
+g = P(SH, "#1E1C1E")
+g += P(blob(68, 120, 12, 30, 391, .16, 8), "#3A2A20") + P(blob(132, 120, 12, 30, 392, .16, 8), "#3A2A20")
+g += P(NECK, "#E0B898")
+g += P("M78,150 L122,150 L128,172 L72,172Z", "#F4F0E8")
+g += P(FACE, "#E8C2A2")
+g += P("M66,96 C62,70 80,54 100,54 C120,54 138,70 134,96 C128,82 116,74 100,72 C84,74 72,82 66,96Z", "#3A2A20")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2018", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2018", 2.3, .9)
+g += P("M88,128 C94,125 100,127 100,128 C100,127 106,125 112,128 C106,128 103,129 100,130 C97,129 94,128 88,128Z", "#3A2A20")
+g += P("M97,140 C98,145 100,147 100,147 C100,147 102,145 103,140 C101,141 99,141 97,140Z", "#3A2A20")
+g += nose(116, "#C8907A")
+NEW["everdingen"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(134, "#B0625A"))
+
+# --- Jan Both: Meyssens's engraved portrait after Abraham Willaerts, 1649 (Rijksmuseum
+# RP-P-OB-61.246, "Iean Boot"). Full, fleshy face; thick wavy dark-brown hair to the shoulders;
+# upturned moustache and a small chin tuft; plain square white collar over a buttoned dark doublet.
+g = P(SH, "#24201E") + S("M100,160 L100,184", "#4A4440", 2, .6) + E(100, 166, 1.6, 1.6, "#8A7A60") + E(100, 176, 1.6, 1.6, "#8A7A60")
+g += P(blob(64, 116, 14, 32, 401, .18, 8), "#4A3424") + P(blob(136, 116, 14, 32, 402, .18, 8), "#4A3424")
+g += P(NECK, "#E0B898")
+g += P("M70,150 C82,144 118,144 130,150 L126,164 L100,158 L74,164Z", "#F4F0E8")
+g += P("M66,104 C64,82 78,62 100,62 C122,62 136,82 134,104 C134,128 122,148 100,150 C78,148 66,128 66,104Z", "#EAC2A0")
+g += E(82, 120, 6, 3.6, "#E0A08A") + E(118, 120, 6, 3.6, "#E0A08A")
+g += P("M64,98 C58,68 80,50 100,50 C122,50 144,68 136,98 C130,80 116,70 100,70 C84,70 70,80 64,98Z", "#4A3424")
+g += P(blob(80, 60, 12, 8, 403, .3, 8), "#4A3424") + P(blob(120, 60, 12, 8, 404, .3, 8), "#4A3424")
+g += S("M80,94 C85,91 90,91 95,93", "#3A2818", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2818", 2.3, .9)
+g += P("M99,127 C94,125 88,126 84,124 C86,129 94,131 99,129Z", "#3A2818") + P("M101,127 C106,125 112,126 116,124 C114,129 106,131 101,129Z", "#3A2818")
+g += P("M97,142 C98,146 100,148 100,148 C100,148 102,146 103,142 C101,143 99,143 97,142Z", "#3A2818")
+g += nose(116, "#C8907A")
+NEW["both"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(136, "#B0625A"))
+
+# --- Jean Baptiste Vanmour: IMAGINED PORTRAIT. No likeness is known (none in the Rijksmuseum's
+# collection data or on en.wikipedia). Dress of a French painter around 1720: clean-shaven, a long
+# full-bottomed light-brown wig, white lace cravat, deep-red coat.
+g = P(SH, "#8A2A24")
+g += P(blob(64, 124, 16, 36, 411, .2, 8), "#A88A64") + P(blob(136, 124, 16, 36, 412, .2, 8), "#A88A64")
+g += P(NECK, "#E8C4A4")
+g += P("M90,148 L110,148 L114,176 C106,172 94,172 86,176Z", "#F4F0E8")
+g += P(FACE, "#EECDAE")
+g += P("M62,100 C56,66 80,46 100,46 C120,46 144,66 138,100 C132,80 118,68 100,68 C82,68 68,80 62,100Z", "#A88A64")
+g += P(blob(76, 60, 12, 9, 413, .3, 8), "#A88A64") + P(blob(124, 60, 12, 9, 414, .3, 8), "#A88A64")
+g += S("M80,94 C85,91 90,91 95,93", "#6A5038", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#6A5038", 2.2, .85)
+g += E(84, 120, 5, 3.2, "#E8A898") + E(116, 120, 5, 3.2, "#E8A898")
+g += nose(116, "#D0987C")
+NEW["vanmour"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
+
+# --- Gerrit Schouten: IMAGINED PORTRAIT. No likeness is known (none in the Rijksmuseum's collection
+# data or on en.wikipedia). Dress of a man in Paramaribo around 1830: short dark curly hair, short
+# sideburns, high white shirt collar and white cravat, dark blue tailcoat with brass buttons.
+g = P(SH, "#2A3550") + E(100, 168, 1.8, 1.8, "#C8A040") + E(100, 180, 1.8, 1.8, "#C8A040")
+g += P(NECK, "#9A6A4A")
+g += P("M84,146 L96,160 L100,150 L104,160 L116,146 L114,138 L86,138Z", "#F4F0E8")
+g += P(blob(100, 164, 7, 5, 430, .25, 8), "#FFFFFF")
+g += P(FACE, "#A87454")
+g += P("M64,96 C60,62 82,46 100,46 C118,46 140,62 136,96 C132,78 120,70 100,70 C80,70 68,78 64,96Z", "#1E1814")
+for i,(x,y) in enumerate([(72,64),(84,54),(100,50),(116,54),(128,64),(66,80),(134,80)]):
+    g += P(blob(x, y, 9, 8, 420+i, .35, 8), "#1E1814")
+g += P("M64,94 C64,104 66,112 70,118 L72,100Z", "#1E1814") + P("M136,94 C136,104 134,112 130,118 L128,100Z", "#1E1814")
+g += S("M80,94 C85,91 90,91 95,93", "#1E1814", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#1E1814", 2.4, .9)
+g += nose(116, "#8A5A3E")
+NEW["schouten"] = (g, eyes(104, s=2.5, c="#1A1412"), mouth(132, "#7A3A34"))
+
+# --- Abraham Roentgen: after the portrait by Johannes Juncker (Commons "Abraham Roentgen (portrait by
+# Johannes Juncker).jpg"): grey-white wig with stacked side curls, high forehead, broad ruddy face,
+# blue eyes, plain white neckcloth, brown coat with large brown buttons.
+g = P(SH, "#6A4630") + E(92, 172, 2.4, 2.4, "#4A2E1E") + E(92, 184, 2.4, 2.4, "#4A2E1E")
+g += P(NECK, "#ECC4A4")
+g += P("M88,146 L112,146 L108,168 C104,172 96,172 92,168Z", "#F6F2EA")
+g += P(FACE, "#F0C8A8")
+g += P("M66,90 C62,60 82,44 100,44 C118,44 138,60 134,90 C128,72 116,62 100,62 C84,62 72,72 66,90Z", "#DCDCD8")
+for i,y in enumerate([84,98,112]):
+    g += P(blob(62, y, 9, 7, 440+i, .2, 8), "#E4E4E0") + P(blob(138, y, 9, 7, 444+i, .2, 8), "#E4E4E0")
+g += S("M80,95 C85,92 90,92 95,94", "#A8A8A0", 2.2, .85) + S("M105,94 C110,92 115,92 120,95", "#A8A8A0", 2.2, .85)
+g += E(82, 122, 6, 3.6, "#E89A88") + E(118, 122, 6, 3.6, "#E89A88")
+g += nose(116, "#D49A80")
+NEW["roentgen"] = (g, eyes(104, s=2.5, c="#4A7AA8"), mouth(132, "#C06A60"))
+
+# --- Wenzel Jamnitzer: after the portrait by Nicolas Neufchatel, c. 1562 (Geneva; Commons "Wenzel
+# Jamnitzer (Ca. 1562) - Nicolas Neufchatel (MAH, Geneva).jpg"): short grey hair, high forehead,
+# a very long grey-brown beard down over the chest, black gown, thin white collar.
+g = P(SH, "#1E1C1C")
+g += P(NECK, "#E4B898")
+g += P(FACE, "#E8BC9C")
+g += P("M70,84 C70,58 86,46 100,46 C114,46 130,58 130,84 C126,70 116,62 100,62 C84,62 74,70 70,84Z", "#8A8680")
+g += P("M68,80 C64,96 66,110 72,118 L76,96Z", "#8A8680") + P("M132,80 C136,96 134,110 128,118 L124,96Z", "#8A8680")
+g += P("M72,114 C70,140 80,176 100,196 C120,176 130,140 128,114 C120,130 112,136 100,136 C88,136 80,130 72,114Z", "#A89474")
+g += P("M84,128 C88,124 96,123 100,126 C104,123 112,124 116,128 C110,128 104,130 100,131 C96,130 90,128 84,128Z", "#8E7C60")
+g += S("M90,150 C92,166 96,178 100,190", "#8E7C60", 1.6, .7) + S("M110,150 C108,166 104,178 100,190", "#8E7C60", 1.6, .7)
+g += S("M80,94 C85,91 90,91 95,93", "#6E6A64", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#6E6A64", 2.4, .9)
+g += nose(116, "#CC9878")
+NEW["jamnitzer"] = (g, eyes(104, s=2.5, c="#3A2A20"), mouth(124, "#A0605A"))
+
+# --- Jan Baptist Xavery: after the anonymous drawn portrait of 1742 (Haags Gemeentearchief kl. A 2102;
+# Commons "Jan_Baptist_Xavery_(1697-1748).jpg"): long light wig to the shoulders, round clean-shaven
+# face, plain neckband, loose gown. The drawing has no colour: the tints are our choice.
+g = P(SH, "#7E8A9A")
+g += P(blob(66, 120, 16, 34, 460, .2, 8), "#CDBE9E") + P(blob(134, 120, 16, 34, 461, .2, 8), "#CDBE9E")
+g += P(NECK, "#EEC8A8")
+g += P("M88,144 L112,144 L110,152 L90,152Z", "#F6F2EA")
+g += P(FACE, "#F0CCAC")
+g += P("M64,98 C58,64 80,44 100,44 C120,44 142,64 136,98 C130,78 118,66 100,66 C82,66 70,78 64,98Z", "#CDBE9E")
+g += P(blob(80, 58, 11, 8, 462, .3, 8), "#CDBE9E") + P(blob(120, 58, 11, 8, 463, .3, 8), "#CDBE9E")
+g += S("M80,94 C85,91 90,91 95,93", "#8A7458", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#8A7458", 2.2, .85)
+g += E(84, 120, 5, 3, "#E8A898") + E(116, 120, 5, 3, "#E8A898")
+g += nose(116, "#D49A80")
+NEW["xavery"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
+
+# --- Cornelis Troost: after his self-portrait of 1745 (Mauritshuis; Commons "Cornelis Troost -
+# Zelfportret.jpg"): white powdered wig with curls over the ears, clean-shaven, white cravat,
+# blue-grey coat with a row of buttons.
+g = P(SH, "#6E7E92") + E(100, 170, 1.8, 1.8, "#4E5C6E") + E(100, 180, 1.8, 1.8, "#4E5C6E")
+g += P(NECK, "#F0CDB0")
+g += P("M90,146 L110,146 L106,166 C102,170 98,170 94,166Z", "#FAF8F4")
+g += P(FACE, "#F2D2B6")
+g += P("M66,92 C62,60 82,44 100,44 C118,44 138,60 134,92 C128,72 116,62 100,62 C84,62 72,72 66,92Z", "#F4F2EE")
+for k,(x,y) in enumerate([(64,90),(62,106),(66,120),(136,90),(138,106),(134,120)]):
+    g += P(blob(x, y, 8, 7, 470+k, .25, 8), "#F4F2EE")
+g += S("M80,94 C85,91 90,91 95,93", "#9A8A78", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#9A8A78", 2.2, .85)
+g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
+g += nose(116, "#D8A488")
+NEW["troost"] = (g, eyes(104, s=2.5, c="#4A3A2A"), mouth(132, "#C06A60"))
+
+# --- Cornelis Cornelisz. van Haarlem: after the Hondius print of 1610, "Cornel. Cornelii, Harlemensis,
+# Pictor" (Rijksmuseum RP-P-OB-55.206; showing him aged 22 in 1584): short dark hair, thin moustache
+# and small chin beard, a large white millstone ruff, a dark patterned doublet.
+g = P(SH, "#4A3A30") + S("M84,166 C90,170 96,166 102,170 C108,174 114,168 120,172", "#6A5444", 1.8, .8)
+g += P(NECK, "#E6BC9C")
+g += P(FACE, "#EAC2A2")
+g += P("M66,94 C62,62 82,46 100,46 C118,46 138,62 134,94 C130,76 118,66 100,66 C82,66 70,76 66,94Z", "#2E2420")
+g += P(blob(100, 56, 30, 12, 480, .25, 8), "#2E2420")
+g += P("M88,124 C92,121 97,121 100,123 C103,121 108,121 112,124 C108,125 104,125 100,126 C96,125 92,125 88,124Z", "#3A2C24")
+g += P(blob(100, 141, 5, 4, 481, .25, 8), "#3A2C24")
+g += P("M78,152 L122,152 L128,180 L72,180Z", "#4A3A30")
+for k in range(9):
+    x = 64 + k*9
+    g += P(blob(x, 150, 8, 10, 482+k, .2, 8), "#F6F4EE")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2420", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2420", 2.4, .9)
+g += nose(116, "#CC9878")
+NEW["cornelisvanhaarlem"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(131, "#B06058"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-merry-fiddler",
+    "title": "The Merry Fiddler",
+    "artist": "Gerard van Honthorst",
+    "year": "1623",
+    "image": "/images/rijksmuseum-the-merry-fiddler.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "107.2 × 88.3 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-180--5443ebda5154f908c56c0b357db9f53e"
+  },
+  "speakers": {
+    "honthorst": {
+      "name": "Gerard van Honthorst",
+      "kind": "artist",
+      "avatar": "honthorst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-merry-fiddler-1",
+      "order": 1,
+      "title": "Cheers from the window",
+      "start": "n1",
+      "narrator": "honthorst",
+      "takeaway": "Gerard van Honthorst of Utrecht learned in Rome to paint like Caravaggio, and his night scenes earned him the nickname Gherardo delle Notti, \"Gerard of the Nights\". Back in Utrecht by 1620, he painted this laughing fiddler leaning out of a window to toast us.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-180--5443ebda5154f908c56c0b357db9f53e",
+        "https://www.rijksmuseum.nl/en/story/merry-fiddler",
+        "https://en.wikipedia.org/wiki/Gerard_van_Honthorst"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A laughing musician leans out of a window, a fiddle in one hand and a glass in the other, as if to clink glasses with us.",
+          "voice": {
+            "speaker": "honthorst",
+            "kind": "imagined",
+            "text": "In Rome I learned to make figures burst out of the dark. Back home in Utrecht, I kept doing it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did the Italians call Honthorst?",
+          "choices": [
+            {
+              "label": "Il Fiammingo, \"the Fleming\"",
+              "next": "b1a"
+            },
+            {
+              "label": "Gherardo della Musica, \"Gerard of Music\"",
+              "next": "b1b"
+            },
+            {
+              "label": "Gherardo delle Notti, \"Gerard of the Nights\"",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. He was from Utrecht, and his nickname was about night scenes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did get an Italian nickname.",
+            "truth": "Gherardo delle Notti, \"Gerard of the Nights\".",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He painted many musicians, like this one, but the nickname was about the night.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Look at the fiddle.",
+            "truth": "Gherardo delle Notti.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. His night scenes, often lit by a candle or another artificial light, earned him this nickname in Italy.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose art did Honthorst study in Rome?",
+          "choices": [
+            {
+              "label": "Caravaggio's",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Abraham Bloemaert's",
+              "next": "b2b"
+            },
+            {
+              "label": "Leonardo's",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In Rome he copied and learned from Caravaggio, whose dramatic light he brought back to Utrecht.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Bloemaert was his teacher back in Utrecht. In Rome his model was Caravaggio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bloemaert did train him.",
+            "truth": "Caravaggio.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. His model was a much more recent painter, Caravaggio.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Leonardo is a famous Italian master.",
+            "truth": "Caravaggio.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Honthorst live in Rome?",
+          "choices": [
+            {
+              "label": "In the Vatican, as the Pope's painter",
+              "next": "b3a"
+            },
+            {
+              "label": "In the house of his patron, the Marchese Vincenzo Giustiniani",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In an inn with other Dutch painters",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. He lived in a private collector's house.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rome's great commissions often came from the Church.",
+            "truth": "In the house of Vincenzo Giustiniani.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The collector Vincenzo Giustiniani took him in. Cardinal Scipione Borghese was another Roman patron."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Other Utrecht painters were in Rome too, but Honthorst lived with his patron.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Several painters from Utrecht went to Rome around then.",
+            "truth": "In Giustiniani's house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-michiel-de-ruyter",
+    "title": "Portrait of Michiel de Ruyter",
+    "artist": "Rombout Verhulst",
+    "year": "1677–1681",
+    "image": "/images/rijksmuseum-portrait-of-michiel-de-ruyter.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Terracotta",
+    "dimensions": "35 × 32 × 30 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-NM-13150--21900870ce65814109195631f133ee96"
+  },
+  "speakers": {
+    "verhulst": {
+      "name": "Rombout Verhulst",
+      "kind": "artist",
+      "avatar": "verhulst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-michiel-de-ruyter-1",
+      "order": 1,
+      "title": "A hero in clay",
+      "start": "n1",
+      "narrator": "verhulst",
+      "takeaway": "After Admiral Michiel de Ruyter died in 1676 fighting the French off Sicily, the sculptor Rombout Verhulst made his marble tomb in Amsterdam's Nieuwe Kerk. This clay head was his study for it. His sailors called De Ruyter \"Bestevaer\".",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-NM-13150--21900870ce65814109195631f133ee96",
+        "https://www.rijksmuseum.nl/en/story/portrait-michiel-de-ruyter",
+        "https://en.wikipedia.org/wiki/Michiel_de_Ruyter",
+        "https://en.wikipedia.org/wiki/Rombout_Verhulst",
+        "https://www.canonvannederland.nl/nl/michielderuyter"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A clay head of an older man with a moustache and long hair. His eyes are closed.",
+          "voice": {
+            "speaker": "verhulst",
+            "kind": "imagined",
+            "text": "Amsterdam wanted a grand tomb for its hero. First I shaped his face in clay."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was this clay head made for?",
+          "choices": [
+            {
+              "label": "A ship's figurehead",
+              "next": "b1a"
+            },
+            {
+              "label": "A study for De Ruyter's tomb",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A statue for a town square",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. It was a study for his tomb.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "De Ruyter was a sailor.",
+            "truth": "A study for his tomb in the Nieuwe Kerk.",
+            "evidence": "Rijksmuseum; Canon van Nederland."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Verhulst modelled it in clay while designing the admiral's marble tomb in the Nieuwe Kerk in Amsterdam.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A monument, yes, but a tomb inside a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a national hero.",
+            "truth": "A tomb in the Nieuwe Kerk.",
+            "evidence": "Rijksmuseum; Wikipedia; Canon van Nederland."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Michiel de Ruyter die?",
+          "choices": [
+            {
+              "label": "Wounded in a sea battle against the French, near Sicily",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In a storm at sea",
+              "next": "b2b"
+            },
+            {
+              "label": "Of old age at home in Vlissingen",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In 1676 he was fatally wounded fighting the French and died near Syracuse in Sicily. He was buried in Amsterdam's Nieuwe Kerk.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He died from a battle wound, not in a storm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He spent his life at sea.",
+            "truth": "A battle against the French, 1676.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Vlissingen was his hometown, but he died far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was born in Vlissingen.",
+            "truth": "He died near Syracuse in Sicily.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "De Ruyter was born in Vlissingen in 1607 and first went to sea at the age of eleven.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did his sailors call him?",
+          "choices": [
+            {
+              "label": "The Sea Lion",
+              "next": "b3a"
+            },
+            {
+              "label": "The Iron Admiral",
+              "next": "b3b"
+            },
+            {
+              "label": "Bestevaer",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. That is not his nickname.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a hero's name.",
+            "truth": "They called him Bestevaer.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. His nickname was a warm one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He won many sea battles.",
+            "truth": "Bestevaer.",
+            "evidence": "Wikipedia; Canon van Nederland."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. An old Dutch word, explained as \"grandfather\" or \"dear old father\". He took good care of his crews."
+        }
+      }
+    }
+  ]
+}

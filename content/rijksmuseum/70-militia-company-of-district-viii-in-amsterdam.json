@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-militia-company-of-district-viii-in-amsterdam",
+    "title": "Militia Company of District VIII in Amsterdam",
+    "artist": "Bartholomeus van der Helst",
+    "year": "c. 1640–c. 1643",
+    "image": "/images/rijksmuseum-militia-company-of-district-viii-in-amsterdam.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "235 × 750 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-375--32c861eb1066927593d0978481a38638"
+  },
+  "speakers": {
+    "vanderhelst": {
+      "name": "Bartholomeus van der Helst",
+      "kind": "artist",
+      "avatar": "vanderhelst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-militia-company-of-district-viii-in-amsterdam-1",
+      "order": 1,
+      "title": "Next to the Night Watch",
+      "start": "n1",
+      "narrator": "vanderhelst",
+      "takeaway": "Van der Helst painted the civic guard company of Captain Roelof Bicker for the great hall of the Kloveniersdoelen, the same room for which Rembrandt painted The Night Watch. Its members were citizens who served as the city's armed guard, and the wealthiest were eager to be in such paintings.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-375--32c861eb1066927593d0978481a38638",
+        "https://www.rijksmuseum.nl/en/story/militia-company-of-district-eight",
+        "https://en.wikipedia.org/wiki/Bartholomeus_van_der_Helst",
+        "https://en.wikipedia.org/wiki/The_Night_Watch"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Dozens of guardsmen crowd together with muskets, pikes and a flag. Every face is a real person.",
+          "voice": {
+            "speaker": "vanderhelst",
+            "kind": "imagined",
+            "text": "My canvas hung in the same hall as Rembrandt's. Each man wanted to be seen, and I painted every one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this painting first hang?",
+          "choices": [
+            {
+              "label": "In Amsterdam's town hall",
+              "next": "b1a"
+            },
+            {
+              "label": "In the great hall of the Kloveniersdoelen, with The Night Watch",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In a church",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It shows the city's guardsmen, but it was made for their own headquarters, the Kloveniersdoelen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows the city's guardsmen.",
+            "truth": "The great hall of the Kloveniersdoelen.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It hung in the same hall of the guardsmen's headquarters as Rembrandt's Night Watch.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It hung in the guardsmen's headquarters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is very large.",
+            "truth": "The great hall of the Kloveniersdoelen.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the captain of this company?",
+          "choices": [
+            {
+              "label": "Captain Roelof Bicker",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Captain Frans Banninck Cocq",
+              "next": "b2b"
+            },
+            {
+              "label": "The Prince of Orange",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The company of District VIII was led by Captain Roelof Bicker.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He led the company in Rembrandt's Night Watch, in the same hall. This one was Roelof Bicker's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His company hung in the same hall.",
+            "truth": "Captain Roelof Bicker.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. The captain was Roelof Bicker.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The flag and weapons look grand.",
+            "truth": "Captain Roelof Bicker.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who were the men in a civic guard company like this?",
+          "choices": [
+            {
+              "label": "Professional soldiers of the army",
+              "next": "b3a"
+            },
+            {
+              "label": "Actors dressed up for a play",
+              "next": "b3b"
+            },
+            {
+              "label": "Citizens who served as the city's armed guard",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They carry weapons, but they were citizens, not army soldiers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They carry muskets and pikes.",
+            "truth": "Citizens who served as the city's armed guard.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. They were real guardsmen of the city.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Their clothes are colourful and showy.",
+            "truth": "Citizens who served as the city's armed guard.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Civilians served as guardsmen to defend their city, and the wealthiest were eager to appear in these big group portraits."
+        }
+      }
+    }
+  ]
+}

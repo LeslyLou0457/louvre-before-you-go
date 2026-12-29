@@ -1,0 +1,191 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-singel-bridge-at-paleisstraat-in-amsterdam",
+    "title": "The Singel Bridge at Paleisstraat in Amsterdam",
+    "artist": "George Hendrik Breitner",
+    "year": "1896, reworked 1898",
+    "image": "/images/rijksmuseum-the-singel-bridge-at-paleisstraat-in-amsterdam.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "100 × 152 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3580--596ea47fa3632feadb1469236bc9838f"
+  },
+  "speakers": {
+    "breitner": {
+      "name": "George Hendrik Breitner",
+      "kind": "artist",
+      "avatar": "breitner"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-singel-bridge-at-paleisstraat-in-amsterdam-1",
+      "order": 1,
+      "title": "A street photo in paint",
+      "start": "n1",
+      "narrator": "breitner",
+      "takeaway": "Breitner photographed Amsterdam's streets and used the photos to prepare paintings, which is why this crowd on a snowy bridge feels like a snapshot. When he first showed it in 1896, critics disliked the working-class maid walking towards us; two years later, at his dealer's request, he painted her over as an elegant lady in fur.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3580--596ea47fa3632feadb1469236bc9838f",
+        "https://www.rijksmuseum.nl/en/story/singel-bridge-at-paleisstraat-amsterdam",
+        "https://en.wikipedia.org/wiki/George_Hendrik_Breitner",
+        "https://en.wikipedia.org/wiki/The_Singel_Bridge_at_the_Paleisstraat_in_Amsterdam",
+        "https://fd.nl/fd-persoonlijk/1133111/vier-bijzondere-overschilderingen",
+        "https://www.groene.nl/artikel/druilerige-straten",
+        "https://kunstmeisjes.com/highlight-19-sex-doesnt-always-sell/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A busy bridge in Amsterdam, on a winter day. A woman in a fur cape walks straight at us. The picture is cut off at the edges, like a snapshot.",
+          "voice": {
+            "speaker": "breitner",
+            "kind": "imagined",
+            "text": "I took my camera into the streets of Amsterdam. Then I painted what I caught: people rushing past."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Breitner prepare paintings like this one?",
+          "choices": [
+            {
+              "label": "He hired actors to pose on the bridge",
+              "next": "b1a"
+            },
+            {
+              "label": "He painted it all on the spot in one go",
+              "next": "b1b"
+            },
+            {
+              "label": "He took photographs of the street",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Nothing says so.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures look caught in mid-step.",
+            "truth": "He prepared with photographs.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. He prepared with photos, and he even changed this painting two years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like one quick glance.",
+            "truth": "He prepared with his own photographs.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Breitner was also a photographer. He took photos of street life to prepare his paintings, and several such studies are known for this work.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who walked towards us in the first version of 1896?",
+          "choices": [
+            {
+              "label": "A working-class maid",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The same lady in fur",
+              "next": "b2b"
+            },
+            {
+              "label": "Nobody: the bridge was empty",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. When the painting was shown in 1896, a critic grumbled that Breitner had put a \"street maid\" in it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She came later. In 1896 the figure was a maid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is the one we see now.",
+            "truth": "The first figure was a maid.",
+            "evidence": "Rijksmuseum; Het Financieele Dagblad; De Groene Amsterdammer."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A figure was there from the start; only who she was changed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figure in front was changed, so maybe it was added late.",
+            "truth": "A maid stood there first.",
+            "evidence": "Rijksmuseum; Het Financieele Dagblad."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did Breitner turn the maid into an elegant lady?",
+          "choices": [
+            {
+              "label": "He did not like the figure himself",
+              "next": "b3a"
+            },
+            {
+              "label": "After bad reviews, his dealer asked for it, and buyers had not wanted a maid",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The city of Amsterdam ordered it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The push came from outside him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did repaint the figure with his own brush.",
+            "truth": "Critics, buyers and his dealer wanted a change.",
+            "evidence": "Rijksmuseum; Het Financieele Dagblad; De Groene Amsterdammer."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Critics disliked the maid, a buyer was put off, and about two years later, at his dealer's request, he painted a lady in a fur cape in her place."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. It was a matter of reviews and sales.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a real Amsterdam bridge.",
+            "truth": "Critics, buyers and his dealer wanted a change.",
+            "evidence": "Rijksmuseum; Het Financieele Dagblad."
+          }
+        }
+      }
+    }
+  ]
+}

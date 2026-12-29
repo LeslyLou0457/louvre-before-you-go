@@ -1,0 +1,195 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-william-iii",
+    "title": "Portrait of William III",
+    "artist": "Godfried Schalcken",
+    "year": "c. 1692–1697",
+    "image": "/images/rijksmuseum-portrait-of-william-iii.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "76.5 × 65 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-367--aadf7d208dbabdacd672d3ea108931ea"
+  },
+  "speakers": {
+    "schalcken": {
+      "name": "Godfried Schalcken",
+      "kind": "artist",
+      "avatar": "schalcken"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-william-iii-1",
+      "order": 1,
+      "title": "A king by candlelight",
+      "start": "n1",
+      "narrator": "schalcken",
+      "takeaway": "Godfried Schalcken, a Dutch master of candlelight trained with Gerard Dou, painted William III (Prince of Orange, stadholder and, from 1689, king of England) lit by a single candle. Horace Walpole later told a story that Schalcken once made the king hold the candle himself.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-367--aadf7d208dbabdacd672d3ea108931ea",
+        "https://www.rijksmuseum.nl/en/story/portrait-of-william-the-third",
+        "https://en.wikipedia.org/wiki/Godfried_Schalcken",
+        "https://en.wikipedia.org/wiki/William_III_of_England",
+        "https://archive.org/details/anecdotesofpaint03walp",
+        "https://words.fromoldbooks.org/Chalmers-Biography/s/schalken-godfrey.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man with a long curled wig looks out of the dark. A single candle lights his face.",
+          "voice": {
+            "speaker": "schalcken",
+            "kind": "imagined",
+            "text": "I went to England to paint portraits. Candlelight was my speciality, so even the king got a candle."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "William III was Prince of Orange from birth. What else did he become in 1689?",
+          "choices": [
+            {
+              "label": "King of England, Scotland and Ireland",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Holy Roman Emperor",
+              "next": "b1b"
+            },
+            {
+              "label": "Count of Holland",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Stadholder in the Dutch Republic from 1672, he became king of England, Scotland and Ireland in 1689.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. The crown he gained in 1689 was England's.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds grand enough for a Prince of Orange.",
+            "truth": "King of England, Scotland and Ireland.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "In Holland he was stadholder, not count. The crown he gained in 1689 was England's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did lead Holland, as stadholder.",
+            "truth": "King of England, Scotland and Ireland.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is the king lit by a single candle?",
+          "choices": [
+            {
+              "label": "He could only sit for the painter at night",
+              "next": "b2a"
+            },
+            {
+              "label": "The rest of the painting has darkened with age",
+              "next": "b2b"
+            },
+            {
+              "label": "Candlelight was Schalcken's speciality",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Nothing says so. The candlelight is the painter's choice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A dark room suggests a night-time sitting.",
+            "truth": "Candlelight was Schalcken's speciality.",
+            "evidence": "Wikipedia; Walpole."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The darkness is part of the design: the candle is the only light.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Almost everything around him is dark.",
+            "truth": "He is lit only by the candle, on purpose.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He trained with Gerard Dou in Leiden and became known for scenes lit by candles. Here even the king gets one.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Decades later, the writer Horace Walpole gathered stories about painters in England in his Anecdotes of Painting in England.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In Walpole's story, what happened when Schalcken painted King William?",
+          "choices": [
+            {
+              "label": "The king blew out the candle",
+              "next": "b3a"
+            },
+            {
+              "label": "Schalcken made the king hold the candle until the hot tallow ran down his fingers",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The king held the candle for Schalcken's self-portrait",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not in the story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a royal joke.",
+            "truth": "Schalcken handed the king the candle to hold.",
+            "evidence": "Walpole; Chalmers."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is Walpole's story. He called it ill-breeding. It is a story, not a record: in this painting the candle stands beside the king."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Walpole says Schalcken painted himself in the same pose afterwards, holding a candle himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Walpole does mention a self-portrait.",
+            "truth": "The king held the candle for his own portrait.",
+            "evidence": "Walpole; Chalmers."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-still-life-with-asparagus",
+    "title": "Still Life with Asparagus",
+    "artist": "Adriaen Coorte",
+    "year": "1697",
+    "image": "/images/rijksmuseum-still-life-with-asparagus.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on paper on panel",
+    "dimensions": "25 × 20.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2099--a10d24c9b6d2774e912db7afe05fb4ff"
+  },
+  "speakers": {
+    "coorte": {
+      "name": "Adriaen Coorte",
+      "kind": "artist",
+      "avatar": "coorte"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-still-life-with-asparagus-1",
+      "order": 1,
+      "title": "One bunch, one spotlight",
+      "start": "n1",
+      "narrator": "coorte",
+      "takeaway": "In 1697 Adriaen Coorte painted a single bunch of asparagus, small, on paper laid on a panel, lit as if by a spotlight against a dark background. At a time when still lifes showed off piles of costly things, his quiet pictures of one modest food stood out.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2099--a10d24c9b6d2774e912db7afe05fb4ff",
+        "https://www.rijksmuseum.nl/en/story/still-life-asparagus",
+        "https://en.wikipedia.org/wiki/Adriaen_Coorte"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bundle of white asparagus, tied with a twig, lies on the edge of a stone ledge. Behind it: darkness.",
+          "voice": {
+            "speaker": "coorte",
+            "kind": "imagined",
+            "text": "No silver, no porcelain. Only asparagus, and the light on it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What kind of still lifes were in fashion at the time?",
+          "choices": [
+            {
+              "label": "Plain pictures of one vegetable, like this one",
+              "next": "b1a"
+            },
+            {
+              "label": "Sumptuous ones, crowded with costly objects and foods",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Still lifes were not painted any more by then",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Coorte's were the exception.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "This painting is plain.",
+            "truth": "Sumptuous still lifes piled with costly objects and foods were in fashion.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Fashionable still lifes showed off abundance, silver, porcelain, rich cloth. Coorte's small, modest pictures stood out against them.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were very popular.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "1697 is late in the Dutch Golden Age.",
+            "truth": "Sumptuous still lifes were in fashion.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Coorte often painted on paper, then had it laid down on a wooden panel.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What foods did Coorte usually paint?",
+          "choices": [
+            {
+              "label": "Simple foods: asparagus, berries, fruit",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Grand feasts with game, lobster and wine",
+              "next": "b2b"
+            },
+            {
+              "label": "Exotic fruits from the colonies",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He chose modest things like asparagus, gooseberries and strawberries, often only one kind at a time.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was the fashion he turned away from.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Dutch still lifes show feasts.",
+            "truth": "Modest foods like asparagus and berries.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "His foods were everyday ones.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dutch trade brought exotic goods home.",
+            "truth": "Asparagus, berries, simple fruit.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Coorte light his subjects?",
+          "choices": [
+            {
+              "label": "In bright daylight, outdoors",
+              "next": "b3a"
+            },
+            {
+              "label": "Candlelight from a candle shown in the picture",
+              "next": "b3b"
+            },
+            {
+              "label": "As if by a spotlight, against a dark background",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Indoors, in the dark.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vegetables grow outdoors.",
+            "truth": "A single light against a dark background.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No candle in the picture.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background is dark, like night.",
+            "truth": "Lit from above as if by a spotlight; the darkness isolates the object.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The darkness around the asparagus isolates it, so every surface and texture catches the light."
+        }
+      }
+    }
+  ]
+}

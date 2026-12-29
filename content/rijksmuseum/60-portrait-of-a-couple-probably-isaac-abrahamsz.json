@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-a-couple-probably-isaac-abrahamsz",
+    "title": "Portrait of a couple, probably Isaac Abrahamsz Massa and Beatrix van der Laen",
+    "artist": "Frans Hals",
+    "year": "c. 1622",
+    "image": "/images/rijksmuseum-portrait-of-a-couple-probably-isaac-abrahamsz.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "140 × 166.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-133--29d98c79eda4e9d954f80ce0bb0c8b17"
+  },
+  "speakers": {
+    "hals": {
+      "name": "Frans Hals",
+      "kind": "artist",
+      "avatar": "hals"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-a-couple-probably-isaac-abrahamsz-1",
+      "order": 1,
+      "title": "A wedding with a smile",
+      "start": "n1",
+      "narrator": "hals",
+      "takeaway": "Frans Hals painted this young couple, probably Isaac Massa and Beatrix van der Laen, as a marriage portrait around 1622. They smile at us as they sit under a tree, with elegant couples strolling in a garden behind. For a long time people wrongly thought it showed Hals and his wife.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-133--29d98c79eda4e9d954f80ce0bb0c8b17",
+        "https://www.rijksmuseum.nl/en/story/portrait-couple-massa-van-der-laen",
+        "https://en.wikipedia.org/wiki/Marriage_Portrait_of_Isaac_Massa_and_Beatrix_van_der_Laen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young couple sit under a tree and smile right at you. Her hand rests on his shoulder.",
+          "voice": {
+            "speaker": "hals",
+            "kind": "imagined",
+            "text": "A newly married pair sat for me, life size. I let them smile."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "For a long time, whom did people wrongly think this painting showed?",
+          "choices": [
+            {
+              "label": "A prince and princess of Orange",
+              "next": "b1a"
+            },
+            {
+              "label": "Two actors in a play",
+              "next": "b1b"
+            },
+            {
+              "label": "Frans Hals himself and his wife",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. The old guess was the painter himself and his wife.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They wear fine black silk and lace.",
+            "truth": "People thought it was Frans Hals and his wife.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. The old guess was Hals and his wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They smile at us.",
+            "truth": "People thought it was Frans Hals and his wife.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Old Rijksmuseum catalogues called it a portrait of the painter and his wife. Today the couple is thought to be Isaac Massa and Beatrix van der Laen.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was this portrait made?",
+          "choices": [
+            {
+              "label": "To mark their wedding",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To mark their engagement",
+              "next": "b2b"
+            },
+            {
+              "label": "To remember one of them after a death",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It is a marriage portrait, and that is a good reason to smile.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close, but they are already married. It is a wedding portrait.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look happy and in love.",
+            "truth": "A marriage portrait.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It celebrates their marriage.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a large, life-size portrait.",
+            "truth": "A marriage portrait.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is happening in the garden on the right, behind the couple?",
+          "choices": [
+            {
+              "label": "Farmers bring in the hay",
+              "next": "b3a"
+            },
+            {
+              "label": "Elegant couples stroll in a garden with a fountain",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Soldiers march past",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. Elegant couples stroll in a garden.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The couple sit outdoors, under trees.",
+            "truth": "Couples strolling in a garden with a fountain.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Behind them, couples walk in a garden with a fountain near a large house."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. Couples stroll in a garden.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Small figures move in the distance.",
+            "truth": "Couples strolling in a garden with a fountain.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

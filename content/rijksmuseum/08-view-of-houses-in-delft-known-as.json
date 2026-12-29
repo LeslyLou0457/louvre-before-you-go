@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-view-of-houses-in-delft-known-as",
+    "title": "View of Houses in Delft, Known as ‘The Little Street’",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1658",
+    "image": "/images/rijksmuseum-view-of-houses-in-delft-known-as.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "54.3 × 44 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2860--a7dbf937cbd6f7c30f66f8aca4a0207c"
+  },
+  "speakers": {
+    "vermeer": {
+      "name": "Johannes Vermeer",
+      "kind": "artist",
+      "avatar": "vermeer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-view-of-houses-in-delft-known-as-1",
+      "order": 1,
+      "title": "My aunt's house",
+      "start": "n1",
+      "narrator": "vermeer",
+      "takeaway": "Vermeer painted ordinary houses in Delft, a rare subject for his time, with walls so thick with paint you can almost touch the bricks. Research in 2015 placed it at Vlamingstraat 40–42, and the house on the right was his aunt Ariaentgen Claes's.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2860--a7dbf937cbd6f7c30f66f8aca4a0207c",
+        "https://www.rijksmuseum.nl/en/story/the-little-street",
+        "https://en.wikipedia.org/wiki/The_Little_Street"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two women busy in doorways, children on the pavement, an old brick house with a whitewashed front. Nothing grand happens here.",
+          "voice": {
+            "speaker": "vermeer",
+            "kind": "imagined",
+            "text": "No church, no palace. Just a street I knew, with its cracks and whitewash."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What made this painting unusual in its time?",
+          "choices": [
+            {
+              "label": "It is a portrait of ordinary houses, not of famous buildings",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "It was painted outdoors in one afternoon",
+              "next": "b1b"
+            },
+            {
+              "label": "It was the first painting of Delft ever made",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Painting a plain town street with such affection and precision was remarkable then, and unusual for Vermeer too.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Nothing records that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It feels like a snapshot.",
+            "truth": "Its subject: ordinary houses.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the most famous picture of a Delft street.",
+            "truth": "What was unusual was the subject, a quiet ordinary street.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where exactly is the street?",
+          "choices": [
+            {
+              "label": "Nobody knows: Vermeer made it up",
+              "next": "b2a"
+            },
+            {
+              "label": "Next to Delft's New Church on the market square",
+              "next": "b2b"
+            },
+            {
+              "label": "Vlamingstraat 40–42, found in 2015 in an old register of house sizes",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It is a real place.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "For a long time no one could agree where it was.",
+            "truth": "Vlamingstraat 40–42 in Delft.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A quieter street.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The market square is Delft's best-known view.",
+            "truth": "Vlamingstraat, a street with a narrow canal.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Archive research in 2015, using the city's register of quay dues with measurements of every house and passage, matched the painting to these two houses.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who lived in the house on the right?",
+          "choices": [
+            {
+              "label": "Vermeer himself, with his wife and children",
+              "next": "b3a"
+            },
+            {
+              "label": "Vermeer's aunt, Ariaentgen Claes",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A rich merchant who bought the painting",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Family, but not him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lived in Delft.",
+            "truth": "His aunt.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. She lived there with her children from around 1645 until she died in 1670.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No such link.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Patrons sometimes ordered pictures of their homes.",
+            "truth": "His aunt's house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look closely at the brick wall. How did Vermeer make it look so real?",
+          "choices": [
+            {
+              "label": "With thicker paint, so the bricks and cracks feel almost touchable",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He pressed real brick dust into the paint",
+              "next": "b4b"
+            },
+            {
+              "label": "He traced it through a lens",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The walls, stones and brickwork are painted in a thicker layer, so they seem almost tangible."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Only paint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The wall looks gritty.",
+            "truth": "A thicker layer of paint.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The sources here say nothing of a lens.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "People often wonder whether Vermeer used optical aids.",
+            "truth": "A thicker layer of paint on the walls.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

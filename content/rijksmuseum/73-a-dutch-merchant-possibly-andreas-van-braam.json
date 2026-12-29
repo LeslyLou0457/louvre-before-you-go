@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-a-dutch-merchant-possibly-andreas-van-braam",
+    "title": "A Dutch Merchant, Possibly Andreas van Braam Houckgeest",
+    "artist": "attributed to Chitqua",
+    "year": "c. 1770",
+    "image": "/images/rijksmuseum-a-dutch-merchant-possibly-andreas-van-braam.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Unfired clay, painted",
+    "dimensions": "36.5 × 31.5 × 20 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-1976-49--4fff245153ba7698d4e6543d2d4e4913"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-a-dutch-merchant-possibly-andreas-van-braam-1",
+      "order": 1,
+      "title": "A merchant in clay",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In the Chinese port of Canton (Guangzhou), the sculptor Chitqua made small clay portrait figures. This one, attributed to him, probably shows Andreas van Braam Houckgeest, who traded there for the Dutch East India Company.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-1976-49--4fff245153ba7698d4e6543d2d4e4913",
+        "https://www.rijksmuseum.nl/en/story/dutch-merchant",
+        "https://en.wikipedia.org/wiki/Tan-Che-Qua",
+        "https://en.wikipedia.org/wiki/Andreas_Everardus_van_Braam_Houckgeest"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man sits on a rock, his hand tucked into his waistcoat and his hat beside him. He is made of clay, and painted.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The museum says attributed to Chitqua: probably his hand, though not certain. Chitqua made little clay portraits in Canton."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was the figure made?",
+          "choices": [
+            {
+              "label": "In Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "In Paris",
+              "next": "b1b"
+            },
+            {
+              "label": "In Canton, China",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The man was Dutch, but the figure was made in Canton, in China.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sitter was a Dutch merchant.",
+            "truth": "Canton (Guangzhou), China.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. It was made in Canton, in China.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He wears European clothes.",
+            "truth": "Canton (Guangzhou), China.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was made in the Chinese port of Canton, today Guangzhou, where Chitqua worked.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Chitqua make?",
+          "choices": [
+            {
+              "label": "Small clay portrait figures",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Porcelain vases",
+              "next": "b2b"
+            },
+            {
+              "label": "Silk paintings",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Chitqua made clay portraits, usually of foreigners.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He worked in clay, but he made portrait figures, not vases.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked with clay.",
+            "truth": "Small clay portrait figures.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. He made clay portrait figures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was an artist in China.",
+            "truth": "Small clay portrait figures.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Van Braam traded in Canton. For which company?",
+          "choices": [
+            {
+              "label": "The Dutch West India Company",
+              "next": "b3a"
+            },
+            {
+              "label": "The Dutch East India Company (VOC)",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Chinese imperial court",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close in name, but he worked for the Dutch East India Company, the VOC.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two names are close.",
+            "truth": "The Dutch East India Company (VOC).",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He worked for the VOC in Canton, and from 1790 he headed its trading post there."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He worked for the Dutch East India Company, the VOC.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He lived in China.",
+            "truth": "The Dutch East India Company (VOC).",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

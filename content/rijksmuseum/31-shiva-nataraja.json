@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-shiva-nataraja",
+    "title": "Shiva Nataraja",
+    "artist": "Anonymous (Tamil Nadu)",
+    "year": "c. 1100 – c. 1200",
+    "image": "/images/rijksmuseum-shiva-nataraja.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Bronze",
+    "dimensions": "153 × 114.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/AK-MAK-187--95977e9e42c08b342dd8614230e2c948"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-shiva-nataraja-1",
+      "order": 1,
+      "title": "The dance that makes and unmakes",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In 12th-century South India, Chola craftsmen cast Shiva as Nataraja, Lord of Dance, inside a ring of fire. He is both creator and destroyer of the world, and he dances on a dwarf who stands for ignorance. Statues like this were carried in processions at festivals.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/AK-MAK-187--95977e9e42c08b342dd8614230e2c948",
+        "https://www.rijksmuseum.nl/en/story/shiva-nataraja-statue",
+        "https://en.wikipedia.org/wiki/Nataraja"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bronze god dances inside a ring of flames, one leg raised, his arms spread wide.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A whole universe in one pose. Start with the fire around him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does \"Nataraja\" mean?",
+          "choices": [
+            {
+              "label": "Lord of the Sun",
+              "next": "b1a"
+            },
+            {
+              "label": "King of Dancers",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "God of War",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The ring looks like the sun, but it is fire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The circle around him shines like a sun.",
+            "truth": "Lord, or King, of Dancers.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Nataraja is Shiva as the lord of dance.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He holds no weapons of war here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Shiva is also a destroyer.",
+            "truth": "King of Dancers.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the small figure under his foot?",
+          "choices": [
+            {
+              "label": "A worshipper bowing down",
+              "next": "b2a"
+            },
+            {
+              "label": "Shiva's son as a baby",
+              "next": "b2b"
+            },
+            {
+              "label": "A dwarf who stands for ignorance",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a worshipper.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Small figures at a god's feet are often worshippers.",
+            "truth": "A dwarf demon who stands for ignorance.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a child of the god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figure is small, like a child.",
+            "truth": "A dwarf who stands for ignorance.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Shiva dances on him: knowledge crushing ignorance.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What were statues like this used for?",
+          "choices": [
+            {
+              "label": "Carried through the streets in festival processions",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Weights for weighing gold",
+              "next": "b3b"
+            },
+            {
+              "label": "Kept hidden in a royal treasury",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Richly decorated bronze gods were carried in processions on feast days."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They were holy images.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bronze is heavy.",
+            "truth": "Processions at religious festivals.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They were made to be seen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious metal objects were often locked away.",
+            "truth": "They were carried in public processions.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-young-woman-with-a-broad-brimmed-hat",
+    "title": "Young Woman with a Broad-brimmed Hat",
+    "artist": "Caesar van Everdingen",
+    "year": "c. 1650",
+    "image": "/images/rijksmuseum-young-woman-with-a-broad-brimmed-hat.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "91.9 × 81.7 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-5005--65521e32f254ad8131495971be3c15fd"
+  },
+  "speakers": {
+    "everdingen": {
+      "name": "Caesar van Everdingen",
+      "kind": "artist",
+      "avatar": "everdingen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-young-woman-with-a-broad-brimmed-hat-1",
+      "order": 1,
+      "title": "A painter for the Prince's hall",
+      "start": "n1",
+      "narrator": "everdingen",
+      "takeaway": "Caesar van Everdingen of Alkmaar trained in Utrecht with Jan van Bronckhorst. Around 1648–50 he worked on the Orange Hall of Huis ten Bosch in The Hague, and he moved to Haarlem, where his younger brother Allaert lived. His smooth, classical young woman holds a basket of plums.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-5005--65521e32f254ad8131495971be3c15fd",
+        "https://www.rijksmuseum.nl/en/story/young-woman-broad-brimmed-hat",
+        "https://en.wikipedia.org/wiki/Caesar_van_Everdingen",
+        "https://en.wikipedia.org/wiki/Gerard_van_Honthorst"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a white tunic stands among trees. She holds up a small basket of plums and looks at you from under a wide hat.",
+          "voice": {
+            "speaker": "everdingen",
+            "kind": "imagined",
+            "text": "I came from Alkmaar and learned my trade in Utrecht. Smooth skin, soft cloth: that was my way."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who taught Caesar to paint in Utrecht?",
+          "choices": [
+            {
+              "label": "Gerard van Honthorst",
+              "next": "b1a"
+            },
+            {
+              "label": "His brother Allaert",
+              "next": "b1b"
+            },
+            {
+              "label": "Jan van Bronckhorst",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A famous Utrecht painter, but Caesar's teacher there was Jan van Bronckhorst.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Honthorst was a famous Utrecht painter.",
+            "truth": "Jan van Bronckhorst.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. Allaert was his younger brother, a landscape painter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His brother was a painter too.",
+            "truth": "Jan van Bronckhorst.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He learned from the Utrecht painter Jan van Bronckhorst, whose influence shows in his early work.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Around 1648–50, which great project did Caesar work on?",
+          "choices": [
+            {
+              "label": "The Orange Hall of Huis ten Bosch in The Hague",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Decorating a church in Alkmaar",
+              "next": "b2b"
+            },
+            {
+              "label": "The ceiling of the Sistine Chapel",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He painted for the Oranjezaal, the Orange Hall, in the new palace Huis ten Bosch.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He came from Alkmaar, but this project was in The Hague.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He came from Alkmaar.",
+            "truth": "The Orange Hall, Huis ten Bosch.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. His great project was in The Hague.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His figures look classical, like antique statues.",
+            "truth": "The Orange Hall, Huis ten Bosch.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "To which city did Caesar move in 1648?",
+          "choices": [
+            {
+              "label": "The Hague",
+              "next": "b3a"
+            },
+            {
+              "label": "Haarlem",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "His big commission was for The Hague, but he moved to Haarlem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His big commission was in The Hague.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He moved to Haarlem and joined its civic guard. He probably lodged with his younger brother Allaert. Later he went back to Alkmaar."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The painting is in Amsterdam now, but he moved to Haarlem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in the Rijksmuseum in Amsterdam.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

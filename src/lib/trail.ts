@@ -54,6 +54,15 @@ export const TRAILS: Record<string, readonly string[]> = {
     "moma-the-persistence-of-memory-1",
     "moma-campbell-s-soup-cans-1",
   ],
+  // Five Rijksmuseum favourites (29 Dec 2026): the Night Watch Gallery (2.31) first, then back
+  // along the Gallery of Honour (2.30), the dolls' houses (2.20), and down to Floor 1 (1.18).
+  rijksmuseum: [
+    "rijksmuseum-the-night-watch-1",
+    "rijksmuseum-the-milkmaid-1",
+    "rijksmuseum-the-threatened-swan-1",
+    "rijksmuseum-petronella-oortmans-dolls-house-1",
+    "rijksmuseum-self-portrait-gogh-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

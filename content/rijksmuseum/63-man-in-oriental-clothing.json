@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-man-in-oriental-clothing",
+    "title": "Man in Oriental Clothing",
+    "artist": "Rembrandt van Rijn",
+    "year": "1635",
+    "image": "/images/rijksmuseum-man-in-oriental-clothing.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "72 × 54.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3340--7aaadc1f26ec652044aa6e1150576fd6"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-man-in-oriental-clothing-1",
+      "order": 1,
+      "title": "Nobody in a turban",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "This is a tronie: a character head, not a portrait of a real sitter. Painters made such heads, often in exotic costume, to show off expression, costume and light, and they were very popular in the 1600s. Rembrandt lights the turban and one side of the face and leaves the other in shadow.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3340--7aaadc1f26ec652044aa6e1150576fd6",
+        "https://www.rijksmuseum.nl/en/story/man-in-oriental-clothing",
+        "https://en.wikipedia.org/wiki/Tronie"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old, bearded man in a turban turns his head. A gold chain with a big pearl hangs on the turban.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "You will not find his name. I painted a face, a turban and the light falling on them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is this man?",
+          "choices": [
+            {
+              "label": "A Turkish envoy visiting Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "A rich merchant who ordered his portrait",
+              "next": "b1b"
+            },
+            {
+              "label": "Nobody in particular: it is a \"tronie\", a character head",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. He is not a real, named person. It is a character head.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He wears a turban and rich clothes.",
+            "truth": "A tronie, a character head.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It looks like a portrait, but it was not made of a paying sitter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a head and shoulders, like a portrait.",
+            "truth": "A tronie, a character head.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Tronies are heads of types or characters, such as an old man or an \"Oriental\", not portraits of named people.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did people in the 1600s feel about heads like this?",
+          "choices": [
+            {
+              "label": "They were very popular",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The church banned them",
+              "next": "b2b"
+            },
+            {
+              "label": "Only painters saw them, as practice pieces",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Tronies were very popular in the Dutch Republic and Flanders in the 1600s.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. They were very popular.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The man wears foreign dress.",
+            "truth": "Very popular.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They were studies of faces, but buyers loved them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were studies of expression and type.",
+            "truth": "Very popular.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How does Rembrandt use light here?",
+          "choices": [
+            {
+              "label": "Even daylight over the whole figure",
+              "next": "b3a"
+            },
+            {
+              "label": "Bright light on the turban and one side of the face, shadow on the other",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Candlelight from below",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. Half the face is in shadow.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The turban shines brightly.",
+            "truth": "Strong light on one side, shadow on the other.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The strong contrast of light and dark was one way painters showed off their skill in tronies."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. The light falls on the turban and one side of the face.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The background is dark.",
+            "truth": "Strong light on one side, shadow on the other.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

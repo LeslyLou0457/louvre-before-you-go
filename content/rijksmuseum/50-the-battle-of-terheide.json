@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-battle-of-terheide",
+    "title": "The Battle of Terheide",
+    "artist": "Willem van de Velde (I)",
+    "year": "1657",
+    "image": "/images/rijksmuseum-the-battle-of-terheide.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Ink on canvas",
+    "dimensions": "170 × 289 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1365--434ca25302f765b5b616246040488da9"
+  },
+  "speakers": {
+    "vandevelde": {
+      "name": "Willem van de Velde",
+      "kind": "artist",
+      "avatar": "vandevelde"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-battle-of-terheide-1",
+      "order": 1,
+      "title": "A sea battle in pen and ink",
+      "start": "n1",
+      "narrator": "vandevelde",
+      "takeaway": "In 1653, off Ter Heijde near Scheveningen, the Dutch fleet fought the English, and the Dutch admiral Maarten Tromp was killed. Willem van de Velde the Elder watched the battle and sketched it from a boat, then drew this huge picture in pen and ink on canvas.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1365--434ca25302f765b5b616246040488da9",
+        "https://www.rijksmuseum.nl/en/story/battle-of-terheiden",
+        "https://en.wikipedia.org/wiki/Battle_of_Scheveningen",
+        "https://en.wikipedia.org/wiki/Willem_van_de_Velde_the_Elder"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Dozens of warships fight in smoke. Look closely: every rope and sail is drawn in fine black lines.",
+          "voice": {
+            "speaker": "vandevelde",
+            "kind": "imagined",
+            "text": "I sailed out to watch the battle and drew what I saw. Then I drew it again, huge, in ink."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which enemy fleet did the Dutch fight in this battle?",
+          "choices": [
+            {
+              "label": "The English fleet",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Spanish fleet",
+              "next": "b1b"
+            },
+            {
+              "label": "The French fleet",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The battle of 1653 was fought between the fleets of the Dutch Republic and England.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The Dutch fought Spain in other wars, but here the enemy was England.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Dutch Republic had been at war with Spain.",
+            "truth": "The English fleet.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not here. The enemy in 1653 was England.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Dutch fought the French at sea later.",
+            "truth": "The English fleet.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did van de Velde know what the battle looked like?",
+          "choices": [
+            {
+              "label": "From sailors' stories afterwards",
+              "next": "b2a"
+            },
+            {
+              "label": "From the admiral's battle plan",
+              "next": "b2b"
+            },
+            {
+              "label": "He watched it and sketched from a boat",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He did not need them: he was there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A battle is a dangerous place to sketch.",
+            "truth": "He watched and sketched it himself.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. He drew from his own sketches.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Plans show where ships were.",
+            "truth": "He sketched on the spot.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He witnessed the battle in 1653 and used the sketches he made on board for this picture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened to the Dutch admiral Maarten Tromp in this battle?",
+          "choices": [
+            {
+              "label": "He captured the English flagship",
+              "next": "b3a"
+            },
+            {
+              "label": "He was killed in the fighting",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He was wounded and lived on",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. The Dutch suffered heavy losses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was the famous Dutch admiral.",
+            "truth": "He was killed.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Tromp commanded the Dutch fleet and died in action. It was his last battle."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He died in this battle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture shows the fight, not his death.",
+            "truth": "He was killed.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
