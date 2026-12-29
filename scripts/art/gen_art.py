@@ -2450,6 +2450,19 @@ g += S("M79,95 C85,91 91,91 96,94", "#28221E", 3, .95) + S("M104,94 C109,91 115,
 g += nose(114, "#C8947A")
 NEW["delaunay"] = (g, eyes(104, s=2.6, c="#2E2622"), mouth(135, "#A86A62"))
 
+# --- Wassily Kandinsky: photographs of the 1910s-20s: short side-parted greying hair, rimless
+# pince-nez glasses, neat moustache and short pointed beard; dark suit, white collar, tie.
+g = P(SH, "#2A2C32") + P("M86,168 L100,180 L114,168 L112,184 L88,184Z", "#EEEAE2") + P("M97,174 L103,174 L104,190 L96,190Z", "#4A3A5A")
+g += P(NECK, "#E2C0A2")
+g += P(FACE, "#E6C6A8")
+g += P("M66,94 C60,62 82,48 102,48 C122,48 140,62 134,94 C130,78 120,68 106,66 C92,68 80,74 72,86 C70,88 68,91 66,94Z", "#6A605A")
+g += P("M82,140 C86,152 94,160 100,162 C106,160 114,152 118,140 C112,146 106,148 100,148 C94,148 88,146 82,140Z", "#7A6A5E")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,131 104,129 100,129 C96,129 90,131 84,128Z", "#6A5A50")
+g += S("M80,95 C85,92 91,92 96,95", "#5A4E46", 2.4, .9) + S("M104,95 C109,92 115,92 120,95", "#5A4E46", 2.4, .9)
+g += E(88, 104, 9, 7, "none") + S("M79,104 C79,98 97,98 97,104 C97,110 79,110 79,104Z", "#8A8A90", 1.2, .9) + S("M103,104 C103,98 121,98 121,104 C121,110 103,110 103,104Z", "#8A8A90", 1.2, .9) + S("M97,103 C99,101 101,101 103,103", "#8A8A90", 1.2, .9)
+g += nose(114, "#C8967C")
+NEW["kandinsky"] = (g, eyes(104, s=2.2, c="#3A3A44"), mouth(135, "#A86A62"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

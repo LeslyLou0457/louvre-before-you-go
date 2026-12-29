@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-picture-with-an-archer",
+    "title": "Picture with an Archer",
+    "artist": "Vasily Kandinsky",
+    "year": "1909",
+    "image": "/images/moma-picture-with-an-archer.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "175 × 144.6 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80104"
+  },
+  "speakers": {
+    "kandinsky": {
+      "name": "Wassily Kandinsky",
+      "kind": "artist",
+      "avatar": "kandinsky"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-picture-with-an-archer-1",
+      "order": 1,
+      "title": "A rider dissolving into colour",
+      "start": "n1",
+      "narrator": "kandinsky",
+      "takeaway": "In Picture with an Archer (1909) a rider on horseback turns to shoot an arrow amid trees, hills and towers that break into blazing patches of colour. Horse and rider was a motif Kandinsky returned to again and again, and around 1909 he was moving toward abstraction. He believed colours could work like music, and Theosophy shaped his search for a spiritual art.",
+      "sources": [
+        "https://www.moma.org/collection/works/80104",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Wassily_Kandinsky",
+        "https://www.theartstory.org/artist/kandinsky-wassily/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Blazing patches of red, blue, green and yellow. Look closer: a rider on a horse twists back with a bow, among trees and onion-domed towers.",
+          "voice": {
+            "speaker": "kandinsky",
+            "kind": "imagined",
+            "text": "Find the archer if you can. Then let him go, and just look at the colours."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which motif keeps coming back in Kandinsky's early work?",
+          "choices": [
+            {
+              "label": "A ship at sea",
+              "next": "b1a"
+            },
+            {
+              "label": "Horse and rider",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A city at night",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his favourite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A classic subject for painters.",
+            "truth": "Horse and rider.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. From The Blue Rider (1903) onward, riders on horseback return again and again.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He painted towns, but riders are the recurring theme.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are towers here.",
+            "truth": "Horse and rider.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Around 1909, where was Kandinsky's painting heading?",
+          "choices": [
+            {
+              "label": "Toward abstraction",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Toward exact, photo-like realism",
+              "next": "b2b"
+            },
+            {
+              "label": "Toward sculpture",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was approaching abstract painting; here the figures already dissolve into colour.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Photography was booming.",
+            "truth": "Toward abstraction.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He stayed a painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters tried sculpture.",
+            "truth": "Toward abstraction.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Kandinsky compare painting to?",
+          "choices": [
+            {
+              "label": "Cooking",
+              "next": "b3a"
+            },
+            {
+              "label": "Architecture",
+              "next": "b3b"
+            },
+            {
+              "label": "Music",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mixing colours is a bit like mixing ingredients.",
+            "truth": "Music.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Others did; for him it was music.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings are \"built\".",
+            "truth": "Music.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He likened colours to the keys of a piano, and believed painting could work like music.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which spiritual movement influenced him?",
+          "choices": [
+            {
+              "label": "Futurism",
+              "next": "b4a"
+            },
+            {
+              "label": "Theosophy",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Stoicism",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That was an art movement, not a spiritual one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another modern \"-ism\".",
+            "truth": "Theosophy.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Its ideas shaped his search for an art of spiritual truths."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many artists read philosophy.",
+            "truth": "Theosophy.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}
