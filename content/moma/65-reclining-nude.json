@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-reclining-nude",
+    "title": "Reclining Nude",
+    "artist": "Amedeo Modigliani",
+    "year": "c. 1919",
+    "image": "/images/moma-reclining-nude.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72.4 × 116.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78432"
+  },
+  "speakers": {
+    "modigliani": {
+      "name": "Amedeo Modigliani",
+      "kind": "artist",
+      "avatar": "modigliani"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-reclining-nude-1",
+      "order": 1,
+      "title": "Long lines, closed eyes",
+      "start": "n1",
+      "narrator": "modigliani",
+      "takeaway": "Reclining Nude (c. 1919) belongs to the several dozen nudes Modigliani painted between 1916 and 1919, among his best-known works, with their elongated bodies and mask-like faces. His dealer Léopold Zborowski backed him and arranged his only solo show in his lifetime, in Paris in 1917, which the police shut down over its nudes. Modigliani died in January 1920, soon after this picture.",
+      "sources": [
+        "https://www.moma.org/collection/works/78432",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Amedeo_Modigliani",
+        "https://www.theartstory.org/artist/modigliani-amedeo/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman stretched the whole width of the canvas, one arm behind her head, eyes closed, on a dark red couch.",
+          "voice": {
+            "speaker": "modigliani",
+            "kind": "imagined",
+            "text": "I stretch the body as far as the canvas allows. Beauty likes a long line."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What marks Modigliani's style?",
+          "choices": [
+            {
+              "label": "Tiny dots of pure colour",
+              "next": "b1a"
+            },
+            {
+              "label": "Long, stretched figures and mask-like faces",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Bodies broken into cubes",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That is Pointillism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both are modern Paris styles.",
+            "truth": "Elongated bodies and mask-like faces.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Faces, necks and bodies are elongated.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his way of painting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cubism was a leading Paris style of the time.",
+            "truth": "Elongated figures.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who backed Modigliani's nudes and arranged his show?",
+          "choices": [
+            {
+              "label": "Pablo Picasso",
+              "next": "b2a"
+            },
+            {
+              "label": "The French state",
+              "next": "b2b"
+            },
+            {
+              "label": "His dealer Léopold Zborowski",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A fellow painter, not his dealer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both worked in Paris.",
+            "truth": "The dealer Léopold Zborowski.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No official support.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "States did buy art.",
+            "truth": "His dealer and friend Léopold Zborowski.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His dealer and friend supported him and organised his 1917 show.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened at his only solo show, in Paris in 1917?",
+          "choices": [
+            {
+              "label": "The police shut it down over the nudes",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Every painting sold on the first day",
+              "next": "b3b"
+            },
+            {
+              "label": "Nobody came",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was closed by police on opening day, then carried on after nudes left the street window.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The scandal helped sales, but not like that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Today his nudes sell for record prices.",
+            "truth": "The police closed it.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Quite the opposite: it caused a sensation.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was poor and little known.",
+            "truth": "A scandal, and the police.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How long after this painting did Modigliani live?",
+          "choices": [
+            {
+              "label": "Another thirty years",
+              "next": "b4a"
+            },
+            {
+              "label": "Only about a year: he died in January 1920",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "He died before it was finished",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He died young.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many painters lived long lives.",
+            "truth": "He died in January 1920.",
+            "evidence": "MoMA's collection record; Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He died at 35, soon after painting it."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is complete and dated about 1919.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He died very soon after.",
+            "truth": "Died January 1920.",
+            "evidence": "MoMA's collection record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
