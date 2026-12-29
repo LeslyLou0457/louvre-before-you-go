@@ -1,0 +1,209 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-skull-of-a-skeleton-with-burning",
+    "title": "Head of a Skeleton with a Burning Cigarette",
+    "artist": "Vincent van Gogh",
+    "year": "January–February 1886",
+    "image": "/images/vgm-skull-of-a-skeleton-with-burning.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "32.3 × 24.8 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0083V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-skull-of-a-skeleton-with-burning-1",
+      "order": 1,
+      "title": "A skeleton's cigarette",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A skeleton's head against a dark background, a cigarette clamped between its teeth.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Antwerp, early 1886. Yes, the skeleton is smoking. Call it a student's joke."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "At the end of 1885 Vincent left the Netherlands for Antwerp, in Belgium. He signed up for classes at the art academy, to train as a figure painter.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "First, the detail everyone notices.",
+          "spot": {
+            "say": "Find the burning cigarette.",
+            "box": {
+              "x": 0.58,
+              "y": 0.49,
+              "w": 0.24,
+              "h": 0.13
+            },
+            "found": "A cigarette, its tip still glowing."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why had he signed up at the academy?",
+          "choices": [
+            {
+              "label": "To paint from live models, which he could not afford",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "To earn a diploma and teach",
+              "next": "b1a"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a diploma.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Academies did train teachers.",
+            "truth": "Models were so expensive that he could not pay for them. At the academy, teaching was free and there was a model to paint every day.",
+            "evidence": "His letter to Theo of January 1886 (letter 444), and Jo van Gogh-Bonger's memoir in Brieven aan zijn broeder (1914)."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Models were awfully expensive, he told Theo. At the academy, teaching was free and there was a model every day.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "This skeleton was no model, though. Joke or not, he got the bones right.",
+          "spot": {
+            "say": "Find the backbone.",
+            "box": {
+              "x": 0.27,
+              "y": 0.58,
+              "w": 0.22,
+              "h": 0.2
+            },
+            "found": "The neck bones, stacked one on another."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "So what does this little joke also show?",
+          "choices": [
+            {
+              "label": "That he knew his anatomy well",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "That he had given up on painting people",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Under the joke, the Van Gogh Museum sees a good command of anatomy.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Just the opposite.",
+          "correction": {
+            "verdict": "The opposite",
+            "tempting": "A skeleton is not exactly a portrait.",
+            "truth": "He was in Antwerp precisely to become a better painter of people, and the skull shows a good command of anatomy.",
+            "evidence": "The Van Gogh Museum's page for the painting and its account of his time in Antwerp."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "It may also poke fun at the academy's old-fashioned teaching. He was certainly not impressed by his classmates.",
+          "letter": {
+            "postmark": [
+              "Antwerp",
+              "Jan",
+              "1886"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "the drawings that I see there are all hopelessly bad and absolutely wrong, and I know for sure that mine are totally different",
+            "cite": "Vincent to Theo, Antwerp, January 1886 (letter 445), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/16/445.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Does Vincent finish his studies at the Antwerp academy?",
+          "choices": [
+            {
+              "label": "Yes, he stays and graduates",
+              "next": "b3a"
+            },
+            {
+              "label": "No, within weeks he leaves for Paris",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He didn't last long there.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "He had come to Antwerp to study.",
+            "truth": "His time at the academy lasted only weeks. At the end of February 1886 he turned up in Paris, at Theo's, unannounced.",
+            "evidence": "The Van Gogh Museum's account of his life, and Jo van Gogh-Bonger's memoir in Brieven aan zijn broeder (1914): a note in black chalk, end of February."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The classes felt far too traditional. At the end of February 1886 he turned up in Paris, at Theo's, without warning.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In Paris his palette would soon light up. But this small dark joke is a good reminder that he could be funny too.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "They drew skeletons all day. I gave mine a cigarette."
+          }
+        }
+      },
+      "takeaway": "A student joke from Antwerp, 1886, where he joined the academy to paint from free models. Under the joke, the museum sees a good command of anatomy. Within weeks he left for Paris.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0083V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter",
+        "https://www.webexhibits.org/vangogh/letter/16/445.htm",
+        "https://www.webexhibits.org/vangogh/letter/16/444.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://archive.org/details/brievenaanzijnbr01gogh"
+      ]
+    }
+  ]
+}

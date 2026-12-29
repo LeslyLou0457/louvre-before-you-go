@@ -1,0 +1,221 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-ears-of-wheat",
+    "title": "Ears of Wheat",
+    "artist": "Vincent van Gogh",
+    "year": "June 1890",
+    "image": "/images/vgm-ears-of-wheat.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "64 × 48 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0088V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-ears-of-wheat-1",
+      "order": 1,
+      "title": "Listening to the wheat",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "No horizon, no sky: only stalks of wheat, leaves curling like ribbons, all in greens and pale yellows.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Auvers, June 1890. I stood right in the middle of the field for this one."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He 'zoomed in' on the plants: the waving leaves, the heavy ears of grain.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "He described this picture to a fellow painter. Who?",
+          "choices": [
+            {
+              "label": "Paul Gauguin",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. His old housemate from Arles, Paul Gauguin.",
+          "next": "n3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Monet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet painted fields too.",
+            "truth": "He described it to Paul Gauguin, in a letter he drafted that June.",
+            "evidence": "His letter to Gauguin of c. 17 June 1890, in the English translation and the French original; the Van Gogh Museum quotes it too."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He even said he could not draw it. He could only paint it.",
+          "letter": {
+            "postmark": [
+              "Auvers",
+              "Jun",
+              "1890"
+            ],
+            "to": "To Paul Gauguin",
+            "quote": "nothing but ears of wheat with green-blue stalks, long leaves like ribbons of green shot with pink",
+            "cite": "Vincent to Paul Gauguin, Auvers-sur-Oise, c. 17 June 1890 (letter 643, a draft), trans. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/21/643.htm"
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "One spot of blue breaks the green sea.",
+          "spot": {
+            "say": "Find the blue cornflower.",
+            "box": {
+              "x": 0.06,
+              "y": 0.02,
+              "w": 0.18,
+              "h": 0.1
+            },
+            "found": "A single cornflower, top left."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In his letter, which flower winds round a stem at the bottom?",
+          "choices": [
+            {
+              "label": "A red poppy",
+              "next": "b2a"
+            },
+            {
+              "label": "A pink bindweed",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "A white daisy",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No poppy here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Poppies grow in wheatfields.",
+            "truth": "He wrote of a pink bindweed at the bottom, twisted round a stem.",
+            "evidence": "His letter to Gauguin of c. 17 June 1890, in the English translation and the French original; the Van Gogh Museum quotes it too."
+          },
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. A pink bindweed, twisted round a stem.",
+          "next": "s2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a daisy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flowers look pale.",
+            "truth": "He wrote of a pink bindweed at the bottom, twisted round a stem.",
+            "evidence": "His letter to Gauguin of c. 17 June 1890, in the English translation and the French original; the Van Gogh Museum quotes it too."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now find it in the painting.",
+          "spot": {
+            "say": "Find the pale pink bindweed.",
+            "box": {
+              "x": 0.62,
+              "y": 0.66,
+              "w": 0.18,
+              "h": 0.22
+            },
+            "found": "Pale pink bindweed flowers, lower right."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "All those greens, he wrote, should make you think of a sound. Which?",
+          "choices": [
+            {
+              "label": "Rain on a roof",
+              "next": "b3a"
+            },
+            {
+              "label": "The rustle of wheat swaying in the breeze",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A softer sound.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The short strokes could look like rain.",
+            "truth": "He wanted the greens, by their vibration, to make you think of the gentle rustle of the ears swaying in the breeze.",
+            "evidence": "His letter to Gauguin of c. 17 June 1890, in the English translation and the French original; the Van Gogh Museum quotes it too."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The gentle rustle of the ears swaying in the breeze.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Not at all an easy colour scheme, he admitted. Greens of different kinds, all of the same strength.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Green on green on green. Listen, and you can almost hear the field."
+          }
+        }
+      },
+      "takeaway": "A close-up of a wheatfield, Auvers 1890, described to Gauguin: green-blue stalks, ribbon leaves, a pink bindweed. The greens were meant to evoke the rustle of wheat in the breeze.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0088V1962",
+        "https://www.webexhibits.org/vangogh/letter/21/643.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

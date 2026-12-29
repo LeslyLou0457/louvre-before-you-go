@@ -1,0 +1,226 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-zouave",
+    "title": "The Zouave",
+    "artist": "Vincent van Gogh",
+    "year": "June 1888",
+    "image": "/images/vgm-the-zouave.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "65.8 × 55.7 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0067V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-zouave-1",
+      "order": 1,
+      "title": "A model at last",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A soldier in a red cap and a dark blue jacket with orange braid. Behind him, a green door and a wall of orange bricks.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, June 1888. Look who finally agreed to sit for me."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "He is a Zouave, an infantry soldier.",
+          "next": "q0"
+        },
+        "n3": {
+          "type": "story",
+          "text": "So he wrote to Theo in high spirits.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Jun",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "I have a model at last - a Zouave - a boy with a small face, a bull neck, and the eye of a tiger",
+            "cite": "Vincent to Theo, Arles, 21 June 1888 (letter 501), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/501.htm"
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Start at the top.",
+          "spot": {
+            "say": "Find his red cap.",
+            "box": {
+              "x": 0.15,
+              "y": 0.05,
+              "w": 0.45,
+              "h": 0.2
+            },
+            "found": "A red cap on a tanned, cat-like head."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In the letter, what did he compare the uniform's blue to?",
+          "choices": [
+            {
+              "label": "The Mediterranean sea",
+              "next": "b1a"
+            },
+            {
+              "label": "Enamel saucepans",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cornflowers in the wheat",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Nothing so grand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The south is famous for its blue sea.",
+            "truth": "He called it the blue of enamel saucepans: an ordinary blue, and very hard to paint.",
+            "evidence": "His letter of 21 June 1888, in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The blue of enamel saucepans: an ordinary blue, he said, and very hard to paint.",
+          "next": "s2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not flowers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was painting the wheatfields that same week.",
+            "truth": "He called it the blue of enamel saucepans: an ordinary blue, and very hard to paint.",
+            "evidence": "His letter of 21 June 1888, in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Then he set the head against clashing colours.",
+          "spot": {
+            "say": "Find the orange bricks.",
+            "box": {
+              "x": 0.72,
+              "y": 0.0,
+              "w": 0.28,
+              "h": 0.55
+            },
+            "found": "Orange bricks, right beside the green door."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Red cap, green door, orange bricks, saucepan blue. He called it a savage combination of incongruous tones, not easy to manage.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "ask": "predict",
+          "text": "He found the result very harsh. What did he decide?",
+          "choices": [
+            {
+              "label": "To paint more loud portraits like it",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To go back to soft, dark colours",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He wanted to keep painting vulgar, even loud portraits like this, because they taught him something.",
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "verdict": "Louder",
+            "tempting": "Harsh results usually make painters retreat.",
+            "truth": "He wrote that he would like always to work on vulgar, even loud portraits like this one, because it taught him something.",
+            "evidence": "His letter of 21 June 1888, which the Van Gogh Museum quotes on its page for the painting."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He told Theo he began one portrait of him, then began again with another.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Harsh? Yes. Loud? Certainly. And I learned more from it than from ten polite pictures."
+          }
+        },
+        "q0": {
+          "type": "question",
+          "text": "Why was a sitter like this such a find for Vincent?",
+          "choices": [
+            {
+              "label": "Soldiers were the only people allowed to pose",
+              "next": "b0a"
+            },
+            {
+              "label": "Few people were willing to pose for him",
+              "next": "b0b",
+              "correct": true
+            }
+          ]
+        },
+        "b0a": {
+          "type": "branch",
+          "text": "There was no such rule.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A uniform makes a striking model.",
+            "truth": "He loved working from models, but he rarely found anyone willing to pose for him.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter of 21 June 1888 ('a model at last')."
+          },
+          "next": "n3"
+        },
+        "b0b": {
+          "type": "branch",
+          "text": "Yes. He loved working from models, but he rarely found anyone willing to pose.",
+          "next": "n3"
+        }
+      },
+      "takeaway": "A Zouave soldier, Arles 1888: a rare willing model. Saucepan-blue uniform, red cap, green door, orange bricks: a harsh, loud clash he chose on purpose, because it taught him.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0067V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/501.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

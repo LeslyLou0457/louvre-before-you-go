@@ -1,0 +1,256 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-vincent-van-gogh-painting-sunflowers",
+    "title": "Vincent van Gogh Painting Sunflowers",
+    "artist": "Paul Gauguin",
+    "year": "1888",
+    "image": "/images/vgm-vincent-van-gogh-painting-sunflowers.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "73 × 91 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0225V1962"
+  },
+  "speakers": {
+    "gauguin": {
+      "name": "Paul Gauguin",
+      "kind": "artist",
+      "avatar": "gauguin"
+    },
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-vincent-van-gogh-painting-sunflowers-1",
+      "order": 1,
+      "title": "Nature or imagination",
+      "start": "n1",
+      "narrator": "gauguin",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A red-haired painter sits at his easel, brush raised towards a blue vase of sunflowers. Behind him, a yellow field and a strip of sky.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "Hallo! Arles, 1888. I painted my friend Vincent at work, brush in hand."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "At the end of October 1888 Paul Gauguin arrived in Arles, to live and work with Vincent. Two painters, one house, and very different ideas.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What did the two of them argue about most?",
+          "choices": [
+            {
+              "label": "Oil paint or watercolour",
+              "next": "b1a"
+            },
+            {
+              "label": "Painting from nature or from imagination",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Whether to move to Paris",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not materials.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters do argue about materials.",
+            "truth": "Vincent painted from what he saw; Gauguin liked to work from imagination. They often debated the difference.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Vincent's letter of c. 16 November 1888 (letter 562)."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Vincent painted from what he saw; Gauguin liked to work from imagination. They often debated it.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a move.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both had lived in Paris.",
+            "truth": "Vincent painted from what he saw; Gauguin liked to work from imagination. They often debated the difference.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Vincent's letter of c. 16 November 1888 (letter 562)."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at what Gauguin shows him painting.",
+          "spot": {
+            "say": "Find the sunflowers in the vase.",
+            "box": {
+              "x": 0.0,
+              "y": 0.27,
+              "w": 0.46,
+              "h": 0.73
+            },
+            "found": "Sunflowers in a blue vase: Vincent's own famous subject."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Gauguin's arguments were working on Vincent. In November he wrote to Theo that Gauguin gave him the courage to work from his imagination.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Vincent say things from the imagination take on?",
+          "choices": [
+            {
+              "label": "A more cheerful character",
+              "next": "b2a"
+            },
+            {
+              "label": "A more realistic character",
+              "next": "b2c"
+            },
+            {
+              "label": "A more mysterious character",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not cheerful.",
+          "correction": {
+            "verdict": "Mysterious",
+            "tempting": "Imagination sounds like fun.",
+            "truth": "Things from the imagination, he wrote, certainly take on a more mysterious character.",
+            "evidence": "His letter of c. 16 November 1888 (letter 562), in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Certainly, he wrote, things from the imagination take on a more mysterious character.",
+          "next": "s2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "verdict": "Mysterious",
+            "tempting": "Nature is what looks real.",
+            "truth": "Things from the imagination, he wrote, certainly take on a more mysterious character.",
+            "evidence": "His letter of c. 16 November 1888 (letter 562), in the English translation and the French original."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Gauguin signed it, in the corner.",
+          "spot": {
+            "say": "Find Gauguin's signature.",
+            "box": {
+              "x": 0.76,
+              "y": 0.9,
+              "w": 0.24,
+              "h": 0.1
+            },
+            "found": "P. Gauguin 88."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Gauguin was, Vincent told Theo, completely infatuated with his sunflowers. Two sunflower canvases hung in Gauguin's room in the Yellow House.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Months later, Vincent described how he looked in this portrait. How?",
+          "choices": [
+            {
+              "label": "Extremely tired, and charged with electricity",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Calm and well rested",
+              "next": "b3a"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not rested.",
+          "correction": {
+            "verdict": "Tired",
+            "tempting": "He looks absorbed and steady at his easel.",
+            "truth": "He wrote that his face had brightened up since, but it really was him, extremely tired and charged with electricity as he was then.",
+            "evidence": "His letter of 7 or 8 September 1889 (letter 605), in the English translation and the French original; the Van Gogh Museum quotes it on its page for the painting."
+          },
+          "next": "n5"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His face had brightened up since, he wrote, but it really was him, extremely tired and charged with electricity.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Electricity was already his word for their life together. In December 1888 he had written:",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Dec",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "Our arguments are terribly electric, we come out of them sometimes with our heads as exhausted as an electric battery after it has run down.",
+            "cite": "Vincent to Theo, Arles, 2nd half December 1888 (letter 564), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/564.htm"
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Today Gauguin's portrait of his friend hangs in the Van Gogh Museum.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "He painted what he saw. I preferred to imagine. We argued, and still I painted him at work."
+          }
+        }
+      },
+      "takeaway": "Gauguin painted Vincent at work in Arles in 1888, while they argued about painting from nature or from imagination. Later Vincent said it really was him: extremely tired, and charged with electricity.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/557.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/562.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/564.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/574.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/576.htm",
+        "https://www.webexhibits.org/vangogh/letter/20/605.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

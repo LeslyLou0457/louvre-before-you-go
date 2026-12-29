@@ -1,0 +1,220 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-courtesan-after-eisen",
+    "title": "Courtesan (after Eisen)",
+    "artist": "Vincent van Gogh",
+    "year": "October–November 1887",
+    "image": "/images/vgm-courtesan-after-eisen.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on cotton",
+    "dimensions": "100.7 × 60.7 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0116V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-courtesan-after-eisen-1",
+      "order": 1,
+      "title": "Japan from a magazine",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A Japanese woman in a sweeping kimono, framed in bright yellow. Around her: a pond with water lilies, bamboo, cranes and frogs.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, autumn 1887. Japan, as I imagine it, painted large."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Where did he find this Japanese figure?",
+          "choices": [
+            {
+              "label": "On a trip to Japan",
+              "next": "b1a"
+            },
+            {
+              "label": "On the cover of a Paris magazine",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On a vase in the Louvre",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Japan itself.",
+          "correction": {
+            "verdict": "Closer to home",
+            "tempting": "The picture is full of Japan.",
+            "truth": "The figure comes from a woodcut by Keisai Eisen, reproduced on the cover of the magazine Paris Illustré in 1886.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Christopher Benfey in The New York Review of Books (2018)."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A woodcut by the Japanese artist Keisai Eisen was reproduced on the cover of Paris Illustré in 1886.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a vase.",
+          "correction": {
+            "verdict": "A magazine",
+            "tempting": "Paris museums did show Japanese objects.",
+            "truth": "The figure comes from a woodcut by Keisai Eisen, reproduced on the cover of the magazine Paris Illustré in 1886.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Christopher Benfey in The New York Review of Books (2018)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "His painting of her is about a metre tall. He kept a tracing of the magazine's cover, too.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "That issue of Paris Illustré was devoted to one subject. Which?",
+          "choices": [
+            {
+              "label": "The Paris fashion season",
+              "next": "b2b"
+            },
+            {
+              "label": "Japan",
+              "next": "b2a",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The May 1886 issue was all about Japan: Le Japon.",
+          "next": "s1"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not fashion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A kimono on the cover looks like fashion.",
+            "truth": "The May 1886 issue was devoted to Japan, under the title Le Japon. Vincent kept a tracing of its cover.",
+            "evidence": "Christopher Benfey in The New York Review of Books (2018), and the Van Gogh Museum's record of his tracing of the cover."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Then he built a whole pond around her.",
+          "spot": {
+            "say": "Find a crane.",
+            "box": {
+              "x": 0.0,
+              "y": 0.21,
+              "w": 0.21,
+              "h": 0.18
+            },
+            "found": "A crane, wading among the lilies."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "And down at the bottom edge:",
+          "spot": {
+            "say": "Find the frogs.",
+            "box": {
+              "x": 0.17,
+              "y": 0.87,
+              "w": 0.33,
+              "h": 0.13
+            },
+            "found": "Two frogs on a lily pad."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In French slang, 'grue' (crane) also meant what?",
+          "choices": [
+            {
+              "label": "A dancer",
+              "next": "b3a"
+            },
+            {
+              "label": "A soldier",
+              "next": "b3b"
+            },
+            {
+              "label": "A prostitute",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a dancer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cranes are graceful, like dancers.",
+            "truth": "Grue was slang for a prostitute. The woman he copied is a courtesan, so the Van Gogh Museum reads the cranes, and the frogs, as a sly joke.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the French dictionary TLFi (CNRTL), entry 'grue'."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a soldier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cranes stand very straight.",
+            "truth": "Grue was slang for a prostitute. The woman he copied is a courtesan, so the Van Gogh Museum reads the cranes, and the frogs, as a sly joke.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the French dictionary TLFi (CNRTL), entry 'grue'."
+          },
+          "next": "n3"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The woman is a courtesan, so the Van Gogh Museum reads the cranes, and the frogs, as a sly joke.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Bright flat colours and dark outlines, like a woodcut of his own.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A magazine cover, a grid, and a pond of my own. Japan by way of Paris."
+          }
+        }
+      },
+      "takeaway": "Copied from a Keisai Eisen woodcut on the cover of Paris Illustré's Japan issue (1886), then framed with a pond of his own. Cranes ('grues') were slang for prostitutes: a sly joke about a courtesan.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0116V1962",
+        "https://www.nybooks.com/articles/2018/12/20/van-gogh-impressionism-japan/",
+        "https://www.cnrtl.fr/definition/grue"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-harvest",
+    "title": "The Harvest",
+    "artist": "Vincent van Gogh",
+    "year": "June 1888",
+    "image": "/images/vgm-the-harvest.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "73.4 × 91.8 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0030V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-harvest-1",
+      "order": 1,
+      "title": "A week in the wheat",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wide, flat plain in summer: yellow fields, haystacks, a blue cart, farmhouses, and far-off hills under a blue sky.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, June 1888. Harvest time on the plain, and the sun is merciless."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This is the flat country around Arles, in the south of France. Vincent worked out in the wheatfields for days at a time, under the burning sun.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "How long did that June burst of harvest work last?",
+          "choices": [
+            {
+              "label": "A whole summer",
+              "next": "b1b"
+            },
+            {
+              "label": "About a week",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "One afternoon",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. About a week of hard, close work among the wheat in the full sun, he told Theo.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Much shorter than that.",
+          "correction": {
+            "verdict": "Shorter",
+            "tempting": "A harvest takes the whole summer.",
+            "truth": "It was a short, intense burst: about a week of hard work among the wheat, in the full sun.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter of 21 June 1888 (letter 501), in the English translation and the French original."
+          },
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Longer than that.",
+          "correction": {
+            "verdict": "Longer",
+            "tempting": "He was famously quick.",
+            "truth": "It was a short, intense burst: about a week of hard work among the wheat, in the full sun.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter of 21 June 1888 (letter 501), in the English translation and the French original."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He wanted to show the work of the harvest, stage by stage.",
+          "spot": {
+            "say": "Find the empty blue cart.",
+            "box": {
+              "x": 0.43,
+              "y": 0.41,
+              "w": 0.23,
+              "h": 0.13
+            },
+            "found": "A blue farm cart, waiting to be loaded."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look to the left.",
+          "spot": {
+            "say": "Find the ladders by the haystack.",
+            "box": {
+              "x": 0.04,
+              "y": 0.28,
+              "w": 0.16,
+              "h": 0.18
+            },
+            "found": "Ladders leaning on the stack, ready for the next load."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He wrote to Theo that the countryside was already beginning to look scorched.",
+          "next": "q3"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Then he gave his verdict on his newest canvas.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Jun",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "The latest canvas absolutely kills all the others",
+            "cite": "Vincent to Theo, Arles, 12 or 13 June 1888 (letter 497), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/497.htm"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In that letter, which painter's harvest scene comes to his mind?",
+          "choices": [
+            {
+              "label": "Paul Gauguin's",
+              "next": "b2a"
+            },
+            {
+              "label": "Paul Cézanne's",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Gauguin, not yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gauguin would soon join him in the south.",
+            "truth": "He remembered a harvest by Cézanne that he and Theo had seen in Paris. Cézanne, he wrote, caught the harsh side of Provence.",
+            "evidence": "His letter of 12 or 13 June 1888, in the English translation and the French original."
+          },
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. He remembered a harvest by Cézanne that he and Theo had seen in Paris. Cézanne, he wrote, caught the harsh side of Provence.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Vincent counted this among his most successful paintings. Today it hangs in the Van Gogh Museum.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Gold, bronze, copper, and that blue sky. I told Theo this one beats the rest."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which metals did he say the scorched land had in it?",
+          "choices": [
+            {
+              "label": "Silver and pewter",
+              "next": "b3a"
+            },
+            {
+              "label": "Old gold, bronze and copper",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Iron and lead",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Warmer than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bright light can make a field look silvery.",
+            "truth": "He wrote that everything had old gold, bronze and copper in it, under a white-hot sky.",
+            "evidence": "His letter of 12 or 13 June 1888, in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Everything had old gold, bronze and copper in it, he wrote, under a white-hot sky.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Brighter than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heavy summer heat can feel like iron.",
+            "truth": "He wrote that everything had old gold, bronze and copper in it, under a white-hot sky.",
+            "evidence": "His letter of 12 or 13 June 1888, in the English translation and the French original."
+          },
+          "next": "n4"
+        }
+      },
+      "takeaway": "Painted on the plain near Arles in June 1888, in about a week of hard work among the wheat. He told Theo his latest canvas beat all the others, and thought of Cézanne's harsh Provence.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0030V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/497.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/501.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

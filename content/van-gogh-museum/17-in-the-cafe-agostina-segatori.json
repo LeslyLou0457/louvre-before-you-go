@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-in-the-cafe-agostina-segatori",
+    "title": "In the Café: Agostina Segatori in Le Tambourin",
+    "artist": "Vincent van Gogh",
+    "year": "January–March 1887",
+    "image": "/images/vgm-in-the-cafe-agostina-segatori.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "55.5 × 47 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0017V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-in-the-cafe-agostina-segatori-1",
+      "order": 1,
+      "title": "The café on the Boulevard",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a tall red hat sits at a little round table in a café. A glass of beer stands in front of her; she holds a cigarette.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, early 1887. A café on the Boulevard de Clichy, and a woman I knew well."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is she?",
+          "choices": [
+            {
+              "label": "A singer performing at the café",
+              "next": "b1a"
+            },
+            {
+              "label": "The owner of the café",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Vincent's landlady",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a singer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris cafés were full of performers.",
+            "truth": "She is Agostina Segatori, who ran the Café du Tambourin on the Boulevard de Clichy.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter to Theo of summer 1887 (letter 462), where she is mistress of her own house."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Agostina Segatori ran the Café du Tambourin on the Boulevard de Clichy.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his landlady.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks at home here.",
+            "truth": "She is Agostina Segatori, who ran the Café du Tambourin on the Boulevard de Clichy.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter to Theo of summer 1887 (letter 462), where she is mistress of her own house."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at what she is drinking.",
+          "spot": {
+            "say": "Find her glass of beer.",
+            "box": {
+              "x": 0.6,
+              "y": 0.5,
+              "w": 0.17,
+              "h": 0.17
+            },
+            "found": "A glass of beer on a saucer, next to her elbow."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent did more than drink here. He collected Japanese woodblock prints, and he had a plan for the café's walls.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he organise at the Tambourin?",
+          "choices": [
+            {
+              "label": "An exhibition of his Japanese prints",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A concert of Dutch songs",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He hung his Japanese prints there, hoping to sell them.",
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not music.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cafés often had music.",
+            "truth": "He organised an exhibition of his Japanese prints at the café.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter of 15 July 1888."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "There are prints in this picture too.",
+          "spot": {
+            "say": "Find the Japanese prints on the wall.",
+            "box": {
+              "x": 0.6,
+              "y": 0.0,
+              "w": 0.4,
+              "h": 0.44
+            },
+            "found": "Japanese figures in bright robes, behind her."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "How did the print show go, in his own words?",
+          "choices": [
+            {
+              "label": "A great success",
+              "next": "b3a"
+            },
+            {
+              "label": "A disaster",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He did not think so.",
+          "correction": {
+            "verdict": "A disaster",
+            "tempting": "It did inspire his painter friends.",
+            "truth": "It influenced his friends Anquetin and Bernard, but Vincent called it a disaster.",
+            "evidence": "His letter of 15 July 1888, in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, that was his word for it.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A year later, in Arles, he looked back.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Jul",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "The exhibition of prints that I had at the Tambourin influenced Anquetin and Bernard a good deal, but what a disaster that was!",
+            "cite": "Vincent to Theo, Arles, 15 July 1888 (letter 510), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/510.htm"
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Vincent and Agostina had a brief relationship in 1887. By the summer they had parted. Even then, he wrote to Theo:",
+          "letter": {
+            "postmark": [
+              "Paris",
+              "Summer",
+              "1887"
+            ],
+            "to": "To Theo van Gogh",
+            "quote": "As for la Segatori, that is quite a different matter. I still feel affection for her and I hope that she, too, still feels some for me.",
+            "cite": "Vincent to Theo, Paris, summer 1887 (letter 462), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/17/462.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Today the painting hangs in the Van Gogh Museum.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A red hat, a beer, my prints on the wall. That café was a whole chapter."
+          }
+        }
+      },
+      "takeaway": "Agostina Segatori, owner of Le Tambourin, with whom Vincent had a brief relationship in 1887. He showed his Japanese prints at her café, a show he later called a disaster, though it influenced Anquetin and Bernard.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0017V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/510.htm",
+        "https://www.webexhibits.org/vangogh/letter/17/462.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

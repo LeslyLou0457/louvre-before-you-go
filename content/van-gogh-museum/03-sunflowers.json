@@ -1,0 +1,368 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-sunflowers",
+    "title": "Sunflowers",
+    "artist": "Vincent van Gogh",
+    "year": "January 1889",
+    "image": "/images/vgm-sunflowers.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "95 × 73 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0031V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-sunflowers-1",
+      "order": 1,
+      "title": "The sunflower is mine",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bunch of sunflowers in a pot, on a table against a wall. Some are fresh, some are drooping, some have lost every petal.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, January 1889. I'm painting my sunflowers again, from my own picture of last summer."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Summer 1888. Vincent is waiting for his friend Paul Gauguin to come and live in the Yellow House. To decorate it, he paints large pictures of sunflowers, and hangs two in Gauguin's room.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the wall, the table, the flowers. What was he trying out?",
+          "choices": [
+            {
+              "label": "Every colour of the rainbow in one bunch",
+              "next": "b1a"
+            },
+            {
+              "label": "Cool blues and greens",
+              "next": "b1b"
+            },
+            {
+              "label": "Many shades of one colour: yellow on yellow",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is a touch of green and blue, but look again: it is nearly all one colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flower pieces were often a riot of colours.",
+            "truth": "He showed that a picture could be built from many variations of a single colour, yellow, and still speak loudly.",
+            "evidence": "The Van Gogh Museum's page for the painting; the picture itself, wall, table and flowers in yellows."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "There are blue lines and green leaves, but they are only small accents.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pot is outlined in blue, and the stems are green.",
+            "truth": "Almost everything is yellow: he built the picture from many variations of one colour.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the picture itself."
+          },
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Yellow flowers, a yellow wall, a yellow table: many variations of a single colour, and it still speaks loudly.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He liked sunflowers at every stage, even after they had gone to seed.",
+          "spot": {
+            "say": "Find a flower that has lost all its petals.",
+            "box": {
+              "x": 0.47,
+              "y": 0.02,
+              "w": 0.23,
+              "h": 0.22
+            },
+            "found": "A seed head, bristling with little dabs of paint."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look closely at the pot.",
+          "spot": {
+            "say": "Find where he signed it.",
+            "box": {
+              "x": 0.33,
+              "y": 0.79,
+              "w": 0.33,
+              "h": 0.07
+            },
+            "found": "There it is in blue, on the pot: Vincent."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why just Vincent, and not Van Gogh?",
+          "choices": [
+            {
+              "label": "People in France could not say Van Gogh",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He had fallen out with his family",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He told Theo that people there did not know how to pronounce it.",
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A dramatic idea, but his reason was much simpler.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dropping a family name can look like a statement.",
+            "truth": "He signed Vincent because people in France could not pronounce Van Gogh.",
+            "evidence": "His letter of 24 March 1888; the National Gallery in London gives the same reason."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In March 1888, just arrived in Arles, he had asked Theo about an exhibition catalogue in Paris.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "24 Mar",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "in the future my name ought to be put in the catalogue as I sign it on the canvas, namely Vincent and not Van Gogh",
+            "cite": "Vincent to Theo, Arles, 24 March 1888 (letter 471), trans. Johanna van Gogh-Bonger; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/471.htm"
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Gauguin admired the sunflowers. Vincent was proud of it, and told Theo so, half joking about the flower painters of Paris.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Jan",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "You know that the peony is Jeannin's, the hollyhock belongs to Quost, but the sunflower is somewhat my own.",
+            "cite": "Vincent to Theo, Arles, 22 or 23 January 1889 (letter 573), trans. Johanna van Gogh-Bonger; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/19/573.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "By then Gauguin had gone back to Paris, after the crisis of December 1888. From there he asked for one of the two sunflower canvases from his room.",
+          "next": "q3",
+          "quiet": true
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What does Vincent do?",
+          "choices": [
+            {
+              "label": "He keeps it, and paints new versions instead",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He sends it to Gauguin straight away",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He was reluctant to part with it, and painted repetitions. This canvas is one of them.",
+          "next": "n6"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not this one. He wanted to keep it.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "He was generous with friends and often swapped pictures.",
+            "truth": "He refused to give up that canvas, and made repetitions instead. This painting is one.",
+            "evidence": "His letter of 17 January 1889, and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "He told Theo plainly.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "17 Jan",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "I am definitely keeping my sunflowers in question.",
+            "cite": "Vincent to Theo, Arles, 17 January 1889 (letter 571), trans. Johanna van Gogh-Bonger; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/19/571.htm"
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "This version follows the one painted in August 1888 that is now in the National Gallery in London. He also pictured two sunflower canvases hanging either side of a portrait of a mother rocking a cradle. Together, he wrote, they meant gratitude.",
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "One more detail, right at the edge.",
+          "spot": {
+            "say": "Find the strip he added at the top.",
+            "box": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 1.0,
+              "h": 0.06
+            },
+            "found": "A thin strip of wood, painted yellow, along the top edge."
+          },
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "For years people wondered about that strip. Research finished in 2019 showed that Vincent added it himself, while he was painting, to give the picture more room.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Is the yellow you see today the yellow he painted?",
+          "choices": [
+            {
+              "label": "Yes, it has not changed",
+              "next": "b4a"
+            },
+            {
+              "label": "No, it has darkened, and a red has faded",
+              "next": "b4b",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It looks bright, but time has changed it.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "It is still dazzlingly yellow.",
+            "truth": "One of his yellows, chrome yellow, has darkened, and a red, geranium lake, has faded. It was brighter in 1889.",
+            "evidence": "The Van Gogh Museum's 2019 research, also reported by The Art Newspaper."
+          },
+          "next": "n9"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Chrome yellow darkens over time, and a red called geranium lake fades. It was even brighter in 1889.",
+          "next": "n9"
+        },
+        "n9": {
+          "type": "story",
+          "text": "Set his yellow beside today's.",
+          "compare": {
+            "then": {
+              "label": "1889",
+              "color": "#f2cf35"
+            },
+            "now": {
+              "label": "Today",
+              "color": "#d2ad3e"
+            }
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "ask": "predict",
+          "text": "The research also found the painting fragile. What did the museum decide?",
+          "choices": [
+            {
+              "label": "Send it on a farewell world tour",
+              "next": "b5a"
+            },
+            {
+              "label": "Never lend it again",
+              "next": "b5b",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "verdict": "The opposite",
+            "tempting": "Famous paintings often travel.",
+            "truth": "In 2019 the museum decided it will no longer travel at all.",
+            "evidence": "The Van Gogh Museum's announcement of January 2019, reported by The Art Newspaper."
+          },
+          "next": "n10"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Since 2019 it stays at home in Amsterdam.",
+          "next": "n10"
+        },
+        "n10": {
+          "type": "story",
+          "text": "So if you want to see these sunflowers, Amsterdam is the only place. They are waiting there every day.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Yellow flowers on a yellow wall: one colour can say a great deal."
+          }
+        }
+      },
+      "takeaway": "A January 1889 repetition of his London Sunflowers: yellow on yellow, signed Vincent, with a strip of wood he added himself. He would not give Gauguin the original. Its yellows have darkened, and it never leaves Amsterdam.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/5-things-you-need-to-know-about-van-goghs-sunflowers",
+        "https://www.vangoghmuseum.nl/en/about/knowledge-and-research/restorations/conservation-treatment-sunflowers",
+        "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "https://www.theartnewspaper.com/2019/06/21/a-once-in-a-lifetime-look-behind-van-goghs-sunflowers",
+        "https://www.webexhibits.org/vangogh/letter/18/471.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/571.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/573.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

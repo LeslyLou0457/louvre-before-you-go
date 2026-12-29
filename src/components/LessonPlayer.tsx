@@ -41,6 +41,8 @@ const leslyIntro = (callName: string, museum: string) =>
     ? `你好！Hello, friend! I'm Lesly, a UVA student on a semester in Beijing, and today I'll be your guide through the ${callName}'s treasures!`
     : museum === "rijksmuseum"
     ? `Hallo! I'm Lesly, a UVA student on a trip to Amsterdam, and your guide through the Rijksmuseum!`
+    : museum === "van-gogh-museum"
+    ? `Hallo! I'm Lesly, a UVA student on a trip to Amsterdam, and I'll walk with you through Vincent's life, one letter at a time!`
     : museum === "moma"
     ? `Hello! I'm Lesly, a UVA student on a weekend in New York, and your guide through modern art!`
     : `Welcome, my friend! I'm Lesly, a student at UVA, and today I'll be your guide through the ${callName}'s world of art!`;
@@ -267,6 +269,15 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
               </span>
             )}
           </div>
+        ) : node.type === "story" && node.quiet ? (
+          // A screen about his illness or death (PRODUCT.md "06"): no head, no voice,
+          // nothing moves; the plain text on a calm panel, then Continue.
+          <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
+            <p className="rounded-2xl bg-quiet px-5 py-6 leading-relaxed">{node.text}</p>
+            <span className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-auto flex justify-end bg-paper px-4 pt-2 pb-2">
+              <span className="btn-primary">{node.next ? "Continue →" : "Finish level"}</span>
+            </span>
+          </button>
         ) : (
           <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
             <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} intro={intro} />

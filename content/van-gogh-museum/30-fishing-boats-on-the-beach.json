@@ -1,0 +1,228 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-fishing-boats-on-the-beach",
+    "title": "Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "image": "/images/vgm-fishing-boats-on-the-beach.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "65 × 81.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0028V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-fishing-boats-on-the-beach-1",
+      "order": 1,
+      "title": "The colours of mackerel",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four fishing boats pulled up on a sandy beach, painted red, green, blue and white. Out at sea, more boats under sail.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saintes-Maries-de-la-Mer, June 1888. At last, the Mediterranean."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In early June 1888 Vincent left Arles for the fishing village of Saintes-Maries-de-la-Mer. At last he was on the shore of the Mediterranean.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What did he compare the sea's colours to?",
+          "choices": [
+            {
+              "label": "Sapphires",
+              "next": "b1a"
+            },
+            {
+              "label": "A peacock's tail",
+              "next": "b1c"
+            },
+            {
+              "label": "Mackerel",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not jewels.",
+          "correction": {
+            "verdict": "Mackerel",
+            "tempting": "A blue sea sparkles like a gem.",
+            "truth": "The Mediterranean has the colours of mackerel, he wrote: changeable, never sure if it is green or violet, blue, pink or grey.",
+            "evidence": "His letter from Saintes-Maries of 4 June 1888 (letter 499), in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Like mackerel: changeable, green or violet, then blue, pink or grey a second later.",
+          "next": "n3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a bird.",
+          "correction": {
+            "verdict": "Mackerel",
+            "tempting": "A peacock's tail shimmers too.",
+            "truth": "The Mediterranean has the colours of mackerel, he wrote: changeable, never sure if it is green or violet, blue, pink or grey.",
+            "evidence": "His letter from Saintes-Maries of 4 June 1888 (letter 499), in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He wrote it from the beach.",
+          "letter": {
+            "postmark": [
+              "Saintes-Maries",
+              "Jun",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "The Mediterranean has the colours of mackerel, changeable I mean.",
+            "cite": "Vincent to Theo, Saintes-Maries, 4 June 1888 (letter 499), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/499.htm"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "He wanted to paint these boats on the beach. Why couldn't he?",
+          "choices": [
+            {
+              "label": "The fishermen put out to sea very early",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Painting on the beach was forbidden",
+              "next": "b2a"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "There was no such rule.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fishermen can be wary of strangers.",
+            "truth": "The boats left very early every morning. On his last morning he drew them before they cleared off, and painted the picture later from the drawing.",
+            "evidence": "His letter of 5 June 1888 (letter 500), in the English translation and the French original; the Van Gogh Museum's page for the painting tells the same story."
+          },
+          "next": "s1"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. They left very early every morning. On his last morning he drew them just in time, and painted this later from the drawing.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at the boats on the sand.",
+          "spot": {
+            "say": "Find a name painted on a boat.",
+            "box": {
+              "x": 0.42,
+              "y": 0.53,
+              "w": 0.16,
+              "h": 0.09
+            },
+            "found": "AMITIE: amitié, French for friendship."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Now look under the boats. What is missing?",
+          "choices": [
+            {
+              "label": "Their anchors",
+              "next": "b3a"
+            },
+            {
+              "label": "Their shadows",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Their oars",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look again, at the sand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Boats on a beach are often anchored.",
+            "truth": "The boats cast no shadows on the sand. Flat colour, strong outlines, no shadows: he knew these from his Japanese prints.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. No shadows on the sand. Flat colour inside strong outlines: he knew this from his Japanese prints.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look again, at the sand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rowing boats need oars.",
+            "truth": "The boats cast no shadows on the sand. Flat colour, strong outlines, no shadows: he knew these from his Japanese prints.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He was proud of that quick drawing. The Japanese draw very fast, like a lightning flash, he wrote. Could he have drawn the boats in an hour in Paris? Not even with his perspective frame; this was done without measuring.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The sea convinced him to stay in the south, and to exaggerate colour even more: Africa, he wrote, was not so far away.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Green, violet, blue, then pink. Like mackerel. I drew the boats in an hour, before they sailed."
+          }
+        }
+      },
+      "takeaway": "Saintes-Maries, June 1888: a sea the colours of mackerel. The boats left too early to paint, so he drew them in an hour and painted this later, flat and shadowless like a Japanese print.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0028V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/499.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/500.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh",
+        "https://www.cnrtl.fr/definition/amiti%C3%A9"
+      ]
+    }
+  ]
+}

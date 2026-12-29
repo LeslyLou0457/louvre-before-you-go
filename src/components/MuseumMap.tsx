@@ -237,7 +237,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
           </p>
           )}
           <Link href={`${base}/contents/`} className="inline-flex min-h-11 items-center font-hand text-lg text-ultramarine underline">
-            All 100 in Contents
+            All {words.total} in Contents
           </Link>
         </>
       ) : (
@@ -315,7 +315,7 @@ export default function MuseumMap({ data, initialWing }: { data: MapData; initia
             </ul>
           )}
           <p className="mt-2.5 text-[12.5px] leading-normal text-muted">
-            Floors with no work from the 100 on view are not shown. {words.roomWord} order is not a walking route; check on
+            Floors with no work from the {words.total} on view are not shown. {words.roomWord} order is not a walking route; check on
             the day.
           </p>
         </>

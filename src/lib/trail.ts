@@ -63,6 +63,16 @@ export const TRAILS: Record<string, readonly string[]> = {
     "rijksmuseum-petronella-oortmans-dolls-house-1",
     "rijksmuseum-self-portrait-gogh-1",
   ],
+  // The coordinator's pick while the product owner slept (29 Dec 2026), his to change: five of the
+  // museum's best-known works, in the order of his life and of the walk: Floor 1, then Floor 3.
+  // No close-up rounds for now.
+  "van-gogh-museum": [
+    "vgm-the-potato-eaters-1",
+    "vgm-self-portrait-with-grey-felt-hat-1",
+    "vgm-the-bedroom-1",
+    "vgm-sunflowers-1",
+    "vgm-almond-blossom-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

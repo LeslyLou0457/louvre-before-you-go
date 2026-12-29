@@ -541,6 +541,10 @@
 //   xavery       Jan Baptist Xavery (after the drawn portrait of 1742): long light wig, round face, loose gown.
 //   troost       Cornelis Troost (after his self-portrait of 1745): white curled wig, white cravat, blue-grey coat.
 //   cornelisvanhaarlem Cornelis Cornelisz. van Haarlem (after the Hondius print, 1610): dark hair, small beard, millstone ruff.
+//   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
+//   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
+//   bernard      Émile Bernard, after his Self-Portrait with Portrait of Gauguin (1888, Van Gogh Museum): grey-blue hat, black band, thin moustache.
+//   russell      John Peter Russell, after a photograph of c. 1883 or 1888: wide pale hat, turned-up moustache, pointed beard, neckerchief.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
@@ -565,8 +569,8 @@ const INK = "#1f1f1f";
 type Drawing = { body: string; eyes: string; mouth: string; mouthOpen: string };
 
 const AVATARS: Record<AvatarId, Drawing> = { ...HEADS, guide: leslyAvatar("lesly") };
-/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi, her porcelain headscarf at the Palace Museum, her Boogie Woogie headscarf at MoMA, her own turban with a tulip at the Rijksmuseum). */
-const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence"), beijing: leslyAvatar("leslycn", "beijing"), newyork: leslyAvatar("leslyny", "newyork"), amsterdam: leslyAvatar("leslynl", "amsterdam") };
+/** Lesly in the museum's local look (her cap at the NGA, her headscarf at the Uffizi, her porcelain headscarf at the Palace Museum, her Boogie Woogie headscarf at MoMA, her own turban with a tulip at the Rijksmuseum, with an almond-blossom sprig at the Van Gogh Museum). */
+const LESLY_LOOKS: Partial<Record<CatLook, Drawing>> = { usa: leslyAvatar("leslyus", "usa"), florence: leslyAvatar("leslyfi", "florence"), beijing: leslyAvatar("leslycn", "beijing"), newyork: leslyAvatar("leslyny", "newyork"), amsterdam: leslyAvatar("leslynl", "amsterdam"), vgm: leslyAvatar("leslyvg", "vgm") };
 
 /** The part of the 200-unit drawing that fills the circle. Lesly's ears and wrap need more room. */
 const VIEW: Partial<Record<AvatarId, string>> = { guide: "translate(32 32) scale(0.37) translate(-100 -106)" };

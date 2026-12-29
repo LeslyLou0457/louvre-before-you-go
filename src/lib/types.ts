@@ -142,6 +142,11 @@ export type StoryNode = {
   spot?: Spot;
   /** Levels only: then-and-now colour chips. */
   compare?: Compare;
+  /**
+   * Levels only: a screen about his illness or death (PRODUCT.md "06 · The Van
+   * Gogh Museum"): plain text on a quieter stage, with no head, no voice and no task.
+   */
+  quiet?: true;
 };
 
 /**
@@ -367,6 +372,8 @@ export type CatalogueModule = {
   /** With "rooms-closed": what is closed, and when it was checked. */
   closedNote?: string;
   checkedOn?: string;
+  /** Optional: one gentle line pointing to support, for a chapter that touches on illness or death. */
+  careNote?: string;
   /** In module order: on view by room number, on view without a number, then not on view. */
   works: CatalogueWork[];
 };

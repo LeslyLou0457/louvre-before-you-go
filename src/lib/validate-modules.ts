@@ -31,7 +31,7 @@ const WORK_KEYS = new Set([
   "display", "displayNote", "rowNote", "checkedOn", "museumUrl", "levelId", "note",
 ]);
 const LOCATION_KEYS = new Set(["wing", "floor", "room", "roomName", "place"]);
-const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "checkedOn", "works"]);
+const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "checkedOn", "careNote", "works"]);
 const BONUS_KEYS = new Set(["id", "slug", "title", "intro", "venue", "linkFrom", "works"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /**
@@ -192,6 +192,7 @@ export function validateCatalogue(
     } else {
       err(`${at}: status must be "open" or "rooms-closed"`);
     }
+    if (m?.careNote !== undefined && !isText(m.careNote)) err(`${at}: careNote must be a line of text`);
     groups.push({ at, works: m?.works });
   });
   const ap = d.appendix;

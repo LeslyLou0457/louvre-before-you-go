@@ -1,0 +1,226 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-self-portrait-with-portrait-of-bernard",
+    "title": "Self-Portrait with Portrait of Emile Bernard (Les misérables)",
+    "artist": "Paul Gauguin",
+    "year": "1888",
+    "image": "/images/vgm-self-portrait-with-portrait-of-bernard.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "44.5 × 50.3 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0224V1962"
+  },
+  "speakers": {
+    "gauguin": {
+      "name": "Paul Gauguin",
+      "kind": "artist",
+      "avatar": "gauguin"
+    },
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-self-portrait-with-portrait-of-bernard-1",
+      "order": 1,
+      "title": "A portrait swap",
+      "start": "n1",
+      "narrator": "gauguin",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man with a heavy moustache looks sideways out of the picture. Behind him, yellow wallpaper with flowers, and a small sketch of another man's head.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "Hallo! Pont-Aven, Brittany, 1888. Vincent asked for my portrait. Here I am."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This is Paul Gauguin's self-portrait. Vincent, in Arles, admired Japanese printmakers, who often exchanged their work with each other.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "So what did Vincent suggest to Gauguin and Émile Bernard?",
+          "choices": [
+            {
+              "label": "To exchange self-portraits, Japanese style",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "To travel together to Japan",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Swap self-portraits, as the Japanese printmakers swapped their work.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a journey.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "All three admired Japanese art.",
+            "truth": "He suggested they exchange self-portraits, as Japanese printmakers exchanged their work.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2023)."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Gauguin and Bernard were working together in Brittany. Each put the other into his picture.",
+          "spot": {
+            "say": "Find Bernard's portrait.",
+            "box": {
+              "x": 0.8,
+              "y": 0.05,
+              "w": 0.2,
+              "h": 0.5
+            },
+            "found": "Émile Bernard, sketched in profile on the wall."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Gauguin cast himself as a character from a famous novel. Who?",
+          "choices": [
+            {
+              "label": "Jean Valjean, the outcast hero of Les Misérables",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Count of Monte Cristo",
+              "next": "b2b"
+            },
+            {
+              "label": "Don Quixote",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Victor Hugo's Jean Valjean: an outsider and a victim of injustice, like the misunderstood artists of his day, Gauguin felt.",
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close in spirit, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another wronged hero of a French novel.",
+            "truth": "He painted himself as Jean Valjean from Victor Hugo's Les Misérables.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2023)."
+          },
+          "next": "s2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not Don Quixote.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A dreamer that people laughed at.",
+            "truth": "He painted himself as Jean Valjean from Victor Hugo's Les Misérables.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2023)."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "He even wrote the title on the painting.",
+          "spot": {
+            "say": "Find the words 'les misérables'.",
+            "box": {
+              "x": 0.78,
+              "y": 0.8,
+              "w": 0.22,
+              "h": 0.18
+            },
+            "found": "'les misérables', 'à l'ami Vincent' (to my friend Vincent) and his signature."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In October 1888 the portraits reached Arles. Vincent told Theo what he thought.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Oct",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "The Gauguin is of course remarkable, but I very much like Bernard's picture.",
+            "cite": "Vincent to Theo, Arles, 7 October 1888 (letter 545), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/545.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Vincent find in Gauguin's face?",
+          "choices": [
+            {
+              "label": "Joy and high spirits",
+              "next": "b3a"
+            },
+            {
+              "label": "Something like a prisoner: not a shadow of gaiety",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bright yellow wallpaper looks cheerful.",
+            "truth": "He wrote that it gave him the impression of a prisoner, with not a shadow of gaiety, and the shadows of the flesh gone a dismal blue.",
+            "evidence": "Vincent's letter of 7 October 1888, in the English translation and the French original; The Art Newspaper (2023) reports the same reaction."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Not a shadow of gaiety, he wrote, and the shadows of the flesh gone a dismal blue. Very studied, carried far.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Vincent sent his own self-portrait to Gauguin in return. Gauguin's came to Vincent, and is in Amsterdam today.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Three painters, three faces, swapped like Japanese prints. Now I could compare my work with my comrades'."
+          }
+        }
+      },
+      "takeaway": "Vincent proposed a Japanese-style swap of self-portraits. Gauguin painted himself as Jean Valjean, with Bernard on the wall, 'to my friend Vincent'. Vincent found it remarkable but prison-like, and preferred Bernard's.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0224V1962",
+        "https://www.theartnewspaper.com/2023/06/16/how-van-gogh-inspired-his-artist-friends-to-exchange-self-portraits",
+        "https://www.webexhibits.org/vangogh/letter/18/545.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

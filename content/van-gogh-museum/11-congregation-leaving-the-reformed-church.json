@@ -1,0 +1,242 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-congregation-leaving-the-reformed-church",
+    "title": "Congregation Leaving the Reformed Church in Nuenen",
+    "artist": "Vincent van Gogh",
+    "year": "January–February 1884 and autumn 1885",
+    "image": "/images/vgm-congregation-leaving-the-reformed-church.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "41.5 × 32.2 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0003V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-congregation-leaving-the-reformed-church-1",
+      "order": 1,
+      "title": "A church for his mother",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small church among tall trees, its spire against a grey sky. In front, people walk away along the hedge.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Nuenen, 1884. This little church is where my father preaches."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent is living with his parents in the vicarage at Nuenen. His father is the minister of the little Reformed church.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In January 1884 his mother breaks her leg and has to stay in bed. Vincent helps to nurse her, and writes to Theo.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "Jan",
+              "1884"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "The other day I painted for her a little church with the hedge and the trees",
+            "cite": "Vincent to Theo, Nuenen, c. 24 January 1884 (letter 355), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/14/355.htm"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The first version had no crowd of churchgoers. What stood in the foreground?",
+          "choices": [
+            {
+              "label": "A horse and cart",
+              "next": "b1a"
+            },
+            {
+              "label": "A single peasant with a spade",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nothing at all, just the path",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a cart.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Village scenes often have carts on the road.",
+            "truth": "The first version had one peasant with a spade in front of the church.",
+            "evidence": "The Van Gogh Museum's report on the painting's conservation, and The Art Newspaper (2019)."
+          },
+          "next": "n4"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A lone peasant carrying a spade.",
+          "next": "n4"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There was a figure there at first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The path looks made for walking figures to be added.",
+            "truth": "The first version had one peasant with a spade in front of the church.",
+            "evidence": "The Van Gogh Museum's report on the painting's conservation, and The Art Newspaper (2019)."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In late March 1885 his father died. Later that year Vincent took the little painting up again and changed it.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He changed the season.",
+          "spot": {
+            "say": "Find autumn leaves on the bare trees.",
+            "box": {
+              "x": 0.0,
+              "y": 0.1,
+              "w": 0.36,
+              "h": 0.22
+            },
+            "found": "Orange autumn leaves, added to the winter trees."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "And he changed the people.",
+          "spot": {
+            "say": "Find the churchgoers.",
+            "box": {
+              "x": 0.13,
+              "y": 0.73,
+              "w": 0.62,
+              "h": 0.2
+            },
+            "found": "The congregation, leaving after the service."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did he add the churchgoers after his father's death?",
+          "choices": [
+            {
+              "label": "To remember his father's death",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The church paid him to add them",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Van Gogh Museum sees the churchgoers as a reference to his father's death; The Art Newspaper notes a dark figure among them that may stand for his widowed mother.",
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is no record of that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters did take commissions from churches.",
+            "truth": "There is no record of a commission. The Van Gogh Museum reads the change as a reference to his father's death.",
+            "evidence": "The Van Gogh Museum's report on the painting's conservation, and The Art Newspaper (2019)."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He had given the painting to his mother. But its strangest chapter came more than a century later.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "In 2002, thieves broke into the Van Gogh Museum and took two small paintings: this one and a seascape of Scheveningen.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What happens to them?",
+          "choices": [
+            {
+              "label": "Found within the hour, like the 1991 theft",
+              "next": "b3a"
+            },
+            {
+              "label": "They vanish for years, then turn up in Italy",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not this time.",
+          "correction": {
+            "verdict": "Not this time",
+            "tempting": "In 1991 stolen paintings were back within the hour.",
+            "truth": "These two were missing for 14 years, until Italian police found them near Naples in 2016, hidden in a house linked to the Camorra crime network.",
+            "evidence": "The Art Newspaper (2019) and Smithsonian Magazine (2016); the Van Gogh Museum confirms the 14 years."
+          },
+          "next": "n7"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Fourteen years later, in 2016, Italian police found them near Naples, hidden in a house linked to the Camorra crime network.",
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "After careful examination and conservation, both works went back on display in Amsterdam on 17 April 2019.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A little church for my mother. Who knew it would travel so far?"
+          }
+        }
+      },
+      "takeaway": "Painted in 1884 for his mother, then reworked after his father's death in 1885: autumn leaves and churchgoers replaced a lone peasant. Stolen in 2002, it was found near Naples in 2016.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0003V1962",
+        "https://www.vangoghmuseum.nl/en/about/knowledge-and-research/restorations/conservation-treatment-church-in-nuenen",
+        "https://www.vangoghmuseum.nl/en/about/knowledge-and-research/restorations/conservation-treatment-of-view-of-the-sea-at-scheveningen",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter",
+        "https://www.theartnewspaper.com/2019/04/18/two-stolen-van-goghs-go-back-on-display-after-14-year-ordeal-at-the-hands-of-italian-gangsters",
+        "https://www.smithsonianmag.com/smart-news/stolen-van-gogh-paintings-recovered-after-14-years-180960666/",
+        "https://www.webexhibits.org/vangogh/letter/14/355.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://archive.org/details/brievenaanzijnbr01gogh"
+      ]
+    }
+  ]
+}

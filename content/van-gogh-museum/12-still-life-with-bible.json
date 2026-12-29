@@ -1,0 +1,244 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-still-life-with-bible",
+    "title": "Still Life with Bible",
+    "artist": "Vincent van Gogh",
+    "year": "October 1885",
+    "image": "/images/vgm-still-life-with-bible.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "65.7 × 78.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0008V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-still-life-with-bible-1",
+      "order": 1,
+      "title": "Two books on one table",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A heavy book lies open on a table, against a black background. Beside it, a small yellow book and a candlestick.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Nuenen, October 1885. Two books on one table, and a lot of black."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In late March 1885 his father, the village's Protestant minister, had died. A few months later Vincent painted this.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose Bible is this?",
+          "choices": [
+            {
+              "label": "His father's",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "One borrowed from the church",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The big leather Bible had belonged to his father, the minister.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It was closer to home than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A minister's family lived next to the church.",
+            "truth": "It was his father's own Bible.",
+            "evidence": "The Van Gogh Museum's page for the painting, and a caption in Bible Review (2000)."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "It lies open at the Book of Isaiah, chapter 53: the song of a suffering servant of God.",
+          "spot": {
+            "say": "Find the open pages.",
+            "box": {
+              "x": 0.2,
+              "y": 0.28,
+              "w": 0.6,
+              "h": 0.3
+            },
+            "found": "Isaiah 53, in his father's Bible."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look at the corner of the table.",
+          "spot": {
+            "say": "Find the small yellow book.",
+            "box": {
+              "x": 0.65,
+              "y": 0.6,
+              "w": 0.26,
+              "h": 0.22
+            },
+            "found": "A worn paperback, much smaller than the Bible."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the little yellow book?",
+          "choices": [
+            {
+              "label": "His mother's prayer book",
+              "next": "b2a"
+            },
+            {
+              "label": "A sketchbook of his drawings",
+              "next": "b2b"
+            },
+            {
+              "label": "A modern novel by Émile Zola",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a prayer book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A small book beside a Bible looks devotional.",
+            "truth": "It is his own copy of Zola's novel La joie de vivre (The Joy of Living).",
+            "evidence": "The Van Gogh Museum's page for the painting, and a caption in Bible Review (2000)."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not his drawings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was always drawing.",
+            "truth": "It is his own copy of Zola's novel La joie de vivre (The Joy of Living).",
+            "evidence": "The Van Gogh Museum's page for the painting, and a caption in Bible Review (2000)."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His own copy of Zola's La joie de vivre (The Joy of Living).",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The Van Gogh Museum reads the old Bible and the new novel as two ways of seeing the world: his father's and his own.",
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "One more thing stands on the table.",
+          "spot": {
+            "say": "Find the candle.",
+            "box": {
+              "x": 0.72,
+              "y": 0.08,
+              "w": 0.12,
+              "h": 0.32
+            },
+            "found": "A candle in a tall holder, not lit."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Theo, in Paris, thought Vincent's pictures were too dark. He urged lighter, brighter colours, like the Impressionists. The brothers had discussed black at length. Then Vincent sent this answer.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "Oct",
+              "1885"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "a still-life of an open - so a broken white - Bible bound in leather, against a black background, with a yellow-brown foreground, with a touch of citron yellow",
+            "cite": "Vincent to Theo, Nuenen, late October 1885 (letter 429), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/15/429.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "How long did he take to paint it?",
+          "choices": [
+            {
+              "label": "Several weeks of careful work",
+              "next": "b3a"
+            },
+            {
+              "label": "A single day",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much faster than that.",
+          "correction": {
+            "verdict": "Faster",
+            "tempting": "A canvas this size looks like slow work.",
+            "truth": "He told Theo he painted it in one go, in a single day.",
+            "evidence": "His letter of late October 1885, in the English translation and in the Dutch original."
+          },
+          "next": "n5"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He told Theo he painted it in one go, in a single day.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He wanted to show that black could work in a painting. Within weeks he left Nuenen for good, for Antwerp.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Black, white, a touch of lemon yellow. One day's work, and I said what I meant."
+          }
+        }
+      },
+      "takeaway": "Painted months after his father died: the minister's Bible, open at Isaiah 53, beside Zola's modern novel, two worldviews side by side. He painted it in one day, to show Theo what black can do.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter",
+        "https://library.biblicalarchaeology.org/images/bsbr160101800ljpg/",
+        "https://www.artway.eu/posts/vincent-van-gogh-still-life-with-open-bible",
+        "https://www.webexhibits.org/vangogh/letter/15/429.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh"
+      ]
+    }
+  ]
+}

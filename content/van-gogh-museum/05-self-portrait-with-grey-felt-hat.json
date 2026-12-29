@@ -1,0 +1,284 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-self-portrait-with-grey-felt-hat",
+    "title": "Self-Portrait with Grey Felt Hat",
+    "artist": "Vincent van Gogh",
+    "year": "September–October 1887",
+    "image": "/images/vgm-self-portrait-with-grey-felt-hat.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on cotton",
+    "dimensions": "44.5 × 37.2 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0016V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-self-portrait-with-grey-felt-hat-1",
+      "order": 1,
+      "title": "The painter in the mirror",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a grey felt hat looks straight at you. Around him, the whole picture is made of short, bright strokes.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, 1887. No money for models, so I am my own."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Since 1886 Vincent has been living in Paris with his brother Theo, an art dealer. Here he sees the Impressionists and meets a new generation of painters, and his dark Dutch palette starts to light up.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "He painted himself again and again in Paris. Why?",
+          "choices": [
+            {
+              "label": "He liked how he looked",
+              "next": "b1a"
+            },
+            {
+              "label": "To practise painting people without paying a model",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "So many self-portraits can look like vanity. It wasn't that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "More than twenty self-portraits in two years is a lot of looking in the mirror.",
+            "truth": "He was short of money, models were expensive, and he wanted practice painting people.",
+            "evidence": "His letter to the painter Horace Livens of 1886 says he lacked money for models; the Van Gogh Museum says the same."
+          },
+          "next": "n3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Models cost money he didn't have, and he wanted to become a painter of people.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A year later, in Arles, he explains the habit to Theo.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "16 Sep",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "I purposely bought a mirror good enough to enable me to work from my image in default of a model",
+            "cite": "Vincent to Theo, Arles, c. 16 September 1888 (letter 537), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/537.htm"
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In his two years in Paris he made more than twenty self-portraits. This is one of the boldest. The Pointillists, like Georges Seurat, built pictures from tiny dots of colour.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Vincent do with their idea here?",
+          "choices": [
+            {
+              "label": "Short stripes laid in different directions",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Tiny round dots, exactly like Seurat",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He took their idea and made it his own: stripes, not dots, turning with the shapes.",
+          "next": "s1"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close: he had studied their technique. But look at the marks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did learn from the Pointillists.",
+            "truth": "He used short stripes in different directions instead of even dots.",
+            "evidence": "The Van Gogh Museum's page for the painting; the Art Institute of Chicago describes his dots and dashes as his own response to Seurat."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Where the stripes follow the outline of his head, something appears.",
+          "spot": {
+            "say": "Find the ring of strokes around his head.",
+            "box": {
+              "x": 0.68,
+              "y": 0.12,
+              "w": 0.3,
+              "h": 0.42
+            },
+            "found": "The strokes curve around him like a halo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the blue background. Which colour did he scatter through it?",
+          "choices": [
+            {
+              "label": "Grey",
+              "chip": "#9a9a92",
+              "next": "b3a"
+            },
+            {
+              "label": "Orange",
+              "chip": "#d9772e",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Black",
+              "chip": "#22211f",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Grey is in the hat, not the background.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The hat is grey felt.",
+            "truth": "In the background he set orange dashes against blue.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the painting itself."
+          },
+          "next": "s2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Blue and orange, side by side.",
+          "next": "s2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "There's hardly any black here at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dark outlines often look black.",
+            "truth": "The background is blue with orange dashes.",
+            "evidence": "The Van Gogh Museum's page for the painting, and the painting itself."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "See for yourself.",
+          "spot": {
+            "say": "Find orange dashes in the blue.",
+            "box": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.32,
+              "h": 0.24
+            },
+            "found": "Little flecks of orange, all through the blue."
+          },
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "He did the same in his face.",
+          "spot": {
+            "say": "Find red and green side by side.",
+            "box": {
+              "x": 0.28,
+              "y": 0.52,
+              "w": 0.34,
+              "h": 0.18
+            },
+            "found": "The red beard, streaked with green."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Blue and orange, red and green: opposite, or complementary, colours. Put side by side, they make each other stronger. In 1886 he wrote that he was seeking exactly these oppositions, to get intense colour instead of a grey harmony.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Blue next to orange, red next to green: each makes the other blaze."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "ask": "predict",
+          "text": "After two years, Paris wears him out. Where does he go in February 1888?",
+          "choices": [
+            {
+              "label": "Home to the Netherlands",
+              "next": "b4a"
+            },
+            {
+              "label": "South, to Arles, in search of sun and colour",
+              "next": "b4b",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He never went back to live in the Netherlands.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "Going home to family sounds natural after a hard time.",
+            "truth": "He went south, to Arles in Provence, looking for light and colour.",
+            "evidence": "The Van Gogh Museum's account of his life; the Art Institute of Chicago also tells of his move from Paris to Arles."
+          },
+          "next": "n6"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. He arrived in Arles in February 1888, hoping for the light and colour of the south.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "The bright colours he found in Paris went south with him. When you meet this little painting in Amsterdam, step close and follow the stripes around his head."
+        }
+      },
+      "takeaway": "Short of money for models, he painted himself over and over in Paris. Here he turns the Pointillists' dots into stripes that ring his head like a halo, and sets complementary colours side by side: blue with orange, red with green.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0016V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/all-stories/5-things-you-need-to-know-about-van-goghs-self-portraits",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/from-dark-to-light",
+        "https://www.artic.edu/artworks/80607/self-portrait",
+        "https://www.webexhibits.org/vangogh/letter/17/459a.htm",
+        "https://www.webexhibits.org/vangogh/letter/18/537.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

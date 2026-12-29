@@ -1,0 +1,355 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-potato-eaters",
+    "title": "The Potato Eaters",
+    "artist": "Vincent van Gogh",
+    "year": "April–May 1885",
+    "image": "/images/vgm-the-potato-eaters.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "82 × 114 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0005V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-potato-eaters-1",
+      "order": 1,
+      "title": "Supper by lamplight",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Five people around a small table, one lamp above them, a dish of steaming potatoes. Take a moment to let your eyes get used to the dark.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! I'm Vincent. Nuenen, spring 1885: five peasants at supper by lamplight."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent is living in Nuenen, a Dutch village full of farmers and weavers. He wants to be a painter of peasant life, and this is to be his showpiece.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He spent a whole winter painting studies of heads and hands for it. Then he painted the picture itself in a few weeks of April and May.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Everything in this room hangs on one source of light.",
+          "spot": {
+            "say": "Find the little lamp.",
+            "box": {
+              "x": 0.38,
+              "y": 0.05,
+              "w": 0.14,
+              "h": 0.3
+            },
+            "found": "The oil lamp over the table: the only light in the room."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Around his brother Theo's birthday, Vincent writes to Paris to say what the picture is about.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "30 Apr",
+              "1885"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "these people eating potatoes by the light of their lamp have dug the earth with the self-same hands they are now putting into the dish",
+            "cite": "Vincent to Theo, Nuenen, c. 30 April 1885 (letter 404), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/15/404.htm"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "So what are those hands meant to tell you?",
+          "choices": [
+            {
+              "label": "That these are well-off farmers enjoying a feast",
+              "next": "b1a"
+            },
+            {
+              "label": "That they grew this food with their own work",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A fair guess for a family dinner picture, but look how little is on the table.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A whole family sharing a meal can look like a celebration.",
+            "truth": "He wanted the hands to show manual labour and a meal honestly earned.",
+            "evidence": "His letter of c. 30 April 1885; the Van Gogh Museum quotes the same lines on its page for the painting."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Manual labour, he wrote, and a meal honestly earned. That is why he gave them coarse faces and bony working hands.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look for the proof.",
+          "spot": {
+            "say": "Find a hand reaching into the dish.",
+            "box": {
+              "x": 0.3,
+              "y": 0.57,
+              "w": 0.15,
+              "h": 0.21
+            },
+            "found": "There: a hand with a fork, in the dish of potatoes."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He also wrote that he did not want people to admire the picture without knowing why. It was meant to show a way of life very different from that of people in town.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Better to paint peasants rough and real than sweet and polished. A peasant picture should smell of smoke and potato steam."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "A few days later he tells Theo what colour he finally gave their faces. Which?",
+          "choices": [
+            {
+              "label": "Rosy flesh",
+              "chip": "#e3b39a",
+              "next": "b2a"
+            },
+            {
+              "label": "Lamplight gold",
+              "chip": "#d8a444",
+              "next": "b2b"
+            },
+            {
+              "label": "Dusty potato",
+              "chip": "#7d6646",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is where he started, and he threw it out.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He first painted the heads in yellow ochre, red ochre and white.",
+            "truth": "It was far too light, so he repainted every head the colour of a dusty potato.",
+            "evidence": "His letter of early May 1885; the Van Gogh Museum quotes the dusty-potato line too."
+          },
+          "next": "n6"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The lamp glows yellow-red, but he kept that glow for the lamp itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The faces catch the light of the lamp.",
+            "truth": "He painted the faces the colour of a very dusty potato, unpeeled.",
+            "evidence": "His letter of early May 1885, and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n6"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He had finished the heads in lighter flesh colours, then painted over them all, the colour of a very dusty potato, unpeeled of course.",
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "He was thinking of a saying about the peasants of the French painter Jean-François Millet: they seem painted with the very earth they sow.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "May",
+              "1885"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "the colour they are painted in now is like the colour of a very dusty potato, unpeeled of course",
+            "cite": "Vincent to Theo, Nuenen, early May 1885 (letter 405), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/15/405.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the women's white caps and the tablecloth. How did he paint that white?",
+          "choices": [
+            {
+              "label": "With a dark grey mixed from red, blue and yellow",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "With pure white straight from the tube",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Vermilion, Paris blue and Naples yellow, he wrote: a rather dark grey that only looks white in the picture.",
+          "next": "n7"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is what anyone would expect. He did something stranger.",
+          "correction": {
+            "verdict": "Not what he wrote",
+            "tempting": "The caps and cloth read as white.",
+            "truth": "He used hardly any white: the colour is a dark grey mixed from vermilion, Paris blue and Naples yellow.",
+            "evidence": "His letter of early May 1885, in the English translation and in the Dutch original."
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "By lamplight, he explained, a grey linen cloth and dusty caps really are dark grey. Next to the dark, a grey can do the work of white.",
+          "compare": {
+            "then": {
+              "label": "What he mixed",
+              "color": "#5e5a4c"
+            },
+            "now": {
+              "label": "What you see",
+              "color": "#e6e0cf"
+            }
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "He told Theo how to frame it. What did he want around it?",
+          "choices": [
+            {
+              "label": "Something black, to deepen the dark",
+              "chip": "#1f1d1a",
+              "next": "b4a"
+            },
+            {
+              "label": "Gold or copper, or a wall the colour of ripe corn",
+              "chip": "#c9973a",
+              "next": "b4b",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He warned against exactly that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A dark frame for a dark picture sounds natural.",
+            "truth": "He wrote that against a dark or dull background it looks marbled, and that it needs gold or copper round it.",
+            "evidence": "His letter of c. 30 April 1885, in the English translation and in the Dutch original."
+          },
+          "next": "n8"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. In real life, he wrote, the scene is lit by the fire and the lamp, as if set in a gold frame. Gold round it would bring out the light.",
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "Not everyone was convinced. His friend, the painter Anthon van Rappard, picked holes in the figures, and others found the picture far too dark and full of mistakes.",
+          "next": "n9"
+        },
+        "n9": {
+          "type": "story",
+          "text": "Vincent did not back down. Two years later, in bright Paris, he still told his sister it was the best thing he had done.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "The message mattered more to me than correct anatomy."
+          },
+          "next": "n10"
+        },
+        "n10": {
+          "type": "story",
+          "text": "Jump ahead to 14 April 1991. Before dawn, armed thieves take 20 paintings from the Van Gogh Museum.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What happens to the paintings?",
+          "choices": [
+            {
+              "label": "They are found within the hour",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "They vanish for years",
+              "next": "b5b"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The thieves abandoned their getaway car and fled. Police had the paintings back minutes later.",
+          "next": "n11"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "That has happened to other Van Goghs, but not this time.",
+          "correction": {
+            "verdict": "Not this time",
+            "tempting": "Stolen masterpieces often stay lost for years.",
+            "truth": "The thieves abandoned the paintings in a getaway car, and police recovered them within minutes.",
+            "evidence": "The Art Newspaper's 2025 survey of Van Gogh thefts, and Atlas Obscura's account of the 1991 heist."
+          },
+          "next": "n11"
+        },
+        "n11": {
+          "type": "story",
+          "text": "Today it is one of his most famous works. When you meet it in Amsterdam, give your eyes a moment: the colours come slowly out of the dark."
+        }
+      },
+      "takeaway": "He painted peasants at supper to show a meal honestly earned: coarse hands that dug the earth, faces the colour of a dusty potato, and a 'white' that is really dark grey. Critics called it too dark; he called it his best.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0005V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/from-dark-to-light",
+        "https://www.webexhibits.org/vangogh/letter/15/404.htm",
+        "https://www.webexhibits.org/vangogh/letter/15/405.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://www.smithsonianmag.com/smart-news/the-untold-story-of-the-potato-eaters-a-van-gogh-masterpiece-once-maligned-by-critics-180978833/",
+        "https://www.theartnewspaper.com/2025/01/31/how-many-van-goghs-have-been-stolenand-where-are-they-now",
+        "https://atlasobscura.com/articles/how-20-stolen-van-gogh-paintings-were-recovered-35-minutes-after-a-heist"
+      ]
+    }
+  ]
+}

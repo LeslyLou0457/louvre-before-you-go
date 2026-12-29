@@ -1,0 +1,208 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-daubignys-garden",
+    "title": "Daubigny's Garden",
+    "artist": "Vincent van Gogh",
+    "year": "June 1890",
+    "image": "/images/vgm-daubignys-garden.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "51 × 51.2 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0104V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-daubignys-garden-1",
+      "order": 1,
+      "title": "His hero's garden",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A garden in early summer: a lawn of long green strokes, pink and red flowers in front, trees and blue bushes behind.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Auvers, June 1890. Guess whose garden this is."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In May 1890 Vincent moved north from Provence to the village of Auvers-sur-Oise, near Paris. A painter he had admired all his life had lived there.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Daubigny?",
+          "choices": [
+            {
+              "label": "A celebrated landscape painter",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The doctor who looked after Vincent",
+              "next": "b1b"
+            },
+            {
+              "label": "The innkeeper of the village",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Charles-François Daubigny, a celebrated landscape painter whom Vincent admired all his life.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a doctor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vincent did have a doctor in Auvers.",
+            "truth": "Charles-François Daubigny was a celebrated landscape painter who had lived in Auvers. Vincent admired him all his life.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letters to Theo, which name Daubigny again and again from the 1870s to Auvers."
+          },
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the innkeeper.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A garden like this could belong to an inn.",
+            "truth": "Charles-François Daubigny was a celebrated landscape painter who had lived in Auvers. Vincent admired him all his life.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letters to Theo, which name Daubigny again and again from the 1870s to Auvers."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "So Vincent went to see his hero's house and garden.",
+          "spot": {
+            "say": "Find the flowerbed in front.",
+            "box": {
+              "x": 0.0,
+              "y": 0.55,
+              "w": 0.75,
+              "h": 0.32
+            },
+            "found": "Pink, white and red flowers, dabbed in quick touches."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "This picture was only a beginning. He wrote to Theo:",
+          "letter": {
+            "postmark": [
+              "Auvers",
+              "Jun",
+              "1890"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "I am planning to make a more important canvas of Daubigny's house and garden, of which I already have a little study.",
+            "cite": "Vincent to Theo, Auvers-sur-Oise, 17 June 1890 (letter 642), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/21/642.htm"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Did he paint that bigger canvas?",
+          "choices": [
+            {
+              "label": "Yes, two larger views of the whole garden",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "No, the little study is the only one",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. This study came first. Then, once Theo had sent canvas, he painted two larger views of the whole garden.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He did paint it, twice.",
+          "correction": {
+            "verdict": "Two more",
+            "tempting": "Plans in letters don't always happen.",
+            "truth": "This study came first; then he painted two larger canvases of the whole garden.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2026): one is in Hiroshima, one in a Swiss collection."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The two later versions are long 'double squares'. What shape is this study?",
+          "choices": [
+            {
+              "label": "Tall and narrow",
+              "next": "b3a"
+            },
+            {
+              "label": "Almost exactly square",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Look at the frame again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Garden views are often tall, to show the trees.",
+            "truth": "It is almost exactly square: 51 × 51.2 cm.",
+            "evidence": "The Van Gogh Museum's record for the painting."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. About 51 centimetres each way.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He had no canvas at hand, so he painted this study on a kitchen towel. A small square of green: his first look at the garden of a painter he had loved for years.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Daubigny's own garden, and me painting it. A little study first, then bigger."
+          }
+        }
+      },
+      "takeaway": "In Auvers, June 1890, Vincent painted the garden of Charles-François Daubigny, the landscape painter he admired. This square study came first; two larger double-square versions followed.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0104V1962",
+        "https://www.webexhibits.org/vangogh/letter/21/642.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh",
+        "https://www.theartnewspaper.com/2026/10/30/behind-a-van-gogh-picture-the-stories-revealed-on-the-reverse",
+        "https://archive.org/details/brievenaanzijnbr01gogh"
+      ]
+    }
+  ]
+}

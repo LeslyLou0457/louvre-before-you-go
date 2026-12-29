@@ -130,6 +130,8 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["cellini", "Benvenuto Cellini", /\bCellini\b/],
   ["vanorley", "Bernard van Orley", /\b[Vv]an Orley\b/],
   ["palissy", "Bernard Palissy", /\bPalissy\b/],
+  ["bernard", "Émile Bernard", /\bBernard\b(?! Palissy| Berenson| van Orley)/],
+  ["russell", "John Peter Russell", /\bRussell\b/],
   ["agasias", "Agasias of Ephesus", /\bAgasias\b/],
   ["euphronios", "Euphronios", /\bEuphronios\b/],
   ["ibnalzayn", "Muhammad ibn al-Zayn", /\bibn al-Zayn\b/],

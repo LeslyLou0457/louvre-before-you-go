@@ -77,6 +77,8 @@ export type BookChapter = {
   status: "open" | "rooms-closed";
   closedNote?: string;
   checkedOn?: string;
+  /** One gentle line pointing to support (PRODUCT.md "His illness and death"). */
+  careNote?: string;
   /** "Denon · Floor 1", "Denon · Floors −1, 0, 1; Sully · Floor 0", "West Building · Main Floor" (works on view only). */
   wingsFloors: string;
   /** Wing ids with a work placed in them, for the contents filter. */
@@ -117,6 +119,11 @@ export type Book = {
 const cache = new Map<string, Book>();
 
 /** One museum's book (the Louvre by default). */
+/** How many works the museum's book holds: 100 for most museums, fewer for a small one (the Van Gogh Museum's 47). */
+export function bookTotal(museum = "louvre"): number {
+  return getBook(museum).chapters.reduce((n, c) => n + c.works.length, 0);
+}
+
 export function getBook(museum = "louvre"): Book {
   const hit = cache.get(museum);
   if (hit) return hit;
@@ -194,7 +201,7 @@ export function getBook(museum = "louvre"): Book {
   };
 
   const chapter = (
-    m: { id: string; title: string; status?: "open" | "rooms-closed"; closedNote?: string; checkedOn?: string; works: CatalogueWork[] },
+    m: { id: string; title: string; status?: "open" | "rooms-closed"; closedNote?: string; checkedOn?: string; careNote?: string; works: CatalogueWork[] },
     appendix: boolean,
   ): BookChapter => {
     const works = m.works.map(toWork);
@@ -207,6 +214,7 @@ export function getBook(museum = "louvre"): Book {
       status: m.status ?? "open",
       ...(m.closedNote ? { closedNote: m.closedNote } : {}),
       ...(m.checkedOn ? { checkedOn: m.checkedOn } : {}),
+      ...(m.careNote ? { careNote: m.careNote } : {}),
       wingsFloors: wingsFloors(works, floorNamed, hangOffView),
       wings: [...new Set(works.flatMap((w) => (w.location ? [w.location.wing] : [])))],
       roomRange: range,

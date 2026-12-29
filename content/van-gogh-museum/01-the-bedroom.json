@@ -1,0 +1,351 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-bedroom",
+    "title": "The Bedroom",
+    "artist": "Vincent van Gogh",
+    "year": "October 1888",
+    "image": "/images/vgm-the-bedroom.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72.4 × 91.3 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0047V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-bedroom-1",
+      "order": 1,
+      "title": "A room to rest the brain",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Take a moment with the room before anything else. A wooden bed, two chairs, a small table, a window, pictures on the walls.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! I'm Vincent van Gogh. Come in: this is my bedroom in the Yellow House, in Arles, October 1888."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Autumn 1888, in the south of France. Vincent has moved into a yellow house on the Place Lamartine. He dreams of a home where painters live and work together, and his friend Paul Gauguin is about to arrive.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He has just spent days resting in bed. Then a new idea comes, and he writes to his brother Theo in Paris.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "16 Oct",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "This time it's just simply my bedroom, only here colour is to do everything.",
+            "cite": "Vincent to Theo, Arles, 16 October 1888 (letter 554), trans. Johanna van Gogh-Bonger; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/554.htm"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "So what is all that colour meant to do?",
+          "choices": [
+            {
+              "label": "Make you feel rested, even sleepy",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Record the room exactly as it was",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In the same letter he says that looking at it ought to rest the brain, or rather the imagination. Bright colours, chosen for calm.",
+          "next": "n4"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Good instinct: the bed, the chairs and the pictures really were his. But he was after a feeling.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a faithful picture of his real room, down to his own pictures on the wall.",
+            "truth": "He chose the colours to suggest rest, or sleep.",
+            "evidence": "His letter of 16 October 1888 says so, and the Van Gogh Museum and the Art Institute of Chicago both read it as a restful image."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Now read the rest of his colour list like a treasure map. Every colour he names is somewhere in this room.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "His list goes on, one thing at a time.",
+          "spot": {
+            "say": "The coverlet scarlet.",
+            "box": {
+              "x": 0.47,
+              "y": 0.34,
+              "w": 0.11,
+              "h": 0.24
+            },
+            "found": "There it is: the red blanket on the bed."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Next on his list.",
+          "spot": {
+            "say": "The window green.",
+            "box": {
+              "x": 0.22,
+              "y": 0.0,
+              "w": 0.19,
+              "h": 0.29
+            },
+            "found": "The half-open window, framed in green."
+          },
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "And one more.",
+          "spot": {
+            "say": "The basin blue.",
+            "box": {
+              "x": 0.15,
+              "y": 0.25,
+              "w": 0.12,
+              "h": 0.11
+            },
+            "found": "The blue washbasin and jug on the little table."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "His letter names one colour for the walls. Which?",
+          "choices": [
+            {
+              "label": "Sky blue",
+              "chip": "#a9bcdc",
+              "next": "b2a"
+            },
+            {
+              "label": "Pale violet",
+              "chip": "#c2b0d8",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Lemon yellow",
+              "chip": "#e7e08a",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That's what your eyes see today, but it isn't what he wrote.",
+          "correction": {
+            "verdict": "Not what he wrote",
+            "tempting": "The walls look blue in the painting now.",
+            "truth": "He wrote pale violet for the walls, and lilac for the doors.",
+            "evidence": "His letter of 16 October 1888; the Art Institute of Chicago quotes the same list as walls pale lilac."
+          },
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes: pale violet walls, lilac doors. Look again at the painting. Do they look violet to you?",
+          "next": "n5"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Lemon is on his list, but not for the walls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He does name a lemon colour.",
+            "truth": "The pale lemon green is for the sheets and pillows. The walls are pale violet.",
+            "evidence": "His letter of 16 October 1888, and the same list quoted by the Art Institute of Chicago."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The walls have changed colour since 1888. A red pigment in the paint was not lightfast. Over the years it faded, and the violet slid towards blue. Research at the Van Gogh Museum and the Art Institute of Chicago shows it.",
+          "compare": {
+            "then": {
+              "label": "As he wrote it",
+              "color": "#c2b0d8"
+            },
+            "now": {
+              "label": "Today",
+              "color": "#a9bcdc"
+            }
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Look under the bed, the chairs, the table: no shadows anywhere. The room even seems to tip towards you. He wanted it flat and simple, like a Japanese print.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "I left out the shadows and laid the colours flat, like a Japanese print."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why leave out the shadows?",
+          "choices": [
+            {
+              "label": "To look flat and simple, like a Japanese print",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He painted it in a hurry and skipped them",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He told Theo the shadows were suppressed and the colours laid in flat tints, like Japanese prints.",
+          "next": "s4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A fair thought, but the flatness was the point.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The paint is thick and the strokes look quick.",
+            "truth": "Leaving out the shadows was a choice, to make the room flat like a Japanese print.",
+            "evidence": "His letter of 16 October 1888; the Van Gogh Museum calls the flattening deliberate."
+          },
+          "next": "s4"
+        },
+        "s4": {
+          "type": "story",
+          "text": "He hung his own work in here too.",
+          "spot": {
+            "say": "Find the two portraits.",
+            "box": {
+              "x": 0.62,
+              "y": 0.0,
+              "w": 0.21,
+              "h": 0.17
+            },
+            "found": "His own portraits, hanging above the bed."
+          },
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "Two months later, the shared house fell apart. After a fierce quarrel with Gauguin in December 1888, Vincent fell seriously ill and was taken to the hospital in Arles. Gauguin went back to Paris.",
+          "next": "n8",
+          "quiet": true
+        },
+        "n8": {
+          "type": "story",
+          "text": "Weeks later, back at home, he looks at his canvases again.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Jan",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "When I saw my canvases again after my illness the one that seemed the best to me was the \"Bedroom.\"",
+            "cite": "Vincent to Theo, Arles, 22 or 23 January 1889 (letter 573), trans. Johanna van Gogh-Bonger; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/19/573.htm"
+          },
+          "next": "n9"
+        },
+        "n9": {
+          "type": "story",
+          "text": "Spring 1889. While Vincent is in hospital, floodwater gets into the Yellow House, and the Bedroom is damaged.",
+          "next": "q4",
+          "quiet": true
+        },
+        "q4": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What happens to his favourite canvas?",
+          "choices": [
+            {
+              "label": "Theo has it repaired, and it stays the only one",
+              "next": "b4a"
+            },
+            {
+              "label": "He paints it again, twice",
+              "next": "b4b",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A natural guess. But that is not what happened.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "Repairing it sounds like the obvious fix.",
+            "truth": "He painted two new versions in September 1889, at Saint-Rémy.",
+            "evidence": "The same-size copy is at the Art Institute of Chicago; a smaller one is at the Musée d'Orsay in Paris."
+          },
+          "next": "n10"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Almost a year later, at Saint-Rémy, he made two copies: one the same size, now in Chicago, and a smaller one for his mother and sister in Holland, now in Paris.",
+          "next": "n10"
+        },
+        "n10": {
+          "type": "story",
+          "text": "So there are three Bedrooms. This one, the first, is the one you will meet in Amsterdam.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "I painted my bedroom again at Saint-Rémy. Twice."
+          }
+        }
+      },
+      "takeaway": "He painted his bedroom to rest the mind: chosen colours, no shadows, flat like a Japanese print. He wrote that the walls were pale violet; a faded red pigment has turned them blue.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/south-of-france",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/stories/vincents-illness-and-the-healing-power-of-art",
+        "https://www.artic.edu/artworks/28560/the-bedroom",
+        "https://archive.artic.edu/van-gogh-bedrooms/about-paintings",
+        "https://archive.artic.edu/van-gogh-bedrooms/timeline",
+        "https://www.musee-orsay.fr/en/artworks/la-chambre-de-van-gogh-arles-746",
+        "https://www.webexhibits.org/vangogh/letter/18/554.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/573.htm",
+        "https://www.sciencefriday.com/articles/van-goghs-bedroom-walls-werent-always-blue/",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

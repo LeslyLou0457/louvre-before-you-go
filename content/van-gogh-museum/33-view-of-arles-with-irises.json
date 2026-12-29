@@ -1,0 +1,221 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-view-of-arles-with-irises",
+    "title": "Field with Irises near Arles",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "image": "/images/vgm-view-of-arles-with-irises.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "54 × 65 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0037V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-view-of-arles-with-irises-1",
+      "order": 1,
+      "title": "A Japanese dream",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A wide meadow of yellow flowers. In front, a bank of purple irises; far behind, a row of trees and the roofs and towers of a town.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, May 1888. Yellow and purple, right up to the edge of town."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Spring in Arles. Vincent loved the colours of the fields around the town, above all the yellow against the purple. In them he saw the Japanese prints he collected.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "How did he describe this view to Theo?",
+          "choices": [
+            {
+              "label": "A little Holland in the south",
+              "next": "b1a"
+            },
+            {
+              "label": "A beautiful Japanese dream",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A painter's paradise on earth",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Holland.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flat fields and willows do look Dutch.",
+            "truth": "A little town surrounded by fields blooming with yellow and purple flowers: a beautiful Japanese dream, he wrote.",
+            "evidence": "His letter of 12 May 1888 (letter 487), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A little town surrounded by fields blooming with yellow and purple flowers: a beautiful Japanese dream, he wrote.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Close in spirit, not in words.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did love the south.",
+            "truth": "A little town surrounded by fields blooming with yellow and purple flowers: a beautiful Japanese dream, he wrote.",
+            "evidence": "His letter of 12 May 1888 (letter 487), and the Van Gogh Museum's page for the painting."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at how the picture is built: the flowers close up, the town small and far away.",
+          "spot": {
+            "say": "Find the town.",
+            "box": {
+              "x": 0.3,
+              "y": 0.15,
+              "w": 0.25,
+              "h": 0.14
+            },
+            "found": "The roofs and towers of Arles, behind the trees."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "And the yellow flowers filling the meadow? What did he say they were?",
+          "choices": [
+            {
+              "label": "Sunflowers",
+              "next": "b2a"
+            },
+            {
+              "label": "Buttercups",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Dandelions",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not sunflowers.",
+          "correction": {
+            "verdict": "Buttercups",
+            "tempting": "Yellow flowers and Van Gogh: sunflowers, surely.",
+            "truth": "A meadow full of very yellow buttercups, he wrote, with a ditch of irises in front.",
+            "evidence": "His letter of 12 May 1888 (letter 487), in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. A meadow full of very yellow buttercups, he wrote, with a ditch of irises in front.",
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Close, but no.",
+          "correction": {
+            "verdict": "Buttercups",
+            "tempting": "Dandelions fill spring meadows too.",
+            "truth": "A meadow full of very yellow buttercups, he wrote, with a ditch of irises in front.",
+            "evidence": "His letter of 12 May 1888 (letter 487), in the English translation and the French original."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He told Theo what he saw:",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "May",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "A meadow full of very yellow buttercups, a ditch with iris plants with green leaves and purple flowers, the town in the background",
+            "cite": "Vincent to Theo, Arles, 12 May 1888 (letter 487), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/487.htm"
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "He hoped to paint it again. Why?",
+          "choices": [
+            {
+              "label": "Theo had disliked this one",
+              "next": "b3a"
+            },
+            {
+              "label": "The composition had given him trouble",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Theo hadn't seen it yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He often waited for Theo's opinion.",
+            "truth": "The subject was very beautiful, he wrote, but he had trouble finding the composition. If they didn't mow the meadow, he wanted to paint it again.",
+            "evidence": "His letter of 12 May 1888 (letter 487), in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The subject was very beautiful, he wrote, but he had trouble finding the composition. If they didn't mow the meadow, he wanted to paint it again.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The meadow, the irises and the town are still here, on one canvas.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Buttercups, irises, a strip of blue. Not a bad dream to wake up in."
+          }
+        }
+      },
+      "takeaway": "Arles, May 1888: buttercups, a ditch of irises, the town behind. Yellow against purple, close-up flowers and a small far town: for Vincent, a beautiful Japanese dream.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0037V1962",
+        "https://www.webexhibits.org/vangogh/letter/18/487.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

@@ -7,10 +7,10 @@ import TabBar from "@/components/TabBar";
 import { TAB_BAR_SPACE } from "@/lib/tab-bar-space";
 import TrailCard from "@/components/TrailCard";
 import VisitCountdown from "@/components/VisitCountdown";
-import { LouvreDoodle, MomaDoodle, NgaDoodle, PalaceDoodle, RijksDoodle, UffiziDoodle, UnderlineDoodle } from "@/doodles";
+import { LouvreDoodle, MomaDoodle, NgaDoodle, PalaceDoodle, RijksDoodle, UffiziDoodle, VgmDoodle, UnderlineDoodle } from "@/doodles";
 import { formatDate } from "@/lib/book";
 import { getArtistIndex } from "@/lib/artist-index";
-import { getBook, trailStops } from "@/lib/catalogue";
+import { bookTotal, getBook, trailStops } from "@/lib/catalogue";
 import { getChallenge } from "@/lib/challenge";
 import { getJourney } from "@/lib/content";
 import { galleryDoors } from "@/lib/gallery";
@@ -67,6 +67,7 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
           {museum === "palace-museum" && <PalaceDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           {museum === "moma" && <MomaDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           {museum === "rijksmuseum" && <RijksDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
+          {museum === "van-gogh-museum" && <VgmDoodle className="float-right -mt-3 ml-3 h-auto w-[78px]" />}
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-muted">{cover.eyebrow}</p>
             <h1 className="mt-1.5 font-hand text-[2.75rem] font-bold leading-[0.95]">
@@ -97,7 +98,7 @@ export default async function Cover({ params }: { params: Promise<{ museum: stri
 
       <GalleryHall doors={galleryDoors(museum)} />
 
-      <ArtistsEntry museum={museum} artists={getArtistIndex(museum)} callName={reg.callName} />
+      <ArtistsEntry museum={museum} artists={getArtistIndex(museum)} callName={reg.callName} total={bookTotal(museum)} />
 
       <StickerBook chapters={book.chapters} />
 

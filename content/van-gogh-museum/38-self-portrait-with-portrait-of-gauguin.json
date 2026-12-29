@@ -1,0 +1,262 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-self-portrait-with-portrait-of-gauguin",
+    "title": "Self-Portrait with Portrait of Gauguin",
+    "artist": "Émile Bernard",
+    "year": "1888",
+    "image": "/images/vgm-self-portrait-with-portrait-of-gauguin.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "46 × 56 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0206V1962"
+  },
+  "speakers": {
+    "bernard": {
+      "name": "Émile Bernard",
+      "kind": "artist",
+      "avatar": "bernard"
+    },
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-self-portrait-with-portrait-of-gauguin-1",
+      "order": 1,
+      "title": "Too shy to paint Gauguin",
+      "start": "n1",
+      "narrator": "bernard",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man in a wide hat looks out of a blue picture. Behind him on the wall hangs a sketch of an older man's head.",
+          "voice": {
+            "speaker": "bernard",
+            "kind": "imagined",
+            "text": "Hallo! Pont-Aven, Brittany, 1888. I am twenty. Vincent asked me for a portrait of Gauguin."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This is Émile Bernard's self-portrait. Vincent, in Arles, had asked his two friends in Brittany to paint each other.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did Bernard paint himself instead?",
+          "choices": [
+            {
+              "label": "Gauguin refused to sit still for him",
+              "next": "b1a"
+            },
+            {
+              "label": "He didn't dare paint the older Gauguin",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "He had run out of canvas",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a refusal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sitters can be difficult.",
+            "truth": "Bernard was 20 and felt intimidated by Gauguin, twenty years older, so he painted himself, with a sketch of Gauguin behind.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2023)."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He was 20 and Gauguin twenty years older. Intimidated, Bernard painted himself, and put Gauguin in as a small sketch.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the canvas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Poor young painters often ran short.",
+            "truth": "Bernard was 20 and felt intimidated by Gauguin, twenty years older, so he painted himself, with a sketch of Gauguin behind.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Martin Bailey in The Art Newspaper (2023)."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "So Gauguin is in the picture after all, just small.",
+          "spot": {
+            "say": "Find Gauguin.",
+            "box": {
+              "x": 0.42,
+              "y": 0.05,
+              "w": 0.31,
+              "h": 0.48
+            },
+            "found": "Gauguin, sketched in a frame on the wall."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "At the edge hangs something all three friends loved.",
+          "spot": {
+            "say": "Find the Japanese print.",
+            "box": {
+              "x": 0.76,
+              "y": 0.72,
+              "w": 0.24,
+              "h": 0.28
+            },
+            "found": "A Japanese woodcut, cut off at the corner."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Beside his name, Bernard wrote a dedication. Who to?",
+          "choices": [
+            {
+              "label": "To his master, Gauguin",
+              "next": "b2a"
+            },
+            {
+              "label": "To Theo, the art dealer",
+              "next": "b2b"
+            },
+            {
+              "label": "To his pal Vincent",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not to Gauguin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gauguin is in the picture, and Bernard looked up to him.",
+            "truth": "Top right he wrote 'à son copaing Vincent': to his pal Vincent, who would receive it.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not to Theo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Theo sold paintings in Paris.",
+            "truth": "Top right he wrote 'à son copaing Vincent': to his pal Vincent, who would receive it.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes: 'à son copaing Vincent'. The Van Gogh Museum reads the extra g in copain as a joke on the accent of Provence, where Vincent lived.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "In October 1888 the portrait reached Vincent in Arles.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Vincent compared this quick picture to a famous painter. Who?",
+          "choices": [
+            {
+              "label": "Rembrandt",
+              "next": "b3a"
+            },
+            {
+              "label": "Édouard Manet",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Jean-François Millet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Rembrandt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rembrandt is the great painter of faces.",
+            "truth": "He compared it to Manet: a few abrupt tones and dark lines, with the distinction of a real, real Manet.",
+            "evidence": "Vincent's letter of 7 October 1888, in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Open his letter.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Millet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vincent loved Millet and copied his pictures.",
+            "truth": "He compared it to Manet: a few abrupt tones and dark lines, with the distinction of a real, real Manet.",
+            "evidence": "Vincent's letter of 7 October 1888, in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Vincent wrote to Theo the day the portraits came.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "7 Oct",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "It is just the inner vision of a painter, a few abrupt tones, a few dark lines, but it has the distinction of a real, real Manet.",
+            "cite": "Vincent to Theo, Arles, 7 October 1888 (letter 545), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/545.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "A few tones and dark lines: look again at the flat blue wall and the outlined face.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Bernard's picture: simple, direct, a few tones. I liked it very much."
+          }
+        }
+      },
+      "takeaway": "Too shy to paint Gauguin, twenty-year-old Émile Bernard painted himself with Gauguin as a sketch on the wall, and dedicated it to his pal Vincent, who saw a real Manet in it.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0206V1962",
+        "https://www.theartnewspaper.com/2023/06/16/how-van-gogh-inspired-his-artist-friends-to-exchange-self-portraits",
+        "https://www.webexhibits.org/vangogh/letter/18/545.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

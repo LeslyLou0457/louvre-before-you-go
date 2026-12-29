@@ -1,0 +1,237 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-shoes",
+    "title": "Shoes",
+    "artist": "Vincent van Gogh",
+    "year": "September–November 1886",
+    "image": "/images/vgm-shoes.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "38.1 × 45.3 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0011V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-shoes-1",
+      "order": 1,
+      "title": "Whose shoes?",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A pair of old boots on a bare floor. The leather is creased and scuffed, and one lace trails loose.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, autumn 1886. No saints, no ladies. Just a pair of boots."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Worn-out shoes were an unusual subject for a painting. So where did these come from?",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Where did he find them?",
+          "choices": [
+            {
+              "label": "Borrowed from a farmer who posed for him",
+              "next": "b1a"
+            },
+            {
+              "label": "Bought at a Paris flea market",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not from a model.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had painted many farmers in Nuenen.",
+            "truth": "He found the worn-out pair at a flea market in Paris.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Sotheby's 2006 catalogue note citing his Paris friend François Gauzi."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He found the worn-out pair at a flea market in Paris.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He did not tidy them up for the picture.",
+          "spot": {
+            "say": "Find the loose lace.",
+            "box": {
+              "x": 0.68,
+              "y": 0.5,
+              "w": 0.26,
+              "h": 0.36
+            },
+            "found": "A long lace, untied, curling across the floor."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Look at the left boot, too.",
+          "spot": {
+            "say": "Find where the leather has slumped over.",
+            "box": {
+              "x": 0.24,
+              "y": 0.26,
+              "w": 0.26,
+              "h": 0.24
+            },
+            "found": "The top has collapsed from long wear."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He came back to the subject more than once, painting several still lifes of shoes. This one ended up at the centre of a famous argument.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The German philosopher Martin Heidegger wrote about one of Van Gogh's shoe paintings in a famous essay, The Origin of the Work of Art. He saw in them the hard life of a peasant woman.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In 1968 an art historian disagreed. Whose shoes did he say they were?",
+          "choices": [
+            {
+              "label": "Theo's, from his office in Paris",
+              "next": "b2a"
+            },
+            {
+              "label": "Vincent's own",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "A soldier's",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Theo's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vincent was living in Paris near his brother.",
+            "truth": "Meyer Schapiro argued they were the artist's own shoes, and that this was the painting Heidegger meant.",
+            "evidence": "Schapiro's 1968 essay The Still Life as a Personal Object."
+          },
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Meyer Schapiro argued they were the artist's own shoes, and that this was the painting Heidegger meant.",
+          "next": "n5"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a soldier's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Heavy boots look like army boots.",
+            "truth": "Meyer Schapiro argued they were the artist's own shoes, and that this was the painting Heidegger meant.",
+            "evidence": "Schapiro's 1968 essay The Still Life as a Personal Object."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "The argument did not stop there. The philosopher Jacques Derrida joined in, and in 2025 a scholar argued that Schapiro's claims were wrong.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So who is right about these shoes?",
+          "choices": [
+            {
+              "label": "Scholars still disagree",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Heidegger, without doubt",
+              "next": "b3b"
+            },
+            {
+              "label": "Schapiro, the case is closed",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Right. A pair of old boots has kept philosophers and historians arguing for decades.",
+          "next": "n6"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not settled.",
+          "correction": {
+            "verdict": "Still open",
+            "tempting": "A famous philosopher sounds like the last word.",
+            "truth": "Schapiro challenged Heidegger, and later writers challenged Schapiro. There is no agreed answer.",
+            "evidence": "Schapiro's 1968 essay, and M. Wrathall in Word & Image (2025)."
+          },
+          "next": "n6"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not settled.",
+          "correction": {
+            "verdict": "Still open",
+            "tempting": "An art historian with the facts sounds like the last word.",
+            "truth": "Later writers, from Derrida to a 2025 article, challenged Schapiro. There is no agreed answer.",
+            "evidence": "Schapiro's 1968 essay, and M. Wrathall in Word & Image (2025)."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Whatever they mean, they are some of the most famous shoes in modern art.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "I found them at a market. Look how far they have walked since."
+          }
+        }
+      },
+      "takeaway": "Flea-market boots painted in Paris, 1886, an unusual subject. Heidegger saw a peasant woman's shoes; Schapiro said they were Vincent's own; later writers disagree with both. The question is still open.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0011V1962",
+        "https://www.sothebys.com/en/auctions/ecatalogue/2006/impressionist-modern-art-evening-n08239/lot.24.html",
+        "https://harpers.org/2009/10/philosophers-rumble-over-van-goghs-shoes",
+        "https://thecharnelhouse.org/2014/11/29/",
+        "https://ora.ox.ac.uk/objects/uuid:5e96f38c-3ef8-47c2-9a22-b63ab0721a3b"
+      ]
+    }
+  ]
+}

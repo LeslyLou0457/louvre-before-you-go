@@ -1,0 +1,301 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-gauguins-chair",
+    "title": "Gauguin's Chair",
+    "artist": "Vincent van Gogh",
+    "year": "November 1888",
+    "image": "/images/vgm-gauguins-chair.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "90.5 × 72.7 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0048V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-gauguins-chair-1",
+      "order": 1,
+      "title": "Two empty chairs",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An armchair with curving arms, on a red and green floor. Nobody is sitting in it.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, November 1888. This is my friend Gauguin's armchair, in the Yellow House."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Paul Gauguin arrived in Arles at the end of October 1888. For two months the two painters lived and worked side by side, and argued about art.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "There is no one in the chair. What is the painting really about?",
+          "choices": [
+            {
+              "label": "Gauguin himself, shown through his chair",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Just a piece of furniture, for practice",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It is a kind of portrait of Gauguin, without Gauguin.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He did paint still lifes for practice. This one says more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A chair on its own looks like a simple still life.",
+            "truth": "It stands in for its owner: a portrait of Gauguin, without the man.",
+            "evidence": "The Van Gogh Museum calls it a 'portrait' of Gauguin; the National Gallery in London calls the two chair paintings stand-ins for the painters."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Look at what lies on the seat.",
+          "spot": {
+            "say": "Find the burning candle.",
+            "box": {
+              "x": 0.37,
+              "y": 0.33,
+              "w": 0.11,
+              "h": 0.27
+            },
+            "found": "A lit candle in its holder."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "And beside it.",
+          "spot": {
+            "say": "Find the two books.",
+            "box": {
+              "x": 0.18,
+              "y": 0.46,
+              "w": 0.36,
+              "h": 0.17
+            },
+            "found": "Two novels, one yellow and one pink."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Soon after painting it, he described it to Theo.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Nov",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "Then Gauguin's armchair, red and green night effect, wall and floor red and green again, on the seat two novels and a candle",
+            "cite": "Vincent to Theo, Arles, c. 23 November 1888 (letter 563), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/563.htm"
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why novels and a candle?",
+          "choices": [
+            {
+              "label": "Gauguin left them there by chance",
+              "next": "b2a"
+            },
+            {
+              "label": "They stand for Gauguin: modern reading, a burning light",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Nothing here is by chance.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A real chair would collect real clutter.",
+            "truth": "The modern novels and the burning candle are chosen to suggest the character of the absent painter.",
+            "evidence": "The Van Gogh Museum's page for the painting; the National Gallery pairs them with the pipe and tobacco on Vincent's own chair."
+          },
+          "next": "n4"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Modern novels and a burning candle, to suggest the character of the absent painter.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He made a partner for this picture: his own chair.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do you think he put on his own chair?",
+          "choices": [
+            {
+              "label": "Two more novels",
+              "next": "b3a"
+            },
+            {
+              "label": "His palette and brushes",
+              "next": "b3b"
+            },
+            {
+              "label": "His pipe and tobacco",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The novels were Gauguin's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A matching pair might have matching objects.",
+            "truth": "On his own plain chair he put his pipe and tobacco.",
+            "evidence": "His letter of 17 January 1889, and the National Gallery in London, which owns that painting."
+          },
+          "next": "n5"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A painter's tools would make sense, but no.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both men were painters.",
+            "truth": "He put his pipe and tobacco on his own plain chair.",
+            "evidence": "His letter of 17 January 1889, and the National Gallery in London, which owns that painting."
+          },
+          "next": "n5"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A plain wooden chair with a rush seat, and on it his pipe and tobacco pouch.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "In January 1889 he wrote to Theo about the pair again.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "17 Jan",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "my own empty chair, a white deal chair with a pipe and a tobacco pouch",
+            "cite": "Vincent to Theo, Arles, 17 January 1889 (letter 571), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/19/571.htm"
+          },
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "A night effect needs a light. Besides the candle, there is another.",
+          "spot": {
+            "say": "Find the gas lamp on the wall.",
+            "box": {
+              "x": 0.0,
+              "y": 0.0,
+              "w": 0.24,
+              "h": 0.21
+            },
+            "found": "A gas lamp, glowing on the green wall."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "His own chair he painted in daylight, all yellow, on red tiles. Day and night, simple and elegant: two painters, two characters.",
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "Soon afterwards, in December, the two friends quarrelled and went their separate ways. Gauguin went back to Paris.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "ask": "predict",
+          "text": "The two chairs were made as a pair. Where is Vincent's chair today?",
+          "choices": [
+            {
+              "label": "In the National Gallery in London",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Right beside this one in Amsterdam",
+              "next": "b4b"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The pair is split between two cities: his chair in London, Gauguin's here.",
+          "next": "n8"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That would be lovely, but the pair has been split.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "Pairs are usually shown together.",
+            "truth": "Van Gogh's Chair is in the National Gallery in London; Gauguin's Chair is in Amsterdam.",
+            "evidence": "The National Gallery's page for Van Gogh's Chair, and the Van Gogh Museum's page for this painting."
+          },
+          "next": "n8"
+        },
+        "n8": {
+          "type": "story",
+          "text": "The two were meant to hang together, one chair turned to the right, the other to the left. When you stand before this one in Amsterdam, picture its yellow partner beside it.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "His chair by night, mine by day. Two empty chairs, two painters."
+          }
+        }
+      },
+      "takeaway": "A portrait of Gauguin without Gauguin: his elegant armchair at night, with modern novels and a burning candle. Its partner, Vincent's plain chair by day with his pipe, hangs in London.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0048V1962",
+        "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-van-gogh-s-chair",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/south-of-france",
+        "https://www.webexhibits.org/vangogh/letter/18/563.htm",
+        "https://www.webexhibits.org/vangogh/letter/19/571.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}

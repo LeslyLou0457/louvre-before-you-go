@@ -16,7 +16,7 @@ export function theMuseum(callName: string): string {
   return callName === "MoMA" ? callName : `the ${callName}`;
 }
 
-export const CAT_LOOKS = ["paris", "usa", "florence", "beijing", "newyork", "amsterdam"] as const;
+export const CAT_LOOKS = ["paris", "usa", "florence", "beijing", "newyork", "amsterdam", "vgm"] as const;
 export type CatLook = (typeof CAT_LOOKS)[number];
 
 export type Museum = {
