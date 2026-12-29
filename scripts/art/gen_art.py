@@ -3276,6 +3276,21 @@ g += S("M80,94 C85,91 90,91 95,93", "#1E1814", 2.4, .9) + S("M105,93 C110,91 115
 g += nose(116, "#8A5A3E")
 NEW["schouten"] = (g, eyes(104, s=2.5, c="#1A1412"), mouth(132, "#7A3A34"))
 
+# --- Abraham Roentgen: after the portrait by Johannes Juncker (Commons "Abraham Roentgen (portrait by
+# Johannes Juncker).jpg"): grey-white wig with stacked side curls, high forehead, broad ruddy face,
+# blue eyes, plain white neckcloth, brown coat with large brown buttons.
+g = P(SH, "#6A4630") + E(92, 172, 2.4, 2.4, "#4A2E1E") + E(92, 184, 2.4, 2.4, "#4A2E1E")
+g += P(NECK, "#ECC4A4")
+g += P("M88,146 L112,146 L108,168 C104,172 96,172 92,168Z", "#F6F2EA")
+g += P(FACE, "#F0C8A8")
+g += P("M66,90 C62,60 82,44 100,44 C118,44 138,60 134,90 C128,72 116,62 100,62 C84,62 72,72 66,90Z", "#DCDCD8")
+for i,y in enumerate([84,98,112]):
+    g += P(blob(62, y, 9, 7, 440+i, .2, 8), "#E4E4E0") + P(blob(138, y, 9, 7, 444+i, .2, 8), "#E4E4E0")
+g += S("M80,95 C85,92 90,92 95,94", "#A8A8A0", 2.2, .85) + S("M105,94 C110,92 115,92 120,95", "#A8A8A0", 2.2, .85)
+g += E(82, 122, 6, 3.6, "#E89A88") + E(118, 122, 6, 3.6, "#E89A88")
+g += nose(116, "#D49A80")
+NEW["roentgen"] = (g, eyes(104, s=2.5, c="#4A7AA8"), mouth(132, "#C06A60"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

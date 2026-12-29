@@ -536,6 +536,7 @@
 //   both         Jan Both, after Meyssens's print after Willaerts, 1649 (RP-P-OB-61.246): wavy hair, moustache.
 //   vanmour      Jean Baptiste Vanmour (imagined: no likeness known): full-bottomed wig, red coat.
 //   schouten     Gerrit Schouten (imagined: no likeness known): curly hair, high collar, white cravat, blue tailcoat.
+//   roentgen     Abraham Roentgen (after the Juncker portrait): grey side-curled wig, ruddy face, brown coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
