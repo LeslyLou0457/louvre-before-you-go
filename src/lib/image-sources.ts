@@ -504,4 +504,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   // recompressed only), credited as each record asks; the entry is the work's vangoghmuseum.nl record.
   "vgm-the-bedroom": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
   "vgm-the-potato-eaters": "https://www.vangoghmuseum.nl/en/collection/s0005V1962",
+  "vgm-sunflowers": "https://www.vangoghmuseum.nl/en/collection/s0031V1962",
 };
