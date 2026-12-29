@@ -2415,6 +2415,18 @@ g += S("M79,102 C85,99 91,99 96,102", "#C89C80", 1.6, .7) + S("M104,102 C109,99 
 g += nose(114, "#C8907A")
 NEW["guimard"] = (g, eyes(105, s=2.2, c="#3A3230"), mouth(133, "#A8665A"))
 
+# --- Fernand Léger: studio photograph of c. 1916-20s: broad square face, short dark hair, thick dark
+# moustache; grey cardigan, shirt and striped tie.
+g = P(SH, "#8A8A88") + P("M86,166 L100,180 L114,166 L114,192 L86,192Z", "#E8E4DC")
+g += P("M96,172 L104,172 L106,192 L94,192Z", "#7A3A30") + S("M95,178 L105,176 M95,184 L105,182", "#C8B070", 2, .9)
+g += P(NECK, "#D8AE8C")
+g += P("M66,100 C64,140 80,166 100,168 C120,166 136,140 134,100 C134,72 120,58 100,58 C80,58 66,72 66,100Z", "#DCB090")
+g += P("M64,98 C60,62 80,46 100,46 C120,46 140,62 136,98 C132,82 124,72 100,70 C78,72 68,82 64,98Z", "#2E2620")
+g += P("M80,126 C88,118 100,121 100,122 C100,121 112,118 120,126 C116,132 106,130 100,129 C94,130 84,132 80,126Z", "#2A2220")
+g += S("M78,95 C84,91 91,91 96,94", "#2A2220", 3.4, .95) + S("M104,94 C109,91 116,91 122,95", "#2A2220", 3.4, .95)
+g += nose(114, "#B8806A")
+NEW["leger"] = (g, eyes(104, s=2.3, c="#3A3230"), mouth(136, "#A06058"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

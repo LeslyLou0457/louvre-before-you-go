@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-three-women",
+    "title": "Three Women",
+    "artist": "Fernand Léger",
+    "year": "1921-22",
+    "image": "/images/moma-three-women.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "183.5 × 251.5 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79078"
+  },
+  "speakers": {
+    "leger": {
+      "name": "Fernand Léger",
+      "kind": "artist",
+      "avatar": "leger"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-three-women-1",
+      "order": 1,
+      "title": "Bodies built like machines",
+      "start": "n1",
+      "narrator": "leger",
+      "takeaway": "In Three Women (1921–22) Léger painted three nudes, one of the oldest subjects in art, but built their bodies from smooth, rounded, machine-like volumes set in a flat pattern of stripes and squares. The calm, ordered picture is often called a classic example of the \"return to order\" after the First World War. In the same years Léger also worked on film, co-directing Ballet Mécanique in 1924.",
+      "sources": [
+        "https://www.moma.org/collection/works/79078",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Fernand_L%C3%A9ger",
+        "https://www.theartstory.org/artist/leger-fernand/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three women with identical calm faces, a red table with a cup and a jug, and all around them stripes, squares and checks.",
+          "voice": {
+            "speaker": "leger",
+            "kind": "imagined",
+            "text": "I paint a woman the way I would paint a fine machine: every part polished, every part in its place."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Is the subject, three nude women, new for its time?",
+          "choices": [
+            {
+              "label": "Yes: nobody had painted nudes before 1900",
+              "next": "b1a"
+            },
+            {
+              "label": "Yes: it was banned in Paris",
+              "next": "b1b"
+            },
+            {
+              "label": "No: it is one of art's most traditional subjects",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The style looks so new.",
+            "truth": "The nude is one of the oldest subjects in art.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No ban; nudes filled Paris museums.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nudes did cause scandals.",
+            "truth": "A very traditional subject.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The style is modern, but the subject links Léger to the old tradition of French figure painting.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How are the women's bodies painted?",
+          "choices": [
+            {
+              "label": "As smooth, rounded, machine-like parts",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "With soft, blurred brushwork",
+              "next": "b2b"
+            },
+            {
+              "label": "As thin black outlines only",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The figures look built from polished volumes, like parts of a machine.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is Impressionism; here every edge is sharp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many nudes of the time were soft and hazy.",
+            "truth": "Hard, rounded, machine-like forms.",
+            "evidence": "The Art Story; Wikipedia; the photo."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They are fully shaded and solid.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are dark contours.",
+            "truth": "Solid, rounded volumes.",
+            "evidence": "The Art Story; the photo."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do we call the calm, ordered art that followed the First World War?",
+          "choices": [
+            {
+              "label": "Dada",
+              "next": "b3a"
+            },
+            {
+              "label": "The \"return to order\"",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Fauvism",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Dada was the opposite: wild and absurd.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dada is from the same years.",
+            "truth": "The \"return to order\".",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Three Women is often called a classic example of it.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Bright colour, but an earlier movement, around 1905.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Strong colours here too.",
+            "truth": "The \"return to order\".",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What else did Léger make in 1924?",
+          "choices": [
+            {
+              "label": "A skyscraper in New York",
+              "next": "b4a"
+            },
+            {
+              "label": "A ballet danced at the Paris Opéra",
+              "next": "b4b"
+            },
+            {
+              "label": "A film, Ballet Mécanique",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He was a painter, not an architect, and moved to New York much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did live in New York in the 1940s.",
+            "truth": "A film, Ballet Mécanique.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The title says ballet, but it is a film.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title is Ballet Mécanique.",
+            "truth": "A film.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. A film of everyday objects, faces and machines in rhythmic motion."
+        }
+      }
+    }
+  ]
+}
