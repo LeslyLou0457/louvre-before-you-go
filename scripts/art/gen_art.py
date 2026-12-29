@@ -3089,6 +3089,22 @@ g += nose(116, "#C8907A")
 g += S("M87,129 C93,125 100,126 100,128 C100,126 107,125 113,129", "#3A2A1E", 3.0, .95)
 NEW["verhulst"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
 
+# --- Johannes Verspronck: IMAGINED (no portrait of him found; the Rijksmuseum prints of a
+# "Geeraert Verspronck" show an older namesake). A Haarlem portraitist of the 1640s: short
+# reddish-brown hair, upturned moustache and small beard, wide flat white collar, black doublet.
+g = P(SH, "#26262A")
+g += P("M60,156 C78,148 122,148 140,156 C134,172 116,178 100,178 C84,178 66,172 60,156Z", "#F6F2EA")
+g += P(NECK, "#E8C4A4")
+g += P(FACE, "#ECC8A8")
+g += P("M66,96 C62,68 80,56 100,56 C120,56 138,68 134,96 C130,84 124,78 116,76 C110,72 90,72 84,76 C76,78 70,84 66,96Z", "#7A4A2E")
+g += P("M66,96 C64,104 64,112 68,118 L72,98Z", "#7A4A2E") + P("M134,96 C136,104 136,112 132,118 L128,98Z", "#7A4A2E")
+g += S("M80,94 C85,91 90,91 95,93", "#6A3E26", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A3E26", 2.2, .9)
+g += nose(116, "#CC9478")
+g += S("M84,126 C90,124 96,126 100,128 C104,126 110,124 116,126 C118,122 120,121 122,122", "#6A3E26", 2.6, .95)
+g += S("M84,126 C82,122 80,121 78,122", "#6A3E26", 2.6, .95)
+g += P(blob(100, 146, 5, 6, 3501, .2, 8), "#6A3E26")
+NEW["verspronck"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
