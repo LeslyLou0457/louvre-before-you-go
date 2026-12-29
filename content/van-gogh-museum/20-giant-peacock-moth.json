@@ -1,0 +1,221 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-giant-peacock-moth",
+    "title": "Giant Peacock Moth",
+    "artist": "Vincent van Gogh",
+    "year": "May–June 1889",
+    "image": "/images/vgm-giant-peacock-moth.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "33.5 × 24.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0189V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-giant-peacock-moth-1",
+      "order": 1,
+      "title": "Too beautiful to kill",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big moth with eye-like spots on its wings rests among green leaves. Above it, a cluster of red berries.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saint-Rémy, spring 1889. Look what I found in the garden."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent is living at the asylum in Saint-Rémy. He spends much of his time painting in its garden.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "One day he writes to Theo about a visitor.",
+          "letter": {
+            "postmark": [
+              "St-Rémy",
+              "May",
+              "1889"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "Yesterday I drew a very big, rather rare night moth, called a death's head, its colouring of amazing distinction",
+            "cite": "Vincent to Theo, Saint-Rémy, 22 May 1889 (letter 592), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/20/592.htm"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Did he kill the moth so he could paint it?",
+          "choices": [
+            {
+              "label": "No: that would have been a pity",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Yes: he wrote 'To paint it I had to kill it'",
+              "next": "b1b"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Right. His French says that to paint it he would have had to kill it, and that would have been a pity, the creature was so beautiful. So he drew it instead.",
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A famous mistranslation.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An old English translation of the letter reads 'To paint it I had to kill it'.",
+            "truth": "His French says he would have had to kill it to paint it, and that would have been a pity, the creature was so beautiful. He drew it, and painted it later from the drawing.",
+            "evidence": "The French original printed in Brieven aan zijn broeder (1914), and the Van Gogh Museum's own translation on its page for the painting."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Later he painted the moth after all, using his drawing.",
+          "spot": {
+            "say": "Find the eye-like spots on its wings.",
+            "box": {
+              "x": 0.08,
+              "y": 0.5,
+              "w": 0.76,
+              "h": 0.24
+            },
+            "found": "Round eyespots, like a peacock's feathers."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "He called it a death's-head moth. What is it really?",
+          "choices": [
+            {
+              "label": "A death's-head moth, as he said",
+              "next": "b2a"
+            },
+            {
+              "label": "A giant peacock moth",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "A butterfly",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He got the name wrong.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He said so himself, in writing.",
+            "truth": "It is a giant peacock moth. He even painted a little skull on its body, as on a death's-head moth, but the real species has only stripes there.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on the giant peacock moth (Saturnia pyri), which shows this painting."
+          },
+          "next": "s2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. A giant peacock moth, hence the eyespots.",
+          "next": "s2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a butterfly.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is big and colourful.",
+            "truth": "It is a night moth: a giant peacock moth.",
+            "evidence": "His letter calls it a night moth; the Van Gogh Museum identifies the species."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Look closely at its body.",
+          "spot": {
+            "say": "Find the skull he gave it.",
+            "box": {
+              "x": 0.4,
+              "y": 0.53,
+              "w": 0.17,
+              "h": 0.14
+            },
+            "found": "A little skull-like mark: his idea of a death's head."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did he describe the moth's colouring?",
+          "choices": [
+            {
+              "label": "Black, grey, cloudy white, tinged with carmine",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Bright yellow and blue, like a sunflower",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes, with hints of olive green: colouring of amazing distinction, he said.",
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not that bright.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His paintings are full of yellow and blue.",
+            "truth": "He wrote of black, grey and cloudy white, tinged with carmine or shading into olive green.",
+            "evidence": "His letter of 22 May 1889, in the English translation and the French original."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In the painting the moth turned green and blue among the leaves.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A creature too beautiful to kill. So I kept it in a drawing, then in paint."
+          }
+        }
+      },
+      "takeaway": "Found in the asylum garden in May 1889. He did not kill it: he drew it and painted it later. He called it a death's head and gave it a skull, but it is a giant peacock moth.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0189V1962",
+        "https://en.wikipedia.org/wiki/Saturnia_pyri",
+        "https://www.webexhibits.org/vangogh/letter/20/592.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
