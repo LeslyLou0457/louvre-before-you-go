@@ -262,6 +262,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["heda", "Willem Claesz Heda", /\bHeda\b/],
   ["cuyp", "Aelbert Cuyp", /\bCuyp\b/],
   ["lucas", "Lucas van Leyden", /\bLucas van Leyden\b/],
+  ["jacobcornelisz", "Jacob Cornelisz van Oostsanen", /\bJacob Cornelisz\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],

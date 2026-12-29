@@ -3146,6 +3146,22 @@ g += E(85, 118, 5, 3.4, "#E4A48E") + E(115, 118, 5, 3.4, "#E4A48E")
 g += nose(116, "#C89478")
 NEW["lucas"] = (g, eyes(104, s=2.5, c="#2A2220"), mouth(132, "#B85A52"))
 
+# --- Jacob Cornelisz van Oostsanen: the Rijksmuseum portrait (SK-A-1405), workshop copy of his lost
+# self-portrait, 1533. Clean-shaven, lined older face; a huge soft black beret pulled wide over the
+# brow; dark hair under it; black coat with a broad dark fur collar, white shirt at the throat.
+g = P(SH, "#1A1818") + P("M58,160 C66,146 84,144 94,150 L92,186 L60,186Z", "#2E2620") + P("M142,160 C134,146 116,144 106,150 L108,186 L140,186Z", "#2E2620")
+g += P("M94,150 L100,166 L106,150 L103,146 L97,146Z", "#F0ECE2") + P(NECK, "#DDB094")
+g += P(blob(72, 112, 7, 16, 361, .14, 8), "#3A2C22") + P(blob(128, 112, 7, 16, 362, .14, 8), "#3A2C22")
+g += P(FACE, "#E6B898")
+g += S("M80,88 C86,86 92,86 96,88", "#3A2C22", 2.2, .85) + S("M104,88 C108,86 114,86 120,88", "#3A2C22", 2.2, .85)
+g += S("M78,96 C82,94 86,94 90,96", "#B9876C", 1.2, .6) + S("M110,96 C114,94 118,94 122,96", "#B9876C", 1.2, .6)
+g += S("M84,128 C88,132 92,134 96,134", "#B9876C", 1.2, .55) + S("M116,128 C112,132 108,134 104,134", "#B9876C", 1.2, .55)
+# the beret: very wide and soft, sitting low over the brow
+g += P("M50,86 C44,58 70,40 102,40 C134,40 158,56 152,84 C144,80 128,76 112,78 C94,76 70,78 50,86Z", "#141214")
+g += P(blob(88, 46, 20, 9, 363, .2, 7), "#141214") + P(blob(66, 70, 12, 14, 364, .2, 7), "#141214")
+g += nose(116, "#C48A6C")
+NEW["jacobcornelisz"] = (g, eyes(104, s=2.4, c="#4A5048"), mouth(132, "#B86A5E"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
