@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-outdoor-party",
+    "title": "The Outdoor Party",
+    "artist": "Dirck Hals",
+    "year": "1627",
+    "image": "/images/rijksmuseum-the-outdoor-party.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "77.6 × 135.7 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1796--d170fe4812ca921948f4535112b57881"
+  },
+  "speakers": {
+    "dirckhals": {
+      "name": "Dirck Hals",
+      "kind": "artist",
+      "avatar": "dirckhals"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-outdoor-party-1",
+      "order": 1,
+      "title": "Fun, with a warning",
+      "start": "n1",
+      "narrator": "dirckhals",
+      "takeaway": "Dirck Hals, Frans Hals's younger brother, painted merry companies. This party in the park of a dream villa follows the old idea of the garden of love. The chained monkey is a warning: it stands for people chained to their lusts, without shame.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1796--d170fe4812ca921948f4535112b57881",
+        "https://www.rijksmuseum.nl/en/story/outdoor-party",
+        "https://www.dbnl.org/tekst/jong076totl01_01/jong076totl01_01_0031.php",
+        "https://en.wikipedia.org/wiki/Dirck_Hals"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Elegant young people eat, drink, make music and flirt in a park. A grand house rises behind them. In front, a little monkey sits on a chain.",
+          "voice": {
+            "speaker": "dirckhals",
+            "kind": "imagined",
+            "text": "My brother Frans painted portraits. I painted merry companies like this one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the chained monkey stand for?",
+          "choices": [
+            {
+              "label": "People chained to their lusts, without shame",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The host's exotic pet, nothing more",
+              "next": "b1b"
+            },
+            {
+              "label": "Good luck for the party",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A chained monkey stood for a person caught in sin by choice. It warns the merry guests not to take their fun too far.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It may look like a pet, but people then read it as a warning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is tied to a chair, like a pet.",
+            "truth": "A symbol of shameless, sinful people.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It is a warning, not a lucky charm.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Everyone is having fun.",
+            "truth": "A symbol of shameless, sinful people.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Is the grand house in the background a real place?",
+          "choices": [
+            {
+              "label": "Yes, a famous Haarlem country house",
+              "next": "b2a"
+            },
+            {
+              "label": "Yes, the Hals family home",
+              "next": "b2b"
+            },
+            {
+              "label": "No, it is imagined",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. The villa is imagined.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is painted in careful detail.",
+            "truth": "An imaginary villa in an idealised park.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The villa is imagined.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dirck lived in Haarlem most of his life.",
+            "truth": "An imaginary villa in an idealised park.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right. The landscape is idealised and the villa is invented. Scenes of couples in a garden of love were allegories, not real places.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did Dirck borrow some of his figures from?",
+          "choices": [
+            {
+              "label": "From his brother Frans's paintings",
+              "next": "b3a"
+            },
+            {
+              "label": "From paintings by Willem Buytewech",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From actors he hired to pose",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Frans was probably his first teacher, but these figures come from Willem Buytewech.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Frans influenced Dirck.",
+            "truth": "From paintings by Willem Buytewech.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Some figures are taken straight from works by Buytewech, a fellow Haarlem painter. Borrowing motifs was common at the time."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. Some figures were copied from Buytewech.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures look lively and real.",
+            "truth": "From paintings by Willem Buytewech.",
+            "evidence": "Rijksmuseum; E. de Jongh, 1976."
+          }
+        }
+      }
+    }
+  ]
+}

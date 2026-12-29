@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-still-life-with-cheese",
+    "title": "Still Life with Cheese",
+    "artist": "Floris Claesz van Dijck",
+    "year": "c. 1615",
+    "image": "/images/rijksmuseum-still-life-with-cheese.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "82.5 × 111.4 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4821--89a7cfe4ed585328b467c64966c22634"
+  },
+  "speakers": {
+    "florisvandijck": {
+      "name": "Floris van Dijck",
+      "kind": "artist",
+      "avatar": "florisvandijck"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-still-life-with-cheese-1",
+      "order": 1,
+      "title": "A table in Haarlem",
+      "start": "n1",
+      "narrator": "florisvandijck",
+      "takeaway": "Floris van Dijck of Haarlem was one of the first Dutch painters of laid tables: cheese, bread and fruit on costly cloths, painted so real you could touch them. He followed the example of Antwerp painters such as Osias Beert and Clara Peeters, and later Haarlem painters such as Pieter Claesz built on it.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4821--89a7cfe4ed585328b467c64966c22634",
+        "https://www.rijksmuseum.nl/en/story/still-life-with-cheese",
+        "https://en.wikipedia.org/wiki/Floris_van_Dyck"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Cheeses piled high, bread, fruit and nuts sit on a table laid with fine white cloth. A pewter plate sticks out over the edge.",
+          "voice": {
+            "speaker": "florisvandijck",
+            "kind": "imagined",
+            "text": "In Haarlem I was among the first to paint a laid table. My models came from Antwerp."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In which city did van Dijck live and paint?",
+          "choices": [
+            {
+              "label": "Antwerp",
+              "next": "b1a"
+            },
+            {
+              "label": "Haarlem",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "His models were Antwerp painters, but he lived in Haarlem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He followed Antwerp painters.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He spent most of his life in Haarlem, where he joined the painters' Guild of St Luke and later became its dean.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The painting hangs in Amsterdam now, but he worked in Haarlem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in the Rijksmuseum in Amsterdam.",
+            "truth": "Haarlem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose example did van Dijck follow in still lifes like this?",
+          "choices": [
+            {
+              "label": "Antwerp painters such as Osias Beert and Clara Peeters",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Cavaliere d'Arpino, whom he worked with in Rome",
+              "next": "b2b"
+            },
+            {
+              "label": "Pieter Claesz",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Laid-table still lifes followed Antwerp examples, and Haarlem painters such as van Dijck developed them further.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He did work with d'Arpino in Rome around 1600, but his still lifes follow Antwerp painters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He worked with d'Arpino in Rome around 1600.",
+            "truth": "Osias Beert and Clara Peeters of Antwerp.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The other way round: Pieter Claesz came later and was influenced by van Dijck.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pieter Claesz also painted laid tables in Haarlem.",
+            "truth": "Osias Beert and Clara Peeters of Antwerp.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is van Dijck's place in Dutch art?",
+          "choices": [
+            {
+              "label": "He only painted Bible stories",
+              "next": "b3a"
+            },
+            {
+              "label": "He was the last of the great still-life painters",
+              "next": "b3b"
+            },
+            {
+              "label": "He was one of the first Dutch painters of laid tables",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. He was best known for still lifes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He spent years in Rome.",
+            "truth": "One of the first Dutch painters of laid tables.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The opposite: he came at the start.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His still life looks perfected.",
+            "truth": "One of the first Dutch painters of laid tables.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He belongs to the first generation of Dutch still-life painters, and is called an inventor of the banquet piece, the \"banketje\"."
+        }
+      }
+    }
+  ]
+}

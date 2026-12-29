@@ -530,6 +530,11 @@
 //   lucas        Lucas van Leyden, after Stock's engraving of his painted self-portrait (RP-P-H-H-1250): black beret.
 //   jacobcornelisz Jacob Cornelisz van Oostsanen, after the Rijksmuseum portrait SK-A-1405: huge black beret, fur collar.
 //   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
+//   dirckhals    Dirck Hals (imagined: no likeness known): low plumed hat, red doublet, lace collar.
+//   florisvandijck Floris van Dijck, after Hondius's engraving of 1610 (RP-P-1940-502): ruff, pointed beard.
+//   everdingen   Caesar van Everdingen (imagined: no likeness known): long dark hair, white falling band.
+//   both         Jan Both, after Meyssens's print after Willaerts, 1649 (RP-P-OB-61.246): wavy hair, moustache.
+//   vanmour      Jean Baptiste Vanmour (imagined: no likeness known): full-bottomed wig, red coat.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   bernard      Émile Bernard, after his Self-Portrait with Portrait of Gauguin (1888, Van Gogh Museum): grey-blue hat, black band, thin moustache.
