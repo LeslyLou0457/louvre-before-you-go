@@ -1,0 +1,208 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-tree-roots",
+    "title": "Tree Roots",
+    "artist": "Vincent van Gogh",
+    "year": "1890",
+    "image": "/images/vgm-tree-roots.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "50.3 × 100.1 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0195V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-tree-roots-1",
+      "order": 1,
+      "title": "Roots on a slope",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Blue shapes twist and bend over orange ground, with patches of bright green. At first it looks like a jumble of colours.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Auvers, July 1890. Look closely, and the shapes will turn into something real."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the picture actually show?",
+          "choices": [
+            {
+              "label": "Waves breaking on rocks",
+              "next": "b1a"
+            },
+            {
+              "label": "A crowd of people dancing",
+              "next": "b1b"
+            },
+            {
+              "label": "Tree trunks and roots on a slope",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the sea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The blue curls do look like water.",
+            "truth": "Tree trunks and roots on a steep slope, trees grown for wood, near Auvers.",
+            "evidence": "The Van Gogh Museum's page for the painting, and DutchNews (2020) on the place where it was painted."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No people here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bending shapes look almost alive.",
+            "truth": "Tree trunks and roots on a steep slope, trees grown for wood, near Auvers.",
+            "evidence": "The Van Gogh Museum's page for the painting, and DutchNews (2020) on the place where it was painted."
+          },
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Trunks and roots on a steep slope, trees grown for wood, near the village of Auvers.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Once you see it, the roots are everywhere.",
+          "spot": {
+            "say": "Find a thick root bending along the ground.",
+            "box": {
+              "x": 0.17,
+              "y": 0.36,
+              "w": 0.26,
+              "h": 0.32
+            },
+            "found": "A fat blue root, bent like a knee."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How was the real spot found again, 130 years later?",
+          "choices": [
+            {
+              "label": "From an old postcard of the slope",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "From a map he drew in a letter",
+              "next": "b2b"
+            },
+            {
+              "label": "From a photo of him painting there",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In 2020 Wouter van der Veen recognised the slope and its roots on a postcard of about 1900–1910. Van Gogh Museum researchers found it highly plausible.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No map.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He often sketched his motifs in letters.",
+            "truth": "Wouter van der Veen recognised the slope and roots on a postcard of about 1900–1910; Van Gogh Museum researchers found it highly plausible.",
+            "evidence": "The Van Gogh Museum's announcement of 28 July 2020, and DutchNews (2020)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No such photo.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Photographs did exist by 1890.",
+            "truth": "Wouter van der Veen recognised the slope and roots on a postcard of about 1900–1910; Van Gogh Museum researchers found it highly plausible.",
+            "evidence": "The Van Gogh Museum's announcement of 28 July 2020, and DutchNews (2020)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the bare patches and quick strokes. What do they tell you?",
+          "choices": [
+            {
+              "label": "It was never quite finished",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It was damaged in a flood",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It was not entirely finished, the Van Gogh Museum says, which explains its open, unfinished look.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not damage.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another of his paintings, The Bedroom, was damaged by floodwater.",
+            "truth": "It was not entirely finished, which is why it looks so open and loose.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Hyperallergic (2019), reporting the museum's researchers."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Tree Roots is probably his very last painting. Andries Bonger, Theo's brother-in-law, wrote that on the morning before Vincent's death he had painted a forest scene, full of sun and life.",
+          "quiet": true,
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Vincent died at the end of July 1890, in Auvers.",
+          "quiet": true,
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In Amsterdam, stand close. Find the trunks and roots, and the bright colours he gave them."
+        }
+      },
+      "takeaway": "Tree Roots shows trunks and roots on a slope near Auvers, painted in July 1890 and not entirely finished. It is probably his last painting, and an old postcard helped find the spot in 2020.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0195V1962",
+        "https://vangoghmuseum.nl/en/about/news-and-press/press-releases/discovery-of-the-place-where-van-gogh-painted-his-last-masterpiece-tree-roots",
+        "https://www.dutchnews.nl/2020/07/seeing-the-wood-for-the-trees-experts-find-location-of-van-goghs-last-painting/",
+        "https://hyperallergic.com/486142/contrary-to-popular-belief-wheatfield-with-crows-was-not-vincent-van-goghs-last-painting/",
+        "https://www.theartnewspaper.com/2021/09/03/van-goghs-mysterious-wheatfield-with-crowswhat-does-it-really-mean"
+      ]
+    }
+  ]
+}
