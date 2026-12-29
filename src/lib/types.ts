@@ -87,6 +87,45 @@ export type Section = {
 /** A source as players see it (Close-Up Challenge questions). */
 export type SourceRef = { title: string; url: string };
 
+/**
+ * Levels only (PRODUCT.md "06 · The Van Gogh Museum", "Open the letter"): an
+ * envelope with a postmark; tapping it opens a short real excerpt. The quote
+ * follows the quote rule: a published translation, at most 30 words, with
+ * `cite` shown under it and `source` listed in the level's sources.
+ */
+export type Letter = {
+  /** Postmark lines, e.g. ["Arles", "16 Oct", "1888"]. */
+  postmark: string[];
+  /** Written on the envelope, e.g. "To Theo van Gogh, Paris". */
+  to: string;
+  quote: string;
+  cite: string;
+  source: string;
+};
+
+/**
+ * Levels only ("Find it in the painting"): the player taps the level photo
+ * where `say` points. `box` is in fractions (0–1) of the photo, top-left
+ * origin. After three misses the place is shown.
+ */
+export type Spot = {
+  /** The words from the letter (or the narration) that name the thing. */
+  say: string;
+  box: { x: number; y: number; w: number; h: number };
+  /** Shown once it is found. */
+  found: string;
+};
+
+/**
+ * Levels only ("Then and now"): two colour chips, what was described and
+ * what we see today, only where two sources document the change. Never a
+ * reconstruction of the painting.
+ */
+export type Compare = {
+  then: { label: string; color: string };
+  now: { label: string; color: string };
+};
+
 export type StoryNode = {
   type: "story";
   text: string;
@@ -97,6 +136,12 @@ export type StoryNode = {
   zoom?: Zoom;
   /** Levels only: the scroll section this screen shows. */
   section?: Section;
+  /** Levels only: an envelope to open before going on. */
+  letter?: Letter;
+  /** Levels only: a thing to find on the photo before going on. */
+  spot?: Spot;
+  /** Levels only: then-and-now colour chips. */
+  compare?: Compare;
 };
 
 /**
@@ -134,6 +179,8 @@ export type Choice = {
   correct?: boolean;
   /** Close-Up Challenge only: "myth" is an approved exception to two near misses. */
   role?: "right" | "near-miss" | "myth";
+  /** Levels only: a colour chip shown beside the label (a hex colour). */
+  chip?: string;
 };
 
 export type QuestionNode = {
@@ -146,6 +193,8 @@ export type QuestionNode = {
   sources?: SourceRef[];
   /** Levels only: the scroll section this screen shows. */
   section?: Section;
+  /** Levels only: "predict" heads the question "What happened next?" (the answer is the documented outcome). */
+  ask?: "predict";
 };
 
 export type LessonNode = StoryNode | BranchNode | QuestionNode;
