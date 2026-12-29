@@ -86,8 +86,8 @@
           "correction": {
             "kind": "near-miss",
             "tempting": "He looks quite grown-up in his cap.",
-            "truth": "Camille was the young boy, about eleven. The son of sixteen was his older brother, Armand.",
-            "evidence": "The Van Gogh Museum's page for the painting (Camille, the youngest son), and Wikipedia's article on the Roulin portraits (born 1877)."
+            "truth": "Camille was the young boy, the youngest son. The son of sixteen was his older brother.",
+            "evidence": "The Van Gogh Museum's page for the painting (Camille, the youngest son), and his letter of c. 4 December 1888 (letter 560)."
           },
           "next": "s1"
         },
@@ -97,14 +97,14 @@
           "correction": {
             "kind": "near-miss",
             "tempting": "The baby is the youngest child.",
-            "truth": "The baby was his little sister, Marcelle. Camille was the young boy, about eleven.",
-            "evidence": "Wikipedia's article on the Roulin portraits, and the Van Gogh Museum's page for the painting."
+            "truth": "The baby was the youngest child of the family. Camille was the young boy, the youngest son.",
+            "evidence": "The Van Gogh Museum's page for the painting (Camille, the youngest son), and his letter of c. 4 December 1888 (letter 560)."
           },
           "next": "s1"
         },
         "b1c": {
           "type": "branch",
-          "text": "Yes. Camille, the youngest son, was about eleven.",
+          "text": "Yes. Camille was the young boy, the youngest son.",
           "next": "s1"
         },
         "s1": {
@@ -170,57 +170,71 @@
         },
         "n4": {
           "type": "story",
-          "text": "In the end he painted more than twenty portraits of the Roulins.",
+          "text": "He hoped to paint the whole family better still. And he saw something unexpected in their faces.",
           "next": "q3"
         },
         "q3": {
           "type": "question",
-          "ask": "predict",
-          "text": "He painted Camille twice. What happened to the two versions?",
+          "text": "The Roulins were very French. But who did he say they looked like?",
           "choices": [
             {
-              "label": "One for Theo, one for the Roulins",
-              "next": "b3a",
+              "label": "Japanese actors",
+              "next": "b3a"
+            },
+            {
+              "label": "Russians",
+              "next": "b3b",
               "correct": true
             },
             {
-              "label": "Both sold in Arles",
-              "next": "b3b"
+              "label": "Dutch peasants",
+              "next": "b3c"
             }
           ]
         },
         "b3a": {
           "type": "branch",
-          "text": "Yes. He sent this one to Theo and gave the other to the Roulin family. A very similar version is now in the Philadelphia Museum of Art.",
+          "text": "Not Japanese.",
+          "correction": {
+            "verdict": "Further north",
+            "tempting": "He loved Japanese prints.",
+            "truth": "All of them real characters and very French, he wrote, though they look like Russians.",
+            "evidence": "His letter of c. 4 December 1888 (letter 560), in the English translation and the French original."
+          },
           "next": "n5"
         },
         "b3b": {
           "type": "branch",
-          "text": "No buyers, as far as we know.",
-          "correction": {
-            "verdict": "Not sold",
-            "tempting": "Two versions sound like a sale.",
-            "truth": "He sent this one to Theo and gave the other to the Roulin family. A very similar version is now in the Philadelphia Museum of Art.",
-            "evidence": "The Van Gogh Museum's page for the painting, and Wikipedia's article on the Roulin portraits."
-          },
+          "text": "Yes. Very French, he wrote, though they look like Russians.",
           "next": "n5"
         },
         "n5": {
           "type": "story",
-          "text": "Theo's copy is the one you can see in the Van Gogh Museum today.",
+          "text": "He made two versions of Camille's portrait. This one, which he sent to Theo, hangs in the Van Gogh Museum today.",
           "voice": {
             "speaker": "vangogh",
             "kind": "imagined",
             "text": "A blue cap, a green coat, a yellow wall. Painting a whole family put me in my element."
           }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Dutch.",
+          "correction": {
+            "verdict": "Further east",
+            "tempting": "He had painted Dutch peasants in Nuenen.",
+            "truth": "All of them real characters and very French, he wrote, though they look like Russians.",
+            "evidence": "His letter of c. 4 December 1888 (letter 560), in the English translation and the French original."
+          },
+          "next": "n5"
         }
       },
-      "takeaway": "Camille, eleven, youngest son of the postman Joseph Roulin, who let Vincent paint the whole family: more than twenty portraits. He made two Camilles, one for Theo and one for the Roulins.",
+      "takeaway": "Camille was the youngest son of the postman Joseph Roulin, who let Vincent paint the whole family. Very French, Vincent wrote, though they look like Russians.",
       "sources": [
         "https://www.vangoghmuseum.nl/en/collection/s0166V1962",
-        "https://en.wikipedia.org/wiki/Portraits_of_the_Roulin_family",
         "https://www.webexhibits.org/vangogh/letter/18/560.htm",
-        "https://archive.org/details/brievenaanzijnbr03gogh"
+        "https://archive.org/details/brievenaanzijnbr03gogh",
+        "https://www.philamuseum.org/objects/68775"
       ]
     }
   ]
