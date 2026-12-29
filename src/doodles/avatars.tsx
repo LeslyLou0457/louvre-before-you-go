@@ -495,6 +495,7 @@
 //   young        Arthur M. Young, 1940s photo with his model helicopter: light hair combed back, work shirt and braces.
 //   popova       Liubov Popova, 1920s photograph: dark wavy bob, strong brows, wide smile; red pin for her textiles.
 //   seurat       Georges Seurat, 1888 photograph: curly dark hair piled high, full dark beard, white collar.
+//   dechirico    Giorgio de Chirico, Van Vechten photo 1936: broad clean-shaven face, grey-blond hair back, tweed jacket.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -2657,6 +2657,20 @@ g += S("M78,96 C84,93 90,93 95,95", "#3E2C22", 3, .95) + S("M105,95 C110,93 116,
 g += nose(114, "#C29276")
 NEW["seurat"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(138, "#9A5E54"))
 
+# --- Giorgio de Chirico: Carl Van Vechten's photograph of 1936: broad, heavy, clean-shaven face,
+# grey-blond hair brushed back, gaze lifted; grey tweed jacket, white shirt, dark tie, pocket square.
+g = P(SH, "#7A766E") + P("M86,152 L100,170 L114,152 L110,184 L90,184Z", "#EEEAE2") + P("M97,160 L103,160 L105,188 L95,188Z", "#1E1E22")
+g += P("M128,170 L138,164 L140,172Z", "#E8E2D6")
+g += P(NECK, "#DDB898")
+g += P("M64,100 C62,140 78,166 100,168 C122,166 138,140 136,100 C134,70 118,58 100,58 C82,58 66,70 64,100Z", "#E8C4A2")
+g += P("M64,96 C60,66 78,48 100,48 C124,48 142,64 136,96 C132,80 122,70 108,68 C94,66 80,70 72,78 C68,84 66,90 64,96Z", "#A89C84")
+g += S("M76,64 C90,56 112,56 128,64", "#C2B69E", 1.8, .7)
+g += S("M79,95 C84,92 90,92 95,94", "#7A6E5E", 2.6, .9) + S("M105,94 C110,92 116,92 121,95", "#7A6E5E", 2.6, .9)
+g += S("M78,146 C86,154 94,158 100,158 C106,158 114,154 122,146", "#D2AC8A", 1.6, .6)
+g += E(82, 124, 5, 3, "#D89C86") + E(118, 124, 5, 3, "#D89C86")
+g += nose(116, "#C49274")
+NEW["dechirico"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(138, "#A06058"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
