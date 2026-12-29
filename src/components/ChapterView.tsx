@@ -176,6 +176,13 @@ export default function ChapterView({ chapter, bonusLink }: { chapter: BookChapt
         </section>
       )}
 
+      {chapter.careNote && (
+        // PRODUCT.md "His illness and death": one quiet line, no colour, after the works.
+        <p className="mt-5 text-[13.5px] leading-normal text-muted">
+          {linkify(chapter.careNote)}
+        </p>
+      )}
+
       <CloseUps chapterId={chapter.id} works={chapter.works.filter((w) => w.round)} progress={progress} />
 
       {bonusLink && (
@@ -342,5 +349,21 @@ function CloseUps({ chapterId, works, progress }: { chapterId: string; works: Bo
         })}
       </ul>
     </section>
+  );
+}
+
+// The care line names one site in plain text; it becomes a link that opens in a new tab.
+function linkify(text: string) {
+  const site = "findahelpline.com";
+  const i = text.indexOf(site);
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <a href={`https://${site}/`} target="_blank" rel="noopener noreferrer" className="text-ultramarine underline">
+        {site}
+      </a>
+      {text.slice(i + site.length)}
+    </>
   );
 }

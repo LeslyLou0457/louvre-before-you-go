@@ -569,6 +569,7 @@ One file, `content/modules.json`, holds the catalogue: the wings, the 15 modules
 | top level | `wings` | `id`, `name`, and the `floors` the catalogue uses in that wing |
 | `modules[]` | `id`, `slug`, `title` | `"01"` … `"15"` (the module number, also its route), a URL-safe name and the title |
 | `modules[]` | `status` | `"open"`, or `"rooms-closed"` with `closedNote` and `checkedOn` (module 11) |
+| `modules[]` | `careNote` | Optional: one gentle line at the end of a chapter that touches on illness or death, pointing to support (Van Gogh Museum chapters 03–05, "His illness and death") |
 | `modules[]`, `appendix` | `works` | The works, already in module order (see "Order") |
 | work | `id` | Unique across the file; for a work with a level, the level file's `artwork.id` |
 | work | `title`, `artist`, `date`, `medium`, `department`, `inventory` | The museum label, as the record gives it (`artist` holds the culture when the maker is unknown; `medium` is the record's materials and technique in English, or "TBD" when not confirmed) |
@@ -983,7 +984,7 @@ Questions, branches, correction cards, close-up rounds, the two-source rule and 
 - The museum's own wording: "psychiatric disorder"; the cause can no longer be determined. No diagnosis game and no "tortured genius": he painted despite his illness, not because of it.
 - No methods. The ear is one plain sentence. His death is "he died by suicide in July 1890, aged 37"; the doubt raised by a 2011 biography and the museum's 2013 answer are shown as a debate ("Facts and sources").
 - Vincent's imagined voice never narrates his crises or his death; those screens are plain text on a quieter stage, and the player never chooses what he should do.
-- Chapters that touch on this end with one gentle line pointing to support, as the museum's own website does.
+- Chapters that touch on this end with one gentle line pointing to support, as the museum's own website does: the module's `careNote`, shown quietly below the works (Arles, Saint-Rémy and Auvers). It names no country's number; it points to findahelpline.com, which lists free helplines by country.
 
 ### Build steps
 
