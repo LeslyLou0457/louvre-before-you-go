@@ -2626,6 +2626,22 @@ g += E(84, 121, 4.5, 2.8, "#D89C86") + E(116, 121, 4.5, 2.8, "#D89C86")
 g += nose(116, "#C8987C")
 NEW["young"] = (g, eyes(106, s=2.5, c="#3A4A5A"), mouth(137, "#A8645C"))
 
+# --- Liubov Popova: 1920s photograph: thick dark wavy bob covering the ears, side part, strong
+# dark brows, wide smile; dark dress. Red Constructivist scarf pin as a nod to her textiles.
+g = P(SH, "#2A2628") + P("M84,158 L100,172 L116,158 L112,152 L88,152Z", "#3A3436")
+g += P("M58,92 C52,110 54,132 62,146 C66,142 72,142 76,138 C72,124 72,108 74,92Z", "#1E1A1A") + P("M142,92 C148,110 146,132 138,146 C134,142 128,142 124,138 C128,124 128,108 126,92Z", "#1E1A1A")
+g += P(NECK, "#E4C0A0")
+g += P(FACE, "#EECBAA")
+g += P("M60,100 C56,68 76,46 102,46 C128,46 146,66 142,100 C138,86 130,78 118,74 C104,72 92,74 84,80 C76,86 70,94 66,108 C64,104 62,102 60,100Z", "#1E1A1A")
+g += P("M116,70 C134,74 146,88 143,108 L132,106 C130,92 124,80 116,76Z", "#1E1A1A")
+g += S("M78,70 C90,62 110,60 126,68", "#3A3232", 2, .7)
+g += S("M78,97 C84,93 91,93 96,96", "#1E1A1A", 3.2, 1) + S("M104,96 C109,93 116,93 122,97", "#1E1A1A", 3.2, 1)
+g += E(83, 122, 5, 3, "#D8907C") + E(117, 122, 5, 3, "#D8907C")
+g += nose(116, "#C8947A")
+g += P("M90,164 L100,158 L110,164 L100,176Z", "#C8402A")
+g += P("M90,134 C96,140 104,140 110,134 C104,137 96,137 90,134Z", "#A84E4A")
+NEW["popova"] = (g, eyes(106, s=2.5, c="#2A2020"), mouth(137, "#B05A54"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

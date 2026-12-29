@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-painterly-architectonic",
+    "title": "Painterly Architectonic",
+    "artist": "Liubov Popova",
+    "year": "1917",
+    "image": "/images/moma-painterly-architectonic.jpg",
+    "imageCredit": "Image: Wikimedia Commons · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "80 × 98 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78444"
+  },
+  "speakers": {
+    "popova": {
+      "name": "Liubov Popova",
+      "kind": "artist",
+      "avatar": "popova",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-painterly-architectonic-1",
+      "order": 1,
+      "title": "Shapes you could build with",
+      "start": "n1",
+      "narrator": "popova",
+      "takeaway": "Liubov Popova (1889–1924) painted Painterly Architectonic in 1917: no objects at all, only overlapping planes of red, black, grey, pink and white. She had joined Kazimir Malevich's Suprematist circle in 1916, and her title \"architectonic\" treats painted shapes like solid building materials. After the Russian Revolution she turned to design: theatre sets and textiles for everyday life.",
+      "sources": [
+        "https://www.moma.org/collection/works/78444",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Lyubov_Popova",
+        "https://www.theartstory.org/artist/popova-lyubov/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big red triangle slices across black, grey, pink and white shapes. There is no face, no vase, no landscape.",
+          "voice": {
+            "speaker": "popova",
+            "kind": "imagined",
+            "text": "1917. I don't paint things any more. I build with colour, plane on plane."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does this painting show?",
+          "choices": [
+            {
+              "label": "A sailing boat in the wind",
+              "next": "b1a"
+            },
+            {
+              "label": "A cubist still life",
+              "next": "b1b"
+            },
+            {
+              "label": "No objects: pure abstract shapes",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The triangle isn't a sail: nothing is depicted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A big triangle looks like a sail.",
+            "truth": "Pure abstract shapes.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Cubists broke up real objects; here there are none.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She did pass through Cubism first.",
+            "truth": "Pure abstract shapes.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Overlapping coloured planes are the whole subject.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which group did Popova join in 1916?",
+          "choices": [
+            {
+              "label": "Malevich's Suprematists",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Surrealists in Paris",
+              "next": "b2b"
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She joined the Supremus group around Kazimir Malevich, founder of Suprematism.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Surrealism: her group was Suprematism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another big modern \"-ism\".",
+            "truth": "Malevich's Suprematist circle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No: her group was the Suprematists.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The most famous art group of all.",
+            "truth": "Malevich's Suprematist circle.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does \"architectonic\" in the title point to?",
+          "choices": [
+            {
+              "label": "A real building she designed",
+              "next": "b3a"
+            },
+            {
+              "label": "Shapes treated like solid building materials",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A map of Moscow streets",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "She wasn't drawing a building.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Architectonic\" sounds like architecture.",
+            "truth": "Shapes treated like solid building materials.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Thick paint and planes that seem to stack like real material.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No streets: the shapes are pure geometry.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Overlapping planes can look like a plan.",
+            "truth": "Shapes treated like solid building materials.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did Popova design after the Russian Revolution?",
+          "choices": [
+            {
+              "label": "Soviet banknotes",
+              "next": "b4a"
+            },
+            {
+              "label": "Cars and aeroplanes",
+              "next": "b4b"
+            },
+            {
+              "label": "Theatre sets and textiles",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not money: sets and fabrics.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Revolutions bring new designs.",
+            "truth": "Theatre sets and textiles.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Industry yes, but in fabric and theatre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Constructivists loved the industrial future.",
+            "truth": "Theatre sets and textiles.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Stage designs, like The Magnanimous Cuckold (1922), and fabrics for a Moscow textile works."
+        }
+      }
+    }
+  ]
+}

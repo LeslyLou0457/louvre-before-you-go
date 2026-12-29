@@ -227,6 +227,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["munch", "Edvard Munch", /\bMunch\b/],
   ["magritte", "René Magritte", /\bMagritte\b/],
   ["young", "Arthur Young", /\bArthur (M\. )?Young\b/],
+  ["popova", "Liubov Popova", /\bPopova\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
