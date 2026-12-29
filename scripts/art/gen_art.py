@@ -2508,6 +2508,19 @@ g += S("M70,132 C76,146 88,152 100,152 C112,152 124,146 130,132", "#B88660", 1.6
 g += nose(118, "#B47E5C")
 NEW["rivera"] = (g, eyes(104, s=3.4, c="#1E1614"), mouth(137, "#9A5A50"))
 
+# --- Joan Miró: photographs of the 1920s-30s (e.g. Man Ray portraits): small and dapper, round
+# face, dark hair combed flat and back from a high forehead, clean-shaven, wide-set dark eyes;
+# neat dark suit, white collar and tie.
+g = P(SH, "#2C2A30") + P("M86,166 L100,180 L114,166 L112,184 L88,184Z", "#F0ECE4") + P("M97,172 L103,172 L105,192 L95,192Z", "#B83A2E")
+g += P(NECK, "#E6C2A0")
+g += P(FACE, "#ECCAA8")
+g += P("M66,92 C62,62 82,50 100,50 C120,50 138,62 134,92 C132,80 126,72 118,68 C106,64 92,64 82,68 C74,72 68,82 66,92Z", "#241E1C")
+g += S("M74,72 C88,62 110,60 128,70", "#4A403C", 1.4, .6)
+g += S("M79,94 C84,91 90,91 95,93", "#241E1C", 2.6, .9) + S("M105,93 C110,91 116,91 121,94", "#241E1C", 2.6, .9)
+g += E(83, 118, 4.5, 2.8, "#D69A84") + E(117, 118, 4.5, 2.8, "#D69A84")
+g += nose(114, "#C6967A")
+NEW["miro"] = (g, eyes(104, s=2.8, c="#1E1614"), mouth(134, "#A8645C"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

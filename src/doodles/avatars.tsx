@@ -484,6 +484,7 @@
 //   tarsila      Tarsila do Amaral, 1920s photographs and self-portraits: sleek parted black hair, drop earrings, red coat.
 //   iwatani      Toru Iwatani, 2000s-2010s photographs: short grey hair, dark-framed glasses.
 //   rivera       Diego Rivera, 1920s-30s photographs: heavy-set, round face, big heavy-lidded eyes, swept-back dark hair.
+//   miro         Joan Miró, 1920s-30s photographs: round face, dark hair combed back, clean-shaven, neat suit.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
