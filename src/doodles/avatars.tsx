@@ -483,6 +483,7 @@
 //   kandinsky    Wassily Kandinsky, photographs of the 1910s-20s: greying hair, pince-nez, short beard.
 //   tarsila      Tarsila do Amaral, 1920s photographs and self-portraits: sleek parted black hair, drop earrings, red coat.
 //   iwatani      Toru Iwatani, 2000s-2010s photographs: short grey hair, dark-framed glasses.
+//   rivera       Diego Rivera, 1920s-30s photographs: heavy-set, round face, big heavy-lidded eyes, swept-back dark hair.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

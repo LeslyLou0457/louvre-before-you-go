@@ -2492,6 +2492,22 @@ g += nose(114, "#C6967A")
 g += P("M132,184 L132,184 A7,7 0 1,1 138,178 L132,184Z", "#F2C81E")
 NEW["iwatani"] = (g, eyes(104, s=2.4, c="#2A2422"), mouth(134, "#A8645C"))
 
+# --- Diego Rivera: photographs of the 1920s-30s: very large, heavy-set, broad round face with
+# full cheeks and jowls, big heavy-lidded bulging eyes, dark wavy hair swept back, clean-shaven;
+# loose jacket, wide tie (and often a wide-brimmed hat, left off here).
+g = P("M24,200 C26,168 50,150 100,148 C150,150 174,168 176,200Z", "#5A4A3A") + P("M88,152 L100,170 L112,152 L110,174 L90,174Z", "#EAE2D4") + P("M96,160 L104,160 L106,190 L94,190Z", "#3A5A6A")
+g += P("M70,150 C76,160 124,160 130,150 L128,138 L72,138Z", "#C9966E")
+g += P("M58,104 C56,64 78,48 100,48 C122,48 144,64 142,104 C142,132 126,154 100,156 C74,154 58,132 58,104Z", "#D6A47C")
+g += P("M60,92 C56,58 80,42 102,42 C126,42 146,58 140,94 C136,72 124,60 104,58 C86,58 70,68 64,82 C62,86 61,89 60,92Z", "#2A2220")
+g += S("M72,62 C86,50 104,48 122,54", "#4A3C36", 1.6, .7) + S("M78,56 C92,48 108,48 124,58", "#4A3C36", 1.4, .6)
+g += S("M76,92 C82,88 89,88 94,91", "#2A2220", 3.0, .95) + S("M106,91 C111,88 118,88 124,92", "#2A2220", 3.0, .95)
+g += E(85, 103, 8.5, 6.5, "#F2EEE6") + E(115, 103, 8.5, 6.5, "#F2EEE6")
+g += S("M76,99 C80,95 90,95 94,99", "#9A6A4E", 2.2, .9) + S("M106,99 C110,95 120,95 124,99", "#9A6A4E", 2.2, .9)
+g += E(80, 124, 6, 4, "#D08A70") + E(120, 124, 6, 4, "#D08A70")
+g += S("M70,132 C76,146 88,152 100,152 C112,152 124,146 130,132", "#B88660", 1.6, .6)
+g += nose(118, "#B47E5C")
+NEW["rivera"] = (g, eyes(104, s=3.4, c="#1E1614"), mouth(137, "#9A5A50"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
