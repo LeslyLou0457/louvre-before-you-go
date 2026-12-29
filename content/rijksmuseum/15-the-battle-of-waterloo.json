@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-battle-of-waterloo",
+    "title": "The Battle of Waterloo",
+    "artist": "Jan Willem Pieneman",
+    "year": "1824",
+    "image": "/images/rijksmuseum-the-battle-of-waterloo.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "567 × 823 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1115--9fc8b4d132695d9b276b9c92522386f3"
+  },
+  "speakers": {
+    "pieneman": {
+      "name": "Jan Willem Pieneman",
+      "kind": "artist",
+      "avatar": "pieneman"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-battle-of-waterloo-1",
+      "order": 1,
+      "title": "The news that turned a battle",
+      "start": "n1",
+      "narrator": "pieneman",
+      "takeaway": "Pieneman's giant canvas of 1824 shows the moment at Waterloo, in 1815, when the Duke of Wellington hears that Prussian troops are coming to help; Napoleon was defeated that day. The wounded Dutch crown prince lies on a stretcher at the left. Meant for Wellington, it stayed in the Netherlands because King William I bought it for his son.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1115--9fc8b4d132695d9b276b9c92522386f3",
+        "https://www.rijksmuseum.nl/en/story/battle-of-waterloo",
+        "https://en.wikipedia.org/wiki/The_Battle_of_Waterloo_(Pieneman_painting)",
+        "https://en.wikipedia.org/wiki/Jan_Willem_Pieneman"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Waterloo, 1815: Napoleon was defeated there. Pieneman, years later, painted the Allied commanders in the thick of it.",
+          "voice": {
+            "speaker": "pieneman",
+            "kind": "imagined",
+            "text": "I did not paint the whole battle. I painted one moment, and the men who lived it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What moment does the painting show?",
+          "choices": [
+            {
+              "label": "Wellington receiving the news that Prussian troops are coming to help",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Napoleon surrendering his sword",
+              "next": "b1b"
+            },
+            {
+              "label": "The first cannon shot of the morning",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The Duke of Wellington, on horseback at the centre, hears that the Prussians are arriving, a turning point of the battle.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Napoleon is not the subject.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Waterloo was Napoleon's defeat.",
+            "truth": "Wellington hearing of the Prussians' arrival.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Later in the day.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Battle paintings often show the opening clash.",
+            "truth": "The news of the Prussians' arrival.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who lies wounded on a stretcher at the bottom left?",
+          "choices": [
+            {
+              "label": "Napoleon himself",
+              "next": "b2a"
+            },
+            {
+              "label": "The Dutch crown prince, later King William II",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "The painter, who fought in the battle",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He was not wounded there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Losers are often shown fallen.",
+            "truth": "The Dutch crown prince, the Prince of Orange.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The Prince of Orange was wounded at Waterloo.",
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Pieneman was not the wounded man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters sometimes put themselves in their pictures.",
+            "truth": "The Dutch crown prince.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It is an immense canvas, more than five and a half metres high and eight metres wide.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The painting was meant for Wellington. Why is it in Amsterdam?",
+          "choices": [
+            {
+              "label": "Wellington refused it because he disliked his portrait",
+              "next": "b3a"
+            },
+            {
+              "label": "The British gave it back after the war",
+              "next": "b3b"
+            },
+            {
+              "label": "The Dutch king, William I, bought it for his son, the wounded prince",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Nothing says he refused it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sitters did sometimes reject portraits.",
+            "truth": "King William I bought it for his son.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It never belonged to Britain.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many works changed hands after the Napoleonic wars.",
+            "truth": "The Dutch king bought it for his son.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It stayed in the Netherlands thanks to William I, who paid for it as a gift to his son and heir."
+        }
+      }
+    }
+  ]
+}

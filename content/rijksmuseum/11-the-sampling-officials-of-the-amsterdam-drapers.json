@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-sampling-officials-of-the-amsterdam-drapers",
+    "title": "The Sampling Officials of the Amsterdam Drapers’ Guild, Known as ‘The Syndics’",
+    "artist": "Rembrandt van Rijn",
+    "year": "1662",
+    "image": "/images/rijksmuseum-the-sampling-officials-of-the-amsterdam-drapers.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "191.5 × 279 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-6--575b43f479d021359fb5f63b32f7c234"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-sampling-officials-of-the-amsterdam-drapers-1",
+      "order": 1,
+      "title": "Interrupted",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "In 1662, after his money troubles, Rembrandt was still trusted with a big guild commission: the officials who checked the quality of cloth for Amsterdam's drapers. He painted them looking up from their work as if we had just walked in.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-6--575b43f479d021359fb5f63b32f7c234",
+        "https://www.rijksmuseum.nl/en/story/the-syndics",
+        "https://en.wikipedia.org/wiki/Syndics_of_the_Drapers%27_Guild",
+        "https://en.wikipedia.org/wiki/Rembrandt"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the 1650s Rembrandt ran into money trouble and moved to a rented house on the Rozengracht. Rich Amsterdammers came to him less often.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "They said my best days were over. Then the drapers came knocking."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was these men's job?",
+          "choices": [
+            {
+              "label": "Checking the quality of cloth made for the drapers' guild",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Running the city of Amsterdam",
+              "next": "b1b"
+            },
+            {
+              "label": "Selling cloth in their own shop",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They compared batches of cloth against samples, which is where their name comes from: sampling officials.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They were guild officials, not the city government.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look as serious as mayors.",
+            "truth": "They inspected cloth for the drapers' guild.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Close to cloth, but they inspected it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A rich rug lies on the table.",
+            "truth": "They checked its quality for the guild.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered the painting?",
+          "choices": [
+            {
+              "label": "Rembrandt painted it for himself, to win back customers",
+              "next": "b2a"
+            },
+            {
+              "label": "The Rijksmuseum",
+              "next": "b2b"
+            },
+            {
+              "label": "The drapers' guild itself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It was a commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He badly needed work.",
+            "truth": "The guild commissioned it.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The museum did not exist yet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs there today.",
+            "truth": "The drapers' guild commissioned it, for their own hall.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Despite his troubles, the important guild chose Rembrandt for its group portrait, and it hung in the guild's hall.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Count them: five officials at a table with a rich cloth, and their servant behind, bareheaded.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why do they seem so alive?",
+          "choices": [
+            {
+              "label": "They are all laughing at a joke",
+              "next": "b3a"
+            },
+            {
+              "label": "They look up from their work, straight at us, as if we had just walked in",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They are shown from behind, looking at a window",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They are serious.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some group portraits of the time were jolly.",
+            "truth": "They look up at us as if we had just come in.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Rembrandt painted the moment of interruption: one man is even half-rising from his chair."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They face us.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some painters liked figures seen from the back.",
+            "truth": "They look straight at us.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

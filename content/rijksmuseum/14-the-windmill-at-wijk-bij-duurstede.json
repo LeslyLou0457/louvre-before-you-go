@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-windmill-at-wijk-bij-duurstede",
+    "title": "The Windmill at Wijk bij Duurstede",
+    "artist": "Jacob van Ruisdael",
+    "year": "c. 1668 – c. 1670",
+    "image": "/images/rijksmuseum-the-windmill-at-wijk-bij-duurstede.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "83 × 101 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-211--fb2b57919550092bf709472f81426eab"
+  },
+  "speakers": {
+    "ruisdael": {
+      "name": "Jacob van Ruisdael",
+      "kind": "artist",
+      "avatar": "ruisdael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-windmill-at-wijk-bij-duurstede-1",
+      "order": 1,
+      "title": "Holland in one picture",
+      "start": "n1",
+      "narrator": "ruisdael",
+      "takeaway": "Ruisdael made one round windmill the hero of a whole landscape, towering over the castle and church of Wijk bij Duurstede, a riverside town on the Lek. He brought together the typical Dutch things, low land, water and a huge sky, so that they all lead to the mill.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-211--fb2b57919550092bf709472f81426eab",
+        "https://www.rijksmuseum.nl/en/story/windmill-wijk-bij-duurstede",
+        "https://en.wikipedia.org/wiki/Jacob_van_Ruisdael"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Dark rain clouds pile up. Below them, a round windmill stands tall against the sky beside a river.",
+          "voice": {
+            "speaker": "ruisdael",
+            "kind": "imagined",
+            "text": "Give me low land, water and a big sky. Then one strong shape to hold it all together."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the windmill overshadow?",
+          "choices": [
+            {
+              "label": "A harbour full of ships",
+              "next": "b1a"
+            },
+            {
+              "label": "The town's castle and church",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A royal palace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is water, but no busy harbour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch river views often show ships.",
+            "truth": "The town's castle and church.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The mill is bigger in the picture than the castle and the church of Wijk bij Duurstede.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No palace here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Big buildings in old paintings are often palaces.",
+            "truth": "A castle and a church.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What kind of place is Wijk bij Duurstede?",
+          "choices": [
+            {
+              "label": "A fishing village on the North Sea coast",
+              "next": "b2a"
+            },
+            {
+              "label": "An imaginary town",
+              "next": "b2b"
+            },
+            {
+              "label": "A riverside town near Utrecht, on the river Lek",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Inland, on a river.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The water fills the foreground.",
+            "truth": "A riverside town on the Lek, near Utrecht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is real.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene looks perfectly composed.",
+            "truth": "A real riverside town near Utrecht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The river Lek flows across the foreground.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Windmills appear all through Ruisdael's career, but this one became world famous.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why does this landscape feel so typically Dutch?",
+          "choices": [
+            {
+              "label": "It brings low land, water and a big sky together, all leading to a mill",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It shows tulip fields in bloom",
+              "next": "b3b"
+            },
+            {
+              "label": "It is full of people in Dutch costume",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Ruisdael made those typical elements converge on the equally typical Dutch windmill."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No tulips here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tulips are a Dutch symbol today.",
+            "truth": "Land, water, sky and a mill.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Only a few small figures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Dutch paintings are full of people.",
+            "truth": "The landscape itself, land, water and sky around a mill, is the subject.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
