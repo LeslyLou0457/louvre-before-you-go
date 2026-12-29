@@ -525,6 +525,11 @@
 //   vandevelde   Willem van de Velde the Elder, IMAGINED: no portrait of the Elder found; 1650s Dutch dress.
 //   verhulst     Rombout Verhulst, IMAGINED: no portrait found; Flemish sculptor of the 1670s.
 //   verspronck   Johannes Verspronck, IMAGINED: no portrait found; Haarlem portraitist of the 1640s.
+//   heda         Willem Claesz Heda, IMAGINED: no portrait found; Haarlem still-life painter of the 1630s.
+//   cuyp         Aelbert Cuyp, after Maurin's 19th-century lithograph (RP-P-OB-40.629): long brown hair, lace collar.
+//   lucas        Lucas van Leyden, after Stock's engraving of his painted self-portrait (RP-P-H-H-1250): black beret.
+//   jacobcornelisz Jacob Cornelisz van Oostsanen, after the Rijksmuseum portrait SK-A-1405: huge black beret, fur collar.
+//   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

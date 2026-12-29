@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-johannes-wtenbogaert",
+    "title": "Portrait of Johannes Wtenbogaert",
+    "artist": "Rembrandt van Rijn",
+    "year": "1633",
+    "image": "/images/rijksmuseum-portrait-of-johannes-wtenbogaert.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "130 × 103 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4885--648ec94734a4e68faf568ace93add229"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-johannes-wtenbogaert-1",
+      "order": 1,
+      "title": "The preacher in exile",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Johannes Wtenbogaert, a leader of the Remonstrants, had been banished from the Dutch Republic in 1619 in a religious conflict. Back home, at 76, he sat for Rembrandt on 13 April 1633 for a portrait paid for by an Amsterdam patron. It went abroad and came back to the Netherlands in 1992.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4885--648ec94734a4e68faf568ace93add229",
+        "https://www.verenigingrembrandt.nl/nl/kunst/portret-van-johannes-wtenbogaert-1557-1644-remonstrants-predikant-op-76-jarige-leeftijd",
+        "https://en.wikipedia.org/wiki/Johannes_Wtenbogaert",
+        "https://en.wikipedia.org/wiki/Portrait_of_Johannes_Wtenbogaert"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man with a white beard looks straight at you. He holds his gloves, and his other hand rests on his chest.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "In April 1633 an old preacher came to my studio to sit for me. A patron in Amsterdam paid for his portrait."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Wtenbogaert's work?",
+          "choices": [
+            {
+              "label": "He was a Protestant preacher, a leader of the Remonstrants",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He was an Amsterdam merchant",
+              "next": "b1b"
+            },
+            {
+              "label": "He was a painter, Rembrandt's teacher",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He led the Remonstrants, a Protestant group, and was one of the great religious leaders of his day.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The man who paid for the portrait lived in Amsterdam, but Wtenbogaert was a preacher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He holds a pair of gloves.",
+            "truth": "A Remonstrant preacher.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. He was a preacher.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He came to Rembrandt's studio.",
+            "truth": "A Remonstrant preacher.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How old was he when Rembrandt painted him?",
+          "choices": [
+            {
+              "label": "56",
+              "next": "b2a"
+            },
+            {
+              "label": "96",
+              "next": "b2b"
+            },
+            {
+              "label": "76",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Twenty years too young. The painting says 76.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He stands upright and looks straight at us.",
+            "truth": "He was 76.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Too old. He was 76.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His beard is white.",
+            "truth": "He was 76.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The painting is inscribed \"Aet: 76\", Latin for \"aged 76\". He was born in 1557.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why had Wtenbogaert fled the Dutch Republic in 1619?",
+          "choices": [
+            {
+              "label": "He had run up debts",
+              "next": "b3a"
+            },
+            {
+              "label": "He was caught in a religious and political conflict, and banned",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "He went abroad to study",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. He left because of a religious and political conflict.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He did leave the country in 1619.",
+            "truth": "He was banned in a religious conflict.",
+            "evidence": "Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. As a Remonstrant leader he was drawn into the conflict, fled, and was banned in 1619. By 1633 the tide had turned and he lived in The Hague again.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did leave in 1619, but he fled a conflict.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did leave the country in 1619.",
+            "truth": "He was banned in a religious conflict.",
+            "evidence": "Vereniging Rembrandt; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was this portrait before 1992?",
+          "choices": [
+            {
+              "label": "In a collection abroad, until the Rijksmuseum bought it",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "In a Remonstrant church in Amsterdam",
+              "next": "b4b"
+            },
+            {
+              "label": "In the Rijksmuseum since it opened",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It ended up in a foreign collection, at Mentmore Towers in England, and the Rijksmuseum bought it in 1992 after a sale in London."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He led the Remonstrants, but the painting went to a foreign collection.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a Remonstrant leader.",
+            "truth": "A collection abroad until 1992.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. The museum bought it in 1992.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs there now.",
+            "truth": "A collection abroad until 1992.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        }
+      }
+    }
+  ]
+}

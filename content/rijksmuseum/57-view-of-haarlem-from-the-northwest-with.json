@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-view-of-haarlem-from-the-northwest-with",
+    "title": "View of Haarlem from the Northwest, with the Bleaching Fields in the Foreground",
+    "artist": "Jacob Isaacksz van Ruisdael",
+    "year": "c. 1650–c. 1682",
+    "image": "/images/rijksmuseum-view-of-haarlem-from-the-northwest-with.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "43 × 38 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-351--b592b67f86e35e47e704cde12e96a637"
+  },
+  "speakers": {
+    "ruisdael": {
+      "name": "Jacob van Ruisdael",
+      "kind": "artist",
+      "avatar": "ruisdael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-view-of-haarlem-from-the-northwest-with-1",
+      "order": 1,
+      "title": "A little Haarlem",
+      "start": "n1",
+      "narrator": "ruisdael",
+      "takeaway": "Jacob van Ruisdael, born in Haarlem, painted a number of views of his home town, the \"Haerlempjes\". A low horizon leaves room for a huge sky, St Bavo's church rises over the town, and linen lies bleaching in the fields.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-351--b592b67f86e35e47e704cde12e96a637",
+        "https://www.rijksmuseum.nl/en/story/view-of-haarlem-from-northwest",
+        "https://www.rijksmuseum.nl/en/story/jacob-isaacksz-ruisdael-10",
+        "https://en.wikipedia.org/wiki/View_of_Haarlem_with_Bleaching_Fields",
+        "https://en.wikipedia.org/wiki/Jacob_van_Ruisdael"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tiny town lies far away under a huge, cloudy sky. In the fields in front, long white strips lie in the sun.",
+          "voice": {
+            "speaker": "ruisdael",
+            "kind": "imagined",
+            "text": "I was born in Haarlem. I painted my town more than once: a thin line of roofs, and a great sky above."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which building rises high above the town on the skyline?",
+          "choices": [
+            {
+              "label": "The town hall",
+              "next": "b1a"
+            },
+            {
+              "label": "A lighthouse",
+              "next": "b1b"
+            },
+            {
+              "label": "The church of St Bavo",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A big building in Haarlem, but the tall roof is St Bavo's church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Town halls stand in the centre of a town.",
+            "truth": "The church of St Bavo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. It is the church of St Bavo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is the tallest shape on the skyline.",
+            "truth": "The church of St Bavo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Its tall roof towers over Haarlem in Ruisdael's views of the town.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What are the long white strips in the fields?",
+          "choices": [
+            {
+              "label": "Linen, laid out to bleach in the sun",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Wool, drying after dyeing",
+              "next": "b2b"
+            },
+            {
+              "label": "Paths of white sand",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Haarlem was famous for bleaching linen, and Ruisdael put the bleaching fields in front of his views of the town.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Cloth, yes, but it is linen being bleached white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cloth lies spread out on the grass.",
+            "truth": "Linen bleaching in the sun.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. They are lengths of linen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The strips are long, straight and pale.",
+            "truth": "Linen bleaching in the sun.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are Ruisdael's views of his town called?",
+          "choices": [
+            {
+              "label": "Haarlem panoramas",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Haerlempjes\", little Haarlems",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Dune pictures",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They are wide views, but they have a Dutch nickname.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The view is wide.",
+            "truth": "\"Haerlempjes\", little Haarlems.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The name, also spelled \"Haarlempjes\", means little views of Haarlem.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did paint many dune landscapes, but these views have their own nickname.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ruisdael painted many dune landscapes.",
+            "truth": "\"Haerlempjes\", little Haarlems.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why does the sky fill so much of the picture?",
+          "choices": [
+            {
+              "label": "The canvas was cut down at the bottom",
+              "next": "b4a"
+            },
+            {
+              "label": "He painted it looking up from a ditch",
+              "next": "b4b"
+            },
+            {
+              "label": "He set the horizon low",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No. Ruisdael chose the low horizon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The land is a thin strip.",
+            "truth": "He set the horizon low.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No. He set the horizon low on purpose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We see far more sky than land.",
+            "truth": "He set the horizon low.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. A low, straight horizon leaves a vast, cloudy sky over the flat land."
+        }
+      }
+    }
+  ]
+}
