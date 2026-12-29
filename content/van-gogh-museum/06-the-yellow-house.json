@@ -1,0 +1,287 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-the-yellow-house",
+    "title": "The Yellow House (The Street)",
+    "artist": "Vincent van Gogh",
+    "year": "September 1888",
+    "image": "/images/vgm-the-yellow-house.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72 × 91.5 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0032V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-the-yellow-house-1",
+      "order": 1,
+      "title": "My street in the sun",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A sunlit square, a deep blue sky, and a row of houses. One of them, on the corner, is painted a warm yellow.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Arles, September 1888. Welcome to my street. The yellow house on the corner is my home."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In May 1888, Vincent rented rooms in a house on the Place Lamartine in Arles: a studio and kitchen downstairs, a bedroom and a guest room upstairs.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Which windows are his?",
+          "spot": {
+            "say": "Find the green shutters.",
+            "box": {
+              "x": 0.39,
+              "y": 0.4,
+              "w": 0.14,
+              "h": 0.3
+            },
+            "found": "The green shutters and green door: the Yellow House."
+          },
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He sent Theo a quick sketch of the painting, and a description.",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "28 Sep",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "it's tremendous, these yellow houses in the sunlight and then the incomparable freshness of the blue",
+            "cite": "Vincent to Theo, Arles, 28 September 1888 (letter 543), as translated on the Van Gogh Museum's page for the painting; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.vangoghmuseum.nl/en/collection/s0032V1962"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In the same letter he calls the subject a hard one. What does he decide?",
+          "choices": [
+            {
+              "label": "To give up on it",
+              "next": "b1a"
+            },
+            {
+              "label": "To conquer it, because it is hard",
+              "next": "b1b",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Vincent.",
+          "correction": {
+            "verdict": "Not what he wrote",
+            "tempting": "He did say the subject was very difficult.",
+            "truth": "He wrote that this was exactly why he wanted to conquer it.",
+            "evidence": "His letter of 28 September 1888, in the English translation and in the French original."
+          },
+          "next": "n4"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A hard subject, he wrote, and that is exactly why he wanted to conquer it.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "The painting maps his everyday life. He even told Theo where to look.",
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "First, where he ate.",
+          "spot": {
+            "say": "Find the pink house shaded by a tree.",
+            "box": {
+              "x": 0.0,
+              "y": 0.34,
+              "w": 0.15,
+              "h": 0.24
+            },
+            "found": "The restaurant where he went to dine."
+          },
+          "next": "s3"
+        },
+        "s3": {
+          "type": "story",
+          "text": "Then, out to the right.",
+          "spot": {
+            "say": "Find a railway bridge.",
+            "box": {
+              "x": 0.79,
+              "y": 0.46,
+              "w": 0.21,
+              "h": 0.13
+            },
+            "found": "A railway bridge, at the end of the street."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "A friend lived just beyond the railway bridges. Who?",
+          "choices": [
+            {
+              "label": "Paul Gauguin",
+              "next": "b2a"
+            },
+            {
+              "label": "His brother Theo",
+              "next": "b2b"
+            },
+            {
+              "label": "Joseph Roulin, the postman",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Gauguin came to live in the Yellow House itself, later that autumn.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gauguin is the friend everyone remembers from Arles.",
+            "truth": "Beyond the bridges lived the postman Joseph Roulin. Gauguin moved into the Yellow House in October.",
+            "evidence": "His letter of 28 September 1888 and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Theo was far away, in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Theo is the person he wrote to most.",
+            "truth": "Theo lived in Paris. Beyond the bridges lived the postman Joseph Roulin.",
+            "evidence": "His letter of 28 September 1888 and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n5"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His friend the postman, Joseph Roulin.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "For Vincent, the house was more than a home. He dreamed of an artists' house in the south, where painters could live and work together.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Who answers his invitation and moves in?",
+          "choices": [
+            {
+              "label": "Paul Gauguin, in October 1888",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Nobody ever comes",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Gauguin arrived on 23 October 1888. Vincent had hung sunflower paintings in his room.",
+          "next": "n6"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "One painter did come.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "The artists' house never grew into a real community.",
+            "truth": "Paul Gauguin moved in on 23 October 1888, and stayed about two months.",
+            "evidence": "The National Gallery in London and the Van Gogh Museum both tell of Gauguin's stay."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "It lasted only until December. After a fierce quarrel, Vincent fell seriously ill, and Gauguin went back to Paris. The dream of a shared studio was over.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "ask": "predict",
+          "text": "And the real Yellow House? Can you visit it today?",
+          "choices": [
+            {
+              "label": "Yes, it is a small museum now",
+              "next": "b4a"
+            },
+            {
+              "label": "No, it was destroyed in the Second World War",
+              "next": "b4b",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Many people go looking for it. There is nothing left to find.",
+          "correction": {
+            "verdict": "Sadly not",
+            "tempting": "Famous artists' homes are often museums.",
+            "truth": "A bomb hit it in an air raid in June 1944. It could have been repaired, but it was pulled down instead.",
+            "evidence": "The Van Gogh Museum's answer to this question; The Art Newspaper on the bombing and demolition."
+          },
+          "next": "n7"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A bomb hit the house in an air raid in June 1944, and afterwards it was demolished, not rebuilt.",
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "So this painting is one of the best records of his house and his street. In Amsterdam, look for the green shutters.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Yellow houses, a blue sky, my restaurant, my friend's street: all of my days in one picture."
+          }
+        }
+      },
+      "takeaway": "His own street in Arles: the Yellow House with green shutters, the restaurant where he ate, the bridges near his friend Roulin. It was to be an artists' house; Gauguin came and left, and the house was lost after a 1944 bombing.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0032V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincent-van-gogh-faq/does-the-yellow-house-still-exist",
+        "https://www.webexhibits.org/vangogh/letter/18/543.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh",
+        "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-sunflowers",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/south-of-france",
+        "https://www.theartnewspaper.com/blog/renting-the-yellow-house"
+      ]
+    }
+  ]
+}
