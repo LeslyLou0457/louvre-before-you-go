@@ -513,4 +513,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-wheatfield-under-thunderclouds": "https://www.vangoghmuseum.nl/en/collection/s0106V1962",
   "vgm-skull-of-a-skeleton-with-burning": "https://www.vangoghmuseum.nl/en/collection/s0083V1962",
   "vgm-congregation-leaving-the-reformed-church": "https://www.vangoghmuseum.nl/en/collection/s0003V1962",
+  "vgm-still-life-with-bible": "https://www.vangoghmuseum.nl/en/collection/s0008V1962",
 };
