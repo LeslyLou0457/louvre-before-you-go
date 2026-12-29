@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-adolf-and-catharina-croeser",
+    "title": "Adolf and Catharina Croeser, Known as 'The Burgomaster of Delft and his Daughter'",
+    "artist": "Jan Havicksz. Steen",
+    "year": "1655",
+    "image": "/images/rijksmuseum-adolf-and-catharina-croeser.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "82.5 × 68.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4981--9d0b6b75646aaaa22fc25e7eacdb65b5"
+  },
+  "speakers": {
+    "steen": {
+      "name": "Jan Steen",
+      "kind": "artist",
+      "avatar": "steen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-adolf-and-catharina-croeser-1",
+      "order": 1,
+      "title": "Not the mayor after all",
+      "start": "n1",
+      "narrator": "steen",
+      "takeaway": "Jan Steen painted this man and his daughter on their stoop by the Oude Delft canal in 1655, with a poor woman and child asking for alms. For two centuries it was called \"The Burgomaster of Delft and his Daughter\", but since 2006 the sitters are named as Adolf Croeser and his daughter Catharina. In 2004 the Rijksmuseum paid 11.9 million euros for it, its most expensive painting purchase.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4981--9d0b6b75646aaaa22fc25e7eacdb65b5",
+        "https://www.rijksmuseum.nl/en/story/adolf-and-catharina-croeser",
+        "https://en.wikipedia.org/wiki/A_Mayor_of_Delft_and_his_Daughter",
+        "https://www.codart.nl/?p=49626"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in black sits on the steps of his house by a canal, with his daughter beside him. A poor woman and a child come to ask him for something.",
+          "voice": {
+            "speaker": "steen",
+            "kind": "imagined",
+            "text": "A fine house, a fine daughter, and on the steps a poor woman with her child. I put them all in one picture."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the poor woman want?",
+          "choices": [
+            {
+              "label": "To sell him flowers",
+              "next": "b1a"
+            },
+            {
+              "label": "To deliver a letter",
+              "next": "b1b"
+            },
+            {
+              "label": "Alms: money or help for herself and her child",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There are flowers in the window, but she is begging.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flowers stand in the window.",
+            "truth": "She asks for alms.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The man does hold a sheet of paper, but she is asking for help.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He holds a sheet of paper.",
+            "truth": "She asks for alms.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She and the child are begging from the well-off man, an everyday scene inside a portrait.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "From 1808 the painting was called \"The Burgomaster of Delft and his Daughter\". That name was doubted for over a century, and in 2006 research named the sitters as Adolf Croeser and his daughter Catharina.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where are father and daughter?",
+          "choices": [
+            {
+              "label": "On the stoop of their house, by a Delft canal",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the market square",
+              "next": "b2b"
+            },
+            {
+              "label": "In the porch of a church",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They sit and stand on the steps of their house on the Oude Delft canal, with a stone bridge and the tower of the Oude Kerk behind.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Outdoors in Delft, yes, but on their own front steps by a canal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a busy outdoor scene.",
+            "truth": "On the stoop of their house on the Oude Delft.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A church tower is in the distance, but they are at home.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Oude Kerk's tower is in the background.",
+            "truth": "On the stoop of their house.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What made the purchase of this painting in 2004 special?",
+          "choices": [
+            {
+              "label": "It was a gift from the king",
+              "next": "b3a"
+            },
+            {
+              "label": "At 11.9 million euros, it was the museum's most expensive painting purchase",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was found in a Delft attic",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. The museum bought it, with help from many funds.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many funds and the government helped.",
+            "truth": "11.9 million euros, the museum's most expensive painting.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Rijksmuseum bought it from the family that had kept it at Penrhyn Castle in Wales for some 150 years."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was painted in Delft, but it came from Penrhyn Castle in Wales.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is set in Delft.",
+            "truth": "Bought from the Penrhyn family in Wales.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
