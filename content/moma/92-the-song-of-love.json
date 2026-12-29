@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-song-of-love",
+    "title": "The Song of Love",
+    "artist": "Giorgio de Chirico",
+    "year": "1914",
+    "image": "/images/moma-the-song-of-love.jpg",
+    "imageCredit": "Image: en.wikipedia (De Chirico's Love Song.jpg) · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "73 × 59.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80419"
+  },
+  "speakers": {
+    "dechirico": {
+      "name": "Giorgio de Chirico",
+      "kind": "artist",
+      "avatar": "dechirico"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-song-of-love-1",
+      "order": 1,
+      "title": "A glove, a head and a ball",
+      "start": "n1",
+      "narrator": "dechirico",
+      "takeaway": "In The Song of Love (Paris, 1914) Giorgio de Chirico hangs a rubber glove beside a classical sculpted head, with a green ball below and a train on the horizon: everyday things placed so they feel strange. The train is often read as a memory of his father, an engineer who worked on Greece's railways. De Chirico founded Metaphysical painting with Carlo Carrà, and the Surrealists, led by André Breton, looked up to pictures like this one.",
+      "sources": [
+        "https://www.moma.org/collection/works/80419",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Song_of_Love",
+        "https://www.theartstory.org/artist/de-chirico-giorgio/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On a wall between old buildings: a big plaster-white head of an ancient statue, a rubber glove pinned up beside it, a green ball below. Far off, a train puffs past.",
+          "voice": {
+            "speaker": "dechirico",
+            "kind": "imagined",
+            "text": "Paris, summer 1914. Ordinary things, side by side, and suddenly the world feels like a riddle."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What hangs on the wall next to the statue's head?",
+          "choices": [
+            {
+              "label": "A painter's palette",
+              "next": "b1a"
+            },
+            {
+              "label": "A theatre mask",
+              "next": "b1b"
+            },
+            {
+              "label": "A rubber glove",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No palette: look at the fingers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A painter might paint his tools.",
+            "truth": "A rubber glove.",
+            "evidence": "Wikipedia; the painting itself."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The mask-like thing is the statue's head; beside it is a glove.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Classical heads suggest theatre.",
+            "truth": "A rubber glove.",
+            "evidence": "Wikipedia; the painting itself."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A surgeon's rubber glove, pinned beside an ancient sculpted head.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The train on the horizon is often linked to which person?",
+          "choices": [
+            {
+              "label": "His father, a railway engineer",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "His art dealer in Paris",
+              "next": "b2b"
+            },
+            {
+              "label": "Napoleon",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His father worked on building railways in Greece, where de Chirico was born.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No dealer: the link is to his family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was painting in Paris.",
+            "truth": "His father, a railway engineer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No: the link is to his own family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Grand classical heads suggest emperors.",
+            "truth": "His father, a railway engineer.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which style did de Chirico found with Carlo Carrà?",
+          "choices": [
+            {
+              "label": "Futurism",
+              "next": "b3a"
+            },
+            {
+              "label": "Metaphysical painting",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pop Art",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Carrà had been a Futurist before, but this was something new.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Carrà's earlier movement.",
+            "truth": "Metaphysical painting.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Pittura metafisica: quiet squares and strange groups of objects.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Pop: his movement was Metaphysical painting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A glove and a ball are everyday things.",
+            "truth": "Metaphysical painting.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which later movement looked up to paintings like this?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b4a"
+            },
+            {
+              "label": "Cubism",
+              "next": "b4b"
+            },
+            {
+              "label": "Surrealism",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Impressionism: the Surrealists admired him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The best-known art movement.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not Cubism: it was the Surrealists who looked up to him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paris, 1914, is Cubist territory.",
+            "truth": "Surrealism.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. André Breton and the Surrealists admired his dreamlike pictures, ten years before founding their movement in 1924."
+        }
+      }
+    }
+  ]
+}

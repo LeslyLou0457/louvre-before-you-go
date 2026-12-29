@@ -487,6 +487,15 @@
 //   miro         Joan Miró, 1920s-30s photographs: round face, dark hair combed back, clean-shaven, neat suit.
 //   brancusi     Constantin Brancusi, 1920s-50s studio photographs: bushy grey hair, long full beard, white smock.
 //   balla        Giacomo Balla, 1910s photographs: moustache, short pointed beard; Futurist "antineutral" clothes.
+//   ensor        James Ensor, 1880s photographs + Self-Portrait with Flowered Hat (1883): reddish pointed beard, flowered hat.
+//   gris         Juan Gris, 1910s-20s photographs: thick dark wavy hair, broad clean-shaven face.
+//   cezanne      Paul Cézanne, photographs and self-portraits 1880s-1900s: bald dome, grey fringe, full grey beard.
+//   munch        Edvard Munch, early-1890s photographs: light-brown hair swept back, thin moustache.
+//   magritte     René Magritte, 1930s-60s photographs: round clean-shaven face, black bowler hat, suit and tie.
+//   young        Arthur M. Young, 1940s photo with his model helicopter: light hair combed back, work shirt and braces.
+//   popova       Liubov Popova, 1920s photograph: dark wavy bob, strong brows, wide smile; red pin for her textiles.
+//   seurat       Georges Seurat, 1888 photograph: curly dark hair piled high, full dark beard, white collar.
+//   dechirico    Giorgio de Chirico, Van Vechten photo 1936: broad clean-shaven face, grey-blond hair back, tweed jacket.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

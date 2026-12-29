@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-piano-lesson",
+    "title": "The Piano Lesson",
+    "artist": "Henri Matisse",
+    "year": "1916",
+    "image": "/images/moma-the-piano-lesson.jpg",
+    "imageCredit": "Image: Wikimedia Commons · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "245.1 × 212.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78908"
+  },
+  "speakers": {
+    "matisse": {
+      "name": "Henri Matisse",
+      "kind": "artist",
+      "avatar": "matisse"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-piano-lesson-1",
+      "order": 1,
+      "title": "Practice, in grey and green",
+      "start": "n1",
+      "narrator": "matisse",
+      "takeaway": "The Piano Lesson (1916) shows Matisse's living room at Issy-les-Moulineaux, near Paris, with his son Pierre at the piano and a metronome on top. The stern \"teacher\" on a high stool is really one of Matisse's own paintings, and the small nude at bottom left is his own sculpture. A green triangle reads as light on the garden outside. He painted it in the middle of the First World War, at the time of the Battle of Verdun.",
+      "sources": [
+        "https://www.moma.org/collection/works/78908",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/The_Piano_Lesson_(Matisse)",
+        "https://courses.lumenlearning.com/suny-arthistory2/chapter/matisse-the-piano-lesson/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall, mostly grey canvas. A boy's head peeks over a piano; a pyramid-shaped metronome stands in front of him, and a slice of bright green cuts down the left side.",
+          "voice": {
+            "speaker": "matisse",
+            "kind": "imagined",
+            "text": "Summer 1916, at home near Paris. Tick, tick goes the metronome. Who is watching the boy practise?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the boy at the piano?",
+          "choices": [
+            {
+              "label": "A paid music pupil",
+              "next": "b1a"
+            },
+            {
+              "label": "Matisse's son Pierre",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Matisse himself as a child",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a stranger: it's family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title says \"lesson\".",
+            "truth": "Matisse's son Pierre.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Pierre, the younger son, practises in the family living room.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Some see him as a stand-in for the artist, but the boy is Pierre.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists do paint their younger selves.",
+            "truth": "Matisse's son Pierre.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the stern \"teacher\" on the high stool?",
+          "choices": [
+            {
+              "label": "One of Matisse's own paintings",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Pierre's real piano teacher",
+              "next": "b2b"
+            },
+            {
+              "label": "Madame Matisse",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It's his picture Woman on a High Stool, hanging on the wall.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She's a painting, not a person in the room.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title is The Piano Lesson.",
+            "truth": "Matisse's painting Woman on a High Stool.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "She's a picture on the wall, not his wife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A family scene invites family guesses.",
+            "truth": "Matisse's painting Woman on a High Stool.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the small figure at bottom left?",
+          "choices": [
+            {
+              "label": "A doll belonging to Pierre",
+              "next": "b3a"
+            },
+            {
+              "label": "A statue from ancient Greece",
+              "next": "b3b"
+            },
+            {
+              "label": "Matisse's own sculpture",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a toy: an artwork.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A child's room might have toys.",
+            "truth": "Matisse's own sculpture.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It's modern: Matisse made it in 1908.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small nude statues suggest antiquity.",
+            "truth": "Matisse's own sculpture, Decorative Figure.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A small bronze nude, Decorative Figure (1908), all curves.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What does the green triangle on the left suggest?",
+          "choices": [
+            {
+              "label": "A green curtain",
+              "next": "b4a"
+            },
+            {
+              "label": "Light falling on the garden",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A green flag",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It's outside the window, not fabric.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Curtains hang by windows.",
+            "truth": "Light falling on the garden.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It reads as a wedge of light across the lawn outside the open window.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No flag: it's a slice of garden in light.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "1916 was wartime.",
+            "truth": "Light falling on the garden.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What was happening in Europe when this was painted?",
+          "choices": [
+            {
+              "label": "The First World War",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "The Second World War",
+              "next": "b5b"
+            },
+            {
+              "label": "A long time of peace",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. 1916 was the year of the Battle of Verdun."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "That came over twenty years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both wars touched France.",
+            "truth": "The First World War.",
+            "evidence": "MoMA's date; Wikipedia; Smarthistory."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Far from it: war raged.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene looks calm.",
+            "truth": "The First World War.",
+            "evidence": "Wikipedia; Smarthistory."
+          }
+        }
+      }
+    }
+  ]
+}

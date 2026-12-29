@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-still-life-with-flowers",
+    "title": "Still Life with Flowers",
+    "artist": "Juan Gris",
+    "year": "1912",
+    "image": "/images/moma-still-life-with-flowers.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "112.1 × 70.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78930"
+  },
+  "speakers": {
+    "gris": {
+      "name": "Juan Gris",
+      "kind": "artist",
+      "avatar": "gris"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-still-life-with-flowers-1",
+      "order": 1,
+      "title": "Flowers in pieces",
+      "start": "n1",
+      "narrator": "gris",
+      "takeaway": "Juan Gris, born José Victoriano González-Pérez in Madrid, studied mathematics and engineering, worked in Paris as a satirical cartoonist, and began to paint seriously in 1911. In Still Life with Flowers (1912) he splits a guitar, flowers and a table into crisp geometric facets in the muted colours of Analytic Cubism, a name he himself later coined.",
+      "sources": [
+        "https://www.moma.org/collection/works/78930",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Juan_Gris",
+        "https://www.theartstory.org/artist/gris-juan/",
+        "https://www.artandantiquesmag.com/the-classic-cubist/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Grey, blue and brown planes slice up the canvas like broken glass. Look for the guitar's neck, a round sound hole, a bunch of flowers on a table.",
+          "voice": {
+            "speaker": "gris",
+            "kind": "imagined",
+            "text": "Flowers, a guitar, a table. I cut them up, then put them back together with a ruler."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "\"Juan Gris\" was a made-up name. What was his real one?",
+          "choices": [
+            {
+              "label": "José Victoriano González-Pérez",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Pablo Gris",
+              "next": "b1b"
+            },
+            {
+              "label": "José Moreno Carbonero",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He took the name Juan Gris as a young artist, around 1905–06.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No; \"Gris\" itself was invented.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It keeps the famous surname.",
+            "truth": "José Victoriano González-Pérez.",
+            "evidence": "Wikipedia; The Art Story; Art & Antiques."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That was his painting teacher in Madrid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A Madrid painter's name from his youth.",
+            "truth": "José Victoriano González-Pérez.",
+            "evidence": "Wikipedia; The Art Story; Art & Antiques."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Gris earn a living in Paris before painting seriously?",
+          "choices": [
+            {
+              "label": "As a guitar maker",
+              "next": "b2a"
+            },
+            {
+              "label": "As a waiter",
+              "next": "b2b"
+            },
+            {
+              "label": "As a satirical cartoonist",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He painted guitars; he did not build them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Guitars appear in his paintings.",
+            "truth": "As a satirical cartoonist.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many young artists did odd jobs.",
+            "truth": "As a satirical cartoonist.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He drew for magazines until 1911, then turned to painting.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Gris study in Madrid before art?",
+          "choices": [
+            {
+              "label": "Medicine",
+              "next": "b3a"
+            },
+            {
+              "label": "Mathematics and engineering",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Music",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A common path for bright students.",
+            "truth": "Mathematics and engineering.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. You can feel it in his precise, ruler-straight planes.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Guitars, yes; music school, no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "All those guitars.",
+            "truth": "Mathematics and engineering.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "This muted, faceted style is called Analytic Cubism. Who coined the name?",
+          "choices": [
+            {
+              "label": "Gris himself",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Picasso",
+              "next": "b4b"
+            },
+            {
+              "label": "A newspaper critic",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He named it later; after 1913 he moved on to Synthetic Cubism and collage."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Picasso invented Cubism with Braque, but not this label.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The most famous Cubist.",
+            "truth": "Gris himself.",
+            "evidence": "Wikipedia; Art & Antiques."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No; Gris named it himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Critics named many movements.",
+            "truth": "Gris himself.",
+            "evidence": "Wikipedia; Art & Antiques."
+          }
+        }
+      }
+    }
+  ]
+}

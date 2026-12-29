@@ -1,0 +1,237 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-moka-express",
+    "title": "Moka Express",
+    "artist": "Alfonso Bialetti",
+    "year": "designed 1933",
+    "image": "/images/moma-moka-express.jpg",
+    "imageCredit": "A current Moka Express, not MoMA's example · Photo: Bialetti Industrie, Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Aluminum and plastic",
+    "dimensions": "21.3 × 18.7 × 11 cm",
+    "museumUrl": "https://www.moma.org/collection/works/118645"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-moka-express-1",
+      "order": 1,
+      "title": "A coffee pot with a moustache",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Moka Express, an aluminium stovetop coffee maker from 1933, is in MoMA's design collection. MoMA credits Alfonso Bialetti; news reports of 2016 say Luigi di Ponti designed it and sold the patent to Bialetti, so accounts differ. His son Renato marketed it with a little man with a moustache, l'omino con i baffi, and in 2016 Renato's ashes were laid to rest in a giant Moka pot.",
+      "sources": [
+        "https://www.moma.org/collection/works/118645",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Moka_pot",
+        "https://en.wikipedia.org/wiki/Bialetti",
+        "https://www.foxnews.com/food-drink/ashes-of-italian-coffee-king-put-in-giant-espresso-pot",
+        "https://www.mentalfloss.com/food/coffee/italys-coffee-pot-king-was-laid-rest-iconic-invention",
+        "https://www.thestranger.com/?p=208468"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small, shiny, faceted metal pot with a black handle. Millions of kitchens have one on the stove.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A coffee pot in an art museum? Look closely: someone is printed on its side."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the little figure printed on the pot?",
+          "choices": [
+            {
+              "label": "A coffee bean with a face",
+              "next": "b1a"
+            },
+            {
+              "label": "A little man with a moustache",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A portrait of a Roman emperor",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It's a little man, not a bean.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Coffee brands love cartoon beans.",
+            "truth": "A little man with a moustache.",
+            "evidence": "Wikipedia; AP; The Stranger."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In Italian, l'omino con i baffi: Bialetti's famous mascot.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Nothing ancient here: he's a cartoon mascot.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Italian design, Italian history.",
+            "truth": "A little man with a moustache.",
+            "evidence": "Wikipedia; AP; The Stranger."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What metal is the pot made of?",
+          "choices": [
+            {
+              "label": "Aluminium",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Copper",
+              "next": "b2b"
+            },
+            {
+              "label": "Solid silver",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Lightweight aluminium; MoMA lists aluminum and plastic.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not copper: the record says aluminium.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine Italian cookware is often copper.",
+            "truth": "Aluminium.",
+            "evidence": "MoMA's record; Wikipedia; AP."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It shines, but it's an everyday metal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It's shiny and in a museum.",
+            "truth": "Aluminium.",
+            "evidence": "MoMA's record; Wikipedia; AP."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who designed the Moka Express in 1933?",
+          "choices": [
+            {
+              "label": "Renato Bialetti, the son",
+              "next": "b3a"
+            },
+            {
+              "label": "Nobody: it has no recorded designer",
+              "next": "b3b"
+            },
+            {
+              "label": "Accounts differ: Alfonso Bialetti or Luigi di Ponti",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Renato came later and sold it, with a big marketing push.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He made the pot famous.",
+            "truth": "Accounts name Alfonso Bialetti or Luigi di Ponti.",
+            "evidence": "Wikipedia; AP."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Two names are on record.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Everyday objects often seem anonymous.",
+            "truth": "Accounts name Alfonso Bialetti or Luigi di Ponti.",
+            "evidence": "MoMA's record; AP; The Stranger."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. MoMA and Wikipedia credit Alfonso; 2016 news reports say di Ponti designed it and sold Alfonso the patent.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where were Renato Bialetti's ashes placed in 2016?",
+          "choices": [
+            {
+              "label": "Scattered over Lake Como",
+              "next": "b4a"
+            },
+            {
+              "label": "In a giant Moka pot",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "In a glass case at MoMA",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No lake: they went into a coffee pot.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A romantic Italian farewell.",
+            "truth": "In a giant Moka pot.",
+            "evidence": "AP; Mental Floss; The Stranger."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A huge Moka-shaped urn now rests in the family plot in Omegna, Italy."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "MoMA keeps the pot, not the man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "MoMA owns a Moka Express.",
+            "truth": "In a giant Moka pot, in the family plot.",
+            "evidence": "AP; Mental Floss."
+          }
+        }
+      }
+    }
+  ]
+}

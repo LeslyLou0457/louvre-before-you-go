@@ -1,0 +1,236 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-moon-and-the-earth",
+    "title": "The Moon and the Earth (Hina tefatou)",
+    "artist": "Paul Gauguin",
+    "year": "1893",
+    "image": "/images/moma-the-moon-and-the-earth.jpg",
+    "imageCredit": "Image: Wikimedia Commons · public domain",
+    "medium": "Oil on burlap",
+    "dimensions": "114.3 × 62.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78621"
+  },
+  "speakers": {
+    "gauguin": {
+      "name": "Paul Gauguin",
+      "kind": "artist",
+      "avatar": "gauguin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-moon-and-the-earth-1",
+      "order": 1,
+      "title": "Far from Paris",
+      "start": "n1",
+      "narrator": "gauguin",
+      "takeaway": "Paul Gauguin painted The Moon and the Earth (Hina tefatou) in 1893, during his time in Tahiti, then a French colony, where he hoped to escape what he saw as an artificial European life. Lillie P. Bliss, a MoMA founder, owned it, and it came to the museum with her collection. Gauguin's art was an important influence on the young Picasso, whose Les Demoiselles d'Avignon also hangs at MoMA.",
+      "sources": [
+        "https://www.moma.org/collection/works/78621",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Paul_Gauguin",
+        "https://en.wikipedia.org/wiki/Lillie_P._Bliss",
+        "https://en.wikipedia.org/wiki/Les_Demoiselles_d%27Avignon",
+        "https://www.theartstory.org/artist/gauguin-paul/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman seen from behind stretches up towards a huge, calm face that seems carved from the dark. Below, a stream runs red.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "1893. I left Paris for an island on the other side of the world."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Gauguin paint this picture?",
+          "choices": [
+            {
+              "label": "In Brittany, France",
+              "next": "b1a"
+            },
+            {
+              "label": "In Tahiti, in the South Pacific",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In a Paris studio, from imagination",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He painted there earlier; this one comes from the Pacific.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Gauguin is famous for Breton scenes too.",
+            "truth": "Tahiti.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Then a French colony, where he spent much of the 1890s.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He actually travelled to Tahiti.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its world feels dreamlike.",
+            "truth": "Tahiti.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Gauguin hope to find there?",
+          "choices": [
+            {
+              "label": "Rich buyers for his paintings",
+              "next": "b2a"
+            },
+            {
+              "label": "A job as a stockbroker",
+              "next": "b2b"
+            },
+            {
+              "label": "An escape from European life",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Money stayed a struggle there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists need buyers.",
+            "truth": "An escape from European life.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He had already left that career behind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He really was a stockbroker once.",
+            "truth": "An escape from European life.",
+            "evidence": "The Art Story; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He wanted a refuge from what he saw as artificial Western civilization.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which collector's paintings brought this work to MoMA?",
+          "choices": [
+            {
+              "label": "Lillie P. Bliss",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Edgar Degas",
+              "next": "b3b"
+            },
+            {
+              "label": "Vincent van Gogh",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. One of MoMA's founders; her collection came to the museum.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Degas owned Gauguins, but MoMA's credit line names Bliss.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A famous painter-collector.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A friend of Gauguin, but not this painting's collector.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The two painted together in Arles.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which younger painter did Gauguin's art strongly influence?",
+          "choices": [
+            {
+              "label": "Claude Monet",
+              "next": "b4a"
+            },
+            {
+              "label": "Pablo Picasso",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Monet: the influence passed to a younger painter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The most famous French painter of the time.",
+            "truth": "Pablo Picasso.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Gauguin was an important influence on Les Demoiselles d'Avignon (1907), also at MoMA."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Rembrandt came long before Gauguin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A giant of painting.",
+            "truth": "Pablo Picasso.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

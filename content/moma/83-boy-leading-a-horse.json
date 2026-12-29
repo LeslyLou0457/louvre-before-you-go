@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-boy-leading-a-horse",
+    "title": "Boy Leading a Horse",
+    "artist": "Pablo Picasso",
+    "year": "1905–06",
+    "image": "/images/moma-boy-leading-a-horse.jpg",
+    "imageCredit": "Image: en.wikipedia (Boy Leading a Horse.jpg) · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "220.6 × 131.2 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79994"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-boy-leading-a-horse-1",
+      "order": 1,
+      "title": "No reins, no saddle",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "Picasso painted Boy Leading a Horse in Paris in 1905–06, when he was in his mid-twenties: a life-size nude boy guiding a horse with no reins, only his clenched fist. William S. Paley, a former MoMA chairman, bought it in 1936 and gave it to MoMA in 1964. In 2009 MoMA settled a claim by heirs of a Jewish banker who said the Nazis forced him to sell it; MoMA kept the painting.",
+      "sources": [
+        "https://www.moma.org/collection/works/79994",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Boy_Leading_a_Horse",
+        "https://www.deseret.com/2009/2/2/20299753/picasso-paintings-to-stay-at-nyc-museums",
+        "https://www.artsjournal.com/culturegrrl/2009/02/moma_and_guggenheim_settle_wit.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A boy and a big grey horse step towards us across bare, dusty ground. The canvas is more than two metres tall, so they are close to life size.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "Paris, 1905. I am twenty-four. No saddle, no reins, just a boy, a horse and a lot of brown."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How does the boy steer the horse?",
+          "choices": [
+            {
+              "label": "With reins and a bridle",
+              "next": "b1a"
+            },
+            {
+              "label": "From the saddle, riding it",
+              "next": "b1b"
+            },
+            {
+              "label": "With his clenched fist, no reins",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Look again: the horse wears nothing at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That's how real horses are led.",
+            "truth": "Only with his clenched fist.",
+            "evidence": "Wikipedia; the painting itself."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He walks beside it on foot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Boys and horses usually mean riding.",
+            "truth": "He leads it on foot, with his fist.",
+            "evidence": "Wikipedia; the painting itself."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The horse has no reins; the boy's raised fist seems to urge it on.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who gave this painting to MoMA in 1964?",
+          "choices": [
+            {
+              "label": "William S. Paley, a former MoMA chairman",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "An anonymous donor",
+              "next": "b2b"
+            },
+            {
+              "label": "Picasso himself",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He bought it in 1936 and gave it to the museum in 1964.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The credit line names the giver.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many museum gifts are anonymous.",
+            "truth": "William S. Paley gave it.",
+            "evidence": "MoMA's credit line; AP; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It came to MoMA from a collector.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes give works to museums.",
+            "truth": "William S. Paley gave it.",
+            "evidence": "MoMA's credit line; AP; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened in the 2009 court case over this painting?",
+          "choices": [
+            {
+              "label": "MoMA had to give it back",
+              "next": "b3a"
+            },
+            {
+              "label": "It settled, and MoMA kept it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was proven a fake",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The case never reached a verdict.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some Nazi-era claims do end in returns.",
+            "truth": "It settled out of court; MoMA kept it.",
+            "evidence": "AP; CultureGrrl; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Heirs of banker Paul von Mendelssohn-Bartholdy said the Nazis forced the sale; the terms stayed secret."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Nobody doubted it was by Picasso.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Court cases over art are often about fakes.",
+            "truth": "The dispute was about a forced sale under the Nazis.",
+            "evidence": "AP; CultureGrrl; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

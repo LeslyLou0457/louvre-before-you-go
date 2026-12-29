@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-port-en-bessin-entrance-to-the-harbor",
+    "title": "Port-en-Bessin, Entrance to the Harbor",
+    "artist": "Georges-Pierre Seurat",
+    "year": "1888",
+    "image": "/images/moma-port-en-bessin-entrance-to-the-harbor.jpg",
+    "imageCredit": "Image: Wikimedia Commons · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "54.9 × 65.1 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78912"
+  },
+  "speakers": {
+    "seurat": {
+      "name": "Georges Seurat",
+      "kind": "artist",
+      "avatar": "seurat"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-port-en-bessin-entrance-to-the-harbor-1",
+      "order": 1,
+      "title": "A harbour made of dots",
+      "start": "n1",
+      "narrator": "seurat",
+      "takeaway": "Georges Seurat painted Port-en-Bessin, Entrance to the Harbor in 1888, on one of his summer trips to paint the coast. It is built from tiny dots of colour that the eye mixes from a distance: the technique called Pointillism or Divisionism, which Seurat called chromo-luminarism. Lillie P. Bliss, one of MoMA's founders, bought it in 1927. Seurat died in 1891, aged only 31.",
+      "sources": [
+        "https://www.moma.org/collection/works/78912",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Georges_Seurat",
+        "https://en.wikipedia.org/wiki/Lillie_P._Bliss",
+        "https://www.theartstory.org/artist/seurat-georges/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Small sailing boats glide into a quiet harbour. In front, a grassy bank; on the water, big soft shadows. Step close and everything breaks into tiny dots.",
+          "voice": {
+            "speaker": "seurat",
+            "kind": "imagined",
+            "text": "Summer 1888, a harbour on the coast. Dot by dot, I let your eye do the mixing."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How is this painting made?",
+          "choices": [
+            {
+              "label": "From tiny dots that your eye mixes",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "With colours mixed smooth on the palette",
+              "next": "b1b"
+            },
+            {
+              "label": "As a printed photograph, coloured by hand",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Seurat set dots of pure colour side by side; from a distance they blend.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That's exactly what he avoided.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It's how most painters worked.",
+            "truth": "Tiny dots blended by the eye.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It's oil paint on canvas.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The dots look a bit like printing.",
+            "truth": "Oil paint, in tiny dots.",
+            "evidence": "MoMA's record; Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Seurat call his technique?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b2a"
+            },
+            {
+              "label": "Cubism",
+              "next": "b2b"
+            },
+            {
+              "label": "Chromo-luminarism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He grew out of it, but named his own method.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He's often grouped with Post-Impressionists.",
+            "truth": "Chromo-luminarism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Cubism: his own name for it was different.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Another big modern name.",
+            "truth": "Chromo-luminarism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Today it's better known as Pointillism or Divisionism.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who bought this painting in 1927 and later left it to MoMA?",
+          "choices": [
+            {
+              "label": "Paul Signac",
+              "next": "b3a"
+            },
+            {
+              "label": "Lillie P. Bliss",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Seurat's mother",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Seurat's ideas shaped his painting, but he didn't buy this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted in dots too.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. One of MoMA's founders; her collection came to the museum.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No: an American collector bought it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He died young, living with his parents.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How old was Seurat when he died?",
+          "choices": [
+            {
+              "label": "31",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "51",
+              "next": "b4b"
+            },
+            {
+              "label": "91",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He died in 1891, after barely a decade of mature work."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He never reached middle age.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many painters worked for decades.",
+            "truth": "31.",
+            "evidence": "MoMA's dates; Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Far too old: he died young.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous artists often live long.",
+            "truth": "31.",
+            "evidence": "MoMA's dates; Wikipedia; The Art Story."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-cisitalia-202-gt-car",
+    "title": "Cisitalia 202 GT Car",
+    "artist": "Pininfarina (Battista \"Pinin\" Farina)",
+    "year": "1946",
+    "image": "/images/moma-cisitalia-202-gt-car.jpg",
+    "imageCredit": "MoMA's car in the museum · Photo: vishpool, Wikimedia Commons · CC BY 2.0",
+    "medium": "Aluminum body",
+    "dimensions": "124.5 × 146.4 × 401.3 cm",
+    "museumUrl": "https://www.moma.org/collection/works/3498"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-cisitalia-202-gt-car-1",
+      "order": 1,
+      "title": "A car as art",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Cisitalia 202 is a small Italian sports car with a hand-shaped aluminium body, made in Turin just after the Second World War. MoMA showed it in its 1951 exhibition \"Eight Automobiles\" and took it into its permanent collection in 1972, a gift from the manufacturer. MoMA credits Pinin Farina; other accounts give Giovanni Savonuzzi and the coachbuilders a big share of the design.",
+      "sources": [
+        "https://www.moma.org/collection/works/3498",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Cisitalia",
+        "https://domusweb.it/en/design/gallery/2022/12/22/cisitalia-202-50-years-of-the-italian-gt-at-moma.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A low red coupé sits on the museum floor, its long bonnet and round headlights smoothly folded into one shape.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A car in an art museum! MoMA judged its shape as carefully as a sculpture's."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the car's body made of?",
+          "choices": [
+            {
+              "label": "Aluminium",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Steel, pressed by machines",
+              "next": "b1b"
+            },
+            {
+              "label": "Fibreglass",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A hand-shaped aluminium body: MoMA's label says simply \"Aluminum body\".",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not steel: this body was handmade in aluminium.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Car bodies are often steel.",
+            "truth": "Aluminium, hand-shaped.",
+            "evidence": "MoMA's record; Wikipedia; Domus."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It's metal, not plastic.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many sports cars use light plastics.",
+            "truth": "Aluminium.",
+            "evidence": "MoMA's record; Wikipedia; Domus."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In which 1951 MoMA show did this car appear?",
+          "choices": [
+            {
+              "label": "\"The Family of Man\"",
+              "next": "b2a"
+            },
+            {
+              "label": "\"Cars of Tomorrow\"",
+              "next": "b2b"
+            },
+            {
+              "label": "\"Eight Automobiles\"",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That title isn't the car show.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a famous MoMA show.",
+            "truth": "\"Eight Automobiles\".",
+            "evidence": "Wikipedia; Domus."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close in spirit, wrong title.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds right for a design museum.",
+            "truth": "\"Eight Automobiles\".",
+            "evidence": "Wikipedia; Domus."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It stood beside seven other cars, including a Jeep and a Lincoln Continental.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who gets the credit for the car's shape?",
+          "choices": [
+            {
+              "label": "Piero Dusio, the company's founder",
+              "next": "b3a"
+            },
+            {
+              "label": "Pinin Farina, though others share the credit",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "An anonymous factory team",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He founded Cisitalia and hired designers; he didn't shape it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His company built it.",
+            "truth": "Pinin Farina, with others sharing the credit.",
+            "evidence": "Wikipedia; Domus."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. MoMA names Pinin Farina; Wikipedia says Giovanni Savonuzzi designed most of the 202, and Domus credits both, plus coachbuilder Alfredo Vignale.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Several designers are named.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Factory cars often seem anonymous.",
+            "truth": "Pinin Farina, with others sharing the credit.",
+            "evidence": "MoMA's record; Wikipedia; Domus."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When did MoMA make the car part of its permanent collection?",
+          "choices": [
+            {
+              "label": "1951, right after the show",
+              "next": "b4a"
+            },
+            {
+              "label": "2000",
+              "next": "b4b"
+            },
+            {
+              "label": "1972",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was shown in 1951 but joined the collection later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That's its famous MoMA year.",
+            "truth": "1972.",
+            "evidence": "MoMA's record; Domus."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Much earlier than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cars in museums feel like a recent idea.",
+            "truth": "1972.",
+            "evidence": "MoMA's record; Domus."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The manufacturer gave it to MoMA in 1972, twenty-one years after the show."
+        }
+      }
+    }
+  ]
+}
