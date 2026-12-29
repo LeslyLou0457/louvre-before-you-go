@@ -1,0 +1,227 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-flowering-plum-orchard-after-hiroshige",
+    "title": "Flowering Plum Orchard (after Hiroshige)",
+    "artist": "Vincent van Gogh",
+    "year": "1887",
+    "image": "/images/vgm-flowering-plum-orchard-after-hiroshige.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "55.6 × 46.8 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0115V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-flowering-plum-orchard-after-hiroshige-1",
+      "order": 1,
+      "title": "After Hiroshige",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A gnarled plum tree in blossom fills the picture. Behind it, an orchard in flower under a red sky, and a few tiny figures by a fence.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Paris, autumn 1887. Plum blossom in Japan, painted in Montmartre."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In Paris Vincent and Theo collected Japanese woodblock prints. Vincent did more than look at them: he copied some, in oil paint.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "ask": "predict",
+          "text": "How many paintings did he make after Japanese prints?",
+          "choices": [
+            {
+              "label": "Just one",
+              "next": "b1a"
+            },
+            {
+              "label": "Three",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "About thirty",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "More than one.",
+          "correction": {
+            "verdict": "Three",
+            "tempting": "Copies were rare in his work.",
+            "truth": "Three: the courtesan after Eisen, this plum orchard after Hiroshige, and a bridge in the rain, also after Hiroshige.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Christopher Benfey in The New York Review of Books (2018), who names the same three."
+          },
+          "next": "s1"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Three: the courtesan after Eisen, this plum orchard after Hiroshige, and a bridge in the rain, also after Hiroshige.",
+          "next": "s1"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "verdict": "Three",
+            "tempting": "He owned a great many prints.",
+            "truth": "Three: the courtesan after Eisen, this plum orchard after Hiroshige, and a bridge in the rain, also after Hiroshige.",
+            "evidence": "The Van Gogh Museum's page for the painting, and Christopher Benfey in The New York Review of Books (2018), who names the same three."
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "The Van Gogh Museum notes that he kept Hiroshige's design but made the colours far stronger.",
+          "spot": {
+            "say": "Find the red sky.",
+            "box": {
+              "x": 0.14,
+              "y": 0.06,
+              "w": 0.72,
+              "h": 0.22
+            },
+            "found": "A deep red sky behind the branches."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the edges. What did he add that Hiroshige never painted?",
+          "choices": [
+            {
+              "label": "A gold picture frame",
+              "next": "b2a"
+            },
+            {
+              "label": "Borders with Japanese characters",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not gold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings in Paris got gilt frames.",
+            "truth": "He added orange borders with Japanese characters, for a decorative, exotic effect. They are not in Hiroshige's print.",
+            "evidence": "The painting itself, and the Van Gogh Museum's page for it."
+          },
+          "next": "n3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. He added orange borders with Japanese characters, for a decorative, exotic effect. They are not in Hiroshige's print.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "A year later, in Arles, he still thought about what these prints had taught him.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did he say studying Japanese art does to you?",
+          "choices": [
+            {
+              "label": "It makes you more disciplined",
+              "next": "b3a"
+            },
+            {
+              "label": "It makes you merrier and happier",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It makes you homesick",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not discipline.",
+          "correction": {
+            "verdict": "Happier",
+            "tempting": "Copying a print takes discipline.",
+            "truth": "One cannot study Japanese art, he wrote, without becoming merrier and happier.",
+            "evidence": "His letter of 24 September 1888 (letter 542), in the English translation and the French original; the Van Gogh Museum cites it too."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. One cannot study Japanese art, he wrote, without becoming merrier and happier.",
+          "next": "n4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "verdict": "Happier",
+            "tempting": "He had never been to Japan.",
+            "truth": "One cannot study Japanese art, he wrote, without becoming merrier and happier.",
+            "evidence": "His letter of 24 September 1888 (letter 542), in the English translation and the French original; the Van Gogh Museum cites it too."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "He wrote it to Theo:",
+          "letter": {
+            "postmark": [
+              "Arles",
+              "Sep",
+              "1888"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "one cannot study Japanese art, it seems to me, without becoming merrier and happier",
+            "cite": "Vincent to Theo, Arles, 24 September 1888 (letter 542), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/18/542.htm"
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "Look for the plum tree when you visit, and the red sky he gave it.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hiroshige drew the tree. I set the sky on fire and framed it in orange."
+          }
+        }
+      },
+      "takeaway": "One of three paintings after Japanese prints: Hiroshige's plum garden, with stronger colours and added borders of Japanese characters. Studying Japanese art, he wrote, makes you merrier and happier.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0115V1962",
+        "https://www.nybooks.com/articles/2018/12/20/van-gogh-impressionism-japan/",
+        "https://www.webexhibits.org/vangogh/letter/18/542.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh"
+      ]
+    }
+  ]
+}
