@@ -1,0 +1,209 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-garden-of-the-asylum",
+    "title": "Garden of the Asylum",
+    "artist": "Vincent van Gogh",
+    "year": "November 1889",
+    "image": "/images/vgm-garden-of-the-asylum.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "72 × 91 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0196V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-garden-of-the-asylum-1",
+      "order": 1,
+      "title": "The broken pine and the last rose",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Twisting pine trunks in a walled garden, under a yellow evening sky. Red-brown earth, a few roses, a small figure walking.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saint-Rémy, autumn 1889. The garden, again. I know every tree."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent spent a year at the clinic in Saint-Rémy. On days when he was not allowed to go outside, he painted in its garden.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He described this canvas, almost stroke by stroke, in a letter to his friend, the painter Émile Bernard.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Start with the biggest tree.",
+          "spot": {
+            "say": "Find the huge broken trunk.",
+            "box": {
+              "x": 0.2,
+              "y": 0.58,
+              "w": 0.2,
+              "h": 0.32
+            },
+            "found": "A massive trunk, with its top cut off."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What had happened to that tree, he told Bernard?",
+          "choices": [
+            {
+              "label": "Blown down by the mistral wind",
+              "next": "b1a"
+            },
+            {
+              "label": "Struck by lightning and sawn off",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Cut down for firewood",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the wind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mistral blows hard in Provence.",
+            "truth": "He wrote that it had been struck by lightning and sawn off, though one branch still reached high into the air.",
+            "evidence": "His letter to Émile Bernard of November 1889, as translated on webexhibits.org and quoted in Wikipedia's article on the Saint-Paul Asylum paintings."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Struck by lightning and sawn off, with one branch still reaching high into the air.",
+          "next": "s2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not for firewood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The trunk does look sawn.",
+            "truth": "He wrote that it had been struck by lightning and then sawn off.",
+            "evidence": "His letter to Émile Bernard of November 1889, as translated on webexhibits.org and quoted in Wikipedia's article on the Saint-Paul Asylum paintings."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "In front of that wounded giant, something small.",
+          "spot": {
+            "say": "Find the rose bushes.",
+            "box": {
+              "x": 0.66,
+              "y": 0.66,
+              "w": 0.22,
+              "h": 0.22
+            },
+            "found": "Fading rose bushes, with pale flowers."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he set against the broken tree in his letter?",
+          "choices": [
+            {
+              "label": "The pale smile of a last rose",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A bright young oak",
+              "next": "b2b"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The sombre giant, and the pale smile of the last rose on a fading bush.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Something smaller.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A young tree would be a neat contrast.",
+            "truth": "He set the pale smile of a last rose against the great broken tree.",
+            "evidence": "His letter to Émile Bernard of November 1889, as translated on webexhibits.org and quoted in Wikipedia's article on the Saint-Paul Asylum paintings."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Red ochre, green darkened with grey, black outlines. What feeling did he say they give?",
+          "choices": [
+            {
+              "label": "Calm and great peace",
+              "next": "b3a"
+            },
+            {
+              "label": "The anxiety some fellow patients suffered",
+              "next": "b3b",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was another canvas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "In the same letter he describes a picture meant to express calm.",
+            "truth": "For this garden he wrote that the colours give a feeling of anxiety, like the one some of his companions at the clinic suffered.",
+            "evidence": "The Van Gogh Museum's page for the painting, and his letter to Bernard of November 1889."
+          },
+          "next": "n4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He wrote that these colours give a feeling of anxiety, like the one some of his companions at the clinic suffered.",
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "By now he had discovered that colour itself can carry a feeling. He wanted to show Bernard that no scene from the Bible was needed for that.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "A broken pine, a last rose, red earth. The colours say it for me."
+          }
+        }
+      },
+      "takeaway": "The clinic garden at Saint-Rémy, described to Émile Bernard: a pine struck by lightning, a last rose, and colours chosen to carry a feeling of anxiety, with no Bible scene needed.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0196V1962",
+        "https://en.wikipedia.org/wiki/Saint-Paul_Asylum,_Saint-R%C3%A9my_(Van_Gogh_series)",
+        "https://www.webexhibits.org/vangogh/letter/20/B21.htm"
+      ]
+    }
+  ]
+}
