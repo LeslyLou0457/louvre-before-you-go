@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-don-ramon-satue",
+    "title": "Portrait of Don Ramón Satué",
+    "artist": "Francisco de Goya",
+    "year": "1823",
+    "image": "/images/rijksmuseum-portrait-of-don-ramon-satue.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "107 × 83.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2963--f8b3d988b1b2392222edf10e954aa003"
+  },
+  "speakers": {
+    "goya": {
+      "name": "Francisco de Goya",
+      "kind": "artist",
+      "avatar": "goya"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-don-ramon-satue-1",
+      "order": 1,
+      "title": "A judge over a general",
+      "start": "n1",
+      "narrator": "goya",
+      "takeaway": "In 1823 Goya painted the Madrid judge Ramón Satué, casual, collar open, hands in his pockets, as if he were a close friend. X-rays in 2011 showed another portrait underneath: a man in a uniform with medals of Joseph Bonaparte's order, painted during the French occupation and hidden once that became dangerous.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2963--f8b3d988b1b2392222edf10e954aa003",
+        "https://www.rijksmuseum.nl/en/story/portrait-don-ramon-satue",
+        "https://en.wikipedia.org/wiki/Portrait_of_Don_Ram%C3%B3n_Satu%C3%A9",
+        "https://www.huffpost.com/entry/hidden-goya-painting-foun_n_974488"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a black suit and red waistcoat, his shirt open at the neck, hands in his pockets, looks straight at you.",
+          "voice": {
+            "speaker": "goya",
+            "kind": "imagined",
+            "text": "No stiff collar, no grand pose. Shirt open, hands in his pockets, like a friend."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Ramón Satué?",
+          "choices": [
+            {
+              "label": "A bullfighter",
+              "next": "b1a"
+            },
+            {
+              "label": "A judge on a high court in Madrid",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The king of Spain",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not in this case.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Goya painted bullfights too.",
+            "truth": "A judge on one of Madrid's highest courts.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Satué was a judge on one of the highest courts of Castile, in Madrid.",
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A judge, not a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Goya was famous as a court painter.",
+            "truth": "A Madrid judge.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Experts had long suspected that something lay under the paint. In 2011, a new X-ray scanner made it visible.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was hidden under the judge?",
+          "choices": [
+            {
+              "label": "A landscape with a church",
+              "next": "b2a"
+            },
+            {
+              "label": "Goya's self-portrait",
+              "next": "b2b"
+            },
+            {
+              "label": "A man in uniform with medals from Joseph Bonaparte's order, maybe Joseph himself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Another person, not a landscape.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often reused canvases with any old picture on them.",
+            "truth": "A portrait of a man in uniform with medals.",
+            "evidence": "Wikipedia; HuffPost."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Goya.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes painted over pictures of themselves.",
+            "truth": "A man in uniform with medals of Joseph Bonaparte's order.",
+            "evidence": "Wikipedia; HuffPost."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Joseph, Napoleon's brother, ruled Spain from 1808 to 1813. The hidden sitter may be one of his generals, or even Joseph.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why might Goya have painted over it?",
+          "choices": [
+            {
+              "label": "After the French left, a portrait of their side could be dangerous",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He ran out of money for new canvas",
+              "next": "b3b"
+            },
+            {
+              "label": "The sitter refused to pay",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Goya survived both regimes. After 1820, researchers think, such a portrait became risky, and in 1823 he covered it with the judge."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Possible in general, but the researchers point to politics.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists often reused supports to save money.",
+            "truth": "Politics: a pro-French portrait had become dangerous.",
+            "evidence": "Wikipedia; HuffPost."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No record of that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Unpaid portraits were sometimes painted over.",
+            "truth": "The likely reason was political danger.",
+            "evidence": "Wikipedia; HuffPost."
+          }
+        }
+      }
+    }
+  ]
+}

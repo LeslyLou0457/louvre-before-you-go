@@ -2801,6 +2801,34 @@ g += S("M80,94 C85,91 90,91 95,93", "#2E241E", 2.6, .9) + S("M105,93 C110,91 115
 g += nose(115, "#C8907A")
 NEW["breitner"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#9A5A50"))
 
+# --- Adriaen Thomasz Key (imagined portrait: no reliable likeness survives): an Antwerp painter of
+# the 1570s in a flat black cap, a small white ruff, a short brown beard, a dark doublet.
+g = P(SH, "#2A2624")
+g += P(NECK, "#E2BE9C")
+g += P(blob(100, 148, 22, 7, 2501, .18, 16), "#F4F0E8")
+g += P(FACE, "#E6C2A0")
+g += P("M72,124 C76,142 88,152 100,152 C112,152 124,142 128,124 C122,132 112,136 100,136 C88,136 78,132 72,124Z", "#6A4A30")
+g += P("M86,129 C92,124 100,126 100,127 C100,126 108,124 114,129 C108,132 104,131 100,131 C96,131 92,132 86,129Z", "#6A4A30")
+g += P("M70,90 C70,74 82,66 100,66 C118,66 130,74 130,90 C120,84 110,82 100,82 C90,82 80,84 70,90Z", "#6A4A30")
+g += P("M60,74 C62,58 80,50 100,50 C120,50 138,58 140,74 C126,80 74,80 60,74Z", "#1C1A1A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A3E28", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#5A3E28", 2.4, .9)
+g += nose(116, "#C8907A")
+NEW["key"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(137, "#A05A50"))
+
+# --- Adriaen Coorte (imagined portrait: no likeness survives, and little is known of his life): a
+# Middelburg painter of the 1690s in a long brown curled wig, white cravat and plain dark coat.
+g = P(SH, "#3A3430")
+g += P("M56,140 C46,112 52,80 70,66 L130,66 C148,80 154,112 144,140 C150,158 138,170 124,168 C126,140 124,100 100,96 C76,100 74,140 76,168 C62,170 50,158 56,140Z", "#7A5434")
+for (x,y,sd) in [(62,120,2601),(60,146,2602),(138,120,2603),(140,146,2604)]:
+    g += P(blob(x, y, 9, 12, sd, .25, 9), "#7A5434")
+g += P(NECK, "#E8C4A4")
+g += P("M90,150 C96,146 104,146 110,150 L108,172 C104,176 96,176 92,172Z", "#F4F0E8")
+g += P(FACE, "#ECC8A8")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#7A5434")
+g += S("M80,94 C85,91 90,91 95,93", "#6A4A30", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A4A30", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["coorte"] = (g, eyes(104, s=2.4, c="#3A3028"), mouth(134, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
