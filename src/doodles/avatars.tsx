@@ -511,6 +511,9 @@
 //   metsu        Gabriël Metsu, after his self-portrait with his wife: broad black hat, long brown hair, thin moustache.
 //   saenredam    Pieter Saenredam, after Jacob van Campen's drawing (1628): tousled brown hair, clean-shaven, white ruff.
 //   beuckelaer   Joachim Beuckelaer, after his engraved portrait (RP-P-1907-353): balding, long pointed beard.
+//   vanderhelst  Bartholomeus van der Helst, after his self-portrait (1667): long grey-brown hair, thin moustache, smiling.
+//   dehooch      Pieter de Hooch, after the Rijksmuseum's possible self-portrait (SK-A-181): long brown hair, square collar.
+//   hondecoeter  Melchior d'Hondecoeter, after the Houbraken portrait drawing (RP-T-1897-A-3432): light-brown curled wig, cravat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

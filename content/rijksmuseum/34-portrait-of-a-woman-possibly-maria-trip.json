@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-a-woman-possibly-maria-trip",
+    "title": "Portrait of a Woman, Possibly Maria Trip",
+    "artist": "Rembrandt van Rijn",
+    "year": "1639",
+    "image": "/images/rijksmuseum-portrait-of-a-woman-possibly-maria-trip.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "107 × 82 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-597--6f7272f48fb3fbb02ceecf7aa897f1a7"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-a-woman-possibly-maria-trip-1",
+      "order": 1,
+      "title": "Dressed in a fortune",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "For a long time nobody knew who this young woman was. In the 20th century she was identified, probably, as Maria Trip. Rembrandt painted her in 1639 wearing her wealth: layers of fine lace, pearls at her ears, neck and wrists, a jewel, and a fan.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-597--6f7272f48fb3fbb02ceecf7aa897f1a7",
+        "https://www.rijksmuseum.nl/en/story/portrait-woman-maria-trip",
+        "https://en.wikipedia.org/wiki/Portrait_of_Maria_Trip"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in black silk stands at a stone ledge. Lace lies over her shoulders; pearls shine at her ears and wrists.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "Black silk, so the lace and the pearls would shine."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How do we know who she probably is?",
+          "choices": [
+            {
+              "label": "A researcher traced her in the 20th century",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Her name is painted on the picture",
+              "next": "b1b"
+            },
+            {
+              "label": "She was always famous; everyone knew her face",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Long known only as a young woman, she was identified in the 20th century as, probably, Maria Trip.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Only Rembrandt's signature and the date are on it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some portraits name the sitter.",
+            "truth": "She was identified much later, in the 20th century.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Her name was lost for a long time.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She looks important.",
+            "truth": "She was identified in the 20th century, and even now it is \"probably\".",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which of these does she NOT wear?",
+          "choices": [
+            {
+              "label": "Pearls",
+              "next": "b2a"
+            },
+            {
+              "label": "Fine lace",
+              "next": "b2b"
+            },
+            {
+              "label": "A crown",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "She wears pearls at her ears, neck and wrists.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "You might miss a few.",
+            "truth": "She wears plenty of pearls; there is no crown.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Her collar is the finest lace.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It lies flat and is easy to overlook.",
+            "truth": "She wears lace; there is no crown.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right, no crown. She was rich, not royal: lace, pearls, a brooch and a fan show her family's wealth.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is in her left hand?",
+          "choices": [
+            {
+              "label": "A letter",
+              "next": "b3a"
+            },
+            {
+              "label": "A fan",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A prayer book",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Letters appear in many Dutch paintings.",
+            "truth": "A fan.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A folding fan, one more sign of her wealth."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a book.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Portraits often showed piety with a book.",
+            "truth": "A fan.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

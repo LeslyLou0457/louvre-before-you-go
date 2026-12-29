@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-a-mother-delousing-her-childs-hair-known",
+    "title": "A Mother Delousing her Child's Hair, Known as 'A Mother's Duty'",
+    "artist": "Pieter de Hooch",
+    "year": "c. 1660 – c. 1661",
+    "image": "/images/rijksmuseum-a-mother-delousing-her-childs-hair-known.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "52.5 × 61 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-149--a04f41193ef4a71d4a242e7b831ca0e4"
+  },
+  "speakers": {
+    "dehooch": {
+      "name": "Pieter de Hooch",
+      "kind": "artist",
+      "avatar": "dehooch"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-a-mother-delousing-her-childs-hair-known-1",
+      "order": 1,
+      "title": "A view through the door",
+      "start": "n1",
+      "narrator": "dehooch",
+      "takeaway": "Pieter de Hooch specialised in quiet Dutch rooms with a view through an open door into another space. Here a mother checks her child's hair for lice beside a box bed and a child's potty chair, while the doorway leads your eye to a sunny room and a garden beyond.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-149--a04f41193ef4a71d4a242e7b831ca0e4",
+        "https://www.rijksmuseum.nl/en/story/mother-delousing-childs-hair",
+        "https://en.wikipedia.org/wiki/A_Mother%27s_Duty",
+        "https://en.wikipedia.org/wiki/Pieter_de_Hooch"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A mother sits by a curtained box bed, her daughter's head in her lap. She is searching her hair for lice.",
+          "voice": {
+            "speaker": "dehooch",
+            "kind": "imagined",
+            "text": "An everyday chore in a quiet room. Now follow the light through the door."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is De Hooch famous for?",
+          "choices": [
+            {
+              "label": "Stormy sea battles",
+              "next": "b1a"
+            },
+            {
+              "label": "Quiet rooms with a view through an open door",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Portraits of kings",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "His world is indoors and quiet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Dutch painters loved the sea.",
+            "truth": "Quiet rooms with views through open doors.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He led the eye from one space into another, through doorways and windows, and back again.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He painted ordinary households.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portraits paid well.",
+            "truth": "Domestic scenes with open doorways.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do you see through the doorway?",
+          "choices": [
+            {
+              "label": "A busy street market",
+              "next": "b2a"
+            },
+            {
+              "label": "A church interior",
+              "next": "b2b"
+            },
+            {
+              "label": "A sunny room, and a garden beyond",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Outside, but calm and green.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch doorways often opened onto streets.",
+            "truth": "A sunny back room and a garden.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a church.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Church interiors were a popular subject.",
+            "truth": "A sunny room and a garden.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The open door leads into a second room, and through its door a garden with slender trees.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What stands in the right foreground?",
+          "choices": [
+            {
+              "label": "A child's potty chair",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A spinning wheel",
+              "next": "b3b"
+            },
+            {
+              "label": "A cradle",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A small everyday detail of family life."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Household, but not this.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Spinning wheels appear in Dutch interiors.",
+            "truth": "A child's potty chair.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a cradle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There is a child in the room.",
+            "truth": "A child's potty chair.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
