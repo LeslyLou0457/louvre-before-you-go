@@ -2477,6 +2477,21 @@ g += E(84, 118, 4.5, 2.8, "#D08A76") + E(116, 118, 4.5, 2.8, "#D08A76")
 g += nose(114, "#BC8A68")
 NEW["tarsila"] = (g, eyes(104, s=2.7, c="#1E1614"), mouth(134, "#B8202E"))
 
+# --- Toru Iwatani: press photographs of the 2000s-2010s: short neat grey-black hair, glasses
+# with dark frames, friendly round face, dark jacket and open shirt. (Drawn from well-known
+# photos; a small yellow Pac-Man pin as his badge.)
+g = P(SH, "#2E3440") + P("M88,166 L100,182 L112,166 L110,186 L90,186Z", "#E8E4DC")
+g += P(NECK, "#E4C09C")
+g += P(FACE, "#E8C6A2")
+g += P("M66,94 C62,60 84,48 100,48 C118,48 140,60 134,94 C130,76 120,66 100,64 C84,66 72,76 66,94Z", "#4A4448")
+g += S("M70,74 C80,62 96,58 112,60", "#6A6468", 1.4, .7)
+g += S("M80,94 C85,91 91,91 96,94", "#3A3436", 2.6, .9) + S("M104,94 C109,91 115,91 120,94", "#3A3436", 2.6, .9)
+g += S("M78,104 C78,97 98,97 98,104 C98,111 78,111 78,104Z", "#2A2628", 2.4, .95) + S("M102,104 C102,97 122,97 122,104 C122,111 102,111 102,104Z", "#2A2628", 2.4, .95) + S("M98,103 L102,103", "#2A2628", 2.2, .95)
+g += E(84, 118, 4.5, 2.6, "#D69A84") + E(116, 118, 4.5, 2.6, "#D69A84")
+g += nose(114, "#C6967A")
+g += P("M132,184 L132,184 A7,7 0 1,1 138,178 L132,184Z", "#F2C81E")
+NEW["iwatani"] = (g, eyes(104, s=2.4, c="#2A2422"), mouth(134, "#A8645C"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

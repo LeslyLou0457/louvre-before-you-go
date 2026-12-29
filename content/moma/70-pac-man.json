@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-pac-man",
+    "title": "Pac-Man",
+    "artist": "Toru Iwatani",
+    "year": "1980",
+    "image": "/images/moma-pac-man.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · artwork in copyright",
+    "medium": "Video game software",
+    "dimensions": "dimensions variable",
+    "museumUrl": "https://www.moma.org/collection/works/164917"
+  },
+  "speakers": {
+    "iwatani": {
+      "name": "Toru Iwatani",
+      "kind": "artist",
+      "avatar": "iwatani"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-pac-man-1",
+      "order": 1,
+      "title": "A game about eating",
+      "start": "n1",
+      "narrator": "iwatani",
+      "takeaway": "Toru Iwatani's Pac-Man (Namco, 1980) was designed to bring women as well as men into arcades, so it was built around eating instead of shooting, with cute ghosts. Each of the four ghosts follows its own rule, a \"personality\". MoMA acquired it in 2012 among its first 14 video games, in the Department of Architecture and Design: as design, said curator Paola Antonelli, not only as art.",
+      "sources": [
+        "https://www.moma.org/collection/works/164917",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Pac-Man",
+        "https://en.wikipedia.org/wiki/List_of_video_games_in_the_Museum_of_Modern_Art",
+        "https://www.nintendoworldreport.com/feature/25579/gdc-2011-toru-iwatani-pac-man-postmortem",
+        "https://www.pbs.org/newshour/nation/8-things-didnt-know-pac-man",
+        "https://www.theregister.com/2012/12/01/moma_begins_video_game_collection/",
+        "https://www.nbcnews.com/tech/tech-news/moma-acquires-14-video-games-permanent-collection-flna1c7342403"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A yellow circle with a mouth races through a blue maze, gobbling dots. Four coloured ghosts chase it. Pac-Man first appeared in Tokyo in 1980.",
+          "voice": {
+            "speaker": "iwatani",
+            "kind": "imagined",
+            "text": "No guns, no war. Just a hungry little hero and four ghosts. That was the whole idea."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who did Iwatani especially want to bring into arcades?",
+          "choices": [
+            {
+              "label": "Women and girls",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Small children",
+              "next": "b1b"
+            },
+            {
+              "label": "Professional gamers",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Arcades were full of boys and shooting games; he built a game around eating, with cute ghosts.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Cute, yes, but his stated aim was women.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a cartoon.",
+            "truth": "Women and girls.",
+            "evidence": "Wikipedia; Nintendo World Report; PBS."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He wanted new players, not experts.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "High scores became famous later.",
+            "truth": "Women and girls.",
+            "evidence": "Wikipedia; Nintendo World Report; PBS."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why do the four ghosts move differently?",
+          "choices": [
+            {
+              "label": "The machine was broken",
+              "next": "b2a"
+            },
+            {
+              "label": "Pure chance",
+              "next": "b2b"
+            },
+            {
+              "label": "Each has its own personality",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It was planned.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old arcade games had glitches.",
+            "truth": "Each ghost has its own personality.",
+            "evidence": "Wikipedia; Nintendo World Report; PBS."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Only one ghost wanders; the others follow rules.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Their moves look random.",
+            "truth": "Each ghost has its own personality.",
+            "evidence": "Wikipedia; Nintendo World Report; PBS."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Blinky chases, Pinky aims ahead of Pac-Man; the variety keeps it from getting monotonous.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What colour did Iwatani's boss want all the ghosts?",
+          "choices": [
+            {
+              "label": "Yellow",
+              "next": "b3a"
+            },
+            {
+              "label": "Red",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "White, like real ghosts",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That is Pac-Man's colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The game's signature colour.",
+            "truth": "Red.",
+            "evidence": "Wikipedia; Nintendo World Report."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. All four red, so they looked alike. A staff vote went for four colours instead.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ghosts are white in cartoons.",
+            "truth": "Red.",
+            "evidence": "Wikipedia; Nintendo World Report."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In which MoMA department does Pac-Man belong?",
+          "choices": [
+            {
+              "label": "Film",
+              "next": "b4a"
+            },
+            {
+              "label": "Architecture and Design",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Painting and Sculpture",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It moves on a screen, but MoMA files it as design.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Moving pictures.",
+            "truth": "Architecture and Design.",
+            "evidence": "MoMA; NBC News; The Register."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. In 2012 it was among MoMA's first 14 video games: art, said curator Paola Antonelli, but also design."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The question \"are games art?\"",
+            "truth": "Architecture and Design.",
+            "evidence": "MoMA; NBC News; The Register."
+          }
+        }
+      }
+    }
+  ]
+}
