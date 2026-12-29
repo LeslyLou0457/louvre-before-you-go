@@ -3212,6 +3212,22 @@ g += S("M80,92 C85,89 90,89 95,91", "#5A4C40", 2.3, .9) + S("M105,91 C110,89 115
 g += nose(114, "#C8907A")
 NEW["florisvandijck"] = (g, eyes(102, s=2.4, c="#2A2420"), mouth(133, "#A85A50"))
 
+# --- Caesar van Everdingen: IMAGINED PORTRAIT. No likeness is known (no "Portret van Caesar van
+# Everdingen" in the Rijksmuseum's collection data). Period dress of a classicist painter around
+# 1650: bare-headed, long dark wavy hair to the shoulders, thin moustache and chin tuft, plain white
+# falling band over a black coat.
+g = P(SH, "#1E1C1E")
+g += P(blob(68, 120, 12, 30, 391, .16, 8), "#3A2A20") + P(blob(132, 120, 12, 30, 392, .16, 8), "#3A2A20")
+g += P(NECK, "#E0B898")
+g += P("M78,150 L122,150 L128,172 L72,172Z", "#F4F0E8")
+g += P(FACE, "#E8C2A2")
+g += P("M66,96 C62,70 80,54 100,54 C120,54 138,70 134,96 C128,82 116,74 100,72 C84,74 72,82 66,96Z", "#3A2A20")
+g += S("M80,94 C85,91 90,91 95,93", "#2E2018", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#2E2018", 2.3, .9)
+g += P("M88,128 C94,125 100,127 100,128 C100,127 106,125 112,128 C106,128 103,129 100,130 C97,129 94,128 88,128Z", "#3A2A20")
+g += P("M97,140 C98,145 100,147 100,147 C100,147 102,145 103,140 C101,141 99,141 97,140Z", "#3A2A20")
+g += nose(116, "#C8907A")
+NEW["everdingen"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(134, "#B0625A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
