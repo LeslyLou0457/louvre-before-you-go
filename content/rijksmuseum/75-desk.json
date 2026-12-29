@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-desk",
+    "title": "Desk",
+    "artist": "Abraham Roentgen",
+    "year": "c. 1758–1760",
+    "image": "/images/rijksmuseum-desk.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oak, maple and walnut, veneered with woods, tortoiseshell, silver, mother-of-pearl, ivory and gilt bronze",
+    "dimensions": "148.5 × 110 × 58.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-16676--59afe7796a392113baf77d350eae58e0"
+  },
+  "speakers": {
+    "roentgen": {
+      "name": "Abraham Roentgen",
+      "kind": "artist",
+      "avatar": "roentgen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-desk-1",
+      "order": 1,
+      "title": "A desk full of secrets",
+      "start": "n1",
+      "narrator": "roentgen",
+      "takeaway": "Abraham Roentgen ran a furniture workshop in Neuwied, Germany, and was known for marquetry. He made this desk, packed with hidden compartments, for Johann Philipp von Walderdorff, Archbishop and Elector of Trier.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-16676--59afe7796a392113baf77d350eae58e0",
+        "https://www.rijksmuseum.nl/en/story/desk-abraham-roentgen",
+        "https://en.wikipedia.org/wiki/Abraham_Roentgen",
+        "https://de.wikipedia.org/wiki/Abraham_Roentgen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall desk on curving legs, covered with inlaid pictures. On the writing top: a throne room.",
+          "voice": {
+            "speaker": "roentgen",
+            "kind": "imagined",
+            "text": "In my workshop at Neuwied we made furniture for princes. Pull a drawer here, and another hides behind it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was the desk made for?",
+          "choices": [
+            {
+              "label": "The Archbishop and Elector of Trier",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A Dutch merchant in Amsterdam",
+              "next": "b1b"
+            },
+            {
+              "label": "The King of France",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It was made for Johann Philipp von Walderdorff, Archbishop and Elector of Trier. His portrait and coat of arms are at the top.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is in Amsterdam now, but it was made for the Elector of Trier, Johann Philipp von Walderdorff.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in Amsterdam today, and Roentgen had once trained there.",
+            "truth": "The Archbishop and Elector of Trier.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It was made for the Elector of Trier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is grand enough for a palace.",
+            "truth": "The Archbishop and Elector of Trier.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is hidden inside the desk?",
+          "choices": [
+            {
+              "label": "A music box",
+              "next": "b2a"
+            },
+            {
+              "label": "A clock",
+              "next": "b2b"
+            },
+            {
+              "label": "Many hidden compartments and drawers",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Roentgen furniture was known for clever mechanisms, but this desk hides compartments and drawers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Roentgen workshop is known for clever mechanisms.",
+            "truth": "Many hidden compartments and drawers.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. It hides many compartments and drawers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The desk has a tall top section.",
+            "truth": "Many hidden compartments and drawers.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Clever mechanisms like these made Roentgen's furniture prized luxury goods.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Roentgen was known for one kind of decoration. Which?",
+          "choices": [
+            {
+              "label": "Painted lacquer",
+              "next": "b3a"
+            },
+            {
+              "label": "Marquetry",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Carved gargoyles",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The desk is richly decorated, but with inlay: marquetry was his specialty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The surface is full of colourful pictures.",
+            "truth": "Marquetry, pictures inlaid in wood and other materials.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Pictures made of inlaid pieces of wood and other materials were his specialty."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He was known for marquetry.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is grand furniture for a prince.",
+            "truth": "Marquetry, pictures inlaid in wood and other materials.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

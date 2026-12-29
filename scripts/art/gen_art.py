@@ -3364,6 +3364,51 @@ g += S("M80,94 C85,91 90,91 95,93", "#1E1814", 2.4, .9) + S("M105,93 C110,91 115
 g += nose(116, "#8A5A3E")
 NEW["schouten"] = (g, eyes(104, s=2.5, c="#1A1412"), mouth(132, "#7A3A34"))
 
+# --- Abraham Roentgen: after the portrait by Johannes Juncker (Commons "Abraham Roentgen (portrait by
+# Johannes Juncker).jpg"): grey-white wig with stacked side curls, high forehead, broad ruddy face,
+# blue eyes, plain white neckcloth, brown coat with large brown buttons.
+g = P(SH, "#6A4630") + E(92, 172, 2.4, 2.4, "#4A2E1E") + E(92, 184, 2.4, 2.4, "#4A2E1E")
+g += P(NECK, "#ECC4A4")
+g += P("M88,146 L112,146 L108,168 C104,172 96,172 92,168Z", "#F6F2EA")
+g += P(FACE, "#F0C8A8")
+g += P("M66,90 C62,60 82,44 100,44 C118,44 138,60 134,90 C128,72 116,62 100,62 C84,62 72,72 66,90Z", "#DCDCD8")
+for i,y in enumerate([84,98,112]):
+    g += P(blob(62, y, 9, 7, 440+i, .2, 8), "#E4E4E0") + P(blob(138, y, 9, 7, 444+i, .2, 8), "#E4E4E0")
+g += S("M80,95 C85,92 90,92 95,94", "#A8A8A0", 2.2, .85) + S("M105,94 C110,92 115,92 120,95", "#A8A8A0", 2.2, .85)
+g += E(82, 122, 6, 3.6, "#E89A88") + E(118, 122, 6, 3.6, "#E89A88")
+g += nose(116, "#D49A80")
+NEW["roentgen"] = (g, eyes(104, s=2.5, c="#4A7AA8"), mouth(132, "#C06A60"))
+
+# --- Wenzel Jamnitzer: after the portrait by Nicolas Neufchatel, c. 1562 (Geneva; Commons "Wenzel
+# Jamnitzer (Ca. 1562) - Nicolas Neufchatel (MAH, Geneva).jpg"): short grey hair, high forehead,
+# a very long grey-brown beard down over the chest, black gown, thin white collar.
+g = P(SH, "#1E1C1C")
+g += P(NECK, "#E4B898")
+g += P(FACE, "#E8BC9C")
+g += P("M70,84 C70,58 86,46 100,46 C114,46 130,58 130,84 C126,70 116,62 100,62 C84,62 74,70 70,84Z", "#8A8680")
+g += P("M68,80 C64,96 66,110 72,118 L76,96Z", "#8A8680") + P("M132,80 C136,96 134,110 128,118 L124,96Z", "#8A8680")
+g += P("M72,114 C70,140 80,176 100,196 C120,176 130,140 128,114 C120,130 112,136 100,136 C88,136 80,130 72,114Z", "#A89474")
+g += P("M84,128 C88,124 96,123 100,126 C104,123 112,124 116,128 C110,128 104,130 100,131 C96,130 90,128 84,128Z", "#8E7C60")
+g += S("M90,150 C92,166 96,178 100,190", "#8E7C60", 1.6, .7) + S("M110,150 C108,166 104,178 100,190", "#8E7C60", 1.6, .7)
+g += S("M80,94 C85,91 90,91 95,93", "#6E6A64", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#6E6A64", 2.4, .9)
+g += nose(116, "#CC9878")
+NEW["jamnitzer"] = (g, eyes(104, s=2.5, c="#3A2A20"), mouth(124, "#A0605A"))
+
+# --- Jan Baptist Xavery: after the anonymous drawn portrait of 1742 (Haags Gemeentearchief kl. A 2102;
+# Commons "Jan_Baptist_Xavery_(1697-1748).jpg"): long light wig to the shoulders, round clean-shaven
+# face, plain neckband, loose gown. The drawing has no colour: the tints are our choice.
+g = P(SH, "#7E8A9A")
+g += P(blob(66, 120, 16, 34, 460, .2, 8), "#CDBE9E") + P(blob(134, 120, 16, 34, 461, .2, 8), "#CDBE9E")
+g += P(NECK, "#EEC8A8")
+g += P("M88,144 L112,144 L110,152 L90,152Z", "#F6F2EA")
+g += P(FACE, "#F0CCAC")
+g += P("M64,98 C58,64 80,44 100,44 C120,44 142,64 136,98 C130,78 118,66 100,66 C82,66 70,78 64,98Z", "#CDBE9E")
+g += P(blob(80, 58, 11, 8, 462, .3, 8), "#CDBE9E") + P(blob(120, 58, 11, 8, 463, .3, 8), "#CDBE9E")
+g += S("M80,94 C85,91 90,91 95,93", "#8A7458", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#8A7458", 2.2, .85)
+g += E(84, 120, 5, 3, "#E8A898") + E(116, 120, 5, 3, "#E8A898")
+g += nose(116, "#D49A80")
+NEW["xavery"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(132, "#C0605A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

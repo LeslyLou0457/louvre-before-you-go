@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-meeting-of-joachim-and-anna",
+    "title": "The Meeting of Joachim and Anna",
+    "artist": "Master of Joachim and Anne",
+    "year": "c. 1470",
+    "image": "/images/rijksmuseum-the-meeting-of-joachim-and-anna.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oak with traces of polychromy",
+    "dimensions": "47 × 24.5 × 11 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-NM-88--48a0f4bddaceb63f2e759e7c9906e95c"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-meeting-of-joachim-and-anna-1",
+      "order": 1,
+      "title": "A long-awaited embrace",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Joachim and Anna, the parents of the Virgin Mary, had long been childless. When Anna learns she will have a child, the couple embrace at the Golden Gate of Jerusalem. The scene belongs to the story of the life of the Virgin.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-NM-88--48a0f4bddaceb63f2e759e7c9906e95c",
+        "https://www.rijksmuseum.nl/en/story/meeting-joachim-and-anna",
+        "https://en.wikipedia.org/wiki/Joachim_and_Anne_Meeting_at_the_Golden_Gate",
+        "https://en.wikipedia.org/wiki/Saint_Anne"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An old man with a wrinkled brow puts both arms around a woman in a headscarf. She leans her head toward him.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The carver is known only as the Master of Joachim and Anne. Look how gently she leans toward him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are Joachim and Anna?",
+          "choices": [
+            {
+              "label": "The parents of the Virgin Mary",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Adam and Eve",
+              "next": "b1b"
+            },
+            {
+              "label": "Mary and Joseph",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They are Mary's parents, the grandparents of Jesus.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. They are the parents of the Virgin Mary.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are a couple from a Bible-era story.",
+            "truth": "The parents of the Virgin Mary.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Close: they are Mary's parents, not Mary and her husband.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story is about the Virgin Mary.",
+            "truth": "The parents of the Virgin Mary.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why are they so happy?",
+          "choices": [
+            {
+              "label": "They won a battle",
+              "next": "b2a"
+            },
+            {
+              "label": "Their son came home",
+              "next": "b2b"
+            },
+            {
+              "label": "After many years, they will have a child",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. After long being childless, Anna is to have a child.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They embrace as if after a long time apart.",
+            "truth": "After long being childless, they will have a child.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close: it is about a child, but one not yet born. Anna will have a daughter, Mary.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is about their child.",
+            "truth": "After long being childless, they will have a child.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They had long been childless. Now Anna is to have a child: Mary.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "This scene was one of many stories told in a row. Which story?",
+          "choices": [
+            {
+              "label": "The life of Christ",
+              "next": "b3a"
+            },
+            {
+              "label": "The life of the Virgin",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The history of Brabant",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close, but this is earlier: it begins the life of the Virgin, Christ's mother.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mary is the mother of Christ.",
+            "truth": "The life of the Virgin.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The statue was once part of a large altar on the life of the Virgin, a popular series in art.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. It belongs to the story of the life of the Virgin.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was carved in the Netherlands.",
+            "truth": "The life of the Virgin.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where do they meet in the story?",
+          "choices": [
+            {
+              "label": "At the Golden Gate of Jerusalem",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "In a church in Rome",
+              "next": "b4b"
+            },
+            {
+              "label": "In the stable in Bethlehem",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. In the story they meet at the Golden Gate of Jerusalem."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No. They meet at the Golden Gate of Jerusalem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was carved for a church altar.",
+            "truth": "The Golden Gate of Jerusalem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That is where Jesus is born, later. Joachim and Anna meet at the Golden Gate of Jerusalem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is another scene from the same family's story.",
+            "truth": "The Golden Gate of Jerusalem.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

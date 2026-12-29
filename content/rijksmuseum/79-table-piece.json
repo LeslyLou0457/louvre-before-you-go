@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-table-piece",
+    "title": "Table Piece",
+    "artist": "Wenzel Jamnitzer",
+    "year": "1549",
+    "image": "/images/rijksmuseum-table-piece.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Silver, partly gilt, and enamel",
+    "dimensions": "99.8 cm high, 46 cm across",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-17040-A--853b60d8602c34e3095165e5d1aaf2cf"
+  },
+  "speakers": {
+    "jamnitzer": {
+      "name": "Wenzel Jamnitzer",
+      "kind": "artist",
+      "avatar": "jamnitzer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-table-piece-1",
+      "order": 1,
+      "title": "Mother Earth in silver",
+      "start": "n1",
+      "narrator": "jamnitzer",
+      "takeaway": "In Nuremberg in 1549, Wenzel Jamnitzer made this silver table piece. Mother Earth holds up the bowl, surrounded by plants and small animals cast from real ones. In 1940 it was bought for Hitler's planned museum in Linz; after the war it was recovered and came to the Rijksmuseum.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-17040-A--853b60d8602c34e3095165e5d1aaf2cf",
+        "https://www.rijksmuseum.nl/en/story/table-piece",
+        "http://kalden.home.xs4all.nl/mann/Mannheimer-Jamnitzer-Merkelsche%20Tafelaufsatz.html",
+        "https://en.wikipedia.org/wiki/Wenzel_Jamnitzer"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A silver woman stands among grasses, flowers and lizards, holding a wide bowl high above her head.",
+          "voice": {
+            "speaker": "jamnitzer",
+            "kind": "imagined",
+            "text": "I worked in Nuremberg. Look closely at the lizards: I cast them from real ones."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why do the plants and animals look so real?",
+          "choices": [
+            {
+              "label": "They are real, dipped in silver",
+              "next": "b1a"
+            },
+            {
+              "label": "They were cast from real plants and animals",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "They were carved from life by a team of carvers",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close, but they are silver casts: moulds were made from real plants and animals, and silver was cast in them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real plants and animals were used.",
+            "truth": "They were cast in silver from real ones.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Jamnitzer made moulds from real specimens, and some animals died for it, then cast them in silver.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. They were cast from real plants and animals.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look carved by a very skilled hand.",
+            "truth": "They were cast in silver from real ones.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the woman holding up the bowl?",
+          "choices": [
+            {
+              "label": "Mother Earth",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Virgin Mary",
+              "next": "b2b"
+            },
+            {
+              "label": "Flora, goddess of flowers",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She is Mother Earth, carrying the riches that the earth brings forth.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. She is Mother Earth.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a mother figure in a 16th-century work.",
+            "truth": "Mother Earth.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Flowers surround her, but she is Mother Earth, mother of all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Flowers grow all around her.",
+            "truth": "Mother Earth.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In which city did Jamnitzer work?",
+          "choices": [
+            {
+              "label": "Vienna",
+              "next": "b3a"
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b3b"
+            },
+            {
+              "label": "Nuremberg",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He was born in Vienna, but he worked in Nuremberg.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was born in Vienna.",
+            "truth": "Nuremberg.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. It is in Amsterdam now, but it was made in Nuremberg.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is in Amsterdam today.",
+            "truth": "Nuremberg.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Jamnitzer settled in Nuremberg in 1534 and made this piece there in 1549.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In 1940 the table piece was bought for someone's planned museum. Whose?",
+          "choices": [
+            {
+              "label": "The city of Nuremberg's",
+              "next": "b4a"
+            },
+            {
+              "label": "Hitler's, for Linz",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Rijksmuseum's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No. It was bought in 1940 for Hitler's planned museum in Linz.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made in Nuremberg.",
+            "truth": "Hitler's planned museum in Linz.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. In 1940 it was bought for Hitler's planned museum in Linz. After the war it was recovered and later came to the Rijksmuseum."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is there now, but in 1940 it was bought for Hitler's planned museum in Linz. It reached Amsterdam after the war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in the Rijksmuseum today.",
+            "truth": "Hitler's planned museum in Linz.",
+            "evidence": "Rijksmuseum; Kaldenbach."
+          }
+        }
+      }
+    }
+  ]
+}
