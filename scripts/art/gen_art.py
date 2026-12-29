@@ -3177,6 +3177,24 @@ g += P("M70,66 C72,58 86,54 100,54 C114,54 128,58 130,66 C120,70 80,70 70,66Z", 
 g += nose(116, "#C48A6C")
 NEW["scorel"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(132, "#B06A5E"))
 
+# --- Dirck Hals: IMAGINED PORTRAIT. No likeness is known (no portrait in the Rijksmuseum's
+# collection data). Drawn unlike his brother Frans on purpose. Period dress of a Haarlem merry-company painter of the 1620s: broad low hat
+# with a pale plume, red doublet; hat tipped to one side, shoulder-length wavy brown hair, small moustache, wide falling lace collar.
+g = P(SH, "#8A3A2C")
+g += P(blob(70, 118, 10, 26, 371, .16, 8), "#7A5434") + P(blob(130, 118, 10, 26, 372, .16, 8), "#7A5434")
+g += P(NECK, "#E2BC9C")
+g += P("M60,152 C74,142 126,142 140,152 L134,172 C116,162 84,162 66,172Z", "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P("M68,94 C66,76 82,64 100,64 C118,64 134,76 132,94 C124,84 112,80 100,80 C88,80 76,84 68,94Z", "#7A5434")
+# broad hat, brim tipped down on the left
+g += P("M40,82 C54,66 82,60 104,60 C128,60 150,66 160,76 C146,84 122,82 100,82 C78,82 58,88 40,82Z", "#1E1C1C")
+g += P("M72,68 C72,52 86,46 104,46 C122,46 134,54 132,68 C116,72 88,72 72,68Z", "#262222")
+g += P("M118,54 C132,40 150,38 160,46 C150,48 138,54 128,62Z", "#E8DCC0")
+g += S("M80,94 C85,91 90,91 95,93", "#6A4A30", 2.3, .9) + S("M105,93 C110,91 115,91 120,94", "#6A4A30", 2.3, .9)
+g += P("M88,129 C94,125 100,127 100,128 C100,127 106,125 112,129 C106,128 103,129 100,130 C97,129 94,128 88,129Z", "#6A4A30")
+g += nose(116, "#C8907A")
+NEW["dirckhals"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#B0625A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
