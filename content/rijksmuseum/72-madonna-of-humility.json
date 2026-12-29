@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-madonna-of-humility",
+    "title": "Madonna of Humility",
+    "artist": "Fra Angelico",
+    "year": "c. 1440",
+    "image": "/images/rijksmuseum-madonna-of-humility.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Tempera on panel",
+    "dimensions": "74 × 52 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3011--2f2de97bba426b8b0715e09293b0708e"
+  },
+  "speakers": {
+    "angelico": {
+      "name": "Fra Angelico",
+      "kind": "artist",
+      "avatar": "angelico"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-madonna-of-humility-1",
+      "order": 1,
+      "title": "The painter-friar",
+      "start": "n1",
+      "narrator": "angelico",
+      "takeaway": "Fra Angelico was a Dominican friar who painted in Florence. His Madonna came to Amsterdam in 1923, bought with the support of the Vereniging Rembrandt.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3011--2f2de97bba426b8b0715e09293b0708e",
+        "https://www.rijksmuseum.nl/en/story/madonna-of-humility",
+        "https://www.verenigingrembrandt.nl/nl/kunst/madonna-dell-humilta",
+        "https://en.wikipedia.org/wiki/Fra_Angelico"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Mary holds the Christ Child, who stands on her lap.",
+          "voice": {
+            "speaker": "angelico",
+            "kind": "imagined",
+            "text": "I was a friar of the Dominican order, and I painted in Florence."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Fra Angelico?",
+          "choices": [
+            {
+              "label": "A wealthy merchant",
+              "next": "b1a"
+            },
+            {
+              "label": "A Dominican friar",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A Roman cardinal",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. Fra Angelico was a Dominican friar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is rich with gold.",
+            "truth": "A Dominican friar who painted.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Fra Angelico was a friar of the Dominican order as well as a painter.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. He was a Dominican friar.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted religious works.",
+            "truth": "A Dominican friar who painted.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In which city did Fra Angelico paint?",
+          "choices": [
+            {
+              "label": "Florence",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Venice",
+              "next": "b2b"
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He worked in Florence in the early Renaissance.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Venice is in Italy too, but Fra Angelico worked in Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Venice is in Italy too.",
+            "truth": "Florence.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The painting is in Amsterdam now, but it was made in Florence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting hangs in Amsterdam today.",
+            "truth": "Florence.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did the painting come to the Rijksmuseum?",
+          "choices": [
+            {
+              "label": "A gift from the Pope",
+              "next": "b3a"
+            },
+            {
+              "label": "Rembrandt owned it",
+              "next": "b3b"
+            },
+            {
+              "label": "Bought with the help of the Vereniging Rembrandt",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. It was bought in 1923 with the support of the Vereniging Rembrandt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a religious work by a friar.",
+            "truth": "Bought with the support of the Vereniging Rembrandt, 1923.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The name helps, but it is the Vereniging Rembrandt, a society that helps museums buy art. It helped buy this in 1923.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The society that helped buy it is named after Rembrandt.",
+            "truth": "Bought with the support of the Vereniging Rembrandt, 1923.",
+            "evidence": "Rijksmuseum; Vereniging Rembrandt."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The museum bought it in 1923 with the support of the Vereniging Rembrandt."
+        }
+      }
+    }
+  ]
+}

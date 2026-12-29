@@ -535,6 +535,7 @@
 //   everdingen   Caesar van Everdingen (imagined: no likeness known): long dark hair, white falling band.
 //   both         Jan Both, after Meyssens's print after Willaerts, 1649 (RP-P-OB-61.246): wavy hair, moustache.
 //   vanmour      Jean Baptiste Vanmour (imagined: no likeness known): full-bottomed wig, red coat.
+//   schouten     Gerrit Schouten (imagined: no likeness known): curly hair, high collar, white cravat, blue tailcoat.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   bernard      Émile Bernard, after his Self-Portrait with Portrait of Gauguin (1888, Van Gogh Museum): grey-blue hat, black band, thin moustache.

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-diorama-of-a-du-a-dance-celebration",
+    "title": "Diorama of a Du, a Dance Celebration on the Plantation",
+    "artist": "Gerrit Schouten",
+    "year": "1830",
+    "image": "/images/rijksmuseum-diorama-of-a-du-a-dance-celebration.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Wood, paper, glass",
+    "dimensions": "61 × 69.8 × 21.3 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/NG-2005-24--8bab0b5094a41e55f98569841913e951"
+  },
+  "speakers": {
+    "schouten": {
+      "name": "Gerrit Schouten",
+      "kind": "artist",
+      "avatar": "schouten"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-diorama-of-a-du-a-dance-celebration-1",
+      "order": 1,
+      "title": "A dance that spoke back",
+      "start": "n1",
+      "narrator": "schouten",
+      "takeaway": "Gerrit Schouten of Suriname made dioramas of life in the colony. This one shows a du, a performance of music, dance and role-play by enslaved people. Held in Sranan Tongo, a du let them criticise the colonial regime that enslaved them.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/NG-2005-24--8bab0b5094a41e55f98569841913e951",
+        "https://www.rijksmuseum.nl/en/story/diorama-slave-dance",
+        "https://en.wikipedia.org/wiki/Gerrit_Schouten"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Inside a wooden box, a little world: a tent with dancers and drummers, huts, a forest and a blue sky with clouds.",
+          "voice": {
+            "speaker": "schouten",
+            "kind": "imagined",
+            "text": "I was born in Paramaribo, in Suriname. I built little scenes of life there, in boxes like this one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who performed the du?",
+          "choices": [
+            {
+              "label": "Dutch actors from Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "Enslaved people",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The plantation owners' children",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. The performers, and the people watching, were enslaved people on the plantation.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Suriname was then a Dutch colony.",
+            "truth": "Enslaved people.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Both the performers and the spectators were people held in slavery.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It was performed by enslaved people.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It took place on a plantation.",
+            "truth": "Enslaved people.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In which language was a du performed?",
+          "choices": [
+            {
+              "label": "Dutch",
+              "next": "b2a"
+            },
+            {
+              "label": "Latin",
+              "next": "b2b"
+            },
+            {
+              "label": "Sranan Tongo",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Suriname was a Dutch colony, but a du was performed in Sranan Tongo, the people's own language.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Suriname was a Dutch colony.",
+            "truth": "Sranan Tongo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. It was performed in Sranan Tongo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene looks like a ceremony.",
+            "truth": "Sranan Tongo.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A du was held in Sranan Tongo, the Surinamese creole language.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What could enslaved people do during a du?",
+          "choices": [
+            {
+              "label": "Criticise the colonial regime",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Buy their freedom",
+              "next": "b3b"
+            },
+            {
+              "label": "Elect a new governor",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Through role-play, in their own language, they could criticise the colonial authority that enslaved them."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. A du let them criticise the colonial regime, through role-play.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a festive day.",
+            "truth": "They could criticise the colonial regime.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. A du let them criticise the colonial regime, through role-play.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Someone in the scene seems to play a person in authority.",
+            "truth": "They could criticise the colonial regime.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
