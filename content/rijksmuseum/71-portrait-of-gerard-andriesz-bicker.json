@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-portrait-of-gerard-andriesz-bicker",
+    "title": "Portrait of Gerard Andriesz Bicker",
+    "artist": "Bartholomeus van der Helst",
+    "year": "c. 1642",
+    "image": "/images/rijksmuseum-portrait-of-gerard-andriesz-bicker.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "94 × 70.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-147--1b9443bc55576cc080d59ef4d9a454e7"
+  },
+  "speakers": {
+    "vanderhelst": {
+      "name": "Bartholomeus van der Helst",
+      "kind": "artist",
+      "avatar": "vanderhelst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-portrait-of-gerard-andriesz-bicker-1",
+      "order": 1,
+      "title": "Twenty and proud",
+      "start": "n1",
+      "narrator": "vanderhelst",
+      "takeaway": "Van der Helst painted Gerard Bicker at twenty, self-assured, hand on hip, as a companion to his portrait of Gerard's father, Andries Bicker. Young as he was, Gerard was already Lord of Engelenburg.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-147--1b9443bc55576cc080d59ef4d9a454e7",
+        "https://www.rijksmuseum.nl/en/story/portrait-gerard-andriesz-bicker",
+        "https://en.wikipedia.org/wiki/Bartholomeus_van_der_Helst"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with long hair stands with one hand on his hip and gloves in the other. He looks straight at you, very sure of himself.",
+          "voice": {
+            "speaker": "vanderhelst",
+            "kind": "imagined",
+            "text": "I painted the father, then the son, as a pair. The son stands with a hand on his hip."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How old was Gerard when he was painted?",
+          "choices": [
+            {
+              "label": "Twenty",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "About forty",
+              "next": "b1b"
+            },
+            {
+              "label": "Twelve",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Gerard Bicker (1622–1666) was only twenty.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He looks very sure of himself, but he was only twenty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks self-assured.",
+            "truth": "Twenty.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. He was twenty.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His face is smooth and young.",
+            "truth": "Twenty.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Van der Helst painted a companion portrait to hang with this one. Who is in it?",
+          "choices": [
+            {
+              "label": "His bride",
+              "next": "b2a"
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b2b"
+            },
+            {
+              "label": "His father, Andries Bicker",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It was one of a pair, but the other portrait shows his father.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was painted as one of a pair.",
+            "truth": "His father, Andries Bicker.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The companion is his father, Andries Bicker.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Van der Helst and Rembrandt both worked in Amsterdam then.",
+            "truth": "His father, Andries Bicker.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Van der Helst painted Andries Bicker in 1642 as a pendant, and father and son both pose with self-assurance.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Young as he was, what title did Gerard already hold?",
+          "choices": [
+            {
+              "label": "Captain of a civic guard company",
+              "next": "b3a"
+            },
+            {
+              "label": "Lord of Engelenburg",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Admiral of the fleet",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Van der Helst did paint a Captain Bicker's company, but that was Roelof Bicker. Gerard was Lord of Engelenburg.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Van der Helst painted the company of a Captain Bicker.",
+            "truth": "Lord of Engelenburg.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. At twenty he was already Lord of Engelenburg, an estate of his family."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He was Lord of Engelenburg.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He stands proudly, hand on hip.",
+            "truth": "Lord of Engelenburg.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
