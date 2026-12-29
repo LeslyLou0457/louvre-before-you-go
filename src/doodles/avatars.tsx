@@ -511,6 +511,9 @@
 //   metsu        Gabriël Metsu, after his self-portrait with his wife: broad black hat, long brown hair, thin moustache.
 //   saenredam    Pieter Saenredam, after Jacob van Campen's drawing (1628): tousled brown hair, clean-shaven, white ruff.
 //   beuckelaer   Joachim Beuckelaer, after his engraved portrait (RP-P-1907-353): balding, long pointed beard.
+//   vanderhelst  Bartholomeus van der Helst, after his self-portrait (1667): long grey-brown hair, thin moustache, smiling.
+//   dehooch      Pieter de Hooch, after the Rijksmuseum's possible self-portrait (SK-A-181): long brown hair, square collar.
+//   hondecoeter  Melchior d'Hondecoeter, after the Houbraken portrait drawing (RP-T-1897-A-3432): light-brown curled wig, cravat.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

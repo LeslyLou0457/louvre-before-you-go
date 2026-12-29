@@ -2947,6 +2947,49 @@ g += S("M84,80 C92,78 108,78 116,80", "#C8A080", 1.4, .5)
 g += nose(116, "#C08A70")
 NEW["beuckelaer"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(137, "#9A5850"))
 
+# --- Bartholomeus van der Helst: after his self-portrait (1667, Rijksmuseum): long grey-brown hair, thin
+# moustache, a smiling face, loose white cravat, warm brown robe.
+g = P(SH, "#6A3E2A")
+g += P("M56,138 C46,110 52,80 70,66 L130,66 C148,80 154,110 144,138 C150,158 138,168 124,166 C126,138 124,100 100,96 C76,100 74,138 76,166 C62,168 50,158 56,138Z", "#8A7A68")
+for (x,y,sd) in [(58,124,3001),(56,150,3002),(142,124,3003),(144,150,3004)]:
+    g += P(blob(x, y, 9, 13, sd, .3, 9), "#8A7A68")
+g += P(NECK, "#E2BC9A")
+g += P("M90,148 C96,144 104,144 110,148 L114,170 C106,174 94,174 86,170Z", "#F2ECDE")
+g += P(FACE, "#E8C0A0")
+g += E(82, 118, 6, 3.5, "#E0907A") + E(118, 118, 6, 3.5, "#E0907A")
+g += P("M68,92 C66,70 80,58 100,58 C120,58 134,70 132,92 C124,80 112,74 100,74 C88,74 76,80 68,92Z", "#8A7A68")
+g += S("M80,94 C85,91 90,91 95,93", "#6A5A4A", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#6A5A4A", 2.2, .9)
+g += S("M88,128 C93,126 98,127 100,128 C102,127 107,126 112,128", "#6A5A4A", 1.8, .9)
+g += nose(116, "#C8907A")
+NEW["vanderhelst"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(135, "#B05A50"))
+
+# --- Pieter de Hooch: after the portrait of a young man in the Rijksmuseum (SK-A-181) that may be his
+# self-portrait: shoulder-length brown hair parted in the middle, clean-shaven, square white collar, black coat.
+g = P(SH, "#1E1C1C")
+g += P("M62,132 C54,108 58,82 72,68 L128,68 C142,82 146,108 138,132 C142,148 132,154 122,152 C124,132 122,102 100,98 C78,102 76,132 78,152 C68,154 58,148 62,132Z", "#5A3C26")
+g += P(NECK, "#E4BE9C")
+g += P("M66,152 L100,146 L134,152 L128,170 L100,164 L72,170Z", "#F4F0E8")
+g += S("M100,164 L100,174", "#C8C0B0", 2.2, .9)
+g += P(FACE, "#E8C4A2")
+g += P("M70,94 C66,70 82,58 100,58 C118,58 134,70 130,94 C126,80 112,72 100,70 C88,72 74,80 70,94Z", "#5A3C26")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.2, .9)
+g += nose(116, "#C8907A")
+NEW["dehooch"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A86058"))
+
+# --- Melchior d'Hondecoeter: after his portrait drawing for Houbraken's Schouwburg (Rijksmuseum
+# RP-T-1897-A-3432): a long light-brown curled wig, an older face, a loose white cravat; grey-blue coat.
+g = P(SH, "#4A5866")
+g += P("M54,140 C44,110 50,78 68,64 L132,64 C150,78 156,110 146,140 C152,160 140,172 126,170 C128,140 126,100 100,96 C74,100 72,140 74,170 C60,172 48,160 54,140Z", "#9A7656")
+for (x,y,sd) in [(58,112,3101),(56,138,3102),(60,162,3103),(142,112,3104),(144,138,3105),(140,162,3106)]:
+    g += P(blob(x, y, 10, 11, sd, .3, 9), "#9A7656")
+g += P(NECK, "#E6C2A2")
+g += P(blob(100, 160, 12, 12, 3107, .3, 12), "#F4F0E8")
+g += P(FACE, "#EAC6A6")
+g += P("M66,92 C64,68 80,56 100,56 C120,56 136,68 134,92 C124,78 112,72 100,72 C88,72 76,78 66,92Z", "#9A7656")
+g += S("M80,94 C85,91 90,91 95,93", "#9A7656", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#9A7656", 2.2, .9)
+g += nose(116, "#CC9478")
+NEW["hondecoeter"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

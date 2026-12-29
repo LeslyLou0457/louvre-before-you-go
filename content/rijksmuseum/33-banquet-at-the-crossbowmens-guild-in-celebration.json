@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-banquet-at-the-crossbowmens-guild-in-celebration",
+    "title": "Banquet at the Crossbowmen's Guild in Celebration of the Treaty of Münster",
+    "artist": "Bartholomeus van der Helst",
+    "year": "1648",
+    "image": "/images/rijksmuseum-banquet-at-the-crossbowmens-guild-in-celebration.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "232 × 547 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-2--83051231f37623a4692404315a9887fd"
+  },
+  "speakers": {
+    "vanderhelst": {
+      "name": "Bartholomeus van der Helst",
+      "kind": "artist",
+      "avatar": "vanderhelst"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-banquet-at-the-crossbowmens-guild-in-celebration-1",
+      "order": 1,
+      "title": "Peace at last",
+      "start": "n1",
+      "narrator": "vanderhelst",
+      "takeaway": "In 1648 Amsterdam's crossbowmen held a feast for the Treaty of Münster, which ended the long war with Spain. Van der Helst painted the guardsmen eating and drinking, two captains shaking hands for peace, and the guild's silver drinking horn going round. A poem on the drum says their weapons can now rest.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-2--83051231f37623a4692404315a9887fd",
+        "https://www.rijksmuseum.nl/en/story/banquet-treaty-of-munster",
+        "https://en.wikipedia.org/wiki/Banquet_of_the_Amsterdam_Civic_Guard_in_Celebration_of_the_Peace_of_M%C3%BCnster"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A long, loaded table. A crowd of guardsmen in their finest clothes eat, drink and raise their glasses.",
+          "voice": {
+            "speaker": "vanderhelst",
+            "kind": "imagined",
+            "text": "Everyone in their best clothes, and every face a real man. A party worth painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did the Treaty of Münster end?",
+          "choices": [
+            {
+              "label": "A plague",
+              "next": "b1a"
+            },
+            {
+              "label": "A war with England",
+              "next": "b1b"
+            },
+            {
+              "label": "The long war with Spain",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A treaty ends wars, not diseases.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "17th-century Amsterdam suffered plague.",
+            "truth": "The war with Spain.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "This treaty was with Spain.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Dutch and English were sea rivals.",
+            "truth": "The war with Spain.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. After years of negotiation the peace was signed, and the guardsmen could retire from active duty.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which gesture shows the peace?",
+          "choices": [
+            {
+              "label": "Two captains shaking hands",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A dove being set free",
+              "next": "b2b"
+            },
+            {
+              "label": "Swords being broken",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The captains of the civic guard shake hands as a sign of peace.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No dove here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Doves are a common symbol of peace.",
+            "truth": "A handshake.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Weapons are put to rest, not broken.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The poem speaks of laying weapons down.",
+            "truth": "A handshake.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is being passed around the table?",
+          "choices": [
+            {
+              "label": "A golden crown",
+              "next": "b3a"
+            },
+            {
+              "label": "The guild's silver drinking horn",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A treaty to sign",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No crown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Victories were sometimes shown with crowns.",
+            "truth": "The guild's silver drinking horn.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The captain at the head of the table holds the silver drinking horn of the crossbowmen's guild."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The treaty was signed elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The feast celebrates a treaty.",
+            "truth": "A silver drinking horn.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
