@@ -2463,6 +2463,20 @@ g += E(88, 104, 9, 7, "none") + S("M79,104 C79,98 97,98 97,104 C97,110 79,110 79
 g += nose(114, "#C8967C")
 NEW["kandinsky"] = (g, eyes(104, s=2.2, c="#3A3A44"), mouth(135, "#A86A62"))
 
+# --- Tarsila do Amaral: photographs of the 1920s and her self-portraits: glossy black hair
+# drawn tightly back from a middle parting, strong dark eyebrows, red lips, large drop
+# earrings; red coat (Self-portrait "Manteau rouge", 1923).
+g = P(SH, "#B8303A") + P(NECK, "#E6C2A0")
+g += "".join(P(blob(x, y, 13, 9, 1802 + i, .35, 9), c) for i, (x, y, c) in enumerate([(70, 168, "#9A2028"), (86, 176, "#C8404A"), (114, 176, "#C8404A"), (130, 168, "#9A2028")]))
+g += P(FACE, "#EAC6A4")
+g += P("M66,98 C60,60 82,44 100,44 C118,44 140,60 134,98 C130,78 118,66 100,66 C82,66 70,78 66,98Z", "#141012")
+g += S("M100,45 L100,66", "#3A3034", 1.6, .8) + S("M84,52 C90,50 96,50 99,52", "#3A3438", 1.2, .6) + S("M116,52 C110,50 104,50 101,52", "#3A3438", 1.2, .6)
+g += S("M78,95 C83,87 91,86 96,91", "#141012", 2.8, .95) + S("M104,91 C109,86 117,87 122,95", "#141012", 2.8, .95)
+g += E(69, 121, 2.6, 2.6, "#E8C25A") + E(69, 136, 3.4, 9, "#E8C25A") + E(131, 121, 2.6, 2.6, "#E8C25A") + E(131, 136, 3.4, 9, "#E8C25A")
+g += E(84, 118, 4.5, 2.8, "#D08A76") + E(116, 118, 4.5, 2.8, "#D08A76")
+g += nose(114, "#BC8A68")
+NEW["tarsila"] = (g, eyes(104, s=2.7, c="#1E1614"), mouth(134, "#B8202E"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

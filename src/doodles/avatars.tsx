@@ -481,6 +481,7 @@
 //   schiele      Egon Schiele, photographs of 1914: dark hair brushed up, gaunt face.
 //   delaunay     Robert Delaunay, portrait photograph of the 1910s: dark hair swept back in a wave.
 //   kandinsky    Wassily Kandinsky, photographs of the 1910s-20s: greying hair, pince-nez, short beard.
+//   tarsila      Tarsila do Amaral, 1920s photographs and self-portraits: sleek parted black hair, drop earrings, red coat.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
