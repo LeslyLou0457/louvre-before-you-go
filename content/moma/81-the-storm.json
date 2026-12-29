@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-the-storm",
+    "title": "The Storm",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "image": "/images/moma-the-storm.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "91.8 × 130.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80644"
+  },
+  "speakers": {
+    "munch": {
+      "name": "Edvard Munch",
+      "kind": "artist",
+      "avatar": "munch"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-the-storm-1",
+      "order": 1,
+      "title": "A real storm, a feeling storm",
+      "start": "n1",
+      "narrator": "munch",
+      "takeaway": "Munch painted The Storm in 1893 at Åsgårdstrand, a seaside town in Norway. An astronomer's team matched it to a real thunderstorm on the evening of 19 August 1893, identified the lit building as the Grand Hotel, and the single star as Arcturus. Women stand on the shore with hands pressed to their ears; one in white stands apart. It came to MoMA in 1974, partly as a gift of Mr. and Mrs. H. Irgens Larsen.",
+      "sources": [
+        "https://www.moma.org/collection/works/80644",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://de.wikipedia.org/wiki/Der_Sturm_(Munch)",
+        "https://www.smithsonianmag.com/science-nature/forensic-astronomer-tackles-three-more-munch-paintings-14643438/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A dark summer night. Trees bend in the wind behind a house with glowing windows. On the shore, women press their hands to their ears; one in white has stepped away from the rest.",
+          "voice": {
+            "speaker": "munch",
+            "kind": "imagined",
+            "text": "The wind howled that night. I painted the noise, and the fear."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Munch paint The Storm?",
+          "choices": [
+            {
+              "label": "In Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "In the mountains of Switzerland",
+              "next": "b1b"
+            },
+            {
+              "label": "In Åsgårdstrand, a Norwegian seaside town",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He spent time there, but this is a Norwegian shore.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many artists worked in Paris.",
+            "truth": "Åsgårdstrand, a seaside town in Norway.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No; it's by the sea.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Storms and dark skies.",
+            "truth": "Åsgårdstrand, a seaside town in Norway.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A summer resort for people from Oslo; the lit building is its Grand Hotel.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we know which night it shows?",
+          "choices": [
+            {
+              "label": "An astronomer matched it to a real storm",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Munch wrote the date on it",
+              "next": "b2b"
+            },
+            {
+              "label": "It's a made-up storm, so no one knows",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Weather reports put a strong thunderstorm there on 19 August 1893.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No; it was worked out much later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some artists dated their pictures exactly.",
+            "truth": "An astronomer matched it to a real storm.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A real storm was found to match.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Munch painted feelings, not reports.",
+            "truth": "An astronomer matched it to a real storm.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is the single bright star in the sky?",
+          "choices": [
+            {
+              "label": "The North Star",
+              "next": "b3a"
+            },
+            {
+              "label": "Arcturus",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Planet Venus",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A famous star, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The best-known star in the north.",
+            "truth": "Arcturus.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Its position fits about 9 p.m. on the night of the storm.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a planet: a star.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Venus is the brightest light at dusk.",
+            "truth": "Arcturus.",
+            "evidence": "Wikipedia (German); Smithsonian."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What are the women on the shore doing?",
+          "choices": [
+            {
+              "label": "Waving to a ship",
+              "next": "b4a"
+            },
+            {
+              "label": "Dancing",
+              "next": "b4b"
+            },
+            {
+              "label": "Pressing their hands to their ears",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Their hands are at their heads.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They stand at the water's edge.",
+            "truth": "Pressing their hands to their ears.",
+            "evidence": "Wikipedia (German); the photo."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Munch painted dances, but not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A summer night on the shore.",
+            "truth": "Pressing their hands to their ears.",
+            "evidence": "Wikipedia (German); the photo."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Shutting out the storm; one woman in white stands apart from the group."
+        }
+      }
+    }
+  ]
+}
