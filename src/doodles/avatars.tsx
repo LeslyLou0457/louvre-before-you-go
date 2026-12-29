@@ -508,6 +508,9 @@
 //   coorte       Adriaen Coorte, imagined portrait (no likeness survives): long brown curled wig, white cravat.
 //   vandevenne   Adriaen van de Venne, after his self-portrait engraved by Hollar: curly brown hair, high forehead, moustache, goatee.
 //   berckheyde   Gerrit Berckheyde, after Job Berckheyde's portrait (Frans Hals Museum): long dark hair, clean-shaven, broad white collar.
+//   metsu        Gabriël Metsu, after his self-portrait with his wife: broad black hat, long brown hair, thin moustache.
+//   saenredam    Pieter Saenredam, after Jacob van Campen's drawing (1628): tousled brown hair, clean-shaven, white ruff.
+//   beuckelaer   Joachim Beuckelaer, after his engraved portrait (RP-P-1907-353): balding, long pointed beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

@@ -2859,6 +2859,49 @@ g += S("M80,94 C85,91 90,91 95,93", "#3A2C22", 2.4, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9478")
 NEW["berckheyde"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
 
+# --- Gabriel Metsu: after his self-portrait with his wife (c. 1661): broad black hat, long brown hair,
+# thin moustache, a laughing face, brown coat with a small white collar.
+g = P(SH, "#6A4A32")
+g += P("M60,132 C52,110 58,88 70,76 L130,76 C142,88 148,110 140,132 C144,148 134,156 124,154 C126,134 124,104 100,100 C76,104 74,134 76,154 C66,156 56,148 60,132Z", "#5A3C26")
+g += P(NECK, "#E6C0A0")
+g += P("M84,150 C92,146 108,146 116,150 L112,162 C104,158 96,158 88,162Z", "#F4F0E8")
+g += P(FACE, "#EAC4A2")
+g += E(82, 118, 6, 3.5, "#E0907A") + E(118, 118, 6, 3.5, "#E0907A")
+g += P("M50,78 C62,68 82,64 100,64 C118,64 138,68 150,78 C136,86 118,84 100,84 C82,84 64,86 50,78Z", "#1A1818")
+g += P("M70,74 C68,52 84,44 100,44 C118,44 134,52 130,74 C112,78 88,78 70,74Z", "#222020")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.4, .9)
+g += S("M88,128 C93,126 98,127 100,128 C102,127 107,126 112,128", "#4A3220", 2.0, .9)
+g += nose(116, "#CC9478")
+NEW["metsu"] = (g, eyes(104, s=2.3, c="#2A2420"), mouth(135, "#B05A50"))
+
+# --- Pieter Saenredam: after Jacob van Campen's drawing of him (1628): short tousled brown hair,
+# clean-shaven, a pleated white ruff, plain dark doublet.
+g = P(SH, "#3A3430")
+g += P(NECK, "#E4BE9E")
+g += P(blob(100, 150, 30, 9, 2901, .2, 18), "#F4F0E8")
+g += S("M76,150 C88,146 112,146 124,150", "#D8D0C0", 1.6, .8)
+g += P(FACE, "#E8C4A4")
+g += P("M68,96 C62,70 78,56 100,56 C122,56 138,70 132,96 C128,84 118,76 108,74 C100,78 90,76 84,74 C76,80 70,88 68,96Z", "#7A5A3A")
+for (x,y,sd) in [(76,66,2902),(96,58,2903),(116,62,2904),(130,80,2905)]:
+    g += P(blob(x, y, 9, 8, sd, .35, 9), "#7A5A3A")
+g += S("M80,94 C85,91 90,91 95,93", "#5A4028", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#5A4028", 2.2, .9)
+g += nose(116, "#C8907A")
+NEW["saenredam"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#A86058"))
+
+# --- Joachim Beuckelaer: after his portrait in Hondius's 1610 series of Netherlandish painters (Rijksmuseum
+# RP-P-1907-353): balding, short dark hair, long pointed beard and moustache, small white collar.
+g = P(SH, "#2E2A28")
+g += P(NECK, "#DDB894")
+g += P("M86,150 C94,146 106,146 114,150 L110,160 C104,156 96,156 90,160Z", "#F4F0E8")
+g += P(FACE, "#E0BA98")
+g += P(blob(71, 98, 5, 12, 2911, .25, 9), "#3A2E26") + P(blob(129, 98, 5, 12, 2912, .25, 9), "#3A2E26")
+g += P("M72,122 C76,140 90,148 100,174 C110,148 124,140 128,122 C120,132 110,136 100,136 C90,136 80,132 72,122Z", "#4A3A30")
+g += P("M84,129 C90,123 100,125 100,127 C100,125 110,123 116,129 C110,132 104,131 100,131 C96,131 90,132 84,129Z", "#4A3A30")
+g += S("M80,94 C85,90 90,90 95,93", "#3A2E26", 2.4, .9) + S("M105,93 C110,90 115,90 120,94", "#3A2E26", 2.4, .9)
+g += S("M84,80 C92,78 108,78 116,80", "#C8A080", 1.4, .5)
+g += nose(116, "#C08A70")
+NEW["beuckelaer"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(137, "#9A5850"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

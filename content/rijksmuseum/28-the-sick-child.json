@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-sick-child",
+    "title": "The Sick Child",
+    "artist": "Gabriël Metsu",
+    "year": "c. 1664 – c. 1666",
+    "image": "/images/rijksmuseum-the-sick-child.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "32.2 × 27.2 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3059--67c2d3403b3d016bcf2a31c80d14af94"
+  },
+  "speakers": {
+    "metsu": {
+      "name": "Gabriël Metsu",
+      "kind": "artist",
+      "avatar": "metsu"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-sick-child-1",
+      "order": 1,
+      "title": "A mother's lap",
+      "start": "n1",
+      "narrator": "metsu",
+      "takeaway": "Around the plague years of the 1660s, when the disease killed one in ten people in Amsterdam, Gabriël Metsu painted a mother holding her listless child on her lap. Their pose recalls a Pietà, Mary with the dead Christ, and the picture of the Crucifixion on the wall echoes the suffering in the room.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3059--67c2d3403b3d016bcf2a31c80d14af94",
+        "https://www.rijksmuseum.nl/en/story/sick-child",
+        "https://en.wikipedia.org/wiki/The_Sick_Child_(Metsu)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A mother in a red skirt leans over the pale child lying across her lap. The child stares past us.",
+          "voice": {
+            "speaker": "metsu",
+            "kind": "imagined",
+            "text": "A small room, a sick child, a mother who will not look away."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What had just struck Amsterdam?",
+          "choices": [
+            {
+              "label": "A great flood",
+              "next": "b1a"
+            },
+            {
+              "label": "The plague, which killed about one in ten people",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A war with Spain",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Floods were a Dutch fear, but this was disease.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Amsterdam lies below sea level.",
+            "truth": "The plague.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Plague raged in Amsterdam in 1663 and the years after, killing about a tenth of the population.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The threat in this room is disease.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Dutch fought Spain for decades.",
+            "truth": "The plague.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous image does their pose recall?",
+          "choices": [
+            {
+              "label": "The Pietà: Mary holding the dead Christ on her lap",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Last Supper",
+              "next": "b2b"
+            },
+            {
+              "label": "Venus and Cupid",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The mother cradles the child on her lap like the Virgin Mary with the body of Jesus.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Another Christian scene, but not this pose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch painters knew many Bible scenes.",
+            "truth": "The Pietà.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A mother and child, but a pagan one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is also a mother and a child.",
+            "truth": "The Pietà.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What hangs on the wall behind them?",
+          "choices": [
+            {
+              "label": "A mirror",
+              "next": "b3a"
+            },
+            {
+              "label": "A portrait of the father",
+              "next": "b3b"
+            },
+            {
+              "label": "A picture of Christ on the cross",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a mirror.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch rooms often had mirrors.",
+            "truth": "A picture of Christ on the cross.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No father appears.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Family portraits hung in many homes.",
+            "truth": "Christ on the cross.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It echoes the suffering in the room below."
+        }
+      }
+    }
+  ]
+}

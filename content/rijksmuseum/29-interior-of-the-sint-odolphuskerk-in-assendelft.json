@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-interior-of-the-sint-odolphuskerk-in-assendelft",
+    "title": "Interior of the Sint-Odolphuskerk in Assendelft",
+    "artist": "Pieter Jansz Saenredam",
+    "year": "1649",
+    "image": "/images/rijksmuseum-interior-of-the-sint-odolphuskerk-in-assendelft.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "49.6 × 75 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-217--ece748ca3c45cc2167022acebca268ca"
+  },
+  "speakers": {
+    "saenredam": {
+      "name": "Pieter Saenredam",
+      "kind": "artist",
+      "avatar": "saenredam"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-interior-of-the-sint-odolphuskerk-in-assendelft-1",
+      "order": 1,
+      "title": "Measured light",
+      "start": "n1",
+      "narrator": "saenredam",
+      "takeaway": "Saenredam painted plain, whitewashed church interiors from careful measurements and drawings made on the spot, so that every line obeys the rules of perspective. This church stood in Assendelft, the village where he was born.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-217--ece748ca3c45cc2167022acebca268ca",
+        "https://www.rijksmuseum.nl/en/story/interior-saint-odulphus-church",
+        "https://en.wikipedia.org/wiki/Pieter_Jansz._Saenredam"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bright white church, almost empty. Tall columns, a wooden pulpit, and stone slabs in the floor.",
+          "voice": {
+            "speaker": "saenredam",
+            "kind": "imagined",
+            "text": "First I measure, then I draw, then I paint. Every column must stand true."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Saenredam make his churches look so real?",
+          "choices": [
+            {
+              "label": "He traced a projection from a camera obscura",
+              "next": "b1a"
+            },
+            {
+              "label": "He painted from memory, years later",
+              "next": "b1b"
+            },
+            {
+              "label": "He measured the building and used strict perspective",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No such claim for him in these sources.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some think Dutch painters used optical devices.",
+            "truth": "Measurements on site and strict perspective.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He worked from careful on-site drawings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often worked in the studio, far from their subject.",
+            "truth": "Measurements and drawings made on the spot.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He drew and measured on site, then built the painting so that the lines meet at one point, creating deep space.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was Assendelft special to him?",
+          "choices": [
+            {
+              "label": "He was born there",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He designed this church himself",
+              "next": "b2b"
+            },
+            {
+              "label": "He was married there",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Saenredam was born in Assendelft, the son of the printmaker Jan Saenredam.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He painted buildings; he did not design them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He knew architecture very well.",
+            "truth": "Assendelft was his birthplace.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No record of that here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Churches mark family events.",
+            "truth": "He was born in the village.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did Saenredam mostly paint?",
+          "choices": [
+            {
+              "label": "Stormy seas and ships",
+              "next": "b3a"
+            },
+            {
+              "label": "Church interiors and other buildings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Portraits of churchgoers",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Other Dutch painters did; he did not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Sea pictures were hugely popular in his time.",
+            "truth": "Church interiors and buildings.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He specialised in architecture, above all white church interiors such as St Bavo's in Haarlem and this one."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "People are small here; the building is the subject.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A few small figures appear in the church.",
+            "truth": "Architecture, mostly church interiors.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
