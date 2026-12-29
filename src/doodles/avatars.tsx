@@ -529,6 +529,7 @@
 //   cuyp         Aelbert Cuyp, after Maurin's 19th-century lithograph (RP-P-OB-40.629): long brown hair, lace collar.
 //   lucas        Lucas van Leyden, after Stock's engraving of his painted self-portrait (RP-P-H-H-1250): black beret.
 //   jacobcornelisz Jacob Cornelisz van Oostsanen, after the Rijksmuseum portrait SK-A-1405: huge black beret, fur collar.
+//   scorel       Jan van Scorel, after the Lampsonius print attributed to Wierix (RP-P-1907-610): flat cap, coif, fur.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

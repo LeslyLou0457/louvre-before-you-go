@@ -3162,6 +3162,21 @@ g += P(blob(88, 46, 20, 9, 363, .2, 7), "#141214") + P(blob(66, 70, 12, 14, 364,
 g += nose(116, "#C48A6C")
 NEW["jacobcornelisz"] = (g, eyes(104, s=2.4, c="#4A5048"), mouth(132, "#B86A5E"))
 
+# --- Jan van Scorel: Lampsonius portrait print attributed to Johannes Wierix, 1572 (Rijksmuseum
+# RP-P-1907-610), after Antonis Mor's portrait. Older, clean-shaven, long face; a flat cleric's cap
+# (he was a canon) over a close coif framing the face and tied under the chin; wide fur collar.
+g = P(SH, "#3A3430") + P("M56,166 C62,146 80,142 96,152 L96,186 L58,186Z", "#8A6A48") + P("M144,166 C138,146 120,142 104,152 L104,186 L142,186Z", "#8A6A48")
+g += P(NECK, "#DDB094")
+g += P("M64,104 C62,74 80,58 100,58 C120,58 138,74 136,104 C136,128 124,146 100,148 C76,146 64,128 64,104Z", "#D9D2C4")
+g += P(FACE, "#E6BC9C")
+g += S("M80,90 C85,88 91,88 95,90", "#5A4636", 2.0, .8) + S("M105,90 C109,88 115,88 120,90", "#5A4636", 2.0, .8)
+g += S("M84,128 C88,132 92,134 96,134", "#B9876C", 1.2, .5) + S("M116,128 C112,132 108,134 104,134", "#B9876C", 1.2, .5)
+# the flat cap
+g += P("M60,72 C62,56 80,48 100,48 C120,48 138,56 140,72 C128,68 114,66 100,66 C86,66 72,68 60,72Z", "#2A2626")
+g += P("M70,66 C72,58 86,54 100,54 C114,54 128,58 130,66 C120,70 80,70 70,66Z", "#3A3434")
+g += nose(116, "#C48A6C")
+NEW["scorel"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(132, "#B06A5E"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
