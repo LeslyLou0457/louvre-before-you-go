@@ -2671,6 +2671,51 @@ g += E(82, 124, 5, 3, "#D89C86") + E(118, 124, 5, 3, "#D89C86")
 g += nose(116, "#C49274")
 NEW["dechirico"] = (g, eyes(104, s=2.4, c="#3A3430"), mouth(138, "#A06058"))
 
+# ---- Van Gogh Museum narrators (December 2026; sheet in museums/van-gogh/design/heads/) ----
+# --- Theo van Gogh: photograph by Woodbury & Page, Amsterdam, 1889 (Van Gogh Museum; Commons
+# "Theo van Gogh (1888).png"). Short wavy hair brushed up off the forehead, full moustache, clean
+# chin, high white stand collar, dark tie and dark coat. (Black-and-white photo: the light
+# reddish-brown hair is a reading, not a documented colour.)
+g = P(SH, "#2B2A30") + P(NECK, "#EFCDB0")
+g += P("M78,148 L100,178 L122,148 L142,186 L58,186Z", "#2B2A30") + P("M85,149 L100,176 L115,149Z", "#F4F0E8")
+g += P("M84,150 Q100,158 116,150 L115,138 Q100,147 85,138Z", "#F4F0E8") + S("M86,140 Q100,149 114,140", "#CFC8BC", 1.4, .8)
+g += P("M95,151 L100,172 L105,151 L100,155Z", "#1E1D22")
+g += P(blob(70, 98, 4, 9, 611, .14, 8), "#A9683E") + P(blob(130, 98, 4, 9, 612, .14, 8), "#A9683E")
+g += P(FACE, "#F1D0B2")
+# hair: brushed up into a soft wave above the brow
+g += P("M70,90 C66,66 82,50 102,50 C122,50 136,64 130,90 C126,78 118,70 104,70 C92,68 78,74 70,90Z", "#A9683E")
+g += P(blob(92, 56, 16, 8, 613, .14, 8), "#B97646") + P(blob(112, 55, 14, 7, 614, .14, 8), "#B97646")
+g += S("M84,60 q8,-6 16,-2 M104,58 q8,-4 14,2", "#8A5230", 2, .8)
+# moustache: full, turned down at the ends; chin clean
+g += P("M84,128 C88,119 96,119 100,122 C104,119 112,119 116,128 C112,131 106,128 100,127 C94,128 88,131 84,128Z", "#9A5E38")
+g += S("M81,98 C85,96 90,96 93,98", "#8A5230", 2.2, .9) + S("M107,98 C110,96 115,96 119,98", "#8A5230", 2.2, .9)
+g += E(84, 113, 5, 3.4, "#EBA694") + E(116, 113, 5, 3.4, "#EBA694")
+g += nose(114, "#D29478")
+NEW["theo"] = (g, eyes(104, c="#3A4A58"), mouth(132, "#B8503E"))
+
+# --- Jo van Gogh-Bonger: photograph by Woodbury & Page, Amsterdam, c. 1889 (Van Gogh Museum; Commons
+# "Jo van Gogh-Bonger, by Woodbury and Page.jpg"). Dark hair piled up on top with a short fringe
+# swept to one side, dark high-collared dress with a lace edge, a small flower brooch at the
+# throat, big round covered buttons. (Black-and-white photo: dark brown hair is a reading.)
+g = P(SH, "#2C2A33") + P("M88,146 Q100,152 112,146 L110,136 Q100,142 90,136Z", "#2C2A33")
+g += S("M90,138 Q100,144 110,138", "#E8E2D8", 2.2, .9)
+g += P(NECK, "#F0CFB6")
+g += P("M84,148 Q100,156 116,148 L140,186 L60,186Z", "#2C2A33")
+g += P("M86,134 Q100,144 114,134 L115,152 Q100,160 85,152Z", "#2C2A33") + S("M86,135 Q100,145 114,135", "#E8E2D8", 2.2, .9)
+g += E(100, 156, 4.2, 4.2, "#F4F0E8") + E(100, 156, 1.8, 1.8, "#C9A64A")
+g += E(124, 168, 7, 6, "#3C3A44") + E(118, 182, 7, 6, "#3C3A44")
+g += P(blob(71, 98, 4, 8, 621, .14, 8), "#3A2A22") + P(blob(129, 98, 4, 8, 622, .14, 8), "#3A2A22")
+g += P(FACE, "#F2D2BA")
+# hair: a soft piled top knot and a fringe swept to her left
+g += P(blob(100, 50, 30, 18, 623, .12, 10), "#3A2A22")
+g += P("M70,92 C66,66 84,56 102,56 C120,56 134,66 130,92 C124,80 116,76 106,76 C100,82 86,84 76,84 C73,86 71,89 70,92Z", "#3A2A22")
+g += P("M78,84 C86,78 98,74 108,76 C100,82 90,86 80,88Z", "#4A362A")
+g += S("M88,44 q10,-6 22,0 M84,54 q16,-8 32,0", "#5A4434", 2, .7)
+g += S("M81,98 C85,96.5 90,96.5 93,98", "#3A2A22", 2, .9) + S("M107,98 C110,96.5 115,96.5 119,98", "#3A2A22", 2, .9)
+g += E(84, 116, 5, 3.4, "#EFA9A0") + E(116, 116, 5, 3.4, "#EFA9A0")
+g += nose(115, "#D49A82")
+NEW["jo"] = (g, eyes(104, c="#3A3430"), mouth(128, "#C25A50"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
