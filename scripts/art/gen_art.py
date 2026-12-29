@@ -2562,6 +2562,18 @@ g += S("M79,94 C84,91 90,91 95,93", "#7A4028", 2.6, .9) + S("M105,93 C110,91 116
 g += nose(114, "#C6967A")
 NEW["ensor"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(136, "#A06058"))
 
+# --- Juan Gris: photographs of the 1910s-20s (e.g. by Man Ray, 1922): thick dark wavy hair,
+# broad clean-shaven face with olive skin, dark eyes; white shirt, dark jacket.
+g = P(SH, "#2E3036") + P("M88,166 L100,180 L112,166 L110,184 L90,184Z", "#F0ECE4")
+g += P(NECK, "#C8A07A")
+g += P(FACE, "#D2AA84")
+g += P("M64,96 C56,58 80,40 102,40 C126,40 146,58 136,96 C134,76 124,64 108,62 C102,70 86,70 80,64 C72,72 66,84 64,96Z", "#1E1816")
+g += P(blob(80, 52, 12, 7, 2101, .2, 9), "#1E1816") + P(blob(100, 47, 14, 7, 2102, .2, 9), "#1E1816") + P(blob(120, 52, 12, 7, 2103, .2, 9), "#1E1816")
+g += S("M79,94 C84,90 90,90 95,93", "#1E1816", 3.0, .95) + S("M105,93 C110,90 116,90 121,94", "#1E1816", 3.0, .95)
+g += E(83, 118, 4.5, 2.8, "#C08A70") + E(117, 118, 4.5, 2.8, "#C08A70")
+g += nose(114, "#B08460")
+NEW["gris"] = (g, eyes(104, s=2.8, c="#1A1412"), mouth(135, "#9A5A50"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
