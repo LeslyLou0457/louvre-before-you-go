@@ -486,6 +486,7 @@
 //   rivera       Diego Rivera, 1920s-30s photographs: heavy-set, round face, big heavy-lidded eyes, swept-back dark hair.
 //   miro         Joan Miró, 1920s-30s photographs: round face, dark hair combed back, clean-shaven, neat suit.
 //   brancusi     Constantin Brancusi, 1920s-50s studio photographs: bushy grey hair, long full beard, white smock.
+//   balla        Giacomo Balla, 1910s photographs: moustache, short pointed beard; Futurist "antineutral" clothes.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

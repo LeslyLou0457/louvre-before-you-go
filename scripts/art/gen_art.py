@@ -2534,6 +2534,19 @@ g += S("M78,93 C84,88 91,88 96,92", "#8A8680", 4.0, .95) + S("M104,92 C109,88 11
 g += nose(114, "#B48A6A")
 NEW["brancusi"] = (g, eyes(104, s=2.6, c="#2A2420"), mouth(137, "#9A6A60"))
 
+# --- Giacomo Balla: photographs of the 1910s: dark hair brushed up, neat moustache and short
+# pointed beard; dressed in his own Futurist "antineutral" clothes (bright, clashing colours).
+g = P(SH, "#E8B020") + P("M72,184 C74,174 80,168 88,164 L100,184Z", "#D8402A") + P("M128,184 C126,174 120,168 112,164 L100,184Z", "#2A7AB8")
+g += P("M94,166 L100,174 L106,166 L108,184 L92,184Z", "#1E8A4A")
+g += P(NECK, "#E0BC98")
+g += P(FACE, "#E6C4A0")
+g += P("M66,90 C62,58 82,42 100,42 C120,42 140,56 134,90 C130,72 120,62 104,60 C88,60 76,66 70,78 C68,82 67,86 66,90Z", "#3A2E28")
+g += P("M88,140 C92,156 96,166 100,170 C104,166 108,156 112,140 C108,146 104,148 100,148 C96,148 92,146 88,140Z", "#4A3A32")
+g += P("M84,128 C90,123 100,125 100,126 C100,125 110,123 116,128 C110,131 104,130 100,130 C96,130 90,131 84,128Z", "#4A3A32")
+g += S("M79,94 C84,90 90,90 95,93", "#3A2E28", 2.6, .9) + S("M105,93 C110,90 116,90 121,94", "#3A2E28", 2.6, .9)
+g += nose(114, "#C29274")
+NEW["balla"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#A06058"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

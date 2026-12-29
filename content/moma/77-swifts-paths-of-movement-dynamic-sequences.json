@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-swifts-paths-of-movement-dynamic-sequences",
+    "title": "Swifts: Paths of Movement + Dynamic Sequences",
+    "artist": "Giacomo Balla",
+    "year": "1913",
+    "image": "/images/moma-swifts-paths-of-movement-dynamic-sequences.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "96.8 × 120 cm",
+    "museumUrl": "https://www.moma.org/collection/works/79347"
+  },
+  "speakers": {
+    "balla": {
+      "name": "Giacomo Balla",
+      "kind": "artist",
+      "avatar": "balla"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-swifts-paths-of-movement-dynamic-sequences-1",
+      "order": 1,
+      "title": "Birds caught in motion",
+      "start": "n1",
+      "narrator": "balla",
+      "takeaway": "In Swifts (1913) Giacomo Balla, a leader of Italian Futurism, paints swifts flying again and again in overlapping positions, so their wingbeats become waves across the canvas. The trick of painting successive positions at once owes much to Étienne-Jules Marey's multiple-exposure photographs; Balla had used it a year earlier in Dynamism of a Dog on a Leash.",
+      "sources": [
+        "https://www.moma.org/collection/works/79347",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Giacomo_Balla",
+        "https://eprints.whiterose.ac.uk/id/eprint/118428/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Dozens of dark wing shapes flicker across the canvas in long curving waves. They are not dozens of birds: they are a few swifts, painted in many positions at once.",
+          "voice": {
+            "speaker": "balla",
+            "kind": "imagined",
+            "text": "Painting one frozen moment was not enough. I wanted the whole flight."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which art movement did Balla help lead?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b1a"
+            },
+            {
+              "label": "Futurism",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Surrealism",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He learned from Divisionism, but he was a Futurist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flickering, light-filled brushwork.",
+            "truth": "Futurism.",
+            "evidence": "Wikipedia; White Rose paper."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He signed the Futurist Manifesto in 1910; Futurists wanted to paint speed and movement.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That came in the 1920s, in Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The picture looks dreamlike.",
+            "truth": "Futurism.",
+            "evidence": "Wikipedia; White Rose paper."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How does Balla show the birds moving?",
+          "choices": [
+            {
+              "label": "With speed lines, like a comic",
+              "next": "b2a"
+            },
+            {
+              "label": "By blurring everything",
+              "next": "b2b"
+            },
+            {
+              "label": "By painting each bird in many positions at once",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Close, but the birds themselves repeat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Comics show motion with lines.",
+            "truth": "He paints each bird in many positions at once.",
+            "evidence": "Wikipedia; White Rose paper."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The shapes are crisp, just repeated.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fast things look blurry.",
+            "truth": "He paints each bird in many positions at once.",
+            "evidence": "Wikipedia; White Rose paper."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Successive positions overlap, so a few birds become a wave of wings.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whose photographs inspired this way of painting motion?",
+          "choices": [
+            {
+              "label": "Étienne-Jules Marey's",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Ansel Adams's",
+              "next": "b3b"
+            },
+            {
+              "label": "Alfred Stieglitz's",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. His multiple-exposure \"chronophotographs\", including studies of birds in flight.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He photographed still landscapes, decades later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous photographer at MoMA.",
+            "truth": "Étienne-Jules Marey's.",
+            "evidence": "White Rose paper; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A pioneer, but not of motion studies.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another early modern photographer.",
+            "truth": "Étienne-Jules Marey's.",
+            "evidence": "White Rose paper; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which earlier Balla painting uses the same trick?",
+          "choices": [
+            {
+              "label": "The Starry Night",
+              "next": "b4a"
+            },
+            {
+              "label": "Dynamism of a Dog on a Leash",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Unique Forms of Continuity in Space",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That's Van Gogh, also at MoMA.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Swirling movement.",
+            "truth": "Dynamism of a Dog on a Leash.",
+            "evidence": "Wikipedia; White Rose paper."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. In 1912 he painted a little dog's legs, and its swinging leash, in many positions at once."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That bronze is by his pupil Boccioni.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another Futurist icon at MoMA.",
+            "truth": "Dynamism of a Dog on a Leash.",
+            "evidence": "Wikipedia; White Rose paper."
+          }
+        }
+      }
+    }
+  ]
+}
