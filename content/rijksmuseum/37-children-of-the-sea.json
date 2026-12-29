@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-children-of-the-sea",
+    "title": "Children of the Sea",
+    "artist": "Jozef Israëls",
+    "year": "1872",
+    "image": "/images/rijksmuseum-children-of-the-sea.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "48.5 × 93.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-2382--98cc90bcb55dfc39dda04341bc8414c1"
+  },
+  "speakers": {
+    "israels": {
+      "name": "Jozef Israëls",
+      "kind": "artist",
+      "avatar": "israels"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-children-of-the-sea-1",
+      "order": 1,
+      "title": "Play with a warning",
+      "start": "n1",
+      "narrator": "israels",
+      "takeaway": "Jozef Israëls painted a fisherman's children playing with a toy boat in the surf. It looks charming, but it carries a message: the eldest boy already carries a little one on his back, and the boat hints at the hard life at sea that waits for them. Israëls first painted the subject in 1863, and it was so popular that he repeated it often.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-2382--98cc90bcb55dfc39dda04341bc8414c1",
+        "https://www.rijksmuseum.nl/en/story/children-sea-israels",
+        "https://en.wikipedia.org/wiki/Children_of_the_Sea_(painting)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four children wade in the shallow sea. The biggest boy carries a smaller child on his back; a toy sailing boat floats beside them.",
+          "voice": {
+            "speaker": "israels",
+            "kind": "imagined",
+            "text": "A happy game in the surf. But look again at what they are playing with."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose children are they?",
+          "choices": [
+            {
+              "label": "A rich merchant's, on holiday",
+              "next": "b1a"
+            },
+            {
+              "label": "A fisherman's",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A sea captain's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Their clothes are ragged.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Beach holidays became popular in the 1800s.",
+            "truth": "A fisherman's children.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Poor children in worn working clothes, playing where their father works.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The sea, yes, but a poor fisherman's family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The toy is a sailing ship.",
+            "truth": "A fisherman's children.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the toy boat stand for?",
+          "choices": [
+            {
+              "label": "A dream of becoming rich",
+              "next": "b2a"
+            },
+            {
+              "label": "Nothing: it is only a toy",
+              "next": "b2b"
+            },
+            {
+              "label": "The hard life at sea waiting for them",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The painting points the other way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ships brought wealth to the Dutch.",
+            "truth": "The hard life at sea that awaits them.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The museum reads a message in it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children do just play.",
+            "truth": "The hardships of a life at sea.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Behind the charm lies a serious message about the hardships of fisherfolk, a world Israëls painted again and again.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was this the only time he painted the subject?",
+          "choices": [
+            {
+              "label": "No: he first painted it in 1863 and repeated it often",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it is unique",
+              "next": "b3b"
+            },
+            {
+              "label": "No: but the others were painted by his pupils",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The subject became so popular that Israëls painted it again and again."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There are many versions.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous paintings are often one of a kind.",
+            "truth": "He repeated it many times.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He repeated it himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Workshops often made copies.",
+            "truth": "Israëls repeated the subject himself.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

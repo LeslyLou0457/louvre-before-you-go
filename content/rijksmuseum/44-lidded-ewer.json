@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-lidded-ewer",
+    "title": "Lidded Ewer",
+    "artist": "Adam van Vianen",
+    "year": "1614",
+    "image": "/images/rijksmuseum-lidded-ewer.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Silver gilt",
+    "dimensions": "25 × 14 × 9 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/BK-1976-75--6fe2c6314868981d9cea106077e10c88"
+  },
+  "speakers": {
+    "vanvianen": {
+      "name": "Adam van Vianen",
+      "kind": "artist",
+      "avatar": "vanvianen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-lidded-ewer-1",
+      "order": 1,
+      "title": "Silver like whipped cream",
+      "start": "n1",
+      "narrator": "vanvianen",
+      "takeaway": "In 1614 the Utrecht silversmith Adam van Vianen made this gilded silver ewer for the Amsterdam silversmiths' guild, in memory of his brother Paul. It is the most famous piece of the soft, melting auricular style the brothers developed, and painters such as Rembrandt's circle soon put it in their pictures.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/BK-1976-75--6fe2c6314868981d9cea106077e10c88",
+        "https://www.rijksmuseum.nl/en/story/lidded-ewer",
+        "https://en.wikipedia.org/wiki/Adam_van_Vianen",
+        "https://canon.codart.nl/artwork/lidded-ewer/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small gold-coloured jug, only 25 cm tall. Its whole body seems to melt and flow.",
+          "voice": {
+            "speaker": "vanvianen",
+            "kind": "imagined",
+            "text": "One silver jug, made in memory of my brother."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is this style called?",
+          "choices": [
+            {
+              "label": "Rococo",
+              "next": "b1a"
+            },
+            {
+              "label": "Gothic",
+              "next": "b1b"
+            },
+            {
+              "label": "The auricular style",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Rococo came over a century later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is just as curvy.",
+            "truth": "The auricular style.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Gothic is pointed and spiky, not melting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gothic metalwork is famous too.",
+            "truth": "The auricular style.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Soft, folded, flowing forms. This ewer is its most famous example. Adam and his brother Paul developed the style.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was the ewer made?",
+          "choices": [
+            {
+              "label": "As a wedding gift for a prince",
+              "next": "b2a"
+            },
+            {
+              "label": "To remember his brother Paul, who had died the year before",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "As a sample to join the Amsterdam guild",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No prince involved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gilded silver was a royal gift.",
+            "truth": "In memory of his brother Paul, for the Amsterdam silversmiths' guild.",
+            "evidence": "Wikipedia; CODART."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The Amsterdam silversmiths' guild ordered it in memory of Paul, though neither brother belonged to that guild.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Adam was based in Utrecht and was not a member.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Craftsmen made masterpieces to join guilds.",
+            "truth": "The guild ordered it in memory of Paul.",
+            "evidence": "Wikipedia; CODART."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where else can you spot this ewer?",
+          "choices": [
+            {
+              "label": "In paintings by Rembrandt's circle and other Golden Age painters",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "On Dutch coins",
+              "next": "b3b"
+            },
+            {
+              "label": "Nowhere: it was hidden for centuries",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Its strange shape was recognised at once, and painters such as Pieter Lastman and his pupil Rembrandt put it in their pictures."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not on coins.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Famous objects sometimes appear on money.",
+            "truth": "In paintings of the time.",
+            "evidence": "Wikipedia; CODART."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was famous straight away.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many treasures were hidden.",
+            "truth": "Painters copied it into their pictures.",
+            "evidence": "Wikipedia; CODART."
+          }
+        }
+      }
+    }
+  ]
+}

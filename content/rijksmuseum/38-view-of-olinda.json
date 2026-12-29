@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-view-of-olinda",
+    "title": "View of Olinda, Brazil",
+    "artist": "Frans Jansz Post",
+    "year": "1662",
+    "image": "/images/rijksmuseum-view-of-olinda.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "107.5 × 172.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-742--10e90773f58752273e0118fe83c3dc16"
+  },
+  "speakers": {
+    "post": {
+      "name": "Frans Post",
+      "kind": "artist",
+      "avatar": "post"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-view-of-olinda-1",
+      "order": 1,
+      "title": "Brazil from memory",
+      "start": "n1",
+      "narrator": "post",
+      "takeaway": "Frans Post sailed to Brazil in the 1630s with the Dutch, who had seized part of it from the Portuguese. In 1662 he painted the ruined cathedral of Olinda, damaged in the Dutch conquest, with a foreground full of anteaters, sloths and monkeys, in its original frame carved with animals.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-742--10e90773f58752273e0118fe83c3dc16",
+        "https://www.rijksmuseum.nl/en/story/view-of-olinda-frans-post",
+        "https://en.wikipedia.org/wiki/View_of_Olinda_(Post)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A ruined white church on a hill. In the jungle below: a monkey, a sloth, an anteater and tropical plants.",
+          "voice": {
+            "speaker": "post",
+            "kind": "imagined",
+            "text": "I sailed to Brazil as a young man. Years later, back home, I painted it again."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When did Post paint this?",
+          "choices": [
+            {
+              "label": "On the spot in Brazil, in one afternoon",
+              "next": "b1a"
+            },
+            {
+              "label": "Before he ever went to Brazil, from travellers' tales",
+              "next": "b1b"
+            },
+            {
+              "label": "In 1662, many years after his Brazil voyage",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not on the spot.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks observed from life.",
+            "truth": "Years later, at home in the Netherlands.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He had been there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Europeans painted lands they never saw.",
+            "truth": "He had travelled there, and painted this years later.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He went out with the Dutch in the 1630s and painted this long after returning home.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is the cathedral in ruins?",
+          "choices": [
+            {
+              "label": "It was damaged when the Dutch conquered the region",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "An earthquake",
+              "next": "b2b"
+            },
+            {
+              "label": "It was never finished",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Dutch seized this part of Brazil from the Portuguese, and the cathedral was badly damaged.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "War, not nature.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ruins are often left by earthquakes.",
+            "truth": "The Dutch conquest damaged it.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was damaged, not unfinished.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Ruins and building sites can look alike.",
+            "truth": "Damaged in the Dutch conquest.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is special about the frame?",
+          "choices": [
+            {
+              "label": "It is solid gold",
+              "next": "b3a"
+            },
+            {
+              "label": "It is the original 17th-century frame, carved with animals",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was added in the 20th century",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It is carved wood.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Grand frames are often gilded.",
+            "truth": "It is the original frame, decorated with animals and nature.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The animal theme of the painting continues on the frame. Post may even have designed it, but its maker is not known for sure."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is original.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old paintings got new frames.",
+            "truth": "The 17th-century frame survives with the painting.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

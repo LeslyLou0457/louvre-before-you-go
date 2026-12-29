@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-gallant-conversation-known-as-the-paternal-admonition",
+    "title": "Gallant Conversation, Known as 'The Paternal Admonition'",
+    "artist": "Gerard ter Borch",
+    "year": "c. 1654 – c. 1655",
+    "image": "/images/rijksmuseum-gallant-conversation-known-as-the-paternal-admonition.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "70 × 72.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-404--c7e6ee5e46db1ef891d311eff9f9b27e"
+  },
+  "speakers": {
+    "terborch": {
+      "name": "Gerard ter Borch",
+      "kind": "artist",
+      "avatar": "terborch"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-gallant-conversation-known-as-the-paternal-admonition-1",
+      "order": 1,
+      "title": "What is he saying?",
+      "start": "n1",
+      "narrator": "terborch",
+      "takeaway": "Ter Borch was admired above all for painting satin, and this silver dress, seen from behind, is his showpiece. The scene itself is deliberately unclear. It was long called 'The Paternal Admonition', a father scolding his daughter; today scholars see a man and a young woman as possible lovers, perhaps even in a brothel. The museum calls the gathering enigmatic.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-404--c7e6ee5e46db1ef891d311eff9f9b27e",
+        "https://www.rijksmuseum.nl/en/story/gallant-conversation",
+        "https://en.wikipedia.org/wiki/The_Gallant_Conversation"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in a shining satin dress stands with her back to us. A man sits talking to her, hat in hand; an older woman sips wine.",
+          "voice": {
+            "speaker": "terborch",
+            "kind": "imagined",
+            "text": "Look at the satin first. As for what he is saying, you decide."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Ter Borch most admired for?",
+          "choices": [
+            {
+              "label": "Painting satin",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Painting horses",
+              "next": "b1b"
+            },
+            {
+              "label": "Painting huge battle scenes",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. His rendering of the shimmering silver satin was thought unmatched.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not his speciality.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many Dutch painters specialised in animals.",
+            "truth": "Painting fabrics, above all satin.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He painted small, quiet interiors.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The man is in military dress.",
+            "truth": "Painting satin.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why does the painting have two titles?",
+          "choices": [
+            {
+              "label": "Ter Borch could not decide",
+              "next": "b2a"
+            },
+            {
+              "label": "The two titles belong to two different paintings",
+              "next": "b2b"
+            },
+            {
+              "label": "Viewers disagree about what is happening",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The second title came long after him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some artists did change titles.",
+            "truth": "A later print named it 'The Paternal Admonition'; modern scholars read it differently.",
+            "evidence": "Wikipedia; Rijksmuseum."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Same painting, two readings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is in fact a second version in Berlin.",
+            "truth": "The titles are two readings of the scene.",
+            "evidence": "Wikipedia; Rijksmuseum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A late 18th-century print called it 'The Paternal Admonition', a father scolding his daughter. Modern scholars see possible lovers, perhaps a man propositioning a woman in a brothel. The museum calls it enigmatic.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the man hold?",
+          "choices": [
+            {
+              "label": "A letter",
+              "next": "b3a"
+            },
+            {
+              "label": "His hat",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A coin purse",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Letters are common in Dutch interiors.",
+            "truth": "His hat.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He still holds his hat, as if he has just arrived."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No purse in his hands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A brothel reading suggests payment.",
+            "truth": "His hat.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

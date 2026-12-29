@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-art-gallery-of-jan-gildemeester",
+    "title": "The Art Gallery of Jan Gildemeester Jansz",
+    "artist": "Adriaan de Lelie",
+    "year": "1794 – 1795",
+    "image": "/images/rijksmuseum-the-art-gallery-of-jan-gildemeester.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "63.7 × 85.7 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4100--01a1742c9b17d32c1e8b27d0827aac5a"
+  },
+  "speakers": {
+    "delelie": {
+      "name": "Adriaan de Lelie",
+      "kind": "artist",
+      "avatar": "delelie"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-art-gallery-of-jan-gildemeester-1",
+      "order": 1,
+      "title": "A collector at home",
+      "start": "n1",
+      "narrator": "delelie",
+      "takeaway": "In 1792 the Amsterdam merchant Jan Gildemeester turned two rooms of his house on the Herengracht into a picture gallery. Around 1794 Adriaan de Lelie painted him there among friends, the walls crowded with paintings in gilded frames. It is a double portrait: of the man and of his collection.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4100--01a1742c9b17d32c1e8b27d0827aac5a",
+        "https://www.rijksmuseum.nl/en/story/art-gallery-jan-gildemeester",
+        "https://en.wikipedia.org/wiki/The_Art_Gallery_of_Jan_Gildemeester_Jansz"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two tall rooms, their walls crowded with paintings in gold frames. Men in long coats stand and look.",
+          "voice": {
+            "speaker": "delelie",
+            "kind": "imagined",
+            "text": "One portrait of a man, and of everything he loved to collect."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Jan Gildemeester?",
+          "choices": [
+            {
+              "label": "A painter showing his own work",
+              "next": "b1a"
+            },
+            {
+              "label": "A merchant and art collector",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A museum director",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The painter is De Lelie.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The room looks like a studio show.",
+            "truth": "A merchant and art collector.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He stands in the middle of the front room, showing his paintings to guests.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was his private house.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a museum gallery.",
+            "truth": "A private collector at home.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How are the paintings hung?",
+          "choices": [
+            {
+              "label": "One painting per wall, with lots of space",
+              "next": "b2a"
+            },
+            {
+              "label": "Only in the back room",
+              "next": "b2b"
+            },
+            {
+              "label": "Densely, in rows, close together",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Modern galleries leave space around each work.",
+            "truth": "Densely, in rows, frame to frame.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Both rooms are full.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The front room has visitors in it.",
+            "truth": "The walls of both rooms are densely hung.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. As usual at the time, the walls are packed with paintings in gilded frames, row above row.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where were these rooms?",
+          "choices": [
+            {
+              "label": "In his house on the Herengracht in Amsterdam",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In the royal palace in The Hague",
+              "next": "b3b"
+            },
+            {
+              "label": "In an imaginary building invented by the painter",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In 1792 he turned two large rooms of his canal house into a picture gallery, and De Lelie painted them as they really were."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A private house, not a palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Grand galleries were often royal.",
+            "truth": "His own house on the Herengracht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Real rooms, painted accurately.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flemish \"art room\" pictures often showed made-up architecture.",
+            "truth": "Real rooms in his house on the Herengracht.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
