@@ -214,6 +214,8 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "uffizi-sacred-allegory": "https://commons.wikimedia.org/wiki/File:Giovanni_Bellini_—_Holy_Allegory.jpg",
   "uffizi-madonna-of-the-caves": "https://commons.wikimedia.org/wiki/File:Andrea_Mantegna_104.jpg",
   "uffizi-susanna-and-the-elders": "https://commons.wikimedia.org/wiki/File:Lorenzo_Lotto_058.jpg",
+  // Bonus (PRODUCT.md "Bonus: a small museum next door"): Galleria dell'Accademia, CC BY-SA 3.0 (Jörg Bittner Unna; denoised by Wilfredor).
+  "uffizi-david-michelangelo": "https://commons.wikimedia.org/wiki/File:%27David%27_by_Michelangelo_Fir_JBU005_denoised.jpg",
   // National Gallery of Art, open access (CC0).
   "nga-ginevra-de-benci": "https://www.nga.gov/artworks/50724-ginevra-de-benci-obverse",
   "nga-feast-of-the-gods": "https://www.nga.gov/artworks/1138-feast-gods",
