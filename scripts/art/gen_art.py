@@ -2574,6 +2574,19 @@ g += E(83, 118, 4.5, 2.8, "#C08A70") + E(117, 118, 4.5, 2.8, "#C08A70")
 g += nose(114, "#B08460")
 NEW["gris"] = (g, eyes(104, s=2.8, c="#1A1412"), mouth(135, "#9A5A50"))
 
+# --- Paul Cézanne: photographs and self-portraits of the 1880s-1900s: bald domed head with a
+# fringe of grey hair at the sides, full grey-white beard and moustache, heavy brows; dark coat.
+g = P(SH, "#2E2C2A") + P(NECK, "#D8B08C")
+g += P(FACE, "#E0B894")
+g += P("M65,86 C62,60 80,46 100,46 C120,46 138,60 135,86Z", "#E0B894")
+g += S("M86,56 C94,52 106,52 114,56", "#C8A07E", 1.4, .6)
+g += P(blob(67, 90, 7, 12, 2201, .3, 9), "#B8B2A8") + P(blob(133, 90, 7, 12, 2202, .3, 9), "#B8B2A8")
+g += P("M70,120 C70,146 80,168 100,174 C120,168 130,146 130,120 C124,130 116,134 100,134 C84,134 76,130 70,120Z", "#B8B2A8")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#9A948A")
+g += S("M78,94 C84,89 90,89 95,92", "#7A746A", 3.6, .95) + S("M105,92 C110,89 116,89 122,94", "#7A746A", 3.6, .95)
+g += nose(114, "#B88A68")
+NEW["cezanne"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(137, "#9A6A60"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)

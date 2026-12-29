@@ -1,0 +1,237 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-still-life-with-apples",
+    "title": "Still Life with Apples",
+    "artist": "Paul Cézanne",
+    "year": "1895–98",
+    "image": "/images/moma-still-life-with-apples.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "68.6 × 92.7 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78486"
+  },
+  "speakers": {
+    "cezanne": {
+      "name": "Paul Cézanne",
+      "kind": "artist",
+      "avatar": "cezanne"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-still-life-with-apples-1",
+      "order": 1,
+      "title": "Apples that won't sit still",
+      "start": "n1",
+      "narrator": "cezanne",
+      "takeaway": "In Still Life with Apples (1895–98) Cézanne builds apples, a white cloth, a glass, a bowl and a jug into a solid structure, as if seen from more than one angle, so the patterned cloth seems to tumble onto a tipping table. The Cubists saw him as their master. The painting came to MoMA from Lillie P. Bliss, one of the three women who founded the museum in 1929; her will let MoMA sell or exchange her works to buy new ones.",
+      "sources": [
+        "https://www.moma.org/collection/works/78486",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Paul_C%C3%A9zanne",
+        "https://en.wikipedia.org/wiki/Lillie_P._Bliss",
+        "https://www.theartstory.org/artist/cezanne-paul/",
+        "https://www.haberarts.com/bliss.htm",
+        "https://counterarchive.org/2025/02/23/lillie-p-bliss-and-the-birth-of-the-modern/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Red and yellow apples roll across a white cloth that spills off a tilted table. A patterned curtain tumbles down behind a glass, a fruit bowl and a flowered jug.",
+          "voice": {
+            "speaker": "cezanne",
+            "kind": "imagined",
+            "text": "An apple is not just round. Look at it from here, then from there, and paint both."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which later movement saw Cézanne as its master?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b1a"
+            },
+            {
+              "label": "Cubism",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Pop art",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He came out of Impressionism, but the Cubists followed him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He exhibited with the Impressionists.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Cubists took his idea of showing things from several angles much further.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Far later, and very different.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Everyday objects, like apples.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why do the table and cloth look so unsteady?",
+          "choices": [
+            {
+              "label": "The painting was damaged",
+              "next": "b2a"
+            },
+            {
+              "label": "He was a careless painter",
+              "next": "b2b"
+            },
+            {
+              "label": "He shows things from more than one angle",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It's on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old paintings do get damaged.",
+            "truth": "He paints things as if seen from more than one angle.",
+            "evidence": "The Art Story; Wikipedia; Haber."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The opposite: every part is carefully built.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The perspective looks \"wrong\".",
+            "truth": "He paints things as if seen from more than one angle.",
+            "evidence": "The Art Story; Wikipedia; Haber."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He bent the usual rules of perspective to give each object weight and structure.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who gave this painting to MoMA?",
+          "choices": [
+            {
+              "label": "Lillie P. Bliss",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Cézanne himself",
+              "next": "b3b"
+            },
+            {
+              "label": "The French government",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A collector and one of MoMA's founders; her collection arrived in 1934.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He died in 1906, before MoMA existed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some artists gave works to MoMA.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA; Wikipedia; Haber; CounterArchive."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cézanne was French.",
+            "truth": "Lillie P. Bliss.",
+            "evidence": "MoMA; Wikipedia; Haber; CounterArchive."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What unusual rule did Bliss's will give MoMA?",
+          "choices": [
+            {
+              "label": "Her paintings could never leave her house",
+              "next": "b4a"
+            },
+            {
+              "label": "MoMA could sell or swap them to buy new art",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They could only be shown in Boston",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "They went to MoMA.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some collectors kept collections in their homes.",
+            "truth": "MoMA could sell or exchange her works to buy new ones.",
+            "evidence": "Wikipedia; CounterArchive; Haber."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Selling some works let MoMA buy new ones."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "She was born in Boston, but no such rule.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her birthplace.",
+            "truth": "MoMA could sell or exchange her works to buy new ones.",
+            "evidence": "Wikipedia; CounterArchive; Haber."
+          }
+        }
+      }
+    }
+  ]
+}

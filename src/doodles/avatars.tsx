@@ -489,6 +489,7 @@
 //   balla        Giacomo Balla, 1910s photographs: moustache, short pointed beard; Futurist "antineutral" clothes.
 //   ensor        James Ensor, 1880s photographs + Self-Portrait with Flowered Hat (1883): reddish pointed beard, flowered hat.
 //   gris         Juan Gris, 1910s-20s photographs: thick dark wavy hair, broad clean-shaven face.
+//   cezanne      Paul Cézanne, photographs and self-portraits 1880s-1900s: bald dome, grey fringe, full grey beard.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue
