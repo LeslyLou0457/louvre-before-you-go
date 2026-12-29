@@ -12,6 +12,9 @@ import { useRouter } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import Artwork from "./Artwork";
 import Correction from "./Correction";
+import LetterCard from "./LetterCard";
+import SpotPicture from "./SpotPicture";
+import CompareChips from "./CompareChips";
 import Mentions from "./Mentions";
 import { mentionsIn } from "@/lib/mentions";
 import MuseumLabel from "./MuseumLabel";
@@ -95,6 +98,14 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
   }
 
   const node = lesson.nodes[nodeId];
+  // Van Gogh Museum screens (PRODUCT.md "06"): a letter must be opened and a
+  // thing found before the screen goes on. Reset on every new screen.
+  const letter = node.type === "story" ? node.letter : undefined;
+  const spot = node.type === "story" ? node.spot : undefined;
+  const compare = node.type === "story" ? node.compare : undefined;
+  const [opened, setOpened] = useState<string | null>(null);
+  const [found, setFound] = useState<string | null>(null);
+  const gateOpen = (!letter || opened === nodeId) && (!spot || found === nodeId);
 
   // Bring the new passage into view on small screens.
   useEffect(() => {
@@ -161,7 +172,18 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
       {/* The museum: photo on its mat, printed label beside it. On a long scroll
           (PRODUCT.md "Data format", `section`) the screen's section of the scroll
           is shown enlarged, full width, with the label under it. */}
-      {node.section ? (
+      {spot ? (
+        <section aria-label="Artwork">
+          <SpotPicture
+            key={nodeId}
+            image={artwork.image}
+            alt={`${artwork.title}, ${artwork.artist}`}
+            spot={spot}
+            done={found === nodeId}
+            onDone={() => setFound(nodeId)}
+          />
+        </section>
+      ) : node.section ? (
         <section aria-label="Artwork" className="flex flex-col gap-2">
           <Artwork
             key={node.section.image}
@@ -200,6 +222,7 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
         {node.type === "question" ? (
           <>
             <Stage narrator={narrator} speakers={speakers} enter={motion.enter} hero={motion.hero} talk={node.text} intro={intro} />
+            {node.ask === "predict" && <p className="-mb-3 font-hand text-xl font-bold text-ultramarine">What happened next?</p>}
             <h2 className="font-hand text-[1.75rem] font-bold leading-tight">{node.text}</h2>
             <Mentions items={mentionsIn(node.text, ownAvatars)} />
             <div className="flex flex-col gap-3">
@@ -211,11 +234,37 @@ export default function LessonPlayer({ lesson, artwork, speakers, imageAvailable
                   style={{ "--i": i } as CSSProperties}
                   onClick={() => choose(c.label, c.next)}
                 >
-                  {c.label}
+                  {c.chip ? (
+                    <span className="flex items-center gap-3">
+                      <span aria-hidden="true" className="h-7 w-7 shrink-0 rounded-full border-2 border-ink" style={{ background: c.chip }} />
+                      {c.label}
+                    </span>
+                  ) : (
+                    c.label
+                  )}
                 </button>
               ))}
             </div>
           </>
+        ) : letter || spot || compare ? (
+          // A screen with something to do: no tap-anywhere; its own Continue, shown once the task is done.
+          <div className="flex flex-1 flex-col gap-4">
+            <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} intro={intro} />
+            {letter && <p className="-mb-2 font-hand text-xl font-bold text-ultramarine">A letter arrives</p>}
+            {spot && <p className="-mb-2 font-hand text-xl font-bold text-ultramarine">Find it in the painting</p>}
+            {compare && <p className="-mb-2 font-hand text-xl font-bold text-ultramarine">Then and now</p>}
+            <p>{node.text}</p>
+            {letter && <LetterCard letter={letter} open={opened === nodeId} onOpen={() => setOpened(nodeId)} />}
+            {spot && <p className="rounded-2xl border-2 border-ink bg-mat px-4 py-2 font-hand text-[1.4rem] leading-snug">{spot.say}</p>}
+            {compare && <CompareChips compare={compare} />}
+            {gateOpen && (
+              <span className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 mt-auto flex justify-end bg-paper px-4 pt-2 pb-2">
+                <button type="button" onClick={() => go(node.next)} className="btn-primary m-rise">
+                  {node.next ? "Continue →" : "Finish level"}
+                </button>
+              </span>
+            )}
+          </div>
         ) : (
           <button type="button" onClick={() => go(node.next)} className="flex flex-1 flex-col gap-4 text-left">
             <Stage narrator={narrator} voice={node.voice} speakers={speakers} enter={motion.enter} hero={motion.hero} mood={mood} intro={intro} />

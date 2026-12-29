@@ -33,6 +33,9 @@ const words = (s: unknown) => (typeof s === "string" ? s.trim().split(/\s+/).fil
 
 function screenWords(n: LessonNode): number {
   let w = words(n.text) + words((n as { voice?: { text?: string } }).voice?.text);
+  // Van Gogh Museum screens: the letter's excerpt and cite, the spot's words, the chips' labels.
+  const x = n as { letter?: { quote?: string; cite?: string }; spot?: { say?: string; found?: string }; compare?: { then?: { label?: string }; now?: { label?: string } } };
+  w += words(x.letter?.quote) + words(x.letter?.cite) + words(x.spot?.say) + words(x.spot?.found) + words(x.compare?.then?.label) + words(x.compare?.now?.label);
   if (n.type === "question") w += n.choices.reduce((s, c) => s + words(c.label), 0);
   if (n.type === "branch" && n.correction) {
     w += words(n.correction.verdict) + words(n.correction.tempting) + words(n.correction.truth) + words(n.correction.evidence);
@@ -46,7 +49,13 @@ function screenWords(n: LessonNode): number {
  */
 export function levelTime(nodes: Record<string, LessonNode>, start: string): LevelTime | null {
   const M = LEVEL_TIME_MODEL;
-  const cost = (n: LessonNode) => screenWords(n) * M.secondsPerWord + M.secondsPerScreen + (n.type === "question" ? M.secondsPerChoice : 0);
+  // Opening a letter is one more tap; finding a thing on the photo is timed like choosing an answer.
+  const cost = (n: LessonNode) =>
+    screenWords(n) * M.secondsPerWord +
+    M.secondsPerScreen +
+    (n.type === "question" ? M.secondsPerChoice : 0) +
+    ("letter" in n && n.letter ? M.secondsPerScreen : 0) +
+    ("spot" in n && n.spot ? M.secondsPerChoice : 0);
   type R = { right: number; worst: number; screens: number };
   const memo = new Map<string, R>();
   const visiting = new Set<string>();

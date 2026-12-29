@@ -3,7 +3,7 @@
 // Keep this file free of runtime imports other than ./avatar-ids.ts and
 // ./level-time.ts so Node can run it directly.
 
-import type { Correction, ContentFile, LessonNode, Voice as LessonNodeVoice } from "./types";
+import type { Compare, Correction, ContentFile, LessonNode, Letter, Spot, Voice as LessonNodeVoice } from "./types";
 import { AVATAR_IDS } from "./avatar-ids.ts";
 import { LEVEL_TIME_MODEL, levelTime } from "./level-time.ts";
 
@@ -154,6 +154,33 @@ export function validateContent(data: unknown, file: string): Report {
           }
         }
       }
+      // Van Gogh Museum interactions (PRODUCT.md "06 · The Van Gogh Museum").
+      const extra = node as { letter?: Letter; spot?: Spot; compare?: Compare; ask?: unknown };
+      const used = ["letter", "spot", "compare"].filter((k) => (extra as Record<string, unknown>)[k] !== undefined);
+      if (used.length && node.type !== "story") err(`${at}: ${used.join(", ")} only works on a story node`);
+      if (used.length > 1) err(`${at}: use one of letter, spot, compare per screen`);
+      if (extra.letter !== undefined) {
+        const l = extra.letter;
+        if (!Array.isArray(l?.postmark) || l.postmark.length === 0 || !l.postmark.every(isNonEmptyString)) err(`${at}: letter.postmark needs lines`);
+        for (const k of ["to", "quote", "cite", "source"] as const) if (!isNonEmptyString(l?.[k])) err(`${at}: letter.${k} is missing`);
+        if (isNonEmptyString(l?.quote) && words(l.quote) > VOICE_WORD_LIMITS.quote) warn(`${at}: letter quote has ${words(l.quote)} words (limit ${VOICE_WORD_LIMITS.quote})`);
+        if (isNonEmptyString(l?.source) && !lesson.sources?.includes(l.source)) err(`${at}: letter source is not in the level's sources`);
+      }
+      if (extra.spot !== undefined) {
+        const s = extra.spot, b = s?.box;
+        if (!isNonEmptyString(s?.say)) err(`${at}: spot.say is missing`);
+        if (!isNonEmptyString(s?.found)) err(`${at}: spot.found is missing`);
+        const ok = b && [b.x, b.y, b.w, b.h].every((v) => typeof v === "number" && v >= 0 && v <= 1) && b.w > 0 && b.h > 0 && b.x + b.w <= 1.0001 && b.y + b.h <= 1.0001;
+        if (!ok) err(`${at}: spot.box needs x, y, w, h as fractions of the photo (0–1), inside it`);
+      }
+      if (extra.compare !== undefined) {
+        const c = extra.compare;
+        for (const k of ["then", "now"] as const) {
+          if (!isNonEmptyString(c?.[k]?.label)) err(`${at}: compare.${k}.label is missing`);
+          if (!/^#[0-9a-fA-F]{6}$/.test(c?.[k]?.color ?? "")) err(`${at}: compare.${k}.color must be a #rrggbb colour`);
+        }
+      }
+      if (extra.ask !== undefined && !(node.type === "question" && extra.ask === "predict")) err(`${at}: ask must be "predict", on a question`);
       const limit = WORD_LIMITS[node.type];
       if (isNonEmptyString(node.text) && words(node.text) > limit) {
         warn(`${at}: ${words(node.text)} words (limit ${limit})`);
@@ -167,6 +194,7 @@ export function validateContent(data: unknown, file: string): Report {
         const hasRight = node.choices.some((c) => c?.correct === true);
         node.choices.forEach((c, ci) => {
           if (!isNonEmptyString(c?.label)) err(`${at}: choice ${ci + 1} has no label`);
+          if (c?.chip !== undefined && !/^#[0-9a-fA-F]{6}$/.test(c.chip)) err(`${at}: choice ${ci + 1} chip must be a #rrggbb colour`);
           if (!(c?.next in nodes)) {
             err(`${at}: choice ${ci + 1} next "${c?.next}" is not a node`);
             return;
