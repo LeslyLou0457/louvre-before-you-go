@@ -1,0 +1,194 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-merry-family",
+    "title": "The Merry Family",
+    "artist": "Jan Steen",
+    "year": "1668",
+    "image": "/images/rijksmuseum-the-merry-family.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "110.5 × 141 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-C-229--f6c4f4db1681a8704b372bda0183623b"
+  },
+  "speakers": {
+    "steen": {
+      "name": "Jan Steen",
+      "kind": "artist",
+      "avatar": "steen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-merry-family-1",
+      "order": 1,
+      "title": "As the old sing",
+      "start": "n1",
+      "narrator": "steen",
+      "takeaway": "In 1668 Jan Steen painted a family making a racket, the grown-ups singing and drinking while the children join in. A note on the mantelpiece gives the lesson, \"Soo de ouden songen, so pijpen de jongen\": children copy their parents. Steen's chaotic homes even gave Dutch a saying, \"a Jan Steen household\".",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-C-229--f6c4f4db1681a8704b372bda0183623b",
+        "https://www.rijksmuseum.nl/en/story/merry-family",
+        "https://en.wikipedia.org/wiki/The_Happy_Family_(painting)",
+        "https://en.wikipedia.org/wiki/Jan_Steen",
+        "https://www.rug.nl/society-business/scholierenacademie/scholieren/pws-hulp/verkennen-en-opzetten/alle-schoolvakken-en-hulp/jan-steen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Everybody is at it: the father raises his glass and sings, the mother and grandmother sing along, and the children join in on instruments.",
+          "voice": {
+            "speaker": "steen",
+            "kind": "imagined",
+            "text": "Noisy, isn't it? Now find the little note by the fireplace. That is the point of the picture."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the note on the mantelpiece say?",
+          "choices": [
+            {
+              "label": "\"Home sweet home\"",
+              "next": "b1a"
+            },
+            {
+              "label": "\"Drink no more than one glass\"",
+              "next": "b1b"
+            },
+            {
+              "label": "\"As the old sing, so pipe the young\"",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A warning, not a greeting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a family scene.",
+            "truth": "\"As the old sing, so pipe the young.\"",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close in spirit, but not the words.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There is plenty of drinking.",
+            "truth": "\"As the old sing, so pipe the young.\"",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. In Dutch: Soo de ouden songen, so pijpen de jongen. \"Pipe\" is also translated as \"twitter\", like young birds.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "So what is the lesson?",
+          "choices": [
+            {
+              "label": "Children copy what their parents do, good or bad",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Music makes a family happy",
+              "next": "b2b"
+            },
+            {
+              "label": "Old people should not sing",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. If the parents set the wrong example, what will become of the children?",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The music is part of the joke.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Everyone looks cheerful.",
+            "truth": "Children learn their behaviour from their parents.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It is about example, not age.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The note starts with \"the old\".",
+            "truth": "The young follow the old, so set a good example.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Steen loved a lively, messy household, and he often used his own family as models.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Steen's homes were so chaotic that they became a Dutch saying. Which?",
+          "choices": [
+            {
+              "label": "\"A Rembrandt mess\"",
+              "next": "b3a"
+            },
+            {
+              "label": "\"A Jan Steen household,\" meaning a messy, rowdy home",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "\"As busy as a Dutch kitchen\"",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Wrong painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rembrandt is the most famous Dutch painter.",
+            "truth": "\"A Jan Steen household.\"",
+            "evidence": "Wikipedia; University of Groningen."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In Dutch, een huishouden van Jan Steen still means a chaotic household."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the saying.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Kitchens are busy places.",
+            "truth": "\"A Jan Steen household.\"",
+            "evidence": "Wikipedia; University of Groningen."
+          }
+        }
+      }
+    }
+  ]
+}

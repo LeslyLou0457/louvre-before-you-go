@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-feast-of-st-nicholas",
+    "title": "The Feast of St Nicholas",
+    "artist": "Jan Steen",
+    "year": "1665 – 1668",
+    "image": "/images/rijksmuseum-the-feast-of-st-nicholas.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "82 × 70.5 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-385--b61f0c4c7cf5a503a2246ecde104fd28"
+  },
+  "speakers": {
+    "steen": {
+      "name": "Jan Steen",
+      "kind": "artist",
+      "avatar": "steen"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-feast-of-st-nicholas-1",
+      "order": 1,
+      "title": "Sweets for the good",
+      "start": "n1",
+      "narrator": "steen",
+      "takeaway": "Jan Steen, a born storyteller, packed a whole Dutch St Nicholas evening into one room: the good little girl with a bucket of treats, the naughty boy in tears with nothing, and everyone else reacting. The feast, in early December, has been celebrated this way in the Netherlands for centuries.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-385--b61f0c4c7cf5a503a2246ecde104fd28",
+        "https://www.rijksmuseum.nl/en/story/feast-of-saint-nicholas",
+        "https://en.wikipedia.org/wiki/The_Feast_of_Saint_Nicholas"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A family at home on a festive night: a little girl clutches her presents, a boy cries, others laugh and point.",
+          "voice": {
+            "speaker": "steen",
+            "kind": "imagined",
+            "text": "One room, a whole family, every face telling you something. That is how I like a story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When is the Feast of St Nicholas?",
+          "choices": [
+            {
+              "label": "On Christmas Day",
+              "next": "b1a"
+            },
+            {
+              "label": "In early December, when the saint brings gifts to good children",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On New Year's Eve",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Earlier in December.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a winter gift-giving feast.",
+            "truth": "In early December: the eve of 5 December.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. On the night of 5 December, Sinterklaas, St Nicholas, rewards children who were good all year.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not New Year.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The family looks as if it is celebrating something big.",
+            "truth": "In early December.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is the little girl in front so happy?",
+          "choices": [
+            {
+              "label": "She was good, so her bucket is full of treats",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is her birthday",
+              "next": "b2b"
+            },
+            {
+              "label": "She has stolen her brother's sweets",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She carries a bucket of treats and a doll, the saint's reward for good behaviour.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is the saint's feast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is the centre of attention.",
+            "truth": "She was good, and St Nicholas brought her presents.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They are her own.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her brother is crying next to her.",
+            "truth": "Her presents are her reward.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Feasts like this have been kept in the Netherlands for centuries, and Steen fits all of its parts into one small canvas.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "And why is the boy on the left crying?",
+          "choices": [
+            {
+              "label": "He has hurt himself falling over",
+              "next": "b3a"
+            },
+            {
+              "label": "He is afraid of St Nicholas",
+              "next": "b3b"
+            },
+            {
+              "label": "He was naughty, so St Nicholas brought him no treats",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No fall.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Children often cry from a bump.",
+            "truth": "He was naughty, so he got no treats.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The saint is not in the room.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some children are frightened of the saint.",
+            "truth": "His shoe brought him no treats.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His sister holds up his shoe: no sweets for him, while his brother laughs at him."
+        }
+      }
+    }
+  ]
+}

@@ -498,6 +498,12 @@
 //   dechirico    Giorgio de Chirico, Van Vechten photo 1936: broad clean-shaven face, grey-blond hair back, tweed jacket.
 //   asselijn     Jan Asselijn, Rembrandt's etching of him (c. 1647, Rijksmuseum RP-P-OB-553): tall black hat, wavy brown hair, white collar.
 //   hals         Frans Hals, after copies of a lost portrait (Van Noorde mezzotint, Rijksmuseum RP-P-1908-391): black hat, wavy hair, white collar.
+//   steen        Jan Steen, Self-Portrait (c. 1670, Rijksmuseum SK-A-383): long dark hair, round clean-shaven face, white bands.
+//   pieneman     Jan Willem Pieneman, portrait prints (Rijksmuseum RP-P-1905-3813): grey-brown wavy hair, side whiskers, black stock.
+//   avercamp     Hendrick Avercamp, imagined portrait (no likeness survives): winter cap, small ruff, red cheeks, scarf.
+//   ruisdael     Jacob van Ruisdael, imagined portrait (no reliable likeness): long dark hair, thin moustache, tasselled collar.
+//   schwartze    Thérèse Schwartze, her pastel self-portraits (Rijksmuseum RP-T-2023-36): auburn curls piled up, pince-nez, ochre jacket.
+//   breitner     George Hendrik Breitner, self-portrait drawing (RP-T-1948-624) and Witsen's etching: short dark beard, bowler hat.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

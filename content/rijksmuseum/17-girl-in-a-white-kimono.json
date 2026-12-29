@@ -1,0 +1,193 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-girl-in-a-white-kimono",
+    "title": "Girl in a White Kimono",
+    "artist": "George Hendrik Breitner",
+    "year": "1894",
+    "image": "/images/rijksmuseum-girl-in-a-white-kimono.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "59 × 57 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3584--40fc3390d77e969fabd1189b1770fd5a"
+  },
+  "speakers": {
+    "breitner": {
+      "name": "George Hendrik Breitner",
+      "kind": "artist",
+      "avatar": "breitner"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-girl-in-a-white-kimono-1",
+      "order": 1,
+      "title": "Amsterdam in a kimono",
+      "start": "n1",
+      "narrator": "breitner",
+      "takeaway": "In 1894 Breitner painted sixteen-year-old Geesje Kwak in a Japanese kimono before a folding screen, one of a whole series of kimono pictures. Japanese prints were the rage in the Netherlands, and Breitner collected them. He also sketched his model again and again.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3584--40fc3390d77e969fabd1189b1770fd5a",
+        "https://www.rijksmuseum.nl/en/story/girl-in-white-kimono",
+        "https://en.wikipedia.org/wiki/Girl_in_a_White_Kimono",
+        "https://en.wikipedia.org/wiki/Geesje_Kwak"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman lies back on a sofa in a white silk kimono, a Japanese folding screen behind her.",
+          "voice": {
+            "speaker": "breitner",
+            "kind": "imagined",
+            "text": "Japan was the fashion. So I wrapped my model in a kimono and set a Japanese screen behind her."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was the model?",
+          "choices": [
+            {
+              "label": "A Japanese actress visiting Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "Geesje Kwak, a sixteen-year-old Dutch girl living in Amsterdam",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Breitner's wife",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She was Dutch.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears a kimono.",
+            "truth": "Geesje Kwak, a sixteen-year-old Dutch girl in Amsterdam.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She had come to Amsterdam and became Breitner's main model for his kimono pictures.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A paid model, not family.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters often painted their wives.",
+            "truth": "Geesje Kwak, his model.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why a kimono?",
+          "choices": [
+            {
+              "label": "She had just come back from Japan",
+              "next": "b2a"
+            },
+            {
+              "label": "A theatre company lent him a costume",
+              "next": "b2b"
+            },
+            {
+              "label": "Japanese art was the rage, and Breitner was inspired by Japanese prints",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "She had not travelled there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It would explain the costume.",
+            "truth": "Japanese art was the fashion, and Breitner was inspired by Japanese prints.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No theatre was involved.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters often borrowed costumes.",
+            "truth": "Inspired by Japanese prints, he dressed his model in kimonos.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Things from Japan were very fashionable in the Netherlands, and Breitner collected Japanese prints. This kind of Japan-inspired art is called Japonisme.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "It was not a one-off: Breitner painted a whole series of girls in kimonos, in red and in white.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Besides paintings, what else did Breitner make of his model in her kimono?",
+          "choices": [
+            {
+              "label": "Quick sketches and drawings, as studies",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A marble statue",
+              "next": "b3b"
+            },
+            {
+              "label": "A woven tapestry",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He sketched her as she moved around the studio; the Rijksmuseum keeps many of his drawings of girls in kimonos, reclining, sitting or bending."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He was not a sculptor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Artists sometimes worked in several media.",
+            "truth": "Sketches and drawings.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Paper and pencil, not thread.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Japanese-style decoration was used on textiles too.",
+            "truth": "Sketches and drawings.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
