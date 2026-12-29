@@ -530,4 +530,5 @@ export const IMAGE_SOURCE: Record<string, string> = {
   "vgm-landscape-at-twilight": "https://www.vangoghmuseum.nl/en/collection/s0107V1962",
   "vgm-self-portrait-with-portrait-of-bernard": "https://www.vangoghmuseum.nl/en/collection/s0224V1962",
   "vgm-vincent-van-gogh-painting-sunflowers": "https://www.vangoghmuseum.nl/en/collection/s0225V1962",
+  "vgm-avenue-of-poplars-in-autumn": "https://www.vangoghmuseum.nl/en/collection/s0141M1977",
 };

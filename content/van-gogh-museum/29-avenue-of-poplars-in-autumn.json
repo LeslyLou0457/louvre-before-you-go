@@ -1,0 +1,248 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-avenue-of-poplars-in-autumn",
+    "title": "Avenue of Poplars in Autumn",
+    "artist": "Vincent van Gogh",
+    "year": "1884",
+    "image": "/images/vgm-avenue-of-poplars-in-autumn.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (purchased with support from the Vincent van Gogh Foundation and the Rembrandt Association) · public domain",
+    "medium": "Oil on canvas on panel",
+    "dimensions": "99 × 65.7 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0141M1977"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-avenue-of-poplars-in-autumn-1",
+      "order": 1,
+      "title": "Sun and shadow",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A long avenue of tall poplars in autumn colours. At the far end, a small house. On the path, a woman in black.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Nuenen, October 1884. Poplars in their autumn yellow, and the sun coming through."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Vincent is living with his parents in the village of Nuenen, painting the country around him. That autumn his friend, the painter Anthon van Rappard, came to visit.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "Soon after, he described his newest canvas to Theo.",
+          "letter": {
+            "postmark": [
+              "Nuenen",
+              "Oct",
+              "1884"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "a rather large study of an avenue of poplars, with yellow autumn leaves, the sun casting, here and there, sparkling spots on the fallen leaves on the ground",
+            "cite": "Vincent to Theo, Nuenen, late October 1884 (letter 383), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; Dutch original in Brieven aan zijn broeder, vol. 2 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/14/383.htm"
+          },
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "Find what he was describing.",
+          "spot": {
+            "say": "Find the sparkling spots of sun.",
+            "box": {
+              "x": 0.25,
+              "y": 0.6,
+              "w": 0.45,
+              "h": 0.15
+            },
+            "found": "Patches of sunlight on the fallen leaves."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did he say alternates with those spots of sun?",
+          "choices": [
+            {
+              "label": "Puddles of rain",
+              "next": "b1a"
+            },
+            {
+              "label": "The long shadows of the trunks",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Heaps of raked leaves",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No puddles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An autumn road is often wet.",
+            "truth": "The sunny spots alternate, he wrote, with the long shadows of the stems.",
+            "evidence": "His letter of late October 1884 (letter 383), in the English translation and the Dutch original."
+          },
+          "next": "s2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Sun and the long shadows of the stems, in stripes across the road.",
+          "next": "s2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not raked leaves.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The road is covered in leaves.",
+            "truth": "The sunny spots alternate, he wrote, with the long shadows of the stems.",
+            "evidence": "His letter of late October 1884 (letter 383), in the English translation and the Dutch original."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "He also told Theo what stands at the end of the road.",
+          "spot": {
+            "say": "Find the end of the road.",
+            "box": {
+              "x": 0.38,
+              "y": 0.45,
+              "w": 0.24,
+              "h": 0.16
+            },
+            "found": "A small cottage, with blue sky above it through the autumn leaves."
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "In the same letter he made a prediction about his own painting, a year ahead.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "ask": "predict",
+          "text": "Where did he think his colour was heading?",
+          "choices": [
+            {
+              "label": "Brighter, like the French painters",
+              "next": "b2a"
+            },
+            {
+              "label": "Darker rather than lighter",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not what he expected.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "We know how bright his later work became.",
+            "truth": "He wrote that his method and colour would change a great deal, and that he would become darker rather than lighter.",
+            "evidence": "His letter of late October 1884 (letter 383), in the English translation and the Dutch original."
+          },
+          "next": "n5"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Darker rather than lighter, he wrote.",
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He was wrong. In Paris, from 1886, he set out to renew his palette under the French painters of light, such as Monet, and his colours brightened.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What became of the work he left behind in Nuenen?",
+          "choices": [
+            {
+              "label": "Theo hung it in his Paris flat",
+              "next": "b3a"
+            },
+            {
+              "label": "Packed in crates and left with a carpenter",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It went on show in Eindhoven",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not to Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Theo did keep much of Vincent's later work.",
+            "truth": "His work was packed in crates and left with a carpenter in Breda. Jo van Gogh-Bonger wrote that it was forgotten, then sold to a junk dealer.",
+            "evidence": "Jo van Gogh-Bonger's memoir in Brieven aan zijn broeder (1914), and the Van Gogh Museum's provenance record for the painting (Janus Schrauwen, Breda)."
+          },
+          "next": "n6"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His work was packed in crates and left with a carpenter in Breda. Jo van Gogh-Bonger wrote that it was forgotten, then sold to a junk dealer.",
+          "next": "n6"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No exhibition.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Eindhoven is close to Nuenen.",
+            "truth": "His work was packed in crates and left with a carpenter in Breda. Jo van Gogh-Bonger wrote that it was forgotten, then sold to a junk dealer.",
+            "evidence": "Jo van Gogh-Bonger's memoir in Brieven aan zijn broeder (1914), and the Van Gogh Museum's provenance record for the painting (Janus Schrauwen, Breda)."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "This avenue of poplars survived. Its museum record follows it from the carpenter in Breda, through a string of owners, to Amsterdam.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Sun, shadow, yellow leaves. I thought I would only grow darker. Paris had other ideas."
+          }
+        }
+      },
+      "takeaway": "Painted in Nuenen in October 1884: sparkling spots of sun and the long shadows of the trunks, as he told Theo. He expected to grow darker; Paris made him brighter. Left with a carpenter in Breda, it survived.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0141M1977",
+        "https://www.webexhibits.org/vangogh/letter/14/383.htm",
+        "https://archive.org/details/brievenaanzijnbr02gogh",
+        "https://archive.org/details/brievenaanzijnbr01gogh",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/from-dark-to-light"
+      ]
+    }
+  ]
+}
