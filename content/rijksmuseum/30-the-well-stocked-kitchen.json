@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-the-well-stocked-kitchen",
+    "title": "The Well-Stocked Kitchen",
+    "artist": "Joachim Bueckelaer",
+    "year": "1566",
+    "image": "/images/rijksmuseum-the-well-stocked-kitchen.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "171 × 250 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-1451--f7c8ece0b39f68ba189de85115307093"
+  },
+  "speakers": {
+    "beuckelaer": {
+      "name": "Joachim Beuckelaer",
+      "kind": "artist",
+      "avatar": "beuckelaer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-the-well-stocked-kitchen-1",
+      "order": 1,
+      "title": "Look past the food",
+      "start": "n1",
+      "narrator": "beuckelaer",
+      "takeaway": "Beuckelaer filled the front of this huge panel with meat, poultry, vegetables, fruit and busy kitchen maids. The real subject is small, in the background: Christ visiting Mary and Martha, who told Martha not to busy herself with housework. The message: don't give in to earthly temptations.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-1451--f7c8ece0b39f68ba189de85115307093",
+        "https://www.rijksmuseum.nl/en/story/well-stocked-kitchen",
+        "https://en.wikipedia.org/wiki/Joachim_Beuckelaer"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Meat, birds, cabbages, fruit and pots crowd a kitchen. Maids work among the heaps.",
+          "voice": {
+            "speaker": "beuckelaer",
+            "kind": "imagined",
+            "text": "Feast your eyes. Then look behind the food, through the doorway."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What small scene is hidden in the background?",
+          "choices": [
+            {
+              "label": "Christ visiting the sisters Mary and Martha",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Last Supper",
+              "next": "b1b"
+            },
+            {
+              "label": "A market fire",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Jesus sits at their home; it is the painter's most frequent background scene.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A meal with Christ, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Food and Christ together suggest a supper.",
+            "truth": "Christ in the house of Mary and Martha.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Nothing is burning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Kitchens have fires.",
+            "truth": "Christ in the house of Mary and Martha.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In that Bible story, what did Christ tell Martha?",
+          "choices": [
+            {
+              "label": "To cook a bigger meal",
+              "next": "b2a"
+            },
+            {
+              "label": "To sell the food at the market",
+              "next": "b2b"
+            },
+            {
+              "label": "Not to busy herself with housework, but to listen to him",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The kitchen is overflowing.",
+            "truth": "He told her off for fussing over housework.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Beuckelaer painted markets too, but not in this story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was known for market scenes.",
+            "truth": "He reproached her for busying herself with housework.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Christ reproached Martha for fussing over the household instead of heeding his message.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "So what is the painting's message?",
+          "choices": [
+            {
+              "label": "Eat well while you can",
+              "next": "b3a"
+            },
+            {
+              "label": "Don't give in to earthly temptations",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Cooks deserve more respect",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Close to the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The food looks tempting.",
+            "truth": "Don't give in to earthly temptations.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The food up front is the temptation; the small scene behind holds the real message."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The maids are not the point.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Kitchen maids fill the foreground.",
+            "truth": "Don't give in to earthly temptations.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

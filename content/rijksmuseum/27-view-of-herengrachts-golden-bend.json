@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-view-of-herengrachts-golden-bend",
+    "title": "View of the Golden Bend in the Herengracht",
+    "artist": "Gerrit Berckheyde",
+    "year": "1671 – 1672",
+    "image": "/images/rijksmuseum-view-of-herengrachts-golden-bend.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "42.5 × 57.9 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-5003--26a195dc016b9fd99bead4c82de7a933"
+  },
+  "speakers": {
+    "berckheyde": {
+      "name": "Gerrit Berckheyde",
+      "kind": "artist",
+      "avatar": "berckheyde"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-view-of-herengrachts-golden-bend-1",
+      "order": 1,
+      "title": "A canal still being built",
+      "start": "n1",
+      "narrator": "berckheyde",
+      "takeaway": "Around 1671 Gerrit Berckheyde painted the newest stretch of Amsterdam's Herengracht while it was still being built, with fresh stone facades and empty plots. The city was growing fast and dug its canal ring in phases. This bend became home to Amsterdam's richest citizens, later called the Golden Bend.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-5003--26a195dc016b9fd99bead4c82de7a933",
+        "https://www.rijksmuseum.nl/en/story/view-herengracht-golden-bend",
+        "https://en.wikipedia.org/wiki/Gouden_Bocht",
+        "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Sunlight falls on a row of new stone houses along a canal. Between them, some plots are still empty.",
+          "voice": {
+            "speaker": "berckheyde",
+            "kind": "imagined",
+            "text": "Brand-new houses, and room for more. I painted the street before it was finished."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why are there empty plots?",
+          "choices": [
+            {
+              "label": "The canal was still being built",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A fire had burned the houses",
+              "next": "b1b"
+            },
+            {
+              "label": "Nobody wanted to live there",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. This new stretch of the Herengracht was dug in the 1660s, and houses were still going up.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They had not been built yet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "City fires were common.",
+            "truth": "The canal was new and still under construction.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It became the most sought-after address.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Empty plots can look unwanted.",
+            "truth": "It was new, and soon home to the richest families.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did Amsterdam dig new canals?",
+          "choices": [
+            {
+              "label": "To build a harbour for warships",
+              "next": "b2a"
+            },
+            {
+              "label": "The city was growing fast and needed space",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "To drain a lake",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "These canals were mainly for houses.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Amsterdam was a great sea power.",
+            "truth": "The city was growing fast and needed room.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. With people pouring in, Amsterdam laid out rings of canals in phases, mostly for new homes.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Draining land was a Dutch speciality, but not the reason here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Dutch drained many lakes.",
+            "truth": "The growing city needed new homes.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who lived on this bend?",
+          "choices": [
+            {
+              "label": "Fishermen and sailors",
+              "next": "b3a"
+            },
+            {
+              "label": "Artists, in cheap studios",
+              "next": "b3b"
+            },
+            {
+              "label": "Amsterdam's richest families, including mayors",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far too costly for them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Amsterdam lived from the sea.",
+            "truth": "The city's richest citizens.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters lived all over Amsterdam.",
+            "truth": "The richest families, many of them mayors.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The bend became the preserve of the very rich, who built grand double-wide houses. That is why it is called the Golden Bend."
+        }
+      }
+    }
+  ]
+}

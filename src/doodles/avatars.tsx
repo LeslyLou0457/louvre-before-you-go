@@ -506,6 +506,11 @@
 //   breitner     George Hendrik Breitner, self-portrait drawing (RP-T-1948-624) and Witsen's etching: short dark beard, bowler hat.
 //   key          Adriaen Thomasz Key, imagined portrait (no reliable likeness): black cap, small ruff, short brown beard.
 //   coorte       Adriaen Coorte, imagined portrait (no likeness survives): long brown curled wig, white cravat.
+//   vandevenne   Adriaen van de Venne, after his self-portrait engraved by Hollar: curly brown hair, high forehead, moustache, goatee.
+//   berckheyde   Gerrit Berckheyde, after Job Berckheyde's portrait (Frans Hals Museum): long dark hair, clean-shaven, broad white collar.
+//   metsu        Gabriël Metsu, after his self-portrait with his wife: broad black hat, long brown hair, thin moustache.
+//   saenredam    Pieter Saenredam, after Jacob van Campen's drawing (1628): tousled brown hair, clean-shaven, white ruff.
+//   beuckelaer   Joachim Beuckelaer, after his engraved portrait (RP-P-1907-353): balding, long pointed beard.
 //   theo         Theo van Gogh (narrator, Van Gogh Museum), Woodbury & Page photo 1889: wavy hair brushed up, moustache, stand collar.
 //   jo           Jo van Gogh-Bonger (narrator, Van Gogh Museum), Woodbury & Page photo c. 1889: hair piled up, side fringe, high dark collar, brooch.
 //   guide        Lesly, the museum guide who narrates works whose maker is

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-self-portrait-rijn",
+    "title": "Self-Portrait",
+    "artist": "Rembrandt van Rijn",
+    "year": "c. 1628",
+    "image": "/images/rijksmuseum-self-portrait-rijn.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "22.6 × 18.7 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4691--80224695afc4014010c5487ea7eb9ef5"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-self-portrait-rijn-1",
+      "order": 1,
+      "title": "A face in the dark",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "At 22, Rembrandt painted himself as an experiment in light: the light skims his cheek and neck from behind, and his eyes sit in shadow, so it takes a while to notice he is looking straight at you. He scratched curls into the wet paint with the back of his brush.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4691--80224695afc4014010c5487ea7eb9ef5",
+        "https://www.rijksmuseum.nl/en/story/self-portrait-rembrandt-young-man",
+        "https://en.wikipedia.org/wiki/Self-Portrait_with_Dishevelled_Hair"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man with wild curly hair. Light catches his neck and cheek; most of his face is in shadow.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "No sitter, no fee. Just me in the mirror, testing what light does to a face."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is hard to see at first?",
+          "choices": [
+            {
+              "label": "His hands",
+              "next": "b1a"
+            },
+            {
+              "label": "A second face hidden in the wall",
+              "next": "b1b"
+            },
+            {
+              "label": "That his shadowed eyes are looking straight at you",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The hands are not in the picture at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many portraits show hands.",
+            "truth": "His eyes, deep in shadow, looking at you.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No hidden face.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "X-rays have found hidden pictures in other paintings.",
+            "truth": "His own eyes, in shadow.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The eyes fall in deep shadow, so it takes a while to notice that he is gazing right at the viewer.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did he paint the curls?",
+          "choices": [
+            {
+              "label": "He scratched into the wet paint with the back of his brush",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He glued real hair onto the panel",
+              "next": "b2b"
+            },
+            {
+              "label": "He pressed a comb into the paint",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. With the butt end of the brush he scratched lines into the still-wet paint, lifting single hairs out of the dark.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is all paint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The curls look almost real.",
+            "truth": "Scratches made with the back of the brush.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Close, but the tool was his own brush.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lines look combed.",
+            "truth": "He used the back of his brush.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How old was Rembrandt here?",
+          "choices": [
+            {
+              "label": "About 40, a famous master",
+              "next": "b3a"
+            },
+            {
+              "label": "22, a young painter",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "15, still an apprentice",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted many self-portraits when older.",
+            "truth": "He was 22.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Rembrandt was born in 1606; at 22 he already showed his remarkable skill."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Older than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks very young.",
+            "truth": "He was 22.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
