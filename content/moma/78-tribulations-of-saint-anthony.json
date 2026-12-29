@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-tribulations-of-saint-anthony",
+    "title": "Tribulations of Saint Anthony",
+    "artist": "James Ensor",
+    "year": "1887",
+    "image": "/images/moma-tribulations-of-saint-anthony.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "117.8 × 167.6 cm",
+    "museumUrl": "https://www.moma.org/collection/works/80683"
+  },
+  "speakers": {
+    "ensor": {
+      "name": "James Ensor",
+      "kind": "artist",
+      "avatar": "ensor"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-tribulations-of-saint-anthony-1",
+      "order": 1,
+      "title": "A saint in a storm of colour",
+      "start": "n1",
+      "narrator": "ensor",
+      "takeaway": "James Ensor painted Tribulations of Saint Anthony in 1887, breaking with his earlier dark palette for reds, pinks and ochres. He grew up in Ostend, where his parents' shop sold masks and souvenirs, and he helped found the Brussels avant-garde group Les XX. MoMA's 2009 Ensor retrospective travelled on to the Musée d'Orsay in Paris.",
+      "sources": [
+        "https://www.moma.org/collection/works/80683",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/James_Ensor",
+        "https://www.19thc-artworldwide.org/spring10/james-ensor"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small hermit sits at the lower left. Above him, a blazing sky of red, pink and blue swarms with tiny flying creatures and strange shapes.",
+          "voice": {
+            "speaker": "ensor",
+            "kind": "imagined",
+            "text": "Poor Anthony only wanted peace. I gave him the noisiest sky I could paint."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Ensor spend most of his life?",
+          "choices": [
+            {
+              "label": "Paris",
+              "next": "b1a"
+            },
+            {
+              "label": "Amsterdam",
+              "next": "b1b"
+            },
+            {
+              "label": "Ostend, by the sea in Belgium",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "His big 2009 show went there, but he lived on the Belgian coast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The centre of modern art.",
+            "truth": "Ostend, in Belgium.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Dutch: Belgian.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Flemish and Dutch art are close cousins.",
+            "truth": "Ostend, in Belgium.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. His parents' shop there sold masks and souvenirs; carnival masks fill his art.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which group of daring Brussels artists did Ensor help found?",
+          "choices": [
+            {
+              "label": "Les XX (\"The Twenty\")",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Blue Rider",
+              "next": "b2b"
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A Brussels avant-garde group, active 1884–1893.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was Kandinsky's group in Munich.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Another avant-garde group.",
+            "truth": "Les XX.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They were French, a generation earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bright colour and loose brushwork.",
+            "truth": "Les XX.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do these colours differ from Ensor's earlier paintings?",
+          "choices": [
+            {
+              "label": "They are darker and browner",
+              "next": "b3a"
+            },
+            {
+              "label": "Brighter: reds, pinks and ochres",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Only black and white",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Old religious scenes are often dark.",
+            "truth": "Brighter: reds, pinks and ochres.",
+            "evidence": "Nineteenth-Century Art Worldwide; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. His early works were sombre; here the colours give the scene heat.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He made black-and-white etchings too, but this is a blaze of colour.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ensor was also a great printmaker.",
+            "truth": "Brighter: reds, pinks and ochres.",
+            "evidence": "Nineteenth-Century Art Worldwide; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "After MoMA, where did its 2009 Ensor show travel?",
+          "choices": [
+            {
+              "label": "The Louvre",
+              "next": "b4a"
+            },
+            {
+              "label": "Ostend's town hall",
+              "next": "b4b"
+            },
+            {
+              "label": "The Musée d'Orsay in Paris",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Paris, yes, but a different museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The most famous museum in Paris.",
+            "truth": "The Musée d'Orsay, Paris.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His home town.",
+            "truth": "The Musée d'Orsay, Paris.",
+            "evidence": "Wikipedia; Nineteenth-Century Art Worldwide."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. MoMA showed about 120 works in summer 2009; Orsay took the show from October."
+        }
+      }
+    }
+  ]
+}

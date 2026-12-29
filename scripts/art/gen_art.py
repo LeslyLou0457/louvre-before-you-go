@@ -2547,6 +2547,21 @@ g += S("M79,94 C84,90 90,90 95,93", "#3A2E28", 2.6, .9) + S("M105,93 C110,90 116
 g += nose(114, "#C29274")
 NEW["balla"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(135, "#A06058"))
 
+# --- James Ensor: photographs of the 1880s and his Self-Portrait with Flowered Hat (1883):
+# long face, reddish-brown moustache and pointed beard; here wearing the flowered, feathered hat.
+g = P(SH, "#3A3430") + P(NECK, "#E2BE9C")
+g += P(FACE, "#E8C6A4")
+g += P("M66,92 C64,72 72,62 84,60 L118,60 C130,62 138,72 134,92 C130,80 122,74 100,72 C80,74 70,80 66,92Z", "#8A4A2E")
+g += P("M50,66 C60,50 80,40 100,40 C124,40 142,50 152,66 C134,70 118,66 100,66 C82,66 66,70 50,66Z", "#2E2A3A")
+g += P("M72,54 C74,34 88,24 100,24 C114,24 126,34 128,54 C116,58 84,58 72,54Z", "#2E2A3A")
+g += P(blob(80, 52, 7, 6, 2001, .35, 8), "#E85A6A") + P(blob(94, 48, 6, 5, 2002, .35, 8), "#F2C84A") + P(blob(108, 50, 7, 6, 2003, .35, 8), "#E8E2F0")
+g += S("M118,50 C130,36 140,30 150,30", "#5A7A3A", 3, .9) + S("M122,48 C134,40 142,40 148,44", "#7A9A4A", 2.4, .9)
+g += P("M86,138 C90,156 96,168 100,172 C104,168 110,156 114,138 C108,144 104,146 100,146 C96,146 92,144 86,138Z", "#9A5232")
+g += P("M84,128 C90,122 100,124 100,125 C100,124 110,122 116,128 C110,132 104,131 100,131 C96,131 90,132 84,128Z", "#9A5232")
+g += S("M79,94 C84,91 90,91 95,93", "#7A4028", 2.6, .9) + S("M105,93 C110,91 116,91 121,94", "#7A4028", 2.6, .9)
+g += nose(114, "#C6967A")
+NEW["ensor"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(136, "#A06058"))
+
 HEADS = {}
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
