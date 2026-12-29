@@ -3291,6 +3291,21 @@ g += E(82, 122, 6, 3.6, "#E89A88") + E(118, 122, 6, 3.6, "#E89A88")
 g += nose(116, "#D49A80")
 NEW["roentgen"] = (g, eyes(104, s=2.5, c="#4A7AA8"), mouth(132, "#C06A60"))
 
+# --- Wenzel Jamnitzer: after the portrait by Nicolas Neufchatel, c. 1562 (Geneva; Commons "Wenzel
+# Jamnitzer (Ca. 1562) - Nicolas Neufchatel (MAH, Geneva).jpg"): short grey hair, high forehead,
+# a very long grey-brown beard down over the chest, black gown, thin white collar.
+g = P(SH, "#1E1C1C")
+g += P(NECK, "#E4B898")
+g += P(FACE, "#E8BC9C")
+g += P("M70,84 C70,58 86,46 100,46 C114,46 130,58 130,84 C126,70 116,62 100,62 C84,62 74,70 70,84Z", "#8A8680")
+g += P("M68,80 C64,96 66,110 72,118 L76,96Z", "#8A8680") + P("M132,80 C136,96 134,110 128,118 L124,96Z", "#8A8680")
+g += P("M72,114 C70,140 80,176 100,196 C120,176 130,140 128,114 C120,130 112,136 100,136 C88,136 80,130 72,114Z", "#A89474")
+g += P("M84,128 C88,124 96,123 100,126 C104,123 112,124 116,128 C110,128 104,130 100,131 C96,130 90,128 84,128Z", "#8E7C60")
+g += S("M90,150 C92,166 96,178 100,190", "#8E7C60", 1.6, .7) + S("M110,150 C108,166 104,178 100,190", "#8E7C60", 1.6, .7)
+g += S("M80,94 C85,91 90,91 95,93", "#6E6A64", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#6E6A64", 2.4, .9)
+g += nose(116, "#CC9878")
+NEW["jamnitzer"] = (g, eyes(104, s=2.5, c="#3A2A20"), mouth(124, "#A0605A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

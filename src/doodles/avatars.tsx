@@ -537,6 +537,7 @@
 //   vanmour      Jean Baptiste Vanmour (imagined: no likeness known): full-bottomed wig, red coat.
 //   schouten     Gerrit Schouten (imagined: no likeness known): curly hair, high collar, white cravat, blue tailcoat.
 //   roentgen     Abraham Roentgen (after the Juncker portrait): grey side-curled wig, ruddy face, brown coat.
+//   jamnitzer    Wenzel Jamnitzer (after the Neufchatel portrait, c. 1562): grey hair, very long beard, black gown.
 //   guide        Lesly, the museum guide who narrates works whose maker is
 //                unknown: a calico cat (white, orange and black crayon
 //                patches) after Vermeer's Girl with a Pearl Earring (blue

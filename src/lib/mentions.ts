@@ -271,6 +271,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["vanmour", "Jean Baptiste Vanmour", /\bVanmour\b/],
   ["schouten", "Gerrit Schouten", /\bSchouten\b/],
   ["roentgen", "Abraham Roentgen", /\bRoentgen\b/],
+  ["jamnitzer", "Wenzel Jamnitzer", /\bJamnitzer\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
