@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "moma",
+    "name": "The Museum of Modern Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "moma-composition-in-oval-with-color-planes-1",
+    "title": "Composition in Oval with Color Planes 1",
+    "artist": "Piet Mondrian",
+    "year": "1914",
+    "image": "/images/moma-composition-in-oval-with-color-planes-1.jpg",
+    "imageCredit": "Image: The Museum of Modern Art, New York · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "107.6 × 78.8 cm",
+    "museumUrl": "https://www.moma.org/collection/works/78441"
+  },
+  "speakers": {
+    "mondrian": {
+      "name": "Piet Mondrian",
+      "kind": "artist",
+      "avatar": "mondrian"
+    }
+  },
+  "lessons": [
+    {
+      "id": "moma-composition-in-oval-with-color-planes-1-1",
+      "order": 1,
+      "title": "Paris in pale planes",
+      "start": "n1",
+      "narrator": "mondrian",
+      "takeaway": "Mondrian painted this oval composition of short black lines and soft pink, blue and ochre planes in 1914, during his Paris years, when Cubism was the strongest influence on him. A lifelong Theosophist, he was already looking for a spiritual order beneath appearances. That summer he was visiting his father in the Netherlands when the First World War broke out, and he could not return to Paris until 1919.",
+      "sources": [
+        "https://www.moma.org/collection/works/78441",
+        "https://github.com/MuseumofModernArt/collection",
+        "https://en.wikipedia.org/wiki/Piet_Mondrian",
+        "https://www.theartstory.org/artist/mondrian-piet/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An upright oval packed with short black lines, criss-crossing like scaffolding, with patches of pale pink, blue and ochre between them.",
+          "voice": {
+            "speaker": "mondrian",
+            "kind": "imagined",
+            "text": "In Paris I took things apart until only lines and planes were left."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What shape holds the composition?",
+          "choices": [
+            {
+              "label": "An oval",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A circle",
+              "next": "b1b"
+            },
+            {
+              "label": "A diamond",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The lines and planes fill an upright oval on a rectangular canvas.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is taller than it is wide.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rounded forms look alike at a glance.",
+            "truth": "An oval.",
+            "evidence": "MoMA's title; the photo."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Mondrian did paint diamonds, years later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His later \"lozenge\" paintings are famous.",
+            "truth": "An oval.",
+            "evidence": "MoMA's title; the photo."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which style shaped Mondrian's work in Paris?",
+          "choices": [
+            {
+              "label": "Impressionism",
+              "next": "b2a"
+            },
+            {
+              "label": "Pop Art",
+              "next": "b2b"
+            },
+            {
+              "label": "Cubism",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He had absorbed it earlier, back home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did pass through Impressionism.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That came fifty years later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bright, flat colour.",
+            "truth": "Cubism.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. In Paris the Cubism of Picasso and Braque appeared almost at once in his work.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which spiritual movement did Mondrian follow?",
+          "choices": [
+            {
+              "label": "Zen Buddhism",
+              "next": "b3a"
+            },
+            {
+              "label": "Theosophy",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "None: he cared only about form",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not his path.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Simple art is often linked to Zen.",
+            "truth": "Theosophy.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He was a lifelong Theosophist and tried to join his art with his spiritual studies.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Spirit mattered a great deal to him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His art looks purely geometric.",
+            "truth": "Theosophy.",
+            "evidence": "Wikipedia; The Art Story."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to Mondrian in the summer of 1914?",
+          "choices": [
+            {
+              "label": "He moved to New York",
+              "next": "b4a"
+            },
+            {
+              "label": "He gave up painting",
+              "next": "b4b"
+            },
+            {
+              "label": "The First World War trapped him in the Netherlands",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That was in 1940.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He ended his life in New York.",
+            "truth": "The war kept him in the Netherlands.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He kept working and found his own language.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "War stopped many careers.",
+            "truth": "He was stuck in the Netherlands.",
+            "evidence": "Wikipedia; The Art Story."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He was visiting his sick father when the war began, and could not return to Paris until 1919."
+        }
+      }
+    }
+  ]
+}
