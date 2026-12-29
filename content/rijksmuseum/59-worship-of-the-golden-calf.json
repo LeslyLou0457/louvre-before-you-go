@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-worship-of-the-golden-calf",
+    "title": "Worship of the Golden Calf",
+    "artist": "Lucas van Leyden",
+    "year": "c. 1530",
+    "image": "/images/rijksmuseum-worship-of-the-golden-calf.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on panel",
+    "dimensions": "93.5 × 66.9 cm (centre panel)",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-3841--5c339ff0bb6f85bad2f3183ed10da73b"
+  },
+  "speakers": {
+    "lucas": {
+      "name": "Lucas van Leyden",
+      "kind": "artist",
+      "avatar": "lucas"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-worship-of-the-golden-calf-1",
+      "order": 1,
+      "title": "A party in Calf Street",
+      "start": "n1",
+      "narrator": "lucas",
+      "takeaway": "Lucas van Leyden, a painter's son from Leiden, painted the Israelites eating, drinking and dancing around the golden calf, as the Bible tells it. In 1604 Karel van Mander saw this triptych in a house in the Kalverstraat in Amsterdam.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-3841--5c339ff0bb6f85bad2f3183ed10da73b",
+        "https://www.rijksmuseum.nl/en/story/worship-golden-calf",
+        "https://www.dbnl.org/tekst/mand001schi01_01/mand001schi01_01_0194.php",
+        "https://en.wikipedia.org/wiki/Lucas_van_Leyden"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three panels, one wide landscape. People sit and feast, drink and dance. Behind them stands a golden calf.",
+          "voice": {
+            "speaker": "lucas",
+            "kind": "imagined",
+            "text": "I, a painter's son from Leiden, painted the Bible story: the people sat down to eat and drink, and rose up to play."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the people feasting in this Bible story?",
+          "choices": [
+            {
+              "label": "Egyptians",
+              "next": "b1a"
+            },
+            {
+              "label": "The Israelites",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Romans",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. They are the Israelites.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many wear turbans and tall headdresses.",
+            "truth": "The Israelites.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. In the Bible the Israelites turn away from God to a golden calf, and eat, drink and dance around it.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. They are the Israelites.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a great feast.",
+            "truth": "The Israelites.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In 1604 the writer Karel van Mander saw this triptych. Where was it?",
+          "choices": [
+            {
+              "label": "In a house on the Kalverstraat in Amsterdam",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the town hall of Leiden",
+              "next": "b2b"
+            },
+            {
+              "label": "In a church",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Van Mander wrote of it in his book of painters' lives in 1604: an outstanding piece by Lucas in Amsterdam, in the Kalverstraat.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Lucas came from Leiden, but van Mander saw it in Amsterdam.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lucas was born in Leiden.",
+            "truth": "A house on the Kalverstraat, Amsterdam.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It was in a house.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows a Bible story.",
+            "truth": "A house on the Kalverstraat, Amsterdam.",
+            "evidence": "Rijksmuseum; Karel van Mander, 1604."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who taught Lucas to paint first?",
+          "choices": [
+            {
+              "label": "Albrecht Dürer",
+              "next": "b3a"
+            },
+            {
+              "label": "The monks of a Leiden abbey",
+              "next": "b3b"
+            },
+            {
+              "label": "His father, the painter Huygh Jacobsz",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Dürer was a great influence later, but Lucas learned first from his father.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lucas was also a famous printmaker.",
+            "truth": "His father, the painter Huygh Jacobsz.",
+            "evidence": "Karel van Mander, 1604; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. He learned from his father.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted Bible stories.",
+            "truth": "His father, the painter Huygh Jacobsz.",
+            "evidence": "Karel van Mander, 1604; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He learned from his father, and then from Cornelis Engelbrechtsz."
+        }
+      }
+    }
+  ]
+}

@@ -3132,6 +3132,20 @@ g += nose(116, "#C8907A")
 g += S("M88,128 C94,125 100,126 100,127 C100,126 106,125 112,128", "#4A3220", 2.4, .9)
 NEW["cuyp"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
 
+# --- Lucas van Leyden: Andries Jacobsz. Stock's engraving after Lucas's own painted self-portrait
+# (Rijksmuseum RP-P-H-H-1250). Young and beardless; big soft black beret pulled down on one side;
+# straight brown hair to the jaw; dark coat over a white shirt edge.
+g = P(SH, "#1E1C1E") + P("M86,150 Q100,156 114,150 L112,144 Q100,150 88,144Z", "#F2EEE4") + P(NECK, "#EBC8A8")
+g += P(blob(72, 116, 9, 24, 351, .14, 8), "#6A4A2E") + P(blob(128, 116, 9, 24, 352, .14, 8), "#6A4A2E")
+g += P(FACE, "#EECDB0")
+g += P("M66,98 C64,78 82,66 100,66 C118,66 136,78 134,98 C126,88 114,84 100,84 C86,84 74,88 66,98Z", "#6A4A2E")
+# the beret: wide, soft, black, tipped low over the right brow
+g += P("M62,90 C58,70 76,56 102,54 C128,52 146,64 144,84 C136,80 126,78 112,79 C94,80 78,84 62,90Z", "#141214")
+g += P(blob(116, 60, 16, 7, 353, .2, 7), "#141214")
+g += E(85, 118, 5, 3.4, "#E4A48E") + E(115, 118, 5, 3.4, "#E4A48E")
+g += nose(116, "#C89478")
+NEW["lucas"] = (g, eyes(104, s=2.5, c="#2A2220"), mouth(132, "#B85A52"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
