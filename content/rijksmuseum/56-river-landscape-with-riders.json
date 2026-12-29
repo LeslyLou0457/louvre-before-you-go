@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "rijksmuseum",
+    "name": "Rijksmuseum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "rijksmuseum-river-landscape-with-riders",
+    "title": "River Landscape with Riders",
+    "artist": "Aelbert Cuyp",
+    "year": "c. 1653–1657",
+    "image": "/images/rijksmuseum-river-landscape-with-riders.jpg",
+    "imageCredit": "Image: Rijksmuseum · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "128.7 × 227.8 cm",
+    "museumUrl": "https://www.rijksmuseum.nl/en/collection/object/SK-A-4118--138c129165a232744e15199829b37ba1"
+  },
+  "speakers": {
+    "cuyp": {
+      "name": "Aelbert Cuyp",
+      "kind": "artist",
+      "avatar": "cuyp"
+    }
+  },
+  "lessons": [
+    {
+      "id": "rijksmuseum-river-landscape-with-riders-1",
+      "order": 1,
+      "title": "Dutch fields in Italian light",
+      "start": "n1",
+      "narrator": "cuyp",
+      "takeaway": "Aelbert Cuyp of Dordrecht painted Dutch riverside scenes in a warm golden light that he learned from Jan Both, who had come back from Italy. He sketched outdoors and painted in his workshop from his drawings.",
+      "sources": [
+        "https://www.rijksmuseum.nl/en/collection/object/SK-A-4118--138c129165a232744e15199829b37ba1",
+        "https://www.rijksmuseum.nl/en/story/river-landscape-riders",
+        "https://en.wikipedia.org/wiki/Aelbert_Cuyp"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two riders stop by a wide river to let their horses drink. Cows rest nearby. Everything glows in warm, golden light.",
+          "voice": {
+            "speaker": "cuyp",
+            "kind": "imagined",
+            "text": "I drew along our rivers, then painted at home in Dordrecht. I gave my Dutch fields a southern light."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is this sunny scene?",
+          "choices": [
+            {
+              "label": "In Italy",
+              "next": "b1a"
+            },
+            {
+              "label": "Along a Dutch river",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "In the south of France",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It looks southern, but it is a Dutch river.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The golden light looks like Italy.",
+            "truth": "A Dutch riverside.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Cuyp painted Dutch riverside scenes, here bathed in a light that looks Italian.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A warm southern light, but the place is Dutch.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The light is warm.",
+            "truth": "A Dutch riverside.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "From whom did Cuyp learn this golden light?",
+          "choices": [
+            {
+              "label": "Jan Both, a Dutch painter back from Italy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Jan van Goyen",
+              "next": "b2b"
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. From the mid-1640s Cuyp took his light from Jan Both, who had returned from Rome to Utrecht. Earlier he had painted in the manner of Jan van Goyen.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Cuyp did learn from van Goyen first, his tones, but the golden light came from Jan Both.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Van Goyen influenced his early landscapes.",
+            "truth": "The light came from Jan Both.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. The light came from Jan Both.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rembrandt is a famous Dutch master of the same century.",
+            "truth": "Jan Both.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Cuyp make landscapes like this?",
+          "choices": [
+            {
+              "label": "He painted the whole canvas outdoors",
+              "next": "b3a"
+            },
+            {
+              "label": "He copied prints of Italian views",
+              "next": "b3b"
+            },
+            {
+              "label": "He drew outdoors, then painted in his workshop from his drawings",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He drew outdoors, but painted in his workshop.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The light looks caught on the spot.",
+            "truth": "Drawings outdoors, painting in the workshop.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. He drew real Dutch views himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The light looks Italian.",
+            "truth": "He worked from his own drawings.",
+            "evidence": "Rijksmuseum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He made landscape drawings outdoors and took them back to his workshop in Dordrecht to use for paintings."
+        }
+      }
+    }
+  ]
+}

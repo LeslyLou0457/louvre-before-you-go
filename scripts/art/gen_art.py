@@ -3118,6 +3118,20 @@ g += S("M80,94 C85,91 90,91 95,93", "#5A4A3A", 2.2, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9478")
 NEW["heda"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(134, "#B0645C"))
 
+# --- Aelbert Cuyp: after Nicolas Maurin's lithograph portrait (Rijksmuseum RP-P-OB-40.629), a
+# 19th-century likeness: long straight brown hair parted in the middle, thin moustache, white lace
+# collar over a dark cloak. Treated like Hals: likeness known only through later copies.
+g = P(SH, "#2C2826")
+g += P("M58,140 C48,112 54,80 72,64 L128,64 C146,80 152,112 142,140 C140,150 132,154 124,152 C126,130 124,100 100,96 C76,100 74,130 76,152 C68,154 60,150 58,140Z", "#5A3E2A")
+g += P(NECK, "#E4C0A0")
+g += P("M64,156 C80,148 120,148 136,156 L128,174 C112,166 88,166 72,174Z", "#F4F0E8")
+g += P(FACE, "#E8C4A2")
+g += P("M66,96 C62,70 80,56 100,56 C120,56 138,70 134,96 C128,82 114,74 100,72 C86,74 72,82 66,96Z", "#5A3E2A")
+g += S("M80,94 C85,91 90,91 95,93", "#4A3220", 2.2, .9) + S("M105,93 C110,91 115,91 120,94", "#4A3220", 2.2, .9)
+g += nose(116, "#C8907A")
+g += S("M88,128 C94,125 100,126 100,127 C100,126 106,125 112,128", "#4A3220", 2.4, .9)
+NEW["cuyp"] = (g, eyes(104, s=2.4, c="#2A2420"), mouth(136, "#B0645C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
