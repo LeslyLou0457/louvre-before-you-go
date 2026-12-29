@@ -1,0 +1,252 @@
+{
+  "museum": {
+    "id": "van-gogh-museum",
+    "name": "Van Gogh Museum",
+    "city": "Amsterdam"
+  },
+  "artwork": {
+    "id": "vgm-irises",
+    "title": "Irises",
+    "artist": "Vincent van Gogh",
+    "year": "May 1890",
+    "image": "/images/vgm-irises.jpg",
+    "imageCredit": "Van Gogh Museum, Amsterdam (Vincent van Gogh Foundation) · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "92.7 × 73.9 cm",
+    "museumUrl": "https://www.vangoghmuseum.nl/en/collection/s0050V1962"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "vgm-irises-1",
+      "order": 1,
+      "title": "Violet against yellow",
+      "start": "n1",
+      "narrator": "vangogh",
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A great bunch of irises in an earthenware pot, so many that some spill onto the table.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Hallo! Saint-Rémy, May 1890. A big bunch of irises, painted in my last days here."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "For a year Vincent has lived at the hospital in Saint-Rémy, painting whenever he could. Now he is about to leave for the north, and he paints flowers.",
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In his letter, what colour does he call these irises?",
+          "choices": [
+            {
+              "label": "Blue",
+              "chip": "#4f6fb4",
+              "next": "b1a"
+            },
+            {
+              "label": "White",
+              "chip": "#ecebe4",
+              "next": "b1b"
+            },
+            {
+              "label": "Violet",
+              "chip": "#6e4a9e",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That's what you see now. It isn't what he painted.",
+          "correction": {
+            "verdict": "Not what he wrote",
+            "tempting": "The flowers look blue today.",
+            "truth": "He wrote of violet irises. A red pigment in the mix has faded, so the violet has turned blue.",
+            "evidence": "His letter of May 1890; the Van Gogh Museum says the irises were originally purple."
+          },
+          "next": "n3"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Irises can be white, but not these.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "White irises exist, and the highlights are pale.",
+            "truth": "He called them violet. Today they look blue, because a red pigment has faded.",
+            "evidence": "His letter of May 1890, and the Van Gogh Museum's page for the painting."
+          },
+          "next": "n3"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes, violet. Today they look blue, because a red pigment in the paint has faded.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "He describes two bunches of irises to Theo, one on pink, and this one.",
+          "letter": {
+            "postmark": [
+              "St-Rémy",
+              "May",
+              "1890"
+            ],
+            "to": "To Theo van Gogh, Paris",
+            "quote": "the other violet bunch (ranging from carmine to pure Prussian blue) stands out against a startling citron background",
+            "cite": "Vincent to Theo, Saint-Rémy, 11 or 12 May 1890 (letter 633), trans. Johanna van Gogh-Bonger, ed. Robert Harrison; French original in Brieven aan zijn broeder, vol. 3 (1914)",
+            "source": "https://www.webexhibits.org/vangogh/letter/20/633.htm"
+          },
+          "next": "n4"
+        },
+        "n4": {
+          "type": "story",
+          "text": "Violet is a mix of red and blue. The red pigment has faded over time, and the blue is what remains.",
+          "compare": {
+            "then": {
+              "label": "As he wrote it",
+              "color": "#6e4a9e"
+            },
+            "now": {
+              "label": "Today",
+              "color": "#4f6fb4"
+            }
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why set violet flowers against lemon yellow?",
+          "choices": [
+            {
+              "label": "Yellow was the only colour he had left",
+              "next": "b2a"
+            },
+            {
+              "label": "Opposite colours make each other stronger",
+              "next": "b2b",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He had just received new paint and canvas from Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Painters sometimes made do with what they had.",
+            "truth": "He chose yellow for the contrast: violet and yellow are complementary colours, and each makes the other stronger.",
+            "evidence": "His letter of May 1890; the Van Gogh Museum calls the painting a study in colour contrast."
+          },
+          "next": "s1"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Violet and yellow are complementaries. He wrote that they strengthen each other by being side by side.",
+          "next": "s1"
+        },
+        "s1": {
+          "type": "story",
+          "text": "He carried the yellow through the whole picture.",
+          "spot": {
+            "say": "Find more yellow tones in the pot.",
+            "box": {
+              "x": 0.33,
+              "y": 0.7,
+              "w": 0.36,
+              "h": 0.3
+            },
+            "found": "The earthenware pot, in warm yellows and oranges."
+          },
+          "next": "s2"
+        },
+        "s2": {
+          "type": "story",
+          "text": "Now look at the right-hand side.",
+          "spot": {
+            "say": "Find irises falling onto the table.",
+            "box": {
+              "x": 0.68,
+              "y": 0.7,
+              "w": 0.32,
+              "h": 0.3
+            },
+            "found": "Blooms tumbling out of the bunch, onto the table."
+          },
+          "next": "n5"
+        },
+        "n5": {
+          "type": "story",
+          "text": "He was leaving within days. But fresh oil paint this thick takes weeks to dry.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "ask": "predict",
+          "text": "What happens to the wet canvases?",
+          "choices": [
+            {
+              "label": "He leaves them to dry, and they are sent on later",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He rolls them up wet and takes them with him",
+              "next": "b3b"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He wrote that they would take a month to dry, and that someone at the hospital would send them on. By the end of June they were with Theo in Paris.",
+          "next": "n6"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That would have ruined them.",
+          "correction": {
+            "verdict": "Not quite",
+            "tempting": "He was in a hurry to go.",
+            "truth": "He left them to dry, and they were sent after him. By the end of June 1890 the painting was with Theo.",
+            "evidence": "His letter of May 1890, and the painting's history on the Van Gogh Museum's page."
+          },
+          "next": "n6"
+        },
+        "n6": {
+          "type": "story",
+          "text": "Its twin, the irises on pink, painted at the same time, is now in the Metropolitan Museum in New York.",
+          "next": "n7"
+        },
+        "n7": {
+          "type": "story",
+          "text": "A few days after writing, Vincent left Saint-Rémy for Paris, and then for the village of Auvers, north of the city.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Violet against yellow: each makes the other sing. Then north, to Theo."
+          }
+        }
+      },
+      "takeaway": "Painted in his last days at Saint-Rémy: violet irises against lemon yellow, complementary colours that strengthen each other. The red in the violet has faded, so the flowers now look blue.",
+      "sources": [
+        "https://www.vangoghmuseum.nl/en/collection/s0050V1962",
+        "https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/hospitalization",
+        "https://www.webexhibits.org/vangogh/letter/20/633.htm",
+        "https://archive.org/details/brievenaanzijnbr03gogh",
+        "https://www.metmuseum.org/art/collection/search/436528",
+        "https://www.dutchnews.nl/2014/12/van-goghs-irises-were-originally-purple-red-pigments-are-fading"
+      ]
+    }
+  ]
+}
