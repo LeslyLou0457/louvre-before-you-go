@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-irises-at-yatsuhashi-eight-bridges",
+    "title": "Irises at Yatsuhashi (Eight Bridges)",
+    "artist": "Ogata Kōrin",
+    "year": "after 1709",
+    "image": "/images/met-irises-at-yatsuhashi-eight-bridges.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Pair of six-panel folding screens; ink and color on gold leaf on paper",
+    "dimensions": "each 179.1 x 371.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/39664"
+  },
+  "speakers": {
+    "korin": {
+      "name": "Ogata Kōrin",
+      "kind": "artist",
+      "avatar": "korin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-irises-at-yatsuhashi-eight-bridges-1",
+      "order": 1,
+      "title": "Irises beside a zigzag bridge",
+      "start": "n1",
+      "narrator": "korin",
+      "takeaway": "Kōrin, a painter from Kyoto, painted irises again and again. This pair of screens recalls an episode of The Tales of Ise, a Heian-period book of poems and short stories: a traveller stops at the eight bridges among the iris marshes and makes a poem.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/39664",
+        "https://archive.org/details/mma_irises_at_yatsuhashi_eight_bridges_39664",
+        "https://en.wikipedia.org/wiki/Ogata_K%C5%8Drin",
+        "https://en.wikipedia.org/wiki/The_Tales_of_Ise"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two golden folding screens, each nearly four metres wide. Tall blue irises stand in clumps, and a wooden bridge zigzags across both screens.",
+          "voice": {
+            "speaker": "korin",
+            "kind": "imagined",
+            "text": "I am a Kyoto painter, and I came back to irises many times, in many forms. Here I gave them a bridge."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The scene comes from an old Japanese book. Which one?",
+          "choices": [
+            {
+              "label": "The Tales of Ise",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Tale of Genji",
+              "next": "b1b"
+            },
+            {
+              "label": "A Chinese legend about a river god",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. In section 9 the hero rests by the eight bridges in the iris marshes of Mikawa Province. Kōrin points to that episode.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Another famous Heian book, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the best-known Heian court story.",
+            "truth": "The Yatsuhashi episode belongs to The Tales of Ise.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The episode is Japanese.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many Japanese paintings borrow Chinese themes.",
+            "truth": "It comes from The Tales of Ise, a Japanese book of poems and stories.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the story, what does the traveller do when he sees the irises?",
+          "choices": [
+            {
+              "label": "He picks them for the emperor",
+              "next": "b2a"
+            },
+            {
+              "label": "He builds the eight bridges",
+              "next": "b2b"
+            },
+            {
+              "label": "He composes a poem",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No gift for the emperor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Court life fills the old tales.",
+            "truth": "The sight of the irises moves him to make a poem.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The bridges were already there.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bridge is the boldest shape on the screens.",
+            "truth": "He stops at the bridges and composes a poem.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The irises move him to write a nostalgic love poem. Each tale in the book sets the scene for a poem.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was this the only time Kōrin painted irises?",
+          "choices": [
+            {
+              "label": "Yes, it was a single famous commission",
+              "next": "b3a"
+            },
+            {
+              "label": "No, he painted them many times",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No, but only on lacquer boxes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous screens can seem one of a kind.",
+            "truth": "He painted irises in many versions and media.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Irises were one of his favourite themes. Another Irises screen by Kōrin is among his best-known works."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He did decorate objects, but he painted irises on screens too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kōrin also worked on lacquerware.",
+            "truth": "He painted irises in many media, including other folding screens.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

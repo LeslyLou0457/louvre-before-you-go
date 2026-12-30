@@ -3491,6 +3491,23 @@ g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
 g += nose(116, "#D8A488")
 NEW["cristofori"] = (g, eyes(104, s=2.5, c="#3A3028"), mouth(132, "#C06A60"))
 
+# --- Ogata Korin: IMAGINED PORTRAIT (no reliable likeness found). Edo-period Kyoto townsman's dress:
+# dark indigo haori with a small white crest over a grey kimono, crossed white collar; chonmage
+# (shaved crown, side hair drawn up into a topknot folded forward). Labelled "Imagined portrait".
+g = P(SH, "#2A3348") + P("M86,148 L100,186 L114,148Z", "#8C8C88")
+g += P("M86,148 L100,176 L96,186 L82,152Z", "#F4F2EC") + P("M114,148 L100,176 L104,186 L118,152Z", "#F4F2EC")
+g += E(64, 168, 5, 5, "#F4F2EC") + E(136, 168, 5, 5, "#F4F2EC")
+g += P(NECK, "#E4BE98")
+g += P(FACE, "#E8C29E")
+g += P("M66,96 C64,74 70,60 78,56 C74,70 72,84 74,100Z", "#1C1A1C") + P("M134,96 C136,74 130,60 122,56 C126,70 128,84 126,100Z", "#1C1A1C")
+g += P("M76,60 C84,50 116,50 124,60 C116,56 84,56 76,60Z", "#D8C0A8", .9)
+g += P("M95,50 C95,40 103,36 112,40 C116,42 118,46 116,49 C110,46 104,46 101,50Z", "#1C1A1C")
+g += P("M93,48 L107,48 L106,53 L94,53Z", "#1C1A1C")
+g += S("M80,95 C85,92 90,92 95,94", "#2A2420", 2.4, .9) + S("M105,94 C110,92 115,92 120,95", "#2A2420", 2.4, .9)
+g += E(84, 121, 4.5, 3, "#E8A890") + E(116, 121, 4.5, 3, "#E8A890")
+g += nose(116, "#C89878")
+NEW["korin"] = (g, eyes(104, s=2.4, c="#221C18"), mouth(131, "#B86058"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
