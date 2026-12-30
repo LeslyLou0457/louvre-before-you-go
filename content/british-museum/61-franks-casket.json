@@ -1,0 +1,324 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-franks-casket",
+    "title": "Franks Casket",
+    "artist": "Anglo-Saxon, northern England",
+    "year": "early 8th century",
+    "image": "/images/british-museum-franks-casket.jpg",
+    "imageCredit": "Photo: unforth, via Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Whale bone",
+    "dimensions": "22.9 × 19 × 10.9 cm"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-franks-casket-1",
+      "order": 1,
+      "title": "A box full of stories",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This small Anglo-Saxon box of whale bone mixes Germanic legend, Rome and the Bible. A runic riddle on the front tells of a whale washed ashore, the source of its bone. It is named after Sir Augustus Franks, who gave it to the British Museum.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-franks-casket/qgGG57GxhdpqBw",
+        "https://en.wikipedia.org/wiki/Franks_Casket",
+        "https://www.franks-casket.de/english/intro00.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small box was carved in northern England in the early 700s. Its inscriptions mix runes and Roman letters, Old English and Latin.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Legends, Rome and the Bible, two alphabets, two languages, all on a box 23 cm long. Let's read the front first."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The right half of the front shows a Christian story. Which one?",
+          "choices": [
+            {
+              "label": "The shepherds at the manger",
+              "next": "b1a"
+            },
+            {
+              "label": "The Adoration of the Magi",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Noah and the animals",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Close: it is the birth story, but the visitors are the three Magi.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A mother sits with her child on a throne.",
+            "truth": "The scene is the Adoration of the Magi, named in runes.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Magi bring gifts, and runes spell out their name.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There is a bird, but the scene is the Magi bringing gifts.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A large bird stands at the visitors' feet.",
+            "truth": "The scene is the Adoration of the Magi.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The left half shows a legend that is not Christian. Whose story?",
+          "choices": [
+            {
+              "label": "Weland the Smith",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "King Arthur",
+              "next": "b2b"
+            },
+            {
+              "label": "Romulus and Remus",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It shows part of the Germanic legend of Weland the Smith, at his forge.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Arthur: it is the Germanic legend of Weland the Smith.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The box was made in England.",
+            "truth": "The left scene shows Weland the Smith.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They are on the box, but on the left end, not the front.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The box does show the founders of Rome.",
+            "truth": "The front's left scene shows Weland the Smith; Romulus and Remus are on the left end.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One end shows twins fed by a wolf. Who are they?",
+          "choices": [
+            {
+              "label": "Two wolf cubs",
+              "next": "b3a"
+            },
+            {
+              "label": "Cain and Abel",
+              "next": "b3b"
+            },
+            {
+              "label": "Romulus and Remus",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They are human twins, the legendary founders of Rome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They lie under a wolf.",
+            "truth": "The twins are Romulus and Remus.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They are brothers from the Bible; these twins come from Roman legend.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The box also shows Bible scenes.",
+            "truth": "The twins are Romulus and Remus, founders of Rome.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The legendary founders of Rome, raised by a she-wolf.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The right end in London is a copy. Where is the original?",
+          "choices": [
+            {
+              "label": "Lost in a fire",
+              "next": "b4a"
+            },
+            {
+              "label": "In the Bargello, Florence",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Still in a French drawer",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It survives, in Florence.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The box was taken apart in its rough history.",
+            "truth": "The original right end is in the Bargello Museum, Florence.",
+            "evidence": "British Museum record; Wikipedia; Becker."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The original right end went to the Bargello Museum in Florence.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was found in a drawer in Auzon, but later reached Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The panel did turn up in a drawer.",
+            "truth": "The original right end is in the Bargello Museum, Florence.",
+            "evidence": "Wikipedia; Becker."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In a French home in the 1800s, how was the casket used?",
+          "choices": [
+            {
+              "label": "As a sewing box",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "As a jewel box",
+              "next": "b5b"
+            },
+            {
+              "label": "As a church relic box",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It held sewing things until its silver fittings were swapped for a ring, and it fell apart.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Silver from it became a ring, but the box itself held sewing things.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its silver fittings were traded for a ring.",
+            "truth": "It was used as a sewing box.",
+            "evidence": "Wikipedia; Becker."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It shows Bible scenes, but the family used it for sewing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows the Magi.",
+            "truth": "It was used as a sewing box.",
+            "evidence": "Wikipedia; Becker."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Why is it called the Franks Casket?",
+          "choices": [
+            {
+              "label": "It was made by the Franks",
+              "next": "b6a"
+            },
+            {
+              "label": "It was found in France",
+              "next": "b6b"
+            },
+            {
+              "label": "After the man who gave it",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "The name is a person's: it was made in northern England.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds like a people.",
+            "truth": "It is named after Sir Augustus Franks, who gave it to the museum.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It did turn up in Auzon, France, but the name is its donor's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found in France.",
+            "truth": "It is named after Sir Augustus Franks, who gave it to the museum.",
+            "evidence": "British Museum record; Wikipedia; Becker."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. Sir Augustus Franks bought the panels and gave them to the British Museum."
+        }
+      }
+    }
+  ]
+}
