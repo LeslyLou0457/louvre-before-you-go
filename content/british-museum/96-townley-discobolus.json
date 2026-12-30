@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-townley-discobolus",
+    "title": "Townley Discobolus",
+    "artist": "After Myron",
+    "year": "2nd century AD",
+    "image": "/images/british-museum-townley-discobolus.jpg",
+    "imageCredit": "Photo: Valerio Perticone, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "myron": {
+      "name": "Myron",
+      "kind": "artist",
+      "avatar": "myron"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-townley-discobolus-1",
+      "order": 1,
+      "title": "A copy of a lost bronze",
+      "start": "n1",
+      "narrator": "myron",
+      "takeaway": "Myron's Discobolus was a Greek bronze of the 400s BC, now lost; it survives through Roman marble copies like this one, found at Hadrian's Villa. It shows the moment before the throw. Its head was restored wrongly and should turn toward the discus.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-townley-discobolus/8QEfQKFh02CsTw",
+        "https://artsandculture.google.com/asset/discus-thrower-discobolus/mQH2-KebqYbWBQ",
+        "https://en.wikipedia.org/wiki/Discobolus",
+        "https://commons.wikimedia.org/wiki/File:Discobulus.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This marble discus thrower is a Roman copy of a famous Greek statue by the sculptor Myron.",
+          "voice": {
+            "speaker": "myron",
+            "kind": "imagined",
+            "text": "My bronze is lost. This Roman marble keeps my thrower's pose alive."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Myron's original statue made of?",
+          "choices": [
+            {
+              "label": "Bronze",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Marble, like this one",
+              "next": "b1b"
+            },
+            {
+              "label": "Gold",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Myron's original was bronze, and it is lost. Only copies like this marble survive.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "This is a later copy. Myron's lost original was bronze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The copy in front of you is marble.",
+            "truth": "Myron's original was a bronze, now lost; it is known through Roman copies.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not gold: Myron's lost original was bronze.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A famous statue might have been made of something precious.",
+            "truth": "Myron's original was a bronze, now lost; it is known through Roman copies.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is wrong with this copy's head?",
+          "choices": [
+            {
+              "label": "It is a modern replacement in plaster",
+              "next": "b2a"
+            },
+            {
+              "label": "It belongs to a different athlete",
+              "next": "b2b"
+            },
+            {
+              "label": "It faces the wrong way",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not plaster: the problem is its angle. It should turn toward the discus.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something about the head looks odd.",
+            "truth": "The head was wrongly restored; it should be turned to look back at the discus.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The problem is its angle. It should turn toward the discus.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The face is calm for such an effort.",
+            "truth": "The head was wrongly restored; it should be turned to look back at the discus.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It was restored wrongly: the head should turn back to look at the discus.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was this copy dug up?",
+          "choices": [
+            {
+              "label": "On the Acropolis in Athens",
+              "next": "b3a"
+            },
+            {
+              "label": "At Hadrian's Villa in Italy",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "At Olympia, home of the Games",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not Athens: it was found at Hadrian's Villa, near Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Myron's original was a Greek statue.",
+            "truth": "This copy was excavated at Hadrian's Villa, the Roman emperor's villa at Tivoli.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was excavated at the emperor Hadrian's villa at Tivoli, and bought in Rome.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Olympia: it was found at Hadrian's Villa in Italy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A discus thrower suits the home of the Games.",
+            "truth": "This copy was excavated at Hadrian's Villa, the Roman emperor's villa at Tivoli.",
+            "evidence": "The British Museum's records; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which moment does the statue capture?",
+          "choices": [
+            {
+              "label": "Just before he lets go",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The moment the discus lands",
+              "next": "b4b"
+            },
+            {
+              "label": "Resting after his throw",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He is caught at full stretch, the moment before releasing the discus."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the landing: the discus is still in his hand.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The end of a throw is its most exciting part.",
+            "truth": "The statue shows the athlete the moment before he releases the discus.",
+            "evidence": "The British Museum's records; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He is not resting: he is wound up, about to throw.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His calm face looks relaxed.",
+            "truth": "The statue shows the athlete the moment before he releases the discus.",
+            "evidence": "The British Museum's records; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
