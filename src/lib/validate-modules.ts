@@ -35,21 +35,22 @@ const MODULE_KEYS = new Set(["id", "slug", "title", "status", "closedNote", "che
 const BONUS_KEYS = new Set(["id", "slug", "title", "intro", "venue", "linkFrom", "works"]);
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /**
- * A room number: digits, optionally one capital letter after ("711", "50A"),
+ * A room number: digits, optionally one letter after ("711", "50A", or "10a" as
+ * the British Museum writes it),
  * or one capital letter before, as the Uffizi numbers its rooms ("A12", "D23");
  * or floor, dot, room, as the Rijksmuseum numbers them ("2.30", "0.6").
  */
-const ROOM = /^([A-Z]?)(\d{1,4})([A-Z]?)$/;
+const ROOM = /^([A-Z]?)(\d{1,4})([A-Za-z]?)$/;
 const DOTTED = /^(\d)\.(\d{1,2})$/;
 const isRoom = (r: string) => ROOM.test(r) || DOTTED.test(r);
 
-/** A room number as a sortable number: "50" → 50, "50A" → 50.01, "A12" → 1012, "D23" → 4023, "2.30" → 230. */
+/** A room number as a sortable number: "50" → 50, "50A" or "50a" → 50.01, "A12" → 1012, "D23" → 4023, "2.30" → 230. */
 export function roomOrder(room: string): number {
   const d = DOTTED.exec(room);
   if (d) return Number(d[1]) * 100 + Number(d[2]);
   const m = ROOM.exec(room);
   if (!m || (m[1] && m[3])) return 0;
-  return (m[1] ? (m[1].charCodeAt(0) - 64) * 1000 : 0) + Number(m[2]) + (m[3] ? (m[3].charCodeAt(0) - 64) / 100 : 0);
+  return (m[1] ? (m[1].charCodeAt(0) - 64) * 1000 : 0) + Number(m[2]) + (m[3] ? (m[3].toUpperCase().charCodeAt(0) - 64) / 100 : 0);
 }
 
 /**

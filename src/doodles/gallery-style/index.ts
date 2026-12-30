@@ -3,6 +3,7 @@
 // each museum in content/museums.json. A new museum adds its style file and
 // one line here.
 
+import { bmStyle } from "./british-museum";
 import { louvreStyle } from "./louvre";
 import { metStyle } from "./met";
 import { momaStyle } from "./moma";
@@ -13,7 +14,7 @@ import { uffiziStyle } from "./uffizi";
 import { vgmStyle } from "./vgm";
 import type { GalleryStyle } from "./types";
 
-const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle, "nga-classical": ngaStyle, "uffizi-corridor": uffiziStyle, "palace-museum-halls": palaceStyle, "moma-modernist": momaStyle, "rijksmuseum-cuypers": rijksStyle, "vgm-rietveld": vgmStyle, "met-beaux-arts": metStyle };
+const STYLES: Record<string, GalleryStyle> = { "louvre-palace": louvreStyle, "nga-classical": ngaStyle, "uffizi-corridor": uffiziStyle, "palace-museum-halls": palaceStyle, "moma-modernist": momaStyle, "rijksmuseum-cuypers": rijksStyle, "vgm-rietveld": vgmStyle, "met-beaux-arts": metStyle, "bm-smirke": bmStyle };
 
 export function galleryStyle(architecture = "louvre-palace"): GalleryStyle {
   return STYLES[architecture] ?? louvreStyle;

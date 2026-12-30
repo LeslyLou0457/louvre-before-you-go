@@ -35,6 +35,11 @@
 //                      paired columns, banners), the steps and a fountain,
 //                      the avenue with its lane line (approved Met mockup,
 //                      29 Dec 2026)
+//   london    British  grey-blue London dusk: Smirke's portico (pediment,
+//             Museum   Ionic columns, the steps) behind TT, a tall street
+//                      lamp between tag and TT, railings, a small red
+//                      double-decker and a black cab on the street, pigeons
+//                      (approved British Museum mockup, 29 Dec 2026)
 
 import type { CatLook } from "@/lib/museums";
 
@@ -50,6 +55,7 @@ export const BACKDROP_SKY: Record<CatLook, string> = {
   amsterdam: "#34507e",
   vgm: "#3f8a8c",
   met: "#3b4a86",
+  london: "#5f7398",
 };
 
 const r = (n: number) => n.toFixed(1);
@@ -265,7 +271,40 @@ ${crown(141, 78, 10, "#a8482c")}${crown(159, 76, 10, "#bf9334")}${crown(150, 64,
   return sky + park + front + steps + fountain + tree + street;
 }
 
-const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam, vgm, met };
+function london(): string {
+  const STONE = "#c9c3b6", STONE2 = "#aaa39a", SHADE = "#8f8a86", INKY = "#2b2a33", LIT = "#f3e3a6";
+  // Smirke's portico behind TT: pediment, entablature, eight Ionic columns, the steps.
+  const cols = Array.from({ length: 8 }, (_, i) => {
+    const x = 186 + i * 16;
+    return `<rect x="${x}" y="92" width="6" height="66" fill="${STONE}"/><path d="M${x - 2},92 h10 v-3 h-10Z" fill="${STONE}"/><circle cx="${x - 1}" cy="90" r="2" fill="${STONE}"/><circle cx="${x + 7}" cy="90" r="2" fill="${STONE}"/>`;
+  }).join("");
+  const portico =
+    `<rect x="176" y="92" width="142" height="68" fill="${SHADE}"/>` +
+    `<path d="M172,78 L247,46 L322,78Z" fill="${STONE}"/><path d="M186,75 L247,52 L308,75Z" fill="${STONE2}"/>` +
+    `<path d="M226,72 q4,-8 8,0 M244,70 q4,-10 8,0 M262,72 q4,-8 8,0" stroke="${STONE}" stroke-width="3" fill="none"/>` +
+    `<rect x="172" y="78" width="150" height="10" fill="${STONE}"/><rect x="172" y="86" width="150" height="3" fill="${STONE2}"/>` +
+    cols +
+    `<rect x="240" y="122" width="14" height="36" fill="${INKY}" opacity=".55"/><rect x="243" y="126" width="8" height="10" fill="${LIT}" opacity=".45"/>` +
+    `<path d="M168,158 H322 V166 H164Z M162,166 H322 V174 H158Z" fill="#d6cfc1"/>`;
+  // The railings along Great Russell Street.
+  const rails = `<path d="M150,180 H318" stroke="${INKY}" stroke-width="1.6"/>` + Array.from({ length: 34 }, (_, i) => `<path d="M${152 + i * 5},181 v-9 l1,-2 l1,2 v9" stroke="${INKY}" stroke-width="1" fill="none"/>`).join("");
+  // A tall black street lamp, slender, between the tag and TT.
+  const lamp =
+    `<path d="M150,184 V58" stroke="${INKY}" stroke-width="3.4"/><path d="M144,184 h12 v-6 h-12Z M146,74 h8 v-4 h-8Z" fill="${INKY}"/>` +
+    `<path d="M143,58 h14 l-3,-14 h-8Z" fill="${INKY}"/><rect x="146" y="46" width="8" height="10" fill="${LIT}" opacity=".85"/><path d="M150,44 v-6" stroke="${INKY}" stroke-width="2"/>`;
+  // A small red double-decker and a black cab on the street, under the tag.
+  const bus =
+    `<rect x="6" y="166" width="62" height="30" rx="5" fill="#b8423a"/><rect x="6" y="180" width="62" height="2" fill="#9e2420"/>` +
+    [0, 1, 2, 3].map((i) => `<rect x="${10 + i * 14}" y="169" width="10" height="7" rx="2" fill="#b9c6d6"/><rect x="${10 + i * 14}" y="185" width="10" height="6" rx="2" fill="#b9c6d6"/>`).join("") +
+    `<circle cx="18" cy="197" r="4.5" fill="${INKY}"/><circle cx="56" cy="197" r="4.5" fill="${INKY}"/>`;
+  const cab = `<path d="M76,197 v-11 q2,-5 7,-5 l5,-7 h12 l5,7 q5,0 5,5 v11Z" fill="#1f1f24"/><rect x="90" y="176" width="7" height="5" fill="#b9c6d6"/><rect x="99" y="176" width="5" height="5" fill="#b9c6d6"/><rect x="92" y="171" width="5" height="3" fill="${LIT}"/><circle cx="84" cy="198" r="4" fill="#3a3a42"/><circle cx="104" cy="198" r="4" fill="#3a3a42"/>`;
+  const pigeons = [[44, 30], [56, 24], [218, 26]].map(([x, y]) => `<path d="M${x},${y} q4,-4 8,0 q4,-4 8,0" stroke="#3a3734" stroke-width="1.6" fill="none"/>`).join("");
+  const sky = `<path d="M196,24 q6,-10 16,-4 q8,-8 16,2 q10,0 8,8 h-42 q-6,0 2,-6Z" fill="#e6e9ef" opacity=".55"/><path d="M84,16 q5,-8 13,-3 q7,-6 13,2 q8,0 6,6 h-34 q-5,0 2,-5Z" fill="#e6e9ef" opacity=".45"/><circle cx="290" cy="24" r="9" fill="#f6ecd2" opacity=".85"/>`;
+  const street = `<path d="M2,190 Q160,186 318,190 L318,208 L2,208Z" fill="#45434a"/><path d="M8,203 H312" stroke="#f6f1e4" stroke-width="1.4" stroke-dasharray="10 8" opacity=".7"/>`;
+  return sky + pigeons + portico + rails + lamp + street + bus + cab;
+}
+
+const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam, vgm, met, london };
 
 /** The panel: sky, city and ground, clipped to the rounded card, under paper grain. Needs `filters(u)` in defs. */
 export function countdownBackdrop(u: string, look: CatLook): string {

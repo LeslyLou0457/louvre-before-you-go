@@ -23,6 +23,7 @@ const LABEL_OFFSET: Record<string, { dx: string; dy: string }> = {
   rijksmuseum: { dx: "6px", dy: "-22px" },
   "van-gogh-museum": { dx: "8px", dy: "4px" },
   met: { dx: "8px", dy: "-12px" },
+  "british-museum": { dx: "-90px", dy: "44px" },
 };
 
 /** The row titles from the approved mockup: the short name, spelled out where it is only initials. */

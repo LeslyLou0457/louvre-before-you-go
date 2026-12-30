@@ -77,6 +77,16 @@ export const BAGEL_CAT_LINES = [
   "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
 ] as const;
 
+/** A cream tea at the British Museum (approved mockup, 29 Dec 2026). */
+export const CREAM_TEA_CAT_LINES = [
+  "Thank you! Jam first or cream first? Both, please.",
+  "Scones, jam, cream and a pot of tea. Lovely.",
+  "Every answer was one more scone. I'm stuffed, and you're a little wiser.",
+  "That was the whole plate and the teapot's still warm! Come back tomorrow and I'll be hungry again.",
+  "Clotted cream on my whiskers and a new story in your pocket. Brilliant.",
+  "Full belly, happy cat. Cheers for sharing the learning with me!",
+] as const;
+
 const POOLS: Partial<Record<Bar, readonly string[]>> = {
   baguette: FULL_CAT_LINES,
   "hot-dog": HOT_DOG_CAT_LINES,
@@ -84,6 +94,7 @@ const POOLS: Partial<Record<Bar, readonly string[]>> = {
   tanghulu: TANGHULU_CAT_LINES,
   stroopwafel: STROOPWAFEL_CAT_LINES,
   bagel: BAGEL_CAT_LINES,
+  "cream-tea": CREAM_TEA_CAT_LINES,
 };
 
 /** `look` "newyork" (MoMA) has its own hot dog lines. */
