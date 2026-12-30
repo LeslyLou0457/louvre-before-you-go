@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-night-shining-white",
+    "title": "Night-Shining White",
+    "artist": "Han Gan",
+    "year": "ca. 750",
+    "image": "/images/met-night-shining-white.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Handscroll; ink on paper",
+    "dimensions": "image 30.8 x 34 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/39901"
+  },
+  "speakers": {
+    "hangan": {
+      "name": "Han Gan",
+      "kind": "artist",
+      "avatar": "hangan"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-night-shining-white-1",
+      "order": 1,
+      "title": "The emperor's fiery horse",
+      "start": "n1",
+      "narrator": "hangan",
+      "takeaway": "Night-Shining White was a favourite horse of the Tang emperor Xuanzong. The painting, attributed to Han Gan, shows the fiery \"celestial steed\" of Chinese myth, a dragon in disguise. Han Gan was famous for painting a horse's spirit as well as its body, and said the horses in the stables were his teachers.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/39901",
+        "https://archive.org/details/mma_nightshining_white_39901",
+        "https://en.wikipedia.org/wiki/Night-Shining_White",
+        "https://en.wikipedia.org/wiki/Han_Gan"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white horse is tied to a post, but it will not stand still. It rears and turns, eyes wide and nostrils flaring, drawn only in black ink.",
+          "voice": {
+            "speaker": "hangan",
+            "kind": "imagined",
+            "text": "Anyone can draw a horse's legs and mane. I wanted to catch its spirit, its fire."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose horse was Night-Shining White?",
+          "choices": [
+            {
+              "label": "A general's war horse",
+              "next": "b1a"
+            },
+            {
+              "label": "The painter's own horse",
+              "next": "b1b"
+            },
+            {
+              "label": "The emperor's favourite horse",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A cavalry horse, but its owner was the emperor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia calls it a cavalry horse.",
+            "truth": "It was a favourite horse of Emperor Xuanzong.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Han Gan was a court painter, not its owner.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He knew horses well.",
+            "truth": "It belonged to Emperor Xuanzong of the Tang dynasty.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was a favourite horse of Emperor Xuanzong of the Tang dynasty, who reigned from 712 to 756.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Chinese myths told of \"celestial steeds\". What were they really?",
+          "choices": [
+            {
+              "label": "Dragons in disguise",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Ghosts of dead soldiers",
+              "next": "b2b"
+            },
+            {
+              "label": "Gifts from the moon goddess",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The fiery horse fits the myth of celestial steeds that were dragons in disguise. That is why it looks so wild.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No ghosts.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its name, Night-Shining, sounds eerie.",
+            "truth": "Celestial steeds were said to be dragons in disguise.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Heavenly, yes, but in the myth they were dragons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were called \"celestial\", heavenly.",
+            "truth": "The myth made them dragons in disguise.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Han Gan told the emperor who his real teachers were. Who?",
+          "choices": [
+            {
+              "label": "The old masters, whose paintings he copied",
+              "next": "b3a"
+            },
+            {
+              "label": "The horses in the imperial stables",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The emperor himself",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Han Gan claimed otherwise, though the pose does follow older pictures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The profile pose clearly comes from ancient models, says the Met.",
+            "truth": "He said the horses in the stables taught him.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He is said to have preferred the stables to studying earlier horse paintings. The horses, he said, were his teachers."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the emperor.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was speaking to the emperor.",
+            "truth": "He named the stable horses as his teachers.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

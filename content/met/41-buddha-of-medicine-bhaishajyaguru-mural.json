@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-buddha-of-medicine-bhaishajyaguru-mural",
+    "title": "Buddha of Medicine Bhaishajyaguru (mural)",
+    "artist": "China, Yuan dynasty",
+    "year": "ca. 1319",
+    "image": "/images/met-buddha-of-medicine-bhaishajyaguru-mural.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Water-based pigment over foundation of clay mixed with straw",
+    "dimensions": "751.8 x 1511.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/42716"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-buddha-of-medicine-bhaishajyaguru-mural-1",
+      "order": 1,
+      "title": "A wall-sized painting of healing",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This huge Yuan-dynasty mural, more than seven metres high, shows Bhaishajyaguru, the Buddha of medicine, in a red robe. Two seated bodhisattvas beside him hold the sun and the moon, and twelve warriors, six on each side, stand for his vows to help others. Its full-faced figures recall the painter Zhu Haogu.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/42716",
+        "https://archive.org/details/mma_buddha_of_medicine_bhaishajyaguru_yaoshi_fo_42716",
+        "https://en.wikipedia.org/wiki/Paradise_of_Bhaisajyaguru"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A painted wall taller than a two-storey house. In the centre a Buddha in a red robe sits calmly, surrounded by a crowd of gods, bodhisattvas and armoured guardians.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This painting is more than seven metres high and fifteen metres long, painted on clay mixed with straw."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Bhaishajyaguru is the Buddha of medicine. What kind of healing?",
+          "choices": [
+            {
+              "label": "Only healing of wounds in battle",
+              "next": "b1a"
+            },
+            {
+              "label": "Healing of body and spirit",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Healing of animals and crops",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Warriors surround him, but his healing is far broader.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Twelve warriors stand around him.",
+            "truth": "He heals both body and spirit.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He is the Buddha of medicine for both body and spirit.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a farm god.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A Buddha of healing could heal anything living.",
+            "truth": "He is the Buddha of healing for body and spirit.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The two seated bodhisattvas beside him hold discs. What do they stand for?",
+          "choices": [
+            {
+              "label": "Two coins for offerings",
+              "next": "b2a"
+            },
+            {
+              "label": "Two medicine pills",
+              "next": "b2b"
+            },
+            {
+              "label": "The sun and the moon",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not coins.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are round and shine.",
+            "truth": "They are the sun and the moon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He is the Buddha of medicine, but the discs are sun and moon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The theme is medicine.",
+            "truth": "One holds the sun, the other the moon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They are the Sunlight and Moonlight bodhisattvas, holding symbols of the sun and the moon.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Twelve warriors stand six on each side. What do they stand for?",
+          "choices": [
+            {
+              "label": "The Buddha's vows to help others",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The twelve months of the year",
+              "next": "b3b"
+            },
+            {
+              "label": "The emperor's personal guards",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The twelve warriors, or Heavenly Generals, symbolize the Buddha's vows to help others.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Twelve, but not months.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are exactly twelve of them.",
+            "truth": "They stand for the Buddha's vows.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Guardians, yes, but of the Buddha's promises, not the emperor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They wear armour like soldiers.",
+            "truth": "They symbolize the Buddha's vows to help others.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The painter is unknown. Whose style do the figures recall?",
+          "choices": [
+            {
+              "label": "An Italian painter who travelled to China",
+              "next": "b4a"
+            },
+            {
+              "label": "Zhu Haogu, a 14th-century painter",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A monk who signed the corner",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No European hand here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures are painted with unusual weight and volume.",
+            "truth": "The style recalls the Chinese painter Zhu Haogu.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The robust, full-faced figures are typical of Zhu Haogu, a Chinese painter of the early 1300s."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The painting is unsigned; the artist has not been identified.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Temple murals were made for monks.",
+            "truth": "It is unsigned, but in the style of Zhu Haogu.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-ia-orana-maria-hail-mary",
+    "title": "Ia Orana Maria (Hail Mary)",
+    "artist": "Paul Gauguin",
+    "year": "1891",
+    "image": "/images/met-ia-orana-maria-hail-mary.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "113.7 x 87.6 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/438821"
+  },
+  "speakers": {
+    "gauguin": {
+      "name": "Paul Gauguin",
+      "kind": "artist",
+      "avatar": "gauguin"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-ia-orana-maria-hail-mary-1",
+      "order": 1,
+      "title": "A Madonna in Tahiti",
+      "start": "n1",
+      "narrator": "gauguin",
+      "takeaway": "Gauguin painted Ia Orana Maria in 1891, soon after reaching Tahiti. He retold the Christian story of the Virgin and Child with Tahitian figures and plants: a mother and son greeted by two women, with an angel half hidden in the flowers. It is one of the key paintings of his first stay there.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/438821",
+        "https://archive.org/details/mma_ia_orana_maria_hail_mary_438821",
+        "https://en.wikipedia.org/wiki/Ia_Orana_Maria",
+        "https://www.wga.hu/html/g/gauguin/04/tahiti01.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a red cloth carries a little boy on her shoulder, both with golden halos. Two women with joined hands bow to them, and an angel with yellow wings peers from the leaves.",
+          "voice": {
+            "speaker": "gauguin",
+            "kind": "imagined",
+            "text": "The words in the corner are a Tahitian greeting. I told an old story with new faces."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Gauguin paint it?",
+          "choices": [
+            {
+              "label": "In Tahiti, on his first stay",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "In Brittany, from memory",
+              "next": "b1b"
+            },
+            {
+              "label": "In Paris, from photographs",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He painted it in 1891, soon after he arrived in Tahiti. It is among the most important works of that first stay.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He had painted religious scenes in Brittany, but this was made in Tahiti.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Web Gallery of Art links it to his Breton works.",
+            "truth": "It was painted in Tahiti in 1891.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not in Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gauguin was born in Paris.",
+            "truth": "He painted it in Tahiti.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did he tell the story of Mary and Jesus?",
+          "choices": [
+            {
+              "label": "Copied from an Italian altarpiece",
+              "next": "b2a"
+            },
+            {
+              "label": "As a church procession in France",
+              "next": "b2b"
+            },
+            {
+              "label": "With Tahitian people in a Tahitian setting",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a copy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The pose of mother and child is traditional.",
+            "truth": "He set the story among Tahitian people and plants.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Religious, yes, but set in Tahiti.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had painted faith in Brittany before.",
+            "truth": "Both the figures and the plants are Polynesian.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Mary and Jesus are a Tahitian mother and son, greeted by two Tahitian women, among Polynesian plants.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Gauguin showed the painting in Paris in 1893. What happened?",
+          "choices": [
+            {
+              "label": "Nobody wanted it",
+              "next": "b3a"
+            },
+            {
+              "label": "A collector, Michel Manzi, bought it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The French state bought it for a museum",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It found a buyer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Wikipedia says it was one of the few works he managed to sell.",
+            "truth": "The collector Michel Manzi bought it for 2,000 francs.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Manzi bought it for 2,000 francs from the 1893 exhibition in Paris and kept it until his death in 1915."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was sold, but to a private collector.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was shown at a public exhibition in Paris.",
+            "truth": "A private collector, Michel Manzi, bought it.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

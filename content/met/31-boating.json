@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-boating",
+    "title": "Boating",
+    "artist": "Edouard Manet",
+    "year": "1874",
+    "image": "/images/met-boating.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "97.2 x 130.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436947"
+  },
+  "speakers": {
+    "manet": {
+      "name": "Édouard Manet",
+      "kind": "artist",
+      "avatar": "manet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-boating-1",
+      "order": 1,
+      "title": "A summer afternoon on the Seine",
+      "start": "n1",
+      "narrator": "manet",
+      "takeaway": "Manet painted Boating at Argenteuil in the summer of 1874, working beside the young Impressionists Monet and Renoir, and his colours grew lighter. The high viewpoint and cropped edges show his interest in Japanese prints. The man is probably his brother-in-law Rodolphe Leenhoff. It was shown at the Salon of 1879.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436947",
+        "https://archive.org/details/mma_boating_436947",
+        "https://en.wikipedia.org/wiki/Boating_(Manet)",
+        "https://www.wga.hu/html/m/manet/3/3manet12.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a straw boater sits at the tiller, a woman in a striped dress beside him. Behind them the water rises like a blue wall: no horizon, no sky.",
+          "voice": {
+            "speaker": "manet",
+            "kind": "imagined",
+            "text": "That summer I put away my dark colours. Bright water, white clothes, the light of the river."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Manet paint this?",
+          "choices": [
+            {
+              "label": "On the coast of Normandy",
+              "next": "b1a"
+            },
+            {
+              "label": "In his studio, from memory",
+              "next": "b1b"
+            },
+            {
+              "label": "At Argenteuil, on the Seine",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Water, yes, but a river near Paris, not the sea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The water fills the whole background.",
+            "truth": "He painted it at Argenteuil, on the Seine.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It was painted in the open air.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a carefully composed picture.",
+            "truth": "It was painted at Argenteuil in the summer of 1874.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He spent the summer of 1874 at Argenteuil, a village on the Seine northwest of Paris.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which younger painter shaped this picture's look?",
+          "choices": [
+            {
+              "label": "Claude Monet, with Renoir",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Pablo Picasso",
+              "next": "b2b"
+            },
+            {
+              "label": "Diego Velázquez",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Working beside Monet and Renoir that summer, Manet took up their light colours and everyday subjects. One historian calls it \"quintessentially\" Monet-like.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Picasso.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The flat, cropped design looks modern.",
+            "truth": "The influence came from Monet and Renoir.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Spain had shaped his earlier dark colours; here he left them behind.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Manet's earlier palette was dark and Spanish.",
+            "truth": "Monet and Renoir were with him at Argenteuil.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The scene is cut off at the edges and seen from above. What inspired that?",
+          "choices": [
+            {
+              "label": "Early photographs",
+              "next": "b3a"
+            },
+            {
+              "label": "Japanese prints",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Ancient Roman wall paintings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A good guess, but the sources point to prints from Japan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cropped edges can look like a snapshot.",
+            "truth": "The framing was inspired by Japanese prints.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The high viewpoint and cropped edges reflect Manet's interest, shared with the Impressionists, in Japanese prints.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Roman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The water forms a flat backdrop.",
+            "truth": "Japanese prints inspired the framing.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who is the man at the tiller, probably?",
+          "choices": [
+            {
+              "label": "Manet himself",
+              "next": "b4a"
+            },
+            {
+              "label": "Claude Monet",
+              "next": "b4b"
+            },
+            {
+              "label": "His brother-in-law, Rodolphe Leenhoff",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a self-portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Manet was there at Argenteuil that summer.",
+            "truth": "He is probably Manet's brother-in-law.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Monet was there that summer, but the man is probably Leenhoff.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Monet painted at Argenteuil with Manet.",
+            "truth": "The man is usually identified as Rodolphe Leenhoff.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Probably. He is often identified as Rodolphe Leenhoff, a Dutch painter and sculptor and Manet's brother-in-law."
+        }
+      }
+    }
+  ]
+}

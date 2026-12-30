@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-queen-mother-pendant-mask-iyoba-iyoba-idia",
+    "title": "Queen Mother Pendant Mask: Iyoba (Ìyọ́bà Idià)",
+    "artist": "Ìgbèsànmwà (ivory- and wood- carving guild) artists",
+    "year": "16th century",
+    "image": "/images/met-queen-mother-pendant-mask-iyoba-iyoba-idia.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Ivory, iron, brass, coal, traces of iron oxides",
+    "dimensions": "H. 23.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/318622"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-queen-mother-pendant-mask-iyoba-iyoba-idia-1",
+      "order": 1,
+      "title": "A king's tribute to his mother",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Carved in Benin in the early 1500s for Oba Esigie, this ivory pendant honors his mother, Idia, the first Queen Mother, with a calm, idealized face. Its twin is in the British Museum. Mudfish and bearded Portuguese faces crown her, and the white ivory stood for purity and the sea god Olokun.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/318622",
+        "https://archive.org/details/mma_queen_mother_pendant_mask_iyoba_318622",
+        "https://en.wikipedia.org/wiki/Benin_ivory_mask",
+        "https://en.wikipedia.org/wiki/Idia"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the early 1500s, carvers at the court of Benin made this small ivory face. It was a pendant, worn by the king himself.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Only about as tall as your hand, and so calm. Look at the tiny faces in her crown before you guess who they are."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whom does the face honor?",
+          "choices": [
+            {
+              "label": "A goddess of the sea",
+              "next": "b1a"
+            },
+            {
+              "label": "Idia, the king's mother and the first Queen Mother",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The king's young bride",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The sea god is in its meaning, but the face is a real woman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The white ivory is linked to Olokun, god of the sea.",
+            "truth": "It honors Idia, the mother of the king.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Oba Esigie honored his mother Idia, who became the first Iyoba, or Queen Mother.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not his wife: his mother.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face is young and idealized.",
+            "truth": "Idia, his mother.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This mask has a nearly identical twin. Where is it?",
+          "choices": [
+            {
+              "label": "In Lagos, Nigeria",
+              "next": "b2a"
+            },
+            {
+              "label": "In Lisbon, Portugal",
+              "next": "b2b"
+            },
+            {
+              "label": "In the British Museum in London",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Benin City is in today's Nigeria.",
+            "truth": "The twin is in the British Museum in London.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The Portuguese are on the mask, but the twin is in London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portuguese faces appear in the crown.",
+            "truth": "The British Museum, London.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The two nearly identical masks are in New York and London.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look at the crown. Who are the little bearded faces?",
+          "choices": [
+            {
+              "label": "Portuguese traders",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Ancestors of the king",
+              "next": "b3b"
+            },
+            {
+              "label": "Lions guarding the queen",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Portuguese traders had just reached Benin, bringing wealth. Mudfish appear with them, symbols of the king as both human and divine.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Close in spirit, but they are foreigners.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A royal pendant could show the royal family.",
+            "truth": "Bearded Portuguese faces.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Faces, not lions.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The small shapes are hard to read.",
+            "truth": "Bearded faces of Portuguese.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In Benin, what did white ivory stand for?",
+          "choices": [
+            {
+              "label": "Mourning and death",
+              "next": "b4a"
+            },
+            {
+              "label": "Purity, linked to Olokun, god of the sea",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Peace with the Portuguese",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not mourning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face is calm and solemn.",
+            "truth": "Purity, linked to Olokun, god of the sea.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. White ivory meant ritual purity and was tied to Olokun, the sea god of wealth and fertility, the spiritual counterpart of the king."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Ivory did draw Portuguese traders, but its color meant purity.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ivory was Benin's main trade good.",
+            "truth": "Purity and the sea god Olokun.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

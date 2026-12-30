@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-madame-x-madame-pierre-gautreau",
+    "title": "Madame X (Madame Pierre Gautreau)",
+    "artist": "John Singer Sargent",
+    "year": "1883–84",
+    "image": "/images/met-madame-x-madame-pierre-gautreau.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "208.6 × 109.9 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/12127"
+  },
+  "speakers": {
+    "sargent": {
+      "name": "John Singer Sargent",
+      "kind": "artist",
+      "avatar": "sargent"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-madame-x-madame-pierre-gautreau-1",
+      "order": 1,
+      "title": "The strap that caused a scandal",
+      "start": "n1",
+      "narrator": "sargent",
+      "takeaway": "Sargent painted the Louisiana-born Parisian beauty Virginie Gautreau without a commission, hoping to make his name at the Paris Salon of 1884. Her black gown first had one strap slipping off the shoulder; the portrait drew ridicule, and he repainted the strap. He kept the picture for over thirty years, then sold it to the Met in 1916, calling it perhaps the best thing he had done.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/12127",
+        "https://archive.org/details/mma_madame_x_madame_pierre_gautreau_12127",
+        "https://en.wikipedia.org/wiki/Portrait_of_Madame_X"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Virginie Amélie Avegno Gautreau, born in Louisiana, was famous in Paris for her striking looks. In 1883 the young painter John Singer Sargent began her portrait.",
+          "voice": {
+            "speaker": "sargent",
+            "kind": "imagined",
+            "text": "Black satin, pale skin, a proud profile. Everyone in Paris knew her face. Now they would know my painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Nobody paid Sargent to paint her. Why did he do it?",
+          "choices": [
+            {
+              "label": "She was his fiancée",
+              "next": "b1a"
+            },
+            {
+              "label": "To make his name at the Paris Salon",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Her husband ordered it as a gift",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No, she was already married: she was Madame Pierre Gautreau.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An unpaid portrait sounds like a gift of love.",
+            "truth": "He hoped the portrait would win him fame at the Paris Salon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He chose her himself, expecting a portrait of so famous a beauty to draw attention at the Salon and bring him more commissions.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There was no commission at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A grand, life-size portrait looks like an expensive order.",
+            "truth": "Sargent worked without a commission, with her agreement, to build his reputation.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "At the Salon of 1884 the portrait was mocked. What did Sargent change afterwards?",
+          "choices": [
+            {
+              "label": "He painted her dress white",
+              "next": "b2a"
+            },
+            {
+              "label": "He cut the canvas down",
+              "next": "b2b"
+            },
+            {
+              "label": "He repainted the strap that slipped off her shoulder",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The gown stayed black.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The black dress against her pale skin is striking.",
+            "truth": "He repainted one shoulder strap.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The size stayed. One detail changed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The canvas is tall and narrow, as if trimmed.",
+            "truth": "He repainted the right strap, which had slipped off her shoulder.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. At the Salon her right strap hung off her shoulder. After the ridicule he painted it back up in place.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What became of the painting after the scandal?",
+          "choices": [
+            {
+              "label": "Sargent kept it for over thirty years, then sold it to the Met",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He destroyed it and painted a new one",
+              "next": "b3b"
+            },
+            {
+              "label": "Madame Gautreau bought it the next day",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He kept it until 1916. When he sold it to the Met, he wrote that he supposed it was the best thing he had done."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "This is the very canvas from the Salon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Salon mocked it, so getting rid of it seems likely.",
+            "truth": "He kept it and sold it to the Met in 1916.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It stayed with the artist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She had agreed to the portrait.",
+            "truth": "Sargent kept it until he sold it to the Met in 1916.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

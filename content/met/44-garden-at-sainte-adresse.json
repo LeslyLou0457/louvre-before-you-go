@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-garden-at-sainte-adresse",
+    "title": "Garden at Sainte-Adresse",
+    "artist": "Claude Monet",
+    "year": "1867",
+    "image": "/images/met-garden-at-sainte-adresse.jpg",
+    "imageCredit": "Image: Wikimedia Commons, photo of the Met's painting · public domain",
+    "medium": "Oil on canvas",
+    "dimensions": "98.1 x 129.9 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437133"
+  },
+  "speakers": {
+    "monet": {
+      "name": "Claude Monet",
+      "kind": "artist",
+      "avatar": "monet"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-garden-at-sainte-adresse-1",
+      "order": 1,
+      "title": "A summer terrace in bands of colour",
+      "start": "n1",
+      "narrator": "monet",
+      "takeaway": "Monet painted this sunny terrace in the summer of 1867 near Le Havre, with his father seated in the foreground. He looked down from a raised viewpoint, so the picture rises in three flat bands of terrace, sea and sky, a layout that recalls Japanese prints.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437133",
+        "https://en.wikipedia.org/wiki/Garden_at_Sainte-Adresse",
+        "https://www.wga.hu/html/m/monet/01/early15.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A terrace by the sea, bright with flowers. Two flags snap in the wind, and sailing boats and steamships crowd the water.",
+          "voice": {
+            "speaker": "monet",
+            "kind": "imagined",
+            "text": "Summer on the Channel, near Le Havre. I painted it in bright, fresh colours: greens, reds and blues."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the man seated in the foreground?",
+          "choices": [
+            {
+              "label": "A stranger on holiday",
+              "next": "b1a"
+            },
+            {
+              "label": "Monet's father",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Monet himself",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He is family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Sainte-Adresse was a seaside resort.",
+            "truth": "He is probably Monet's father.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The man in the foreground is Monet's father, Adolphe, looking out to sea. Monet painted the picture from family life, near Le Havre.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Monet was the painter, looking down on the scene.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Artists sometimes paint themselves in.",
+            "truth": "The seated man is his father.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The flat bands and high horizon may come from which art?",
+          "choices": [
+            {
+              "label": "Japanese prints",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Ancient Roman wall paintings",
+              "next": "b2b"
+            },
+            {
+              "label": "Dutch sea paintings",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The high horizon and flat bands of colour recall Japanese woodblock prints, which Monet collected.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Roman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Roman walls were painted in bands too.",
+            "truth": "The look recalls Japanese prints.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A sea view, but the flat layout points to Japan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is full of ships.",
+            "truth": "The high horizon recalls Japanese prints.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How is the view built?",
+          "choices": [
+            {
+              "label": "One long tunnel into the distance",
+              "next": "b3a"
+            },
+            {
+              "label": "From the beach, looking up",
+              "next": "b3b"
+            },
+            {
+              "label": "From high up, in three flat bands",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The bands rise instead of receding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many landscapes lead the eye into depth.",
+            "truth": "Three bands rise parallel to the canvas.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The opposite: he looked down.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The sea fills the middle.",
+            "truth": "He painted from a raised viewpoint.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. From a raised viewpoint, terrace, sea and sky form three horizontal bands that seem to rise up the canvas rather than recede into space."
+        }
+      }
+    }
+  ]
+}

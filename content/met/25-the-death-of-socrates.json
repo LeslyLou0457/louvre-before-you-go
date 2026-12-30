@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-death-of-socrates",
+    "title": "The Death of Socrates",
+    "artist": "Jacques Louis David",
+    "year": "1787",
+    "image": "/images/met-the-death-of-socrates.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "129.5 x 196.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436105"
+  },
+  "speakers": {
+    "david": {
+      "name": "Jacques-Louis David",
+      "kind": "artist",
+      "avatar": "david"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-death-of-socrates-1",
+      "order": 1,
+      "title": "A last lesson",
+      "start": "n1",
+      "narrator": "david",
+      "takeaway": "David painted the philosopher Socrates, condemned by Athens for corrupting the young and for impiety, calmly reaching for the cup of poison hemlock while still teaching about the immortality of the soul. Shown in 1787, it is a key work of Neoclassicism.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436105",
+        "https://archive.org/details/mma_the_death_of_socrates_436105",
+        "https://en.wikipedia.org/wiki/The_Death_of_Socrates",
+        "https://www.wga.hu/html/d/david_j/2/205david.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A prison cell in ancient Athens. Around an old man on a bed, his friends weep, hide their faces or slump against the wall. He alone sits upright and calm.",
+          "voice": {
+            "speaker": "david",
+            "kind": "imagined",
+            "text": "Everyone grieves but Socrates. Watch his raised hand: he is still teaching."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is Socrates reaching for?",
+          "choices": [
+            {
+              "label": "A scroll of his writings",
+              "next": "b1a"
+            },
+            {
+              "label": "A cup of wine to say goodbye",
+              "next": "b1b"
+            },
+            {
+              "label": "A cup of poison hemlock",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a scroll.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was a philosopher.",
+            "truth": "He reaches for the cup of poison hemlock.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A cup, yes, but of poison.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A cup at a farewell suggests a toast.",
+            "truth": "The cup holds hemlock, his death sentence.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He was sentenced to die by drinking hemlock, and reaches for it calmly.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why had Athens condemned him?",
+          "choices": [
+            {
+              "label": "For corrupting the young and impiety",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "For stealing from a temple",
+              "next": "b2b"
+            },
+            {
+              "label": "For teaching mathematics",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He was accused of corrupting the youth of Athens and of impiety, introducing strange gods. He chose to accept the sentence.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No theft.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Impiety sounds like a crime against a temple.",
+            "truth": "The charges were corrupting the young and impiety.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "His teaching was at the heart of it, but not as mathematics.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The charge was about what he taught.",
+            "truth": "He was accused of impiety and of corrupting the young through his teachings.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is Socrates doing as he takes the cup?",
+          "choices": [
+            {
+              "label": "Asking for mercy",
+              "next": "b3a"
+            },
+            {
+              "label": "Still teaching his pupils",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Saying farewell to his wife",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He did not beg.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He faces death.",
+            "truth": "He is still teaching, calmly.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He goes on talking about the immortality of the soul, making his death a last lesson.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "His wife had been sent away; he is speaking to his pupils.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His wife appears on the stairs in the background.",
+            "truth": "He is teaching his friends and pupils.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The painting is a key example of which style?",
+          "choices": [
+            {
+              "label": "Rococo",
+              "next": "b4a"
+            },
+            {
+              "label": "Romanticism",
+              "next": "b4b"
+            },
+            {
+              "label": "Neoclassicism",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Rococo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was painted in France in the 1780s.",
+            "truth": "It is Neoclassical, drawing on the classical past.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Full of feeling, but its clear classical order is Neoclassical.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its emotion is strong.",
+            "truth": "It is a manifesto of the Neoclassical style.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. It takes its subject from ancient Greece, told by Plato, and became a manifesto of the Neoclassical style."
+        }
+      }
+    }
+  ]
+}

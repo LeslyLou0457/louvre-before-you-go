@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-horse-fair",
+    "title": "The Horse Fair",
+    "artist": "Rosa Bonheur",
+    "year": "1852–55",
+    "image": "/images/met-the-horse-fair.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "244.5 x 506.7 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/435702"
+  },
+  "speakers": {
+    "bonheur": {
+      "name": "Rosa Bonheur",
+      "kind": "artist",
+      "avatar": "bonheur",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-horse-fair-1",
+      "order": 1,
+      "title": "Five metres of horses",
+      "start": "n1",
+      "narrator": "bonheur",
+      "takeaway": "Rosa Bonheur showed The Horse Fair at the Paris Salon of 1853 to great acclaim. She called it her own Parthenon frieze and learned from painters of horses such as Géricault. The canvas crossed to America, and Cornelius Vanderbilt bought it in 1887 and gave it to the Met.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/435702",
+        "https://archive.org/details/mma_the_horse_fair_435702",
+        "https://en.wikipedia.org/wiki/The_Horse_Fair",
+        "https://www.wga.hu/html/b/bonheur/rosa/horsefai.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Grey and black horses rear and plunge as their handlers fight to hold them, all around a circle of trees. The canvas is more than five metres wide.",
+          "voice": {
+            "speaker": "bonheur",
+            "kind": "imagined",
+            "text": "I drew horses again and again before this, in studies and sketches. Then I let them run across the whole canvas."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was the painting first shown?",
+          "choices": [
+            {
+              "label": "At a horse market in Normandy",
+              "next": "b1a"
+            },
+            {
+              "label": "At the Paris Salon of 1853",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "At the World's Fair in London",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It shows a horse fair, but it was shown in Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The title is The Horse Fair.",
+            "truth": "It was first exhibited at the Paris Salon of 1853.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Critics praised it at the Salon in 1853. It was a resounding success.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It did go to Britain, but after Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A British dealer, Ernest Gambart, bought it next.",
+            "truth": "It was first shown at the Paris Salon.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Bonheur compared her painting to a famous ancient work. Which?",
+          "choices": [
+            {
+              "label": "The Colosseum in Rome",
+              "next": "b2a"
+            },
+            {
+              "label": "The bronze horses of Saint Mark's",
+              "next": "b2b"
+            },
+            {
+              "label": "The Parthenon frieze",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a building of games.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The scene is full of action, like an arena.",
+            "truth": "She called it her own Parthenon frieze.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Ancient horses, yes, but the model was the Parthenon frieze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are famous ancient horses.",
+            "truth": "She drew on the frieze of the Parthenon, with its procession of horsemen.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She called it her own Parthenon frieze, and drew inspiration from that ancient Greek sculpture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which earlier painter of horses influenced her most?",
+          "choices": [
+            {
+              "label": "Théodore Géricault",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b3b"
+            },
+            {
+              "label": "Eugène Delacroix",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She learned from the animal painters Stubbs and Delacroix, and especially from Géricault.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Rembrandt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The light falls dramatically across the scene.",
+            "truth": "Her models were Géricault, Stubbs and Delacroix.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He influenced her too, but Géricault most of all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Delacroix is named among her influences.",
+            "truth": "Géricault was her main model.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the painting come to the Met?",
+          "choices": [
+            {
+              "label": "Bonheur left it to the museum",
+              "next": "b4a"
+            },
+            {
+              "label": "Cornelius Vanderbilt bought it and gave it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The French government gave it to America",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "She sold it soon after the Salon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in the Met today.",
+            "truth": "Cornelius Vanderbilt bought it in 1887 and gave it to the Met.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. After passing through owners in London and New York, it was bought at auction in 1887 for Vanderbilt, who gave it to the Met the same year."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It came from a sale in New York, not a gift of state.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous French painting in America.",
+            "truth": "Vanderbilt bought it at a New York auction and donated it.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

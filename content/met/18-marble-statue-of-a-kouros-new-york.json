@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-marble-statue-of-a-kouros-new-york",
+    "title": "Marble statue of a kouros (New York Kouros)",
+    "artist": "Greek, Attic",
+    "year": "ca. 590–580 BCE",
+    "image": "/images/met-marble-statue-of-a-kouros-new-york.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Marble, Naxian",
+    "dimensions": "H. 194.6 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/253370"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-marble-statue-of-a-kouros-new-york-1",
+      "order": 1,
+      "title": "A young man in stone, one foot forward",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The New York Kouros is one of the earliest marble statues of a human figure carved in Attica. Its stiff pose, left foot forward and arms at the sides, came from Egyptian art. The body is built from geometric, almost abstract forms, and the statue marked a grave.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/253370",
+        "https://archive.org/details/mma_marble_statue_of_a_kouros_youth_253370",
+        "https://en.wikipedia.org/wiki/New_York_Kouros"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young man of marble, taller than most people, stands facing straight ahead. He was carved around 590 BCE, which makes him one of the earliest marble statues of a person made in Attica, the region around Athens.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at his feet. The left one is a step ahead of the right, as if he might start walking."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "His stiff pose, arms at his sides, was borrowed. From whose art?",
+          "choices": [
+            {
+              "label": "Persian palace reliefs",
+              "next": "b1a"
+            },
+            {
+              "label": "Egypt's statues",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Roman portrait statues",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Greece did look east in this period, but the pose is Egyptian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia notes Greece was coming out of an \"orientalizing\" period.",
+            "truth": "The stance came from Egyptian statues.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The rigid stance, left leg forward and arms at the side, came from Egyptian art. Greek sculptors used this formula throughout the 500s BCE.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Rome's statues came centuries later.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Marble statues of men are often thought of as Roman.",
+            "truth": "The kouros pose came from Egypt, around 590 BCE.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was this statue made for?",
+          "choices": [
+            {
+              "label": "A prize for an athlete",
+              "next": "b2a"
+            },
+            {
+              "label": "A statue of the god Apollo in a temple",
+              "next": "b2b"
+            },
+            {
+              "label": "To mark a grave",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a trophy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is young and strong, like an athlete.",
+            "truth": "It marked a grave.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Some kouroi were offerings to gods, but this one marked a grave.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Kouroi could be dedications to the gods.",
+            "truth": "This statue stood over the grave of a young Athenian aristocrat.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It marked the grave of a young Athenian aristocrat. Kouroi were often used as grave markers or as gifts to the gods.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How true to life is his body?",
+          "choices": [
+            {
+              "label": "Not very: it is built from geometric patterns",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Exactly like a real young man",
+              "next": "b3b"
+            },
+            {
+              "label": "It was carved from a living model",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Geometric, almost abstract forms rule. Its anatomy is shown as neat, repeating patterns rather than copied from life."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Later Greek statues grew lifelike; this early one is not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Greek sculpture is famous for realistic bodies.",
+            "truth": "In this early figure geometric, almost abstract forms dominate.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The body is idealized, not observed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is life-sized.",
+            "truth": "The body is stylized and abstracted, not a portrait of a person.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

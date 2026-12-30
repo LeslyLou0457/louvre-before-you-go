@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-benin-plaque-with-warrior-and-attendants",
+    "title": "Benin plaque with warrior and attendants",
+    "artist": "Ìgùn Ẹ́rọ̀nwwọ̀n (brass-casting guild) artists",
+    "year": "ca. 1540–70",
+    "image": "/images/met-benin-plaque-with-warrior-and-attendants.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Brass",
+    "dimensions": "H. 47.6 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/316393"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-benin-plaque-with-warrior-and-attendants-1",
+      "order": 1,
+      "title": "Brass pages from a palace",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Hundreds of cast brass plaques like this one once covered the pillars of the royal palace in Benin City. Together they told the history and court life of the kingdom. In this one a warrior chief stands in the middle, larger than the attendants around him.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/316393",
+        "https://archive.org/details/mma_plaque_warrior_and_attendants_316393",
+        "https://en.wikipedia.org/wiki/Benin_Bronzes"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A warrior chief stands at the centre of this brass panel, in a high collar and helmet, a sword raised in one hand and a spear in the other. Smaller men crowd around him.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is one page of a story told in brass. Hundreds of panels like it once hung in a king's palace."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did plaques like this one hang?",
+          "choices": [
+            {
+              "label": "On the pillars of the royal palace",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On the walls of a church",
+              "next": "b1b"
+            },
+            {
+              "label": "On shields carried into battle",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They covered the wooden pillars of the royal palace in Benin City.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a church.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Metal panels with figures can look like church doors.",
+            "truth": "They hung in the royal palace of Benin.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A warrior is shown, but the plaque was fixed to the palace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows a warrior with weapons.",
+            "truth": "It was one of many plaques on the palace pillars.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the plaques show, taken together?",
+          "choices": [
+            {
+              "label": "Lifelike portraits of each courtier",
+              "next": "b2a"
+            },
+            {
+              "label": "Maps of the kingdom's roads",
+              "next": "b2b"
+            },
+            {
+              "label": "Stories of the court and its history",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They show court people, but rank mattered more than faces.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Real people of the court appear on them.",
+            "truth": "The makers cared more about rank and status than individual features.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No maps.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A big series of panels can seem like a record of a place.",
+            "truth": "They told stories of the court and the kingdom's history.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Read together, the plaques told complex stories of the people and events of the court.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How was the brass of this plaque shaped?",
+          "choices": [
+            {
+              "label": "Carved from wood, then painted gold",
+              "next": "b3a"
+            },
+            {
+              "label": "Molten metal poured into a mould",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Hammered out of metal sheets",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It is metal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The palace pillars they covered were wooden.",
+            "truth": "The plaques were cast: molten brass poured into a mould.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The plaques were cast, by the lost-wax method, in the workshops of Benin's guild of brass casters."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Metal, yes, but cast, not hammered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figures stand out in relief, as on beaten metal.",
+            "truth": "They were cast, with great skill.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

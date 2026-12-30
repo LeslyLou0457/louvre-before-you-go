@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-little-fourteen-year-old-dancer",
+    "title": "The Little Fourteen-Year-Old Dancer",
+    "artist": "Edgar Degas",
+    "year": "modeled 1881, cast 1922, modern tutu",
+    "image": "/images/met-the-little-fourteen-year-old-dancer.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Partially tinted bronze, cotton tarlatan, silk satin ribbon",
+    "dimensions": "H. 97.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/196439"
+  },
+  "speakers": {
+    "degas": {
+      "name": "Edgar Degas",
+      "kind": "artist",
+      "avatar": "degas"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-little-fourteen-year-old-dancer-1",
+      "order": 1,
+      "title": "A dancer in wax and real cloth",
+      "start": "n1",
+      "narrator": "degas",
+      "takeaway": "Degas first made his Little Dancer in wax and dressed her in real clothes, with a real bodice, slippers, tutu and wig. Shown at the Impressionist exhibition in Paris in 1881, her realism shocked many viewers. The bronze at the Met was cast after Degas's death, from his wax original.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/196439",
+        "https://en.wikipedia.org/wiki/Little_Dancer_of_Fourteen_Years",
+        "https://www.wga.hu/html/d/degas/6/sculpt03.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young ballet student stands with her chin raised, hands clasped behind her back, feet turned out. She wears a real cloth tutu and a satin ribbon in her hair.",
+          "voice": {
+            "speaker": "degas",
+            "kind": "imagined",
+            "text": "I wanted her as real as life: a girl from the Opera's dance school, tired, proud, standing her ground."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Degas's original sculpture made of?",
+          "choices": [
+            {
+              "label": "Marble",
+              "next": "b1a"
+            },
+            {
+              "label": "Bronze, like this one",
+              "next": "b1b"
+            },
+            {
+              "label": "Tinted wax",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not stone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She stands like a classical statue.",
+            "truth": "The original was wax.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "This one is bronze, but it was cast later from a wax original.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Met's dancer is bronze.",
+            "truth": "Degas modelled her in tinted wax.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She was first sculpted in tinted wax, an unusual material for the time.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the original dancer wear?",
+          "choices": [
+            {
+              "label": "Real clothes and a real wig",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Only painted-on clothes",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing at all",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She wore a real bodice, tutu, ballet slippers and a wig. Using everyday materials was one of the most daring parts of the work.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The clothes were real.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bronze looks all of one piece.",
+            "truth": "She was dressed in real fabric and a wig.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Degas did make a nude study, but the exhibited dancer was dressed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A nude version of the statue exists.",
+            "truth": "The 1881 dancer wore a real bodice, tutu and slippers.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did people react when she was shown in Paris in 1881?",
+          "choices": [
+            {
+              "label": "Everyone loved her at once",
+              "next": "b3a"
+            },
+            {
+              "label": "Many were shocked by her realism",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nobody noticed her",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is much loved today.",
+            "truth": "Her realism shocked and repelled many viewers.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. At the Impressionist exhibition of 1881 her extreme realism repelled many viewers, and some critics were shocked. Reviews were mixed.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She caused a stir.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is small, under life size.",
+            "truth": "Critics wrote about her, many harshly.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When was this bronze cast?",
+          "choices": [
+            {
+              "label": "In 1881, for the exhibition",
+              "next": "b4a"
+            },
+            {
+              "label": "By Degas himself, in his studio",
+              "next": "b4b"
+            },
+            {
+              "label": "In 1922, after Degas died",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "In 1881 she was shown in wax.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "1881 is the year she was first shown.",
+            "truth": "The bronze was cast in 1922, after Degas's death.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He made the wax; the bronzes came later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He modelled the original.",
+            "truth": "After his death, his family had bronzes cast by the Hébrard foundry.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. After his death, his family commissioned the Hébrard foundry to cast bronzes from the wax. This one dates from 1922."
+        }
+      }
+    }
+  ]
+}

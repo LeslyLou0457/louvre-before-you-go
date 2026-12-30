@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-armor-of-henry-ii-king-of-france",
+    "title": "Armor of Henry II, King of France",
+    "artist": "Decoration designed in part by Jean Cousin the Elder",
+    "year": "ca. 1555",
+    "image": "/images/met-armor-of-henry-ii-king-of-france.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Steel, gold, silver, leather, textile",
+    "dimensions": "H. 187.96 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/24671"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-armor-of-henry-ii-king-of-france-1",
+      "order": 1,
+      "title": "Steel dressed for a parade",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Henry II of France wore this armour for show, not battle: it is one of the most elaborate French parade armours, covered in scrolls, monsters and gods. Apollo chases Daphne across the breastplate, and Henry's badge, the crescent moon, appears again and again. Twenty design drawings by Parisian artists still survive.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/24671",
+        "https://archive.org/details/mma_armor_of_henry_ii_of_france_24671",
+        "https://en.wikipedia.org/wiki/Parade_Armour_of_Henry_II_of_France"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A full suit of armour, almost black, swirling with gold and silver. Tiny figures, beasts and leaves cover every surface.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine this catching the light at a royal pageant. Now look closely: there are stories hidden in the steel."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was this armour made for?",
+          "choices": [
+            {
+              "label": "Parades and ceremonies",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Fighting in the front line",
+              "next": "b1b"
+            },
+            {
+              "label": "Jousting in tournaments",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It is parade armour, made for pageantry, one of the most elaborate French parade armours.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Too precious for the battlefield.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a full suit of steel armour.",
+            "truth": "It was made for ceremony, as parade armour.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A contest of display, but this suit was made for parade.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks fit for a grand contest.",
+            "truth": "This is parade armour, for pageantry.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which myth is shown on the breastplate?",
+          "choices": [
+            {
+              "label": "Hercules and the lion",
+              "next": "b2a"
+            },
+            {
+              "label": "Perseus and Medusa",
+              "next": "b2b"
+            },
+            {
+              "label": "Apollo chasing Daphne",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Hercules.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Heroes and gods fill the decoration.",
+            "truth": "Apollo chases the nymph Daphne.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A myth of a slain monster, but here it is Apollo and the Python on the back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A slain monster does appear, on the back.",
+            "truth": "The front shows Apollo chasing Daphne.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Apollo chases the nymph Daphne across the front; on the back he stands with the slain monster Python.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "One of Henry's badges appears again and again. Which?",
+          "choices": [
+            {
+              "label": "A fleur-de-lis",
+              "next": "b3a"
+            },
+            {
+              "label": "A crescent moon",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A rising sun",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A royal French sign, but Henry's own badge here is the moon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Henry was King of France.",
+            "truth": "The crescent moon appears in several places.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The crescent moon, one of Henry II's badges, appears in several places on the armour.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the sun.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Apollo, the sun god, is on the armour.",
+            "truth": "Henry's badge was the crescent moon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What survives of how the armour was designed?",
+          "choices": [
+            {
+              "label": "Twenty original drawings",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Nothing: the design was secret",
+              "next": "b4b"
+            },
+            {
+              "label": "One wax model",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Twenty design drawings survive, by distinguished Parisian artists, among them Jean Cousin the Elder and Étienne Delaune."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Plenty survives.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The armour is nearly 500 years old.",
+            "truth": "Twenty original design drawings survive.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Designs survive, but as drawings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figures stand out in relief, like sculpture.",
+            "truth": "The designs survive as twenty drawings.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

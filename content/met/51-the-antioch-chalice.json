@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-antioch-chalice",
+    "title": "The Antioch \"Chalice\"",
+    "artist": "Byzantine",
+    "year": "500–550",
+    "image": "/images/met-the-antioch-chalice.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Silver (inner cup) and silver with gilding (outer cup and foot)",
+    "dimensions": "19.6 x 18 x 15.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/468346"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-antioch-chalice-1",
+      "order": 1,
+      "title": "Holy Grail or lamp?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "When this silver cup came to light, some claimed its plain inner cup was the Holy Grail, and it was shown that way at the 1933 Chicago World's Fair. The claim was never proved. Its openwork shell of grapevines holds twelve seated figures, two of them Christ, and today its shape is compared to the standing oil lamps of the 500s.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/468346",
+        "https://en.wikipedia.org/wiki/Antioch_chalice"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small silver cup inside a gilded shell of curling grapevines. Tiny seated figures sit in the loops of the vine, with birds and animals among the leaves.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A plain silver cup, wrapped in a golden vine. For a while, people thought it was the most famous cup in the world."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When it was found, what did some claim the inner cup was?",
+          "choices": [
+            {
+              "label": "A Roman emperor's wine cup",
+              "next": "b1a"
+            },
+            {
+              "label": "The Holy Grail",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A cup made for a pope's coronation",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A grand cup, but the claim was far bigger.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of silver.",
+            "truth": "Some said it was the Holy Grail.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Some claimed the inner cup was the cup Christ used at the Last Supper. The claim was never proved.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No pope is linked to it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its decoration is Christian.",
+            "truth": "The claim was that it was the Holy Grail.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was it shown to the public as the Holy Grail?",
+          "choices": [
+            {
+              "label": "In the Vatican",
+              "next": "b2a"
+            },
+            {
+              "label": "At a London auction",
+              "next": "b2b"
+            },
+            {
+              "label": "At the 1933 Chicago World's Fair",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the Vatican.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The claim was a holy one.",
+            "truth": "It was shown at the Chicago World's Fair.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a public show, in America.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was later sold.",
+            "truth": "It was shown at the 1933 Chicago World's Fair.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It was displayed as the Holy Grail at the World's Fair in Chicago in 1933. The Cloisters bought it in 1950.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Twelve figures sit in the vine loops. Who are two of them?",
+          "choices": [
+            {
+              "label": "Christ, shown twice",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Two Byzantine emperors",
+              "next": "b3b"
+            },
+            {
+              "label": "The two people who paid for it",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Two figures are thought to be Christ. The other ten have been read as apostles or as classical philosophers who foretold his coming.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No emperors; they are Christ and his followers or forerunners.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made in the Byzantine world.",
+            "truth": "Two figures are Christ.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No donors are shown.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Someone paid for this precious silver.",
+            "truth": "Two of the figures are Christ.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What do experts now think it may really have been?",
+          "choices": [
+            {
+              "label": "A perfume bottle",
+              "next": "b4a"
+            },
+            {
+              "label": "A standing oil lamp",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A cup for holy water",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not for perfume.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is small and precious.",
+            "truth": "Its shape is like a standing oil lamp.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Its shape is now compared to the standing oil lamps used in churches in the 500s, which is why the Met puts \"Chalice\" in quotation marks."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Church use, yes, but most likely as a lamp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a cup.",
+            "truth": "Its shape matches standing oil lamps of the time.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

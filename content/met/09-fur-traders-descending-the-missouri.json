@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-fur-traders-descending-the-missouri",
+    "title": "Fur Traders Descending the Missouri",
+    "artist": "George Caleb Bingham",
+    "year": "1845",
+    "image": "/images/met-fur-traders-descending-the-missouri.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "73.7 × 92.7 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/10159"
+  },
+  "speakers": {
+    "bingham": {
+      "name": "George Caleb Bingham",
+      "kind": "artist",
+      "avatar": "bingham"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-fur-traders-descending-the-missouri-1",
+      "order": 1,
+      "title": "A still morning on the river",
+      "start": "n1",
+      "narrator": "bingham",
+      "takeaway": "Back in Missouri in 1845, Bingham painted a French trader and his son drifting downriver in calm, glowing light that some call luminism. His first title, \"French-Trader—Half breed Son\", was changed by the American Art-Union, which sold it. Bingham had mostly painted portraits before, and this became a masterpiece of scenes from everyday life.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/10159",
+        "https://archive.org/details/mma_fur_traders_descending_the_missouri_10159",
+        "https://en.wikipedia.org/wiki/George_Caleb_Bingham"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1845 George Caleb Bingham came home to Missouri. That year he painted a quiet scene on the river and sent it to the American Art-Union in New York.",
+          "voice": {
+            "speaker": "bingham",
+            "kind": "imagined",
+            "text": "Still water, a boat drifting downstream, and a dark little animal chained at the end of the boat. Nobody moves."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Bingham first gave the painting a different title. What was it?",
+          "choices": [
+            {
+              "label": "\"Morning on the Missouri\"",
+              "next": "b1a"
+            },
+            {
+              "label": "\"French-Trader—Half breed Son\"",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "\"The Trapper's Return\"",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A pretty guess, but no.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The light looks like early morning on the river.",
+            "truth": "He called it \"French-Trader—Half breed Son\".",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The title named a French trader and his son of mixed Native American and European descent. The American Art-Union renamed it.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "That is a later painting by Bingham.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bingham did paint a similar picture with that title.",
+            "truth": "The first title was \"French-Trader—Half breed Son\".",
+            "evidence": "The Met."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Calm, glowing light and simple, still shapes: what do historians call this style?",
+          "choices": [
+            {
+              "label": "Luminism",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Impressionism",
+              "next": "b2b"
+            },
+            {
+              "label": "Cubism",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The spare, geometric design and soft, glowing light are often called luminist.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "About light too, but not this style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both are about light.",
+            "truth": "The style here is called luminism.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Simple shapes, yes, but not cubism.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The composition is strikingly geometric.",
+            "truth": "Luminism.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Before this, what had Bingham mostly painted?",
+          "choices": [
+            {
+              "label": "Battle scenes",
+              "next": "b3a"
+            },
+            {
+              "label": "Landscapes without people",
+              "next": "b3b"
+            },
+            {
+              "label": "Portraits",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not battles.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The frontier was a place of danger, and Bingham painted that too.",
+            "truth": "He began as a portrait painter.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The river matters here, but his early work was faces.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This painting is full of river and sky.",
+            "truth": "Portraits.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. His earliest works were portraits, and he painted hundreds. This scene of everyday life on the river had little precedent in his work, and became a masterpiece."
+        }
+      }
+    }
+  ]
+}

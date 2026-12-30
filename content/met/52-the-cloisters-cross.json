@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-cloisters-cross",
+    "title": "The Cloisters Cross",
+    "artist": "British",
+    "year": "ca. 1150–60",
+    "image": "/images/met-the-cloisters-cross.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Walrus ivory",
+    "dimensions": "57.5 x 36.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/470305"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-cloisters-cross-1",
+      "order": 1,
+      "title": "A cross covered in tiny carvings",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This 12th-century cross, less than 60 centimetres tall, is carved on both sides with tiny figures and many inscriptions. Its arms end in symbols of three of the four Evangelists. It is linked to the abbey of Bury St Edmunds in England, and several of its inscriptions are harsh attacks on Jews, a sign of the hatred of its time.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/470305",
+        "https://archive.org/details/metmuseum-The_Metropolitan_Museum_of_Art_Bulletin_v_22_no_10_June_1964",
+        "https://en.wikipedia.org/wiki/Cloisters_Cross"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An ivory cross, barely two feet high, crowded on both sides with tiny figures and lines of lettering. The arms end in square blocks full of scenes.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Turn the cross around: the back is carved as richly as the front. Some figures are smaller than a fingertip."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The arms show symbols of the Evangelists. How many survive?",
+          "choices": [
+            {
+              "label": "All four",
+              "next": "b1a"
+            },
+            {
+              "label": "None: they were never carved",
+              "next": "b1b"
+            },
+            {
+              "label": "Three",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "One is missing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are four Evangelists.",
+            "truth": "Three symbols survive.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures are tiny and hard to see.",
+            "truth": "Three Evangelist symbols survive.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The eagle of John, the lion of Mark and the ox of Luke survive. Matthew's was presumably on the lost base.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The cross is linked to which English abbey?",
+          "choices": [
+            {
+              "label": "Bury St Edmunds",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Westminster Abbey",
+              "next": "b2b"
+            },
+            {
+              "label": "Canterbury Cathedral",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It is also called the Bury St Edmunds Cross. The style of its verses links it to that abbey.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Westminster.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its name is familiar.",
+            "truth": "It is linked to Bury St Edmunds.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A great English church, but the link is to Bury St Edmunds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a great English church too.",
+            "truth": "Its verses point to Bury St Edmunds.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do several of the inscriptions say?",
+          "choices": [
+            {
+              "label": "Thanks to the king who paid for it",
+              "next": "b3a"
+            },
+            {
+              "label": "Harsh attacks on Jews",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Recipes for carving ivory",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No royal patron is named.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone must have paid for it.",
+            "truth": "Several are attacks on Jews.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Several verses attack Jews. They reflect the hatred against Jewish people in England at that time; Jews were later expelled from the country."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not instructions.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The carving is so skilled.",
+            "truth": "Several inscriptions attack Jews.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-annunciation-triptych-merode-altarpiece",
+    "title": "Annunciation Triptych (Merode Altarpiece)",
+    "artist": "Robert Campin",
+    "year": "ca. 1427–32",
+    "image": "/images/met-annunciation-triptych-merode-altarpiece.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on oak",
+    "dimensions": "64.5 x 117.8 cm open",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/470304"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-annunciation-triptych-merode-altarpiece-1",
+      "order": 1,
+      "title": "An angel in a Flemish living room",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Merode Altarpiece sets the Annunciation in an ordinary Flemish home. In the right wing Joseph works as a carpenter, making a mousetrap, which scholars link to an old idea of the cross as a trap for the devil. It is unsigned and attributed to Robert Campin, called the Master of Flémalle, and his workshop.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/470304",
+        "https://en.wikipedia.org/wiki/M%C3%A9rode_Altarpiece",
+        "https://www.wga.hu/html/m/master/flemalle/merode/0merode.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Three small oak panels. In the middle, an angel kneels before Mary in a cosy room.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A holy story, set in a home of the 1420s. Look right: someone is busy with his tools."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is working in the right-hand panel?",
+          "choices": [
+            {
+              "label": "A neighbour mending the house",
+              "next": "b1a"
+            },
+            {
+              "label": "Saint Joseph, the carpenter",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The donor who paid for it",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a neighbour.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks like an ordinary craftsman.",
+            "truth": "He is Saint Joseph, a carpenter.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Joseph works in his carpenter's shop, which is very unusual in an Annunciation.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The donors kneel in the left panel, not the right.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The patrons do appear in the triptych.",
+            "truth": "The right panel shows Joseph at work.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is Joseph making?",
+          "choices": [
+            {
+              "label": "A cradle for the baby",
+              "next": "b2a"
+            },
+            {
+              "label": "A plane, a carpenter's tool",
+              "next": "b2b"
+            },
+            {
+              "label": "A mousetrap",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a cradle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A baby is about to be announced.",
+            "truth": "He is making a mousetrap.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "One scholar suggested this in 1966, but most see a mousetrap.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia records that suggestion.",
+            "truth": "He is usually seen as making a mousetrap.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Scholars link it to an old idea that Christ's cross was a trap for catching the devil, like bait for a mouse.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who made the triptych?",
+          "choices": [
+            {
+              "label": "Robert Campin and his workshop, most think",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Jan van Eyck, who signed it",
+              "next": "b3b"
+            },
+            {
+              "label": "Rogier van der Weyden alone",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is unsigned. It is linked to the painter called the Master of Flémalle, usually taken to be Robert Campin, working with an assistant or workshop."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It has no signature at all.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The jewel-like detail looks like van Eyck's.",
+            "truth": "It is unsigned and attributed to Campin and his workshop.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was once given to him, Campin's apprentice, but no longer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "For a time it was attributed to him.",
+            "truth": "It is usually given to Campin, the Master of Flémalle, and his workshop.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

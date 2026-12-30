@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-musicians",
+    "title": "The Musicians",
+    "artist": "Caravaggio (Michelangelo Merisi)",
+    "year": "1597",
+    "image": "/images/met-the-musicians.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "92.1 x 118.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/435844"
+  },
+  "speakers": {
+    "caravaggio": {
+      "name": "Caravaggio",
+      "kind": "artist",
+      "avatar": "caravaggio"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-musicians-1",
+      "order": 1,
+      "title": "Boys making music for a cardinal",
+      "start": "n1",
+      "narrator": "caravaggio",
+      "takeaway": "Caravaggio painted these young musicians for Cardinal Francesco Maria del Monte, a music lover in Rome. The young man behind, facing us, is probably Caravaggio himself. After the 1600s the painting dropped out of sight, and the Met bought it in 1952.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/435844",
+        "https://archive.org/details/mma_the_musicians_435844",
+        "https://en.wikipedia.org/wiki/The_Musicians_(Caravaggio)",
+        "https://www.wga.hu/html/c/caravagg/01/06concer.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four young men crowd together, close enough to touch. One tunes a lute, another holds sheet music, a third looks out at us over their shoulders.",
+          "voice": {
+            "speaker": "caravaggio",
+            "kind": "imagined",
+            "text": "I painted them from life, close up, as if you could step into the room and join the song."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who first owned the painting?",
+          "choices": [
+            {
+              "label": "Cardinal Francesco Maria del Monte",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Pope",
+              "next": "b1b"
+            },
+            {
+              "label": "A guild of musicians",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The cardinal, who loved music, had it until he died in 1626. It was probably Caravaggio's first painting made for him.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was painted in Rome.",
+            "truth": "Its first owner was Cardinal del Monte.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Music lovers, yes, but it was one cardinal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The subject is music.",
+            "truth": "Cardinal del Monte, a great lover of music, owned it.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who might the young man at the back, facing us, be?",
+          "choices": [
+            {
+              "label": "The cardinal as a boy",
+              "next": "b2a"
+            },
+            {
+              "label": "A famous singer of the day",
+              "next": "b2b"
+            },
+            {
+              "label": "Caravaggio himself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the cardinal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cardinal owned the painting.",
+            "truth": "The face is probably Caravaggio's own.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A real person, yes, but probably the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two front-facing figures are clearly portraits.",
+            "truth": "It is probably a self-portrait of Caravaggio.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Probably. The Web Gallery of Art calls the face Caravaggio's; Wikipedia says it is possibly a self-portrait.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did the painting reach the Met?",
+          "choices": [
+            {
+              "label": "It went straight from the cardinal to New York",
+              "next": "b3a"
+            },
+            {
+              "label": "It vanished for centuries, then the Met bought it in 1952",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was rediscovered in an Italian church",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It passed through many hands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is famous today.",
+            "truth": "It went to France, then dropped out of sight before 1952.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It passed to Cardinal Richelieu in Paris and on, then disappeared from the record. It turned up in England and the Met bought it in 1952."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Rediscovered, yes, but in a private English house.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its first owner was a cardinal.",
+            "truth": "It came from a private collection in England.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

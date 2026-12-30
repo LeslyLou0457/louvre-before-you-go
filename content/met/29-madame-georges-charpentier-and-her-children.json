@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-madame-georges-charpentier-and-her-children",
+    "title": "Madame Georges Charpentier and Her Children",
+    "artist": "Auguste Renoir",
+    "year": "1878",
+    "image": "/images/met-madame-georges-charpentier-and-her-children.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "153.7 x 190.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/438815"
+  },
+  "speakers": {
+    "renoir": {
+      "name": "Pierre-Auguste Renoir",
+      "kind": "artist",
+      "avatar": "renoir"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-madame-georges-charpentier-and-her-children-1",
+      "order": 1,
+      "title": "A publisher's family at home",
+      "start": "n1",
+      "narrator": "renoir",
+      "takeaway": "Renoir painted the wife and children of Georges Charpentier, a Paris publisher of Zola and other novelists. The Charpentiers collected Impressionist paintings and were among Renoir's main patrons. Following the custom of the time, the little boy Paul is dressed just like his sister Georgette.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/438815",
+        "https://en.wikipedia.org/wiki/Madame_Georges_Charpentier_and_Her_Children",
+        "https://www.wga.hu/html/r/renoir/2/2renoi29.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a black dress trimmed with lace sits on a sofa in a room hung with Japanese decorations. Two small children in matching blue dresses sit beside her.",
+          "voice": {
+            "speaker": "renoir",
+            "kind": "imagined",
+            "text": "Madame Charpentier and her children, in their own sitting room. This family gave me work when I needed it."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Georges Charpentier, who commissioned the painting?",
+          "choices": [
+            {
+              "label": "A banker who owned railways",
+              "next": "b1a"
+            },
+            {
+              "label": "A publisher of novels by Zola and others",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A painter, Renoir's teacher",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a banker.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The family was clearly wealthy.",
+            "truth": "He was a Paris publisher of novelists such as Zola.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. He was a Paris publisher whose authors included Émile Zola, Flaubert and Maupassant.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He was a patron of painters, not a painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He supported many artists.",
+            "truth": "He was a publisher and collector.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What kind of art did the Charpentiers collect?",
+          "choices": [
+            {
+              "label": "Paintings by the Impressionists",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Old Master paintings from Italy",
+              "next": "b2b"
+            },
+            {
+              "label": "Only Japanese prints",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They were early collectors and supporters of the Impressionists, and for some years Renoir's main patrons.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not old masters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The family was rich enough to buy any art it liked.",
+            "truth": "They collected the Impressionists.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Japanese art decorates the room, but their collection was Impressionist.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The room is full of Japanese decoration.",
+            "truth": "They collected paintings by the Impressionists.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Both children wear matching blue dresses. Why?",
+          "choices": [
+            {
+              "label": "Both children are girls",
+              "next": "b3a"
+            },
+            {
+              "label": "Renoir asked for a costume",
+              "next": "b3b"
+            },
+            {
+              "label": "Young boys then dressed like their sisters",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "One is a boy, Paul.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are dressed alike, in dresses.",
+            "truth": "The boy, Paul, is dressed like his sister, as was the custom.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was everyday fashion, not a costume.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The matching outfits look planned for the picture.",
+            "truth": "Young boys were dressed like girls at the time.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The boy, Paul, wears the same clothes as his sister Georgette. In France at the time, young boys and girls were often dressed alike until about four or five."
+        }
+      }
+    }
+  ]
+}

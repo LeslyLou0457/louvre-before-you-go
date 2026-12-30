@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-studiolo-from-the-ducal-palace-in-gubbio",
+    "title": "Studiolo from the Ducal Palace in Gubbio",
+    "artist": "Designed by Francesco di Giorgio Martini; workshop of Giuliano da Maiano",
+    "year": "ca. 1478–82",
+    "image": "/images/met-studiolo-from-the-ducal-palace-in-gubbio.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Walnut, beech, rosewood, oak and fruitwoods in walnut base",
+    "dimensions": "H. 485 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/198556"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-studiolo-from-the-ducal-palace-in-gubbio-1",
+      "order": 1,
+      "title": "A room made of wooden illusions",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This small study was made for Duke Federico da Montefeltro in his palace at Gubbio. Its walls are intarsia: pictures made of inlaid pieces of wood that fool the eye into seeing open cabinets full of books and instruments. A similar room still stands in his palace at Urbino.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/198556",
+        "https://archive.org/details/mma_studiolo_from_the_ducal_palace_in_gubbio_198556",
+        "https://en.wikipedia.org/wiki/Studiolo_from_the_Ducal_Palace_in_Gubbio"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "You step into a small panelled room. Cupboard doors stand half open, showing books, instruments and armour on the shelves.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Reach out and touch a cupboard door. It is flat. Every object here is made of tiny pieces of wood."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was this study made for?",
+          "choices": [
+            {
+              "label": "A monk of a nearby monastery",
+              "next": "b1a"
+            },
+            {
+              "label": "The Pope, for his summer palace",
+              "next": "b1b"
+            },
+            {
+              "label": "Duke Federico da Montefeltro",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a monk's cell.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a small, quiet room.",
+            "truth": "It was made for Duke Federico da Montefeltro.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A great patron, but this was a duke's room.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a room of rich decoration.",
+            "truth": "Its owner was Duke Federico da Montefeltro.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The duke had it made for his palace at Gubbio. Its cabinets show books and scientific instruments.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The open cabinets are not real. What are they?",
+          "choices": [
+            {
+              "label": "Pictures made of inlaid wood",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Paintings on canvas",
+              "next": "b2b"
+            },
+            {
+              "label": "Real cupboards, nailed shut",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The technique is called intarsia: shaped pieces of different woods fitted together. The half-open doors show off the new art of perspective.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No paint or canvas.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look painted.",
+            "truth": "They are made of inlaid pieces of wood.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They look like cupboards, but they are flat panels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The doors look as if they would open.",
+            "truth": "They are flat wood inlay, intarsia.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "A similar room still stands in Italy, in its original place. Where?",
+          "choices": [
+            {
+              "label": "In the Vatican in Rome",
+              "next": "b3a"
+            },
+            {
+              "label": "In the duke's palace at Urbino",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Still in Gubbio, as a copy",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the Vatican.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Renaissance popes were great patrons too.",
+            "truth": "The twin room is in the duke's palace at Urbino.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A similar room still stands in the duke's palace at Urbino. The Gubbio room left the palace in 1874 and came to the Met in 1939."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The Gubbio room itself was taken out in 1874.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made for Gubbio.",
+            "truth": "The similar room in place is at Urbino.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

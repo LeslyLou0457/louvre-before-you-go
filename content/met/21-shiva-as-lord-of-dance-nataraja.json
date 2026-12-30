@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-shiva-as-lord-of-dance-nataraja",
+    "title": "Shiva as Lord of Dance (Nataraja)",
+    "artist": "Indian (Tamil Nadu)",
+    "year": "ca. late 11th century",
+    "image": "/images/met-shiva-as-lord-of-dance-nataraja.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Copper alloy",
+    "dimensions": "H. 68.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/39328"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-shiva-as-lord-of-dance-nataraja-1",
+      "order": 1,
+      "title": "A god dancing inside a ring of fire",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Shiva Nataraja, Lord of Dance, dances inside a ring of flames. He holds the fire that will destroy the universe, raises a hand that says \"fear not\" and tramples a dwarf who stands for ignorance. The image joins creation and destruction in one figure, and its best-known form was made under the Chola kings of Tamil Nadu.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/39328",
+        "https://archive.org/details/mma_shiva_as_lord_of_dance_nataraja_39328",
+        "https://en.wikipedia.org/wiki/Nataraja"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A god dances inside a ring of flames. He has four arms, one leg lifted high, and his hair flies out to the sides with the energy of the dance.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Every hand here holds a meaning. Shiva creates and destroys in the same dance, so watch both sides."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "In his upper left hand Shiva holds a flame. What does it stand for?",
+          "choices": [
+            {
+              "label": "The sun rising each morning",
+              "next": "b1a"
+            },
+            {
+              "label": "Fire that will destroy the universe",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A lamp lit for worshippers",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the sun.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It burns high up in the figure, like a sun.",
+            "truth": "It is agni, the fire that will destroy the universe.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It is agni, fire. Shiva destroys in order to create again, a never-ending cycle of time.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It is fire, but cosmic, not a temple lamp.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bronzes like this were carried in religious festivals.",
+            "truth": "The flame is the fire that will end the universe.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the small figure crushed under his right foot?",
+          "choices": [
+            {
+              "label": "A dwarf who stands for ignorance",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A child dancing with him",
+              "next": "b2b"
+            },
+            {
+              "label": "A defeated enemy king",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He is Apasmara, a demon shown as a dwarf. He stands for illusion or spiritual ignorance, which leads people astray.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He is being trampled, not dancing.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is small and close to the god's feet.",
+            "truth": "He is the dwarf Apasmara, who stands for ignorance.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Defeated, yes, but he is an idea, not a ruler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He lies beaten under the god's foot.",
+            "truth": "He symbolizes illusion and spiritual ignorance.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "His lower right hand is raised, palm out. What does the gesture say?",
+          "choices": [
+            {
+              "label": "\"Stop, do not come closer\"",
+              "next": "b3a"
+            },
+            {
+              "label": "\"Goodbye\"",
+              "next": "b3b"
+            },
+            {
+              "label": "\"Do not be afraid\"",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A raised palm can mean stop.",
+            "truth": "The gesture is abhaya mudra, \"fear not\".",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "A wave, but not a farewell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a wave.",
+            "truth": "It is the gesture that takes away fear.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It is abhaya mudra, the gesture that allays fear.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "This famous form of Nataraja grew up under which rulers?",
+          "choices": [
+            {
+              "label": "The kings of Bali",
+              "next": "b4a"
+            },
+            {
+              "label": "The Chola kings",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Pallava kings",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Shiva Nataraja is honoured in Bali, but this form grew up in Tamil Nadu.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "In Bali today, Shiva Nataraja is the god who created dance.",
+            "truth": "The world-famous form evolved under the Chola kings of Tamil Nadu.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Shiva's dance appeared in sculpture much earlier, but its best-known form took shape in Chola bronzes from Tamil Nadu."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Nataraja was worshipped under the Pallavas, but the famous bronze form is Chola.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia notes his worship at Chidambaram in the Pallava period.",
+            "truth": "The mature, best-known form emerged in Chola bronzes.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

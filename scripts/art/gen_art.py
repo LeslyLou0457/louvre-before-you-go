@@ -3459,6 +3459,142 @@ g += S("M80,93 C85,90 90,90 95,92", "#5A4030", 2.6, .9) + S("M105,92 C110,90 115
 g += nose(116, "#D09A7C")
 NEW["leutze"] = (g, eyes(104, s=2.4, c="#3A4048"), mouth(137, "#A85A4C"))
 
+# --- John Singer Sargent: after the 1903 photograph (Commons "John Singer Sargent 1903.jpg"): short
+# brown hair brushed back over a high forehead, full greying brown beard and moustache, high white
+# collar, dark patterned tie, dark suit.
+g = P(SH, "#2A2A30") + S("M100,150 L94,184", "#1A1A20", 2, .6)
+g += P(NECK, "#E8C0A0")
+g += P("M86,144 L100,152 L114,144 L112,160 L88,160Z", "#F6F4EE")
+g += P("M96,150 L104,150 L103,172 L97,172Z", "#4A3A3A")
+g += P(FACE, "#ECC6A6")
+g += P("M66,92 C62,70 76,56 96,54 C118,52 138,66 134,92 C130,78 122,70 110,68 C96,64 76,72 66,92Z", "#4A3A2C")
+g += S("M76,66 C88,56 104,54 118,58", "#7A604A", 2, .6)
+g += P("M74,118 C74,140 86,154 100,158 C114,154 126,140 126,118 C120,128 110,132 100,132 C90,132 80,128 74,118Z", "#8C8274")
+g += P(blob(100, 152, 9, 7, 3611, .3, 9), "#8C8274")
+g += P("M82,127 C88,120 98,122 100,125 C102,122 112,120 118,127 C112,132 106,130 100,131 C94,130 88,132 82,127Z", "#7A6E60")
+g += S("M80,93 C85,90 90,90 95,92", "#5A4432", 2.6, .9) + S("M105,92 C110,90 115,90 120,93", "#5A4432", 2.6, .9)
+g += nose(116, "#D49E80")
+NEW["sargent"] = (g, eyes(104, s=2.4, c="#3A4048"), mouth(137, "#A65A4C"))
+
+# --- Bartolomeo Cristofori: after his only known portrait, 1726 (destroyed in the Second World War,
+# known from photographs; Commons "BartolomeoCristofori.jpg"): white curled wig to the shoulders,
+# clean-shaven, white neckcloth, dark coat with patterned facings.
+g = P(SH, "#2E2A2C") + P("M88,148 L100,186 L112,148Z", "#B8B0A0")
+g += P(NECK, "#EAC6A8")
+g += P("M90,146 L110,146 L106,168 C102,172 98,172 94,168Z", "#FAF8F2")
+g += P(FACE, "#EECAAC")
+g += P("M66,94 C62,60 82,44 100,44 C118,44 138,60 134,94 C128,72 116,62 100,62 C84,62 72,72 66,94Z", "#F2F0EA")
+for k,(x,y) in enumerate([(64,92),(62,108),(64,124),(68,138),(136,92),(138,108),(136,124),(132,138)]):
+    g += P(blob(x, y, 8, 7.5, 3620+k, .25, 8), "#F2F0EA")
+g += S("M80,94 C85,91 90,91 95,93", "#8A7A68", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#8A7A68", 2.2, .85)
+g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
+g += nose(116, "#D8A488")
+NEW["cristofori"] = (g, eyes(104, s=2.5, c="#3A3028"), mouth(132, "#C06A60"))
+
+# --- Ogata Korin: IMAGINED PORTRAIT (no reliable likeness found). Edo-period Kyoto townsman's dress:
+# dark indigo haori with a small white crest over a grey kimono, crossed white collar; chonmage
+# (shaved crown, side hair drawn up into a topknot folded forward). Labelled "Imagined portrait".
+g = P(SH, "#2A3348") + P("M86,148 L100,186 L114,148Z", "#8C8C88")
+g += P("M86,148 L100,176 L96,186 L82,152Z", "#F4F2EC") + P("M114,148 L100,176 L104,186 L118,152Z", "#F4F2EC")
+g += E(64, 168, 5, 5, "#F4F2EC") + E(136, 168, 5, 5, "#F4F2EC")
+g += P(NECK, "#E4BE98")
+g += P(FACE, "#E8C29E")
+g += P("M66,96 C64,74 70,60 78,56 C74,70 72,84 74,100Z", "#1C1A1C") + P("M134,96 C136,74 130,60 122,56 C126,70 128,84 126,100Z", "#1C1A1C")
+g += P("M76,60 C84,50 116,50 124,60 C116,56 84,56 76,60Z", "#D8C0A8", .9)
+g += P("M95,50 C95,40 103,36 112,40 C116,42 118,46 116,49 C110,46 104,46 101,50Z", "#1C1A1C")
+g += P("M93,48 L107,48 L106,53 L94,53Z", "#1C1A1C")
+g += S("M80,95 C85,92 90,92 95,94", "#2A2420", 2.4, .9) + S("M105,94 C110,92 115,92 120,95", "#2A2420", 2.4, .9)
+g += E(84, 121, 4.5, 3, "#E8A890") + E(116, 121, 4.5, 3, "#E8A890")
+g += nose(116, "#C89878")
+NEW["korin"] = (g, eyes(104, s=2.4, c="#221C18"), mouth(131, "#B86058"))
+
+# --- Thomas Eakins: after photographs of the painter in his thirties (1880s): dark, close-cut hair
+# with a side parting, full but trimmed dark beard and moustache, deep-set dark eyes, white
+# collar, dark jacket and loosely knotted tie.
+g = P(SH, "#2C2C2E") + S("M100,150 L97,184", "#1C1C1E", 2, .6)
+g += P(NECK, "#E2B898")
+g += P("M88,146 L100,154 L112,146 L110,158 L90,158Z", "#F2EEE6")
+g += P("M95,153 L105,153 L103,166 L97,166Z", "#4A3A30")
+g += P(FACE, "#E6BE9C")
+g += P("M67,96 C62,68 74,50 92,46 C106,43 124,48 132,62 C137,72 136,86 133,96 C130,80 124,70 114,66 C100,62 84,66 76,74 C71,80 68,88 67,96Z", "#2E2420")
+g += S("M90,48 C96,56 98,62 98,66", "#4A3A30", 1.8, .7)
+g += P("M72,118 C72,144 86,156 100,158 C114,156 128,144 128,118 C120,128 110,131 100,131 C90,131 80,128 72,118Z", "#3A2C24")
+g += P("M83,127 C89,121 98,123 100,125 C102,123 111,121 117,127 C111,131 105,130 100,131 C95,130 89,131 83,127Z", "#30241E")
+g += S("M80,92 C85,90 90,90 95,92", "#221A16", 2.8, .95) + S("M105,92 C110,90 115,90 120,92", "#221A16", 2.8, .95)
+
+g += nose(116, "#C8946E")
+NEW["eakins"] = (g, eyes(104, s=2.4, c="#241C18"), mouth(137, "#A05448"))
+
+# --- Han Gan (Tang, d. c. 783): IMAGINED PORTRAIT (no likeness survives). Tang court painter: black
+# futou with ties, green round-collared robe, a thin moustache, younger than Yan Liben.
+g = P(blob(68, 126, 6, 24, 3051, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3052, .3, 8), "#1A1818")
+g += round_collar("#3E6A4E", "#F2EEE6") + P(NECK, "#E6C09C") + P(FACE, "#EFCAA6") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D6A284")
+g += P("M91,124 C95,122 100,123 100,124 C100,123 105,122 109,124 C105,125.5 100,125 100,125 C100,125 95,125.5 91,124Z", CN_HAIR)
+g += futou()
+NEW["hangan"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B8645A"))
+
+# --- Rosa Bonheur: after photographs of the 1860s (e.g. by André-Adolphe-Eugène Disdéri): short,
+# thick dark hair cut close like a man's with a side parting, round full face, dark eyes, a dark
+# painter's jacket over a white collar.
+g = P(SH, "#3A3432") + P("M86,148 L100,170 L114,148 L110,160 L90,160Z", "#F4F0E8")
+g += P(NECK, "#ECC6A6")
+g += P(FACE, "#F0CCAC")
+g += P("M66,100 C60,70 72,50 92,46 C110,42 130,50 135,70 C137,80 136,92 134,100 C131,84 124,72 112,68 C100,72 88,64 80,70 C72,76 68,88 66,100Z", "#3E2E26")
+g += S("M92,48 C100,56 104,62 106,68", "#5A463A", 1.8, .7)
+g += S("M80,94 C85,91 90,91 95,93", "#3A2C24", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2C24", 2.4, .9)
+g += E(83, 122, 5, 3.2, "#EEA898") + E(117, 122, 5, 3.2, "#EEA898")
+g += nose(116, "#D6A288")
+NEW["bonheur"] = (g, eyes(104, s=2.5, c="#2A2018"), mouth(132, "#C0645A"))
+
+# --- Pieter Bruegel the Elder: after the engraved portrait in Lampsonius's "Pictorum aliquot celebrium
+# Germaniae inferioris effigies" (Antwerp, 1572), the only early likeness: long full beard, a soft
+# dark cap, deep-set eyes, plain dark coat with a small white collar.
+g = P(SH, "#2E2C2A") + P("M90,147 L100,156 L110,147 L108,154 L92,154Z", "#EEEAE0")
+g += P(NECK, "#E0B896")
+g += P(FACE, "#E6BE9A")
+g += P("M70,116 C68,150 84,176 100,180 C116,176 132,150 130,116 C122,130 110,134 100,134 C90,134 78,130 70,116Z", "#6A5444")
+g += P(blob(100, 166, 18, 14, 3701, .3, 9), "#6A5444")
+g += P("M82,127 C88,121 98,123 100,126 C102,123 112,121 118,127 C112,132 106,131 100,132 C94,131 88,132 82,127Z", "#5A4636")
+g += P("M54,84 C52,60 78,40 104,42 C130,44 150,60 146,82 C132,76 114,74 100,76 C84,76 68,78 54,84Z", "#24201E")
+g += P("M66,86 C70,82 76,80 82,80 L80,90 C76,90 70,90 66,86Z", "#4A3A2E")
+g += S("M80,95 C85,92 90,92 95,94", "#4A3A2E", 2.5, .9) + S("M105,94 C110,92 115,92 120,95", "#4A3A2E", 2.5, .9)
+g += nose(116, "#C8946E")
+NEW["bruegel"] = (g, eyes(105, s=2.3, c="#2A2420"), mouth(138, "#A05448"))
+
+# --- Augustus Saint-Gaudens: after photographs of the 1890s and Kenyon Cox's portrait of 1887 (Met):
+# high receding hairline with reddish-brown hair, pointed beard and moustache, long nose, dark
+# jacket, white collar.
+g = P(SH, "#2E2C2C") + P("M88,146 L100,154 L112,146 L110,158 L90,158Z", "#F2EEE6")
+g += P(NECK, "#E6BC9C")
+g += P(FACE, "#ECC4A2")
+g += P("M66,100 C62,82 66,66 74,58 C72,72 72,86 74,100Z", "#8A5A3A") + P("M134,100 C138,82 134,66 126,58 C128,72 128,86 126,100Z", "#8A5A3A")
+g += P("M78,56 C86,50 114,50 122,56 C114,54 86,54 78,56Z", "#8A5A3A", .8)
+g += P("M74,118 C76,146 88,166 100,172 C112,166 124,146 126,118 C118,128 110,132 100,132 C90,132 82,128 74,118Z", "#8E5E3E")
+g += P("M83,127 C89,121 98,123 100,125 C102,123 111,121 117,127 C111,131 105,130 100,131 C95,130 89,131 83,127Z", "#7A4E32")
+g += S("M80,93 C85,90 90,90 95,92", "#6A4430", 2.4, .9) + S("M105,92 C110,90 115,90 120,93", "#6A4430", 2.4, .9)
+g += nose(118, "#D09A78")
+NEW["saintgaudens"] = (g, eyes(104, s=2.3, c="#2E3440"), mouth(137, "#A85A4C"))
+
+# --- Adélaïde Labille-Guiard: after her Self-Portrait with Two Pupils, 1785 (the Met, her own level;
+# public domain). Powdered, softly curled light hair, a wide straw hat trimmed with blue-grey ribbon
+# and white ostrich plumes, a white lace fichu over a blue-grey satin gown.
+g = P(SH, "#8A98A8") + P("M78,146 C86,140 114,140 122,146 C118,158 108,164 100,164 C92,164 82,158 78,146Z", "#F8F4EC")
+for x in (84, 94, 104, 114): g += E(x + 2, 150, 5, 3.5, "#FCFAF4")
+g += P(NECK, "#F4D6C2")
+for i, (cx, cy, r) in enumerate([(66, 98, 12), (70, 118, 10), (134, 98, 12), (130, 118, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 3101 + i, .2, 8), "#E6DCCB")
+g += P(FACE, "#F8DCCA")
+g += P(blob(100, 74, 32, 10, 3105, .2, 9), "#E6DCCB")
+g += P("M34,70 C40,58 70,52 100,52 C130,52 160,58 166,70 C160,76 130,74 100,74 C70,74 40,76 34,70Z", "#D8B46A")
+g += P("M70,62 C70,40 84,30 100,30 C116,30 130,40 130,62 C120,58 110,57 100,57 C90,57 80,58 70,62Z", "#E2C27A")
+g += S("M70,60 C86,56 114,56 130,60", "#7E90A8", 6, .95)
+g += P(blob(124, 40, 16, 9, 3106, .25, 9), "#FBF8F2") + P(blob(138, 50, 13, 8, 3107, .25, 9), "#F4F0E8")
+g += S("M40,68 C70,64 130,64 160,68", "#B89450", 1.4, .7)
+g += brows("#9A8270", 1.6) + nosep("#E8B8A0")
+g += E(82, 118, 6, 4, "#F2AAA0") + E(118, 118, 6, 4, "#F2AAA0")
+NEW["labilleguiard"] = (g, eyes(106, s=2.8, c="#3A2C24"), mouth(132, "#C8504A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

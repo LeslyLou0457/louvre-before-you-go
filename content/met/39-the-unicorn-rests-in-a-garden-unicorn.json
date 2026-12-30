@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-unicorn-rests-in-a-garden-unicorn",
+    "title": "The Unicorn Rests in a Garden (Unicorn in Captivity)",
+    "artist": "French (cartoon)/South Netherlandish (woven)",
+    "year": "1495–1505",
+    "image": "/images/met-the-unicorn-rests-in-a-garden-unicorn.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Wool warp with wool, silk, silver, and gilt wefts",
+    "dimensions": "368 x 251.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/467642"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-unicorn-rests-in-a-garden-unicorn-1",
+      "order": 1,
+      "title": "A unicorn behind a little fence",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Unicorn Rests in a Garden is the last of seven tapestries telling the Hunt of the Unicorn, woven around 1500, probably in Brussels. The unicorn sits inside a low round fence under a pomegranate tree, on a field of flowers. One theory is that the set was made to celebrate a marriage.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/467642",
+        "https://en.wikipedia.org/wiki/The_Unicorn_Tapestries",
+        "https://www.wga.hu/html/zzdeco/2tapestr/1/03n_1451.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A white unicorn sits inside a low, round wooden fence, chained to a pomegranate tree. All around, the ground is thick with tiny flowers.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is the end of a long story told in wool and silk. Count the flowers, if you can."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many tapestries tell the story of the unicorn hunt?",
+          "choices": [
+            {
+              "label": "Just this one",
+              "next": "b1a"
+            },
+            {
+              "label": "Twelve, one for each month",
+              "next": "b1b"
+            },
+            {
+              "label": "Seven, and this is the last",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is part of a set.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It tells a complete scene on its own.",
+            "truth": "It is one of a series of seven.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A series, yes, but of seven, about a hunt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Long series of hangings could follow the year.",
+            "truth": "The Hunt of the Unicorn has seven tapestries.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Hunt of the Unicorn is a series of seven tapestries, and this is the seventh.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where were the tapestries most likely woven?",
+          "choices": [
+            {
+              "label": "In Brussels",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In a convent in England",
+              "next": "b2b"
+            },
+            {
+              "label": "In Paris",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They were very probably woven in Brussels, a great centre of tapestry weaving, perhaps from designs made in Paris.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not England.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like delicate needlework.",
+            "truth": "They were woven in the Southern Netherlands, probably Brussels.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They may have been designed in Paris, but were woven in Brussels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Met calls the design French.",
+            "truth": "The weaving was South Netherlandish, probably in Brussels.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What might the set have been made to celebrate?",
+          "choices": [
+            {
+              "label": "A victory in battle",
+              "next": "b3a"
+            },
+            {
+              "label": "A marriage",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A new king's coronation",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No battle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The series shows a hunt with weapons.",
+            "truth": "One theory links it to a marriage.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Possibly. Some scholars see signs of marriage in the tapestries and think they were made to celebrate a wedding. It is a theory, not a certainty."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A grand occasion, but the theory is a wedding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Silver and gilt threads suggest a royal occasion.",
+            "truth": "They may have been designed to celebrate a marriage.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

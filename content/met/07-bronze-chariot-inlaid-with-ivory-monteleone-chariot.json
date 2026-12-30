@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-bronze-chariot-inlaid-with-ivory-monteleone-chariot",
+    "title": "Bronze chariot inlaid with ivory (Monteleone Chariot)",
+    "artist": "Etruscan",
+    "year": "2nd quarter of the 6th century BCE",
+    "image": "/images/met-bronze-chariot-inlaid-with-ivory-monteleone-chariot.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Bronze, ivory",
+    "dimensions": "H. 130.9 cm; pole 209 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/247020"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-bronze-chariot-inlaid-with-ivory-monteleone-chariot-1",
+      "order": 1,
+      "title": "A chariot fit for a hero",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Found in 1902 in a tomb under a mound near Monteleone di Spoleto, this Etruscan parade chariot is the best preserved of its kind. Its bronze panels tell the story of Achilles. It carried an important person on special days, not into battle, and was buried with its owner. The Met has rebuilt it to fit new research.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/247020",
+        "https://archive.org/details/mma_bronze_chariot_inlaid_with_ivory_247020",
+        "https://en.wikipedia.org/wiki/Monteleone_chariot"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1902, near Monteleone di Spoleto in Italy, a man digging on his land broke into an underground tomb covered by a mound. Inside lay the remains of a bronze chariot.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine finding this under your farm. Two wheels, a pole for two horses, and panels full of stories in hammered bronze."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The bronze panels tell the story of one Greek hero. Who?",
+          "choices": [
+            {
+              "label": "Hercules",
+              "next": "b1a"
+            },
+            {
+              "label": "Achilles",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Odysseus",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A great hero, but not this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is a famous Greek hero too.",
+            "truth": "The scenes follow Achilles, the hero of the Trojan War stories.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. On the front panel his mother Thetis hands him new armor. The side panels show him in combat and rising to the gods in a chariot drawn by winged horses.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Another Greek hero, but the one here is Achilles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scenes come from Homer's stories.",
+            "truth": "Achilles.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was a chariot like this used for?",
+          "choices": [
+            {
+              "label": "Charging into battle",
+              "next": "b2a"
+            },
+            {
+              "label": "Racing at the games",
+              "next": "b2b"
+            },
+            {
+              "label": "Parades and special occasions",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not for fighting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Chariots are famous as war machines.",
+            "truth": "It was a parade chariot for special occasions.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a race chariot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It has two wheels and two horses, like a racer.",
+            "truth": "A parade chariot, carrying an important person on special days.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It carried a driver and a distinguished passenger on great days. After serving in life, it was buried with its owner.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Of all the chariots that survive from ancient Italy, how does this one stand out?",
+          "choices": [
+            {
+              "label": "It is the best preserved",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "It is the oldest",
+              "next": "b3b"
+            },
+            {
+              "label": "It is made of solid gold",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Its car panels, pole and wheels survive well enough for a full reconstruction. No other chariot of its kind is as complete.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Old, but its fame is how much survives.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is more than 2,500 years old.",
+            "truth": "It is the best preserved and most complete.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Bronze and ivory over wood, not gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bronze shines like gold in the gallery light.",
+            "truth": "Hammered bronze and ivory on a wooden frame, and the best preserved of its kind.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened when experts studied the chariot again?",
+          "choices": [
+            {
+              "label": "They found it was a fake",
+              "next": "b4a"
+            },
+            {
+              "label": "They found it had been put together wrongly, and rebuilt it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They packed it away in storage",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It is genuine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "After its discovery it passed through several dealers before reaching Paris.",
+            "truth": "It is real, but the first reconstruction had put it together wrongly.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The first reconstruction was not accurate, so the Met rebuilt the chariot based on new research. It went back on view in 2007."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It came back on view.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The study and restoration took years.",
+            "truth": "It was rebuilt and shown again in 2007.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

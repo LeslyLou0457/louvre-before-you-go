@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-portrait-of-the-boy-eutyches",
+    "title": "Portrait of the Boy Eutyches",
+    "artist": "Egyptian, Roman Period",
+    "year": "100–150 CE",
+    "image": "/images/met-portrait-of-the-boy-eutyches.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Encaustic on wood",
+    "dimensions": "H. 38 cm; W. 19 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/547951"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-portrait-of-the-boy-eutyches-1",
+      "order": 1,
+      "title": "A boy who looks back at you",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Eutyches was a boy in Roman Egypt. A Greek inscription names him a freedman, once enslaved and then freed. His lifelike portrait, painted in hot wax in a Greek manner, was placed over the face of his mummy, following Egyptian beliefs about the afterlife.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/547951",
+        "https://archive.org/details/mma_portrait_of_the_boy_eutyches_547951",
+        "https://en.wikipedia.org/wiki/Portrait_of_the_Boy_Eutyches"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Almost two thousand years ago a boy in Roman Egypt sat, or was remembered, for this portrait. He looks straight at us with dark, shining eyes.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "See the tiny white spots in his eyes? The painter put them there, so that light seems to fall on his face from his right."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A Greek inscription below his neck names him. What does it say he was?",
+          "choices": [
+            {
+              "label": "A prince of Egypt",
+              "next": "b1a"
+            },
+            {
+              "label": "A painter, signing his own work",
+              "next": "b1b"
+            },
+            {
+              "label": "A freedman, once enslaved and then freed",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No royal title.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is painted with great care.",
+            "truth": "\"Eutyches, freedman of Kasanios\": a boy who had been freed.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The name belongs to the boy, not the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Painters do sign their work.",
+            "truth": "The inscription names the sitter: Eutyches, freedman of Kasanios.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The inscription calls him \"Eutyches, freedman of Kasanios\". The rest is read in two ways by scholars.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was this small panel placed?",
+          "choices": [
+            {
+              "label": "Over the face of his mummy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "On the wall of his family's house",
+              "next": "b2b"
+            },
+            {
+              "label": "Inside a temple, as an offering",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The portrait was set over the face of the mummy and held by its wrappings. The painting style is Greek, but the use is Egyptian.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a house portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a portrait to hang at home.",
+            "truth": "It was placed over the face of the mummy.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Tied to belief, yes, but placed on the mummy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is linked to Egyptian beliefs about the afterlife.",
+            "truth": "It went over his mummified face.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The lifelike painting style is not traditional Egyptian. Where did it come from?",
+          "choices": [
+            {
+              "label": "From China, along the trade routes",
+              "next": "b3a"
+            },
+            {
+              "label": "From Classical Greece",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "From the pharaohs' tomb painters",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not from China.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Roman Egypt traded far and wide.",
+            "truth": "The manner of painting came from Classical Greece.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. This way of modelling a face with light and shade began in Classical Greece. Paintings like this are called Faiyum portraits."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Egyptian in use, but not in style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made in Egypt for a burial.",
+            "truth": "The style is Greek, very different from traditional Egyptian painting.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

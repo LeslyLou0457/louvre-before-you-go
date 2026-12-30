@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-magical-stela-with-horus-the-child-metternich",
+    "title": "Magical Stela with Horus the Child (Metternich Stela)",
+    "artist": "Egyptian, Late Period, Dynasty 30",
+    "year": "360–343 BCE",
+    "image": "/images/met-magical-stela-with-horus-the-child-metternich.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Metagraywacke",
+    "dimensions": "H. 83.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/546037"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-magical-stela-with-horus-the-child-metternich-1",
+      "order": 1,
+      "title": "A stone that fights snakes",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This magical stela, carved under King Nectanebo II for the priest Esatum, shows the child Horus standing on crocodiles and gripping snakes, scorpions, a lion and an antelope. Its spells protected people against dangerous animals and poisonous bites. It is named after Prince Metternich of Austria, who received it as a gift from Egypt's ruler in 1828; the Met bought it in 1950.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/546037",
+        "https://archive.org/details/mma_magical_stela_546037",
+        "https://en.wikipedia.org/wiki/Metternich_Stela"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A priest named Esatum had this stone carved in the reign of King Nectanebo II. Every surface is covered with images and hieroglyphs.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the boy in the middle. He is tiny, but he is holding snakes and scorpions in his bare hands."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the child Horus stand on?",
+          "choices": [
+            {
+              "label": "Two crocodiles",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A lotus flower",
+              "next": "b1b"
+            },
+            {
+              "label": "A throne",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. His feet rest on crocodiles, and his fists hold snakes, scorpions, a lion and an antelope: he masters every dangerous creature.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "There are plant columns beside him, but his feet are on crocodiles.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Papyrus and lotus standards stand next to him.",
+            "truth": "He stands on two crocodiles.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No throne for this child.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is a god, and the king himself kneels above him.",
+            "truth": "Crocodiles, which he has tamed.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was the stela for?",
+          "choices": [
+            {
+              "label": "Marking a royal tomb",
+              "next": "b2a"
+            },
+            {
+              "label": "Recording a king's battles",
+              "next": "b2b"
+            },
+            {
+              "label": "Protecting against dangerous animals and poisonous bites",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a tomb marker.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is covered in gods and hieroglyphs, like a tomb wall.",
+            "truth": "It protected people against dangerous animals and their bites.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A king is on it, but the stela is about healing and protection.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "King Nectanebo II appears at the top.",
+            "truth": "Its spells protected against snakes, scorpions and other dangers.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Its magic spells guarded against snakes, scorpions and crocodiles and helped to cure their bites.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Above Horus is the face of Bes, a protective god. Beside him stand his mother Isis and Thoth, the ibis-headed god of wisdom.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At the very top, who kneels in prayer to the rising sun?",
+          "choices": [
+            {
+              "label": "The priest Esatum",
+              "next": "b3a"
+            },
+            {
+              "label": "King Nectanebo II",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Horus himself, grown up",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He ordered the stela, but the kneeling figure is the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Esatum commissioned it.",
+            "truth": "King Nectanebo II, with Thoth and baboons.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The king kneels with Thoth and a row of baboons, worshipping the sun at the top of the stela.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Horus is the child in the middle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Horus is the star of the stela.",
+            "truth": "The kneeling figure is King Nectanebo II.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why is it called the Metternich Stela?",
+          "choices": [
+            {
+              "label": "Egypt's ruler gave it to Prince Metternich of Austria in 1828",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Metternich dug it up himself",
+              "next": "b4b"
+            },
+            {
+              "label": "It was carved for a priest named Metternich",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Muhammad Ali, ruler of Egypt, gave it to the Austrian statesman. It stayed in Europe until the Met bought it in 1950."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He received it as a gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Owners' names often suggest they found the object.",
+            "truth": "Muhammad Ali gave it to him in 1828.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The priest was Esatum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This stela was in fact ordered by a priest.",
+            "truth": "The name comes from its 19th-century owner, Prince Metternich.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

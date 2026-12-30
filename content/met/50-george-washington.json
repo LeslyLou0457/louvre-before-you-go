@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-george-washington",
+    "title": "George Washington",
+    "artist": "Gilbert Stuart",
+    "year": "begun 1795",
+    "image": "/images/met-george-washington.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "76.8 x 64.1 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/16584"
+  },
+  "speakers": {
+    "stuart": {
+      "name": "Gilbert Stuart",
+      "kind": "artist",
+      "avatar": "stuart"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-george-washington-1",
+      "order": 1,
+      "title": "The face of the first president",
+      "start": "n1",
+      "narrator": "stuart",
+      "takeaway": "Washington sat for Gilbert Stuart in Philadelphia in 1795. That first portrait, painted from life, was copied many times: eighteen similar versions are known. The Met's is one of the earliest and finest of these replicas.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/16584",
+        "https://archive.org/details/mma_george_washington_16584",
+        "https://en.wikipedia.org/wiki/Gilbert_Stuart",
+        "https://www.wga.hu/html/s/stuart/washingt.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A head-and-shoulders portrait of George Washington. He looks out calmly, his mouth set firm.",
+          "voice": {
+            "speaker": "stuart",
+            "kind": "imagined",
+            "text": "When the president sat for me in 1795, so many people wanted a copy."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Did Washington pose in person for the first portrait of this type?",
+          "choices": [
+            {
+              "label": "Yes, it was painted from life",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "No, Stuart worked from a coin",
+              "next": "b1b"
+            },
+            {
+              "label": "No, from another artist's painting",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Washington posed for Stuart in 1795, and that first portrait was then copied in all the others.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He worked from the man himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Washington was a very busy man.",
+            "truth": "The first portrait was painted from life.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Stuart's first portrait came from the man himself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many versions exist.",
+            "truth": "Stuart's first portrait was painted from life.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many similar versions of this portrait are known?",
+          "choices": [
+            {
+              "label": "Just this one",
+              "next": "b2a"
+            },
+            {
+              "label": "About three",
+              "next": "b2b"
+            },
+            {
+              "label": "Eighteen",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far from unique.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in a great museum.",
+            "truth": "Eighteen similar works are known.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "More than that survive in this group.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Copying a portrait by hand takes a long time.",
+            "truth": "Eighteen similar works are known.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Eighteen similar portraits are known, all based on the first one painted from life.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does the Met's version stand among them?",
+          "choices": [
+            {
+              "label": "It is the original from life",
+              "next": "b3a"
+            },
+            {
+              "label": "One of the earliest and finest replicas",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A late copy by a student",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The original from life belonged to someone else.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is so lively.",
+            "truth": "It is one of the earliest and best replicas.",
+            "evidence": "The Met; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is a replica of the first portrait, and counted among the earliest and best of them."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is far better regarded than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "So many copies were made.",
+            "truth": "It is among the earliest and finest replicas.",
+            "evidence": "The Met; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

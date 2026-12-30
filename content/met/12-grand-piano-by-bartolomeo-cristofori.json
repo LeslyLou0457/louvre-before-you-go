@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-grand-piano-by-bartolomeo-cristofori",
+    "title": "Grand Piano by Bartolomeo Cristofori",
+    "artist": "Bartolomeo Cristofori",
+    "year": "1720",
+    "image": "/images/met-grand-piano-by-bartolomeo-cristofori.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Cypress, boxwood, paint, leather, fir",
+    "dimensions": "L. 228.6 cm; W. 95.6 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/501788"
+  },
+  "speakers": {
+    "cristofori": {
+      "name": "Bartolomeo Cristofori",
+      "kind": "artist",
+      "avatar": "cristofori"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-grand-piano-by-bartolomeo-cristofori-1",
+      "order": 1,
+      "title": "The first piano",
+      "start": "n1",
+      "narrator": "cristofori",
+      "takeaway": "Bartolomeo Cristofori invented the piano: a keyboard whose strings are struck by hammers, so the player makes notes soft or loud just by touch. He called it a harpsichord \"with soft and loud\". This 1720 instrument is the oldest of his three surviving pianos.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/501788",
+        "https://archive.org/details/mma_grand_piano_501788",
+        "https://en.wikipedia.org/wiki/Bartolomeo_Cristofori"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around 1700, the instrument maker Bartolomeo Cristofori built something new. It looked much like a harpsichord, but it played in a different way.",
+          "voice": {
+            "speaker": "cristofori",
+            "kind": "imagined",
+            "text": "Press a key gently, and it whispers. Press harder, and it sings out. That was the whole idea."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Cristofori named his invention \"col piano e forte\". What does that mean?",
+          "choices": [
+            {
+              "label": "\"Made in the Piano workshop\"",
+              "next": "b1a"
+            },
+            {
+              "label": "\"With keys and strings\"",
+              "next": "b1b"
+            },
+            {
+              "label": "\"With soft and loud\"",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a place: a promise about sound.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Instruments often carry their maker's mark.",
+            "truth": "It means \"with soft and loud\": a harpsichord that plays both.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It has both, but the name is about sound.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a keyboard instrument with strings.",
+            "truth": "\"With soft and loud\".",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He called it a harpsichord \"col piano e forte\", with soft and loud, because the player could make each note quiet or strong.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What strikes the strings when you press a key?",
+          "choices": [
+            {
+              "label": "A small hammer",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A quill that plucks it",
+              "next": "b2b"
+            },
+            {
+              "label": "A bow, as on a violin",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In a harpsichord a quill plucks the string. Cristofori replaced it with hammers, so the harder you strike, the louder the note.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is how a harpsichord works.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His piano looks like a harpsichord.",
+            "truth": "Cristofori replaced the plucking quill with a hammer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No bows inside.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The piano has strings, like a violin.",
+            "truth": "Hammers strike the strings.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How many pianos by Cristofori survive today?",
+          "choices": [
+            {
+              "label": "Only this one",
+              "next": "b3a"
+            },
+            {
+              "label": "Three, and this is the oldest",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Dozens, in museums around the world",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "This is the oldest, but not the only one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a rare treasure.",
+            "truth": "Three survive, and this 1720 piano is the oldest.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Three of his pianos survive, all from the 1720s, and the Met's of 1720 is the oldest."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far fewer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is credited as the inventor of the piano.",
+            "truth": "Just three of his own pianos survive.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

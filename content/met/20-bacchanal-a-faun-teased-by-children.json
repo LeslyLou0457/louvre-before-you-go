@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-bacchanal-a-faun-teased-by-children",
+    "title": "Bacchanal: A Faun Teased by Children",
+    "artist": "Gian Lorenzo Bernini",
+    "year": "ca. 1616–17",
+    "image": "/images/met-bacchanal-a-faun-teased-by-children.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Marble",
+    "dimensions": "H. 132.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/206399"
+  },
+  "speakers": {
+    "bernini": {
+      "name": "Gian Lorenzo Bernini",
+      "kind": "artist",
+      "avatar": "bernini"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-bacchanal-a-faun-teased-by-children-1",
+      "order": 1,
+      "title": "A teenager's marble",
+      "start": "n1",
+      "narrator": "bernini",
+      "takeaway": "Gian Lorenzo Bernini carved this lively group of a faun climbing a tree, teased by children, when he was still a teenager, with his father Pietro, also a sculptor. It stayed in Bernini's house, was later sold without his name, and was recognised as his only in the 1970s, just before the Met bought it.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/206399",
+        "https://archive.org/details/mma_bacchanal_a_faun_teased_by_children_206399",
+        "https://en.wikipedia.org/wiki/A_Faun_Teased_by_Children"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A faun, half man and half goat, climbs a fruit tree. Small children tug at him and push his head back. The whole group is carved from a single, shallow block of marble.",
+          "voice": {
+            "speaker": "bernini",
+            "kind": "imagined",
+            "text": "I carved this with my father beside me, before I was twenty. Everything twists and climbs on a slant."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How old was Bernini when he made it?",
+          "choices": [
+            {
+              "label": "About forty, at the height of his fame",
+              "next": "b1a"
+            },
+            {
+              "label": "About twenty-five",
+              "next": "b1b"
+            },
+            {
+              "label": "About eighteen",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He was far younger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The carving is very skilled.",
+            "truth": "He was about eighteen.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Close, but he was still in his teens.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It seems too accomplished for a teenager.",
+            "truth": "He was not yet twenty: about eighteen, says the Met.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He was about eighteen, not yet twenty, when the group was carved in 1616–17.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose hand or style can also be seen in it?",
+          "choices": [
+            {
+              "label": "His father, Pietro Bernini",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Michelangelo",
+              "next": "b2b"
+            },
+            {
+              "label": "His own pupils",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Pietro, a sculptor born in Florence, shaped the soft, cottony forms. Wikipedia names father and son together as its makers.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Michelangelo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures twist with great energy.",
+            "truth": "The influence here is his father Pietro's.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Here he was the young one, not the master.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Met sees more than one hand's style in it.",
+            "truth": "At eighteen he worked alongside his father.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened to the sculpture after Bernini's time?",
+          "choices": [
+            {
+              "label": "It stood in a Roman square for centuries",
+              "next": "b3a"
+            },
+            {
+              "label": "It lost his name, then was recognised in the 1970s",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was always known as his masterpiece",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was indoors and forgotten, not public.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made in Rome.",
+            "truth": "It stayed in his house, then was sold without his name.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was listed in Bernini's own house in Rome, later sold at auction under other names, and identified as his work in the 1970s. The Met bought it in 1976."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Famous today, but for a long time nobody knew it was his.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Critics now rank it among the best Roman works of its time.",
+            "truth": "It was not identified as Bernini's until the 1970s.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
