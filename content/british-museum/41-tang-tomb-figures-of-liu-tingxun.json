@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-tang-tomb-figures-of-liu-tingxun",
+    "title": "Tang tomb figures of Liu Tingxun",
+    "artist": "Tang dynasty China, from the tomb of General Liu Tingxun",
+    "year": "about 728 AD",
+    "image": "/images/british-museum-tang-tomb-figures-of-liu-tingxun.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Glazed earthenware"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-tang-tomb-figures-of-liu-tingxun-1",
+      "order": 1,
+      "title": "A general's parade for the afterlife",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These glazed earthenware figures come from the tomb of Liu Tingxun, a Tang general who died in 728 aged 72. They march in pairs: winged guardians to protect the tomb, then more guardians, officials, grooms, horses and camels. His own boastful epitaph was written as if in his own words. The horses and camels speak of trade along the Silk Road.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode55/",
+        "https://en.wikipedia.org/wiki/Tang_dynasty_tomb_figures_of_Liu_Tingxun"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "General Liu Tingxun died in 728, aged 72. Into his tomb went a procession of glazed figures, in pairs: guardians, officials, grooms, horses and camels. Here you see a horse and its groom.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. A whole parade, just for one general. He did not plan to go alone."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What were the winged monsters at the front of the line for?",
+          "choices": [
+            {
+              "label": "To guard the tomb and scare off intruders",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "To entertain the general",
+              "next": "b1b"
+            },
+            {
+              "label": "They were his pets",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Half-human, winged and hoofed, they were there to protect the general's tomb.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are guardians, not entertainers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look strange and lively.",
+            "truth": "They were there to protect the tomb.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They are imaginary creatures, set there as guards.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Real animals come later in the line.",
+            "truth": "They were tomb guardians.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who wrote the general's glowing epitaph?",
+          "choices": [
+            {
+              "label": "The emperor, to honour him",
+              "next": "b2a"
+            },
+            {
+              "label": "It was written as if by the general himself",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "His enemies, as a warning",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the emperor. It was written as if by the general himself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He served the emperor.",
+            "truth": "The epitaph speaks in his own voice and praises him.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. It speaks in his own voice and boasts of his skill as a soldier and an official.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It is full of praise, not warning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a soldier with enemies.",
+            "truth": "It is his own boastful account.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do the camels tell us about Tang China?",
+          "choices": [
+            {
+              "label": "That the general lived in a desert",
+              "next": "b3a"
+            },
+            {
+              "label": "That camels were sacred",
+              "next": "b3b"
+            },
+            {
+              "label": "That goods travelled far along the Silk Road",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Camels carried goods; they don't show where he lived.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are the biggest animals in the line.",
+            "truth": "Camels carried goods along the Silk Road.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They were working animals, carrying goods.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They stand in a tomb.",
+            "truth": "They were beasts of burden on the Silk Road.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Camels carried goods along the Silk Road, and the horses were prized breeds brought from the west.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How long were figures like these in fashion?",
+          "choices": [
+            {
+              "label": "About fifty years, around 700 AD",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "For a thousand years and more",
+              "next": "b4b"
+            },
+            {
+              "label": "Only for this one funeral",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Figures like these were made in great numbers for about fifty years, for high-status tombs."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Much shorter. The fashion lasted about fifty years.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They look like a long tradition.",
+            "truth": "They were fashionable for about fifty years from around 700.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. Many such figures have been found in other tombs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were made for one man.",
+            "truth": "They were made in great numbers for high-status tombs.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-king-den-s-sandal-label",
+    "title": "King Den's sandal label",
+    "artist": "Early Egypt (First Dynasty)",
+    "year": "about 3000 BC",
+    "image": "/images/british-museum-king-den-s-sandal-label.jpg",
+    "imageCredit": "Photo: CaptMondo, via Wikimedia Commons · CC BY 2.5",
+    "medium": "Ivory"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-king-den-s-sandal-label-1",
+      "order": 1,
+      "title": "A king's name tag",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This tiny ivory label, made around 3000 BC, was once attached to the sandals of King Den, one of Egypt's first kings. It shows him raising a mace over a kneeling enemy, and its writing speaks of the first time he struck the east. It was probably found at Abydos, where Den was buried.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode11/",
+        "https://en.wikipedia.org/wiki/MacGregor_plaque"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This little ivory label belonged to King Den, one of Egypt's very first kings. It was once attached to his sandals. On it, the king raises a mace over an enemy who kneels at his feet.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. A label for a pair of shoes, five thousand years old. Royal shoes, of course."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where does the kneeling enemy probably come from?",
+          "choices": [
+            {
+              "label": "From the south, up the Nile",
+              "next": "b1a"
+            },
+            {
+              "label": "From the east of Egypt",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "From the king's own palace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The writing points the other way, to the east.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt stretched south along the Nile.",
+            "truth": "The label speaks of striking the east.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The writing beside him speaks of striking the east, so he is probably an easterner.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. The label presents him as a foreign enemy from the east.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He kneels close to the king.",
+            "truth": "He is probably an enemy from the east.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The writing says this was Den's first what?",
+          "choices": [
+            {
+              "label": "His first year as king",
+              "next": "b2a"
+            },
+            {
+              "label": "His first great hunt",
+              "next": "b2b"
+            },
+            {
+              "label": "His first strike against the east",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It names a first, but a first strike, not a first year.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The writing counts a first.",
+            "truth": "It speaks of the first strike against the east.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No hunt. The scene is a battle against an enemy.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He raises a weapon.",
+            "truth": "It is the first strike against the east.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The words speak of the first time the king struck the east.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was it probably found?",
+          "choices": [
+            {
+              "label": "At Abydos, where Den was buried",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In a royal palace",
+              "next": "b3b"
+            },
+            {
+              "label": "In the River Nile",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It probably comes from Den's tomb at Abydos."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was made for the king, but it probably comes from his tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It belonged to the king.",
+            "truth": "It was probably found at Abydos, in his tomb.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. It was probably found in Den's tomb at Abydos.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The label is small enough to lose in a river.",
+            "truth": "It was probably found in his tomb at Abydos.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          }
+        }
+      }
+    }
+  ]
+}
