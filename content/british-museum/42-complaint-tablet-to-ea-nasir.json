@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-complaint-tablet-to-ea-nasir",
+    "title": "Complaint tablet to Ea-nasir",
+    "artist": "From Ur (southern Iraq)",
+    "year": "about 1750 BC",
+    "image": "/images/british-museum-complaint-tablet-to-ea-nasir.jpg",
+    "imageCredit": "Photo: Zunkir, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Clay, inscribed in Akkadian cuneiform"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-complaint-tablet-to-ea-nasir-1",
+      "order": 1,
+      "title": "The oldest complaint letter",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "About 1750 BC, a man named Nanni had a clay letter written to Ea-nasir, a copper merchant at Ur. He had been promised fine copper from Dilmun and was sent poor copper instead, and his messengers were treated rudely. Leonard Woolley found it at Ur among other business letters, in what may have been Ea-nasir's house. Guinness World Records lists it as the oldest customer complaint.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/ea-nasir-copper-merchant-ur",
+        "https://en.wikipedia.org/wiki/Complaint_tablet_to_Ea-n%C4%81%E1%B9%A3ir"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "About 3,750 years ago, a customer named Nanni was furious. He had this clay letter written in cuneiform and sent to Ea-nasir, a copper merchant in the city of Ur.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Some things never change. Nanni wants a word with the manager."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Nanni complaining about?",
+          "choices": [
+            {
+              "label": "Poor-quality copper",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A cargo of grain that never came",
+              "next": "b1b"
+            },
+            {
+              "label": "Taxes owed to the king",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He was promised fine copper ingots and was sent poor ones instead.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The goods were copper ingots, and they did come, but they were poor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a letter about a delivery.",
+            "truth": "The copper arrived, but it was poor quality.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not taxes. It is a customer's complaint about bad copper.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like an official record.",
+            "truth": "Nanni complains about poor copper and rude treatment.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Ea-nasir tell Nanni's messenger?",
+          "choices": [
+            {
+              "label": "Sorry, I'll send better copper",
+              "next": "b2a"
+            },
+            {
+              "label": "Blame the coppersmith",
+              "next": "b2b"
+            },
+            {
+              "label": "Take it or leave it",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No apology. He told the messenger to take it or leave it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is what Nanni hoped to hear.",
+            "truth": "He said, in effect, take it or leave it.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He did not blame anyone. He simply refused to change the deal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone else made the copper.",
+            "truth": "He told the messenger to take it or leave it.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. And Nanni says his messengers were treated with contempt.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the copper come from?",
+          "choices": [
+            {
+              "label": "Mines right next to Ur",
+              "next": "b3a"
+            },
+            {
+              "label": "From Dilmun",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Egypt",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. It came from Dilmun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ea-nasir lived in Ur.",
+            "truth": "The copper came from Dilmun.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Ea-nasir was one of the Dilmun traders, and the copper came from there.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Egypt. The copper came from Dilmun.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a name you may know.",
+            "truth": "The copper came from Dilmun.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where was the tablet found?",
+          "choices": [
+            {
+              "label": "In ruins thought to be Ea-nasir's house",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "In Nanni's house",
+              "next": "b4b"
+            },
+            {
+              "label": "In a royal palace archive",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Leonard Woolley found it at Ur, with other business letters, in what may have been Ea-nasir's home. Other customers complained too."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Nanni sent it. It turned up where Ea-nasir seems to have lived.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Nanni wrote it.",
+            "truth": "It was found in ruins believed to be Ea-nasir's house.",
+            "evidence": "National Geographic; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a palace. It was among a merchant's business letters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like an official record.",
+            "truth": "It was found with other letters in what may have been Ea-nasir's house.",
+            "evidence": "Wikipedia; National Geographic."
+          }
+        }
+      }
+    }
+  ]
+}
