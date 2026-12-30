@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-yaxchilan-lintel-24",
+    "title": "Yaxchilan Lintel 24",
+    "artist": "Maya, Yaxchilan",
+    "year": "early 8th century AD",
+    "image": "/images/british-museum-yaxchilan-lintel-24.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Limestone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-yaxchilan-lintel-24-1",
+      "order": 1,
+      "title": "The king, the queen and the rope",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Lintel 24 shows King Shield Jaguar of Yaxchilan holding a torch over his wife, Lady K'abal Xook, as she draws a rope through her tongue in a bloodletting rite. It was carved for a doorway, and its Maya glyphs can now be read.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode51/",
+        "https://en.wikipedia.org/wiki/Yaxchilan_Lintel_24",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Maya_blood-letting_relief.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This limestone slab was carved in the Maya city of Yaxchilan, in today's Mexico, early in the 700s AD. A king and queen perform a royal ceremony.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look how carefully the carver shows their headdresses, jewels and woven cloth."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who holds the blazing torch?",
+          "choices": [
+            {
+              "label": "The king, Shield Jaguar",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A priest of the temple",
+              "next": "b1b"
+            },
+            {
+              "label": "A servant lighting the room",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Shield Jaguar, ruler of Yaxchilan, holds the torch over his wife.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a priest: it is the king himself, Shield Jaguar.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He seems to lead a religious rite.",
+            "truth": "The man with the torch is King Shield Jaguar (Itzamnaaj Bahlam III) of Yaxchilan.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a servant: his rich headdress marks the king, Shield Jaguar.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Holding a light sounds like a servant's job.",
+            "truth": "The man with the torch is King Shield Jaguar (Itzamnaaj Bahlam III) of Yaxchilan.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the queen doing?",
+          "choices": [
+            {
+              "label": "Praying silently",
+              "next": "b2a"
+            },
+            {
+              "label": "Weaving a basket",
+              "next": "b2b"
+            },
+            {
+              "label": "Pulling a rope through her tongue",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "More than prayer: she is drawing a rope through her tongue to let blood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She kneels, as if in prayer.",
+            "truth": "Lady K'abal Xook is performing a bloodletting rite, pulling a rope through her tongue.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not weaving: she is drawing a rope through her tongue to let blood.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A rope and a basket appear in the scene.",
+            "truth": "Lady K'abal Xook is performing a bloodletting rite, pulling a rope through her tongue.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It is a royal bloodletting rite: her blood was an offering.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did this slab originally sit?",
+          "choices": [
+            {
+              "label": "On a tomb's floor",
+              "next": "b3a"
+            },
+            {
+              "label": "Above a doorway",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "On top of a pyramid",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a floor: it sat above a doorway, as a lintel.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Tombs were later found in the same building.",
+            "truth": "The slab was set above an entrance of a building at Yaxchilan, one of three lintels there.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A lintel is the stone over a door: this was one of three over the building's entrances.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not on top: it sat above a doorway, as a lintel.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Maya cities had great pyramids.",
+            "truth": "The slab was set above an entrance of a building at Yaxchilan, one of three lintels there.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Can the carved Maya glyphs be read today?",
+          "choices": [
+            {
+              "label": "Yes, they name the king and queen",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "No, the script is still a mystery",
+              "next": "b4b"
+            },
+            {
+              "label": "They are decoration, not writing",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Since Maya script was deciphered, captions like these can be read: they name the royal pair."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It can be read now: the glyphs name the king and queen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Early explorers could not read the glyphs at all.",
+            "truth": "Maya script has been deciphered; the captions name Itzamnaaj Bahlam and Lady K'abal Xook.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They are writing: captions that name the king and queen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The glyphs look like little pictures.",
+            "truth": "Maya script has been deciphered; the captions name Itzamnaaj Bahlam and Lady K'abal Xook.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

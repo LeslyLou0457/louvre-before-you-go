@@ -1,0 +1,278 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-the-great-wave",
+    "title": "The Great Wave",
+    "artist": "Katsushika Hokusai",
+    "year": "about 1830–31",
+    "image": "/images/british-museum-the-great-wave.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen (Jastrow), via Wikimedia Commons · public domain",
+    "medium": "Colour woodblock print"
+  },
+  "speakers": {
+    "hokusai": {
+      "name": "Katsushika Hokusai",
+      "kind": "artist",
+      "avatar": "hokusai"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-the-great-wave-1",
+      "order": 1,
+      "title": "A wave with a foreign blue",
+      "start": "n1",
+      "narrator": "hokusai",
+      "takeaway": "Hokusai's Great Wave was one of his Views of Mount Fuji, printed in thousands. Its deep blue is Prussian blue, a pigment from Europe, and its deep space borrows European perspective. Later it inspired artists in Europe such as Van Gogh.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode93/",
+        "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa",
+        "https://en.wikipedia.org/wiki/Prussian_blue",
+        "https://commons.wikimedia.org/wiki/File:Great_Wave_Hokusai_BM_1906.1220.0.533_n01.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around 1830–31 Hokusai designed this print: a huge wave curls over three boats of fishermen, with Mount Fuji far in the distance.",
+          "voice": {
+            "speaker": "hokusai",
+            "kind": "imagined",
+            "text": "Look past the wave. That small peak far away is Mount Fuji."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did the print's deep blue come from?",
+          "choices": [
+            {
+              "label": "Europe: it is Prussian blue",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Crushed blue gemstones",
+              "next": "b1b"
+            },
+            {
+              "label": "Real seawater dye",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Prussian blue was a man-made pigment first made in Berlin and imported into Japan.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not gemstones: it is Prussian blue, a pigment from Europe.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The blue glows like a precious stone.",
+            "truth": "The blue is Prussian blue, a synthetic pigment invented in Germany in the early 1700s.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The sea did not colour it: it is Prussian blue from Europe.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture is all about the sea.",
+            "truth": "The blue is Prussian blue, a synthetic pigment invented in Germany in the early 1700s.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "This print belongs to a series. What was it?",
+          "choices": [
+            {
+              "label": "One Hundred Views of Edo",
+              "next": "b2a"
+            },
+            {
+              "label": "Great storms at sea",
+              "next": "b2b"
+            },
+            {
+              "label": "Thirty-six Views of Mount Fuji",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not views of Edo: it was one of his Views of Mount Fuji.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Here the sea fills the picture and the mountain is tiny.",
+            "truth": "The Great Wave is one of Hokusai's Thirty-six Views of Mount Fuji.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a storm series: it was one of his Views of Mount Fuji.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The giant wave is what everyone notices.",
+            "truth": "The Great Wave is one of Hokusai's Thirty-six Views of Mount Fuji.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Every print in the series shows Mount Fuji, here tiny behind the wave.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What else did Hokusai borrow from European art?",
+          "choices": [
+            {
+              "label": "Oil paint",
+              "next": "b3a"
+            },
+            {
+              "label": "Perspective",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Signing in Latin letters",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not oil paint: it is a woodblock print. He borrowed perspective.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Oil paint is the best-known European technique.",
+            "truth": "Hokusai used European-style perspective to push Mount Fuji far into the distance.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. European perspective, seen in imported Dutch prints, pushes Mount Fuji far into the distance.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The writing on the print is Japanese. He borrowed perspective.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He borrowed other things from Europe.",
+            "truth": "Hokusai used European-style perspective to push Mount Fuji far into the distance.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many impressions of the design were printed?",
+          "choices": [
+            {
+              "label": "Thousands",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Just one",
+              "next": "b4b"
+            },
+            {
+              "label": "About a dozen",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Estimates run from about 5,000 to about 8,000: it was cheap, popular art.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not one: a woodblock can print thousands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous pictures are often one of a kind.",
+            "truth": "Thousands of impressions were printed, perhaps 5,000 to 8,000.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Far more: thousands were printed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Only a few impressions are famous museum pieces.",
+            "truth": "Thousands of impressions were printed, perhaps 5,000 to 8,000.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which European painter was inspired by prints like this?",
+          "choices": [
+            {
+              "label": "Leonardo da Vinci",
+              "next": "b5a"
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b5b"
+            },
+            {
+              "label": "Vincent van Gogh",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Leonardo: Van Gogh was one who admired such prints.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The print's perspective came from European painting, so an old master seems likely.",
+            "truth": "Exported Japanese prints inspired Van Gogh, among other European artists.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not Rembrandt: Van Gogh admired such prints.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dutch traders brought European prints to Japan.",
+            "truth": "Exported Japanese prints inspired Van Gogh, among other European artists.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Once Japan reopened, its prints reached Europe and inspired Van Gogh and many others."
+        }
+      }
+    }
+  ]
+}

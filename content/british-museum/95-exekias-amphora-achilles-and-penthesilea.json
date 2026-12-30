@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-exekias-amphora-achilles-and-penthesilea",
+    "title": "Exekias amphora: Achilles and Penthesilea",
+    "artist": "Exekias",
+    "year": "about 540–525 BC",
+    "image": "/images/british-museum-exekias-amphora-achilles-and-penthesilea.jpg",
+    "imageCredit": "Photo: ArchaiOptix, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Painted pottery"
+  },
+  "speakers": {
+    "exekias": {
+      "name": "Exekias",
+      "kind": "artist",
+      "avatar": "exekias"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-exekias-amphora-achilles-and-penthesilea-1",
+      "order": 1,
+      "title": "The moment their eyes met",
+      "start": "n1",
+      "narrator": "exekias",
+      "takeaway": "Exekias, one of the greatest Athenian vase painters, signed this jar as its potter. In the black-figure technique, figures are painted black and details scratched in. It shows Achilles killing Penthesilea, the Amazon queen who fought for Troy.",
+      "sources": [
+        "https://artsandculture.google.com/asset/black-figured-amphora-wine-jar-signed-by-exekias-as-potter-and-attributed-to-him-as-painter/BwG6linjpJflMg",
+        "https://en.wikipedia.org/wiki/Exekias",
+        "https://en.wikipedia.org/wiki/Penthesilea",
+        "https://commons.wikimedia.org/wiki/File:Exekias_-_ABV_143_1_-_Achilleus_and_Penthesilea_-_Oinopion_and_Dionysos_-_London_BM_1836-0224-127_-_01.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In Athens in the 500s BC, Exekias made this wine jar. On it Achilles, greatest of the Greek warriors, kills Penthesilea.",
+          "voice": {
+            "speaker": "exekias",
+            "kind": "imagined",
+            "text": "Look closely: every fine line on Achilles is scratched through the black."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Penthesilea?",
+          "choices": [
+            {
+              "label": "Achilles' wife",
+              "next": "b1a"
+            },
+            {
+              "label": "Queen of the Amazons, fighting for Troy",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A goddess of war",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not his wife: she was his enemy, an Amazon queen fighting for Troy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two face each other closely.",
+            "truth": "Penthesilea was an Amazon queen who came to help the Trojans.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She brought her Amazon warriors to help the Trojans, and died fighting Achilles.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a goddess: a mortal Amazon queen. Ares, god of war, was her father.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears armour like a warrior goddess.",
+            "truth": "Penthesilea was an Amazon queen who came to help the Trojans.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How were the figures on this vase made?",
+          "choices": [
+            {
+              "label": "Painted black, details scratched in",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Painted in full colour",
+              "next": "b2b"
+            },
+            {
+              "label": "Pressed from a mould",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. That is the black-figure technique: black slip, with lines incised through it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not full colour: the figures are black, with details scratched in.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The jar is painted, and painting suggests colour.",
+            "truth": "In the black-figure technique, figures are painted in black slip and details are incised.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not moulded: the figures are painted, with details scratched in.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures are crisp and sharp.",
+            "truth": "In the black-figure technique, figures are painted in black slip and details are incised.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Exekias signed this vase. As what?",
+          "choices": [
+            {
+              "label": "As the owner",
+              "next": "b3a"
+            },
+            {
+              "label": "As the painter only",
+              "next": "b3b"
+            },
+            {
+              "label": "As the potter",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the owner: he signed it as the potter who made it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Names on objects often mark who owns them.",
+            "truth": "Exekias signed this vase as potter; the painting is attributed to him as well.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He signed as potter. The painting is attributed to him by its style.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is famous above all as a painter.",
+            "truth": "Exekias signed this vase as potter; the painting is attributed to him as well.",
+            "evidence": "The British Museum's record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Most of his signatures say \"Exekias made me\". The painting is attributed to him too.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In a later version of the story, what happened as she died?",
+          "choices": [
+            {
+              "label": "Achilles fell in love with her",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "She was carried up to Olympus",
+              "next": "b4b"
+            },
+            {
+              "label": "She killed Achilles too",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. In later tellings, Achilles falls in love with her, too late."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not that: in later tellings Achilles falls in love with her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Greek heroes were sometimes taken up by the gods.",
+            "truth": "A later version says Achilles fell in love with Penthesilea as she died.",
+            "evidence": "The British Museum's record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No: her spear misses. Later tellings say he fell in love with her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both warriors hold spears.",
+            "truth": "A later version says Achilles fell in love with Penthesilea as she died.",
+            "evidence": "The British Museum's record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

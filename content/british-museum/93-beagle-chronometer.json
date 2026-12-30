@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-beagle-chronometer",
+    "title": "Beagle chronometer",
+    "artist": "Thomas Earnshaw",
+    "year": "about 1800",
+    "image": "/images/british-museum-beagle-chronometer.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Brass, in a wooden box"
+  },
+  "speakers": {
+    "earnshaw": {
+      "name": "Thomas Earnshaw",
+      "kind": "artist",
+      "avatar": "earnshaw"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-beagle-chronometer-1",
+      "order": 1,
+      "title": "Finding your way by the clock",
+      "start": "n1",
+      "narrator": "earnshaw",
+      "takeaway": "A ship's chronometer kept home-port time at sea, so sailors could work out their longitude. Thomas Earnshaw's simpler design made chronometers cheap enough for almost any ship. This one sailed on HMS Beagle with Darwin, one of 22 aboard.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode91/",
+        "https://en.wikipedia.org/wiki/Ship%27s_chronometer_from_HMS_Beagle",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Marine_Chronometer.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around 1800 the London clockmaker Thomas Earnshaw made this marine chronometer. In 1831 it was issued to HMS Beagle, the ship that carried Charles Darwin around the world.",
+          "voice": {
+            "speaker": "earnshaw",
+            "kind": "imagined",
+            "text": "I made my chronometers simple enough that almost any ship could carry one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did sailors use a chronometer to find?",
+          "choices": [
+            {
+              "label": "The depth of the sea",
+              "next": "b1a"
+            },
+            {
+              "label": "The weather ahead",
+              "next": "b1b"
+            },
+            {
+              "label": "Their longitude",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Depth was measured another way. The chronometer found longitude.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Charting coasts needs depths too.",
+            "truth": "Keeping home-port time let sailors work out their longitude, their position east or west.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the weather: the chronometer found longitude.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sailors cared greatly about the weather.",
+            "truth": "Keeping home-port time let sailors work out their longitude, their position east or west.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Compare home-port time with local sun time, and the difference gives your longitude, east or west.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why does the clock hang in a swivelling ring?",
+          "choices": [
+            {
+              "label": "To keep it level on a rolling ship",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "So it can be read from all sides",
+              "next": "b2b"
+            },
+            {
+              "label": "To wind it by turning",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. However the box tips, the clock stays level, so it keeps good time at sea.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The ring is not for reading. It keeps the clock level as the ship rolls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A swivel sounds like a way to turn the dial.",
+            "truth": "The swivelling mount (gimbals) keeps the clock level in any sea.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The ring does not wind it. It keeps the clock level as the ship rolls.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many mechanisms are wound by turning.",
+            "truth": "The swivelling mount (gimbals) keeps the clock level in any sea.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How many chronometers did the Beagle carry on Darwin's voyage?",
+          "choices": [
+            {
+              "label": "Just this one",
+              "next": "b3a"
+            },
+            {
+              "label": "Twenty-two",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "About two hundred",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far more: the Beagle carried 22.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This one is the famous survivor.",
+            "truth": "The Beagle carried 22 chronometers on Darwin's voyage, in case any failed.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, 22 is the usual count, so that a faulty one could be spotted. One book says 21, and Darwin wrote 24.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not that many: the Beagle carried 22.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A five-year world survey needed a lot of equipment.",
+            "truth": "The Beagle carried 22 chronometers on Darwin's voyage, in case any failed.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What made Earnshaw's chronometers so important?",
+          "choices": [
+            {
+              "label": "They were the first ever made",
+              "next": "b4a"
+            },
+            {
+              "label": "They were made of gold",
+              "next": "b4b"
+            },
+            {
+              "label": "Cheaper, so most ships could have one",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Others came first. Earnshaw made them cheap enough to be ordinary.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Famous makers are often remembered as inventors.",
+            "truth": "Earnshaw simplified the chronometer so that almost any ship could carry one.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not gold: this one is brass. Its value was its low cost.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Precious instruments were often richly made.",
+            "truth": "Earnshaw simplified the chronometer so that almost any ship could carry one.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. His simpler design made chronometers routine equipment for ships."
+        }
+      }
+    }
+  ]
+}
