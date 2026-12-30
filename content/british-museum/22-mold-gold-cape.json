@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-mold-gold-cape",
+    "title": "Mold gold cape",
+    "artist": "Bronze Age Britain, from Mold, North Wales",
+    "year": "about 1900–1600 BC",
+    "image": "/images/british-museum-mold-gold-cape.jpg",
+    "imageCredit": "Photo: Mark Ramsay, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Sheet gold"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-mold-gold-cape-1",
+      "order": 1,
+      "title": "A cape of gold for a slim young wearer",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Mold gold cape was made in Bronze Age Britain, about 1900–1600 BC, from a single piece of gold beaten paper-thin and punched from inside into rows of ribs and bosses like strings of beads. Workmen found it crushed around a skeleton in a burial mound near Mold in 1833. It pinned the arms to the sides, so it was worn only for ceremonies, by someone slim and small, perhaps a teenager.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode19/",
+        "https://en.wikipedia.org/wiki/Mold_gold_cape"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1833 workmen digging into a mound near Mold, in North Wales, found a stone-lined grave. Around the remains of a skeleton lay a crushed sheet of gold, and amber beads. The mound was called Bryn yr Ellyllon: Goblins' Hill.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Goblins' Hill! And inside it, gold. I would have dug too."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How was the cape's pattern made?",
+          "choices": [
+            {
+              "label": "Separate gold beads soldered on",
+              "next": "b1a"
+            },
+            {
+              "label": "One gold sheet, punched out from inside",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Strips of gold woven like cloth",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It looks like beads, but it is one sheet of gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The pattern looks like strings of beads.",
+            "truth": "One thin sheet of gold was punched out from the inside.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A single piece of gold was beaten paper-thin, then worked from the inside into rows of ribs and bosses that look like strings of beads.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It has a woven look, but it is one beaten sheet.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The ridges run round the body in rows, like a woven pattern.",
+            "truth": "It was beaten from a single piece of gold and punched from inside.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why could no one wear it every day?",
+          "choices": [
+            {
+              "label": "It pinned the arms to the sides",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It was far too heavy",
+              "next": "b2b"
+            },
+            {
+              "label": "It was made only to be buried",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It came down over the upper arms, so only the forearms could move. It was surely for ceremonies, and it shows signs of wear.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Weight wasn't it: the gold is paper-thin. It locked the arms.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of solid gold.",
+            "truth": "It covered the upper arms and stopped them moving.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was found in a grave, but it had been worn before.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was found on a body in a grave.",
+            "truth": "It shows signs of wear, so it was worn on special occasions.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who could the cape have fitted?",
+          "choices": [
+            {
+              "label": "A tall warrior chief",
+              "next": "b3a"
+            },
+            {
+              "label": "A statue of a god",
+              "next": "b3b"
+            },
+            {
+              "label": "Someone slim and small, perhaps a teenager",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "An early guess, but the cape is far too small for a grown man.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Such a rich object suggests a powerful leader.",
+            "truth": "It fits only someone slim and small, perhaps a teenager.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was found on a real person's skeleton, and it shows wear.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made for ceremonies.",
+            "truth": "It was worn by a slim, small person and buried with them.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It fits only a person of slight build, perhaps a teenager. Whether a young man or woman, nobody can say for sure."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-swimming-reindeer",
+    "title": "Swimming Reindeer",
+    "artist": "Ice Age France, from Montastruc",
+    "year": "about 13,000 years ago",
+    "image": "/images/british-museum-swimming-reindeer.jpg",
+    "imageCredit": "Photo: Amanda (abielskas), via Wikimedia Commons · CC BY 2.0",
+    "medium": "Mammoth ivory"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-swimming-reindeer-1",
+      "order": 1,
+      "title": "Two reindeer, one tusk",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Swimming Reindeer was carved about 13,000 years ago, in the last Ice Age, from the tip of a mammoth tusk. A smaller female swims in front of a larger male. Both have antlers, which only happens in autumn, the season of migration. It is the oldest piece of art in any British museum, and so fragile that it is kept in a controlled case and hardly ever moved.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode4/",
+        "https://en.wikipedia.org/wiki/Swimming_Reindeer"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "About 13,000 years ago, in the last Ice Age, someone took the tip of a mammoth tusk and carved two reindeer swimming nose to tail. Reindeer then roamed a cold, treeless Europe.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. The artist must have watched reindeer for a long time. Look how their chins point up out of the water."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which reindeer swims in front?",
+          "choices": [
+            {
+              "label": "The big male, leading the way",
+              "next": "b1a"
+            },
+            {
+              "label": "A smaller female",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A young calf",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He is the bigger one, but he follows.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The male is larger, with big antlers.",
+            "truth": "A smaller female swims in front, and the larger male follows.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The female leads, with the very tip of the tusk as her nose. The larger male follows in the thicker part of the tusk.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The front one is smaller, but she is an adult female.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The front reindeer is clearly smaller.",
+            "truth": "She is an adult female; her teats are carved underneath.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What season do the reindeer show?",
+          "choices": [
+            {
+              "label": "Autumn",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Deep winter",
+              "next": "b2b"
+            },
+            {
+              "label": "Summer, when the rivers are open",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Both have antlers, and male and female reindeer only both have antlers in autumn, the time of migration.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was the Ice Age, but the antlers point to autumn.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Europe then was cold, like Siberia today.",
+            "truth": "Both reindeer have antlers, which happens only in autumn.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Open water, yes, but both have antlers: autumn.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are swimming in open water.",
+            "truth": "Only in autumn do both male and female have antlers.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why does the museum hardly ever move it?",
+          "choices": [
+            {
+              "label": "It is too heavy to lift safely",
+              "next": "b3a"
+            },
+            {
+              "label": "It is on loan from France",
+              "next": "b3b"
+            },
+            {
+              "label": "The ivory could crumble to dust",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Weight is not the problem. The problem is that it is fragile.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is carved from a mammoth tusk.",
+            "truth": "The old ivory is so fragile it could crumble to dust.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was found in France, but it belongs to the British Museum.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was found in France.",
+            "truth": "The museum keeps it still because the ivory is so fragile.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It lives in a climate-controlled case. It is the oldest piece of art in any British museum, and a sudden shock could destroy it."
+        }
+      }
+    }
+  ]
+}

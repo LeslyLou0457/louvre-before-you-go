@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-ain-sakhri-lovers",
+    "title": "Ain Sakhri Lovers",
+    "artist": "Natufian, from near Bethlehem",
+    "year": "about 11,000 years ago",
+    "image": "/images/british-museum-ain-sakhri-lovers.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Calcite pebble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-ain-sakhri-lovers-1",
+      "order": 1,
+      "title": "The oldest lovers",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Ain Sakhri Lovers is a small stone sculpture made about 11,000 years ago by the Natufians, from a single pebble, near Bethlehem. It shows two people in a close embrace, the oldest known image of a couple making love. It was found in a cave that people lived in, not a grave. There are no faces, and no one can say which figure is male and which female.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode7/",
+        "https://en.wikipedia.org/wiki/Ain_Sakhri_figurine"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "About 11,000 years ago, near Bethlehem, someone shaped a rounded stone into two people wrapped in each other's arms. It is the oldest known image of a couple making love. The makers were people we call the Natufians.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. From far off it looks like a plain grey stone. Come closer: two people, holding each other tight."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What kind of place was the sculpture found in?",
+          "choices": [
+            {
+              "label": "A cave where people lived",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A grave inside the cave",
+              "next": "b1b"
+            },
+            {
+              "label": "A shrine inside the cave",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Other finds showed the cave was a home, not a grave. So the sculpture was part of everyday life, though we don't know exactly how.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Right cave, wrong use. It was a home.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found in a cave.",
+            "truth": "Finds in the cave show it was lived in, not used for burial.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No shrine. The cave was a home.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows a powerful, private moment, carved with care.",
+            "truth": "It was found in a cave that was used as a home.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1933 a French diplomat, René Neuville, visited a small museum in Bethlehem with the archaeologist Abbé Breuil and spotted the sculpture. He tracked down the Bedouin who had found it, who led him to the Ain Sakhri cave.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many stones was it carved from?",
+          "choices": [
+            {
+              "label": "Two stones fitted together",
+              "next": "b2a"
+            },
+            {
+              "label": "A chunk broken off the cave wall",
+              "next": "b2b"
+            },
+            {
+              "label": "One single pebble",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Two people, but one stone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows two figures.",
+            "truth": "It was carved from a single pebble.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was found in a cave, but it began as a rounded pebble.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found in a cave.",
+            "truth": "It was shaped from a single rounded pebble.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. One rounded pebble, chipped and shaped so that two bodies seem to grow out of it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Can we tell which figure is the man and which the woman?",
+          "choices": [
+            {
+              "label": "Yes, from their faces",
+              "next": "b3a"
+            },
+            {
+              "label": "No, the carving doesn't show it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Yes, if you turn it to the side",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They face each other, but there are no faces to read.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The two figures clearly face each other.",
+            "truth": "It has no clear facial features, and the sexes can only be guessed.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Right. The two are carved so that no one can say which is male and which female. Was that on purpose? We don't know."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Turning it changes what you see, but it never settles who is who.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sculpture looks different from every side.",
+            "truth": "The sexes of the two figures can only be presumed.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}
