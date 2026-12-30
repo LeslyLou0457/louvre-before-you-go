@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-hours-of-jeanne-d-evreux",
+    "title": "The Hours of Jeanne d'Evreux",
+    "artist": "Jean Pucelle",
+    "year": "ca. 1324–28",
+    "image": "/images/met-the-hours-of-jeanne-d-evreux.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Grisaille, tempera, and ink on vellum",
+    "dimensions": "single folio 9.2 x 6.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/470309"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-hours-of-jeanne-d-evreux-1",
+      "order": 1,
+      "title": "A queen's prayer book in grey",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This tiny book of hours, small enough to hide in a hand, is painted mostly in grisaille, delicate shades of grey. Queen Jeanne's will left it to King Charles V as the book \"that Pucelle illuminated\", which is how it is tied to the painter Jean Pucelle. After Charles, it passed to his brother, the book-loving duc de Berry.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/470309",
+        "https://en.wikipedia.org/wiki/Hours_of_Jeanne_d%27Evreux"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A prayer book no bigger than a phone, opened to two painted pages. Tiny figures in soft greys move through scenes, with little touches of colour.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Over two hundred pages, and twenty-five of them are full paintings. Each page is about nine centimetres tall."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The pictures are in grisaille. What does that look like?",
+          "choices": [
+            {
+              "label": "Shades of grey",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Pure gold leaf",
+              "next": "b1b"
+            },
+            {
+              "label": "Bright reds and blues only",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Grisaille means painting in shades of grey, here with small touches of colour.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not gold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made for a queen.",
+            "truth": "Grisaille is painting in greys.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A little colour appears, but the main figures are grey.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some pages show touches of colour.",
+            "truth": "The figures are in shades of grey.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do we know who painted it?",
+          "choices": [
+            {
+              "label": "He signed every page",
+              "next": "b2a"
+            },
+            {
+              "label": "A modern X-ray found his name",
+              "next": "b2b"
+            },
+            {
+              "label": "The queen's will names him",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The proof is a document, not signatures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His name is on the label.",
+            "truth": "The queen's will names the painter.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The clue is a written document, not a scan.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Science helps answer many art puzzles.",
+            "truth": "The queen's will names Pucelle.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Queen Jeanne left the little prayer book to King Charles V, describing it as the one \"that Pucelle illuminated\".",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "After King Charles V, who owned the book?",
+          "choices": [
+            {
+              "label": "A convent of nuns",
+              "next": "b3a"
+            },
+            {
+              "label": "His brother, the duc de Berry",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The pope in Avignon",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It stayed with royal book lovers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a prayer book.",
+            "truth": "It went to Charles's brother, the duc de Berry.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It passed to Jean, duc de Berry, Charles's brother and a famous collector of books."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a holy book.",
+            "truth": "It went to the duc de Berry.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

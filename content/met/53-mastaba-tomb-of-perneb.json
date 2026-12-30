@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-mastaba-tomb-of-perneb",
+    "title": "Mastaba Tomb of Perneb",
+    "artist": "Egyptian, Old Kingdom, Dynasty 5",
+    "year": "ca. 2381–2323 BCE",
+    "image": "/images/met-mastaba-tomb-of-perneb.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Limestone, paint",
+    "dimensions": "H. 482.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/543937"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-mastaba-tomb-of-perneb-1",
+      "order": 1,
+      "title": "A tomb you can walk into",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Perneb, a court official who helped dress and crown the king, built this limestone tomb at Saqqara, near the Step Pyramid, about 4,300 years ago. A narrow slot let the smell of incense and offerings reach the sealed statue room. In 1913 the Met bought it from the Egyptian government, took it apart and rebuilt it in New York, where it opened in 1916.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/543937",
+        "https://archive.org/details/tombofpernebwith00metr",
+        "https://en.wikipedia.org/wiki/Tomb_of_Perneb"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A massive stone front with a tall doorway. Step inside and you are in an ancient Egyptian tomb chapel, its walls covered in painted carvings.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is a real tomb, more than 4,000 years old. Its stones crossed the sea to stand here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did the tomb first stand?",
+          "choices": [
+            {
+              "label": "In the Valley of the Kings",
+              "next": "b1a"
+            },
+            {
+              "label": "At Saqqara, near the Step Pyramid",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Inside the Great Pyramid",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not there.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a famous Egyptian burial ground.",
+            "truth": "It stood at Saqqara, near the Step Pyramid.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It stood in the cemetery of Saqqara, just north of King Djoser's Step Pyramid, where officials built near the royal pyramids.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A pyramid was close by, but not this one, and not inside.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pyramids stand nearby.",
+            "truth": "It was a separate tomb at Saqqara.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Perneb served at court. What was one of his jobs?",
+          "choices": [
+            {
+              "label": "Helping to dress and crown the king",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Building the king's pyramid",
+              "next": "b2b"
+            },
+            {
+              "label": "Leading the king's army",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His titles include \"Keeper of the Crowns\" and \"He who Decks the King\": he helped robe and crown the pharaoh.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A court job, but in the king's private service.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His tomb stood near a pyramid.",
+            "truth": "He helped dress and crown the king.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a general.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was an important man at court.",
+            "truth": "He kept the crowns and dressed the king.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "A sealed room held a statue, joined only by a narrow slot. Why the slot?",
+          "choices": [
+            {
+              "label": "To let light in for the statue",
+              "next": "b3a"
+            },
+            {
+              "label": "To post letters to the dead",
+              "next": "b3b"
+            },
+            {
+              "label": "To let incense and offerings reach the statue",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The slot was for smells and sounds, not light.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It opens onto a dark room.",
+            "truth": "It let the smell of incense and offerings pass in.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a letterbox.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a narrow opening.",
+            "truth": "It let incense and offerings reach the statue room.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The closed room, the serdab, held a statue of the dead man. The slot let the smell of incense and offerings in the chapel pass through to it.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the tomb get to New York?",
+          "choices": [
+            {
+              "label": "It was copied in concrete",
+              "next": "b4a"
+            },
+            {
+              "label": "Bought in 1913, taken apart and rebuilt",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was taken in war",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The facade and main chapel are the real stones.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Moving a tomb sounds impossible.",
+            "truth": "It was bought, taken apart and rebuilt.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It was bought from the Egyptian government in 1913, given to the Met by Edward S. Harkness, shipped in pieces and rebuilt. It opened in February 1916."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It came through a purchase approved by Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a whole building from another country.",
+            "truth": "It was bought from the Egyptian government.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

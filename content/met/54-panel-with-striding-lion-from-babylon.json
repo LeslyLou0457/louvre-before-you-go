@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-panel-with-striding-lion-from-babylon",
+    "title": "Panel with Striding Lion",
+    "artist": "Babylonian, Neo-Babylonian",
+    "year": "ca. 604–562 BCE",
+    "image": "/images/met-panel-with-striding-lion-from-babylon.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Ceramic, glaze",
+    "dimensions": "97.2 x 227.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/322585"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-panel-with-striding-lion-from-babylon-1",
+      "order": 1,
+      "title": "A lion on the road to the gate",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This glazed-brick lion is one of many that lined the Processional Way leading to the Ishtar Gate of Babylon, in the reign of Nebuchadnezzar II. The lion was the animal of Ishtar, goddess of love and war, and the long rows of lions guarded the street where processions passed.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/322585",
+        "https://en.wikipedia.org/wiki/Panel_with_striding_lion",
+        "https://en.wikipedia.org/wiki/Ishtar_Gate"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A lion strides across a wall of shining bricks, its mane golden, its mouth open in a roar, against a deep blue ground.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Picture a whole street walled with lions like this one, glazed in bright colour, all walking the same way."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did this lion once stand?",
+          "choices": [
+            {
+              "label": "Inside a king's tomb",
+              "next": "b1a"
+            },
+            {
+              "label": "On the Processional Way to the Ishtar Gate",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On the walls of a temple in Egypt",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was out in the open, on a street.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a precious ancient object.",
+            "truth": "It lined the Processional Way in Babylon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Rows of lions like this lined the walls of the great processional street leading to the Ishtar Gate of Babylon.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Grand walls, but in Babylon, not Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours are as bright as painted walls.",
+            "truth": "It comes from Babylon's Processional Way.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The lion was the animal of which goddess?",
+          "choices": [
+            {
+              "label": "Isis, goddess of magic",
+              "next": "b2a"
+            },
+            {
+              "label": "Athena, goddess of wisdom",
+              "next": "b2b"
+            },
+            {
+              "label": "Ishtar, goddess of love and war",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Isis.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a famous ancient goddess.",
+            "truth": "The lion was Ishtar's animal.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Athena.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a warrior goddess too.",
+            "truth": "The lion belonged to Ishtar.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The lion was the symbol of Ishtar, and the rows of lions protected the street where processions passed.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In which king's reign was the panel made?",
+          "choices": [
+            {
+              "label": "Nebuchadnezzar II",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Alexander the Great",
+              "next": "b3b"
+            },
+            {
+              "label": "Hammurabi",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The panel dates to about 604–562 BCE, the reign of Nebuchadnezzar II, who built the Ishtar Gate and its Processional Way."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Alexander.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His name is linked with Babylon.",
+            "truth": "It was made under Nebuchadnezzar II.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A king of Babylon, but not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a famous ruler of Babylon.",
+            "truth": "It belongs to Nebuchadnezzar II's reign.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
