@@ -1,0 +1,283 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-benin-plaques",
+    "title": "Benin plaques",
+    "artist": "Kingdom of Benin, in today's Nigeria",
+    "year": "16th–17th century",
+    "image": "/images/british-museum-benin-plaques.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Brass",
+    "dimensions": "Each about the size of an A3 sheet"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-benin-plaques-1",
+      "order": 1,
+      "title": "Brass for a king",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Benin plaques are brass reliefs that covered the palace of the oba, the king of Benin, in today's Nigeria, glorifying him and his court. The brass came from Europe, brought by Portuguese traders as bracelets called manillas, but the art was Benin's own, not copied from Europe. In 1897 a British force raided Benin City and took the plaques. The British Museum holds about 900 objects from Benin; Nigeria asks for them, some museums have returned theirs, and the British Museum is bound by law.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode77/",
+        "https://en.wikipedia.org/wiki/Benin_Bronzes",
+        "https://www.nationalgeographic.com/travel/article/nigeria-stolen-benin-bronzes-london-museum"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Hundreds of brass plaques like this once covered the palace of the oba, the king of Benin, in Benin City, in what is now Nigeria. They were made in the 16th and 17th centuries.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine a whole palace hung with hundreds of these, shining. Each one told the court's story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the hero of these plaques?",
+          "choices": [
+            {
+              "label": "The oba, the king, and his court",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The Portuguese traders who came by sea",
+              "next": "b1b"
+            },
+            {
+              "label": "The gods of the sea",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Their main job was to glorify the oba: his battles, his rituals, his officials.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Europeans do appear, but small.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Portuguese traders arrived in Benin in the late 1400s.",
+            "truth": "The plaques glorify the oba; Europeans are side figures.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not gods: the king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many figures look grand and solemn.",
+            "truth": "They show the oba, the divine king, and his court.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the metal for the plaques come from?",
+          "choices": [
+            {
+              "label": "Gold mines in the kingdom",
+              "next": "b2a"
+            },
+            {
+              "label": "Melted-down Portuguese cannons",
+              "next": "b2b"
+            },
+            {
+              "label": "European brass bracelets, called manillas",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not gold, and not local.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gold was one of West Africa's riches.",
+            "truth": "The brass came from Europe, by sea.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "From Portuguese ships, yes, but not weapons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The metal did arrive on Portuguese ships.",
+            "truth": "It came as brass bracelets made for trade, called manillas.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Portuguese traders brought brass in the form of bracelets, and Benin's casters turned the raw metal into works of art.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Some European experts said Europeans taught Benin this art. Were they right?",
+          "choices": [
+            {
+              "label": "Yes: the Portuguese taught the casting",
+              "next": "b3a"
+            },
+            {
+              "label": "No: the art was Benin's own",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Partly: they copied European paintings",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was the first guess, and it was wrong.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The metal did come with the Portuguese.",
+            "truth": "Benin's art was its own, and Benin cast metal before the Portuguese came.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Research showed the plaques were West African creations. Benin was casting metal before the Portuguese arrived.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Europeans show up in the plaques, but the style is Benin's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some plaques include European figures.",
+            "truth": "The plaques were made without European influence on the art.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The plaques were never meant to leave the palace. In January 1897, a British party heading for Benin City was attacked and members of it were killed. British accounts called the raid that followed revenge; many historians now see a long-planned overthrow of the oba.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to the plaques in 1897?",
+          "choices": [
+            {
+              "label": "British forces took them when they raided Benin City",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The oba sold them to European traders",
+              "next": "b4b"
+            },
+            {
+              "label": "They were gifts to Queen Victoria",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The troops sacked the city and exiled the oba. Hundreds of plaques were taken, and many were sold to museums around the world.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The oba never let them leave.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Benin traded with Europeans for centuries.",
+            "truth": "They were taken in the British raid of 1897.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia; National Geographic."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They did go to Britain, but as loot, not gifts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many of them ended up in London.",
+            "truth": "British troops took them in the raid.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia; National Geographic."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Other museums have returned Benin works. Why hasn't the British Museum?",
+          "choices": [
+            {
+              "label": "Nigeria has never asked",
+              "next": "b5a"
+            },
+            {
+              "label": "The objects are too fragile to travel",
+              "next": "b5b"
+            },
+            {
+              "label": "An act of Parliament bars its trustees from giving them away",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Nigeria has asked, and talks go on.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum still holds them.",
+            "truth": "Nigeria has asked; the museum says the law binds it.",
+            "evidence": "Wikipedia; National Geographic."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Other museums have sent theirs back.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are centuries old.",
+            "truth": "The main obstacle is a law, not the objects' condition.",
+            "evidence": "Wikipedia; National Geographic."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The British Museum Act protects its collection of about 900 Benin objects. London's Horniman Museum, not bound by it, handed its works to Nigeria in 2022. The question stays open."
+        }
+      }
+    }
+  ]
+}
