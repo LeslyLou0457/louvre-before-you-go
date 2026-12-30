@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-crucifixion-the-last-judgment",
+    "title": "The Crucifixion; The Last Judgment",
+    "artist": "Jan van Eyck",
+    "year": "ca. 1436–38",
+    "image": "/images/met-the-crucifixion-the-last-judgment.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas, transferred from wood",
+    "dimensions": "Each 56.5 x 19.7 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436282"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-crucifixion-the-last-judgment-1",
+      "order": 1,
+      "title": "Heaven and hell in two narrow panels",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These two tall, narrow panels hold a whole world in tiny detail. Their frames carry Bible passages from Isaiah, Deuteronomy and Revelation. Scholars still debate whether they were made as a pair or as the wings of a triptych whose centre is lost, and whether Jan van Eyck painted them.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436282",
+        "https://en.wikipedia.org/wiki/Crucifixion_and_Last_Judgement_diptych",
+        "https://www.wga.hu/html/e/eyck_van/jan/01page/03tript1.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two narrow panels, each barely taller than a ruler. On one, crowds gather under the cross; on the other, heaven sits above and the damned fall below.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Lean in close. Every tiny face and every distant mountain is painted with the same care."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is written on the original frames?",
+          "choices": [
+            {
+              "label": "The painter's signature and date",
+              "next": "b1a"
+            },
+            {
+              "label": "The names of the people who paid",
+              "next": "b1b"
+            },
+            {
+              "label": "Passages from the Bible",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The frames speak, but not about the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The frames are covered in lettering.",
+            "truth": "They carry passages from the Bible.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No donors are named.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Someone must have paid for such fine work.",
+            "truth": "The lettering quotes the Bible.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The lettering quotes Isaiah on the Crucifixion, and Revelation and Deuteronomy on the Last Judgment.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Were the two panels made as a pair?",
+          "choices": [
+            {
+              "label": "Yes, everyone agrees",
+              "next": "b2a"
+            },
+            {
+              "label": "Scholars disagree: a pair, or wings of a lost triptych",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "No, they come from two different churches",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Many think so, but not all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are shown together today.",
+            "truth": "Scholars disagree.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Some see them as the side wings of a triptych whose central panel is lost. Others argue they were made as a two-panel diptych.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "They belong together.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Each panel shows a different scene.",
+            "truth": "They were made together; only their original format is debated.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is it certain that Jan van Eyck painted them?",
+          "choices": [
+            {
+              "label": "No, the attribution is debated",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it has never been questioned",
+              "next": "b3b"
+            },
+            {
+              "label": "No, they are 19th-century copies",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Over the years the panels have been given to different hands, and parts may have been finished by followers or his workshop."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It has been questioned for a long time.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Met's label names him.",
+            "truth": "The attribution is debated.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They are old, from the time of van Eyck; only the hand is debated.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were moved onto canvas in the 1800s.",
+            "truth": "They are early works whose painter is debated.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

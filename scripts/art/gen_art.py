@@ -3576,6 +3576,25 @@ g += S("M80,93 C85,90 90,90 95,92", "#6A4430", 2.4, .9) + S("M105,92 C110,90 115
 g += nose(118, "#D09A78")
 NEW["saintgaudens"] = (g, eyes(104, s=2.3, c="#2E3440"), mouth(137, "#A85A4C"))
 
+# --- Adélaïde Labille-Guiard: after her Self-Portrait with Two Pupils, 1785 (the Met, her own level;
+# public domain). Powdered, softly curled light hair, a wide straw hat trimmed with blue-grey ribbon
+# and white ostrich plumes, a white lace fichu over a blue-grey satin gown.
+g = P(SH, "#8A98A8") + P("M78,146 C86,140 114,140 122,146 C118,158 108,164 100,164 C92,164 82,158 78,146Z", "#F8F4EC")
+for x in (84, 94, 104, 114): g += E(x + 2, 150, 5, 3.5, "#FCFAF4")
+g += P(NECK, "#F4D6C2")
+for i, (cx, cy, r) in enumerate([(66, 98, 12), (70, 118, 10), (134, 98, 12), (130, 118, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 3101 + i, .2, 8), "#E6DCCB")
+g += P(FACE, "#F8DCCA")
+g += P(blob(100, 74, 32, 10, 3105, .2, 9), "#E6DCCB")
+g += P("M34,70 C40,58 70,52 100,52 C130,52 160,58 166,70 C160,76 130,74 100,74 C70,74 40,76 34,70Z", "#D8B46A")
+g += P("M70,62 C70,40 84,30 100,30 C116,30 130,40 130,62 C120,58 110,57 100,57 C90,57 80,58 70,62Z", "#E2C27A")
+g += S("M70,60 C86,56 114,56 130,60", "#7E90A8", 6, .95)
+g += P(blob(124, 40, 16, 9, 3106, .25, 9), "#FBF8F2") + P(blob(138, 50, 13, 8, 3107, .25, 9), "#F4F0E8")
+g += S("M40,68 C70,64 130,64 160,68", "#B89450", 1.4, .7)
+g += brows("#9A8270", 1.6) + nosep("#E8B8A0")
+g += E(82, 118, 6, 4, "#F2AAA0") + E(118, 118, 6, 4, "#F2AAA0")
+NEW["labilleguiard"] = (g, eyes(106, s=2.8, c="#3A2C24"), mouth(132, "#C8504A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

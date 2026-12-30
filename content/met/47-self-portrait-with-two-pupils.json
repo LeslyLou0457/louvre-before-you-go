@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-self-portrait-with-two-pupils",
+    "title": "Self-Portrait with Two Pupils",
+    "artist": "Adélaïde Labille-Guiard",
+    "year": "1785",
+    "image": "/images/met-self-portrait-with-two-pupils.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "210.8 x 151.1 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436840"
+  },
+  "speakers": {
+    "labilleguiard": {
+      "name": "Adélaïde Labille-Guiard",
+      "kind": "artist",
+      "avatar": "labilleguiard",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-self-portrait-with-two-pupils-1",
+      "order": 1,
+      "title": "A painting that argued for women",
+      "start": "n1",
+      "narrator": "labilleguiard",
+      "takeaway": "Labille-Guiard painted herself at her easel with two of her pupils, on a canvas more than two metres tall, close to life-size. At the time the French Royal Academy let in only four women, and the picture has been read as an argument for more places for women artists.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436840",
+        "https://en.wikipedia.org/wiki/Self-Portrait_with_Two_Pupils",
+        "https://www.wga.hu/html/l/labille/selfport.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A woman in a silk gown and a feathered straw hat sits at her easel, brush in hand. Two young women stand close behind her, watching.",
+          "voice": {
+            "speaker": "labilleguiard",
+            "kind": "imagined",
+            "text": "Here I am at my easel, brush in hand. My two pupils stand behind me, watching closely."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many women could the French Royal Academy admit then?",
+          "choices": [
+            {
+              "label": "None at all",
+              "next": "b1a"
+            },
+            {
+              "label": "Only four",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "As many as men",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A few were allowed in.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Women artists faced many barriers.",
+            "truth": "The limit was four.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Académie Royale limited women members to four.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Far from equal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She and her pupils look confident and at ease.",
+            "truth": "Women were limited to four.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Many read the picture as an argument. For what?",
+          "choices": [
+            {
+              "label": "More places for women in the Academy",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Lower prices for portraits",
+              "next": "b2b"
+            },
+            {
+              "label": "Banning women from teaching",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. By showing herself with two talented women pupils, she seems to argue that more women deserved a place.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not about money.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Portraits were her trade.",
+            "truth": "It argues for women in the Academy.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The opposite: she was a teacher of women.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture is about teaching.",
+            "truth": "It argues for more women in the Academy.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What do her two pupils share with their teacher?",
+          "choices": [
+            {
+              "label": "They are her sisters",
+              "next": "b3a"
+            },
+            {
+              "label": "They paid for the painting",
+              "next": "b3b"
+            },
+            {
+              "label": "They are women artists too",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They stand as close as family.",
+            "truth": "Like her, they are women artists.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They are pupils, not patrons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Their faces are painted with as much care as hers.",
+            "truth": "They are her women pupils.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. They are Marie-Gabrielle Capet and Marie-Marguerite Carreaux de Rosemond, two of the women she taught to paint."
+        }
+      }
+    }
+  ]
+}

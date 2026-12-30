@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-princesse-de-broglie",
+    "title": "Princesse de Broglie",
+    "artist": "Jean Auguste Dominique Ingres",
+    "year": "1851–53",
+    "image": "/images/met-princesse-de-broglie.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "121.3 x 90.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/459106"
+  },
+  "speakers": {
+    "ingres": {
+      "name": "Jean-Auguste-Dominique Ingres",
+      "kind": "artist",
+      "avatar": "ingres"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-princesse-de-broglie-1",
+      "order": 1,
+      "title": "The last society portrait",
+      "start": "n1",
+      "narrator": "ingres",
+      "takeaway": "Ingres painted the princesse de Broglie, a celebrated beauty, in the early 1850s. It was the last of his portraits of high society, and he wrote that it would be his last portrait apart from one of his wife. Portraits paid well, but his heart was set on grander history painting.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/459106",
+        "https://en.wikipedia.org/wiki/The_Princesse_de_Broglie",
+        "https://www.wga.hu/html/i/ingres/15ingres.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman in pale blue satin leans on a gold damask chair, her arms folded. Every ribbon, jewel and fold of silk is sharp and smooth.",
+          "voice": {
+            "speaker": "ingres",
+            "kind": "imagined",
+            "text": "Portraits pay, but they make me suffer. Still, her portrait had to be perfect, down to the last ribbon."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the princesse de Broglie famous for?",
+          "choices": [
+            {
+              "label": "Her beauty",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Her singing at the opera",
+              "next": "b1b"
+            },
+            {
+              "label": "Ruling France for a time",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. She was widely known as a great beauty, and also admired for her mind.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a singer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is dressed for an evening out.",
+            "truth": "She was famed for her beauty.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Her husband later became prime minister; she was famed for her beauty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She married into a powerful family.",
+            "truth": "She was known as a great beauty.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Ingres write about this portrait while painting it?",
+          "choices": [
+            {
+              "label": "That it was his first portrait",
+              "next": "b2a"
+            },
+            {
+              "label": "That he would refuse payment",
+              "next": "b2b"
+            },
+            {
+              "label": "That it would be his last, except his wife's",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far from his first.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a commission he accepted late in life.",
+            "truth": "He said it would be his last, except his wife's.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a paid commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He agonised over every detail.",
+            "truth": "He wrote it would be his last portrait, except his wife's.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He wrote to a friend that this would be his last portrait, apart from one of his wife. It ended his series of society portraits.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Portraits paid well. What did Ingres really want to paint?",
+          "choices": [
+            {
+              "label": "Landscapes",
+              "next": "b3a"
+            },
+            {
+              "label": "Grand history paintings",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Still lifes of flowers",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A noble subject, but his ambition was history painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The background is painted with great care.",
+            "truth": "He wanted to paint grand history scenes.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Portraits brought in money, but they distracted him from history painting, the \"grander things\" he hoped for."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not flowers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her dress is full of ribbons and lace.",
+            "truth": "He longed to paint history scenes.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}
