@@ -3525,6 +3525,15 @@ g += S("M80,92 C85,90 90,90 95,92", "#221A16", 2.8, .95) + S("M105,92 C110,90 11
 g += nose(116, "#C8946E")
 NEW["eakins"] = (g, eyes(104, s=2.4, c="#241C18"), mouth(137, "#A05448"))
 
+# --- Han Gan (Tang, d. c. 783): IMAGINED PORTRAIT (no likeness survives). Tang court painter: black
+# futou with ties, green round-collared robe, a thin moustache, younger than Yan Liben.
+g = P(blob(68, 126, 6, 24, 3051, .3, 8), "#1A1818") + P(blob(132, 126, 6, 24, 3052, .3, 8), "#1A1818")
+g += round_collar("#3E6A4E", "#F2EEE6") + P(NECK, "#E6C09C") + P(FACE, "#EFCAA6") + cn_hair()
+g += brows(CN_HAIR, 2.4) + lids("#C8967A") + nosep("#D6A284")
+g += P("M91,124 C95,122 100,123 100,124 C100,123 105,122 109,124 C105,125.5 100,125 100,125 C100,125 95,125.5 91,124Z", CN_HAIR)
+g += futou()
+NEW["hangan"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B8645A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

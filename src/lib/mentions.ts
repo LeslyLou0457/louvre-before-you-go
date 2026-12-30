@@ -282,6 +282,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["cristofori", "Bartolomeo Cristofori", /\bCristofori\b/],
   ["korin", "Ogata Kōrin", /\bK[ōo]rin\b/],
   ["eakins", "Thomas Eakins", /\bEakins\b/],
+  ["hangan", "Han Gan", /\bHan Gan\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
