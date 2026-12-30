@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-icon-of-the-triumph-of-orthodoxy",
+    "title": "Icon of the Triumph of Orthodoxy",
+    "artist": "Byzantine, Constantinople",
+    "year": "about 1400",
+    "image": "/images/british-museum-icon-of-the-triumph-of-orthodoxy.jpg",
+    "imageCredit": "Image: via Wikimedia Commons · public domain",
+    "medium": "Paint and gold leaf on wood"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-icon-of-the-triumph-of-orthodoxy-1",
+      "order": 1,
+      "title": "A picture about pictures",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This icon, painted in Constantinople around 1400 while the shrunken Byzantine Empire was under threat, celebrates the Triumph of Orthodoxy: the return of icons in 843 after more than a century of iconoclasm. Empress Theodora and her son Michael stand beside a famous icon of the Virgin and Child held up by angels; below are eleven saints, including St Theodosia, some of whom lived after 843.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode67/",
+        "https://en.wikipedia.org/wiki/Icon_of_the_Triumph_of_Orthodoxy"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around 1400 the Byzantine Empire was a shadow of its old self, threatened with conquest. In its capital, Constantinople, someone painted this icon on a wooden panel with a shining gold background.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Count the people holding pictures. This is a picture full of pictures."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the \"Triumph of Orthodoxy\" that the icon celebrates?",
+          "choices": [
+            {
+              "label": "A great victory over the Ottoman Turks",
+              "next": "b1a"
+            },
+            {
+              "label": "The return of icons in 843, after years of them being destroyed",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The founding of Constantinople",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No battle. Around 1400 the empire was losing, not winning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Triumph\" sounds like a battle.",
+            "truth": "It was the return of icons to the Church in 843.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Iconoclasts had banned and smashed icons. In 843 Empress Theodora restored them.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. The icon looks back to 843, not to the city's founding.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was painted in Constantinople.",
+            "truth": "It celebrates the restoration of icons in 843.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who stands beside the icon of the Virgin, top left?",
+          "choices": [
+            {
+              "label": "Empress Theodora and her young son, Michael",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The emperor and empress of 1400",
+              "next": "b2b"
+            },
+            {
+              "label": "Two angels",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Mother and son ruled when icons came back in 843. Both wear imperial crowns.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The painter showed the rulers of 843, not of his own day.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The icon was painted around 1400.",
+            "truth": "They are Empress Theodora and her son Michael, of 843.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The angels are there, but they hold up the Virgin's icon in the middle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "There are angels at the top.",
+            "truth": "Two angels hold the icon; Theodora and Michael stand to the left.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is St Theodosia, far left, among the saints?",
+          "choices": [
+            {
+              "label": "She painted the first icon of the Virgin",
+              "next": "b3a"
+            },
+            {
+              "label": "She founded the feast in 1370",
+              "next": "b3b"
+            },
+            {
+              "label": "She toppled a soldier's ladder to save an image of Christ",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. She defended an image; she didn't paint one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is holding an icon.",
+            "truth": "She stopped a soldier taking down an image of Christ, and was executed.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The feast was set up in 1370, but she lived centuries earlier, in the time of iconoclasm.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The icon was made for that feast.",
+            "truth": "She was a martyr of the struggle over icons.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. He fell to his death; she was executed. She is the only woman among the saints.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Were all eleven saints really there in 843?",
+          "choices": [
+            {
+              "label": "Yes, it records the day like a photograph",
+              "next": "b4a"
+            },
+            {
+              "label": "No. Some lived later; the painter gathered them together",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No. They are saints from the Bible",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It looks like a group photo, but it isn't a record.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They stand crowded together like a group photo.",
+            "truth": "Some of them were not contemporaries, or came later.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The icon shows the past as its makers needed to remember it."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They are later saints and martyrs, from the struggle over icons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Several hold pictures of Christ.",
+            "truth": "They are saints and martyrs linked to the return of icons.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

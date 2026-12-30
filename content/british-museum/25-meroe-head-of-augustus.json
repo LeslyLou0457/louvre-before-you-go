@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-meroe-head-of-augustus",
+    "title": "Meroë Head of Augustus",
+    "artist": "Roman; found at Meroë, Sudan",
+    "year": "27–25 BC",
+    "image": "/images/british-museum-meroe-head-of-augustus.jpg",
+    "imageCredit": "Photo: Steve F-E-Cameron (Merlin-UK), modified by Louis le Grand, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Bronze"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-meroe-head-of-augustus-1",
+      "order": 1,
+      "title": "An emperor under foot",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This bronze head of Augustus, Rome's first emperor, once topped a full statue set up in Roman Egypt. An army of the kingdom of Kush, led by a queen, carried it off to Meroë and buried it under the steps of a victory temple, so everyone who walked in trod on the emperor. Like his other portraits, it shows Augustus forever young and idealised.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode35/",
+        "https://en.wikipedia.org/wiki/Mero%C3%AB_Head"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This bronze head is a little larger than life. It once topped a full statue of Augustus, the first Roman emperor. Statues like it stood in towns across his empire.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. He looks past me, as if I'm not important enough. Rude. Let's find out what happened to him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did this Roman head end up in Sudan?",
+          "choices": [
+            {
+              "label": "Romans set it up there after conquering Meroë",
+              "next": "b1a"
+            },
+            {
+              "label": "An army from Kush seized it in a raid on Roman Egypt",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Traders sold it as scrap bronze",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. It came as loot, taken from Rome, not given by it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Statues of Augustus did stand all over his empire.",
+            "truth": "An army from the kingdom of Kush seized it in a raid on Roman Egypt.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Soon after Rome took Egypt, an army led by a queen of Kush captured Roman towns and carried statues home to Meroë.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was taken on purpose, as a trophy, not as metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is broken off at the neck.",
+            "truth": "Kushite forces took it from Roman Egypt and buried it at Meroë.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why was the head buried under the steps of a temple?",
+          "choices": [
+            {
+              "label": "So that everyone walking in trod on the emperor",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "To keep it safe from robbers",
+              "next": "b2b"
+            },
+            {
+              "label": "To honour Augustus as a god",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It lay under the steps of a temple of victory: a calculated insult to Rome.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was hidden, but as an insult, not as treasure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Burying things can keep them safe.",
+            "truth": "It lay where every visitor to the victory temple would step over it.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The opposite. It was placed to humiliate him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was buried at a temple.",
+            "truth": "Placing it under the steps was meant to shame the emperor.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Augustus have himself shown in portraits like this?",
+          "choices": [
+            {
+              "label": "As an old man, wrinkles and all",
+              "next": "b3a"
+            },
+            {
+              "label": "As a different face in every town",
+              "next": "b3b"
+            },
+            {
+              "label": "Forever young and idealised",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. His portraits never showed him ageing.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The face looks like a real person.",
+            "truth": "He was shown idealised and youthful, the same way for decades.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No. His portraits followed one look across the empire.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His statues were made all over a huge empire.",
+            "truth": "His image was very recognisable, with the same hairstyle and youthful face.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Classical, flattering and youthful. Even the \"casual\" locks of hair follow his standard portrait."
+        }
+      }
+    }
+  ]
+}
