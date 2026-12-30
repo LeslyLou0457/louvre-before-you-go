@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-buddha-maitreya-dated-486",
+    "title": "Buddha Maitreya, dated 486",
+    "artist": "China",
+    "year": "dated 486 (10th year of Taihe reign)",
+    "image": "/images/met-buddha-maitreya-dated-486.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Gilt bronze with traces of pigment",
+    "dimensions": "H. 140.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/42733"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-buddha-maitreya-dated-486-1",
+      "order": 1,
+      "title": "The Buddha who is still to come",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Maitreya is the Buddha of the future, who will come to teach in a later age. An inscription on the base says this gilt-bronze statue was made in 486 in honour of the Dowager Empress Wenming, who held power in the Northern Wei dynasty. His broad shoulders and strong body follow models from India.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/42733",
+        "https://en.wikipedia.org/wiki/Maitreya",
+        "https://en.wikipedia.org/wiki/Empress_Dowager_Feng",
+        "https://en.wikipedia.org/wiki/Chinese_Buddhist_sculpture"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall golden Buddha stands with one hand raised, broad-shouldered, his robe falling in neat ridges.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This Buddha hasn't arrived yet. Strange thing to say about a statue over fifteen hundred years old."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is Maitreya?",
+          "choices": [
+            {
+              "label": "The Buddha of the future",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The founder of Buddhism",
+              "next": "b1b"
+            },
+            {
+              "label": "A Chinese emperor shown as a god",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Buddhists believe he will come in a later age to teach, as the next Buddha.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "That was Gautama Buddha; Maitreya is his successor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both are called Buddha.",
+            "truth": "The Buddha of the future.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not an emperor; though the statue was made in honour of an empress.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An empress is named in its inscription.",
+            "truth": "The Buddha of the future.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The inscription says the statue honoured whom?",
+          "choices": [
+            {
+              "label": "A rich merchant",
+              "next": "b2a"
+            },
+            {
+              "label": "The Dowager Empress Wenming",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "The Buddha's mother",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a merchant: this one honoured an empress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is costly gilt bronze.",
+            "truth": "The Dowager Empress Wenming.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. She held power in the Northern Wei dynasty for decades, ruling for young emperors.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a religious figure: a living ruler.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a Buddhist statue.",
+            "truth": "The Dowager Empress Wenming.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did his broad shoulders and strong body come from?",
+          "choices": [
+            {
+              "label": "From Greek athletes' statues",
+              "next": "b3a"
+            },
+            {
+              "label": "From the sculptor's own body",
+              "next": "b3b"
+            },
+            {
+              "label": "From Indian models that reached China",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No source here points to Greece.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks strong, like an athlete.",
+            "truth": "From Indian models that reached China.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a portrait: he followed a model type.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks lifelike.",
+            "truth": "From Indian models that reached China.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Buddhist statues came to China from India, and this powerful body type follows Indian examples."
+        }
+      }
+    }
+  ]
+}
