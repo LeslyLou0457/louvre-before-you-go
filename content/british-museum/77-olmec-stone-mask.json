@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-olmec-stone-mask",
+    "title": "Olmec stone mask",
+    "artist": "Olmec",
+    "year": "Olmec period",
+    "image": "/images/british-museum-olmec-stone-mask.jpg",
+    "imageCredit": "Photo: Rex Harris via Wikimedia Commons · CC BY 2.0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-olmec-stone-mask-1",
+      "order": 1,
+      "title": "A face from the first cities",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Olmecs were among the earliest civilisations of Mexico and Central America, living on the Gulf Coast lowlands about 1200–400 BC. They prized green stones brought by long-distance trade. Their carved signs are among the earliest writing in the Americas.",
+      "sources": [
+        "https://artsandculture.google.com/asset/olmec-stone-mask/uQFBUViHc0FK2Q",
+        "https://en.wikipedia.org/wiki/Olmecs"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small stone face was carved by the Olmecs, who lived in what is now Mexico about 1200–400 BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The Olmecs built some of the first planned centres in this part of the world. Later peoples followed their lead."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who were the Olmecs?",
+          "choices": [
+            {
+              "label": "A late branch of the Aztecs",
+              "next": "b1a"
+            },
+            {
+              "label": "Neighbours who came after the Maya",
+              "next": "b1b"
+            },
+            {
+              "label": "One of the region's earliest civilisations",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They came long before the Aztecs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both lived in what is now Mexico.",
+            "truth": "The Olmecs were among the earliest civilisations of the region, about 1200–400 BC.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They came before the Maya, and influenced later peoples.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Olmec-style objects turn up in Maya lands.",
+            "truth": "The Olmecs were among the earliest civilisations of the region, about 1200–400 BC.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. They flourished about 1200–400 BC, before the Maya and the Aztecs.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where was the Olmec heartland?",
+          "choices": [
+            {
+              "label": "The Gulf Coast lowlands of Mexico",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "High in the Andes",
+              "next": "b2b"
+            },
+            {
+              "label": "The Maya lands of Guatemala",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They lived on the low-lying Gulf Coast, at sites like San Lorenzo and La Venta.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Andes: the Gulf Coast lowlands of Mexico.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Other early American peoples, like the Paracas, lived in Peru.",
+            "truth": "The Olmec heartland was the Gulf Coast lowlands, with sites like San Lorenzo and La Venta.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Their style reached there, but their heartland was Mexico's Gulf Coast.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Olmec-style objects are found far from the Gulf Coast.",
+            "truth": "The Olmec heartland was the Gulf Coast lowlands, with sites like San Lorenzo and La Venta.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did prized green stones like jade reach the Olmecs?",
+          "choices": [
+            {
+              "label": "Dug from their own riverbanks",
+              "next": "b3a"
+            },
+            {
+              "label": "By long-distance trade",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "As gifts from Europe",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The prized stones came from far away, by trade.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Stone seems like a local material.",
+            "truth": "Jade and other prized materials came from distant places through trade networks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Jade and other prized stones came from far away through trade networks.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not from Europe: they came by long-distance trade networks in the region.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fine jewels can seem imported.",
+            "truth": "Jade and other prized materials came from distant places through trade networks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Faint signs are carved beside the mouth. What are they?",
+          "choices": [
+            {
+              "label": "Scratches from later owners",
+              "next": "b4a"
+            },
+            {
+              "label": "A carver's signature",
+              "next": "b4b"
+            },
+            {
+              "label": "Olmec glyphs, an early writing",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "They are Olmec glyphs, carved on purpose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The surface is scratched and worn.",
+            "truth": "They are Olmec glyphs, among the earliest writing in the Americas.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They are glyphs, but no maker's name is known.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Small marks on a carving can look like a signature.",
+            "truth": "They are Olmec glyphs, among the earliest writing in the Americas.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Olmec glyphs are among the earliest writing in the Americas."
+        }
+      }
+    }
+  ]
+}

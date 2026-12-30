@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-moche-warrior-pot",
+    "title": "Moche warrior pot",
+    "artist": "Peru",
+    "year": "Moche period",
+    "image": "/images/british-museum-moche-warrior-pot.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net) via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Pottery"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-moche-warrior-pot-1",
+      "order": 1,
+      "title": "Ready on one knee",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "War, prisoners and sacrifice run through Moche art in ancient Peru. Moche fighting took prisoners for sacrifice; scholars still debate whether the battles were ritual contests or real wars between rivals. Warrior vessels like this were made in large numbers.",
+      "sources": [
+        "https://artsandculture.google.com/asset/moche-warrior-pot/KgG1Jjq18WdacA",
+        "https://en.wikipedia.org/wiki/Moche_culture"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This clay warrior was made by the Moche, who lived in northern Peru from about AD 100 to 800.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He kneels with his shield up and his weapon ready. Moche potters showed fighting again and again."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What themes keep coming back in Moche art?",
+          "choices": [
+            {
+              "label": "Sea voyages",
+              "next": "b1a"
+            },
+            {
+              "label": "War, prisoners and sacrifice",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Dances at festivals",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not voyages: war, prisoners and sacrifice.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The swirls on his tunic look like waves.",
+            "truth": "War, prisoners and sacrifice are recurring themes in Moche art.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. They are recurring themes in Moche art.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Moche art shows ceremonies, but war and sacrifice keep returning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His bent-knee pose could be a dance step.",
+            "truth": "War, prisoners and sacrifice are recurring themes in Moche art.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Moche battles bring back, besides victory?",
+          "choices": [
+            {
+              "label": "Prisoners for sacrifice",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Only land for farming",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing: it was play-acting",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Captives were sacrificed. Scholars debate whether the battles were rituals or real wars between rivals.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Some scholars see real territorial wars, but captives were taken for sacrifice either way.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Some scholars think these were wars between rival groups.",
+            "truth": "The fighting took prisoners for sacrifice; ritual or war is still debated.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Real fighting took place, and prisoners were sacrificed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The battles may have had a ritual side.",
+            "truth": "Real fighting took place, and prisoners were sacrificed.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does he grip in his right hand?",
+          "choices": [
+            {
+              "label": "A flaming torch",
+              "next": "b3a"
+            },
+            {
+              "label": "A digging stick",
+              "next": "b3b"
+            },
+            {
+              "label": "A war club",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a torch: a war club.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He holds a short, thick handle.",
+            "truth": "He grips a war club; his shield is on his other arm.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a farm tool: a war club.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a short wooden stick.",
+            "truth": "He grips a war club; his shield is on his other arm.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Moche warriors fought with clubs; real ones have been found in tombs.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many vessels like this did the Moche make?",
+          "choices": [
+            {
+              "label": "Just one, for a king",
+              "next": "b4a"
+            },
+            {
+              "label": "Large numbers",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A handful, each one different",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not one: such vessels were made in large numbers.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks like a portrait of one man.",
+            "truth": "Moche potters mass-produced some vessel forms, including kneeling warriors.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Kneeling-warrior vessels were mass-produced."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Moche pots vary, but this kind was mass-produced.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Moche pots come in many shapes and themes.",
+            "truth": "Moche potters mass-produced some vessel forms, including kneeling warriors.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
