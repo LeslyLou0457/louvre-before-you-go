@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-jar-with-dragon",
+    "title": "Jar with dragon",
+    "artist": "China",
+    "year": "early 15th century",
+    "image": "/images/met-jar-with-dragon.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Porcelain painted with cobalt blue under transparent glaze (Jingdezhen ware)",
+    "dimensions": "H. 48.3 cm, Diam. 48.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/39666"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-jar-with-dragon-1",
+      "order": 1,
+      "title": "An emperor's mark in blue",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A short inscription on the shoulder says this jar was made in the reign of the Xuande emperor (1426–35). It comes from Jingdezhen, whose imperial kilns made porcelain for the court. The blue is cobalt, a pigment Chinese potters imported from Persia.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/39666",
+        "https://en.wikipedia.org/wiki/Jingdezhen_porcelain",
+        "https://en.wikipedia.org/wiki/Blue_and_white_pottery"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big round jar, almost as wide as it is tall: a blue dragon twists through thin clouds around it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Find the little line of characters on the shoulder. It names an emperor."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the short inscription on the shoulder record?",
+          "choices": [
+            {
+              "label": "The emperor's reign it was made in",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The potter's name",
+              "next": "b1b"
+            },
+            {
+              "label": "What the jar held",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It reads \"made in the Xuande period\": the reign of the Xuande emperor, 1426 to 1435.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A name, but the emperor's reign name, not the potter's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a short line of writing.",
+            "truth": "The Xuande emperor's reign.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a food label.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a storage jar.",
+            "truth": "The Xuande emperor's reign.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was a jar like this made for?",
+          "choices": [
+            {
+              "label": "Sailors, to carry water",
+              "next": "b2a"
+            },
+            {
+              "label": "Shops selling to the public",
+              "next": "b2b"
+            },
+            {
+              "label": "The imperial court",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Too fine for a ship's hold.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a large storage jar.",
+            "truth": "The imperial court.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not for shops: this was a court commission.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a big, practical jar.",
+            "truth": "The imperial court.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The emperor's own kilns at Jingdezhen worked to orders from the court.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The blue is cobalt. Where did Chinese potters get it?",
+          "choices": [
+            {
+              "label": "From the clay of Jingdezhen",
+              "next": "b3a"
+            },
+            {
+              "label": "It was imported from Persia",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Ground from blue flowers",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not local: the blue came from far away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The jar was made at Jingdezhen.",
+            "truth": "It was imported from Persia.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The cobalt ore came from Persia, in the Middle East."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A mineral, not a plant.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The blue looks soft, like a dye.",
+            "truth": "It was imported from Persia.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
