@@ -1,0 +1,280 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-snettisham-great-torc",
+    "title": "Snettisham Great Torc",
+    "artist": "Iron Age Britain, from Snettisham, Norfolk",
+    "year": "TBD",
+    "image": "/images/british-museum-snettisham-great-torc.jpg",
+    "imageCredit": "Photo: Ealdgyth, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Gold mixed with silver"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-snettisham-great-torc-1",
+      "order": 1,
+      "title": "Gold rope for a neck",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Great Torc is a neck ring of gold mixed with silver, found at Snettisham in Norfolk among a great hoard of Iron Age treasure. Its hoop is made of thin metal threads twisted into ropes, with ring-shaped ends cast separately. Torcs were a sign of nobility and high status. They are linked above all with the Celts, but Thracians, Scythians and, as a reward for soldiers, even Romans used them too.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/ancient-celtic-treasures",
+        "https://www.livescience.com/archaeology/stunning-centuries-old-hoards-unearthed-by-metal-detectorists",
+        "https://en.wikipedia.org/wiki/Great_Torc_from_Snettisham",
+        "https://en.wikipedia.org/wiki/Snettisham_Hoard",
+        "https://en.wikipedia.org/wiki/Torc",
+        "https://commons.wikimedia.org/wiki/File:Britishmuseumsnettishamgreattorc.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This gold ring was found at Snettisham, a village near the east coast of England, in Norfolk. It was part of a great hoard of Iron Age treasure, with many more torcs.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Twisted gold, made to sit around one person's neck. Whose neck, do you think?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where on the body was a torc like this worn?",
+          "choices": [
+            {
+              "label": "Around the neck",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Around the waist, as a belt",
+              "next": "b1b"
+            },
+            {
+              "label": "On the head, as a crown",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A torc is a stiff neck ring, worn by people of high rank.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Far too small for a waist.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a coiled rope.",
+            "truth": "A torc is a rigid ring worn around the neck.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Royal enough, but it went round the neck.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is gold and very grand.",
+            "truth": "A torc is worn around the neck.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the hoop. How was it made?",
+          "choices": [
+            {
+              "label": "Carved from one solid bar of gold",
+              "next": "b2a"
+            },
+            {
+              "label": "Woven from gold-covered cloth",
+              "next": "b2b"
+            },
+            {
+              "label": "From thin wires twisted into ropes",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Look closer: it is many strands.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From a distance it looks like one thick piece.",
+            "truth": "The hoop is made of thin metal threads twisted together like rope.",
+            "evidence": "National Geographic; Wikipedia and the museum's label."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It looks woven, but it is all metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The twisted strands look like braided cord.",
+            "truth": "The strands are metal wires, twisted into ropes.",
+            "evidence": "National Geographic; Wikipedia and the museum's label."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Thin metal wires were grouped into ropes and twisted around each other. The two ring-shaped ends were cast separately and joined on.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did wearing a gold torc say about you?",
+          "choices": [
+            {
+              "label": "That you were a slave or a prisoner",
+              "next": "b3a"
+            },
+            {
+              "label": "That you were noble, with high status",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "That you had just got married",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A ring around the neck can look like a collar.",
+            "truth": "The torc was a sign of nobility and high status.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The torc was a symbol of authority and prestige, worn by the nobility. Even gods were shown with torcs.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Precious, yes, but not a wedding ring.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a ring of gold.",
+            "truth": "It marked nobility and high status.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Torcs are linked above all with the Celts. Did anyone else wear them?",
+          "choices": [
+            {
+              "label": "Yes: Thracians and Scythians did too",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "No: only the Celts ever wore torcs",
+              "next": "b4b"
+            },
+            {
+              "label": "Only Roman generals",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Torcs are found among the Thracians and Scythians as well as the Celts. Romans even gave them to soldiers as rewards.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Other peoples wore them too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The torc is the jewelry most linked with the Celts.",
+            "truth": "Thracians and Scythians wore torcs too.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Romans used them, but not only generals.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Roman army did hand out torcs.",
+            "truth": "Romans gave torcs to reward soldiers; Celts, Thracians and Scythians wore them too.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Was the Great Torc found on its own?",
+          "choices": [
+            {
+              "label": "Yes, alone in an empty field",
+              "next": "b5a"
+            },
+            {
+              "label": "With a Roman army camp",
+              "next": "b5b"
+            },
+            {
+              "label": "No: in a hoard of many torcs and treasure",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It had plenty of company.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is famous on its own.",
+            "truth": "It belongs to a great hoard of torcs, coins and other treasure.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No camp: a hoard of buried treasure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Romans used torcs too.",
+            "truth": "It came from a hoard of Iron Age treasure buried at Snettisham.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Right. The Snettisham hoard holds hundreds of objects, including many torcs, ingots and coins. Finds there began in 1948, and more turned up decades later."
+        }
+      }
+    }
+  ]
+}

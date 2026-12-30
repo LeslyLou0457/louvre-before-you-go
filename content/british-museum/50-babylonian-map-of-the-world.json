@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-babylonian-map-of-the-world",
+    "title": "Babylonian Map of the World",
+    "artist": "Babylonian, from Sippar (Iraq)",
+    "year": "about 6th century BC",
+    "image": "/images/british-museum-babylonian-map-of-the-world.jpg",
+    "imageCredit": "Photo: Osama Shukir Muhammed Amin, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Clay"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-babylonian-map-of-the-world-1",
+      "order": 1,
+      "title": "The world on a clay tablet",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This small clay tablet from Sippar, from about the 6th century BC, holds the oldest known map of the world. The Babylonians drew the world as a disc ringed by a \"bitter river\", with Babylon and the Euphrates in the middle and triangular regions beyond the water. Text above the map tells how the god Marduk created the world and names Utnapishtim, the hero who survived the flood. It pictures the world as they imagined it, not a map for travel.",
+      "sources": [
+        "https://www.livescience.com/archaeology/babylonian-map-of-the-world-the-oldest-known-map-of-the-ancient-world",
+        "https://www.cnn.com/style/article/cartography-in-the-21st-century/index.html",
+        "https://en.wikipedia.org/wiki/Babylonian_Map_of_the_World"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small clay tablet was found at Sippar, an ancient Babylonian city in today's Iraq. It dates from about the 6th century BC and holds the oldest known map of the world.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Forget phones and atlases. This is the whole world, as a Babylonian saw it, pressed into a lump of clay."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at the round world. What rings it all the way around?",
+          "choices": [
+            {
+              "label": "A wall of mountains",
+              "next": "b1a"
+            },
+            {
+              "label": "A ring of water, the \"bitter river\"",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Nothing: the world just ends",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The pointed shapes lie beyond the ring.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Triangles stick out from the edge like peaks.",
+            "truth": "A ring of water circles the world; the triangular regions lie beyond it.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The Babylonians drew the world as a disc surrounded by water, labelled the \"bitter river\" or salt sea.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Look again: two circles run round the edge.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The clay is broken around the edges.",
+            "truth": "The disc is ringed by water, the \"bitter river\".",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the mapmaker put in the middle of the world?",
+          "choices": [
+            {
+              "label": "Babylon and the river Euphrates",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Sippar, where the tablet was found",
+              "next": "b2b"
+            },
+            {
+              "label": "A portrait of the god Marduk",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Euphrates runs down the middle, with the city of Babylon on it. Cuneiform labels name the places.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Found there, but not the centre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tablet comes from Sippar.",
+            "truth": "The middle of the map holds Babylon and the Euphrates.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Marduk is in the text, not the picture.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The writing above the map is about Marduk.",
+            "truth": "The map's centre holds Babylon and the Euphrates.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Above the map is a block of writing. What does it tell?",
+          "choices": [
+            {
+              "label": "Directions for travellers",
+              "next": "b3a"
+            },
+            {
+              "label": "The price of the land shown",
+              "next": "b3b"
+            },
+            {
+              "label": "How the god Marduk created the world",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It is not a guide for trips.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sits right above a map.",
+            "truth": "The text tells how the god Marduk created the world.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a deal: a story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The writing fills the tablet in tidy rows.",
+            "truth": "It describes Marduk's creation of the world and its animals.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The text describes Marduk's creation of the world and names more than a dozen animals he made.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The text names a famous hero who survived a great flood. Who?",
+          "choices": [
+            {
+              "label": "Marduk",
+              "next": "b4a"
+            },
+            {
+              "label": "Utnapishtim",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "No one: the text lists only animals",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Marduk is the god of the creation story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Marduk is named in the same text.",
+            "truth": "The flood survivor is Utnapishtim.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Utnapishtim is the hero who survived the flood in Babylonian legend. He is one of the famous figures the text names.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Animals, yes, but famous figures too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The text names more than a dozen animals.",
+            "truth": "It also names famous figures, among them Utnapishtim, who survived the flood.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Could a Babylonian use this map to plan a journey?",
+          "choices": [
+            {
+              "label": "No: it shows the world as they imagined it",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes: it is drawn carefully to scale",
+              "next": "b5b"
+            },
+            {
+              "label": "Yes: it was a sailors' chart",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. It mixes real places with belief: a ring of \"bitter river\", far regions beyond it, and a creation story on top. It is a picture of the world, not a plan for a trip."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It is a picture of the world, not a survey.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The circles are neat and the places are labelled.",
+            "truth": "It shows the world as the Babylonians imagined it, not to scale.",
+            "evidence": "CNN; Live Science; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Water rings it, but no one sailed by it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rivers and a sea are drawn on it.",
+            "truth": "It is a picture of the known world, mixed with myth.",
+            "evidence": "CNN; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
