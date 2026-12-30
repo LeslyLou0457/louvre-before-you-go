@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-suffragette-defaced-penny",
+    "title": "Suffragette-defaced penny",
+    "artist": "Britain",
+    "year": "penny of 1903, defaced in the early 20th century",
+    "image": "/images/british-museum-suffragette-defaced-penny.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · public domain",
+    "medium": "Bronze"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-suffragette-defaced-penny-1",
+      "order": 1,
+      "title": "Votes for Women, in your pocket",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A campaigner hammered the words \"Votes for Women\" across King Edward VII's head on this 1903 bronze penny, one letter at a time with metal punches. Pennies were big enough to carry a readable message, and too cheap and too numerous for the Bank of England to withdraw, so a stamped penny could keep passing from hand to hand.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode95/",
+        "https://en.wikipedia.org/wiki/Suffragette_penny"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "An ordinary British penny from 1903, with King Edward VII in profile. Then someone hammered a message right across his face: VOTES FOR WOMEN.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Small coin, big message. And right across the king's face, too."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did campaigners choose pennies for their message?",
+          "choices": [
+            {
+              "label": "Pennies were made of silver, so people kept them",
+              "next": "b1a"
+            },
+            {
+              "label": "They were big enough to read, and too cheap to be recalled",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Only women used pennies",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. Pennies were bronze and cheap, which was the point.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like a precious old coin.",
+            "truth": "Bronze pennies were too cheap and common to be withdrawn.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The letters showed clearly, and it was not practical for the banks to take low-value bronze pennies out of circulation.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. Everyone used pennies; that was the point.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The message is about women.",
+            "truth": "Large, low-value bronze pennies could carry a message and stay in use.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How were the letters put on the coin?",
+          "choices": [
+            {
+              "label": "Engraved by the Royal Mint",
+              "next": "b2a"
+            },
+            {
+              "label": "Painted on",
+              "next": "b2b"
+            },
+            {
+              "label": "Hammered in by hand, letter by letter, with metal punches",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. This was done by protesters, not by the state.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The letters are stamped into the metal.",
+            "truth": "Someone hammered them in by hand, with metal punches.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "These letters are punched into the metal.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The letters look rough.",
+            "truth": "Each letter was hammered in with a punch.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. One punch for each letter, struck with a hammer. The result is wobbly and crude.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which side of the coin did they stamp?",
+          "choices": [
+            {
+              "label": "The side with the king's head",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The side with Britannia",
+              "next": "b3b"
+            },
+            {
+              "label": "Both sides equally",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The words run right over King Edward VII's face."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Britannia's side was left alone. The words go over the king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Britannia is a woman.",
+            "truth": "The message is stamped across the king's head.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. Only the king's side carries the words.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Coins have two sides to use.",
+            "truth": "The words run across the king's head.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-rosetta-stone",
+    "title": "Rosetta Stone",
+    "artist": "Egypt, Ptolemaic period",
+    "year": "196 BC",
+    "image": "/images/british-museum-rosetta-stone.jpg",
+    "imageCredit": "Photo: Hans Hillewaert, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Granodiorite",
+    "dimensions": "112.3 × 75.7 × 28.4 cm"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-rosetta-stone-1",
+      "order": 1,
+      "title": "Three scripts, one message",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Rosetta Stone is a broken slab carrying one decree of Egyptian priests, issued in 196 BC for the boy-king Ptolemy V, written three times: in hieroglyphs, in Demotic and in Greek. Found by French soldiers in 1799 and handed to the British in 1801, it gave scholars a way in: Thomas Young found the name Ptolemy in the hieroglyphs, and by 1822 Champollion saw that the signs record sounds as well as pictures.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode33/",
+        "https://en.wikipedia.org/wiki/Rosetta_Stone",
+        "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This dark, broken slab was carved in Egypt in 196 BC. It carries a decree of Egyptian priests honoring the young king Ptolemy V, a year after his coronation. Its edges are broken: it was once part of a larger stone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It looks like a gray tombstone, but this is the most visited object in the whole museum. Lean in and look at the writing."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The same decree is written three times, one block above another. In which scripts?",
+          "choices": [
+            {
+              "label": "Hieroglyphs, Greek and Latin",
+              "next": "b1a"
+            },
+            {
+              "label": "Hieroglyphs, Demotic and Greek",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Three secret codes of the priests",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Two of three. The third is Egyptian, not Latin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Latin was the language of Rome, which later ruled Egypt.",
+            "truth": "Hieroglyphs at the top, Demotic in the middle, Greek at the bottom.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Hieroglyphs on top, then Demotic, the everyday Egyptian script, and Greek at the bottom, the language of the government.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Only one block was a priests' script.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hieroglyphs were by then read only by priests in the temples.",
+            "truth": "Two are forms of Egyptian, hieroglyphs and Demotic, and the third is ordinary Greek.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The young king needed the priests' support. What did this decree give them?",
+          "choices": [
+            {
+              "label": "A new temple in Alexandria for every priest",
+              "next": "b2a"
+            },
+            {
+              "label": "The right to choose the next king",
+              "next": "b2b"
+            },
+            {
+              "label": "Tax breaks, and the right to meet at Memphis, not Alexandria",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Alexandria comes into it, but the other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Alexandria was the Ptolemies' capital.",
+            "truth": "The priests no longer had to travel to Alexandria; they could meet at Memphis.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. They crowned him, but they did not choose kings.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The priests did give Ptolemy his full Egyptian coronation at Memphis.",
+            "truth": "The decree gave them tax breaks and let them meet at Memphis.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A dry text about tax: the priests got concessions, and a deal that kept the young king on his throne.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "The stone was later moved to the town of Rashid, which Europeans called Rosetta. In 1799, during Napoleon's invasion of Egypt, French soldiers rebuilding defences there dug it up. In 1801 the defeated French had to hand it to the British.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "English words are painted on the stone's sides. What do they say?",
+          "choices": [
+            {
+              "label": "\"Captured in Egypt by the British Army in 1801\"",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "\"Found by French soldiers, 1799\"",
+              "next": "b3b"
+            },
+            {
+              "label": "\"A gift from the people of Egypt\"",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes, and on the other side: \"Presented by King George III\". A trophy of the war between Britain and France.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The French found it, but the paint is British.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The French did dig it up in 1799.",
+            "truth": "The words record its capture by the British army in 1801 and the gift by King George III.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No one asked Egypt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums often show gifts with a dedication.",
+            "truth": "It passed from the French to the British army under the 1801 surrender at Alexandria.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The English scientist Thomas Young found one royal name in the hieroglyphs. Whose?",
+          "choices": [
+            {
+              "label": "Napoleon's",
+              "next": "b4a"
+            },
+            {
+              "label": "Ramesses'",
+              "next": "b4b"
+            },
+            {
+              "label": "Ptolemy's",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He brought the stone to light, but he is not on it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His invasion is part of the stone's story.",
+            "truth": "The name Young read was Ptolemy's, the king the decree honors.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Ramesses was read later, and not on this stone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the most famous pharaoh of all.",
+            "truth": "In 1823 Champollion read Ramesses in older inscriptions at Abu Simbel; Young's name on the stone was Ptolemy.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. A group of signs, repeated and set apart, wrote the sounds of \"Ptolemy\". A crucial first step, but Young could get no further.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "By 1822 the French scholar Jean-François Champollion had cracked it. What did he understand?",
+          "choices": [
+            {
+              "label": "Each sign stands for a whole idea, like a little picture",
+              "next": "b5a"
+            },
+            {
+              "label": "The signs record sounds of the Egyptian language, not only pictures",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Only foreign names were spelled with sound signs",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "That was the old belief, and it kept everyone stuck.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hieroglyphs look like pictures, and ancient writers stressed that.",
+            "truth": "The signs are pictures and sounds at once.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Sound signs and picture signs work together, and they were used for Egyptian words too, not only foreign names. Ancient Egypt could be read again."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "That was where the breakthrough began, not where it ended.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ptolemy, a Greek name, was the first word read.",
+            "truth": "Champollion showed that sound signs were also used for native Egyptian words.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

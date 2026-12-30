@@ -1,0 +1,185 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-battersea-shield",
+    "title": "Battersea Shield",
+    "artist": "Iron Age Britain; found in the River Thames, London",
+    "year": "about 350–50 BC",
+    "image": "/images/british-museum-battersea-shield.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Bronze",
+    "dimensions": "77.7 cm long"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-battersea-shield-1",
+      "order": 1,
+      "title": "A shield for the river",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Battersea Shield is the bronze facing of an Iron Age shield made in Britain around 350–50 BC; its wooden or leather body is lost. It was pulled from the Thames and bought by the British Museum in 1857. It shows no sign of use in battle, and it may have been placed in the river on purpose as an offering. Its 27 small roundels are filled with red glass.",
+      "sources": [
+        "https://www.livescience.com/archaeology/battersea-shield-a-2-000-year-old-celtic-shield-that-may-have-been-sacrificed-in-a-ritual-in-the-river-thames",
+        "https://en.wikipedia.org/wiki/Battersea_Shield"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This is only the bronze front of a shield. Its body, of wood or leather, has rotted away. It came out of the River Thames at Battersea, and the British Museum bought it in 1857.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Look at all those swirls. Who throws something this beautiful into a river?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Was this shield used in battle?",
+          "choices": [
+            {
+              "label": "Yes, it is covered in sword cuts",
+              "next": "b1a"
+            },
+            {
+              "label": "Yes, by Roman soldiers",
+              "next": "b1b"
+            },
+            {
+              "label": "Probably not: it shows no signs of use",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No battle damage has been found.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a shield, made for war.",
+            "truth": "It shows no sign of being used in battle.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is Iron Age British work, not Roman, and it shows no battle damage.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is about 2,000 years old.",
+            "truth": "It was made in Britain and shows no sign of use.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Right. There is no sign of battle damage.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How might it have ended up in the Thames?",
+          "choices": [
+            {
+              "label": "Placed there on purpose, perhaps as an offering",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Thrown away as scrap metal",
+              "next": "b2b"
+            },
+            {
+              "label": "Dropped by a Victorian collector",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Perhaps. It may have been given to the river deliberately. No one knows for sure.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a fine object with no sign of use. An offering is one idea.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was found in a river.",
+            "truth": "It may have been placed in the river on purpose, as an offering.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. It is Iron Age; it was found in the river in the 1850s.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum got it in 1857.",
+            "truth": "It is an Iron Age shield, found in the river.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What fills its 27 small round studs?",
+          "choices": [
+            {
+              "label": "Rubies",
+              "next": "b3a"
+            },
+            {
+              "label": "Red glass",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Red paint",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No gemstones. The red is glass.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The red spots look like jewels.",
+            "truth": "They hold red glass.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Each little bronze roundel holds a filling of red glass."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not paint. It is red glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The red is very even.",
+            "truth": "The roundels are filled with red glass.",
+            "evidence": "Wikipedia; Live Science."
+          }
+        }
+      }
+    }
+  ]
+}

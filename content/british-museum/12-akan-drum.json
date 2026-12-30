@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-akan-drum",
+    "title": "Akan drum",
+    "artist": "Akan, West Africa; found in Virginia",
+    "year": "early 18th century",
+    "image": "/images/british-museum-akan-drum.jpg",
+    "imageCredit": "Photo: Johnbod, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Wood, deer hide and plant fibre"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-akan-drum-1",
+      "order": 1,
+      "title": "A drum that crossed the Atlantic",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Akan drum was made in West Africa in the early 1700s and taken to Virginia, almost certainly on a slave ship; enslaved people could carry nothing, so a crew member or an African chief's son probably brought it. On board, drums were used to make captives \"dance\". Hans Sloane had it sent to London, and it came to the British Museum with his founding collection. Labelled a Native American drum, it was recognised as African in 1906, and in the 1970s Kew Gardens confirmed its wood is African.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode86/",
+        "https://en.wikipedia.org/wiki/Akan_Drum"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This drum was made in West Africa in the early 1700s, probably for a musician in a chief's orchestra. Then it crossed the Atlantic to Virginia, and from there it went to London, to the collector Sir Hans Sloane.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. This drum is too fragile to play now. But it has crossed three continents, and it has a lot to say."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Until 1906, what did the British Museum think the drum was?",
+          "choices": [
+            {
+              "label": "A drum from Jamaica",
+              "next": "b1a"
+            },
+            {
+              "label": "A drum made in England for the colonists",
+              "next": "b1b"
+            },
+            {
+              "label": "A Native American drum",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Sloane knew Jamaica well, but this drum came from Virginia.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sloane had been to Jamaica and heard enslaved people play music there.",
+            "truth": "It was collected in Virginia and labelled a Native American drum.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Nothing about it is English.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was found in Virginia, an English colony.",
+            "truth": "Its wood is African, and for years the museum called it Native American.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Sloane's collectors thought Native Americans made it, and the label stayed until museum curators saw in 1906 that it must be African.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In the 1970s, what finally proved the drum was African?",
+          "choices": [
+            {
+              "label": "Its wood comes from African trees",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Its skin is from an African antelope",
+              "next": "b2b"
+            },
+            {
+              "label": "A maker's name carved on the side",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Experts from Kew Gardens identified the wood: it grows in West Africa, as do the plants used for its pegs and cords.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The skin is deer hide, and it was not the proof.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A drumskin is the first thing you see.",
+            "truth": "Kew Gardens identified the wood as African; the skin is deer hide.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No name. The carving is decoration.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The sides really are carved, with striped bands.",
+            "truth": "The proof came from the wood, identified with help from Kew Gardens.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Enslaved people were taken across the Atlantic with nothing of their own. So this drum was probably carried by someone else: a member of the crew, or perhaps the son of an African chief who had sold captives to the traders.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why would slave traders carry a drum on board?",
+          "choices": [
+            {
+              "label": "For a chief's orchestra waiting in America",
+              "next": "b3a"
+            },
+            {
+              "label": "To make captives dance on deck",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "As a gift for Sloane's new museum",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Orchestra, yes, but that was its life in Africa.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The drum was probably made for a chief's orchestra.",
+            "truth": "On the ships, drums were used to force captives to dance.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes, and this is a hard truth. Traders called it \"dancing the slaves\": captives were forced to dance on deck to keep them healthy."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The museum did not exist yet. Sloane got the drum later, in Virginia.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The drum did end up in Sloane's collection, the heart of the British Museum.",
+            "truth": "It was collected in Virginia for Sloane, and his collection was bought for the nation in 1753.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

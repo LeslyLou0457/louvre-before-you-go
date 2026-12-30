@@ -1,0 +1,283 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hoa-hakananai-a",
+    "title": "Hoa Hakananai'a",
+    "artist": "Rapa Nui (Easter Island)",
+    "year": "About AD 1200",
+    "image": "/images/british-museum-hoa-hakananai-a.jpg",
+    "imageCredit": "Photo: James Miles, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Basalt",
+    "dimensions": "Height 2.42 m"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hoa-hakananai-a-1",
+      "order": 1,
+      "title": "The friend from Rapa Nui",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Hoa Hakananai'a is a moai, one of the great stone statues of Rapa Nui (Easter Island), made around AD 1200 as a home for an ancestor. Centuries later islanders carved his back with the signs of the Birdman cult: birdmen, a sooty tern and dance paddles, for a yearly race to bring back the first tern's egg. A British navy ship took him in 1868, Queen Victoria gave him to the museum, and in 2018 the people of Rapa Nui came to London to ask for him back.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode70/",
+        "https://en.wikipedia.org/wiki/Hoa_Hakananai%27a",
+        "https://commons.wikimedia.org/wiki/File:Angled_View_of_the_Hoa_Hakananai%27a_Statue.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This giant comes from Rapa Nui, Easter Island, far out in the Pacific Ocean. His name, Hoa Hakananai'a, has been translated in several ways: hidden friend, or lost or stolen friend.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand in front of him first and meet those deep, hollow eyes. Then walk all the way around. His back holds a second story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Islanders raised hundreds of statues like him. What were they for?",
+          "choices": [
+            {
+              "label": "Portraits of the chiefs who ruled at the time",
+              "next": "b1a"
+            },
+            {
+              "label": "Homes for the spirits of ancestors",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Statues of gods from across the sea",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A person, yes, but not a living ruler.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Each statue has its own human face.",
+            "truth": "The statues stood for ancestors, whose spirits could come and dwell in them.",
+            "evidence": "A History of the World (BBC and British Museum); CNN; Smithsonian Magazine."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A stone being that an ancestor's spirit could visit and live in, to watch over the living.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were made on the island, for the island's own dead.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Their faces look like no ordinary person.",
+            "truth": "They honored the islanders' own ancestors.",
+            "evidence": "A History of the World (BBC and British Museum); CNN."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Now look at his back. What is carved there?",
+          "choices": [
+            {
+              "label": "Two birdmen, a small bird and ceremonial paddles",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "One large bird with spread wings",
+              "next": "b2b"
+            },
+            {
+              "label": "Long hair falling down his back",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Two birdmen face each other below a seabird, a sooty tern, with dance paddles on either side: the signs of the Birdman cult.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There is a bird, but it is small, and it has company.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Birds are the theme of the whole carving.",
+            "truth": "Two birdmen, a small bird above them and dance paddles.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No hair: pictures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From a distance the low, small carving looks like a pattern.",
+            "truth": "The carvings show symbols of the Birdman cult.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Were the carvings on the back made together with the statue?",
+          "choices": [
+            {
+              "label": "Yes, by the same carvers, as one design",
+              "next": "b3a"
+            },
+            {
+              "label": "No, they were added by European sailors",
+              "next": "b3b"
+            },
+            {
+              "label": "No, they were added later, for the Birdman cult",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The two sides look nothing alike.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is one block of stone.",
+            "truth": "The back was carved later, for a new religion on the island.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Added later, yes, but by islanders.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Much of his later story involves the British ship that took him.",
+            "truth": "Islanders carved them, for their own Birdman cult.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. When the age of the great statues ended, he was not abandoned: he was moved, kept in a house, and given new carvings for a new cult.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In the Birdman cult, men competed every year. To do what?",
+          "choices": [
+            {
+              "label": "Bring back the first egg of the sooty tern",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Carve the tallest statue",
+              "next": "b4b"
+            },
+            {
+              "label": "Catch the largest bird",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The first man home with an egg from the migrating terns won, and held sacred power for a year.",
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "By then the island had stopped making the giants.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The island is famous for its statues.",
+            "truth": "The contest was a race for the first tern's egg.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Birds, yes, but the prize was an egg.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The cult is all about birds.",
+            "truth": "The winner was the first to bring back a sooty tern's egg.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In 1868 the crew of a British navy ship, HMS Topaze, took him away from the island. The Rapa Nui people say he was taken without permission.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In England, who passed him on to the British Museum?",
+          "choices": [
+            {
+              "label": "The ship's captain, as a gift from his own collection",
+              "next": "b5a"
+            },
+            {
+              "label": "Queen Victoria",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "The people of Rapa Nui, as a loan",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "The captain brought him, but did not give him to the museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The captain chose to take him.",
+            "truth": "He went to Queen Victoria, who gave him to the museum.",
+            "evidence": "Wikipedia; Smithsonian Magazine."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. He was offered to the queen, who passed him to the British Museum in 1869. In 2018 the governor of Rapa Nui came to London to ask for him back."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He came from Queen Victoria, not as a loan from the islanders.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A loan was discussed in 2018.",
+            "truth": "Queen Victoria gave him to the museum; the islanders asked for his return in 2018.",
+            "evidence": "Wikipedia; CNN."
+          }
+        }
+      }
+    }
+  ]
+}

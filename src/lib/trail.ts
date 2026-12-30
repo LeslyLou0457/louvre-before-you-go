@@ -83,6 +83,17 @@ export const TRAILS: Record<string, readonly string[]> = {
     "met-young-woman-with-a-water-pitcher-1",
     "met-wheat-field-with-cypresses-1",
   ],
+  // Five of the British Museum's best-known works, all from its own "A History of the World in 100 Objects"
+  // (30 Dec 2026, my pick, the product owner's to change), in walking order on the ground floor: Room 4
+  // (Egyptian sculpture), Room 10b (Assyria), Room 18 (Parthenon), Room 24 (Living and Dying), then up to
+  // Room 41 (Sutton Hoo). No close-up rounds for now.
+  "british-museum": [
+    "british-museum-rosetta-stone-1",
+    "british-museum-lachish-reliefs-1",
+    "british-museum-parthenon-metope-centaur-and-lapith-1",
+    "british-museum-hoa-hakananai-a-1",
+    "british-museum-sutton-hoo-helmet-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {

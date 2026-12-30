@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-kakiemon-elephants",
+    "title": "Kakiemon elephants",
+    "artist": "Kakiemon-style workshop, Arita, Japan",
+    "year": "second half of the 17th century",
+    "image": "/images/british-museum-kakiemon-elephants.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Porcelain with enamel colours"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-kakiemon-elephants-1",
+      "order": 1,
+      "title": "Elephants from imagination",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These two Japanese porcelain elephants were made in the Kakiemon style at Arita in the later 17th century, with a milky-white glaze and red, blue and yellow enamels, by potters who had never seen an elephant. Japan could sell porcelain like this to Europe because Chinese exports collapsed in the wars after the fall of the Ming. The Dutch East India Company shipped it, and European factories soon copied the style.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode79/",
+        "https://en.wikipedia.org/wiki/Kakiemon_elephants_(British_Museum)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two porcelain elephants from Japan, with trunks and tusks, milky-white bodies and patches of red, blue and yellow enamel. In the 17th century, Europeans paid a fortune for figures like these.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. They look so cheerful. But something about them is a little bit off. Look closely."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Had their maker ever seen a real elephant?",
+          "choices": [
+            {
+              "label": "Yes, in the Shogun's palace",
+              "next": "b1a"
+            },
+            {
+              "label": "Yes, on a voyage to India",
+              "next": "b1b"
+            },
+            {
+              "label": "No. The maker had to imagine it",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. Elephants were not seen in Japan then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The trunk and tusks look right.",
+            "truth": "The potters had never seen one and imagined it.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The ears are like an Asian elephant's, but the maker had never seen one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The ears look like those of an Asian elephant.",
+            "truth": "The potter was imagining an animal he had never seen.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Right. Elephants were not seen in Japan then, so the potters had to imagine them. The ears are an Asian elephant's; the eyes look Japanese.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why could Japan suddenly sell so much porcelain to Europe?",
+          "choices": [
+            {
+              "label": "Chinese porcelain exports collapsed after the Ming fell",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Japan had invented porcelain",
+              "next": "b2b"
+            },
+            {
+              "label": "Europe had banned Chinese goods",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In the chaos after the fall of the Ming dynasty, Chinese supply dried up, and Japanese potters stepped in.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. China is the home of porcelain.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "These are fine Japanese porcelain.",
+            "truth": "Japan stepped in when Chinese exports collapsed.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No ban. China simply could not supply.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Japanese porcelain filled Chinese porcelain's place.",
+            "truth": "Chinese production collapsed in the wars at the end of the Ming.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who carried porcelain like this from Japan to Europe?",
+          "choices": [
+            {
+              "label": "Japanese merchants sailing west",
+              "next": "b3a"
+            },
+            {
+              "label": "The Dutch East India Company",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The British Museum's own collectors",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. A European company did the shipping.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The elephants were made in Japan.",
+            "truth": "The Dutch East India Company shipped Kakiemon ware to Europe.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Its ships carried Japanese porcelain to Amsterdam.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. The trade was Dutch.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The elephants are in London now.",
+            "truth": "The Dutch East India Company carried the porcelain to Europe.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did European potters do next?",
+          "choices": [
+            {
+              "label": "Refused to buy Japanese porcelain",
+              "next": "b4a"
+            },
+            {
+              "label": "Taught the Japanese to make porcelain",
+              "next": "b4b"
+            },
+            {
+              "label": "Copied the Kakiemon style",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite. They bought it in quantity.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Europe soon made its own porcelain.",
+            "truth": "They copied the Kakiemon style.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No. Europe did not teach Japan; it learned from Japan.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures were made for European buyers.",
+            "truth": "Europeans copied Kakiemon porcelain.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. In the 18th century, European porcelain began to copy the Kakiemon style."
+        }
+      }
+    }
+  ]
+}

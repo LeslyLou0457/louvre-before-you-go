@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-holy-thorn-reliquary",
+    "title": "Holy Thorn Reliquary",
+    "artist": "Paris, made for John, Duke of Berry",
+    "year": "late 14th century",
+    "image": "/images/british-museum-holy-thorn-reliquary.jpg",
+    "imageCredit": "Photo: Kotomi Yamamura, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Gold, enamel, rubies, pearls, sapphires and rock crystal",
+    "dimensions": "About 30 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-holy-thorn-reliquary-1",
+      "order": 1,
+      "title": "A theatre for the end of the world",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Holy Thorn Reliquary is a gold and jewelled case made in Paris for John, Duke of Berry, to hold one thorn believed to come from Christ's Crown of Thorns, a gift from the French royal relic. Its front shows the Last Judgement. In Vienna in the 1860s a dealer sent back a forgery and kept the original, which later came to the British Museum in Ferdinand de Rothschild's Waddesdon Bequest.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode66/",
+        "https://en.wikipedia.org/wiki/Holy_Thorn_Reliquary"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This gold case is about 30 cm high. Behind a pane of rock crystal, on a big sapphire, stands one long thorn. Its label says it comes from the crown of Jesus Christ.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. All this gold, all these jewels, for one little thorn. It must have mattered enormously."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What scene fills the front of the reliquary?",
+          "choices": [
+            {
+              "label": "The end of the world and the Last Judgement",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The birth of Jesus in Bethlehem",
+              "next": "b1b"
+            },
+            {
+              "label": "The crowning of a French king",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Angels blow trumpets, the dead rise from their coffins, God sits at the top and Christ shows his wounds.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No figures of a baby here. It is the end of time, not the beginning.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are angels, and a lot of gold.",
+            "truth": "The front shows the Last Judgement and the dead rising from their graves.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. The figure enthroned at the top is God the Father.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made for a French royal prince.",
+            "truth": "It shows the Last Judgement, with God the Father at the top.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did the Duke of Berry get his thorn?",
+          "choices": [
+            {
+              "label": "He brought it back from a crusade",
+              "next": "b2a"
+            },
+            {
+              "label": "He bought it in Constantinople",
+              "next": "b2b"
+            },
+            {
+              "label": "As a gift of a thorn from the French royal Crown of Thorns",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No. It came from the French kings' own relic in Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Crown of Thorns had come from the East, from Constantinople.",
+            "truth": "French kings gave single thorns from their Crown of Thorns as gifts.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Close: the Crown itself came from Constantinople, but King Louis IX acquired it, long before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Crown of Thorns really did come from Constantinople.",
+            "truth": "Louis IX acquired the Crown; later kings gave single thorns as gifts.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. King Louis IX had acquired the Crown in the 13th century. A single thorn was the most precious gift a French king could make.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What happened to the reliquary in Vienna in the 1860s?",
+          "choices": [
+            {
+              "label": "It was melted down for its gold",
+              "next": "b3a"
+            },
+            {
+              "label": "A dealer sent to restore it returned a fake and kept the real one",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was stolen during a war",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It survived. Something sneakier happened.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of pure gold.",
+            "truth": "A dealer sent to restore it returned a fake and kept the original.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The emperors' treasury in Vienna got a forgery back, and the original went on the market.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No war. It was a restorer's fraud.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It left the Habsburg treasury for good.",
+            "truth": "The restorer swapped it for a copy.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the real one reach the British Museum?",
+          "choices": [
+            {
+              "label": "Ferdinand de Rothschild left it to the museum",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The museum bought it from Vienna",
+              "next": "b4b"
+            },
+            {
+              "label": "The Duke of Berry's heirs gave it",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. It came in 1898 as part of his Waddesdon Bequest."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No. Vienna still thought it had the real one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It had belonged to the Habsburg emperors in Vienna.",
+            "truth": "The Rothschilds bought the original; Ferdinand de Rothschild bequeathed it in 1898.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. It passed through many hands first, including the Habsburg treasury.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His coat of arms is on it.",
+            "truth": "It came with the Waddesdon Bequest of Ferdinand de Rothschild in 1898.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

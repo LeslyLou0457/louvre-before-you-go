@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hoxne-pepper-pot",
+    "title": "Hoxne pepper pot",
+    "artist": "Roman Britain, from Hoxne, Suffolk",
+    "year": "4th–5th century AD",
+    "image": "/images/british-museum-hoxne-pepper-pot.jpg",
+    "imageCredit": "Photo: via Wikimedia Commons · CC0",
+    "medium": "Silver, partly gilded"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hoxne-pepper-pot-1",
+      "order": 1,
+      "title": "A lady full of pepper",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Hoxne pepper pot is a silver, partly gilded pepper pot in the shape of a rich, educated Roman lady holding a scroll. Turning a disc in its base opens holes to fill it or to sprinkle the spice. It is part of the Hoxne Hoard, buried in Suffolk as Roman rule in Britain ended and found in 1992 by Eric Lawes with a metal detector while he was looking for a lost hammer. The newest coins in the hoard show it was buried after AD 407.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode40/",
+        "https://en.wikipedia.org/wiki/Hoxne_Hoard"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1992 Eric Lawes went into a field in Suffolk with his metal detector to look for a lost hammer. He found silver spoons, gold jewellery and thousands of Roman coins. Archaeologists lifted the treasure out in blocks of earth.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. And yes, they found the hammer too."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How do you get the pepper out?",
+          "choices": [
+            {
+              "label": "Lift off her hairdo like a lid",
+              "next": "b1a"
+            },
+            {
+              "label": "Shake it through holes in her hair",
+              "next": "b1b"
+            },
+            {
+              "label": "Turn a disc in the base to open its holes",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Her hair is just very fancy. The opening is underneath.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her piled-up hairdo looks like it could be a lid.",
+            "truth": "A disc in the base turns to open or close holes.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "You do shake it, but the holes are in the base.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "You really do shake it over the food.",
+            "truth": "The holes are in the base, opened by turning a disc.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Turn it to close the pot, open it fully to fill it, or half open to sprinkle.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the scroll in her hand tell us?",
+          "choices": [
+            {
+              "label": "She is educated as well as rich",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "She is a goddess holding a holy text",
+              "next": "b2b"
+            },
+            {
+              "label": "She is a shopkeeper with a bill for pepper",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The scroll shows learning, and her clothes and jewellery show wealth.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She is grand, but she is a wealthy lady, not a goddess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is finely dressed, with jewels and an elaborate hairdo.",
+            "truth": "She is a rich Roman lady, and the scroll marks her as educated.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A fun idea for a pepper pot, but the scroll shows learning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a pepper pot, after all.",
+            "truth": "The scroll suggests education as well as wealth.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do we know when the hoard was buried?",
+          "choices": [
+            {
+              "label": "By the style of her hairdo",
+              "next": "b3a"
+            },
+            {
+              "label": "From the newest coins in the hoard",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A date engraved on one of the objects",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Her hair is fashionable, but it is the coins that date the hoard.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her elaborate hairdo is very much of its time.",
+            "truth": "The newest coins in the hoard show it was buried after AD 407.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The newest coins show it was buried after AD 407, just as Roman rule in Britain was ending."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Names are engraved on some objects, but no dates.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some objects in the hoard do carry engraved names.",
+            "truth": "The coins are what give the date.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

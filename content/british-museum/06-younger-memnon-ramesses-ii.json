@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-younger-memnon-ramesses-ii",
+    "title": "Younger Memnon (Ramesses II)",
+    "artist": "Egypt, from the Ramesseum, Thebes",
+    "year": "About 1250 BC",
+    "image": "/images/british-museum-younger-memnon-ramesses-ii.jpg",
+    "imageCredit": "Photo: Mujtaba Chohan, via Wikimedia Commons · GFDL",
+    "medium": "Granite",
+    "dimensions": "267 × 203 cm"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-younger-memnon-ramesses-ii-1",
+      "order": 1,
+      "title": "Look on my works",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Younger Memnon is the upper half of a colossal granite statue of Ramesses II from his temple at Thebes. Napoleon's men tried and failed to take it in 1798, leaving a hole in the chest; in 1816 Giovanni Belzoni had hundreds of workmen drag it on rollers to the Nile. It inspired Shelley's poem \"Ozymandias\", and it was one of the first works to show Londoners that Egyptian sculpture was great art.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode20/",
+        "https://en.wikipedia.org/wiki/Younger_Memnon"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This giant is the pharaoh Ramesses II, and he is only half there: the upper body of a colossal statue cut from a single block of granite. His legs are still in Egypt.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Stand right under him and look up. He was carved to make people feel small, and three thousand years later it still works."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "See the round hole in his right chest? Where is it thought to come from?",
+          "choices": [
+            {
+              "label": "A socket for a jewel set into his chest",
+              "next": "b1a"
+            },
+            {
+              "label": "Napoleon's men, trying to remove the statue in 1798",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A cannon ball fired in a battle",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a decoration: damage.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a neat, round hole.",
+            "truth": "It is thought to come from French attempts to move the statue in 1798.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The French tried to take it to France and failed. The hole just above the right breast is thought to date from that attempt.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Soldiers, yes, but not shooting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon's army was in Egypt at war.",
+            "truth": "His men drilled it while trying to remove the statue.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In 1816 it finally reached the Nile. How?",
+          "choices": [
+            {
+              "label": "Giovanni Belzoni had hundreds of workmen pull it on rollers",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The French finished the job they had started",
+              "next": "b2b"
+            },
+            {
+              "label": "It was cut into small blocks to carry",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. With ropes, wooden rollers and his own hydraulic know-how, much as it had been brought there 3,000 years before. Then a boat took it on towards London.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They tried in 1798 and gave up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Napoleon's men did try first.",
+            "truth": "Belzoni, working for the British side, moved it in 1816.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It travelled as one great piece.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It weighs about seven tons.",
+            "truth": "Hundreds of workmen dragged the bust whole on rollers.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The statue inspired the poet Shelley. What does his poem call Ramesses?",
+          "choices": [
+            {
+              "label": "Memnon",
+              "next": "b3a"
+            },
+            {
+              "label": "Pharaoh of Pharaohs",
+              "next": "b3b"
+            },
+            {
+              "label": "Ozymandias",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That is the statue's nickname in London, not the poem's name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is right there in the statue's title.",
+            "truth": "In the poem he is Ozymandias.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No: the poem gives him another name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The poem is about a boastful ruler.",
+            "truth": "In the poem he is Ozymandias.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Shelley's Ozymandias is Ramesses II, and the poem was written as the statue was on its way to London.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why did this statue matter so much when it arrived in London?",
+          "choices": [
+            {
+              "label": "Only for its size",
+              "next": "b4a"
+            },
+            {
+              "label": "It showed that great art did not begin with the Greeks",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was the heaviest object in the world",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Its size amazed people, but that was not all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was by far the largest Egyptian sculpture Britain had seen.",
+            "truth": "It also changed how Europeans ranked Egyptian art against Greek art.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Until then Greek art sat at the top. This was among the first Egyptian sculptures to be seen as a work of art, not a curiosity."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Heavy, but no record.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is colossal.",
+            "truth": "Its importance was artistic: it changed how Europeans saw Egyptian sculpture.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

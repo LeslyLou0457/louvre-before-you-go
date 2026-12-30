@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-minoan-bull-leaper",
+    "title": "Minoan bull-leaper",
+    "artist": "Minoan, said to be from Crete",
+    "year": "About 1700–1600 BC",
+    "image": "/images/british-museum-minoan-bull-leaper.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Bronze",
+    "dimensions": "15.5 × 11.4 × 4.7 cm"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-minoan-bull-leaper-1",
+      "order": 1,
+      "title": "Taking the bull by the horns",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Minoan bull-leaper is a small bronze from Bronze Age Crete: a leaper somersaulting over a galloping bull, the only largely complete sculpture of its kind. Arthur Evans built his idea of the leap on it, though the leap may be exaggerated or impossible; modern leapers in France and Spain still vault bulls. It was cast by the lost-wax method, and too little tin in the bronze left parts missing.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode18/",
+        "https://en.wikipedia.org/wiki/Minoan_Bull-leaper"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On the island of Crete, about 3,600 years ago, a people we call the Minoans were fascinated by bulls. This little bronze is the only largely complete sculpture of their famous sport.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It's smaller than a sandwich, so bend down to it. Look how the bull's curve answers the leaper's curve."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the leaper doing?",
+          "choices": [
+            {
+              "label": "Riding on the bull's back",
+              "next": "b1a"
+            },
+            {
+              "label": "Grabbing the horns and somersaulting over the bull",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Wrestling the bull to the ground",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The leaper does pass over the back, but in mid-air.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figure seems to sit on the bull.",
+            "truth": "The leaper has grabbed the horns and is flipping right over.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A full flip over a galloping bull. Arthur Evans, who dug at Knossos, based his whole idea of the leap on this piece.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No fight: an acrobatic leap.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Bull and human are locked together.",
+            "truth": "The leaper flies over the bull's back.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Could anyone really make a leap like this?",
+          "choices": [
+            {
+              "label": "Yes, Minoan leapers did it every day",
+              "next": "b2a"
+            },
+            {
+              "label": "No, bull-leaping is a myth",
+              "next": "b2b"
+            },
+            {
+              "label": "Maybe not quite: the leap may be exaggerated",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Bull-leaping was real, but this exact leap is doubted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings at Knossos show bull-leaping too.",
+            "truth": "Many think this leap is exaggerated, perhaps impossible.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The sport was real, and it still exists.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The leap shown looks impossible.",
+            "truth": "Bull-leaping took place; it is this particular leap that is in doubt.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Scholars ask whether this leap was ever possible. Modern bull-leapers in France and Spain still vault over bulls, and their experience is part of the debate.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How was this bronze made?",
+          "choices": [
+            {
+              "label": "Cast by the lost-wax method",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Hammered out of a flat sheet of metal",
+              "next": "b3b"
+            },
+            {
+              "label": "Carved from a block of green stone",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A wax model is covered in clay and heated; the wax runs out, and molten bronze fills the space it left.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Metal, yes, but poured, not hammered.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The surface looks beaten and uneven.",
+            "truth": "It was cast in a mould by the lost-wax method.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The green is corroded metal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its surface has turned greenish-brown.",
+            "truth": "It is bronze, cast by the lost-wax method.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Parts of the figures are missing. Why, as scientists think?",
+          "choices": [
+            {
+              "label": "Thieves broke off the pieces",
+              "next": "b4a"
+            },
+            {
+              "label": "The bronze had too little tin",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The sculptor left it unfinished",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The flaw was in the metal itself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The missing parts look snapped off.",
+            "truth": "The bronze had too little tin, which made it weak and hard to cast.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Without enough tin the metal did not fill the mould well and stayed weak, so parts were lost."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Something did go wrong in the making, but by accident.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flaws go back to the casting.",
+            "truth": "The mix of metals was poor: too little tin.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

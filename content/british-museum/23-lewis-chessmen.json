@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-lewis-chessmen",
+    "title": "Lewis Chessmen",
+    "artist": "Probably Norway; found on the Isle of Lewis",
+    "year": "12th century",
+    "image": "/images/british-museum-lewis-chessmen.jpg",
+    "imageCredit": "Photo: Andrew Dunn, via Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Walrus ivory and whale teeth"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-lewis-chessmen-1",
+      "order": 1,
+      "title": "Chess on the edge of the world",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Lewis Chessmen are 12th-century chess pieces, mostly of walrus ivory, found on the Isle of Lewis in Scotland in 1831. They were probably made in Norway, perhaps at Trondheim, and brought to Lewis by a merchant. Kings sit with swords, queens rest a cheek on one hand, and some warders bite their shields like berserkers. The pawns are plain slabs. Some pieces were once stained red, where today one side is black.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode61/",
+        "https://en.wikipedia.org/wiki/Lewis_chessmen"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1831 a hoard of chess pieces came to light on the Isle of Lewis, off the west coast of Scotland. Kings sit on thrones with swords across their knees. Queens rest a hand against their cheek.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Look at their faces. Grumpy, worried, wild-eyed. I would not want to play against them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which pieces bite the tops of their shields?",
+          "choices": [
+            {
+              "label": "Some of the warders, the rooks",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The knights on horseback",
+              "next": "b1b"
+            },
+            {
+              "label": "The kings, in a royal rage",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Where we have castles, Lewis has standing warriors, and some chew their shields in battle fury: berserkers.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The knights carry shields, but they don't bite them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The knights hold spears and shields.",
+            "truth": "It is some of the warders, the rooks, who bite their shields.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The kings sit calmly with swords across their knees.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The kings are armed with swords.",
+            "truth": "The shield-biters are warders, the pieces in the rook's place.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Some of the pieces were once stained red. Where our chess sets use black and white, these used red and white. Today they are all a pale, creamy colour.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What do the pawns look like?",
+          "choices": [
+            {
+              "label": "Little foot soldiers with spears",
+              "next": "b2a"
+            },
+            {
+              "label": "Small copies of the warders",
+              "next": "b2b"
+            },
+            {
+              "label": "Plain slabs, like little gravestones",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Every other piece is a person, but not the pawns.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "All the other main pieces are carved as people.",
+            "truth": "The pawns are plain slabs, shaped like small gravestones.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The warders are soldiers; the pawns have no figures at all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The warders are standing foot soldiers.",
+            "truth": "The pawns are simple geometric slabs.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The pawns are the only pieces that are not human figures, just small upright shapes, like gravestones.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did chessmen probably made in Norway end up on Lewis?",
+          "choices": [
+            {
+              "label": "They were made on Lewis itself",
+              "next": "b3a"
+            },
+            {
+              "label": "Probably in a merchant's stock",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Bought in London and shipped north",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That's where they were found, not where most think they were made.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were found on Lewis.",
+            "truth": "They were probably made in Norway and brought to Lewis by a merchant.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is the usual view. A merchant probably brought them, perhaps to sell, and they ended up hidden on the island."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Most are in London now, but they only went there after they were found.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most of them are in the British Museum in London today.",
+            "truth": "They were probably brought to Lewis by a merchant, long before.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

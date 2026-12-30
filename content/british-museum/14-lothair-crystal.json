@@ -1,0 +1,190 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-lothair-crystal",
+    "title": "Lothair Crystal",
+    "artist": "Carolingian, Lotharingia",
+    "year": "855–869 AD",
+    "image": "/images/british-museum-lothair-crystal.jpg",
+    "imageCredit": "Photo: Ashley Van Haeften, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Engraved rock crystal in a later gilt frame",
+    "dimensions": "Crystal about 11.5 cm across"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-lothair-crystal-1",
+      "order": 1,
+      "title": "Innocent blood was saved",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Lothair Crystal is a disc of rock crystal engraved in the 9th century with the Bible story of Susanna, falsely accused by two elders and saved when the young Daniel exposed their lies. Its inscription says a King Lothair of the Franks ordered it, probably Lothair II, who tried to divorce his queen. Scholars still disagree on its message: a lesson in royal justice, a link to that divorce, or both. It was kept for centuries at Waulsort Abbey, and its crack is said to come from being thrown into the River Meuse in 1793.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode53/",
+        "https://en.wikipedia.org/wiki/Lothair_Crystal"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This clear disc is rock crystal, about the size of your palm. Eight tiny scenes are engraved into it, each with a few words of Latin. Its inscription says a king named Lothair, king of the Franks, ordered it to be made.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Read it like a comic strip, round and round. It tells a courtroom drama."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which Bible story do the eight scenes tell?",
+          "choices": [
+            {
+              "label": "Susanna, falsely accused and saved by Daniel",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Daniel in the lions' den",
+              "next": "b1b"
+            },
+            {
+              "label": "A king's coronation",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Two elders falsely accuse Susanna of adultery. She is condemned, until young Daniel questions them, exposes their lies, and she is declared innocent.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Daniel is here, but as the young man who saves Susanna.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Daniel really does appear in the scenes.",
+            "truth": "The crystal tells the story of Susanna and the Elders.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A king is named, but the scenes are a Bible story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The inscription names a king, Lothair.",
+            "truth": "The scenes show Susanna and the Elders, from the Book of Daniel.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Lothair II, king of Lotharingia in northwest Europe, wanted to end his marriage to Queen Theutberga. She was accused of incest. A king, a queen falsely accused: does that sound familiar?",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why might a king order a crystal about a falsely accused wife?",
+          "choices": [
+            {
+              "label": "To celebrate his own wedding day",
+              "next": "b2a"
+            },
+            {
+              "label": "It was surely an apology to his queen",
+              "next": "b2b"
+            },
+            {
+              "label": "Scholars disagree: royal justice, his divorce, or both",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No wedding. The ideas are about justice and his divorce.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A precious crystal sounds like a wedding gift.",
+            "truth": "Scholars read it as a lesson in royal justice, or link it to his divorce.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is one idea, but nobody can prove it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Susanna's story looks so like Theutberga's.",
+            "truth": "A link to the divorce is suggested, but others see a public lesson in justice.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Right, it is still argued. Some see a public message that a king must do justice. Others tie it to Lothair and Theutberga's quarrel.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did the crystal get its crack?",
+          "choices": [
+            {
+              "label": "It split while it was being engraved",
+              "next": "b3a"
+            },
+            {
+              "label": "It was reportedly thrown into a river",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Soldiers smashed it with hammers",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The engraving survived perfectly. The crack came about 900 years later.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The engraving is deep and very fine.",
+            "truth": "The crack is said to date from 1793, when it was thrown into a river.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "That is the story. French revolutionary troops sacked Waulsort Abbey, where it had been kept for centuries, and it was reportedly thrown into the River Meuse."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Soldiers were involved, but no hammers. It came out cracked but whole.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "French revolutionary soldiers really did sack the abbey that kept it.",
+            "truth": "It was reportedly thrown into the River Meuse, which cracked it.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-taino-ritual-seat",
+    "title": "Taíno ritual seat",
+    "artist": "Taíno, Hispaniola (today's Dominican Republic)",
+    "year": "13th–15th century, before Columbus",
+    "image": "/images/british-museum-taino-ritual-seat.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Lignum vitae wood and gold"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-taino-ritual-seat-1",
+      "order": 1,
+      "title": "A seat between worlds",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Taíno duho, carved from lignum vitae before Columbus reached the Caribbean, was a chief's ceremonial seat in the shape of a male figure on all fours, with gold on the head. Seated on it, a chief took a hallucinogenic drug called cohoba to reach the world of the spirits. After the Spanish arrived, many Taíno died of European diseases or were enslaved.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode65/",
+        "https://en.wikipedia.org/wiki/Ta%C3%ADno_ritual_seat"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small seat was carved by the Taíno people of the Caribbean before Columbus arrived. Look at the front: a goggle-eyed face, with gold set into it.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. That face is staring at me. I'm not sure I'd dare sit down."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose seat was this?",
+          "choices": [
+            {
+              "label": "A child's, for everyday sitting",
+              "next": "b1a"
+            },
+            {
+              "label": "A chief's",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A Spanish governor's",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is small, but it was a seat of power, not a toy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small and low.",
+            "truth": "Seats like this, called duhos, belonged to chiefs.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A duho was a seat of power, owned by a Taíno chief.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. It is a Taíno seat, made before the Spanish came.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It ended up in a European collection.",
+            "truth": "It was a Taíno chief's seat, made before Columbus.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the seat carved to look like?",
+          "choices": [
+            {
+              "label": "A turtle",
+              "next": "b2a"
+            },
+            {
+              "label": "A canoe",
+              "next": "b2b"
+            },
+            {
+              "label": "A male figure on all fours",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The low curved back looks shell-like, but it is a male figure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is low, with a broad curved back.",
+            "truth": "It is carved as a male figure on all fours.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. It has four legs and a face: it is a figure.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The long curved shape.",
+            "truth": "The seat is a male figure on all fours.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. His arms and legs are the seat's legs, and he is carved as male underneath. The chief sat on his back.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did a chief do, seated on his duho?",
+          "choices": [
+            {
+              "label": "Took cohoba, a hallucinogenic drug, to reach the spirits",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Judged people accused of crimes",
+              "next": "b3b"
+            },
+            {
+              "label": "Paddled across to other islands",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The visions put the chief in touch with the spirit world, which the Taíno called the world of zemis or cemis."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was a seat of power, but its key use was ritual.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a chief's seat of power.",
+            "truth": "The chief used it in rituals with the drug cohoba.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. It is a seat for rituals, not a boat.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Taíno lived on islands.",
+            "truth": "Seated on it, the chief took cohoba in rituals.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-standard-of-ur",
+    "title": "Standard of Ur",
+    "artist": "Sumerian, from the Royal Cemetery at Ur",
+    "year": "About 2600–2500 BC",
+    "image": "/images/british-museum-standard-of-ur.jpg",
+    "imageCredit": "Photo: Denis Bourez, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Wooden box inlaid with shell, red limestone and lapis lazuli",
+    "dimensions": "About 50 cm long"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-standard-of-ur-1",
+      "order": 1,
+      "title": "War and peace in a box",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Standard of Ur is a small wooden box from a royal tomb at Ur, in today's Iraq, about 4,500 years old. Its purpose is unknown; its finder Leonard Woolley guessed a battle standard, and the name stuck. One side shows war, the other peace, like comic strips in three rows; on both the king is so big that his head breaks the frame, and along the bottom the war wagons speed up from a walk to a gallop.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode12/",
+        "https://en.wikipedia.org/wiki/Standard_of_Ur"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the 1920s the archaeologist Leonard Woolley dug up the royal tombs of Ur, one of the first cities, in what is now Iraq. In a corner of one tomb lay this little box, covered in a mosaic of shell and blue stone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "It's not much bigger than a briefcase, so come close. Every tiny figure was cut from shell, about 4,500 years ago."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Woolley called it a \"standard\". What was it really for?",
+          "choices": [
+            {
+              "label": "A battle flag, carried high on a pole",
+              "next": "b1a"
+            },
+            {
+              "label": "A royal crown",
+              "next": "b1b"
+            },
+            {
+              "label": "Nobody knows",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That was Woolley's guess, and it gave the box its name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It lay near a man's shoulder, as if he had held it up.",
+            "truth": "Scholars now doubt it, because the scenes are made to be seen up close.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is a box, not something to wear.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It came from a king's tomb.",
+            "truth": "It is a hollow wooden box, and its use is unknown.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The name \"standard\" stuck, but it is hard to see how it could have been one. Its real purpose is still a mystery.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Find the king on the \"War\" side. How can you tell it is him?",
+          "choices": [
+            {
+              "label": "He is the biggest, and his head breaks through the frame",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "He wears a golden crown",
+              "next": "b2b"
+            },
+            {
+              "label": "He rides at the front of the chariots",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The most important person is shown largest, so big that his head pokes out of the border. He does the same on the other side.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Look again: no crown marks him out.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Kings in pictures usually wear crowns.",
+            "truth": "His size marks him out: his head breaks the frame.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He stands in the top row, not in the charge below.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The wagons are the most dramatic part.",
+            "truth": "He stands in the middle of the top row, taller than everyone.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Follow the four war wagons along the bottom row. What changes?",
+          "choices": [
+            {
+              "label": "More soldiers climb on board",
+              "next": "b3a"
+            },
+            {
+              "label": "The animals speed up, from a walk to a gallop",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The wagons turn into boats",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Each wagon carries the same small crew.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene grows busier from left to right.",
+            "truth": "The animals pulling them speed up, from a walk to a gallop.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Like frames of a film, each team moves faster than the last, with fallen enemies under the hooves.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They stay on land the whole way.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rows of figures can look like waves.",
+            "truth": "The same kind of wagon, drawn faster and faster.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "The other side is nicknamed \"Peace\". What does it show?",
+          "choices": [
+            {
+              "label": "Farmers harvesting grain in the fields",
+              "next": "b4a"
+            },
+            {
+              "label": "A royal wedding",
+              "next": "b4b"
+            },
+            {
+              "label": "A feast for the king, with goods brought in below",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Farm goods appear, but nobody is harvesting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ur lived from its farming.",
+            "truth": "People bring animals and fish, and the king feasts above.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No bride: a banquet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a celebration.",
+            "truth": "The king and his guests drink while a musician plays the lyre.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. In the top row the king and his guests drink to music from a lyre; below, people bring sheep, goats, oxen and fish."
+        }
+      }
+    }
+  ]
+}

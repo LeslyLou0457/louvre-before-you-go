@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hinton-st-mary-mosaic",
+    "title": "Hinton St Mary Mosaic",
+    "artist": "Romano-British, from Hinton St Mary, Dorset",
+    "year": "4th century AD",
+    "image": "/images/british-museum-hinton-st-mary-mosaic.jpg",
+    "imageCredit": "Photo: Fransars, via Wikimedia Commons · public domain",
+    "medium": "Stone mosaic"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hinton-st-mary-mosaic-1",
+      "order": 1,
+      "title": "A face on the floor",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Hinton St Mary Mosaic is a 4th-century floor from Roman Dorset. Its central roundel shows a man with the Greek letters chi and rho behind his head, the first letters of \"Christ\" in Greek, so he is generally identified as Christ: one of the earliest pictures of him anywhere. In the next room of the same floor, the hero Bellerophon kills the monster Chimera, a pagan myth that can be read in a Christian way as good defeating evil.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode44/",
+        "https://en.wikipedia.org/wiki/Hinton_St_Mary_Mosaic"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the 4th century AD, someone in Roman Britain had a grand floor laid in Dorset, covering two rooms. In the middle of the larger room is a roundel with a man's head and shoulders. Who is he?",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Most portraits hang on walls. This one was made to be walked on."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What clue behind his head tells us who he is meant to be?",
+          "choices": [
+            {
+              "label": "A golden halo",
+              "next": "b1a"
+            },
+            {
+              "label": "A cross",
+              "next": "b1b"
+            },
+            {
+              "label": "The Greek letters chi and rho",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No halo. The clue is two letters.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The letters sit round his head like a halo.",
+            "truth": "Behind his head are the Greek letters chi and rho, the start of \"Christ\".",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A Christian sign, yes, but not a cross.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The chi, written like an X, looks a little like a cross.",
+            "truth": "The sign is the chi-rho, the first two Greek letters of \"Christ\".",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Chi and rho, written like X and P, are the first letters of \"Christ\" in Greek. So the man is generally identified as Christ.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This face may be one of the oldest pictures of Christ anywhere in the Roman world. It was made not for a great church in Rome, but for a floor in Dorset.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What scene fills the roundel in the floor's other room?",
+          "choices": [
+            {
+              "label": "The hero Bellerophon killing the monster Chimera",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A second portrait of Christ",
+              "next": "b2b"
+            },
+            {
+              "label": "St George and the dragon",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. A hero from Roman myth defeats a monster, on the same floor as Christ.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Christ appears once; the other room has a pagan hero.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The larger room shows Christ, so you might expect more of him.",
+            "truth": "The other roundel shows Bellerophon killing the Chimera.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A hero and a monster, but this is a Roman myth.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A hero kills a monster, just like St George.",
+            "truth": "It is Bellerophon killing the Chimera, from Roman mythology.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why might a Christian floor show a pagan hero?",
+          "choices": [
+            {
+              "label": "To mock the old gods",
+              "next": "b3a"
+            },
+            {
+              "label": "As a picture of good defeating evil",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Because two owners each made one room",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No mockery. The old story was given a new meaning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Christ and a pagan myth share one floor.",
+            "truth": "Bellerophon's victory can be read in a Christian way, as good defeating evil.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A hero killing a monster could stand for good beating evil, a message Christians could share. Old myths and the new faith sat side by side."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Two rooms, but one floor joined together.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scenes really are in two different rooms.",
+            "truth": "The two rooms are joined by a threshold, and the hero can be read as good defeating evil.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

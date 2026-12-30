@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-flood-tablet",
+    "title": "Flood Tablet",
+    "artist": "Assyrian, from Nineveh",
+    "year": "7th century BC",
+    "image": "/images/british-museum-flood-tablet.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Clay",
+    "dimensions": "About 15 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-flood-tablet-1",
+      "order": 1,
+      "title": "A flood before Noah",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Flood Tablet is a clay tablet written in Assyria in the 7th century BC. In 1872 George Smith, a self-taught young man who spent his lunch hours at the British Museum, read on it the story of a man told by a god to build a boat and save living things from a flood, a story older than the Bible's Noah. Its discovery caused a sensation, and Prime Minister Gladstone came to hear him. It is the eleventh tablet of the Epic of Gilgamesh, one of the oldest works of literature.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode16/",
+        "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth",
+        "https://en.wikipedia.org/wiki/George_Smith_(Assyriologist)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the 1860s a young engraving apprentice named George Smith spent his lunch hours at the British Museum, studying clay tablets from Mesopotamia. He taught himself to read them. In 1872 he turned to this one.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly, who also loves a museum lunch break. This little brown tablet, as small as your hand, shook the whole Victorian world."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What story did Smith find on the tablet?",
+          "choices": [
+            {
+              "label": "A god warns a man to build a boat and save living things from a flood",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A love letter, written in two neat columns",
+              "next": "b1b"
+            },
+            {
+              "label": "A builder's plan for a merchant ship",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Pull down your house, build a boat, take on board the seed of all living things. Smith knew the story at once: it was like Noah's Ark.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Neat columns, yes, but no letter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The writing runs in two tidy columns, like a letter or a newspaper.",
+            "truth": "The tablet tells of a flood and a boat.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "There is a boat, with its measurements, but it is built to survive a flood.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The text really does give the boat's dimensions: as wide as it is long.",
+            "truth": "The boat is built because a god has warned of a flood.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did the discovery cause such a sensation in 1872?",
+          "choices": [
+            {
+              "label": "It proved the flood happened on a date we can fix",
+              "next": "b2a"
+            },
+            {
+              "label": "It was the first clay tablet ever read",
+              "next": "b2b"
+            },
+            {
+              "label": "It told a flood story older than the Bible's",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It proved no date, and people argued both ways.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some readers hoped it would prove the Bible true.",
+            "truth": "Its shock was age: a flood story older than the Bible's.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Smith had already been reading tablets for years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Smith had taught himself to read them.",
+            "truth": "The sensation was the story: older than the Bible's Noah.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The tablet itself was written about 400 years before the oldest surviving Bible version, and older flood stories lay behind it. Even Prime Minister Gladstone came to hear Smith's lecture.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The tablet is one chapter of a longer work. Which?",
+          "choices": [
+            {
+              "label": "The Book of Genesis",
+              "next": "b3a"
+            },
+            {
+              "label": "The Epic of Gilgamesh",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A book of prayers to the god Ea",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Genesis came later and tells its own version.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The story is so like Noah's.",
+            "truth": "It is the eleventh tablet of the Epic of Gilgamesh.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is tablet eleven of Gilgamesh, the tale of a hero who goes looking for eternal life: one of the oldest works of literature."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Ea is in the story, but this is an epic, not a prayer book.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the god Ea who warns the flood hero.",
+            "truth": "The flood story belongs to the Epic of Gilgamesh.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

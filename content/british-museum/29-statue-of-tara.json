@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-statue-of-tara",
+    "title": "Statue of Tara",
+    "artist": "Sri Lanka",
+    "year": "AD 700–900",
+    "image": "/images/british-museum-statue-of-tara.jpg",
+    "imageCredit": "Photo: Fæ, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Gilt bronze"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-statue-of-tara-1",
+      "order": 1,
+      "title": "The goddess kept in the store-room",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Tara, a Buddhist figure of compassion who began as a Hindu mother goddess, was cast in solid bronze and gilded in Sri Lanka around the 8th century, and no other statue of this size survives from there. Her right hand makes the gesture of giving. When she reached the British Museum in the 1830s, staff thought her too erotic for the public and kept her out of sight for thirty years.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode54/",
+        "https://en.wikipedia.org/wiki/Statue_of_Tara"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "She stands about three-quarters life-size, cast in solid bronze and covered in gold. In a temple in Sri Lanka, only priests and monks would have seen her. No other statue of this size from there survives.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. She's golden, calm, and solid metal all the way through. That must have cost a fortune."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is her lowered right hand doing?",
+          "choices": [
+            {
+              "label": "Pointing down to the earth",
+              "next": "b1a"
+            },
+            {
+              "label": "Just resting",
+              "next": "b1b"
+            },
+            {
+              "label": "Making the gesture of giving, granting a wish",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It points down, but the gesture means giving.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The hand hangs down by her side.",
+            "truth": "It is the gesture of giving, of granting a wish.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It looks relaxed, but it is a sign with a meaning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs loosely at her side.",
+            "truth": "It makes the gesture of giving.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It shows her role: the generous helper of the faithful.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did the British Museum keep her out of sight for thirty years?",
+          "choices": [
+            {
+              "label": "Staff thought her too erotic for the public",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "She was too heavy to put on show",
+              "next": "b2b"
+            },
+            {
+              "label": "She was being cleaned of her gold",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Her bare upper body and hour-glass figure shocked them. Only scholars could see her, on request.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She is solid bronze, but weight wasn't the reason.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is solid metal, not hollow.",
+            "truth": "She was hidden because staff thought her too erotic.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. The reason was her body, not her surface.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her gilding is worn today.",
+            "truth": "The museum judged her too erotic, though she was always a religious image.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Before Buddhists adopted her, who was Tara?",
+          "choices": [
+            {
+              "label": "A real queen of Sri Lanka",
+              "next": "b3a"
+            },
+            {
+              "label": "A Hindu mother goddess",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A spirit of the sea",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. She was a goddess, not a historical woman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears a high crown.",
+            "truth": "Tara began as a Hindu mother goddess.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Buddhism took her in, a sign of the long exchange between Buddhism and Hinduism.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. Her roots are in Hinduism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sri Lanka is an island.",
+            "truth": "She was a Hindu mother goddess before Buddhism adopted her.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did Governor Robert Brownrigg come to own her?",
+          "choices": [
+            {
+              "label": "He bought her from a temple",
+              "next": "b4a"
+            },
+            {
+              "label": "Sri Lanka's king gave her as a gift",
+              "next": "b4b"
+            },
+            {
+              "label": "Nobody knows for sure; accounts differ",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "There is no record of a sale.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She once stood in a temple.",
+            "truth": "How he got her is not known for sure; accounts differ.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No such gift is recorded.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a royal-looking treasure.",
+            "truth": "How he got her is not known for sure.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. He was the British governor of Ceylon when Kandy came under British rule in 1815. How the statue came to him is unclear."
+        }
+      }
+    }
+  ]
+}

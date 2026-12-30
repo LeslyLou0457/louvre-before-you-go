@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-ife-head",
+    "title": "Ife Head",
+    "artist": "Ife, Nigeria (Yoruba)",
+    "year": "probably 14th–15th century",
+    "image": "/images/british-museum-ife-head.jpg",
+    "imageCredit": "Photo: Sailko, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Brass"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-ife-head-1",
+      "order": 1,
+      "title": "A king in brass",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Ife Head is a brass portrait cast in Ife, Nigeria, the sacred and royal centre of the Yoruba, probably in the 14th or 15th century. It almost certainly shows an Ooni, a king of Ife, with fine lines across his face and a beaded crown with a plume. When Ife heads were found, Leo Frobenius was so amazed that he credited ancient Greeks. The 1938 finds proved the art was wholly African, and overturned European prejudice about African art.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode63/",
+        "https://en.wikipedia.org/wiki/Bronze_Head_from_Ife"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1938 a group of brass heads was dug up at Ife in Nigeria, the sacred and royal centre of the Yoruba people. This is one of them. Look at the calm face, the fine lines across it, and the tall beaded crown.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. He is looking right back at you. Calm, serious, and very much in charge."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who does the head most likely show?",
+          "choices": [
+            {
+              "label": "The artist himself",
+              "next": "b1a"
+            },
+            {
+              "label": "A hero from Greek myth",
+              "next": "b1b"
+            },
+            {
+              "label": "An Ooni, a king of Ife",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The face is lifelike, but the crown marks a ruler. The artist's name is lost.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The face is so lifelike it feels like a real person.",
+            "truth": "It most likely shows an Ooni, a king of Ife.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "An old European guess. The head is African, and royal.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Early European scholars compared Ife sculpture to Greek art.",
+            "truth": "It most likely shows an Ooni, a Yoruba king of Ife.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The crown and the calm, commanding face point to an Ooni, the ruler of Ife. Who exactly, we don't know.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did Leo Frobenius think when he saw his first Ife head?",
+          "choices": [
+            {
+              "label": "That ancient Greeks must have made it",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "That it was a modern fake",
+              "next": "b2b"
+            },
+            {
+              "label": "That Ife artists had trained in Europe",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He could not believe Africans made it, so he imagined Greek colonists. He was wrong: it is a wholly African art.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He doubted its makers, not its age.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Europeans then could hardly believe African art of this quality existed.",
+            "truth": "He credited ancient Greeks; it is in fact a wholly African tradition.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. He looked to ancient Greece, and he was wrong too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The head is as lifelike as European sculpture.",
+            "truth": "Frobenius credited ancient Greeks; Ife's art is African.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why did the Ife finds matter so much?",
+          "choices": [
+            {
+              "label": "They proved Greeks had sailed to Nigeria",
+              "next": "b3a"
+            },
+            {
+              "label": "They overturned European prejudice about African art",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They were the first metal objects found in Africa",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The opposite: they proved the art was African.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Frobenius had argued for Greek makers.",
+            "truth": "The heads showed a wholly African tradition of great art.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Their realism and skill forced Europeans to rethink Africa's place in the history of art."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That's not the point. What mattered was their quality and realism.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The casting is superb.",
+            "truth": "Their realism and skill challenged European views of African art.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}
