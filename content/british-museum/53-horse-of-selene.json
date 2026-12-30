@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-horse-of-selene",
+    "title": "Head of a horse of Selene",
+    "artist": "Parthenon, Athens (east pediment)",
+    "year": "438–432 BC",
+    "image": "/images/british-museum-horse-of-selene.jpg",
+    "imageCredit": "Photo: Yair Haklai, via Wikimedia Commons · CC BY-SA 3.0 (gallery label blurred)",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-horse-of-selene-1",
+      "order": 1,
+      "title": "The moon's tired horse",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This marble horse's head comes from the east pediment of the Parthenon, the triangle over the temple's front, which showed the birth of the goddess Athena at dawn. In one corner the sun god Helios rose with his horses; in the other the moon goddess Selene sank out of the scene, and her horse looks worn out after the night's work.",
+      "sources": [
+        "https://www.livescience.com/26254-elgin-marbles-parthenon.html",
+        "https://www.nationalgeographic.com/history/history-magazine/article/parthenon-sculptures-british-museum-controversy",
+        "https://en.wikipedia.org/wiki/Parthenon",
+        "https://en.wikipedia.org/wiki/Pediments_of_the_Parthenon"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This marble head comes from high on the Parthenon in Athens, from the triangle over the temple's east end. The building was finished in 438 BC; its sculpture went on until about 432 BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at those wide nostrils and that open mouth. This horse has had a very long shift."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Selene, the owner of this horse?",
+          "choices": [
+            {
+              "label": "A queen of Athens",
+              "next": "b1a"
+            },
+            {
+              "label": "The goddess of horses",
+              "next": "b1b"
+            },
+            {
+              "label": "The goddess of the moon",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She was a goddess, not a queen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Parthenon stands in Athens.",
+            "truth": "Selene was the goddess of the moon.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Her horses pulled her chariot, but she was the moon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We only see her horse.",
+            "truth": "Selene was the goddess of the moon, driving a chariot across the sky.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Selene was the moon goddess. Her horses pulled her chariot across the night sky.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which story did the east pediment of the Parthenon tell?",
+          "choices": [
+            {
+              "label": "The birth of the goddess Athena",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The founding of the city of Athens",
+              "next": "b2b"
+            },
+            {
+              "label": "A great chariot race",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The east pediment showed the birth of Athena, the city's goddess, with the other gods looking on.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Athens is close, but the story is Athena's birth.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The temple belongs to the city of Athens.",
+            "truth": "The east pediment showed the birth of Athena.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Horses appear, but only in the corners.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The horse is the piece we see.",
+            "truth": "The middle showed the birth of Athena; the horses stood in the corners.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who rose at the other corner of the pediment?",
+          "choices": [
+            {
+              "label": "The moon goddess's sister",
+              "next": "b3a"
+            },
+            {
+              "label": "Helios, the sun god, with his horses",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Poseidon, god of the sea",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Selene faced the sun god, not a sister.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The two corners seem to pair up.",
+            "truth": "Helios, the sun god, rose with his horses at the far corner.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. At one end the sun god rose with his horses, at the other the moon's horses sank: dawn, the moment Athena was born.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Helios seems to rise from the sea, but he is the sun.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Helios rises as if out of the sea.",
+            "truth": "The figure rising is Helios, the sun god.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at the face. How does this horse seem?",
+          "choices": [
+            {
+              "label": "Worn out, sinking as the day begins",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Calm and fresh, ready to set off",
+              "next": "b4b"
+            },
+            {
+              "label": "Angry, rearing up for battle",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The moon's horse has pulled her chariot all night. As dawn comes, the team sinks out of the scene, straining with tiredness."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The open mouth and wide nostrils say the opposite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its head is still upright.",
+            "truth": "The horse is exhausted, sinking at the end of its journey.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It strains, but from tiredness, not war.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The mouth is wide open.",
+            "truth": "The moon's horse is exhausted after its journey.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-caryatid-from-the-erechtheion",
+    "title": "Caryatid from the Erechtheion",
+    "artist": "Erechtheion, Acropolis, Athens",
+    "year": "5th century BC",
+    "image": "/images/british-museum-caryatid-from-the-erechtheion.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen, via Wikimedia Commons · CC BY 2.5",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-caryatid-from-the-erechtheion-1",
+      "order": 1,
+      "title": "A woman who held up a roof",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This marble woman is a caryatid: a statue that works as a column. She was one of six who held up the roof of the Porch of the Maidens on the Erechtheion, a temple beside the Parthenon. Lord Elgin's workmen took her to Britain in the early 1800s; her five sisters stayed in Athens and are now in the Acropolis Museum.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/history-magazine/article/parthenon-sculptures-british-museum-controversy",
+        "https://en.wikipedia.org/wiki/Caryatid",
+        "https://en.wikipedia.org/wiki/Erechtheion",
+        "https://en.wikipedia.org/wiki/Elgin_Marbles",
+        "https://commons.wikimedia.org/wiki/File:Caryatid_Erechtheion_BM_Sc407.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This marble woman comes from the Erechtheion, a temple on the Acropolis of Athens, beside the Parthenon. She was carved in the 5th century BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She looks so relaxed. But look at her head: she has a heavy job up there."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was her job on the temple?",
+          "choices": [
+            {
+              "label": "She stood in the temple as a goddess to pray to",
+              "next": "b1a"
+            },
+            {
+              "label": "She held up the roof as a column",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "She guarded the temple door",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She is a maiden, not the temple's goddess.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a statue from a temple.",
+            "truth": "She was a caryatid: a female figure used as a column.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A caryatid is a statue of a woman that does the work of a column. The block on her head carried the roof of a porch.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She stood at a porch, but to hold it up, not guard it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She stands upright, like a sentry.",
+            "truth": "She was a column in the shape of a woman.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many maidens held up her porch?",
+          "choices": [
+            {
+              "label": "Two, one on each side of a door",
+              "next": "b2a"
+            },
+            {
+              "label": "Twelve, all the way round the temple",
+              "next": "b2b"
+            },
+            {
+              "label": "Six",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "There were more: six.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A small porch might need only a pair.",
+            "truth": "Six maidens held up the Porch of the Maidens.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They held up one porch only.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The temple had many columns.",
+            "truth": "Six maidens held up one porch.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Six maidens held up the Porch of the Maidens. She is one; the other five are in Athens.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did she come to London, apart from her five sisters?",
+          "choices": [
+            {
+              "label": "Lord Elgin's workmen took her in the early 1800s",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "She fell from the porch and was sold",
+              "next": "b3b"
+            },
+            {
+              "label": "Greece gave her as a gift",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Elgin's workmen took her along with sculpture from the Parthenon. Her five sisters stayed and are now in Athens's Acropolis Museum."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "She was taken down, not fallen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is far from the porch she held up.",
+            "truth": "Elgin's workmen removed her in the early 1800s.",
+            "evidence": "National Geographic; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Greece has long asked for Elgin's marbles back.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her sisters stayed in Greece, so she might have been a gift.",
+            "truth": "Elgin's workmen removed her; Greece has long asked for the return of the Parthenon marbles.",
+            "evidence": "National Geographic; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
