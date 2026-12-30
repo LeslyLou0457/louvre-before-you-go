@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-bird-shaped-pestle",
+    "title": "Bird-shaped pestle",
+    "artist": "Papua New Guinea",
+    "year": "TBD",
+    "image": "/images/british-museum-bird-shaped-pestle.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net) via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "TBD"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-bird-shaped-pestle-1",
+      "order": 1,
+      "title": "Pounding the first crops",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "People in Papua New Guinea began farming on their own thousands of years ago, one of the world's oldest farming traditions. Their staple was taro, one of the earliest crops people grew. Both its root and its leaves are eaten.",
+      "sources": [
+        "https://artsandculture.google.com/asset/bird-shaped-pestle/VAGXk9iMOAnZcQ",
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode6/",
+        "https://en.wikipedia.org/wiki/Taro",
+        "https://en.wikipedia.org/wiki/Kuk_Swamp"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This pestle comes from Papua New Guinea, where people began farming thousands of years ago.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A pestle pounds food in a mortar. This one pounded a crop New Guinea's farmers grew very early."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the staple crop in early Papua New Guinea?",
+          "choices": [
+            {
+              "label": "Maize",
+              "next": "b1a"
+            },
+            {
+              "label": "Taro",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Potatoes",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Maize was the sacred staple in Central America; New Guinea's was taro.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Maize was a staple crop for the Maya.",
+            "truth": "In Papua New Guinea the staple crop was taro.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Taro, one of the earliest crops people grew, is still grown there today.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not potatoes: taro.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Taro is a starchy root, like a potato.",
+            "truth": "In Papua New Guinea the staple crop was taro.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did farming begin in New Guinea?",
+          "choices": [
+            {
+              "label": "Only in the last few centuries",
+              "next": "b2a"
+            },
+            {
+              "label": "Learned from Middle East farmers",
+              "next": "b2b"
+            },
+            {
+              "label": "Locally, thousands of years ago",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Farming there is thousands of years old; people developed it themselves.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The pestle looks simple enough to be modern.",
+            "truth": "New Guinea's people developed farming on their own, thousands of years ago.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Farming began early in the Middle East too, but separately; New Guinea developed its own.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Farming began very early in the Middle East too.",
+            "truth": "New Guinea's people developed farming on their own, thousands of years ago.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. It is one of the places where people invented farming on their own.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which parts of the taro plant do people eat?",
+          "choices": [
+            {
+              "label": "The root and the leaves",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Only the root",
+              "next": "b3b"
+            },
+            {
+              "label": "Only the leaves",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The starchy root is eaten, and the leaves as a green vegetable."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The root, yes, but the leaves are eaten too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Taro is best known as a root vegetable.",
+            "truth": "People eat taro's root and its leaves.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The leaves, yes, but the starchy root is eaten too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its leaves are eaten as a green vegetable.",
+            "truth": "People eat taro's root and its leaves.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
