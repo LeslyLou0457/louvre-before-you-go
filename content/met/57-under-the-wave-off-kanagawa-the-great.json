@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-under-the-wave-off-kanagawa-the-great",
+    "title": "Under the Wave off Kanagawa (The Great Wave)",
+    "artist": "Katsushika Hokusai",
+    "year": "ca. 1830–32",
+    "image": "/images/met-under-the-wave-off-kanagawa-the-great.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Woodblock print; ink and color on paper",
+    "dimensions": "25.4 x 38.1 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/39799"
+  },
+  "speakers": {
+    "hokusai": {
+      "name": "Katsushika Hokusai",
+      "kind": "artist",
+      "avatar": "hokusai"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-under-the-wave-off-kanagawa-the-great-1",
+      "order": 1,
+      "title": "The wave the world knows",
+      "start": "n1",
+      "narrator": "hokusai",
+      "takeaway": "Hokusai's Great Wave owes its deep blues to Prussian blue, a pigment newly imported into Japan. Because it is a woodblock print, many impressions exist: the Met itself owns two, and museums around the world hold others. Its image even inspired Debussy's orchestral work La Mer.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/39799",
+        "https://www.metmuseum.org/art/collection/search/45434",
+        "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge wave curls like a claw over three fishing boats. Far behind, small and calm, sits a snowy mountain.",
+          "voice": {
+            "speaker": "hokusai",
+            "kind": "imagined",
+            "text": "A giant wave, tiny boats, and the mountain far away. All of it carved in wood and printed in blue."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The deep blue came from a new pigment. Which?",
+          "choices": [
+            {
+              "label": "Blue from crushed sapphires",
+              "next": "b1a"
+            },
+            {
+              "label": "Prussian blue",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Indigo alone",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not gemstones.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The blue is rich and jewel-like.",
+            "truth": "It is Prussian blue, an imported pigment.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Prussian blue, an imported pigment newly available to printmakers, gave the series its strong blues and changed Japanese prints.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Indigo was in his palette, but the new pigment was Prussian blue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hokusai did use indigo too.",
+            "truth": "The new pigment was Prussian blue.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which piece of music did the print inspire?",
+          "choices": [
+            {
+              "label": "Beethoven's Ninth Symphony",
+              "next": "b2a"
+            },
+            {
+              "label": "A Japanese folk song about fishermen",
+              "next": "b2b"
+            },
+            {
+              "label": "Debussy's La Mer (\"The Sea\")",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Beethoven.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a well-known piece of music.",
+            "truth": "It inspired Debussy's La Mer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It shows fishermen, but the famous link is to a French composer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The boats are full of rowers.",
+            "truth": "It inspired Debussy's La Mer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Claude Debussy kept a copy of the print and asked for it on the cover of the first edition of La Mer in 1905.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why can many museums each own a Great Wave?",
+          "choices": [
+            {
+              "label": "It is a print, made in many impressions",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Hokusai painted it a hundred times",
+              "next": "b3b"
+            },
+            {
+              "label": "Most of them are fakes",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. A woodblock print was printed again and again. The Met itself owns two impressions, and museums around the world hold others."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Copies exist, but they are prints from carved blocks, not paintings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "There are many copies.",
+            "truth": "It is a woodblock print, printed many times.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Museums hold genuine prints.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The image is copied everywhere.",
+            "truth": "Many real impressions were printed.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

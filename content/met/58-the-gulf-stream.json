@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-gulf-stream",
+    "title": "The Gulf Stream",
+    "artist": "Winslow Homer",
+    "year": "1899; reworked by 1906",
+    "image": "/images/met-the-gulf-stream.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "71.4 x 124.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/11122"
+  },
+  "speakers": {
+    "homer": {
+      "name": "Winslow Homer",
+      "kind": "artist",
+      "avatar": "homer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-gulf-stream-1",
+      "order": 1,
+      "title": "Alone on the open sea",
+      "start": "n1",
+      "narrator": "homer",
+      "takeaway": "A lone Black sailor lies on a broken, mastless boat, with sharks circling and a waterspout rising. When Homer reworked the picture, he added a distant ship on the horizon, a faint hope of rescue. The Met bought the painting in 1906.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/11122",
+        "https://en.wikipedia.org/wiki/The_Gulf_Stream_(painting)",
+        "https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700000534"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small boat with a broken mast rolls in a deep blue sea. A man lies on its deck, looking away from the sharks around him.",
+          "voice": {
+            "speaker": "homer",
+            "kind": "imagined",
+            "text": "A lone man on a broken boat. Sharks circle, a waterspout rises. Will anyone come?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What dangers surround the sailor?",
+          "choices": [
+            {
+              "label": "A pirate ship closing in",
+              "next": "b1a"
+            },
+            {
+              "label": "Icebergs",
+              "next": "b1b"
+            },
+            {
+              "label": "Sharks and a waterspout",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No pirates.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A ship does appear on the horizon.",
+            "truth": "Sharks and a waterspout threaten him.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A deadly sea, but a warm one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sea is wild and empty.",
+            "truth": "Sharks circle and a waterspout looms.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Sharks circle the boat, and a waterspout rises over the sea.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "When Homer reworked the painting, what did he add far away?",
+          "choices": [
+            {
+              "label": "A ship on the horizon",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A lighthouse",
+              "next": "b2b"
+            },
+            {
+              "label": "A second sailor",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He painted in a distant ship at the upper left, perhaps a faint hope of rescue.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A sign of hope, but he added a ship.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A lighthouse would mean land is near.",
+            "truth": "He added a ship on the horizon.",
+            "evidence": "Wikipedia; Getty."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The man stays alone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The man seems to need help.",
+            "truth": "He added a distant ship.",
+            "evidence": "Wikipedia; Getty."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did the Met buy the painting?",
+          "choices": [
+            {
+              "label": "A century later, in the 2000s",
+              "next": "b3a"
+            },
+            {
+              "label": "In 1906",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In 1899, straight from the easel",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs among the Met's star pictures.",
+            "truth": "The Met bought it in 1906.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It was shown in New York in 1906, and the Met bought it that same year."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Homer kept working on it first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is dated 1899.",
+            "truth": "The Met bought it in 1906.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

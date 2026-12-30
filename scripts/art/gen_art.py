@@ -3595,6 +3595,20 @@ g += brows("#9A8270", 1.6) + nosep("#E8B8A0")
 g += E(82, 118, 6, 4, "#F2AAA0") + E(118, 118, 6, 4, "#F2AAA0")
 NEW["labilleguiard"] = (g, eyes(106, s=2.8, c="#3A2C24"), mouth(132, "#C8504A"))
 
+# --- Katsushika Hokusai: after his self-portraits as an old man (e.g. "Self-portrait at the age of
+# eighty-three", 1842): shaven head with a fringe of white hair at the sides, deep lines, thin white
+# stubble, a plain dark kimono with crossed collar.
+g = P(SH, "#3E4250") + P("M80,146 L100,172 L120,146 L114,146 L100,162 L86,146Z", "#E8E2D4")
+g += P("M76,146 L100,180 L92,146Z", "#2E3240") + P("M124,146 L100,180 L108,146Z", "#2E3240")
+g += P(NECK, "#E2B890") + P(FACE, "#E8C29C")
+g += P(blob(70, 102, 7, 12, 3201, .3, 8), "#EEEAE2") + P(blob(130, 102, 7, 12, 3202, .3, 8), "#EEEAE2")
+g += S("M84,68 C92,64 108,64 116,68", "#C89A74", 1.6, .7) + S("M86,76 C94,73 106,73 114,76", "#C89A74", 1.4, .6)
+g += S("M80,92 C85,90 90,90 95,92", "#D8D4CC", 2.6, .95) + S("M105,92 C110,90 115,90 120,92", "#D8D4CC", 2.6, .95)
+g += S("M76,112 C78,118 80,122 84,124", "#C89A74", 1.3, .6) + S("M124,112 C122,118 120,122 116,124", "#C89A74", 1.3, .6)
+for x, y in [(90, 136), (96, 140), (104, 140), (110, 136), (100, 143), (93, 131), (107, 131)]: g += E(x, y, 1.2, 1.2, "#F2EEE6")
+g += nose(116, "#C89A74")
+NEW["hokusai"] = (g, eyes(104, s=2.2, c="#2A2420"), mouth(132, "#A86A58"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

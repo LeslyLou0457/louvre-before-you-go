@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-gertrude-stein",
+    "title": "Gertrude Stein",
+    "artist": "Pablo Picasso",
+    "year": "1905–6",
+    "image": "/images/met-gertrude-stein.jpg",
+    "imageCredit": "Image: Wikimedia (en.wikipedia), photo of the Met's painting · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "100 x 81.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/488221"
+  },
+  "speakers": {
+    "picasso": {
+      "name": "Pablo Picasso",
+      "kind": "artist",
+      "avatar": "picasso"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-gertrude-stein-1",
+      "order": 1,
+      "title": "A face painted twice",
+      "start": "n1",
+      "narrator": "picasso",
+      "takeaway": "Gertrude Stein said she sat for Picasso eighty or ninety times, though the Met thinks she exaggerated. Picasso painted out her head, left it for months and repainted it as a mask-like face. Stein kept the portrait all her life and left it to the Met in her will.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/488221",
+        "https://en.wikipedia.org/wiki/Portrait_of_Gertrude_Stein"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A heavy figure in a brown coat leans forward in an armchair. Her face is still and mask-like, her eyes looking past you.",
+          "voice": {
+            "speaker": "picasso",
+            "kind": "imagined",
+            "text": "She sat for me again and again. Then I painted out her face, and left it for months."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many sittings did Stein say she gave?",
+          "choices": [
+            {
+              "label": "Just one afternoon",
+              "next": "b1a"
+            },
+            {
+              "label": "Eighty or ninety, by her account",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Exactly twelve, one a week",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Far more than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting looks quickly brushed in places.",
+            "truth": "She claimed eighty or ninety.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes, that is what Stein claimed. The Met's essay thinks she probably exaggerated, but she clearly sat many times.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Many sittings, but she spoke of far more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It took months to finish.",
+            "truth": "She claimed eighty or ninety.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What happened to her face?",
+          "choices": [
+            {
+              "label": "Picasso painted it out and repainted it later",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Stein painted it herself",
+              "next": "b2b"
+            },
+            {
+              "label": "It was copied from a photograph",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He painted out the head, left the picture for months, and finished the face in a new, mask-like way.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She was the sitter, not the painter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She was deeply involved in art.",
+            "truth": "Picasso repainted the face.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "He finished it without her, but from his own new vision.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He finished it without seeing her.",
+            "truth": "He painted out the head and repainted it.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did the painting reach the Met?",
+          "choices": [
+            {
+              "label": "It was bought at auction",
+              "next": "b3a"
+            },
+            {
+              "label": "Picasso sold it to the Met",
+              "next": "b3b"
+            },
+            {
+              "label": "Stein left it to the Met in her will",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No sale: it was a gift.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a famous painting.",
+            "truth": "Stein left it to the Met in her will.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Picasso did not sell it to the museum.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is his work.",
+            "truth": "Stein left it to the Met.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. She kept her portrait all her life and left it to the Met when she died in 1946."
+        }
+      }
+    }
+  ]
+}
