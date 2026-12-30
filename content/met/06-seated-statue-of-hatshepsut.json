@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-seated-statue-of-hatshepsut",
+    "title": "Seated Statue of Hatshepsut",
+    "artist": "Egyptian, New Kingdom, Dynasty 18",
+    "year": "ca. 1473–1458 BCE",
+    "image": "/images/met-seated-statue-of-hatshepsut.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Indurated limestone, paint",
+    "dimensions": "H. 197 × W. 53 × D. 115 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/544450"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-seated-statue-of-hatshepsut-1",
+      "order": 1,
+      "title": "A woman who ruled as king",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Hatshepsut, one of the few women to rule ancient Egypt, declared herself king during the reign of her young stepson and nephew, Thutmose III. She took a pharaoh's full titles, with the throne name Maatkare, and was shown in a king's dress. This life-size statue wears that men's attire yet keeps a distinctly feminine look.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544450",
+        "https://archive.org/details/mma_seated_statue_of_hatshepsut_544450",
+        "https://en.wikipedia.org/wiki/Hatshepsut"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Hatshepsut was a queen of Egypt who did something rare: she declared herself king and ruled with all the titles of a pharaoh.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Sit down beside her for a moment. She is life-size, and she chose to be shown as a king."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Look at her clothes. What is she wearing?",
+          "choices": [
+            {
+              "label": "A queen's long gown and jewels",
+              "next": "b1a"
+            },
+            {
+              "label": "A priestess's robe for the temple",
+              "next": "b1b"
+            },
+            {
+              "label": "A king's ceremonial dress, traditionally a man's",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She was a woman and a queen.",
+            "truth": "She wears the ceremonial dress of a pharaoh, a man's role.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "She did lead rituals, but this is royal dress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rulers of Egypt took part in temple rituals.",
+            "truth": "The ceremonial attire of a king: headcloth and kilt.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. She wears the royal headcloth and kilt of a pharaoh. Yet this statue keeps a distinctly feminine air, unlike most of her portraits as king.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was the young king whose reign she took over?",
+          "choices": [
+            {
+              "label": "Thutmose III, her stepson and nephew",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Thutmose II, her husband",
+              "next": "b2b"
+            },
+            {
+              "label": "Her own son",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. She first ruled on behalf of the boy king, then declared herself king.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was king before, but she took over after his death.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the king she married.",
+            "truth": "After Thutmose II died, the throne went to the boy Thutmose III, her stepson and nephew.",
+            "evidence": "Wikipedia; The Met."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Family, yes, but her stepson.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was a child of the royal family.",
+            "truth": "Thutmose III was her husband's son: her stepson, and also her nephew.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "As king she took a throne name. Which one, found most often on her monuments?",
+          "choices": [
+            {
+              "label": "Thutmose",
+              "next": "b3a"
+            },
+            {
+              "label": "Maatkare",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Hatshepsut",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was the name of her husband and stepson.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Several kings of her family were called Thutmose.",
+            "truth": "Her throne name was Maatkare.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Look for oval rings called cartouches: they hold her throne name, Maatkare, and her own name, Hatshepsut."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That is her own name. Her throne name was different.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the name we know her by, and it is in a cartouche too.",
+            "truth": "Her throne name was Maatkare.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

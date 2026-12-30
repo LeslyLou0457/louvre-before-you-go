@@ -1,0 +1,238 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-perseus-with-the-head-of-medusa",
+    "title": "Perseus with the Head of Medusa",
+    "artist": "Antonio Canova",
+    "year": "1804–6",
+    "image": "/images/met-perseus-with-the-head-of-medusa.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Marble",
+    "dimensions": "H. 242.6 × W. 191.8 × D. 102.9 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/204758"
+  },
+  "speakers": {
+    "canova": {
+      "name": "Antonio Canova",
+      "kind": "artist",
+      "avatar": "canova"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-perseus-with-the-head-of-medusa-1",
+      "order": 1,
+      "title": "A hero on an empty pedestal",
+      "start": "n1",
+      "narrator": "canova",
+      "takeaway": "Canova's Perseus, shown in 1801, was freely based on the ancient Apollo Belvedere, and its Medusa head on the Rondanini Medusa. When Napoleon carried the Apollo off to Paris, Pope Pius VII bought the Perseus and set it on the Apollo's empty pedestal in the Vatican. The Met's marble is a replica Canova made for the Polish countess Valeria Tarnowska.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/204758",
+        "https://archive.org/details/mma_perseus_with_the_head_of_medusa_204758",
+        "https://en.wikipedia.org/wiki/Antonio_Canova"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The Greek hero Perseus has just killed the Gorgon Medusa. He holds up her head in one hand, his sword in the other.",
+          "voice": {
+            "speaker": "canova",
+            "kind": "imagined",
+            "text": "Look how calm he stands. The fight is over; only the trophy is left, held high."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Canova's first Perseus went to the Vatican. Why was a pedestal free for it?",
+          "choices": [
+            {
+              "label": "Napoleon had taken the Apollo Belvedere to Paris",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "An earthquake had broken the statue there",
+              "next": "b1b"
+            },
+            {
+              "label": "The pope had sold the old statue",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. With the famous ancient Apollo gone, Pope Pius VII bought Canova's Perseus and placed it on the Apollo's empty pedestal.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No earthquake: the statue was taken away.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An empty pedestal can suggest damage.",
+            "truth": "Napoleon had carried the Apollo Belvedere off to Paris.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The pope bought, he did not sell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A sale is a common way for art to change places.",
+            "truth": "The Apollo Belvedere had been taken to Paris by Napoleon.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which ancient statue was Perseus freely based on?",
+          "choices": [
+            {
+              "label": "The Venus de Milo",
+              "next": "b2a"
+            },
+            {
+              "label": "The Laocoön",
+              "next": "b2b"
+            },
+            {
+              "label": "The Apollo Belvedere",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a model for a male hero.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Canova did work from ancient statues, so any famous one seems possible.",
+            "truth": "Perseus was freely based on the Apollo Belvedere.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Canova's Perseus is tied to the Vatican, and so was his later work for the pope.",
+            "truth": "The Apollo Belvedere.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Canova built his hero freely on the ancient Apollo. That is why the Perseus could take the Apollo's place.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Canova's Perseus became so famous that patrons asked for their own. The Met's marble is a replica of the Vatican statue.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Medusa's head also has an ancient model. Which?",
+          "choices": [
+            {
+              "label": "A Greek vase painting",
+              "next": "b3a"
+            },
+            {
+              "label": "The Rondanini Medusa, an ancient marble head",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "His own wife's face",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "An ancient model, yes, but a carved one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Canova did look to ancient art for Medusa.",
+            "truth": "The head follows the ancient Rondanini Medusa.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Canova based her face on the antique Rondanini Medusa.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Canova's model was ancient, not a person he knew.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her face looks calm and lifelike.",
+            "truth": "The Rondanini Medusa.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who ordered the replica now in the Met?",
+          "choices": [
+            {
+              "label": "Napoleon",
+              "next": "b4a"
+            },
+            {
+              "label": "Pope Pius VII",
+              "next": "b4b"
+            },
+            {
+              "label": "The Polish countess Valeria Tarnowska",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Napoleon is in the story, but as the man who took the Apollo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He appears in the Vatican story.",
+            "truth": "A Polish countess, Valeria Tarnowska, ordered it.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He bought the first one, for the Vatican.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pope did buy a Perseus.",
+            "truth": "The Met's replica was ordered by the Polish countess Valeria Tarnowska.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. She ordered this replica from Canova, and it later came to New York."
+        }
+      }
+    }
+  ]
+}
