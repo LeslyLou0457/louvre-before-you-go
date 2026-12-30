@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-ram-in-a-thicket",
+    "title": "Ram in a Thicket",
+    "artist": "Sumerian, from the Royal Cemetery at Ur (southern Iraq)",
+    "year": "about 2600–2400 BC",
+    "image": "/images/british-museum-ram-in-a-thicket.jpg",
+    "imageCredit": "Photo: Szilas, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gold leaf, silver, copper, lapis lazuli and shell over wood"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-ram-in-a-thicket-1",
+      "order": 1,
+      "title": "Not quite a ram",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Ram in a Thicket, made around 2600–2400 BC, is one of a pair of figures Leonard Woolley found in the Great Death Pit at Ur in 1928–29; the other is in Philadelphia. It is really a goat, rearing up against a golden bush, made of gold leaf over wood with silver, copper, lapis lazuli and shell. Woolley named it after the ram in the story of Abraham and Isaac. It was found crushed flat and pieced back together; it may have held a bowl.",
+      "sources": [
+        "https://www.livescience.com/archaeology/ram-in-the-thicket-a-4-500-year-old-gold-statue-from-the-royal-cemetery-at-ur",
+        "https://en.wikipedia.org/wiki/Ram_in_a_Thicket"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A goat rears up on its hind legs against a golden bush. Its head and legs are gold leaf over wood, its horns and shoulder fleece deep-blue lapis lazuli. It comes from the Royal Cemetery at Ur.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Gold, silver, blue stone, shell. Someone very important was buried with this."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What animal is it really?",
+          "choices": [
+            {
+              "label": "A ram, as the name says",
+              "next": "b1a"
+            },
+            {
+              "label": "A goat",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A deer",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The name is the excavator's. The animal is better described as a goat.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is called a ram.",
+            "truth": "It is a goat.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Experts describe it as a goat, despite the famous name.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No antlers: those are horns. It is a goat.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It rears up lightly, like a deer.",
+            "truth": "It is a goat.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did Woolley call it \"Ram in a Thicket\"?",
+          "choices": [
+            {
+              "label": "After the Bible story of Abraham and Isaac",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Because Sumerian texts call it that",
+              "next": "b2b"
+            },
+            {
+              "label": "Because it was found tangled in roots",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In Genesis, Abraham sacrifices a ram caught in a thicket instead of his son Isaac.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The name is modern, chosen by Woolley.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like an ancient title.",
+            "truth": "Woolley named it after the Bible story.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was found crushed in a grave. The name comes from the Bible.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It stands against a bush.",
+            "truth": "The name comes from the story of Abraham and Isaac.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What state was it in when Woolley found it?",
+          "choices": [
+            {
+              "label": "Perfect, as on the day it was made",
+              "next": "b3a"
+            },
+            {
+              "label": "Only the gold head survived",
+              "next": "b3b"
+            },
+            {
+              "label": "Crushed flat, so it had to be pieced back together",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it. It had to be pieced back together.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks complete today.",
+            "truth": "It was found crushed flat and reconstructed.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Much more survived, but crushed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold head looks bright and whole.",
+            "truth": "The whole figure was crushed, then reshaped.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The figures were found broken and crushed, and have been reconstructed.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was the figure probably for?",
+          "choices": [
+            {
+              "label": "A child's toy",
+              "next": "b4a"
+            },
+            {
+              "label": "A stand that held up a bowl, perhaps",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A weight for a scale",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Far too precious, and from a royal grave.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a small animal figure.",
+            "truth": "It may have been a stand that held a bowl.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Perhaps. Nobody is sure, but the figures may have supported small bowls that have not survived."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. Its use is uncertain, but a stand for a bowl is the leading idea.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sits on a heavy base.",
+            "truth": "It may have held a bowl.",
+            "evidence": "Wikipedia; Live Science."
+          }
+        }
+      }
+    }
+  ]
+}

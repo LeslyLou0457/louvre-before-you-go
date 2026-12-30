@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-lycurgus-cup",
+    "title": "Lycurgus Cup",
+    "artist": "Roman",
+    "year": "4th century AD",
+    "image": "/images/british-museum-lycurgus-cup.jpg",
+    "imageCredit": "Photo: Chappsnet, via Wikimedia Commons · CC BY 4.0",
+    "medium": "Glass, with a later metal rim and stem",
+    "dimensions": "15.9 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-lycurgus-cup-1",
+      "order": 1,
+      "title": "The cup that changes colour",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Lycurgus Cup is a 4th-century Roman cage cup, cut and ground from thick glass so the figures stand out like a cage. It looks green when lit from the front and red when lit from behind, because of tiny particles of gold and silver in the glass. Its scene shows King Lycurgus trapped by Ambrosia, turned into a vine. Whether the makers meant the colour change is not known.",
+      "sources": [
+        "https://www.livescience.com/archaeology/romans/lycurgus-cup-a-roman-glass-goblet-made-with-ancient-color-changing-nanotechnology",
+        "https://en.wikipedia.org/wiki/Lycurgus_Cup"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This Roman glass cup was cut and ground from one thick piece of glass. The figures stand out from the surface, held on by little bridges, like a cage. And the glass has a secret.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Red, isn't it? Move the light, and the cup changes."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Here the cup glows red. Where is the light coming from?",
+          "choices": [
+            {
+              "label": "From behind, shining through the glass",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "From the front, shining onto it",
+              "next": "b1b"
+            },
+            {
+              "label": "From a flame burning inside it",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Lit from behind it glows red; lit from the front it looks green.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Lit from the front, the cup looks green, not red.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is how we usually light things.",
+            "truth": "It looks green lit from the front and red lit from behind.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No flame is needed. Light from behind turns it red.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It seems to glow from within.",
+            "truth": "It shows red when lit from behind, green when lit from the front.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What makes the colour change?",
+          "choices": [
+            {
+              "label": "A coat of paint inside",
+              "next": "b2a"
+            },
+            {
+              "label": "It is carved from a gemstone",
+              "next": "b2b"
+            },
+            {
+              "label": "Tiny particles of gold and silver in the glass",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No paint. The effect is in the glass itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours look applied.",
+            "truth": "Tiny particles of gold and silver are spread through the glass.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is glass, with metal particles inside.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is carved like stone.",
+            "truth": "Gold and silver nanoparticles in the glass cause the effect.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They are far too small to see, and they interact with light.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "On the cup, what traps King Lycurgus?",
+          "choices": [
+            {
+              "label": "A giant snake",
+              "next": "b3a"
+            },
+            {
+              "label": "A vine, which was once the woman Ambrosia",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Iron chains",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No snake. He is wrapped in a vine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something coils around him.",
+            "truth": "Ambrosia, a follower of Dionysus, turned into a vine and held him.",
+            "evidence": "Live Science; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He fought Ambrosia, a follower of the wine god Dionysus. She became a vine and wound round him.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No chains. A living vine holds him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He looks bound.",
+            "truth": "He is caught by Ambrosia, turned into a vine.",
+            "evidence": "Wikipedia; Live Science."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did the Roman glass-makers plan the colour change?",
+          "choices": [
+            {
+              "label": "Yes, it was a well-known Roman recipe",
+              "next": "b4a"
+            },
+            {
+              "label": "No, it was added by a modern restorer",
+              "next": "b4b"
+            },
+            {
+              "label": "Nobody knows; it may have been an accident",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "We don't know that. Very few pieces like it survive.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The result is spectacular.",
+            "truth": "Nobody knows whether it was planned; it may have been an accident.",
+            "evidence": "Live Science; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Only the metal rim is later. The colour is in the Roman glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The metal mount is a later addition.",
+            "truth": "The effect is in the original glass.",
+            "evidence": "Wikipedia; Live Science."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. Experts are unsure whether the makers understood it. Very few fragments of such glass survive."
+        }
+      }
+    }
+  ]
+}
