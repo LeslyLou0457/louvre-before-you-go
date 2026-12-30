@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-mechanical-galleon",
+    "title": "Mechanical Galleon",
+    "artist": "Hans Schlottheim",
+    "year": "about 1585",
+    "image": "/images/british-museum-mechanical-galleon.jpg",
+    "imageCredit": "Photo: geni, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Gilded metal"
+  },
+  "speakers": {
+    "schlottheim": {
+      "name": "Hans Schlottheim",
+      "kind": "artist",
+      "avatar": "schlottheim"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-mechanical-galleon-1",
+      "order": 1,
+      "title": "A ship for the dinner table",
+      "start": "n1",
+      "narrator": "schlottheim",
+      "takeaway": "Around 1585 Hans Schlottheim made this gilded ship as a clock and automaton. Wound-up clockwork rolled it along a banquet table while the Holy Roman Emperor sat on deck. Today it no longer works.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode76/",
+        "https://en.wikipedia.org/wiki/Mechanical_Galleon",
+        "https://commons.wikimedia.org/wiki/File:AHOTWMechanical_Galleon_front.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around 1585 the craftsman Hans Schlottheim made this gilded ship in southern Germany. It never sailed: it was made for a grand table.",
+          "voice": {
+            "speaker": "schlottheim",
+            "kind": "imagined",
+            "text": "I made this ship in Augsburg. Wind it up, and watch it move."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did the little sailors up in the crow's nests do?",
+          "choices": [
+            {
+              "label": "Fired the cannons",
+              "next": "b1a"
+            },
+            {
+              "label": "Struck the hours on bells",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Kept a lookout for land",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The cannons fired on their own. The sailors aloft struck the hours on bells.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The ship does carry little cannons.",
+            "truth": "The galleon is also a clock: sailors in the crow's nests struck the hours and quarters on bells.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The galleon is also a clock: sailors with hammers rang the hours and quarters.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were clockwork, not lookouts: they struck the hours on bells.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Crow's nests on real ships were for lookouts.",
+            "truth": "The galleon is also a clock: sailors in the crow's nests struck the hours and quarters on bells.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who sits enthroned on the deck?",
+          "choices": [
+            {
+              "label": "The Holy Roman Emperor",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The ship's captain",
+              "next": "b2b"
+            },
+            {
+              "label": "Neptune, god of the sea",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Emperor Rudolf II sits on deck, with the seven electors parading before him.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the captain: the seated figure is Emperor Rudolf II.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A captain commands from the deck of a ship.",
+            "truth": "The enthroned figure is the Holy Roman Emperor, Rudolf II.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a sea god: the seated figure is Emperor Rudolf II.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A sea god would suit a ship.",
+            "truth": "The enthroned figure is the Holy Roman Emperor, Rudolf II.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did the galleon do at a banquet?",
+          "choices": [
+            {
+              "label": "Floated in a bowl of water",
+              "next": "b3a"
+            },
+            {
+              "label": "Stood still while servants carried it",
+              "next": "b3b"
+            },
+            {
+              "label": "Rolled along the table",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It never touched water: it rolled across the table.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a ship, and ships float.",
+            "truth": "The galleon moved along the table, with music and firing cannons.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It moved by itself, rolling along the table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Table ornaments usually just stand there.",
+            "truth": "The galleon moved along the table, with music and firing cannons.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It rolled across the table while music played and its little cannons fired.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What made the galleon move?",
+          "choices": [
+            {
+              "label": "A hidden water wheel",
+              "next": "b4a"
+            },
+            {
+              "label": "Wound-up clockwork",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A servant pulling a string",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No water inside: it ran on wound-up clockwork.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Water wheels drove many machines of the time.",
+            "truth": "Wound-up clockwork drove it, with separate mechanisms for clock, music and movement.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Clockwork drove it: one mechanism for the clock, one for the music, one for moving.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No string: it ran on wound-up clockwork.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Someone had to make it go somehow.",
+            "truth": "Wound-up clockwork drove it, with separate mechanisms for clock, music and movement.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Does the galleon still work today?",
+          "choices": [
+            {
+              "label": "No, it no longer works",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it runs daily",
+              "next": "b5b"
+            },
+            {
+              "label": "It never worked at all",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Right. It once moved, played music and fired. Today it stands silent."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not any more: the galleon no longer works.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Many old clocks are kept ticking.",
+            "truth": "The galleon no longer works; today it is silent.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It did work once: its insides made noise, smoke and movement.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks too delicate to be a working machine.",
+            "truth": "It once moved, played music and fired; today it no longer works.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
