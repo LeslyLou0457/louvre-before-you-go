@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-lindow-man",
+    "title": "Lindow Man",
+    "artist": "Iron Age or Roman Britain; found at Lindow Moss, Cheshire",
+    "year": "about 2,000 years old",
+    "image": "/images/british-museum-lindow-man.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Preserved human body"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-lindow-man-1",
+      "order": 1,
+      "title": "The man from the bog",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Lindow Man died about 2,000 years ago and was found by peat cutters in a Cheshire bog in 1984. The bog's acid, airless water preserved his skin and hair. He died violently, from blows to the head and a broken neck, with a cord round his throat. Mistletoe pollen in his gut has fed the idea of a ritual killing, perhaps linked to Druids, but scholars still debate it.",
+      "sources": [
+        "https://edition.cnn.com/2023/01/11/europe/bog-bodies-study-scn",
+        "https://www.nationalgeographic.com/culture/article/druids-sacrifice-cannibalism",
+        "https://en.wikipedia.org/wiki/Lindow_Man"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In 1984, in a peat bog in Cheshire, England, cutters found part of a human body. He had lain there for about 2,000 years. This is Lindow Man.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. A real person, so let's be gentle. He still has a story to tell."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who found him?",
+          "choices": [
+            {
+              "label": "Archaeologists on a planned dig",
+              "next": "b1a"
+            },
+            {
+              "label": "Workers cutting peat",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Hikers who fell into the bog",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No dig was planned. Workers cutting peat found him.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a famous archaeological find.",
+            "truth": "Peat cutters found him in 1984.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Peat cutters found the body in 1984, while working the bog.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. Peat cutters found him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A bog sounds like a place to fall into.",
+            "truth": "He was found by commercial peat cutters.",
+            "evidence": "Wikipedia; CNN."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did his skin and hair survive?",
+          "choices": [
+            {
+              "label": "He was embalmed, like an Egyptian mummy",
+              "next": "b2a"
+            },
+            {
+              "label": "He was frozen in ice",
+              "next": "b2b"
+            },
+            {
+              "label": "The bog's cool, acidic water",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No embalming. The bog itself preserved him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is often called a mummy.",
+            "truth": "The bog's acidic water preserved him.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Cool, yes, but not frozen. It was the bog's acid water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bog is cool.",
+            "truth": "The cool, acidic bog preserved the body.",
+            "evidence": "Wikipedia; CNN."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Cool, acidic, waterlogged peat can preserve skin, hair and more for thousands of years.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did he die?",
+          "choices": [
+            {
+              "label": "Violently: blows to the head and a broken neck",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "He drowned by accident",
+              "next": "b3b"
+            },
+            {
+              "label": "Of old age",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. His skull was struck, his neck broken, and a cord of sinew was found round his neck.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Some bog bodies may be accidents, but not his: his injuries are violent.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was found in a bog.",
+            "truth": "He died from violent injuries.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No. He was killed violently.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks very old now.",
+            "truth": "He was killed violently.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What clue was found in his stomach?",
+          "choices": [
+            {
+              "label": "A gold coin",
+              "next": "b4a"
+            },
+            {
+              "label": "Pollen from mistletoe",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A poison berry",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No coin. The clue was pollen from a plant.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something was hidden inside him.",
+            "truth": "His gut held mistletoe pollen.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Mistletoe has been linked to ancient ritual, and it fuelled the idea of a ritual killing.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No poison found. The clue was mistletoe pollen.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Something odd was in his stomach.",
+            "truth": "Mistletoe pollen was in his gut.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Was he a Druid sacrifice?",
+          "choices": [
+            {
+              "label": "Yes, that is certain",
+              "next": "b5a"
+            },
+            {
+              "label": "No, it was a hunting accident",
+              "next": "b5b"
+            },
+            {
+              "label": "Maybe: scholars still debate it",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not certain. It is one idea among several.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The mistletoe clue is striking.",
+            "truth": "Scholars still debate ritual killing versus murder.",
+            "evidence": "Wikipedia; CNN."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "His injuries were deliberate, not an accident.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story so far sounds unlucky.",
+            "truth": "He was killed deliberately; why is debated.",
+            "evidence": "CNN; National Geographic."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Right. Some see a ritual killing, perhaps of a man of high status. Others suggest murder. Nobody knows for sure."
+        }
+      }
+    }
+  ]
+}
