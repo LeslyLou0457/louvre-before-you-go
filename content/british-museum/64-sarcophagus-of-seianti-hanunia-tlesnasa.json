@@ -1,0 +1,323 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-sarcophagus-of-seianti-hanunia-tlesnasa",
+    "title": "Sarcophagus of Seianti Hanunia Tlesnasa",
+    "artist": "Etruscan, Italy",
+    "year": "3rd–2nd century BC",
+    "image": "/images/british-museum-sarcophagus-of-seianti-hanunia-tlesnasa.jpg",
+    "imageCredit": "Photo: Gryffindor, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Painted terracotta"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-sarcophagus-of-seianti-hanunia-tlesnasa-1",
+      "order": 1,
+      "title": "Younger than she was",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Seianti Hanunia Tlesnasa, an Etruscan noblewoman, reclines on her painted terracotta coffin with a mirror in her hand. Tests on her teeth and bones show she died at about 50 to 55. Her face on the lid shows her younger than that.",
+      "sources": [
+        "https://artsandculture.google.com/asset/painted-sarcophagus-of-seianti-hanunia-tlesnasa/LwFhnZKM_wmuGw",
+        "https://en.wikipedia.org/wiki/Sarcophagus_of_Seianti_Hanunia_Tlesnasa",
+        "https://en.wikipedia.org/wiki/Etruscan_art"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This painted coffin of an Etruscan noblewoman was found at Poggio Cantarello in Italy. Her own bones lay inside.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She lies on her own coffin, dressed in her best, jewels on. Her bones inside tell another story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does she hold in her hand?",
+          "choices": [
+            {
+              "label": "A wine cup",
+              "next": "b1a"
+            },
+            {
+              "label": "A mirror",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A fan",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No cup: she holds an open mirror.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She reclines as if at a banquet.",
+            "truth": "She holds an open, lidded mirror.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She holds an open mirror.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It is flat and round, but it is a mirror.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The object is small and flat.",
+            "truth": "She holds an open, lidded mirror.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "About how old was she when she died?",
+          "choices": [
+            {
+              "label": "About 20",
+              "next": "b2a"
+            },
+            {
+              "label": "No one can tell",
+              "next": "b2b"
+            },
+            {
+              "label": "About 50 to 55",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Her face looks young, but tests point to about 50 to 55.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her face on the lid looks young.",
+            "truth": "She was probably about 50 to 55 when she died.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Scientists can: her teeth and bones point to about 50 to 55.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She died more than 2,000 years ago.",
+            "truth": "She was probably about 50 to 55 when she died.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She was probably about 50 to 55 when she died.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How do we know her age?",
+          "choices": [
+            {
+              "label": "Tests on her teeth and bones",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "An inscription gives it",
+              "next": "b3b"
+            },
+            {
+              "label": "From wrinkles on her portrait",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Scientists studied her teeth and bones, found inside the coffin.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The inscription gives her name; her age comes from her remains.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her name is inscribed on the coffin.",
+            "truth": "Tests on her teeth and bones show her age.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Her portrait looks younger; her age comes from her remains.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A face can show age.",
+            "truth": "Tests on her teeth and bones show her age.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How does her face on the lid compare with her age at death?",
+          "choices": [
+            {
+              "label": "It shows her exactly as she died",
+              "next": "b4a"
+            },
+            {
+              "label": "It shows her younger",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It shows her much older",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It shows her younger than the 50 to 55 she reached.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is her own coffin.",
+            "truth": "Her face on the lid looks younger than her age at death.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The face is more youthful; a reconstruction from her skull shows an older face.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It is the other way round: the lid shows her younger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is shown as a grand lady.",
+            "truth": "Her face on the lid looks younger than her age at death.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where is her name written?",
+          "choices": [
+            {
+              "label": "Along the base of the coffin",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "On her mirror",
+              "next": "b5b"
+            },
+            {
+              "label": "On a separate tombstone",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Her name is inscribed along the base.",
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not on the mirror: her name runs along the base.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She holds the mirror up.",
+            "truth": "Her name is inscribed along the base of the coffin.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "No separate stone: the name is on the coffin itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The coffin itself looks plain below her.",
+            "truth": "Her name is inscribed along the base of the coffin.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Which jewellery does she wear?",
+          "choices": [
+            {
+              "label": "None at all",
+              "next": "b6a"
+            },
+            {
+              "label": "A crown of laurel leaves",
+              "next": "b6b"
+            },
+            {
+              "label": "A tiara, earrings, necklace and bracelets",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Look closely: she wears a tiara, earrings, a necklace and bracelets.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The paint has faded.",
+            "truth": "She wears a tiara, earrings, a necklace and bracelets.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "She does wear something on her head: a tiara.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She wears something on her head.",
+            "truth": "She wears a tiara, earrings, a necklace and bracelets.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. She is dressed with a tiara, earrings, a necklace and bracelets."
+        }
+      }
+    }
+  ]
+}
