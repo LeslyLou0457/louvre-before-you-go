@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-madonna-and-child-enthroned-with-saints-colonna",
+    "title": "Madonna and Child Enthroned with Saints (Colonna Altarpiece)",
+    "artist": "Raphael (Raffaello Sanzio or Santi)",
+    "year": "ca. 1504",
+    "image": "/images/met-madonna-and-child-enthroned-with-saints-colonna.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil and gold on wood",
+    "dimensions": "172.4 x 172.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437372"
+  },
+  "speakers": {
+    "raphael": {
+      "name": "Raphael",
+      "kind": "artist",
+      "avatar": "raphael"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-madonna-and-child-enthroned-with-saints-colonna-1",
+      "order": 1,
+      "title": "Young Raphael's altarpiece",
+      "start": "n1",
+      "narrator": "raphael",
+      "takeaway": "Raphael painted this altarpiece around 1504 for a Franciscan convent of nuns in Perugia. The Christ Child blesses the young John the Baptist, with saints Peter, Paul and two women saints around them. Raphael's stay in Florence, where he saw Fra Bartolomeo's work, gave the figures a new breadth and dignity.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437372",
+        "https://en.wikipedia.org/wiki/Madonna_and_Child_Enthroned_with_Saints_(Raphael)",
+        "https://www.wga.hu/html/r/raphael/1early/07colonn.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall altarpiece glowing with gold. Mary sits high on a throne with the Christ Child, saints gather below, and more figures fill the curved top.",
+          "voice": {
+            "speaker": "raphael",
+            "kind": "imagined",
+            "text": "I began this in Perugia and finished it after a stay in Florence. Can you see what I learned there?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered this altarpiece?",
+          "choices": [
+            {
+              "label": "The Pope, for St Peter's in Rome",
+              "next": "b1a"
+            },
+            {
+              "label": "A convent in Perugia",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Colonna family, for their palace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the Pope.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a grand, gold-filled altarpiece.",
+            "truth": "It was for a convent in Perugia.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It was painted for the Franciscan convent of Sant'Antonio da Padova in Perugia.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The Colonna owned it later, and it took their name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is called the Colonna Altarpiece.",
+            "truth": "It was painted for a convent in Perugia.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the small boy beside the Christ Child?",
+          "choices": [
+            {
+              "label": "The young John the Baptist",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Jesus's brother",
+              "next": "b2b"
+            },
+            {
+              "label": "The young Saint Paul",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Christ Child blesses the infant John the Baptist, flanked by saints Peter, Catherine, Paul and another woman saint.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a brother.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The two children look alike.",
+            "truth": "The boy is John the Baptist.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Paul is there, but as a grown man.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Saint Paul appears in the painting.",
+            "truth": "The boy is John the Baptist; Paul stands as an adult.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which city's art gave the figures new breadth?",
+          "choices": [
+            {
+              "label": "Venice",
+              "next": "b3a"
+            },
+            {
+              "label": "Paris",
+              "next": "b3b"
+            },
+            {
+              "label": "Florence",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "A great art city, but Raphael's eye-opener here was Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold and colour are rich.",
+            "truth": "He saw Fra Bartolomeo's work in Florence.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Paris.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paris is a famous art city today.",
+            "truth": "Florence shaped this work.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. A stay in Florence, and the work of Fra Bartolomeo there, brought breadth and dignity to his figures."
+        }
+      }
+    }
+  ]
+}

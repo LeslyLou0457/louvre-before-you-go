@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-circus-sideshow-parade-de-cirque",
+    "title": "Circus Sideshow (Parade de cirque)",
+    "artist": "Georges Seurat",
+    "year": "1887–88",
+    "image": "/images/met-circus-sideshow-parade-de-cirque.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "99.7 x 149.9 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437654"
+  },
+  "speakers": {
+    "seurat": {
+      "name": "Georges Seurat",
+      "kind": "artist",
+      "avatar": "seurat"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-circus-sideshow-parade-de-cirque-1",
+      "order": 1,
+      "title": "A sideshow in dots and gaslight",
+      "start": "n1",
+      "narrator": "seurat",
+      "takeaway": "Seurat painted a free evening show outside a Paris circus, staged to lure passers-by into buying tickets. He built it from countless small dots of violet, blue, orange and green, lit by gas lamps. Instead of a jolly scene, the figures look still, geometric and mysterious.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437654",
+        "https://en.wikipedia.org/wiki/Parade_de_cirque",
+        "https://www.wga.hu/html/s/seurat/figures/xcircus1.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Night on a Paris street. A row of musicians stands stiffly on a platform, a trombonist in front, while a crowd watches in the dark.",
+          "voice": {
+            "speaker": "seurat",
+            "kind": "imagined",
+            "text": "Look closely: there are no strokes, only dots. Thousands of them, laid down one by one."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was a circus sideshow for?",
+          "choices": [
+            {
+              "label": "Raising money for the poor",
+              "next": "b1a"
+            },
+            {
+              "label": "Rehearsing for the main show",
+              "next": "b1b"
+            },
+            {
+              "label": "Luring passers-by to buy tickets",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not charity.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was a free show in the street.",
+            "truth": "It tempted people to buy circus tickets.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The performers did perform, but to draw a crowd.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Musicians and acrobats are on stage.",
+            "truth": "It was a teaser to sell tickets.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Performers played outside in the evening to tempt people walking by to buy tickets for the circus inside.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How did Seurat lay on the paint?",
+          "choices": [
+            {
+              "label": "In tiny dots of colour",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In long, sweeping strokes",
+              "next": "b2b"
+            },
+            {
+              "label": "With a palette knife, in smooth slabs",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. With a fine brush he covered the canvas in small dots, mostly violet, blue, orange and green.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No long strokes; Seurat used dots.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "From far away the colours blend smoothly.",
+            "truth": "Seurat painted with small dots.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No slabs here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The shapes look flat and solid.",
+            "truth": "The surface is made of tiny dots.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What lights the scene?",
+          "choices": [
+            {
+              "label": "The full moon",
+              "next": "b3a"
+            },
+            {
+              "label": "Gas lamps",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Electric light bulbs",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not the moon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a night scene.",
+            "truth": "Gas lamps light it.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A row of gas jets glows over the platform, casting an orange light and a strange, moody atmosphere.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Artificial light, yes, but gas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The light is artificial and bright.",
+            "truth": "The lamps are gas jets.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Circuses are noisy fun. What mood does this painting have?",
+          "choices": [
+            {
+              "label": "Still and mysterious",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Wild and joyful",
+              "next": "b4b"
+            },
+            {
+              "label": "Funny, like a cartoon",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Instead of festive, the scene feels calm, brooding and strange, with stiff, geometric figures."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It shows a circus.",
+            "truth": "It feels calm and mysterious.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The figures are simplified, but not comic.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The shapes are simple and flat.",
+            "truth": "The mood is brooding and mysterious.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}
