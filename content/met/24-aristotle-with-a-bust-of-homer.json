@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-aristotle-with-a-bust-of-homer",
+    "title": "Aristotle with a Bust of Homer",
+    "artist": "Rembrandt (Rembrandt van Rijn)",
+    "year": "1653",
+    "image": "/images/met-aristotle-with-a-bust-of-homer.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "143.5 x 136.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437394"
+  },
+  "speakers": {
+    "rembrandt": {
+      "name": "Rembrandt van Rijn",
+      "kind": "artist",
+      "avatar": "rembrandt"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-aristotle-with-a-bust-of-homer-1",
+      "order": 1,
+      "title": "Three great men in one picture",
+      "start": "n1",
+      "narrator": "rembrandt",
+      "takeaway": "Rembrandt painted this for Don Antonio Ruffo, a nobleman in Sicily. Aristotle rests his hand on a bust of the poet Homer and wears a chain with a medallion of Alexander the Great, his pupil. Later owners lost track of who the man was and sold it under other names.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437394",
+        "https://archive.org/details/mma_aristotle_with_a_bust_of_homer_437394",
+        "https://en.wikipedia.org/wiki/Aristotle_with_a_Bust_of_Homer",
+        "https://www.wga.hu/html/r/rembrand/17histor/03histor.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man in a broad black hat and wide white sleeves stands in shadow. One hand rests on a marble head; a heavy gold chain hangs from his shoulder.",
+          "voice": {
+            "speaker": "rembrandt",
+            "kind": "imagined",
+            "text": "I sent this picture far south, to Sicily. Look at the chain as well as the bust: three men of the past are here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered the painting from Rembrandt?",
+          "choices": [
+            {
+              "label": "The city of Amsterdam",
+              "next": "b1a"
+            },
+            {
+              "label": "A nobleman in Sicily",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A Greek scholar",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a city commission.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rembrandt was born in Leiden and died in Amsterdam, far from Sicily.",
+            "truth": "A Sicilian nobleman, Don Antonio Ruffo, commissioned it.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Don Antonio Ruffo of Messina commissioned it, and Rembrandt sent it to Sicily in 1654.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The subject is Greek, but the buyer was a Sicilian noble.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Aristotle and Homer were Greek.",
+            "truth": "Don Antonio Ruffo, a Sicilian nobleman, ordered it.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whose face is on the medallion hanging from Aristotle's chain?",
+          "choices": [
+            {
+              "label": "Alexander the Great, his pupil",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Homer, again",
+              "next": "b2b"
+            },
+            {
+              "label": "Rembrandt himself",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Aristotle had once taught Alexander the Great. So the picture brings together three great men: philosopher, poet and king.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Homer is the marble bust, not the medallion.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Homer is already in the picture.",
+            "truth": "The medallion shows Alexander the Great.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No self-portrait hidden here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The medallion is small and hard to read.",
+            "truth": "It is Alexander the Great, Aristotle's pupil.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who did later owners think the man was?",
+          "choices": [
+            {
+              "label": "Always Aristotle, without doubt",
+              "next": "b3a"
+            },
+            {
+              "label": "A portrait of Homer",
+              "next": "b3b"
+            },
+            {
+              "label": "Other people: a sculptor, a Dutch poet...",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Today it is called Aristotle, but that was long in question.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The title says Aristotle.",
+            "truth": "Over the centuries it was given several other names.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Homer is the bust.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Homer is in the title.",
+            "truth": "Owners named the man as other people entirely.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It was sold in London in 1810 as \"Sculptor with a Bust\" and catalogued in 1824 as a portrait of the Dutch poet Hooft. Scholars later argued for Aristotle."
+        }
+      }
+    }
+  ]
+}

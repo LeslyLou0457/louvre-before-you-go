@@ -1,0 +1,235 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-juan-de-pareja",
+    "title": "Juan de Pareja",
+    "artist": "Velázquez (Diego Rodríguez de Silva y Velázquez)",
+    "year": "1650",
+    "image": "/images/met-juan-de-pareja.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "81.3 x 69.9 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437869"
+  },
+  "speakers": {
+    "velazquez": {
+      "name": "Diego Velázquez",
+      "kind": "artist",
+      "avatar": "velazquez"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-juan-de-pareja-1",
+      "order": 1,
+      "title": "The man in the studio",
+      "start": "n1",
+      "narrator": "velazquez",
+      "takeaway": "Juan de Pareja was enslaved in Velázquez's studio for many years. Velázquez painted him in Rome in 1650, and the portrait was shown at the Pantheon to wide praise from artists of many nations. It opened the way to Velázquez's portrait of Pope Innocent X. Pareja was freed by 1654 and became a painter in his own right.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437869",
+        "https://archive.org/details/mma_juan_de_pareja_born_about_1610_died_1670_437869",
+        "https://www.metmuseum.org/press/exhibitions/2023/juan-de-pareja",
+        "https://en.wikipedia.org/wiki/Portrait_of_Juan_de_Pareja",
+        "https://www.wga.hu/html/v/velazque/07/0713vela.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A man with dark curly hair and a broad lace-edged collar looks straight at us, proud and steady, from a plain grey-green background.",
+          "voice": {
+            "speaker": "velazquez",
+            "kind": "imagined",
+            "text": "I painted Juan in Rome, quickly, with loose strokes. People said this one was not art but truth."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Juan de Pareja?",
+          "choices": [
+            {
+              "label": "A Spanish nobleman who paid for the portrait",
+              "next": "b1a"
+            },
+            {
+              "label": "An enslaved man working in Velázquez's studio",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Velázquez's teacher",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "He did not commission it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks proud and well dressed.",
+            "truth": "He was enslaved in Velázquez's studio, working as his assistant.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Pareja was enslaved in Velázquez's studio for more than twenty years. He was freed by 1654 and became a painter himself.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "He worked in the studio, but as an assistant, not the master.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Pareja was a painter in his own right.",
+            "truth": "He was Velázquez's enslaved studio assistant, later a painter.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Velázquez paint this portrait?",
+          "choices": [
+            {
+              "label": "At the royal palace in Madrid",
+              "next": "b2a"
+            },
+            {
+              "label": "In Seville, his home town",
+              "next": "b2b"
+            },
+            {
+              "label": "In Rome",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He was the king's painter in Madrid, but this was painted abroad.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Velázquez was court painter to King Philip IV of Spain.",
+            "truth": "He painted it in Rome.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not Seville.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Velázquez was born in Seville.",
+            "truth": "It was painted in Rome in 1650.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The king sent Velázquez to Rome in 1649 to buy art, and he brought Pareja with him.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The portrait was shown in Rome in March 1650. How did artists react?",
+          "choices": [
+            {
+              "label": "They praised it: the rest was art, this was truth",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "They mocked its loose brushwork",
+              "next": "b3b"
+            },
+            {
+              "label": "It was hidden away and not shown",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Shown at the Pantheon, it was admired by painters of many nations, who called it truth itself.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They admired it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The brushwork is loose and quick.",
+            "truth": "Artists of many nationalities praised it.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was very public: shown at the Pantheon.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Little is known of where it went next.",
+            "truth": "It was displayed at the Pantheon on 19 March 1650.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did this success lead to for Velázquez?",
+          "choices": [
+            {
+              "label": "He was made a cardinal",
+              "next": "b4a"
+            },
+            {
+              "label": "A portrait of Pope Innocent X",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "A commission from the King of France",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "He was a painter, not a churchman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His success came in Rome, the Pope's city.",
+            "truth": "The Pope himself sat for a portrait.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Soon the Pope himself was sitting for Velázquez, one of his greatest portraits."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A royal-level sitter, yes, but it was the Pope.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Success brought very distinguished sitters.",
+            "truth": "Pope Innocent X sat for him in Rome.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}
