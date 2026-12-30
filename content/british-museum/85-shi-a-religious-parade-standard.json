@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-shi-a-religious-parade-standard",
+    "title": "Shi'a religious parade standard",
+    "artist": "TBD",
+    "year": "TBD",
+    "image": "/images/british-museum-shi-a-religious-parade-standard.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Gilded brass"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-shi-a-religious-parade-standard-1",
+      "order": 1,
+      "title": "Carried for Husayn",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Standards like this were carried in Shi'a processions during Muharram, mourning Husayn, the Prophet Muhammad's grandson, killed at Karbala in 680. Under the Safavids, from 1501, Shi'a Islam became Iran's state religion.",
+      "sources": [
+        "https://artsandculture.google.com/asset/shi-a-religious-parade-standard/qgE-YFW8lKsrtw",
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode81/",
+        "https://en.wikipedia.org/wiki/Alam_(flag)",
+        "https://en.wikipedia.org/wiki/Mourning_of_Muharram",
+        "https://commons.wikimedia.org/wiki/File:Shi%27a_religious_parade_standard.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Gilded standards like these, called alams, were made to be carried high on a pole in religious processions.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Picture it above a crowd in the streets, glinting gold, every year in the same month."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "When are standards like this carried?",
+          "choices": [
+            {
+              "label": "At weddings",
+              "next": "b1a"
+            },
+            {
+              "label": "Into battle",
+              "next": "b1b"
+            },
+            {
+              "label": "In Muharram processions",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not weddings: in Muharram processions of mourning.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is bright and golden, like something festive.",
+            "truth": "Alams are carried in Muharram processions remembering Husayn.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Alams began as battle standards, but these were carried in religious processions.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its long blade looks like a weapon.",
+            "truth": "Alams are carried in Muharram processions remembering Husayn.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. They are carried in processions in Muharram, mourning Husayn.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Husayn, mourned in Muharram?",
+          "choices": [
+            {
+              "label": "The Prophet's grandson, killed at Karbala",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A Safavid shah",
+              "next": "b2b"
+            },
+            {
+              "label": "A crusader knight",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Husayn, grandson of the Prophet Muhammad, was killed at Karbala in 680.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a shah: the Prophet's grandson, killed at Karbala in 680.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Standards like this were used in Safavid Iran.",
+            "truth": "Husayn was the Prophet Muhammad's grandson, killed at Karbala in 680.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a crusader: the Prophet's grandson, killed at Karbala.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its long blade looks like a weapon.",
+            "truth": "Husayn was the Prophet Muhammad's grandson, killed at Karbala in 680.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which dynasty made Shi'a Islam Iran's state religion?",
+          "choices": [
+            {
+              "label": "The Umayyads",
+              "next": "b3a"
+            },
+            {
+              "label": "The Safavids",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Crusaders",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The Umayyad caliph's army killed Husayn; the Safavids made Iran Shi'a.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Umayyad caliph Yazid's army fought at Karbala.",
+            "truth": "The Safavids, from 1501, made Shi'a Islam Iran's state religion.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Safavid dynasty, from 1501, made Shi'a Islam the state religion of Iran."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not Crusaders: the Safavid dynasty of Iran.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its long blade looks like a weapon.",
+            "truth": "The Safavids, from 1501, made Shi'a Islam Iran's state religion.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
