@@ -3547,6 +3547,21 @@ g += E(83, 122, 5, 3.2, "#EEA898") + E(117, 122, 5, 3.2, "#EEA898")
 g += nose(116, "#D6A288")
 NEW["bonheur"] = (g, eyes(104, s=2.5, c="#2A2018"), mouth(132, "#C0645A"))
 
+# --- Pieter Bruegel the Elder: after the engraved portrait in Lampsonius's "Pictorum aliquot celebrium
+# Germaniae inferioris effigies" (Antwerp, 1572), the only early likeness: long full beard, a soft
+# dark cap, deep-set eyes, plain dark coat with a small white collar.
+g = P(SH, "#2E2C2A") + P("M90,147 L100,156 L110,147 L108,154 L92,154Z", "#EEEAE0")
+g += P(NECK, "#E0B896")
+g += P(FACE, "#E6BE9A")
+g += P("M70,116 C68,150 84,176 100,180 C116,176 132,150 130,116 C122,130 110,134 100,134 C90,134 78,130 70,116Z", "#6A5444")
+g += P(blob(100, 166, 18, 14, 3701, .3, 9), "#6A5444")
+g += P("M82,127 C88,121 98,123 100,126 C102,123 112,121 118,127 C112,132 106,131 100,132 C94,131 88,132 82,127Z", "#5A4636")
+g += P("M54,84 C52,60 78,40 104,42 C130,44 150,60 146,82 C132,76 114,74 100,76 C84,76 68,78 54,84Z", "#24201E")
+g += P("M66,86 C70,82 76,80 82,80 L80,90 C76,90 70,90 66,86Z", "#4A3A2E")
+g += S("M80,95 C85,92 90,92 95,94", "#4A3A2E", 2.5, .9) + S("M105,94 C110,92 115,92 120,95", "#4A3A2E", 2.5, .9)
+g += nose(116, "#C8946E")
+NEW["bruegel"] = (g, eyes(105, s=2.3, c="#2A2420"), mouth(138, "#A05448"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

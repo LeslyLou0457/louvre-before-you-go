@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-oxbow-view-from-mount-holyoke-after",
+    "title": "The Oxbow (View from Mount Holyoke after a Thunderstorm)",
+    "artist": "Thomas Cole",
+    "year": "1836",
+    "image": "/images/met-the-oxbow-view-from-mount-holyoke-after.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "130.8 x 193 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/10497"
+  },
+  "speakers": {
+    "cole": {
+      "name": "Thomas Cole",
+      "kind": "artist",
+      "avatar": "cole"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-oxbow-view-from-mount-holyoke-after-1",
+      "order": 1,
+      "title": "A river bend after the storm",
+      "start": "n1",
+      "narrator": "cole",
+      "takeaway": "Thomas Cole, founder of the Hudson River School, painted the great bend of the Connecticut River in Massachusetts just after a thunderstorm. Storm clouds and broken trees on the left give way to sunlit fields on the right, and Cole put himself in the foreground, painting.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/10497",
+        "https://en.wikipedia.org/wiki/The_Oxbow",
+        "https://www.wga.hu/html/c/cole/oxbow.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On the left, dark clouds, rain and a shattered tree on a cliff. On the right, sunlight over fields and a river curving in a great loop.",
+          "voice": {
+            "speaker": "cole",
+            "kind": "imagined",
+            "text": "I sketched this view on Mount Holyoke. The storm is moving off; the valley is drying in the sun."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which river makes the great loop below?",
+          "choices": [
+            {
+              "label": "The Hudson",
+              "next": "b1a"
+            },
+            {
+              "label": "The Connecticut",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Mississippi",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Cole's school is named after the Hudson, but this is another river.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Cole founded the Hudson River School.",
+            "truth": "The river is the Connecticut, in Massachusetts.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Cole was fascinated by the oxbow, the great bend of the Connecticut River below Mount Holyoke in Massachusetts.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Far to the west.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a great American river too.",
+            "truth": "This is the Connecticut River valley.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look for a tiny figure on the rocks in the foreground. Who is it?",
+          "choices": [
+            {
+              "label": "A lost hiker",
+              "next": "b2a"
+            },
+            {
+              "label": "A farmer from the valley",
+              "next": "b2b"
+            },
+            {
+              "label": "Cole himself, painting",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not lost.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is tiny and alone on the cliff.",
+            "truth": "It is Cole himself, at work.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The farms are below; the figure is the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Farmland fills the right side.",
+            "truth": "Cole painted himself at his easel.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Cole gave himself a tiny self-portrait, sitting on the rocks with his easel.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Cole is called the founder of which group of American painters?",
+          "choices": [
+            {
+              "label": "The Hudson River School",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "The Impressionists",
+              "next": "b3b"
+            },
+            {
+              "label": "The school of Romantic poets",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Cole is known as the father of the Hudson River School of landscape painters, and he influenced a whole generation."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not the Impressionists.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He painted outdoor light and weather.",
+            "truth": "He led the Hudson River School.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "He was a romantic in spirit, but he founded a school of painters.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Web Gallery of Art calls him at once a realist and a romantic.",
+            "truth": "Cole's group is the Hudson River School of landscape painters.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

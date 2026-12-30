@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-harvesters",
+    "title": "The Harvesters",
+    "artist": "Pieter Bruegel the Elder",
+    "year": "1565",
+    "image": "/images/met-the-harvesters.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on oak",
+    "dimensions": "119 x 162 cm (with added strips)",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/435809"
+  },
+  "speakers": {
+    "bruegel": {
+      "name": "Pieter Bruegel the Elder",
+      "kind": "artist",
+      "avatar": "bruegel"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-harvesters-1",
+      "order": 1,
+      "title": "Lunch in the wheat field",
+      "start": "n1",
+      "narrator": "bruegel",
+      "takeaway": "The Harvesters belongs to a series of paintings of the times of the year that Bruegel made for the Antwerp merchant Niclaes Jonghelinck. It shows late summer: golden wheat being cut, and tired workers resting and eating under a tree. Five panels of the series survive, and this is the one in New York.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/435809",
+        "https://archive.org/details/mma_the_harvesters_435809",
+        "https://en.wikipedia.org/wiki/The_Harvesters_(painting)",
+        "https://www.wga.hu/html/b/bruegel/pieter_e/07/16august.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A golden field of ripe wheat fills the picture. Men swing scythes, women tie sheaves, and far off, ships sail on a hazy bay.",
+          "voice": {
+            "speaker": "bruegel",
+            "kind": "imagined",
+            "text": "Yellow everywhere: wheat ripe for cutting, a hot August day. And people who need a rest."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered the series this painting belongs to?",
+          "choices": [
+            {
+              "label": "The King of Spain",
+              "next": "b1a"
+            },
+            {
+              "label": "The farmers of the village",
+              "next": "b1b"
+            },
+            {
+              "label": "An Antwerp merchant, Niclaes Jonghelinck",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a king's order.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The series later belonged to rulers, among them Emperor Rudolf II.",
+            "truth": "It was commissioned by Niclaes Jonghelinck, a merchant in Antwerp.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are the subject, not the buyers.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture is about village life.",
+            "truth": "A wealthy Antwerp merchant, Niclaes Jonghelinck, ordered it.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Jonghelinck, a merchant banker and collector in Antwerp, commissioned the series and owned it by 1566.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did the whole series show?",
+          "choices": [
+            {
+              "label": "The times of the year",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The life of a saint",
+              "next": "b2b"
+            },
+            {
+              "label": "Famous battles of Flanders",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Each painting shows a season or part of the year. This one is late summer; five of the series survive.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No saint's story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A church tower stands on the right.",
+            "truth": "The series showed the times of the year.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A series, yes, but of seasons, not wars.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a series of grand panels for a rich collector.",
+            "truth": "It followed the months and seasons of the year.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What are the people under the tree in front doing?",
+          "choices": [
+            {
+              "label": "Praying before work",
+              "next": "b3a"
+            },
+            {
+              "label": "Resting and eating lunch",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Selling the harvest at market",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not praying.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A church can be seen in the distance.",
+            "truth": "They are resting and eating.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Tired workers sit and lie under the tree, eating bread, cheese and pears, while others keep cutting wheat. One even sleeps."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Food is shared, but in the field, not sold.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Food is laid out on a cloth.",
+            "truth": "They are eating a meal in the field.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}
