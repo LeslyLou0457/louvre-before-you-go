@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-diana",
+    "title": "Diana",
+    "artist": "Augustus Saint-Gaudens",
+    "year": "1892–93, cast 1928",
+    "image": "/images/met-diana.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Bronze, gilt",
+    "dimensions": "H. 258.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/11998"
+  },
+  "speakers": {
+    "saintgaudens": {
+      "name": "Augustus Saint-Gaudens",
+      "kind": "artist",
+      "avatar": "saintgaudens"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-diana-1",
+      "order": 1,
+      "title": "A goddess on the skyline",
+      "start": "n1",
+      "narrator": "saintgaudens",
+      "takeaway": "Saint-Gaudens's Diana, the huntress, was made as a weathervane for the tower of Madison Square Garden in New York, ordered by the architect Stanford White. Covered in gold, she turned in the wind high above the city. The Met's statue is a later bronze, cast in 1928, from a half-size version.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/11998",
+        "https://en.wikipedia.org/wiki/Diana_(Saint-Gaudens)",
+        "https://www.wga.hu/html/s/saint-ga/diana.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A golden goddess balances on the toes of one foot, drawing her bow. She is Diana, the huntress, poised as if she might turn in the wind.",
+          "voice": {
+            "speaker": "saintgaudens",
+            "kind": "imagined",
+            "text": "She was made to fly high over New York, catching the sun, turning with every breeze."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was Diana first made to be?",
+          "choices": [
+            {
+              "label": "A fountain in Central Park",
+              "next": "b1a"
+            },
+            {
+              "label": "A weathervane on a tower",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A prize for a hunting club",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a fountain.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is a graceful outdoor statue.",
+            "truth": "She was a weathervane on a tower.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. She was made to turn in the wind on top of the tower of Madison Square Garden in Manhattan.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Diana is the huntress, but she was made for a building.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is the goddess of the hunt, holding a bow.",
+            "truth": "She topped the tower of Madison Square Garden as a weathervane.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who ordered the statue?",
+          "choices": [
+            {
+              "label": "The mayor of New York",
+              "next": "b2a"
+            },
+            {
+              "label": "A circus owner",
+              "next": "b2b"
+            },
+            {
+              "label": "The architect Stanford White",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the city.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She became a landmark of the city.",
+            "truth": "The architect Stanford White commissioned her.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Madison Square Garden held shows, but the architect ordered her.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The building was a theatre-and-dining complex.",
+            "truth": "Stanford White, its architect, ordered the weathervane.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. White designed Madison Square Garden and ordered a figure to crown its tower.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is this the statue that stood on the tower?",
+          "choices": [
+            {
+              "label": "No, a later cast of a half-size version",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Yes, taken down and brought here",
+              "next": "b3b"
+            },
+            {
+              "label": "No, a modern plastic copy",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Right. The tower figure is now in Philadelphia. White had a half-size copy made, and bronzes were cast from it in 1928, the year on the Met's label."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The tower Diana went to Philadelphia.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is gilded, like the tower figure.",
+            "truth": "The Met's Diana is a bronze cast in 1928.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A later version, yes, but in gilded bronze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made after the original.",
+            "truth": "It is gilt bronze, cast in 1928.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

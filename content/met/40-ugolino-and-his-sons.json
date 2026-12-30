@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-ugolino-and-his-sons",
+    "title": "Ugolino and His Sons",
+    "artist": "Jean-Baptiste Carpeaux",
+    "year": "1865–67",
+    "image": "/images/met-ugolino-and-his-sons.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Saint-Béat marble",
+    "dimensions": "H. 197.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/204812"
+  },
+  "speakers": {
+    "carpeaux": {
+      "name": "Jean-Baptiste Carpeaux",
+      "kind": "artist",
+      "avatar": "carpeaux"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-ugolino-and-his-sons-1",
+      "order": 1,
+      "title": "A father's despair in stone",
+      "start": "n1",
+      "narrator": "carpeaux",
+      "takeaway": "Carpeaux took his subject from Dante's Inferno: Count Ugolino, locked in a tower to starve with his sons and grandsons. He made it as his last work at the French Academy in Rome, the Villa Medici. This marble version was carved in Paris for the owner of the Saint-Béat quarry, to show at the 1867 International Exposition.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/204812",
+        "https://archive.org/details/mma_ugolino_and_his_sons_204812",
+        "https://en.wikipedia.org/wiki/Ugolino_and_His_Sons_(Carpeaux)",
+        "https://www.wga.hu/html/c/carpeaux/ugolino.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A powerful man sits hunched, biting his fingers, staring into the distance. Four children cling to him, the youngest curled at his feet.",
+          "voice": {
+            "speaker": "carpeaux",
+            "kind": "imagined",
+            "text": "Look at his feet, one pressed on the other. Every muscle is tense with a terrible choice."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose poem tells Ugolino's story?",
+          "choices": [
+            {
+              "label": "Dante, in the Inferno",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Homer, in the Iliad",
+              "next": "b1b"
+            },
+            {
+              "label": "Virgil, in the Aeneid",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Ugolino comes from Canto 33 of Dante's Inferno: a count of Pisa locked in a tower with his sons and grandsons and left to starve.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a Greek hero.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The muscular body looks like an ancient hero.",
+            "truth": "The story is from Dante's Inferno.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Virgil appears in Dante's poem as his guide, but the story is Dante's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Web Gallery of Art discusses Virgil alongside Dante.",
+            "truth": "Ugolino is a character of Dante's Inferno.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did Carpeaux create the first version?",
+          "choices": [
+            {
+              "label": "In his home town, Valenciennes",
+              "next": "b2a"
+            },
+            {
+              "label": "In Florence, Dante's city",
+              "next": "b2b"
+            },
+            {
+              "label": "At the French Academy in Rome",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not at home.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was born in Valenciennes.",
+            "truth": "He made it at the French Academy in Rome.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Italy, yes, but Rome, not Florence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dante came from Florence.",
+            "truth": "It was his last work at the Villa Medici in Rome.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. After winning the Prix de Rome he lived at the Villa Medici, and Ugolino was his final work there.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The first version was cast in bronze. Why is the Met's one marble?",
+          "choices": [
+            {
+              "label": "The bronze melted in a fire",
+              "next": "b3a"
+            },
+            {
+              "label": "A quarry owner had it carved to show off his marble",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Carpeaux carved it in Rome at the same time",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No fire.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A bronze version was made first.",
+            "truth": "The marble was made for a quarry owner to exhibit.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The owner of the Saint-Béat marble quarry had this version carved in Paris, under Carpeaux's eye, for the 1867 International Exposition."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Carved under his supervision, but later, in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Rome is where the work began.",
+            "truth": "The marble was made in Paris in the 1860s.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

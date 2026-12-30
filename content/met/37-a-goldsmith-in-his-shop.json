@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-a-goldsmith-in-his-shop",
+    "title": "A Goldsmith in His Shop",
+    "artist": "Petrus Christus",
+    "year": "1449",
+    "image": "/images/met-a-goldsmith-in-his-shop.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on oak panel",
+    "dimensions": "100.1 x 85.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/459052"
+  },
+  "speakers": {
+    "christus": {
+      "name": "Petrus Christus",
+      "kind": "artist",
+      "avatar": "christus"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-a-goldsmith-in-his-shop-1",
+      "order": 1,
+      "title": "Rings for a young couple",
+      "start": "n1",
+      "narrator": "christus",
+      "takeaway": "Petrus Christus painted a goldsmith at work in 1449, serving a finely dressed young couple. Scholars disagree whether he is Saint Eligius, the patron saint of goldsmiths: a halo once over his head was found to be a later addition and removed. A small round mirror on the counter reflects the street outside, with two men in it.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/459052",
+        "https://en.wikipedia.org/wiki/A_Goldsmith_in_His_Shop",
+        "https://www.wga.hu/html/c/christus/2/eligius.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A goldsmith in red sits at his counter, weighing a ring on small scales. A young couple in fine clothes stand beside him, and shelves behind hold gleaming cups, rings and jewels.",
+          "voice": {
+            "speaker": "christus",
+            "kind": "imagined",
+            "text": "Look closely at the counter. There is a tiny mirror, and in it, the world outside my painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Is the goldsmith a saint?",
+          "choices": [
+            {
+              "label": "Maybe: scholars disagree",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Yes, his halo proves it",
+              "next": "b1b"
+            },
+            {
+              "label": "No, he is the painter himself",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes, it is debated. Some call him Saint Eligius. But the halo once over his head was added later and has been removed, so others see an ordinary goldsmith.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The halo was a later addition and was taken off.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A halo was once painted over his head.",
+            "truth": "The halo was not original, so his identity is debated.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Christus signed it, but he did not paint himself as the goldsmith.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An inscription says Christus made it.",
+            "truth": "The goldsmith may be Saint Eligius or a plain craftsman.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who was Saint Eligius?",
+          "choices": [
+            {
+              "label": "A king of France",
+              "next": "b2a"
+            },
+            {
+              "label": "The saint of travellers",
+              "next": "b2b"
+            },
+            {
+              "label": "The patron saint of goldsmiths",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was born in France, in Limousin.",
+            "truth": "He was the patron saint of goldsmiths.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A patron saint, yes, but of goldsmiths.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Eligius was indeed a patron saint.",
+            "truth": "Eligius is the patron saint of goldsmiths.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Eligius, born around 590, was said to be a gifted goldsmith himself, and became the goldsmiths' patron saint.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the small round mirror on the counter show?",
+          "choices": [
+            {
+              "label": "The painter at his easel",
+              "next": "b3a"
+            },
+            {
+              "label": "The street outside, with two men",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The couple's faces up close",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No painter in it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Web Gallery of Art links the mirror to van Eyck's Arnolfini portrait.",
+            "truth": "It shows the street outside, with two men.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The convex mirror reflects the square outside the shop, where two men stand."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The couple stand beside it; the mirror looks out to the street.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The couple are right next to the counter.",
+            "truth": "It reflects passers-by outside.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

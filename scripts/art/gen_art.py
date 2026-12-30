@@ -3562,6 +3562,20 @@ g += S("M80,95 C85,92 90,92 95,94", "#4A3A2E", 2.5, .9) + S("M105,94 C110,92 115
 g += nose(116, "#C8946E")
 NEW["bruegel"] = (g, eyes(105, s=2.3, c="#2A2420"), mouth(138, "#A05448"))
 
+# --- Augustus Saint-Gaudens: after photographs of the 1890s and Kenyon Cox's portrait of 1887 (Met):
+# high receding hairline with reddish-brown hair, pointed beard and moustache, long nose, dark
+# jacket, white collar.
+g = P(SH, "#2E2C2C") + P("M88,146 L100,154 L112,146 L110,158 L90,158Z", "#F2EEE6")
+g += P(NECK, "#E6BC9C")
+g += P(FACE, "#ECC4A2")
+g += P("M66,100 C62,82 66,66 74,58 C72,72 72,86 74,100Z", "#8A5A3A") + P("M134,100 C138,82 134,66 126,58 C128,72 128,86 126,100Z", "#8A5A3A")
+g += P("M78,56 C86,50 114,50 122,56 C114,54 86,54 78,56Z", "#8A5A3A", .8)
+g += P("M74,118 C76,146 88,166 100,172 C112,166 124,146 126,118 C118,128 110,132 100,132 C90,132 82,128 74,118Z", "#8E5E3E")
+g += P("M83,127 C89,121 98,123 100,125 C102,123 111,121 117,127 C111,131 105,130 100,131 C95,130 89,131 83,127Z", "#7A4E32")
+g += S("M80,93 C85,90 90,90 95,92", "#6A4430", 2.4, .9) + S("M105,92 C110,90 115,90 120,93", "#6A4430", 2.4, .9)
+g += nose(118, "#D09A78")
+NEW["saintgaudens"] = (g, eyes(104, s=2.3, c="#2E3440"), mouth(137, "#A85A4C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
