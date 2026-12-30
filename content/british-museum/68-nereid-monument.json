@@ -1,0 +1,278 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-nereid-monument",
+    "title": "Nereid Monument",
+    "artist": "Xanthos, Lycia",
+    "year": "about 390–380 BC",
+    "image": "/images/british-museum-nereid-monument.jpg",
+    "imageCredit": "Photo: APK, via Wikimedia Commons · CC BY 4.0",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-nereid-monument-1",
+      "order": 1,
+      "title": "A temple for a tomb",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Nereid Monument was a tomb built at Xanthos in Lycia around 390–380 BC, probably for the local ruler Arbinas, who answered to the king of Persia. It looks like a Greek temple. It is named after the statues of sea nymphs, Nereids, that stood between its columns, and its frieze shows the ruler dressed as a Persian.",
+      "sources": [
+        "https://artsandculture.google.com/asset/statue-from-the-nereid-monument/eQGSr5PJXH6HIQ",
+        "https://artsandculture.google.com/asset/marble-frieze-slab-from-the-nereid-monument/-AGsUQQAe6LixA",
+        "https://en.wikipedia.org/wiki/Nereid_Monument",
+        "https://commons.wikimedia.org/wiki/File:Nereids_Nereid_Monument_BM_908.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This building looks like a Greek temple, but it is a tomb from Xanthos in Lycia. Its pieces were brought to Britain in the 1840s by expeditions led by Charles Fellows.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look between the columns. Those women seem caught in a sea wind. Who are they?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who are the women between the columns?",
+          "choices": [
+            {
+              "label": "Nereids, sea nymphs",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Queens of Lycia",
+              "next": "b1b"
+            },
+            {
+              "label": "Mourners at the funeral",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They are Nereids, sea nymphs, and the monument is named after them.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They are not queens: they are sea nymphs, Nereids.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a ruler's tomb.",
+            "truth": "The figures are Nereids, sea nymphs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They are not mourners: they are sea nymphs, Nereids.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a tomb.",
+            "truth": "The figures are Nereids, sea nymphs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What was carved beneath their feet?",
+          "choices": [
+            {
+              "label": "Flowers",
+              "next": "b2a"
+            },
+            {
+              "label": "Steps of a temple",
+              "next": "b2b"
+            },
+            {
+              "label": "Sea creatures",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not flowers: sea creatures, such as a bird.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures seem to float.",
+            "truth": "Sea creatures, among them a bird, are carved under their feet.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not steps: they ride on sea creatures.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The building looks like a temple.",
+            "truth": "Sea creatures, among them a bird, are carved under their feet.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A sea bird, and on others dolphins and a cuttlefish, carry them along.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was the tomb probably built for?",
+          "choices": [
+            {
+              "label": "A general from Athens",
+              "next": "b3a"
+            },
+            {
+              "label": "Arbinas, a local ruler",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The Great King of Persia",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was for a local ruler of Lycia, probably Arbinas.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The building looks Greek.",
+            "truth": "It was probably the tomb of Arbinas, a ruler of Lycia.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Probably Arbinas, a ruler of Lycia who answered to the king of Persia.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Lycia's ruler answered to the Persian king, but the tomb was for the local ruler, probably Arbinas.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Lycia was then part of the Persian Empire.",
+            "truth": "It was probably the tomb of Arbinas, a ruler of Lycia.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "On one frieze the ruler sits receiving visitors. How is he dressed?",
+          "choices": [
+            {
+              "label": "As a Greek athlete",
+              "next": "b4a"
+            },
+            {
+              "label": "In armour, ready for battle",
+              "next": "b4b"
+            },
+            {
+              "label": "As a Persian ruler",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Greek: he is dressed as a Persian ruler.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The building looks Greek.",
+            "truth": "He is dressed in the Persian manner.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Battles fill other parts of the frieze; here he sits in Persian dress.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The friezes show sieges and battles.",
+            "truth": "He is dressed in the Persian manner.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. He sits in Persian dress, a sign of Persia's power over Lycia.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What does an attendant hold over the seated ruler?",
+          "choices": [
+            {
+              "label": "A parasol",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A crown",
+              "next": "b5b"
+            },
+            {
+              "label": "A spear",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. An attendant shades him with a parasol."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Not a crown: a parasol, to shade him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is held above a ruler's head.",
+            "truth": "An attendant shades him with a parasol.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not a spear: this attendant holds a parasol.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Soldiers fill other scenes of the frieze.",
+            "truth": "An attendant shades him with a parasol.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

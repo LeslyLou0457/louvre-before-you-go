@@ -1,0 +1,323 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-gateway-lamassu-of-ashurnasirpal-ii",
+    "title": "Gateway lamassu (winged lion)",
+    "artist": "Assyria, North-West Palace of Ashurnasirpal II, Nimrud (Iraq)",
+    "year": "9th century BC",
+    "image": "/images/british-museum-gateway-lamassu-of-ashurnasirpal-ii.jpg",
+    "imageCredit": "Photo: Osama Shukir Muhammed Amin FRCP(Glasg), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-gateway-lamassu-of-ashurnasirpal-ii-1",
+      "order": 1,
+      "title": "Guards at the door",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Lamassu were Assyrian guardian creatures with a human head, wings and an animal body, set in pairs at palace entrances to protect them. This winged lion from Ashurnasirpal II's palace at Nimrud has five legs, so it stands firm seen from the front and strides forward seen from the side.",
+      "sources": [
+        "https://artsandculture.google.com/asset/colossal-statue-of-a-winged-lion-from-the-north-west-palace-of-ashurnasirpal-ii-room-b/BAHmyDBTmiTCVQ",
+        "https://en.wikipedia.org/wiki/Lamassu",
+        "https://commons.wikimedia.org/wiki/File:A_pair_of_lamassus_from_the_Throne_Room,_Room_B,_of_the_North-West_Palace_at_Nimrud,_Iraq,_9th_century_BC._The_British_Museum.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "These giant guardians stood at an entrance to the palace of the Assyrian king Ashurnasirpal II at Nimrud. The Assyrians called such creatures lamassu.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Walk slowly past one and watch its legs. Count them twice: once from the front, once from the side."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What kind of head does the lamassu have?",
+          "choices": [
+            {
+              "label": "A lion's head",
+              "next": "b1a"
+            },
+            {
+              "label": "A human head",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "An eagle's head",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The body is a lion's, but the head is human.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The label calls it a winged lion.",
+            "truth": "It has a human head.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A human head on a winged animal body.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It has wings, but a human head.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It has big wings.",
+            "truth": "It has a human head.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many legs does it have?",
+          "choices": [
+            {
+              "label": "Five",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Four",
+              "next": "b2b"
+            },
+            {
+              "label": "Six",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Five legs.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Count again: there are five.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lions have four legs.",
+            "truth": "It has five legs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "One fewer: five.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "From an angle the legs seem to crowd together.",
+            "truth": "It has five legs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why five legs?",
+          "choices": [
+            {
+              "label": "A carving mistake",
+              "next": "b3a"
+            },
+            {
+              "label": "For extra strength to hold up the wall",
+              "next": "b3b"
+            },
+            {
+              "label": "To look right from two sides",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was deliberate, made for two views.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "No real animal has five legs.",
+            "truth": "From the front it stands; from the side it walks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The extra leg is about how it looks from two sides.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is built into a doorway.",
+            "truth": "From the front it stands; from the side it walks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. From the front it stands firm; from the side it strides forward.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did lamassu stand in a palace?",
+          "choices": [
+            {
+              "label": "In pairs at entrances",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "On the roof",
+              "next": "b4b"
+            },
+            {
+              "label": "Alone in the king's bedroom",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. This one was one of a pair flanking an entrance to the throne room.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "They stood at entrances, in pairs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It has wings.",
+            "truth": "Lamassu stood in pairs at entrances.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They guarded doorways, in pairs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They protected the king's palace.",
+            "truth": "Lamassu stood in pairs at entrances.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What were they for?",
+          "choices": [
+            {
+              "label": "To hold up the roof",
+              "next": "b5a"
+            },
+            {
+              "label": "To protect the palace",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "To show the king's pets",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "They stood in doorways, but their job was protection.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They stand in doorways like pillars.",
+            "truth": "They were guardians that protected the palace.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. They were guardians, there to protect the palace.",
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not pets: protective guardian spirits.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They have animal bodies.",
+            "truth": "They were guardians that protected the palace.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "What did the human head stand for?",
+          "choices": [
+            {
+              "label": "The king's portrait",
+              "next": "b6a"
+            },
+            {
+              "label": "Old age",
+              "next": "b6b"
+            },
+            {
+              "label": "Intelligence",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "It is read as intelligence, not a portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face is bearded like a man.",
+            "truth": "The human head is read as intelligence.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "The head is read as intelligence.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The long beard looks old.",
+            "truth": "The human head is read as intelligence.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. The human head is read as intelligence, alongside the animal's strength and the bird's wings."
+        }
+      }
+    }
+  ]
+}
