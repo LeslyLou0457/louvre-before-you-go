@@ -1,0 +1,190 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-sphinx-of-taharqo",
+    "title": "Sphinx of Taharqo",
+    "artist": "Kushite, from Kawa (Sudan)",
+    "year": "about 680 BC",
+    "image": "/images/british-museum-sphinx-of-taharqo.jpg",
+    "imageCredit": "Photo: Jon Bodsworth, via Wikimedia Commons · copyrighted free use",
+    "medium": "Granite",
+    "dimensions": "About 73 cm long"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-sphinx-of-taharqo-1",
+      "order": 1,
+      "title": "A pharaoh from the south",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Sphinx of Taharqo is a granite sphinx made around 680 BC for a temple at Kawa, in what is now Sudan. Its name, written on its chest, tells us it is Taharqo, a king of Kush who also ruled Egypt as a pharaoh of the 25th Dynasty. He took on Egyptian ways: the lion body is in classic Egyptian style, and he worshipped Amun and built pyramids. Assyrian kings later drove him out of Egypt.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode22/",
+        "https://en.wikipedia.org/wiki/Sphinx_of_Taharqo"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "For a time, kings from Kush, in what is now Sudan, ruled Egypt too. Egypt counted them as its 25th Dynasty. This small granite sphinx was made for a temple at Kawa, deep in Kush.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Next to the Great Sphinx at Giza, this one is tiny. Small, but it carries a big story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How do we know the face is Taharqo's?",
+          "choices": [
+            {
+              "label": "It was found inside his tomb",
+              "next": "b1a"
+            },
+            {
+              "label": "His name is written on its chest",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It matches a famous painting of him",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a tomb: it was made for a temple at Kawa.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Taharqo did build pyramids, like the pharaohs before him.",
+            "truth": "It comes from a temple at Kawa, and his name is on its chest.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Hieroglyphs in a royal name ring, a cartouche, on the chest spell out Taharqo.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No painting needed: the sphinx names him itself.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face looks like a real portrait.",
+            "truth": "Taharqo's name is written in a cartouche on the sphinx's chest.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Taharqo was king of Kush. What else did he rule?",
+          "choices": [
+            {
+              "label": "Egypt, as its pharaoh",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Assyria",
+              "next": "b2b"
+            },
+            {
+              "label": "Nothing more: Egypt ruled Kush",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Kushite kings ruled Egypt as its 25th Dynasty, and Taharqo was one of the greatest of them.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Assyria was his enemy, not his kingdom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Taharqo's story is bound up with Assyria.",
+            "truth": "He ruled Kush and Egypt; Assyrian kings defeated him.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "For a while it was the other way round.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The sphinx's lion body is in classic Egyptian style.",
+            "truth": "Kushite kings ruled Egypt as the 25th Dynasty.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Taharqo did not force Kushite ways on Egypt. He took on Egypt's: he worshipped the Egyptian god Amun and built pyramids and temples in the Egyptian style. His sphinx does the same, an Egyptian lion with a Kushite king's face.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did Taharqo's rule over Egypt end?",
+          "choices": [
+            {
+              "label": "Assyria made him its governor of Egypt",
+              "next": "b3a"
+            },
+            {
+              "label": "He handed Egypt back to its own pharaohs in peace",
+              "next": "b3b"
+            },
+            {
+              "label": "Assyrian armies drove him out",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Assyria won Egypt, but it did not keep him on.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Assyrians did take Egypt in the end.",
+            "truth": "Assyrian kings defeated him and drove him out of Egypt.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "There was no peaceful handover; he was driven out.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He respected Egyptian ways instead of forcing his own.",
+            "truth": "Assyrian armies drove him out of Egypt.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Assyrian armies attacked more than once, defeated him and drove him out of Egypt."
+        }
+      }
+    }
+  ]
+}

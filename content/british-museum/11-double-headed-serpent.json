@@ -1,0 +1,190 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-double-headed-serpent",
+    "title": "Double-headed serpent",
+    "artist": "Aztec, Mexico",
+    "year": "15th–16th century AD",
+    "image": "/images/british-museum-double-headed-serpent.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Turquoise and shell mosaic on wood",
+    "dimensions": "About 43 cm wide"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-double-headed-serpent-1",
+      "order": 1,
+      "title": "Two heads, one serpent",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The double-headed serpent is an Aztec mosaic of about 2,000 small pieces of turquoise on a wooden body, with red thorny-oyster shell on the snouts and white shell teeth. Some of the turquoise came from about 1,600 km away. It was probably worn or carried in religious ceremonies. Spanish accounts say Moctezuma gave Cortés a turquoise serpent and took him for the god Quetzalcoatl, but those accounts are doubted and nobody knows how this serpent left Mexico.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode78/",
+        "https://en.wikipedia.org/wiki/Double-headed_serpent"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "One snake, two snarling heads. Its body is covered with about 2,000 tiny pieces of turquoise set on a curved wooden base. It was made in the Aztec world of Mexico, probably to be worn or carried in religious ceremonies.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Count the pieces if you like. I gave up at forty. There are about two thousand."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What makes the bright red on the snouts and gums?",
+          "choices": [
+            {
+              "label": "Red paint brushed onto the wood",
+              "next": "b1a"
+            },
+            {
+              "label": "Pieces of red thorny-oyster shell",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "White conch shell, stained red",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No paint. The red is made of shell.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The red is so even and bright that it looks painted.",
+            "truth": "The red comes from thorny (spiny) oyster shell, Spondylus.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The red is spiny oyster shell, Spondylus. White shell makes the teeth.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Conch is there, but it stays white.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The serpent really does use conch shell.",
+            "truth": "White conch shell makes the teeth; the red is thorny-oyster shell.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How far did some of its turquoise travel?",
+          "choices": [
+            {
+              "label": "About 1,600 km",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Nowhere: it was dug in the Aztec capital itself",
+              "next": "b2b"
+            },
+            {
+              "label": "Across the ocean from Spain",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Some of the stone came from about 1,600 km away. Turquoise moved over huge distances across the region.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The capital was rich, but this stone came from far away.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The serpent was made for the very top of Aztec society.",
+            "truth": "Some of the turquoise came from about 1,600 km away.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wrong way round. Turquoise mosaics went from Mexico to Europe.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The serpent ended up in Europe.",
+            "truth": "Its turquoise came from the Americas; Aztec mosaics reached Europe in the 1520s.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Spanish accounts say the emperor Moctezuma took the conqueror Cortés for the feathered serpent god Quetzalcoatl, and gave him gifts fit for a god. Some historians think that story was a Spanish invention. Almost every written account of the Aztecs comes from their conquerors.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Was this serpent Moctezuma's gift to Cortés?",
+          "choices": [
+            {
+              "label": "Yes: the gift is recorded with this exact object",
+              "next": "b3a"
+            },
+            {
+              "label": "No: it was made in Europe as a copy",
+              "next": "b3b"
+            },
+            {
+              "label": "Maybe, but nobody knows how it left Mexico",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The records mention a turquoise serpent, but cannot point to this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Spanish writers list a serpent inlaid with turquoise among the gifts.",
+            "truth": "It might be that gift; nobody knows how this serpent left Mexico.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Its materials and making are Mexican.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its whole history before the museum is unknown.",
+            "truth": "It is an Aztec work; its route to Europe is unknown.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. A turquoise serpent is listed among the gifts, and this could be it. But its journey is unknown, and the Spanish accounts are doubted."
+        }
+      }
+    }
+  ]
+}
