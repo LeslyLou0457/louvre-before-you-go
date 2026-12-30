@@ -73,6 +73,16 @@ export const TRAILS: Record<string, readonly string[]> = {
     "vgm-sunflowers-1",
     "vgm-almond-blossom-1",
   ],
+  // Five of the Met's best-known works (30 Dec 2026, the coordinator's pick from my proposal, the product
+  // owner's to change), in walking order: the Egyptian galleries on Floor 1 (Gallery 111, then the temple in
+  // Gallery 131), up to the American Wing (760), then European Paintings (614, 822). No close-up rounds for now.
+  met: [
+    "met-william-the-hippopotamus-1",
+    "met-the-temple-of-dendur-1",
+    "met-washington-crossing-the-delaware-1",
+    "met-young-woman-with-a-water-pitcher-1",
+    "met-wheat-field-with-cypresses-1",
+  ],
 };
 
 export function trailIds(museum = "louvre"): readonly string[] {
