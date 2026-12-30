@@ -3442,6 +3442,23 @@ g += S("M80,94 C85,91 90,91 95,93", "#2E2420", 2.4, .9) + S("M105,93 C110,91 115
 g += nose(116, "#CC9878")
 NEW["cornelisvanhaarlem"] = (g, eyes(104, s=2.5, c="#2A2420"), mouth(131, "#B06058"))
 
+# --- Emanuel Leutze: after the carte-de-visite by G. & A. Overbeck, Düsseldorf, c. 1868 (Commons
+# "Emanuel Leutze by Overbeck.jpg"): broad face, thick wavy brown hair swept up and back, full
+# brown beard and moustache, white collar with a dark tie, dark frock coat.
+g = P(SH, "#2E2A28") + S("M100,150 L96,184", "#1E1A18", 2, .6)
+g += P(NECK, "#E8C0A0")
+g += P("M88,146 L100,154 L112,146 L110,158 L90,158Z", "#F4F0E8")
+g += P("M96,152 L104,152 L102,170 L98,170Z", "#3A3432")
+g += P(FACE, "#EAC4A4")
+g += P("M66,98 C60,70 70,52 86,46 C96,40 112,40 122,46 C136,54 140,74 134,98 C130,80 122,70 112,68 C104,66 98,70 92,68 C82,68 70,78 66,98Z", "#6E4E36")
+g += S("M78,60 C88,50 102,48 114,50", "#8E6E50", 2.4, .75) + S("M84,66 C94,58 108,56 124,62", "#8E6E50", 2, .6)
+g += P("M70,116 C70,146 86,162 100,164 C114,162 130,146 130,116 C122,128 110,132 100,132 C90,132 78,128 70,116Z", "#8A6448")
+g += P(blob(100, 154, 14, 8, 3603, .3, 9), "#8A6448")
+g += P("M82,127 C88,120 98,122 100,125 C102,122 112,120 118,127 C112,132 106,130 100,131 C94,130 88,132 82,127Z", "#7A5640")
+g += S("M80,93 C85,90 90,90 95,92", "#5A4030", 2.6, .9) + S("M105,92 C110,90 115,90 120,93", "#5A4030", 2.6, .9)
+g += nose(116, "#D09A7C")
+NEW["leutze"] = (g, eyes(104, s=2.4, c="#3A4048"), mouth(137, "#A85A4C"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)

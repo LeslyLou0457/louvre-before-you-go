@@ -1,0 +1,192 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-william-the-hippopotamus",
+    "title": "\"William\" the Hippopotamus",
+    "artist": "Egyptian, Middle Kingdom, Dynasty 12",
+    "year": "ca. 1961–1878 B.C.",
+    "image": "/images/met-william-the-hippopotamus.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Faience",
+    "dimensions": "L. 20 cm; W. 7.5 cm; H. 11.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/544227"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-william-the-hippopotamus-1",
+      "order": 1,
+      "title": "The blue hippo with a secret",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "William is a small faience hippo made in Egypt's Middle Kingdom for the burial of the steward Senbi at Meir. River plants painted on his body show the marshes he lived in. Egyptians feared the hippo, so three of his legs were broken on purpose to keep him from harming the dead man; the Met restored them.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/544227",
+        "https://archive.org/details/mma_hippopotamus_544227",
+        "https://en.wikipedia.org/wiki/William_(hippopotamus_figurine)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Meet William, the blue hippo who serves as the Met's unofficial mascot. He was shaped in faience, a ceramic made from ground quartz, under a blue-green glaze.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "He fits in two hands, but don't let the smile fool you. Lean in and look at what is painted on his back."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is painted on William's blue body?",
+          "choices": [
+            {
+              "label": "Hieroglyphs that spell out his name",
+              "next": "b1a"
+            },
+            {
+              "label": "River plants: lotus flowers, buds and leaves",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Fish swimming in the Nile",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "There is no writing on him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The black lines can look like writing.",
+            "truth": "The lines are river plants: lotus flowers, buds and leaves.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The black lines draw the plants of the marshes where hippos lived, so William carries his home on his skin.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Close, it is the river, but no fish.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hippos live in the Nile, among the fish.",
+            "truth": "Lotus flowers, buds and leaves: the plants of the marshes.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "He looks friendly. What did ancient Egyptians think of real hippos?",
+          "choices": [
+            {
+              "label": "One of the most dangerous animals in their world",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Gentle river pets to keep near the house",
+              "next": "b2b"
+            },
+            {
+              "label": "Lazy animals that only slept in the mud",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Huge hippos could overturn small fishing boats, and Egyptians believed they might lurk on the waterways to the afterlife too.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Far from it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "William looks calm and cuddly.",
+            "truth": "The Egyptians feared hippos as one of the most dangerous animals they knew.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not lazy: dangerous.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Hippos spend their days half under water.",
+            "truth": "A hippo was a threat to boats and people, a force to be kept under control.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "William was found in a shaft by the tomb chapel of Senbi, a steward, at Meir in Upper Egypt. He was part of Senbi's burial goods, and he came to the Met in 1917.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Three of William's legs are modern. Why were the old ones broken?",
+          "choices": [
+            {
+              "label": "The diggers broke them when they found him",
+              "next": "b3a"
+            },
+            {
+              "label": "They snapped on the ship to New York",
+              "next": "b3b"
+            },
+            {
+              "label": "To stop the hippo from harming the dead man",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No accident: it was done on purpose, long ago.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Breakage sounds like an accident.",
+            "truth": "The legs were broken deliberately, so he could not harm the dead man.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He came across the sea, but that is not it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A small faience figure seems fragile on a long journey.",
+            "truth": "The breaks were made on purpose in ancient Egypt.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Three legs were broken on purpose so the dangerous animal could not hurt Senbi in the next life. The Met restored them."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-young-woman-with-a-water-pitcher",
+    "title": "Young Woman with a Water Pitcher",
+    "artist": "Johannes Vermeer",
+    "year": "ca. 1662",
+    "image": "/images/met-young-woman-with-a-water-pitcher.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "45.7 × 40.6 cm (18 × 16 in.)",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/437881"
+  },
+  "speakers": {
+    "vermeer": {
+      "name": "Johannes Vermeer",
+      "kind": "artist",
+      "avatar": "vermeer"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-young-woman-with-a-water-pitcher-1",
+      "order": 1,
+      "title": "Light on a gilded pitcher",
+      "start": "n1",
+      "narrator": "vermeer",
+      "takeaway": "A young woman opens a window while holding a gilded pitcher on its basin. Vermeer let light carry the picture: the red rug from the East even glows in the basin's underside. In 1877 the painting was sold as a work by Gabriel Metsu; Henry G. Marquand bought it in Paris in 1887 for $800 and gave it to the Met in 1889.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/437881",
+        "https://archive.org/details/mma_young_woman_with_a_water_pitcher_437881",
+        "https://en.wikipedia.org/wiki/Woman_with_a_Water_Jug",
+        "http://www.essentialvermeer.com/catalogue/young_woman_with_a_water_pitcher.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A young woman opens a window with one hand. With the other she holds a gilded pitcher standing in its basin, on a table with a jewelry box and pearls.",
+          "voice": {
+            "speaker": "vermeer",
+            "kind": "imagined",
+            "text": "A window, a pitcher, a map on the wall. No story to tell. Just watch the light come in."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The red rug on the table: where did rugs like this come from?",
+          "choices": [
+            {
+              "label": "Woven in Delft, Vermeer's town",
+              "next": "b1a"
+            },
+            {
+              "label": "From the East: the Dutch called them \"Turkish\" carpets",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "From America, brought back by sailors",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Dutch work.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer lived and worked in Delft.",
+            "truth": "Rugs like this came from the East; the Dutch called them \"Turkish\" carpets.",
+            "evidence": "Wikipedia; Essential Vermeer."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Carpets from Turkey and Iran were popular in Dutch homes and laid over tables, as here.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The painting is in New York now, but the rug is Eastern.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The painting hangs in New York today.",
+            "truth": "A rug of Asian origin, a \"Turkish\" carpet.",
+            "evidence": "Wikipedia; Essential Vermeer."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look under the gilded basin. What colour glows in its metal?",
+          "choices": [
+            {
+              "label": "The blue of the sky outside",
+              "next": "b2a"
+            },
+            {
+              "label": "The blue cloth on the chair",
+              "next": "b2b"
+            },
+            {
+              "label": "The red of the rug",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The window is open, but that is not it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is opening the window to the daylight.",
+            "truth": "The basin's underside picks up the red of the rug.",
+            "evidence": "Wikipedia; Essential Vermeer."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The blue does appear, but on the side of the pitcher.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Vermeer does reflect that blue cloth in the metal.",
+            "truth": "The blue shows on the pitcher; the basin's underside takes the red of the rug.",
+            "evidence": "Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Vermeer let the red rug tint the gold of the basin's underside, and the blue cloth darken the side of the pitcher. Colours act on each other, as in real light.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At a London sale in 1877, under whose name was this painting sold?",
+          "choices": [
+            {
+              "label": "Gabriel Metsu",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Rembrandt",
+              "next": "b3b"
+            },
+            {
+              "label": "Johannes Vermeer",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The 1877 sale called it a work by Gabriel Metsu, not by Vermeer.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not Rembrandt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Rembrandt is the most famous Dutch painter.",
+            "truth": "In 1877 it was sold as a work by Gabriel Metsu.",
+            "evidence": "The Met; Essential Vermeer."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not yet: in 1877 it went under another name.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a Vermeer.",
+            "truth": "The 1877 sale called it a Metsu.",
+            "evidence": "The Met; Essential Vermeer."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the painting come to the Met?",
+          "choices": [
+            {
+              "label": "The Met bought it at auction for millions",
+              "next": "b4a"
+            },
+            {
+              "label": "Henry G. Marquand bought it in Paris for $800 and gave it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Dutch government sent it as a gift",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No millions: it was a gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Vermeers are among the most valuable paintings today.",
+            "truth": "Henry G. Marquand bought it for $800 and gave it to the Met.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The New York collector bought it from a Paris dealer in 1887 and gave it to the Met in 1889."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "A gift, yes, but from a New York collector.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a Dutch painting.",
+            "truth": "Henry G. Marquand gave it in 1889.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

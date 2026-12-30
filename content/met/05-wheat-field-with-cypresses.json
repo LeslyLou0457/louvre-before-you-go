@@ -1,0 +1,239 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-wheat-field-with-cypresses",
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "image": "/images/met-wheat-field-with-cypresses.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "73.2 × 93.4 cm (28 13/16 × 36 3/4 in.)",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436535"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-wheat-field-with-cypresses-1",
+      "order": 1,
+      "title": "Painted out in the field",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "In the summer of 1889, while a patient at the hospital in Saint-Rémy, Van Gogh painted this wheat field outdoors, in thick paint, with cypresses and the Alpilles behind. He then made two copies in his room and in September sent this canvas to his brother Theo in Paris. The Met bought it in 1993.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436535",
+        "https://archive.org/details/mma_wheat_field_with_cypresses_436535",
+        "https://en.wikipedia.org/wiki/Wheat_Field_with_Cypresses",
+        "https://www.nationalgallery.org.uk/paintings/vincent-van-gogh-a-wheatfield-with-cypresses"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the summer of 1889 Van Gogh was a patient at the hospital of Saint-Paul de Mausole in Saint-Rémy, in the south of France. He could leave its grounds to paint the fields around.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "Golden wheat, one dark cypress, white clouds rolling over blue hills. I set up my easel right there in the field."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where did Van Gogh paint this version?",
+          "choices": [
+            {
+              "label": "In his room, from memory",
+              "next": "b1a"
+            },
+            {
+              "label": "From a photograph of the field",
+              "next": "b1b"
+            },
+            {
+              "label": "Outdoors, right in front of the field",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "That was how he made his later copies, not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did paint the scene again in his room in September.",
+            "truth": "This first version was painted outdoors, on the spot.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He worked from the real field.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A view this full of detail could have been copied.",
+            "truth": "He painted it outdoors, near the subject, in late June or early July 1889.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. This is his first version, painted on site in the summer of 1889. He saw it as a study for later versions.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which mountains rise behind the olive trees?",
+          "choices": [
+            {
+              "label": "The Alps",
+              "next": "b2a"
+            },
+            {
+              "label": "The Alpilles, near Saint-Rémy",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "The Pyrenees",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Close in name, but not those.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The names sound alike.",
+            "truth": "The Alpilles, the low mountains near Saint-Rémy.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The blue Alpilles were the backdrop of his view from the hospital.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wrong end of southern France.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are another range in the south of France.",
+            "truth": "The Alpilles.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Look closely at the wheat. How did he lay on the paint?",
+          "choices": [
+            {
+              "label": "Very thick, so the paint stands up from the canvas",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In thin, see-through washes",
+              "next": "b3b"
+            },
+            {
+              "label": "In tiny separate dots",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. He piled on the paint for the sunny wheat, more thickly here than in his later copy.",
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The opposite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From across the room the surface can look smooth.",
+            "truth": "The wheat is painted in thick paint.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Close together, yes, but strokes, not dots.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His strokes are short and close together.",
+            "truth": "Thick, swirling strokes of paint.",
+            "evidence": "National Gallery, London; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Back in his room, he painted the scene twice more: one copy the same size, now in the National Gallery, London, and a smaller one for his mother and sister.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did he do with this canvas in September 1889?",
+          "choices": [
+            {
+              "label": "Sold it at a market in Arles",
+              "next": "b4a"
+            },
+            {
+              "label": "Gave it to his doctor at the hospital",
+              "next": "b4b"
+            },
+            {
+              "label": "Sent it to his brother Theo in Paris",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was not sold: it went to his brother.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Saint-Rémy is near Arles, where he had lived.",
+            "truth": "He sent it to his brother Theo in Paris.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not to the doctor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted it while at the hospital.",
+            "truth": "It went to Theo in Paris.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. In September 1889 he sent it to Theo. A century later, in 1993, the Met bought it with a gift from the Annenberg Foundation."
+        }
+      }
+    }
+  ]
+}

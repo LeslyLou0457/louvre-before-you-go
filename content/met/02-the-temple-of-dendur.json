@@ -1,0 +1,246 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-temple-of-dendur",
+    "title": "The Temple of Dendur",
+    "artist": "Egyptian, Roman Period (reign of Augustus)",
+    "year": "completed by 10 CE",
+    "image": "/images/met-the-temple-of-dendur.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Aeolian sandstone",
+    "dimensions": "Temple: H. 6.40 m; W. 6.40 m; L. 12.50 m",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/547802"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-temple-of-dendur-1",
+      "order": 1,
+      "title": "A temple that crossed an ocean",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Temple of Dendur was built in Nubia under the Roman emperor Augustus, who had himself carved as a pharaoh, for Isis and two deified local brothers. Its carvings picture the Egyptian world, from river plants to the winged sun. When the Aswan High Dam threatened it, Egypt gave it to the United States as thanks for help in saving Nubia's monuments, and the Met won it by promising to keep its fragile sandstone indoors.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/547802",
+        "https://archive.org/details/mma_the_temple_of_dendur_547802",
+        "https://en.wikipedia.org/wiki/Temple_of_Dendur",
+        "https://archive.aramcoworld.com/issue/198003/a.temple.at.the.met.htm"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small temple once stood on the west bank of the Nile in Nubia, south of Aswan. It honored the goddess Isis and two deified brothers from Nubia, Pedesi and Pihor.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This is a real Egyptian temple, stone by stone, indoors in New York. Walk around it slowly: every wall tells a story."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The walls show a pharaoh making offerings to the gods. Who was he really?",
+          "choices": [
+            {
+              "label": "Cleopatra, the last queen of the Ptolemies",
+              "next": "b1a"
+            },
+            {
+              "label": "A king of Nubia, where the temple stood",
+              "next": "b1b"
+            },
+            {
+              "label": "Augustus, the Roman emperor, dressed as a pharaoh",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Her reign had already ended.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She ruled Egypt just before Rome took it over.",
+            "truth": "The \"pharaoh\" is Augustus, the Roman emperor who had defeated her.",
+            "evidence": "The Met; Wikipedia; Aramco World."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The temple honors two Nubian brothers, but the king on the walls is Roman.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The temple stood in Nubia.",
+            "truth": "Augustus, ruling Egypt, shown in the dress of a pharaoh.",
+            "evidence": "The Met; Wikipedia; Aramco World."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. As ruler of Egypt, Augustus had himself carved in a pharaoh's crown and regalia. Many of his name rings simply say \"pharaoh.\"",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the bottom of the walls. What grows there?",
+          "choices": [
+            {
+              "label": "Papyrus and lotus plants, rising from the Nile",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Palm trees from the desert",
+              "next": "b2b"
+            },
+            {
+              "label": "Fields of wheat for the harvest",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Along the base, papyrus and lotus seem to grow out of water, shown by figures of the Nile god Hapy. Above the gate the winged sun disk stands for the sky.",
+          "next": "n2"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Plants, yes, but river plants.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Palms grow along the Nile today.",
+            "truth": "Papyrus and lotus, the plants of the river.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No wheat: water plants.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Egypt fed itself on grain.",
+            "truth": "Papyrus and lotus growing from the water of the Nile.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "In the 1960s Egypt built the great Aswan High Dam. Its lake would have drowned the temple, so it was taken apart, stone by stone, in a rescue of Nubia's monuments.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1965 Egypt gave the temple to the United States. Why?",
+          "choices": [
+            {
+              "label": "The Met bought it from Egypt",
+              "next": "b3a"
+            },
+            {
+              "label": "To thank the US for over $16 million given to save Nubia's monuments",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "As a prize won in a contest between nations",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was a gift, not a sale.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Museums usually buy their treasures.",
+            "truth": "Egypt gave it as thanks for American help in saving Nubia's monuments.",
+            "evidence": "The Met; Wikipedia; Aramco World."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Countries that helped most in the rescue received small temples, and the United States had given more than $16 million.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "There was a contest, but later, between American museums.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The press did call it a race.",
+            "truth": "Egypt gave it to the US as thanks; then American museums competed for it.",
+            "evidence": "Wikipedia; Aramco World."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "In the \"Dendur Derby\", many American museums wanted it. Why did the Met win?",
+          "choices": [
+            {
+              "label": "Its city had an Egyptian name",
+              "next": "b4a"
+            },
+            {
+              "label": "It would rebuild the temple outdoors by a river",
+              "next": "b4b"
+            },
+            {
+              "label": "It promised to protect the fragile sandstone indoors",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That was the argument of Cairo, Illinois, and Memphis, Tennessee, and it did not convince.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Two bidders really did lean on their Egyptian names.",
+            "truth": "The Met won with its plan to keep the temple indoors.",
+            "evidence": "Wikipedia; Aramco World."
+          },
+          "next": "n3"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That was the plan of Washington and Boston, and it lost.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "In Nubia the temple stood beside the Nile.",
+            "truth": "Outdoors, wind and water would wear down the soft sandstone, so the commission chose an indoor home.",
+            "evidence": "Wikipedia; Aramco World."
+          },
+          "next": "n3"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Sandstone crumbles in wind and rain, so the Met offered a glass-walled hall where the temple would be safe from the weather.",
+          "next": "n3"
+        },
+        "n3": {
+          "type": "story",
+          "text": "The Met built a new wing for it. A pool in front stands for the Nile, a sloping wall behind for the cliffs, and a great glass wall softens the light."
+        }
+      }
+    }
+  ]
+}

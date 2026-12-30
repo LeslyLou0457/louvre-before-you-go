@@ -1,0 +1,286 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-washington-crossing-the-delaware",
+    "title": "Washington Crossing the Delaware",
+    "artist": "Emanuel Leutze",
+    "year": "1851",
+    "image": "/images/met-washington-crossing-the-delaware.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "378.5 × 647.7 cm (149 × 255 in.)",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/11417"
+  },
+  "speakers": {
+    "leutze": {
+      "name": "Emanuel Leutze",
+      "kind": "artist",
+      "avatar": "leutze"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-washington-crossing-the-delaware-1",
+      "order": 1,
+      "title": "One man standing in the boat",
+      "start": "n1",
+      "narrator": "leutze",
+      "takeaway": "Leutze's huge canvas shows Washington crossing the Delaware on the night of 25–26 December 1776, on his way to attack the Hessians at Trenton. It is a stirring picture, not an accurate one: the Stars and Stripes did not exist yet, and the real boats were bigger. The Met's canvas is Leutze's second version; the first burned in Bremen in 1942.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/11417",
+        "https://archive.org/details/mma_washington_crossing_the_delaware_11417",
+        "https://en.wikipedia.org/wiki/Washington_Crossing_the_Delaware_(1851_paintings)",
+        "https://en.wikipedia.org/wiki/Emanuel_Leutze",
+        "https://www.historynet.com/whats-wrong-washington-crossing-delaware/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On Christmas night 1776, General George Washington led his army across the Delaware River in the dark, for a surprise attack at Trenton. Leutze, German-born and raised in America, painted the scene 75 years later.",
+          "voice": {
+            "speaker": "leutze",
+            "kind": "imagined",
+            "text": "Christmas night, a cold river, a little boat full of soldiers. And there, standing in the bow, General Washington."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whom were Washington's men about to attack at Trenton?",
+          "choices": [
+            {
+              "label": "The Hessians",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The French army",
+              "next": "b1b"
+            },
+            {
+              "label": "The British navy on the river",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The surprise attack at Trenton was against Hessian troops, and it was a victory for Washington.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the French.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Trenton was an enemy post, and any foreign army seems possible.",
+            "truth": "The enemy at Trenton was the Hessians.",
+            "evidence": "The Met; Wikipedia; HistoryNet."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The war was against Britain, but the target at Trenton was on land: the Hessians.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The scene is on water, and the war was the American Revolutionary War.",
+            "truth": "A land attack on the Hessians in Trenton.",
+            "evidence": "The Met; Wikipedia; HistoryNet."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at the flag. What is wrong with it for 1776?",
+          "choices": [
+            {
+              "label": "It is upside down",
+              "next": "b2a"
+            },
+            {
+              "label": "It has too many stars",
+              "next": "b2b"
+            },
+            {
+              "label": "The Stars and Stripes did not exist yet",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It is the right way up. The problem is the design itself.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The flag is furled and hard to read.",
+            "truth": "This Stars and Stripes design did not exist yet in December 1776.",
+            "evidence": "Wikipedia; HistoryNet."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The count is not the problem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Counting the stars is the first check many people make.",
+            "truth": "Any Stars and Stripes is too early here; it was only created in 1777.",
+            "evidence": "Wikipedia; HistoryNet."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Its design was first set out by Congress on 14 June 1777, months after the crossing. Continental troops flew another flag then.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Historians say the real boats were different. How?",
+          "choices": [
+            {
+              "label": "They were canoes paddled by scouts",
+              "next": "b3a"
+            },
+            {
+              "label": "Much larger, flat-bottomed Durham boats",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Small sailing boats with masts",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Bigger, not smaller.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A river crossing in the dark sounds like a job for light canoes.",
+            "truth": "The men crossed in large, flat-bottomed Durham boats.",
+            "evidence": "Wikipedia; HistoryNet."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The real Durham boats were far bigger than Leutze's rowboat, with flat bottoms and high sides.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No sails in the story: big flat-bottomed boats.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painted boat is small, so another small boat seems possible.",
+            "truth": "Larger, flat-bottomed Durham boats.",
+            "evidence": "Wikipedia; HistoryNet."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Leutze finished a first version of the scene in 1850. The canvas you see is his second version, begun the same year and shown in New York in October 1851.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to Leutze's first version?",
+          "choices": [
+            {
+              "label": "It hangs in the White House",
+              "next": "b4a"
+            },
+            {
+              "label": "It sank with a ship on the way to America",
+              "next": "b4b"
+            },
+            {
+              "label": "It was destroyed in a bombing raid in 1942",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "A smaller version hung there for decades, but not the first one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A Washington painting by Leutze really did hang in the White House.",
+            "truth": "The first version was destroyed in Bremen, Germany, in 1942.",
+            "evidence": "The Met; Wikipedia; HistoryNet."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It never crossed the ocean.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Paintings from Europe came to America by ship.",
+            "truth": "It stayed in Germany and was destroyed in a 1942 bombing raid.",
+            "evidence": "The Met; Wikipedia; HistoryNet."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Damaged by a fire in his studio and restored, it went to the Kunsthalle in Bremen, where a bombing raid destroyed it during World War II.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "At its 1851 New York show, Marshall O. Roberts bought it. For how much?",
+          "choices": [
+            {
+              "label": "$10,000, an enormous sum then",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "$100",
+              "next": "b5b"
+            },
+            {
+              "label": "$1 million",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Ten thousand dollars was a huge price in 1851. In 1897 John Stewart Kennedy gave the painting to the Met."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Far more than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Prices in 1851 sound tiny to us.",
+            "truth": "$10,000, then an enormous sum.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Huge, but not that huge.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is one of the most famous American paintings.",
+            "truth": "$10,000.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
