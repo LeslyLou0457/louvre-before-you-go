@@ -3621,6 +3621,55 @@ g += S("M80,94 C85,91 90,91 95,93", "#2A2220", 2.6, .95) + S("M105,93 C110,91 11
 g += nose(118, "#D4A688")
 NEW["demuth"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(134, "#B06A5E"))
 
+# ---- British Museum heads (31 Dec 2026) ----
+# --- Thomas Earnshaw (1749-1829): after the portrait by Martin Archer Shee, 1798, Science Museum
+# (Commons "Martin Archer Shee (1769-1850) - Thomas Earnshaw (1749–1829) - 1962-374 - Science Museum.jpg").
+# Grey powdered hair brushed up and back with soft curls over the ears, a long face and long nose,
+# a slight smile, a frilled white cravat, a dark brown coat with a high turned collar.
+g = P(SH, "#3E2A22") + P("M70,150 C78,142 86,142 92,150 L88,182 L66,180Z", "#2E1E18") + P("M130,150 C122,142 114,142 108,150 L112,182 L134,180Z", "#2E1E18")
+g += P("M80,146 C88,140 112,140 120,146 L114,184 L86,184Z", "#F4F0E8")
+g += P("M88,138 C94,134 106,134 112,138 L112,152 C106,156 94,156 88,152Z", "#EFCBB2")
+g += P("M84,148 C92,144 108,144 116,148 C114,158 108,162 100,164 C92,162 86,158 84,148Z", "#F8F4EE")
+g += S("M88,156 q6,5 12,0 q6,5 12,0", "#C8C2B8", 2, .9) + S("M88,166 q6,5 12,0 q6,5 12,0", "#C8C2B8", 2, .9) + S("M90,176 q5,4 10,0 q5,4 10,0", "#C8C2B8", 2, .9)
+g += P(blob(66, 100, 11, 16, 3101, .14, 8), "#D4D0CA") + P(blob(134, 100, 11, 16, 3102, .14, 8), "#D4D0CA")
+g += P("M64,98 C54,66 76,36 104,36 C132,36 148,64 136,98 C128,78 116,70 100,70 C86,70 72,78 64,98Z", "#DCD8D2") + P(blob(124, 52, 16, 12, 3103, .2, 8), "#E6E2DC")
+g += P(FACE, "#F2CFB6")
+g += P("M70,90 C70,72 84,62 100,62 C116,62 130,72 130,90 C122,80 112,76 100,76 C88,76 78,80 70,90Z", "#DCD8D2")
+for d in ["M58,96 q6,-6 12,0", "M58,108 q6,-6 12,0", "M130,96 q6,-6 12,0", "M130,108 q6,-6 12,0"]:
+    g += S(d, "#A8A49E")
+g += S("M81,95 C86,92 91,92 96,94", "#8A847C", 2.2, .85) + S("M104,94 C109,92 114,92 119,95", "#8A847C", 2.2, .85)
+g += P("M99,98 C98,107 96,113 94,119 C97,122 103,123 106,120 C105,114 103,107 101,98Z", "#DFA48A")
+g += E(83, 121, 6, 3.6, "#EAA394") + E(117, 121, 6, 3.6, "#EAA394")
+NEW["earnshaw"] = (g, eyes(105, s=2.4, c="#3A3430"), mouth(131, "#B8605A"))
+
+# --- Hans Schlottheim (c. 1545-1625, Augsburg clockmaker): IMAGINED PORTRAIT (no likeness known).
+# An Augsburg craftsman of the 1580s: black gown, small white ruff, flat black cap, short brown beard.
+g = P(SH, "#1E1C1C") + ruff_coll("#F2EEE6") + P(NECK, "#E4B898")
+g += side_hair("#5A3E2A", 3111, 18, 68)
+g += P(FACE, "#E8BC9C")
+g += P(BEARD_P, "#5A3E2A") + P(MOUST, "#5A3E2A")
+g += brows("#4A3424", 2.6) + lids("#C08A6A") + nosep("#D09A78")
+g += P(blob(100, 70, 42, 13, 3113, .08, 12), "#151414") + P("M62,78 C78,70 122,70 138,78 C122,82 78,82 62,78Z", "#2A2626")
+NEW["schlottheim"] = (g, eyes(106, c="#2E2620"), mouth(130, "#A85A4A"))
+
+# --- Exekias (Athenian potter and painter, signed c. 550-525 BCE): IMAGINED PORTRAIT. Undyed wool
+# himation over one shoulder, dark curly hair with a red band, a short dark beard.
+g = P(SH, "#E6DCC8") + P("M62,182 C70,160 90,148 112,146 L138,180Z", "#6A3A2A") + P(NECK, "#D8A47E")
+for i, (cx, cy, r) in enumerate([(68, 90, 11), (76, 70, 12), (94, 60, 13), (112, 60, 12), (128, 70, 12), (134, 90, 10)]):
+    g += P(blob(cx, cy, r, r * .9, 3121 + i, .15, 8), "#2A1E18")
+g += plain(3127, "#DCA882") + P(BEARD_P, "#2A1E18") + P(MOUST, "#2A1E18") + S("M66,80 C80,68 120,68 136,80", "#B0403A", 3.2, .95)
+NEW["exekias"] = (g, eyes(106, c="#2A1E18"), mouth(130, "#9A4A3E"))
+
+# --- Myron of Eleutherae (Athenian bronze sculptor, c. 470-440 BCE): IMAGINED PORTRAIT. A blue-grey
+# himation, short grey-flecked curls and a trimmed beard of a mature Classical Greek man.
+g = P(SH, "#5A6A7A") + S("M66,172 C80,152 110,150 134,166", "#3E4C5A", 2.4, .8) + P(NECK, "#DCA882")
+for i, (cx, cy, r) in enumerate([(70, 84, 11), (82, 66, 12), (100, 60, 13), (118, 66, 12), (130, 84, 11)]):
+    g += P(blob(cx, cy, r, r * .9, 3131 + i, .15, 8), "#6A625A")
+g += plain(3136, "#E0AE88") + P("M82,122 C86,130 92,134 100,135 C108,134 114,130 118,122 C118,134 110,146 100,150 C90,146 82,134 82,122Z", "#6A625A") + P(MOUST, "#6A625A")
+for x, y in [(78, 68), (96, 58), (116, 64), (128, 82)]:
+    g += E(x, y, 2.4, 1.6, "#A8A098")
+NEW["myron"] = (g, eyes(106, c="#2E221C"), mouth(130, "#A05A4A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
