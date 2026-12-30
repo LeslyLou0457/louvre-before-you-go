@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-aquamanile-in-the-form-of-a-mounted",
+    "title": "Aquamanile in the form of a mounted knight",
+    "artist": "German",
+    "year": "ca. 1250",
+    "image": "/images/met-aquamanile-in-the-form-of-a-mounted.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Copper alloy",
+    "dimensions": "37.3 x 32.7 x 14.3 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/468633"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-aquamanile-in-the-form-of-a-mounted-1",
+      "order": 1,
+      "title": "A knight full of water",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "An aquamanile is a jug in the shape of an animal or figure. This bronze knight on horseback held water that was poured over people's hands, by priests at Mass and by diners at grand tables. Whatever its shape, every aquamanile needed an opening to fill it and a spout to pour.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/468633",
+        "https://en.wikipedia.org/wiki/Aquamanile"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A metal knight in a pot-shaped helmet rides a stiff little horse.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A knight you could fill up and pour out. Guess what came out of him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did this knight hold?",
+          "choices": [
+            {
+              "label": "Wine for a feast",
+              "next": "b1a"
+            },
+            {
+              "label": "Lamp oil",
+              "next": "b1b"
+            },
+            {
+              "label": "Water for washing hands",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was used at grand tables, but for water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was used at meals.",
+            "truth": "Water for washing hands.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a lamp.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is hollow metal with an opening.",
+            "truth": "Water for washing hands.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Water was poured from it over people's hands, to wash them.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who used aquamaniles like this?",
+          "choices": [
+            {
+              "label": "Both priests at Mass and diners at grand tables",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Only knights before battle",
+              "next": "b2b"
+            },
+            {
+              "label": "Only doctors",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Priests washed their hands during the Mass, and wealthy hosts offered hand-washing at meals.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The rider is a knight, but the users were priests and diners.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is shaped like a knight.",
+            "truth": "Priests at Mass and diners at table.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Clean hands, yes, but for church and table.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was used for washing hands.",
+            "truth": "Priests at Mass and diners at table.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Whatever its shape, what did every aquamanile need?",
+          "choices": [
+            {
+              "label": "Wheels to roll it along the table",
+              "next": "b3a"
+            },
+            {
+              "label": "An opening to fill it and a spout to pour",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A holder for a candle",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No wheels: it stands on the horse's legs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is made of metal, and heavy.",
+            "truth": "An opening to fill it and a spout to pour.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Makers could shape it as lions, dragons or knights, as long as water could go in and come out."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It stands up well, but it was made for water, in and out.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It stands upright on four legs.",
+            "truth": "An opening to fill it and a spout to pour.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
