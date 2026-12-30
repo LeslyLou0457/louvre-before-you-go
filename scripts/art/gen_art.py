@@ -3459,6 +3459,38 @@ g += S("M80,93 C85,90 90,90 95,92", "#5A4030", 2.6, .9) + S("M105,92 C110,90 115
 g += nose(116, "#D09A7C")
 NEW["leutze"] = (g, eyes(104, s=2.4, c="#3A4048"), mouth(137, "#A85A4C"))
 
+# --- John Singer Sargent: after the 1903 photograph (Commons "John Singer Sargent 1903.jpg"): short
+# brown hair brushed back over a high forehead, full greying brown beard and moustache, high white
+# collar, dark patterned tie, dark suit.
+g = P(SH, "#2A2A30") + S("M100,150 L94,184", "#1A1A20", 2, .6)
+g += P(NECK, "#E8C0A0")
+g += P("M86,144 L100,152 L114,144 L112,160 L88,160Z", "#F6F4EE")
+g += P("M96,150 L104,150 L103,172 L97,172Z", "#4A3A3A")
+g += P(FACE, "#ECC6A6")
+g += P("M66,92 C62,70 76,56 96,54 C118,52 138,66 134,92 C130,78 122,70 110,68 C96,64 76,72 66,92Z", "#4A3A2C")
+g += S("M76,66 C88,56 104,54 118,58", "#7A604A", 2, .6)
+g += P("M74,118 C74,140 86,154 100,158 C114,154 126,140 126,118 C120,128 110,132 100,132 C90,132 80,128 74,118Z", "#8C8274")
+g += P(blob(100, 152, 9, 7, 3611, .3, 9), "#8C8274")
+g += P("M82,127 C88,120 98,122 100,125 C102,122 112,120 118,127 C112,132 106,130 100,131 C94,130 88,132 82,127Z", "#7A6E60")
+g += S("M80,93 C85,90 90,90 95,92", "#5A4432", 2.6, .9) + S("M105,92 C110,90 115,90 120,93", "#5A4432", 2.6, .9)
+g += nose(116, "#D49E80")
+NEW["sargent"] = (g, eyes(104, s=2.4, c="#3A4048"), mouth(137, "#A65A4C"))
+
+# --- Bartolomeo Cristofori: after his only known portrait, 1726 (destroyed in the Second World War,
+# known from photographs; Commons "BartolomeoCristofori.jpg"): white curled wig to the shoulders,
+# clean-shaven, white neckcloth, dark coat with patterned facings.
+g = P(SH, "#2E2A2C") + P("M88,148 L100,186 L112,148Z", "#B8B0A0")
+g += P(NECK, "#EAC6A8")
+g += P("M90,146 L110,146 L106,168 C102,172 98,172 94,168Z", "#FAF8F2")
+g += P(FACE, "#EECAAC")
+g += P("M66,94 C62,60 82,44 100,44 C118,44 138,60 134,94 C128,72 116,62 100,62 C84,62 72,72 66,94Z", "#F2F0EA")
+for k,(x,y) in enumerate([(64,92),(62,108),(64,124),(68,138),(136,92),(138,108),(136,124),(132,138)]):
+    g += P(blob(x, y, 8, 7.5, 3620+k, .25, 8), "#F2F0EA")
+g += S("M80,94 C85,91 90,91 95,93", "#8A7A68", 2.2, .85) + S("M105,93 C110,91 115,91 120,94", "#8A7A68", 2.2, .85)
+g += E(84, 121, 4.5, 3, "#EAA898") + E(116, 121, 4.5, 3, "#EAA898")
+g += nose(116, "#D8A488")
+NEW["cristofori"] = (g, eyes(104, s=2.5, c="#3A3028"), mouth(132, "#C06A60"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
