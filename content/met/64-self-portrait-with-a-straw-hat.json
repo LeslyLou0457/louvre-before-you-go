@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-self-portrait-with-a-straw-hat",
+    "title": "Self-Portrait with a Straw Hat",
+    "artist": "Vincent van Gogh",
+    "year": "1887",
+    "image": "/images/met-self-portrait-with-a-straw-hat.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "40.6 x 31.8 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436532"
+  },
+  "speakers": {
+    "vangogh": {
+      "name": "Vincent van Gogh",
+      "kind": "artist",
+      "avatar": "vangogh"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-self-portrait-with-a-straw-hat-1",
+      "order": 1,
+      "title": "Two pictures, one canvas",
+      "start": "n1",
+      "narrator": "vangogh",
+      "takeaway": "In Paris Van Gogh had no money for models, so he painted himself with a mirror, again and again. This one is on the back of an old canvas: the other side is The Potato Peeler, a dark peasant study from Nuenen in 1885. Next to it, the self-portrait shows how Paris brightened his colour and brushwork.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436532",
+        "https://www.metmuseum.org/art/collection/search/438722",
+        "https://en.wikipedia.org/wiki/Portraits_of_Vincent_van_Gogh",
+        "https://en.wikipedia.org/wiki/List_of_works_by_Vincent_van_Gogh"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A thin face under a straw hat, built of short coloured strokes.",
+          "voice": {
+            "speaker": "vangogh",
+            "kind": "imagined",
+            "text": "In Paris I had no money for models. So: a mirror, my own face, and an old canvas."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did Van Gogh paint so many self-portraits in Paris?",
+          "choices": [
+            {
+              "label": "He could not afford to pay models",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "He was too ill to go outside",
+              "next": "b1b"
+            },
+            {
+              "label": "A dealer ordered a set of them",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Short of money, he used a mirror and his own face as the model that cost nothing.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not the reason here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks thin and serious in this picture.",
+            "truth": "He had no money for models.",
+            "evidence": "The Met; Wikipedia; Van Gogh Museum."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were for him, not an order.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted himself many times in a short time, like a series.",
+            "truth": "He had no money for models.",
+            "evidence": "The Met; Wikipedia; Van Gogh Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is on the other side of this canvas?",
+          "choices": [
+            {
+              "label": "Another self-portrait",
+              "next": "b2a"
+            },
+            {
+              "label": "Nothing: it is bare",
+              "next": "b2b"
+            },
+            {
+              "label": "An earlier painting, The Potato Peeler",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "He did paint on the backs of canvases, but this back holds a peasant study.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He painted many self-portraits in Paris.",
+            "truth": "The other side is The Potato Peeler, from 1885.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It is not bare.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Only one side hangs facing you.",
+            "truth": "The other side is The Potato Peeler, from 1885.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He painted it in Nuenen, in the Netherlands, in 1885, and later turned the canvas over to paint himself.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Compared with The Potato Peeler on the back, how does this side look?",
+          "choices": [
+            {
+              "label": "Darker and heavier",
+              "next": "b3a"
+            },
+            {
+              "label": "Brighter, in short strokes of colour",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Exactly the same style",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The reverse: the dark one is the Dutch study.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The two pictures share one canvas.",
+            "truth": "The self-portrait is brighter, with short coloured strokes.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. In Paris he took up the new ideas of the Neo-Impressionists, and his colour lightened; the 1885 side is dark and coarse."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Two years and a move to Paris changed his painting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both sides are by the same hand.",
+            "truth": "The self-portrait is brighter, with short coloured strokes.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

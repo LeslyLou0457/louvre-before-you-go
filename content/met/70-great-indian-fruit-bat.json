@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-great-indian-fruit-bat",
+    "title": "Great Indian Fruit Bat",
+    "artist": "Bhawani Das",
+    "year": "ca. 1777–82",
+    "image": "/images/met-great-indian-fruit-bat.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Pencil, ink, and opaque watercolor on paper",
+    "dimensions": "59.7 x 83.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/456949"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-great-indian-fruit-bat-1",
+      "order": 1,
+      "title": "A bat for a judge's album",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "In Calcutta around 1780, the British judge Sir Elijah Impey and his wife Mary had Indian artists paint the animals and birds of their estate. Bhawani Das, trained in Mughal miniature painting, made studies like this giant fruit bat. Paintings by Indian artists for East India Company patrons are called Company painting.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/456949",
+        "https://en.wikipedia.org/wiki/Company_style",
+        "https://en.wikipedia.org/wiki/Elijah_Impey",
+        "https://www.bonhams.com/auction/21720/lot/292/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A huge dark bat spreads one wing across the whole sheet, its furry ginger head turned toward us.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A flying fox, painted in Calcutta about 1780. Who wanted a bat this big on paper?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who ordered paintings like this one?",
+          "choices": [
+            {
+              "label": "The Mughal emperor",
+              "next": "b1a"
+            },
+            {
+              "label": "A zoo in London",
+              "next": "b1b"
+            },
+            {
+              "label": "Sir Elijah and Lady Mary Impey",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The painter's training was Mughal, but his patrons were British.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painter was trained in Mughal painting.",
+            "truth": "Sir Elijah and Lady Mary Impey.",
+            "evidence": "The Met; Wikipedia; Bonhams."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a zoo: a couple living in Calcutta.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a scientific record of an animal.",
+            "truth": "Sir Elijah and Lady Mary Impey.",
+            "evidence": "The Met; Wikipedia; Bonhams."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. He was the chief justice in Calcutta; the couple commissioned natural history paintings of the creatures around their home there.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What kind of painting was the artist trained in?",
+          "choices": [
+            {
+              "label": "Mughal miniature painting",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "European oil painting in London",
+              "next": "b2b"
+            },
+            {
+              "label": "Chinese ink painting",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. He came from the Indian tradition of small, fine paintings; here he filled a big sheet.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He was an Indian artist, trained in India.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His patrons were British.",
+            "truth": "Mughal miniature painting.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Fine brushwork, but from the Mughal tradition.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is painted in ink and watercolour on paper.",
+            "truth": "Mughal miniature painting.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What is this mix of Indian and European painting called?",
+          "choices": [
+            {
+              "label": "Rococo",
+              "next": "b3a"
+            },
+            {
+              "label": "Company painting",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Pop art",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not this: the mix has its own name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was made in the 1700s.",
+            "truth": "Company painting.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It takes its name from the East India Company: Indian artists painted for European patrons in the Company."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Bold and modern-looking, but two centuries too early.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A single bold animal on a blank ground looks modern.",
+            "truth": "Company painting.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

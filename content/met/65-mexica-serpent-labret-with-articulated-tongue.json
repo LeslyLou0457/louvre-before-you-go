@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-mexica-serpent-labret-with-articulated-tongue",
+    "title": "Mexica serpent labret with articulated tongue",
+    "artist": "Mexica artist(s)",
+    "year": "1325–1521 CE",
+    "image": "/images/met-mexica-serpent-labret-with-articulated-tongue.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Gold",
+    "dimensions": "H. 6.7 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/321343"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-mexica-serpent-labret-with-articulated-tongue-1",
+      "order": 1,
+      "title": "A golden snake under the lip",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This gold serpent was a labret, worn through a piercing below the lower lip, with a tongue that moved as its wearer moved. Gold labrets marked Aztec rulers and nobles. In the 1500s almost all Aztec gold was melted down, so this is among the finest Aztec gold ornaments to survive.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/321343",
+        "https://en.wikipedia.org/wiki/Serpent_labret_with_articulated_tongue",
+        "https://hyperallergic.com/a-serpentine-example-of-aztec-body-modification-slithers-into-the-met/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tiny gold snake head, fangs out, its forked tongue hanging loose.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Its tongue still moves. Someone wore this snake on their face, five hundred years ago. Where, exactly?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was a labret worn?",
+          "choices": [
+            {
+              "label": "In the ear",
+              "next": "b1a"
+            },
+            {
+              "label": "Below the lower lip",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "On a necklace",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the ear: a labret goes elsewhere.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a small plug.",
+            "truth": "Through a piercing below the lower lip.",
+            "evidence": "The Met; Wikipedia; Hyperallergic."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The plug went through a piercing under the lip, so the snake sat on the wearer's face.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not hung on a cord.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is small enough to be a pendant.",
+            "truth": "Through a piercing below the lower lip.",
+            "evidence": "The Met; Wikipedia; Hyperallergic."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who wore gold labrets like this?",
+          "choices": [
+            {
+              "label": "Rulers and nobles",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Every child, as a birthday gift",
+              "next": "b2b"
+            },
+            {
+              "label": "Only priests in the temple",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Labrets showed power and status, and gold ones were for rulers and the elite.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Gold labrets were not for everyone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is small, like everyday jewellery.",
+            "truth": "Rulers and nobles wore them.",
+            "evidence": "Wikipedia; Hyperallergic."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Power, yes, but rulers and nobles, not only priests.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of precious gold.",
+            "truth": "Rulers and nobles wore them.",
+            "evidence": "Wikipedia; Hyperallergic."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why have so few Aztec gold pieces survived?",
+          "choices": [
+            {
+              "label": "Gold rusts away in the ground",
+              "next": "b3a"
+            },
+            {
+              "label": "The Aztecs buried it all with their dead",
+              "next": "b3b"
+            },
+            {
+              "label": "It was melted down in the 1500s",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Gold does not rust; people destroyed it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is about 500 years old.",
+            "truth": "In the 1500s almost all of it was melted down.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not buried: most of it was melted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small enough to hide or bury.",
+            "truth": "In the 1500s almost all of it was melted down.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. In the sixteenth century almost all of it went into the melting pot: this snake is among the finest pieces to survive."
+        }
+      }
+    }
+  ]
+}

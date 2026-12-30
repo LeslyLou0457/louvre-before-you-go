@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-fang-reliquary-guardian-figure-eyema-byeri",
+    "title": "Fang reliquary guardian figure (Eyema byeri)",
+    "artist": "Okak-Fang artist",
+    "year": "19th century",
+    "image": "/images/met-fang-reliquary-guardian-figure-eyema-byeri.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Wood, copper alloy, palm oil",
+    "dimensions": "64 x 20 x 16.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/310870"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-fang-reliquary-guardian-figure-eyema-byeri-1",
+      "order": 1,
+      "title": "Guardian of the ancestors",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Fang families kept the skulls and bones of honoured ancestors in a container, and a carved figure like this sat on top to guard them. People rubbed it with palm oil again and again in rituals, which gave it its glistening black surface. In the early 1900s European modern artists came to admire Fang sculpture.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/310870",
+        "https://en.wikipedia.org/wiki/Fang_people",
+        "https://human.libretexts.org/Bookshelves/Art/Art_History_and_Theory/SmartHistory_of_Art_2e/04%3A_SmartHistory_of_Art_IV-_Africa/02%3A_Central_Africa/2.03%3A_Gabon/2.3.02%3A_Female_Figure_from_a_Reliquary_Ensemble_(Fang_peoples)"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A glossy black wooden figure with bent knees, hands held before the body, looking calmly ahead.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She is not just a statue. She had a job: to sit and guard something precious."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What did this figure sit on and guard?",
+          "choices": [
+            {
+              "label": "A king's throne",
+              "next": "b1a"
+            },
+            {
+              "label": "A container of ancestors' skulls and bones",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A village gate",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not a throne: a container of relics.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is seated, upright and still.",
+            "truth": "A container holding ancestors' skulls and bones.",
+            "evidence": "The Met; Wikipedia; Smarthistory."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The relics of honoured family members were kept in a container, and the figure was mounted on top as its guardian.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A guardian, but of family relics, not of a gate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is called a guardian figure.",
+            "truth": "A container holding ancestors' skulls and bones.",
+            "evidence": "The Met; Wikipedia; Smarthistory."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "People rubbed it with palm oil again and again. Why?",
+          "choices": [
+            {
+              "label": "To keep insects out of the wood",
+              "next": "b2a"
+            },
+            {
+              "label": "To make it easier to carry",
+              "next": "b2b"
+            },
+            {
+              "label": "As ritual care, to keep it pure and powerful",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A practical guess, but the oil was part of ritual.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figure is wood.",
+            "truth": "It was ritual care that kept the figure pure and powerful.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No: the oil was part of ritual.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was handled often.",
+            "truth": "It was ritual care that kept the figure pure and powerful.",
+            "evidence": "Wikipedia; Smarthistory."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Each new coat of oil was a ritual act, and over the years it built up the glistening black surface you see.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In the early 1900s, who in Europe came to prize Fang figures like this?",
+          "choices": [
+            {
+              "label": "Modern artists",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "No one: they were ignored",
+              "next": "b3b"
+            },
+            {
+              "label": "Only museum scientists",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Western collectors, modern artists among them, admired Fang sculpture."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They were much admired.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They were made far from Europe.",
+            "truth": "Modern artists prized them.",
+            "evidence": "Wikipedia; Smarthistory."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not only scientists: modern artists and collectors prized them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Today it is in a museum.",
+            "truth": "Modern artists prized them.",
+            "evidence": "Wikipedia; Smarthistory."
+          }
+        }
+      }
+    }
+  ]
+}

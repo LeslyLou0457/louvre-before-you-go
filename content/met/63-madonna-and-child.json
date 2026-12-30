@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-madonna-and-child",
+    "title": "Madonna and Child",
+    "artist": "Duccio di Buoninsegna",
+    "year": "ca. 1290–1300",
+    "image": "/images/met-madonna-and-child.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Tempera and gold on wood",
+    "dimensions": "27.9 x 21 cm with engaged frame",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/438754"
+  },
+  "speakers": {
+    "duccio": {
+      "name": "Duccio",
+      "kind": "artist",
+      "avatar": "duccio"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-madonna-and-child-1",
+      "order": 1,
+      "title": "Candle marks on the frame",
+      "start": "n1",
+      "narrator": "duccio",
+      "takeaway": "Duccio's small Madonna was made for private prayer: candles burned the bottom of its original frame. The painted ledge at the bottom sets a boundary between the holy figures and our own world. It passed from Count Stroganoff in Rome to Adolphe Stoclet in Brussels, and the Met bought it in 2004 for about $45 million.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/438754",
+        "https://en.wikipedia.org/wiki/Madonna_and_Child_(Duccio,_Metropolitan)",
+        "https://www.antiquestradegazette.com/news/2004/met-pay-45m-for-duccio-s-stroganoff-madonna"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A small gold panel: Mary holds her son behind a painted ledge, and the frame is still the one it was made with.",
+          "voice": {
+            "speaker": "duccio",
+            "kind": "imagined",
+            "text": "Small enough to keep close. Look at the bottom of the frame: someone prayed here by candlelight."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The bottom of the original frame is scorched. What burned it?",
+          "choices": [
+            {
+              "label": "A fire in a palace",
+              "next": "b1a"
+            },
+            {
+              "label": "Candles lit below it during prayer",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Sunlight through a window",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "A flame did it, but a small one, again and again.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Paintings have been damaged in fires.",
+            "truth": "Candles set beneath it left the marks.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Candles placed just under the panel burned the bottom of the frame, a sign it was used for private devotion.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not the sun: the marks come from flames.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The marks run only along the bottom edge.",
+            "truth": "Candles set beneath it left the marks.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Along the bottom, Duccio painted a ledge in front of Mary. What does it do?",
+          "choices": [
+            {
+              "label": "It holds the painter's signature",
+              "next": "b2a"
+            },
+            {
+              "label": "It shows the edge of a tomb",
+              "next": "b2b"
+            },
+            {
+              "label": "It sets a boundary between them and our world",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A ledge is a natural place for writing, but this one carries none.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a flat strip across the bottom.",
+            "truth": "It marks a boundary between the holy pair and the viewer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a tomb.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The ledge runs straight across like a stone slab.",
+            "truth": "It marks a boundary between the holy pair and the viewer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Mary seems to stand just behind it: the ledge both separates and joins the sacred space and the viewer's own.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Before the Met bought it in 2004, where was it?",
+          "choices": [
+            {
+              "label": "With private collectors: Count Stroganoff in Rome, then the Stoclets in Brussels",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In a church in Italy",
+              "next": "b3b"
+            },
+            {
+              "label": "In a museum in Russia",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. The Russian count kept it in his palazzo in Rome; Adolphe Stoclet then owned it in Brussels, and his family sold it to the Met for about $45 million."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was in Italy, in Rome, but in a private palazzo, not a church.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was made in Italy for prayer.",
+            "truth": "It was in private collections in Rome and Brussels.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Its first known owner, Count Stroganoff, kept it in Rome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That first owner was a Russian count.",
+            "truth": "It was in private collections in Rome and Brussels.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

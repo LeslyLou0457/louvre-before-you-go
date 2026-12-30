@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-belles-heures-of-jean-de-france",
+    "title": "The Belles Heures of Jean de France, duc de Berry",
+    "artist": "The Limbourg Brothers",
+    "year": "1405–1408/1409",
+    "image": "/images/met-the-belles-heures-of-jean-de-france.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Tempera, gold, and ink on vellum",
+    "dimensions": "single leaf 23.8 x 17 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/470306"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-belles-heures-of-jean-de-france-1",
+      "order": 1,
+      "title": "The Limbourgs' only finished book",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The duc de Berry ordered this book of hours for his private prayers. Its 94 full-page and 54 smaller paintings are grouped into picture cycles, like illustrated stories, about saints and events that mattered to him. It is the only book the Limbourg brothers finished completely.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/470306",
+        "https://en.wikipedia.org/wiki/Belles_Heures_du_Duc_de_Berry"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A book opened to two pages painted in brilliant blue, red and gold. Small figures act out a story across the page, framed by delicate borders.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "The duke loved books, and he wanted only the best painters. This one he kept for his own prayers."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the book made for?",
+          "choices": [
+            {
+              "label": "Reading aloud to the king's court",
+              "next": "b1a"
+            },
+            {
+              "label": "The duke's private prayers",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Teaching children to read",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It was for one man's prayers, not a crowd.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The duke was a royal prince.",
+            "truth": "It was for his private prayer.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A book of hours held prayers for set times of the day; this one was made for the duke's own private devotions.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a schoolbook.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is full of pictures.",
+            "truth": "It was a private prayer book.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What makes it unique among the Limbourg brothers' books?",
+          "choices": [
+            {
+              "label": "It is the only one they finished",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It is the only one in colour",
+              "next": "b2b"
+            },
+            {
+              "label": "It is the only one for a woman",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. It is the only manuscript the brothers completed in full. Their famous Très Riches Heures was left unfinished.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Colour is not what sets it apart.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its colours are especially bright.",
+            "truth": "It is the only one they finished.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was made for a man, the duke.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is full of prayers to the Virgin Mary.",
+            "truth": "It is the only one they completed entirely.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How are many of its paintings arranged?",
+          "choices": [
+            {
+              "label": "One picture on the cover only",
+              "next": "b3a"
+            },
+            {
+              "label": "As a map of France",
+              "next": "b3b"
+            },
+            {
+              "label": "In story cycles, like picture books",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It holds well over a hundred paintings.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its cover is long lost.",
+            "truth": "The pictures form story cycles.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "They tell stories, not geography.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The duke was a French prince.",
+            "truth": "They are grouped into picture cycles.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Its 94 full-page and 54 smaller paintings are grouped into cycles, like illustrated stories, about saints and events that mattered to the duke."
+        }
+      }
+    }
+  ]
+}

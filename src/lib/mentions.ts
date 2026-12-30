@@ -287,6 +287,8 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["bruegel", "Pieter Bruegel the Elder", /\bBruegel\b/],
   ["saintgaudens", "Augustus Saint-Gaudens", /\bSaint-Gaudens\b/],
   ["labilleguiard", "Adélaïde Labille-Guiard", /\bLabille-Guiard\b/],
+  ["hokusai", "Katsushika Hokusai", /\bHokusai\b/],
+  ["demuth", "Charles Demuth", /\bDemuth\b/],
   ["huanggongwang", "Huang Gongwang", /\bHuang Gongwang\b/],
   ["chenghua", "The Chenghua Emperor", /\bChenghua Emperor\b/],
   ["gukaizhi", "Gu Kaizhi", /\bGu Kaizhi\b/],
