@@ -1,0 +1,188 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-view-of-toledo",
+    "title": "View of Toledo",
+    "artist": "El Greco (Domenikos Theotokopoulos)",
+    "year": "ca. 1599–1600",
+    "image": "/images/met-view-of-toledo.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "121.3 x 108.6 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/436575"
+  },
+  "speakers": {
+    "elgreco": {
+      "name": "El Greco",
+      "kind": "artist",
+      "avatar": "elgreco"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-view-of-toledo-1",
+      "order": 1,
+      "title": "A city under a storm",
+      "start": "n1",
+      "narrator": "elgreco",
+      "takeaway": "View of Toledo is one of only two landscapes by El Greco to survive. It is not an accurate map: he rearranged the city's landmarks, moving the cathedral, to give the spirit of Toledo rather than its exact look. The same view appears in his Saint Joseph and the Christ Child, painted for a chapel in Toledo around 1597–99.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/436575",
+        "https://archive.org/details/mma_view_of_toledo_436575",
+        "https://en.wikipedia.org/wiki/View_of_Toledo",
+        "https://www.wga.hu/html/g/greco_el/11/1104grec.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Green hills, a river and a city on a hill, under a sky of dark, rolling clouds. Light catches the walls as if a storm is about to break.",
+          "voice": {
+            "speaker": "elgreco",
+            "kind": "imagined",
+            "text": "Toledo was my city for the rest of my life. I painted it as I felt it, not as a surveyor would."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How many landscapes by El Greco survive?",
+          "choices": [
+            {
+              "label": "Only two",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Dozens, mostly of Spain",
+              "next": "b1b"
+            },
+            {
+              "label": "About ten, all lost but this one",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. This and the View and Plan of Toledo are his only surviving landscapes. His estate even listed \"two views of Toledo\" after his death.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Very few.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He lived in Spain for many years.",
+            "truth": "Only two landscapes by him survive.",
+            "evidence": "The Met; Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Rare, yes, but there is one other survivor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Landscapes by him are very rare.",
+            "truth": "Two survive: this one and the View and Plan of Toledo.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Is this exactly how Toledo looked?",
+          "choices": [
+            {
+              "label": "Yes, measured like a map",
+              "next": "b2a"
+            },
+            {
+              "label": "Yes, but seen from the south",
+              "next": "b2b"
+            },
+            {
+              "label": "No: he moved landmarks to suit himself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The other view is map-like; this one is not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His View and Plan of Toledo does document the city.",
+            "truth": "This one gives the city's spirit, with landmarks moved.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "The issue is not the angle but the rearranging.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Viewpoint changes how a city looks.",
+            "truth": "Seen from the north, with the cathedral moved by the artist.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. He placed landmarks like the cathedral and the Alcázar where he wanted, to show the essence of the city rather than record it.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The same view of Toledo appears in another of his paintings. Which?",
+          "choices": [
+            {
+              "label": "His View and Plan of Toledo",
+              "next": "b3a"
+            },
+            {
+              "label": "Saint Joseph and the Christ Child",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A portrait of the King of Spain",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Toledo again, but a different, map-like view of the whole city.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It also shows Toledo from the north.",
+            "truth": "The identical view is in Saint Joseph and the Christ Child.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The same view appears behind Saint Joseph, painted for a chapel in Toledo around 1597–99. That helps scholars date this landscape."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a royal portrait.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Toledo's Alcázar was a royal palace.",
+            "truth": "It is in his Saint Joseph and the Christ Child.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}

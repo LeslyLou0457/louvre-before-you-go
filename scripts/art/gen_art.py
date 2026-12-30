@@ -3534,6 +3534,19 @@ g += P("M91,124 C95,122 100,123 100,124 C100,123 105,122 109,124 C105,125.5 100,
 g += futou()
 NEW["hangan"] = (g, eyes(108, c="#1E1A18"), mouth(132, "#B8645A"))
 
+# --- Rosa Bonheur: after photographs of the 1860s (e.g. by André-Adolphe-Eugène Disdéri): short,
+# thick dark hair cut close like a man's with a side parting, round full face, dark eyes, a dark
+# painter's jacket over a white collar.
+g = P(SH, "#3A3432") + P("M86,148 L100,170 L114,148 L110,160 L90,160Z", "#F4F0E8")
+g += P(NECK, "#ECC6A6")
+g += P(FACE, "#F0CCAC")
+g += P("M66,100 C60,70 72,50 92,46 C110,42 130,50 135,70 C137,80 136,92 134,100 C131,84 124,72 112,68 C100,72 88,64 80,70 C72,76 68,88 66,100Z", "#3E2E26")
+g += S("M92,48 C100,56 104,62 106,68", "#5A463A", 1.8, .7)
+g += S("M80,94 C85,91 90,91 95,93", "#3A2C24", 2.4, .9) + S("M105,93 C110,91 115,91 120,94", "#3A2C24", 2.4, .9)
+g += E(83, 122, 5, 3.2, "#EEA898") + E(117, 122, 5, 3.2, "#EEA898")
+g += nose(116, "#D6A288")
+NEW["bonheur"] = (g, eyes(104, s=2.5, c="#2A2018"), mouth(132, "#C0645A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
