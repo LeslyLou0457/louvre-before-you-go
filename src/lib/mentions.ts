@@ -50,7 +50,7 @@ const NAMES: readonly [AvatarId, string, RegExp][] = [
   ["constable", "John Constable", /\bJohn Constable\b/],
   ["turner", "J. M. W. Turner", /\bTurner\b/],
   ["goya", "Francisco Goya", /\bGoya\b/],
-  ["morse", "Samuel F. B. Morse", /\bMorse\b/],
+  ["morse", "Samuel F. B. Morse", /(?<!Edward S\. )\bMorse\b/],
   ["murillo", "Bartolomé Esteban Murillo", /\bMurillo\b/],
   ["bingham", "George Caleb Bingham", /\bBingham\b/],
   ["inness", "George Inness", /\bInness\b/],
