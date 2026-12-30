@@ -1,0 +1,284 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-sutton-hoo-helmet",
+    "title": "Sutton Hoo helmet",
+    "artist": "Anglo-Saxon, from the ship burial at Sutton Hoo, Suffolk",
+    "year": "Early 600s AD",
+    "image": "/images/british-museum-sutton-hoo-helmet.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Iron, tinned bronze, gold, silver, garnets",
+    "dimensions": "About 2.5 kg (estimated)"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-sutton-hoo-helmet-1",
+      "order": 1,
+      "title": "The face of a lost king",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Sutton Hoo helmet was found in 1939 in an Anglo-Saxon ship burial in Suffolk. The body had dissolved in the acid soil, and the helmet itself lay crushed into fragments that the museum rebuilt. Its closest relatives are Swedish helmets, its garnets probably came from Sri Lanka or India, and it reminded everyone of the poem Beowulf. Whose it was is still unknown; the favorite candidate is King Rædwald of East Anglia.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode47/",
+        "https://en.wikipedia.org/wiki/Sutton_Hoo_helmet",
+        "https://www.nationaltrust.org.uk/visit/suffolk/sutton-hoo/history-of-sutton-hoo",
+        "https://commons.wikimedia.org/wiki/File:Sutton_Hoo_helmet_2016.png"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In the summer of 1939, as war loomed, archaeologists dug into a great mound at Sutton Hoo in Suffolk. Under it lay the shape of a buried ship, and in its middle a chamber full of treasure from around the 600s.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "This helmet is about fourteen hundred years old. Look into its eyes for a moment: nobody knows for sure whose face it once covered."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The diggers found no body in the ship. Why not?",
+          "choices": [
+            {
+              "label": "Robbers had carried it away",
+              "next": "b1a"
+            },
+            {
+              "label": "It was an empty memorial, a grave with no body",
+              "next": "b1b"
+            },
+            {
+              "label": "The acid soil dissolved it",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The treasure was still in the grave.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "No bones at all were found in the chamber.",
+            "truth": "The treasure was still there, and chemistry later showed a body had lain in the chamber.",
+            "evidence": "National Trust; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Many people thought so at first.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That was the leading idea for years after 1939.",
+            "truth": "Tests of the sand later showed a body had decayed there.",
+            "evidence": "National Trust; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Water gathered in the buried ship like an acid bath, and the body, the wood and the leather all dissolved away.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The helmet looks like a patchwork of old pieces on a smooth shell. Why?",
+          "choices": [
+            {
+              "label": "It was found crushed into fragments and rebuilt",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "It was damaged in battle and patched up",
+              "next": "b2b"
+            },
+            {
+              "label": "Its maker never finished it",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. When the roof of the burial chamber fell in, the rusted helmet broke into many pieces. The museum's conservators rebuilt it from the pieces.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Battle or not, the breaking happened in the grave.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A helmet is made for fighting.",
+            "truth": "It shattered when the chamber roof collapsed, and was rebuilt from the fragments.",
+            "evidence": "National Trust; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was finished, and richly decorated.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Parts of the surface look bare.",
+            "truth": "The missing parts were lost after it broke up in the grave.",
+            "evidence": "National Trust; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The helmet's closest relatives were found across the North Sea. Where?",
+          "choices": [
+            {
+              "label": "In Italy, at Rome",
+              "next": "b3a"
+            },
+            {
+              "label": "In Sweden",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Nowhere: nothing like it exists",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Roman helmets were its distant ancestors, not its cousins.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its design does go back to Roman helmets.",
+            "truth": "Its nearest relatives are helmets from Sweden.",
+            "evidence": "National Trust; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. It is of Scandinavian design, like helmets from graves in Sweden. East Anglia was then part of a world around the North Sea.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is rare, but it has a family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its iron face mask looks one of a kind.",
+            "truth": "Swedish helmets of the same age are close relatives.",
+            "evidence": "Wikipedia; National Trust; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Red garnets glint in the eyebrows. Where did garnets like these probably come from?",
+          "choices": [
+            {
+              "label": "From Sweden, like the helmet's design",
+              "next": "b4a"
+            },
+            {
+              "label": "From the Suffolk shore nearby",
+              "next": "b4b"
+            },
+            {
+              "label": "From Sri Lanka or India",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The design points north, but the stones came from much farther.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The helmet is Scandinavian in style.",
+            "truth": "The garnets most likely came from Sri Lanka or India.",
+            "evidence": "National Trust; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not local: imported.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The burial is in Suffolk.",
+            "truth": "They came across huge distances, most likely from Sri Lanka or India.",
+            "evidence": "National Trust; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The burial also held silver from the Byzantine Empire. This \"Dark Age\" king was linked to faraway lands.",
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "When it was found, everyone thought of Beowulf, the great Anglo-Saxon poem of kings, feasts and glittering helmets. The burial showed that the poem's splendid world had been real.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "So whose helmet was it?",
+          "choices": [
+            {
+              "label": "No one knows; the favorite guess is King Rædwald of East Anglia",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Beowulf's",
+              "next": "b5b"
+            },
+            {
+              "label": "Definitely Rædwald: his name is on it",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Rædwald was a powerful king who died around the right time, but nothing in the grave names him. It could be someone history never recorded."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Beowulf is a hero of a poem, not a buried king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The helmet is so like those in the poem.",
+            "truth": "The owner was a real ruler, probably Rædwald, though it cannot be proved.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia; National Trust."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He is the best candidate, but no name was found.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He has been the favorite since the dig.",
+            "truth": "The case for Rædwald rests on dates and riches, not on a name.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum); National Trust."
+          }
+        }
+      }
+    }
+  ]
+}

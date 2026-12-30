@@ -1,0 +1,237 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-lachish-reliefs",
+    "title": "Lachish Reliefs",
+    "artist": "Assyrian, from Sennacherib's palace at Nineveh",
+    "year": "About 700 BC",
+    "image": "/images/british-museum-lachish-reliefs.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Carved stone panels",
+    "dimensions": "About 2.5 m high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-lachish-reliefs-1",
+      "order": 1,
+      "title": "A war film in stone",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Lachish Reliefs lined a room in King Sennacherib's palace at Nineveh, in northern Iraq. Like a war film in stone they show his army's siege of Lachish, the second city of the kingdom of Judah, in 701 BC: the assault, the families led into exile, and the king on his throne watching the spoils pass. His own account boasts of 46 captured cities, and the Hebrew Bible tells the same war from Judah's side.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode21/",
+        "https://en.wikipedia.org/wiki/Lachish_reliefs",
+        "https://commons.wikimedia.org/wiki/File:Lachish_Relief,_British_Museum_4.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "These carved panels once ran all around one room of King Sennacherib's palace at Nineveh, near modern Mosul in Iraq. Read them from left to right, like a film: the army marches in, storms a city, and leads its people away.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Walk the whole room before you read a single caption. Watch for the archers, the walls, the carts. It's a war story told in stone."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The city under attack is Lachish, in 701 BC. What was Lachish?",
+          "choices": [
+            {
+              "label": "A city of the kingdom of Judah, its second after Jerusalem",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The capital of Judah",
+              "next": "b1b"
+            },
+            {
+              "label": "An Assyrian town that rose against its own king",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. A walled hill town of Judah, attacked by the army of the Assyrian empire.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Judah, yes, but not its capital.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a strong city at the heart of the war.",
+            "truth": "The capital was Jerusalem; Lachish was the second city.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The attackers were Assyrian, the city was not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The soldiers storming the walls are Sennacherib's own.",
+            "truth": "Lachish belonged to the kingdom of Judah.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "A line of people walks away with carts and bundles. Who are they?",
+          "choices": [
+            {
+              "label": "Assyrian soldiers going home with their spoils",
+              "next": "b2a"
+            },
+            {
+              "label": "Refugees escaping to safety in Jerusalem",
+              "next": "b2b"
+            },
+            {
+              "label": "Families of Lachish, being led into exile",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Soldiers do carry spoils, but in their own procession.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Booty from the city really is carried off in the same scenes.",
+            "truth": "The families with carts are the people of Lachish, led into exile.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They are not escaping: they are being taken away.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Jerusalem was never captured.",
+            "truth": "The Assyrians deported them, a standard Assyrian policy.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. One of the earliest pictures of refugees: whole families with their goods and animals, deported far from home.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "At the far end of the story sits Sennacherib himself. What is he doing?",
+          "choices": [
+            {
+              "label": "Leading the charge up the walls",
+              "next": "b3a"
+            },
+            {
+              "label": "Sitting on a throne, watching the spoils and prisoners pass",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Receiving the surrender of Judah's king, Hezekiah",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The victory is his, but he is not fighting.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The whole series celebrates his success.",
+            "truth": "He sits enthroned, watching the spoils and the prisoners pass before him.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. An inscription says it: Sennacherib, king of the world, watched the booty of Lachish pass before him.",
+          "next": "n2"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Hezekiah is not in the scene.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hezekiah was the king Sennacherib was at war with.",
+            "truth": "Hezekiah was in Jerusalem, which the Assyrians did not take.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "This war is known from both sides. Sennacherib had his own account written down, and the Hebrew Bible, in the Book of Kings, tells it from Judah's side.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How many walled cities of Judah does Sennacherib claim he took?",
+          "choices": [
+            {
+              "label": "46",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Just one: Lachish",
+              "next": "b4b"
+            },
+            {
+              "label": "All of them, Jerusalem too",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Forty-six walled cities of Judah, he boasts. But not Jerusalem, its capital."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Lachish is the one he chose to show, not the only one he claimed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The reliefs show a single city.",
+            "truth": "He claims 46 walled cities of Judah.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Jerusalem was the one he did not take.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His account is a long boast of victory.",
+            "truth": "He did not capture Jerusalem, Hezekiah's capital.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

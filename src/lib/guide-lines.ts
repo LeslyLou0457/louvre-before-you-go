@@ -54,7 +54,7 @@ const LINES: Record<CatLook, GuideLines> = {
   london: {
     start: "Hello! Follow my flag through the Great Court: five treasures, one a day.",
     next: (where, title) => `This way, please! Next stop: ${title}${where ? `, ${where}` : ""}.`,
-    done: "Well done! All five met. The close-ups are open.",
+    done: "Well done! All five met. The rest of the museum is yours to explore.",
   },
   met: {
     start: "Hello! Follow my flag up the steps: five masterpieces, one a day.",

@@ -1,0 +1,286 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-parthenon-metope-centaur-and-lapith",
+    "title": "Parthenon metope: Centaur and Lapith",
+    "artist": "Greek, from the Parthenon, Athens",
+    "year": "About 440 BC",
+    "image": "/images/british-museum-parthenon-metope-centaur-and-lapith.jpg",
+    "imageCredit": "Photo: Marie-Lan Nguyen (Jastrow), via Wikimedia Commons · public domain",
+    "medium": "Marble",
+    "dimensions": "Human figures about 1.2 m tall"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-parthenon-metope-centaur-and-lapith-1",
+      "order": 1,
+      "title": "Order against chaos",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This square panel is one of the 92 metopes that ran above the columns of the Parthenon, Athena's temple in Athens. It shows the myth of the centaurs who attacked the Lapiths at a king's wedding feast; here the centaur wins. The battles stood for the Greeks' war against Persia, and the panels were once brightly painted. Later a church and a mosque, the building lost these sculptures to Lord Elgin's agents around 1800, and Greece asks for them back.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode27/",
+        "https://en.wikipedia.org/wiki/Metopes_of_the_Parthenon",
+        "https://en.wikipedia.org/wiki/Elgin_Marbles",
+        "https://commons.wikimedia.org/wiki/File:South_metope_28_Parthenon_BM.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The Parthenon was the temple of the goddess Athena on the Acropolis of Athens. All around it, above the columns, ran 92 square carved panels called metopes. This is one of them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Imagine this panel high above your head, one of 92 in a row. Every single one shows a fight."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A centaur fights a Lapith, a Greek from myth. What started their battle?",
+          "choices": [
+            {
+              "label": "The siege of Troy",
+              "next": "b1a"
+            },
+            {
+              "label": "A hunt in which the centaurs were the prey",
+              "next": "b1b"
+            },
+            {
+              "label": "A king's wedding feast, where the centaurs attacked",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Troy is on the Parthenon too, but on another side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The fall of Troy was carved on the north side of the building.",
+            "truth": "The south side, where this panel comes from, shows the centaurs and the Lapiths.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No hunt: a party that went wrong.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Half-horse creatures look like wild game.",
+            "truth": "The centaurs were guests at a king's wedding feast and attacked their hosts.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The Lapiths invited the centaurs to their king's wedding, and the guests turned on their hosts.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look closely. Who is winning in this panel?",
+          "choices": [
+            {
+              "label": "The centaur, rearing over a fallen Lapith",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Lapith, standing over a beaten centaur",
+              "next": "b2b"
+            },
+            {
+              "label": "Nobody: they are dancing together",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Lapith lies on the ground. The Greeks win the battle in the end, but in this panel the centaur wins.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "In the myth the Lapiths win in the end, but not here.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Greek side won the battle overall.",
+            "truth": "Here the centaur rears over a Lapith lying on the ground.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Every metope shows a fight.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bodies twist in a balanced, almost graceful pose.",
+            "truth": "It is a fight to the death, with the centaur on top.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Athenians saw a real war behind these myths. Which one?",
+          "choices": [
+            {
+              "label": "The war against the Amazons",
+              "next": "b3a"
+            },
+            {
+              "label": "The Greeks' war against the Persian invaders",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A war against real centaurs in the hills",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Amazons are on the Parthenon, but they are myth too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Amazon battles fill the west side of the building.",
+            "truth": "The mythical battles stood for the Greeks' real war against Persia.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A generation earlier the Persians had invaded Greece. Greeks fighting centaurs stood for Greeks fighting Persians: order against chaos.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No one met a real centaur.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bodies are carved like real, living people.",
+            "truth": "The myth was a stand-in for the Persian wars.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Today the marble is creamy white. How did the panels look when new?",
+          "choices": [
+            {
+              "label": "Plain white, as the Greeks liked their marble",
+              "next": "b4a"
+            },
+            {
+              "label": "Gold and ivory, like the goddess inside",
+              "next": "b4b"
+            },
+            {
+              "label": "Brightly painted",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The white is what is left.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most Greek sculpture we see today is bare marble.",
+            "truth": "The metopes were painted in bright colors.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That was the great statue, not the panels.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Athena's colossal statue in the temple was made of gold and ivory.",
+            "truth": "The panels were marble, painted in color.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The figures were painted, from their eyes and hair to their clothes. The white we see is only what is left.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Before Lord Elgin's agents came around 1800, what else had the Parthenon been?",
+          "choices": [
+            {
+              "label": "A Christian church, then a mosque",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A treasury, and only ever a treasury",
+              "next": "b5b"
+            },
+            {
+              "label": "An empty ruin ever since ancient times",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Athena's temple became a church, and under Ottoman rule a mosque. By 1800 it was a ruin.",
+          "next": "n2"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It did hold a treasury in ancient times, but that was not the end of its story.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Athenians used the building to keep treasure.",
+            "truth": "Later it became a church, and then a mosque.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It was a ruin by 1800, but not for all that time.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Elgin's agents found it in ruins.",
+            "truth": "For centuries it was in use, first as a church and then as a mosque.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Where should these sculptures be? Greece asks for them back, to show them in Athens beside the rest of the Parthenon. The British Museum's trustees keep them in London, as part of a story of world cultures. The debate goes on."
+        }
+      }
+    }
+  ]
+}
