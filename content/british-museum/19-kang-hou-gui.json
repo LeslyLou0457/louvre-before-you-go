@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-kang-hou-gui",
+    "title": "Kang Hou gui",
+    "artist": "Western Zhou, China",
+    "year": "11th century BC",
+    "image": "/images/british-museum-kang-hou-gui.jpg",
+    "imageCredit": "Photo: via Wikimedia Commons · CC0",
+    "medium": "Bronze"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-kang-hou-gui-1",
+      "order": 1,
+      "title": "Dinner with the ancestors",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Kang Hou gui is a bronze bowl made in China in the 11th century BC and used in ritual meals for the ancestors. Its handles are beasts swallowing birds. An inscription inside, at the bottom, records how the Zhou crushed a rebellion by the defeated Shang, and how the king's brother, Kang Hou, was given land to rule.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode23/",
+        "https://en.wikipedia.org/wiki/Kang_Hou_gui"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This bronze bowl, called a gui, was made in China about 3,000 years ago. It held food for ritual meals offered to the ancestors.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. A dinner party where the guests of honour are your great-great-grandparents. Bring your best bowl."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the beasts on the handles doing?",
+          "choices": [
+            {
+              "label": "Swallowing birds",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Fighting each other",
+              "next": "b1b"
+            },
+            {
+              "label": "Drinking from the bowl",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Each handle is a tusked beast with a bird in its jaws, the bird's beak still poking out.",
+          "next": "n2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Fierce, yes, but each one is busy with a bird.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are fierce beasts with tusks.",
+            "truth": "Each beast is swallowing a bird whose beak peeks out.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "n2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They lean over the rim, but they are eating birds.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The handles curve up over the rim of the bowl.",
+            "truth": "Each beast has a bird in its mouth.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "n2"
+        },
+        "n2": {
+          "type": "story",
+          "text": "Now look inside. At the bottom of the bowl is an inscription in Chinese characters. In bronze, writing lasts.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What event does the inscription record?",
+          "choices": [
+            {
+              "label": "A Zhou king's funeral feast",
+              "next": "b2a"
+            },
+            {
+              "label": "A recipe for the ritual meal",
+              "next": "b2b"
+            },
+            {
+              "label": "The Zhou crushing a Shang rebellion",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "The bowl served ritual meals, but the text records a war.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bowl was used in ritual meals for the ancestors.",
+            "truth": "It records the Zhou crushing a Shang rebellion.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No recipe. It is a piece of history.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a food bowl.",
+            "truth": "It tells of a rebellion by the Shang, put down by the Zhou.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The Zhou had overthrown the Shang dynasty, and when the Shang rose again, the Zhou put the rebellion down.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who was Kang Hou?",
+          "choices": [
+            {
+              "label": "The last Shang king",
+              "next": "b3a"
+            },
+            {
+              "label": "The Zhou king's brother, given land to rule",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The craftsman who cast the bowl",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The Shang are in the story, but Kang Hou was on the winning side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The inscription is about the Shang.",
+            "truth": "Kang Hou was the Zhou king's brother, given land to rule.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Kang Hou, the Marquis of Kang, was the king's brother. After the rebellion he was given territory to rule as a new state."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "His name is on the bowl, but he was a royal prince.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bowl is named after him.",
+            "truth": "He was the Zhou king's brother.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

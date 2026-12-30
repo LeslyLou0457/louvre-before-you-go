@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-clay-model-of-cattle",
+    "title": "Clay model of cattle",
+    "artist": "Predynastic Egypt, from El-Amra",
+    "year": "about 3500 BC",
+    "image": "/images/british-museum-clay-model-of-cattle.jpg",
+    "imageCredit": "Photo: JMiall, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Painted clay"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-clay-model-of-cattle-1",
+      "order": 1,
+      "title": "Four cows for the afterlife",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This little clay model of four cattle was made in Egypt around 3500 BC, before the pharaohs, and buried in a grave at El-Amra. It was probably meant as food for the dead person in the afterlife. Cattle then were probably kept mainly for their blood rather than for milk or meat. The model was lightly fired and then painted black and white; most of the paint is now gone.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode8/",
+        "https://en.wikipedia.org/wiki/El-Amra_clay_model_of_cattle"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Four cows stand in a row on one clay base. They come from a grave at El-Amra in Egypt, made around 5,500 years ago, long before the pharaohs and the pyramids.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Older than any pharaoh, and still standing in line. Very patient cows."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why were these cows put in a grave?",
+          "choices": [
+            {
+              "label": "As food for the dead in the afterlife",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "As a child's toys",
+              "next": "b1b"
+            },
+            {
+              "label": "To be burnt at the funeral as an offering",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Most likely, yes. Grave goods were meant to be useful in the next world, and these cows stood for food that would always be there.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They look like toys, but they were grave goods for the afterlife.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are small models, only a few centimetres high.",
+            "truth": "They were placed in the grave, probably as food for the dead.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were buried whole, not burnt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The clay really was fired in a kiln.",
+            "truth": "The model was placed in the grave with the dead.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What were cattle like these probably kept for?",
+          "choices": [
+            {
+              "label": "Milk",
+              "next": "b2a"
+            },
+            {
+              "label": "Beef",
+              "next": "b2b"
+            },
+            {
+              "label": "Their blood",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Probably not. Milk was likely off the menu then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Four cows in a row look like a little dairy herd.",
+            "truth": "They were probably used mainly as a source of blood.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not mainly. Many were kept until they were old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The model was meant as food for the afterlife.",
+            "truth": "Early Egyptian cattle were probably tapped for their blood.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Probably, yes. Blood taken from living cattle gave extra protein, and the animals stayed alive. A walking blood bank!",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How was the model made?",
+          "choices": [
+            {
+              "label": "Painted first, then fired",
+              "next": "b3a"
+            },
+            {
+              "label": "Lightly fired, then painted black and white",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Never painted: the colours are the clay",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Both steps happened, but the other way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The model was both fired and painted.",
+            "truth": "The clay was lightly fired first, then painted.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The clay was baked at a low heat and then painted with black and white markings. Most of the paint has worn away."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was painted, but most of the paint is lost.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Only faint traces of paint survive.",
+            "truth": "It was painted with black and white markings after firing.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}
