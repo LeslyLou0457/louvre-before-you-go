@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-champion-single-sculls-max-schmitt-in",
+    "title": "The Champion Single Sculls (Max Schmitt in a Single Scull)",
+    "artist": "Thomas Eakins",
+    "year": "1871",
+    "image": "/images/met-the-champion-single-sculls-max-schmitt-in.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Oil on canvas",
+    "dimensions": "81.9 x 117.5 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/10819"
+  },
+  "speakers": {
+    "eakins": {
+      "name": "Thomas Eakins",
+      "kind": "artist",
+      "avatar": "eakins"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-champion-single-sculls-max-schmitt-in-1",
+      "order": 1,
+      "title": "A rower, a river and a friend",
+      "start": "n1",
+      "narrator": "eakins",
+      "takeaway": "Eakins painted his friend Max Schmitt on the Schuylkill River in Philadelphia, celebrating Schmitt's win in a single sculls race in October 1870. Eakins, a rower too, put himself in the picture. Back from his studies in Paris under Jean-Léon Gérôme, he made this the first of a long series of rowing pictures.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/10819",
+        "https://archive.org/details/mma_the_champion_single_sculls_max_schmitt_in_a_single_scull_10819",
+        "https://en.wikipedia.org/wiki/Max_Schmitt_in_a_Single_Scull"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A calm autumn afternoon on the Schuylkill River in Philadelphia. A man in a thin racing boat, a single scull, rests on his oars and turns to look at us.",
+          "voice": {
+            "speaker": "eakins",
+            "kind": "imagined",
+            "text": "That is my friend Max Schmitt. We went to school together, and we both loved to row on this river."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the painting celebrate?",
+          "choices": [
+            {
+              "label": "Schmitt's win in a race",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "The opening of a new boathouse",
+              "next": "b1b"
+            },
+            {
+              "label": "Schmitt's last day of rowing",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. It celebrates Schmitt's victory in the single sculls championship on the Schuylkill in October 1870.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No building is being honoured.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Schuylkill is lined with rowing clubs.",
+            "truth": "It marks Schmitt's victory in an October 1870 race.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A quiet moment, but it marks a victory, not a farewell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He rests on his oars, as if the rowing is over.",
+            "truth": "He had just won the single sculls race of October 1870.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who is the second rower, farther back on the river?",
+          "choices": [
+            {
+              "label": "Schmitt's beaten rival",
+              "next": "b2a"
+            },
+            {
+              "label": "An unknown fisherman",
+              "next": "b2b"
+            },
+            {
+              "label": "Eakins himself",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Schmitt did have rivals in that race, but this rower is the painter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The picture is about a race.",
+            "truth": "Eakins painted himself pulling the oars in the middle distance.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a stranger.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Small figures in landscapes are often anonymous.",
+            "truth": "The rower is Eakins himself.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Eakins, a keen rower, painted himself in a scull in the middle distance.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Eakins had just come home from art school. Where had he studied?",
+          "choices": [
+            {
+              "label": "In London, with the Royal Academy",
+              "next": "b3a"
+            },
+            {
+              "label": "In Paris, under Jean-Léon Gérôme",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In Spain, copying Velázquez",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not London.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many American painters trained in Europe.",
+            "truth": "He studied in Paris, with Jean-Léon Gérôme as his main teacher.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He returned to Philadelphia in 1870 after studying in Paris. He built this painting on the academic rules of his main teacher, Gérôme.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Velázquez influenced him, but he trained in Paris.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Wikipedia notes the influence of Velázquez on the painting.",
+            "truth": "His primary teacher was Gérôme in Paris.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What came after this painting?",
+          "choices": [
+            {
+              "label": "A whole series of rowing pictures",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "He gave up painting for rowing",
+              "next": "b4b"
+            },
+            {
+              "label": "Only portraits, never sport again",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. This was the first major work in Eakins's series on rowing, a subject he is closely tied to."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He kept painting.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He loved to row.",
+            "truth": "He went on to make many more rowing pictures.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He painted portraits too, but rowing kept him busy for years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The painting is also a portrait of his friend.",
+            "truth": "This was the first of a series of rowing works.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

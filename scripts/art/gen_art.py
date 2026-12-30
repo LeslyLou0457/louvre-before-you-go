@@ -3508,6 +3508,23 @@ g += E(84, 121, 4.5, 3, "#E8A890") + E(116, 121, 4.5, 3, "#E8A890")
 g += nose(116, "#C89878")
 NEW["korin"] = (g, eyes(104, s=2.4, c="#221C18"), mouth(131, "#B86058"))
 
+# --- Thomas Eakins: after photographs of the painter in his thirties (1880s): dark, close-cut hair
+# with a side parting, full but trimmed dark beard and moustache, deep-set dark eyes, white
+# collar, dark jacket and loosely knotted tie.
+g = P(SH, "#2C2C2E") + S("M100,150 L97,184", "#1C1C1E", 2, .6)
+g += P(NECK, "#E2B898")
+g += P("M88,146 L100,154 L112,146 L110,158 L90,158Z", "#F2EEE6")
+g += P("M95,153 L105,153 L103,166 L97,166Z", "#4A3A30")
+g += P(FACE, "#E6BE9C")
+g += P("M67,96 C62,68 74,50 92,46 C106,43 124,48 132,62 C137,72 136,86 133,96 C130,80 124,70 114,66 C100,62 84,66 76,74 C71,80 68,88 67,96Z", "#2E2420")
+g += S("M90,48 C96,56 98,62 98,66", "#4A3A30", 1.8, .7)
+g += P("M72,118 C72,144 86,156 100,158 C114,156 128,144 128,118 C120,128 110,131 100,131 C90,131 80,128 72,118Z", "#3A2C24")
+g += P("M83,127 C89,121 98,123 100,125 C102,123 111,121 117,127 C111,131 105,130 100,131 C95,130 89,131 83,127Z", "#30241E")
+g += S("M80,92 C85,90 90,90 95,92", "#221A16", 2.8, .95) + S("M105,92 C110,90 115,90 120,92", "#221A16", 2.8, .95)
+
+g += nose(116, "#C8946E")
+NEW["eakins"] = (g, eyes(104, s=2.4, c="#241C18"), mouth(137, "#A05448"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
