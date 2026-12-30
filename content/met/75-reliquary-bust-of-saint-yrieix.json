@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-reliquary-bust-of-saint-yrieix",
+    "title": "Reliquary Bust of Saint Yrieix",
+    "artist": "French",
+    "year": "ca. 1220–40, with later grill",
+    "image": "/images/met-reliquary-bust-of-saint-yrieix.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Silver and gilded silver with rock crystal, gems, and glass",
+    "dimensions": "38.1 x 23.4 x 26.1 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/464333"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-reliquary-bust-of-saint-yrieix-1",
+      "order": 1,
+      "title": "The saint's head that left town",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Saint Yrieix founded a monastery in the 500s, and the town of Saint-Yrieix-la-Perche grew up around it. This silver bust once held his skull. Around 1906 a copy was put in its place in the town church and the original was sold; J. Pierpont Morgan gave it to the Met in 1917. In 2018 the town asked for it back, saying the sale was illegal.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/464333",
+        "https://en.wikipedia.org/wiki/Aredius",
+        "https://culturalpropertynews.org/french-town-seeks-bust-sold-by-parish-priest-in-1906/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A silver head with a calm face, a gilded beard and hair band, and gems around its collar.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A silver head, made to hold a real one. And today, in a small French town, a copy holds the original."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was Saint Yrieix?",
+          "choices": [
+            {
+              "label": "A monk who founded a monastery in the 500s",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A crusader knight",
+              "next": "b1b"
+            },
+            {
+              "label": "A king of France",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. He founded a monastery in the Limousin region of France, and the town that grew there took his name.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a knight: a monk.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a stern, strong-looking head.",
+            "truth": "A sixth-century monastery founder.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a king: he founded a monastery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It wears a gold band, like a crown.",
+            "truth": "A sixth-century monastery founder.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did this silver bust hold?",
+          "choices": [
+            {
+              "label": "Coins from pilgrims",
+              "next": "b2a"
+            },
+            {
+              "label": "Holy water",
+              "next": "b2b"
+            },
+            {
+              "label": "The saint's skull",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "A relic, not money.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a hollow metal container.",
+            "truth": "The saint's skull.",
+            "evidence": "The Met; Cultural Property News."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A sacred content, but bone, not water.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was kept in a church.",
+            "truth": "The saint's skull.",
+            "evidence": "The Met; Cultural Property News."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The silver head was made to hold his skull, so the faithful could honour the saint's real remains.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Around 1906, what happened to the bust?",
+          "choices": [
+            {
+              "label": "It was stolen from a museum",
+              "next": "b3a"
+            },
+            {
+              "label": "A copy replaced it, and the original was sold",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It was melted down and remade",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It left a church, not a museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is in a museum now.",
+            "truth": "A copy replaced it in the town church, and the original was sold.",
+            "evidence": "The Met; Wikipedia; Cultural Property News."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. A copy went into the church at Saint-Yrieix, and the original was sold; J. Pierpont Morgan later gave it to the Met in 1917.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It survives: the Met's bust is the original.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is precious silver.",
+            "truth": "A copy replaced it in the town church, and the original was sold.",
+            "evidence": "The Met; Wikipedia; Cultural Property News."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What has the town of Saint-Yrieix asked for?",
+          "choices": [
+            {
+              "label": "To have the bust returned",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "To borrow it for one festival",
+              "next": "b4b"
+            },
+            {
+              "label": "Nothing: it has forgotten the bust",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. In 2018 the town asked the Met to give it back, arguing the sale was illegal. The Met holds it as a 1917 gift from J. Pierpont Morgan."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not a loan: they asked for it back for good.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The town has a copy of the bust.",
+            "truth": "The town asked for the bust to be returned.",
+            "evidence": "Wikipedia; Cultural Property News."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The town remembers, and has made a claim.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The sale was more than a century ago.",
+            "truth": "The town asked for the bust to be returned.",
+            "evidence": "Wikipedia; Cultural Property News."
+          }
+        }
+      }
+    }
+  ]
+}
