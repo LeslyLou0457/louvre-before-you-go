@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-the-annunciation",
+    "title": "The Annunciation",
+    "artist": "Botticelli (Alessandro di Mariano Filipepi)",
+    "year": "ca. 1490",
+    "image": "/images/met-the-annunciation.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Tempera and gold on wood",
+    "dimensions": "19.1 x 31.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/459016"
+  },
+  "speakers": {
+    "botticelli": {
+      "name": "Sandro Botticelli",
+      "kind": "artist",
+      "avatar": "botticelli"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-the-annunciation-1",
+      "order": 1,
+      "title": "A deep room on a small panel",
+      "start": "n1",
+      "narrator": "botticelli",
+      "takeaway": "On a panel about the size of a sheet of paper, Botticelli built a deep classical room with one-point perspective, the Florentine discovery of his century. A row of pillars stands between the angel Gabriel and Mary. The panel was in the Barberini collection in Rome in the 1600s, and Botticelli painted the Annunciation more than once, as in the large Cestello Annunciation in Florence.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/459016",
+        "https://en.wikipedia.org/wiki/Annunciation_(Botticelli,_New_York)",
+        "https://www.wga.hu/html/b/botticel/22/6annunci.html",
+        "https://www.wga.hu/html/b/botticel/22/81cestel.html"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The angel Gabriel kneels on one side, Mary bows on the other, and a long room of columns runs back between them.",
+          "voice": {
+            "speaker": "botticelli",
+            "kind": "imagined",
+            "text": "Gabriel on one side, Mary on the other. Follow the floor lines back, and the little panel opens into a room."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Botticelli make this small panel look so deep?",
+          "choices": [
+            {
+              "label": "He carved the wood into steps",
+              "next": "b1a"
+            },
+            {
+              "label": "He painted the far part darker and blurrier",
+              "next": "b1b"
+            },
+            {
+              "label": "With one-point perspective",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It is flat; the depth is painted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The room seems to go far back.",
+            "truth": "He used one-point (linear) perspective.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Depth here comes from lines, not haze.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The far end does look farther away.",
+            "truth": "He used one-point (linear) perspective.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Floor and ceiling lines run to a single point, a way of drawing depth that Florentine artists worked out in his century.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What stands between the angel and Mary?",
+          "choices": [
+            {
+              "label": "A row of pillars",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A garden wall",
+              "next": "b2b"
+            },
+            {
+              "label": "A tree",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Columns divide Gabriel's space from Mary's room, yet the scene still reads as one.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A divider, but of columns.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Something does split the scene in two.",
+            "truth": "A row of pillars.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No tree: stone columns.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A window behind the angel opens onto the outdoors.",
+            "truth": "A row of pillars.",
+            "evidence": "The Met; Web Gallery of Art."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where was this panel in the 1600s?",
+          "choices": [
+            {
+              "label": "In a church in Florence",
+              "next": "b3a"
+            },
+            {
+              "label": "In the Barberini collection in Rome",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Already in New York",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not in a church: in the 1600s it belonged to a family in Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Botticelli was an Italian painter.",
+            "truth": "In the Barberini collection in Rome.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Barberini family of Rome owned it; much later it joined Robert Lehman's collection, which came to the Met.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far too early for that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It hangs in New York now.",
+            "truth": "In the Barberini collection in Rome.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did Botticelli paint the Annunciation only once?",
+          "choices": [
+            {
+              "label": "No: he painted it several times",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Yes, this is his only one",
+              "next": "b4b"
+            },
+            {
+              "label": "Only as a copy of another painter's",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Around the same years he painted the Cestello Annunciation, on a far larger panel."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "There are others.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "This one is small and precious.",
+            "truth": "He painted the subject several times.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The design is his own.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The subject is the same in each.",
+            "truth": "He painted the subject several times himself.",
+            "evidence": "Wikipedia; Web Gallery of Art."
+          }
+        }
+      }
+    }
+  ]
+}
