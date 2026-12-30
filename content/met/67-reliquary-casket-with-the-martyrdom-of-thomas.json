@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-reliquary-casket-with-the-martyrdom-of-thomas",
+    "title": "Reliquary casket with the martyrdom of Thomas Becket",
+    "artist": "British",
+    "year": "ca. 1173–80",
+    "image": "/images/met-reliquary-casket-with-the-martyrdom-of-thomas.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Silver gilt, niello, glass",
+    "dimensions": "5.5 x 7 x 4.7 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/464490"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-reliquary-casket-with-the-martyrdom-of-thomas-1",
+      "order": 1,
+      "title": "A box for a martyr's blood",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "On 29 December 1170 four knights from King Henry II's court killed Archbishop Thomas Becket in Canterbury Cathedral. He was made a saint in 1173, and this small silver box was made just after. An inscription and the red gem on top suggest it held some of his blood.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/464490",
+        "https://en.wikipedia.org/wiki/Thomas_Becket"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A silver box no bigger than a hand: on its side, armed men raise swords over a kneeling churchman.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Four knights, one archbishop, one winter evening in 1170. Then a tiny box, made soon after. Look at the side."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where was Becket killed?",
+          "choices": [
+            {
+              "label": "In Canterbury Cathedral",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "On a battlefield",
+              "next": "b1b"
+            },
+            {
+              "label": "In prison, after a trial",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The knights found him inside his own cathedral, where the monks were singing the evening service.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Knights and swords, but no battle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The side panel shows armed knights.",
+            "truth": "In Canterbury Cathedral.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not in prison: he died in his own cathedral.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He had clashed with the king.",
+            "truth": "In Canterbury Cathedral.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Whom did the four knights serve?",
+          "choices": [
+            {
+              "label": "The Pope",
+              "next": "b2a"
+            },
+            {
+              "label": "The monks of Canterbury",
+              "next": "b2b"
+            },
+            {
+              "label": "King Henry II",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No: the knights were the king's men.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Becket was made a saint in 1173.",
+            "truth": "They came from King Henry II's court.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No: the knights came from the king's court.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It happened at the monks' cathedral.",
+            "truth": "They came from King Henry II's court.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They were knights of Henry II's court, and his men took his angry words as a royal command.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What did this box probably hold?",
+          "choices": [
+            {
+              "label": "Coins for pilgrims",
+              "next": "b3a"
+            },
+            {
+              "label": "Some of Becket's blood",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A letter from the king",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not money.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a small box with a lock.",
+            "truth": "Probably some of Becket's blood.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. An inscription on the back and the red gem on top point to his blood, which people soon honoured as holy."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "A relic, not a letter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The story involves the king.",
+            "truth": "Probably some of Becket's blood.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
