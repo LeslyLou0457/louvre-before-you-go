@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-jomon-pot",
+    "title": "Jōmon pot",
+    "artist": "Japan",
+    "year": "Jōmon period",
+    "image": "/images/british-museum-jomon-pot.jpg",
+    "imageCredit": "Photo: via Wikimedia Commons · CC0",
+    "medium": "Pottery"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-jomon-pot-1",
+      "order": 1,
+      "title": "Pressed with a cord",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Jōmon means \"cord pattern\": Jōmon potters decorated their pots by pressing twisted cord into the wet clay. The name was given after Edward S. Morse, an American, found such pottery in 1877. Pottery from Japan's Jōmon period is among the oldest in the world.",
+      "sources": [
+        "https://artsandculture.google.com/asset/j%C5%8Dmon-pot/wwH20Sk2hq8xmQ",
+        "https://en.wikipedia.org/wiki/J%C5%8Dmon_period",
+        "https://en.wikipedia.org/wiki/J%C5%8Dmon_pottery"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This pot was made in Japan during the Jōmon period, a very long stretch of prehistory.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at the surface. Those tiny ridges were not drawn on. Something was pressed in."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What does the word Jōmon mean?",
+          "choices": [
+            {
+              "label": "Fire-baked",
+              "next": "b1a"
+            },
+            {
+              "label": "Old Japan",
+              "next": "b1b"
+            },
+            {
+              "label": "Cord pattern",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not fire: \"cord pattern\".",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Pots are fired.",
+            "truth": "Jōmon means \"cord pattern\".",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It names a period now, but the word means \"cord pattern\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is the name of an ancient period.",
+            "truth": "Jōmon means \"cord pattern\".",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Jōmon means \"cord pattern\" (literally a straw-rope pattern).",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How was the pattern made?",
+          "choices": [
+            {
+              "label": "By pressing cord into wet clay",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "By painting lines",
+              "next": "b2b"
+            },
+            {
+              "label": "By carving after firing",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Twisted cord was pressed into the wet clay.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not paint: cord pressed into the clay.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The lines look regular, like brushwork.",
+            "truth": "Cord was pressed into the wet clay.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was pressed in while the clay was wet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The marks look cut in.",
+            "truth": "Cord was pressed into the wet clay.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who gave this pottery its name, in 1877?",
+          "choices": [
+            {
+              "label": "A Japanese emperor",
+              "next": "b3a"
+            },
+            {
+              "label": "Edward S. Morse, an American",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The British Museum",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not an emperor: an American scientist, Edward S. Morse.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a Japanese word.",
+            "truth": "Edward S. Morse, an American, named it after finding sherds in 1877.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He found the pottery in 1877 and named it.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The museum owns this pot, but Edward S. Morse named the pottery.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The pot is in the museum.",
+            "truth": "Edward S. Morse, an American, named it after finding sherds in 1877.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How old is Jōmon pottery compared with the rest of the world's?",
+          "choices": [
+            {
+              "label": "Among the oldest in the world",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Much younger than Greek pottery",
+              "next": "b4b"
+            },
+            {
+              "label": "Copied from Chinese pottery",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The earliest Jōmon pottery is among the oldest anywhere."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It is far older: among the oldest in the world.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The pot looks plain and simple.",
+            "truth": "Jōmon pottery is among the oldest in the world.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not a copy: the earliest Jōmon pottery is among the world's oldest.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its simple shape could suggest a copy.",
+            "truth": "Jōmon pottery is among the oldest in the world.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

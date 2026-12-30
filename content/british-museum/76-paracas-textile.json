@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-paracas-textile",
+    "title": "Paracas textile",
+    "artist": "Peru",
+    "year": "about 300–200 BC",
+    "image": "/images/british-museum-paracas-textile.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net) via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Camelid wool and cotton"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-paracas-textile-1",
+      "order": 1,
+      "title": "Flying with a head in hand",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These fragments come from cloths that wrapped the dead in the Paracas Necropolis in Peru, around 300–200 BC. Flying figures holding severed heads may show journeys into the spirit world. The dry burial ground kept the natural dyes bright for over 2,000 years.",
+      "sources": [
+        "https://artsandculture.google.com/asset/paracas-textile/WwGT9DDdjbT68Q",
+        "https://en.wikipedia.org/wiki/Paracas_textiles",
+        "https://traffickingculture.org/encyclopedia/case-studies/paracas-textiles/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "These small pieces come from cloths that wrapped the dead in a burial ground on the Paracas Peninsula in Peru.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at those colours. They were made with natural dyes, and they have lasted more than 2,000 years."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What were these cloths used for?",
+          "choices": [
+            {
+              "label": "Wrapping the bodies of the dead",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Hanging on temple walls",
+              "next": "b1b"
+            },
+            {
+              "label": "Sails for boats",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They wrapped mummified bodies in a great burial ground.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They were not wall hangings: they wrapped the dead.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures are laid out like a display.",
+            "truth": "The cloths wrapped mummified bodies in the Paracas Necropolis.",
+            "evidence": "British Museum record; Wikipedia; Trafficking Culture."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The Paracas people lived by the sea, but these cloths wrapped the dead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Paracas culture lived on the Pacific coast.",
+            "truth": "The cloths wrapped mummified bodies in the Paracas Necropolis.",
+            "evidence": "British Museum record; Wikipedia; Trafficking Culture."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does each flying figure hold by the hair?",
+          "choices": [
+            {
+              "label": "A baby",
+              "next": "b2a"
+            },
+            {
+              "label": "A doll",
+              "next": "b2b"
+            },
+            {
+              "label": "A severed human head",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a baby: a severed human head.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Something small hangs from one hand.",
+            "truth": "Each figure grasps a severed human head by the hair.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a doll: a severed human head.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The small shape has a face.",
+            "truth": "Each figure grasps a severed human head by the hair.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Each figure grasps a severed head by the hair.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What might the flying figures show?",
+          "choices": [
+            {
+              "label": "A battle won at sea",
+              "next": "b3a"
+            },
+            {
+              "label": "Journeys into the spirit world",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Birds that fishermen hunted",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "They are not sailors: they may show journeys into the spirit world.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The heads look like trophies of war.",
+            "truth": "They may show flights into the spirit world, by shamans or spirits.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. They may show shamans or spirits flying to another world.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They have wings, but they are supernatural figures, not birds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figures have wings like birds.",
+            "truth": "They are supernatural winged figures, perhaps shamans in flight.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why are the colours still bright after 2,000 years?",
+          "choices": [
+            {
+              "label": "They were repainted later",
+              "next": "b4a"
+            },
+            {
+              "label": "Strong modern dyes",
+              "next": "b4b"
+            },
+            {
+              "label": "The burial ground was very dry",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No one repainted them: the burial ground was very dry.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The colours look fresh.",
+            "truth": "Dry burial conditions kept the natural dyes bright.",
+            "evidence": "British Museum record; Wikipedia; Trafficking Culture."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The dyes were natural; dry conditions saved them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The colours look too strong for their age.",
+            "truth": "Dry burial conditions kept the natural dyes bright.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Dry, dark burial conditions saved the natural dyes.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who uncovered the Paracas Necropolis in the 1920s?",
+          "choices": [
+            {
+              "label": "Julio C. Tello, a Peruvian archaeologist",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Inca record keepers",
+              "next": "b5b"
+            },
+            {
+              "label": "British Museum diggers",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Tello and his team found the necropolis in 1927."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "The Paracas culture is far older than the Inca; Tello found the site in the 1920s.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The Inca are the best-known people of the Andes.",
+            "truth": "Archaeologists led by Julio C. Tello found it in the 1920s.",
+            "evidence": "British Museum record; Wikipedia; Trafficking Culture."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "The pieces are in London, but Tello's Peruvian team found the necropolis.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The cloths are in the British Museum.",
+            "truth": "Archaeologists led by Julio C. Tello found it in the 1920s.",
+            "evidence": "British Museum record; Wikipedia; Trafficking Culture."
+          }
+        }
+      }
+    }
+  ]
+}

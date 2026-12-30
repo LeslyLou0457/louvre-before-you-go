@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-colossal-statues-from-the-mausoleum-mausolos-and",
+    "title": "Colossal statues from the Mausoleum ('Mausolos and Artemisia')",
+    "artist": "Mausoleum at Halicarnassus (Bodrum, Turkey)",
+    "year": "about 350 BC",
+    "image": "/images/british-museum-colossal-statues-from-the-mausoleum-mausolos-and.jpg",
+    "imageCredit": "Photo: Carole Raddato, via Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-colossal-statues-from-the-mausoleum-mausolos-and-1",
+      "order": 1,
+      "title": "The tomb that named all tombs",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These huge marble figures come from the tomb of Mausolus, ruler of Caria, built at Halicarnassus (today's Bodrum, Turkey) around 350 BC. Finished by his wife, it was so grand that it was counted among the Seven Wonders of the Ancient World, and his name gave us the word \"mausoleum\". A four-horse chariot crowned it, and earthquakes in the Middle Ages brought it down.",
+      "sources": [
+        "https://archaeology.org/news/2012/12/12/121210-mausoleum-halicarnassus-british-museum/",
+        "https://www.merriam-webster.com/dictionary/mausoleum",
+        "https://en.wikipedia.org/wiki/Mausoleum_at_Halicarnassus"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "These two giant marble figures come from the tomb of Mausolus, a ruler in what is now southwest Turkey. It was built around 350 BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look up. These two once stood high on a tomb so famous that we still use its name."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does \"mausoleum\" now mean any grand tomb?",
+          "choices": [
+            {
+              "label": "It is the Greek word for \"stone house\"",
+              "next": "b1a"
+            },
+            {
+              "label": "This tomb of Mausolus was so famous",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Romans named it after a god of the dead",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The word comes from a man's name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like an old Greek word.",
+            "truth": "It comes from Mausolus, whose tomb this was.",
+            "evidence": "Merriam-Webster; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Mausolus's tomb became so famous that his name turned into the word for any grand tomb.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Latin did pass the word on, but it is named after Mausolus.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "English took the word through Latin.",
+            "truth": "The word comes from Mausolus's name, through Greek and Latin.",
+            "evidence": "Merriam-Webster; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which famous ancient list was this tomb on?",
+          "choices": [
+            {
+              "label": "The Seven Wonders of the Ancient World",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The tombs of the pharaohs",
+              "next": "b2b"
+            },
+            {
+              "label": "The temples of the Greek gods",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The tomb was so admired that it was counted among the Seven Wonders of the Ancient World.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was a wonder like the pyramids, but it was no pharaoh's tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It had a pyramid-shaped roof.",
+            "truth": "It was counted among the Seven Wonders of the Ancient World.",
+            "evidence": "Merriam-Webster; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It was a tomb for a ruler, not a temple.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was built of marble with columns and statues.",
+            "truth": "It was the tomb of Mausolus, one of the Seven Wonders.",
+            "evidence": "Merriam-Webster; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What stood on the very top of the tomb?",
+          "choices": [
+            {
+              "label": "A god seated on a throne",
+              "next": "b3a"
+            },
+            {
+              "label": "Nothing: just the point of the pyramid",
+              "next": "b3b"
+            },
+            {
+              "label": "A chariot pulled by four horses",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Many statues decorated the tomb, but the top held a chariot.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The tomb was covered with marble figures.",
+            "truth": "A sculpted chariot pulled by four horses stood on top.",
+            "evidence": "Archaeology magazine; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The roof was a pyramid, but it was crowned with a chariot.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The roof was shaped like a pyramid.",
+            "truth": "A four-horse chariot sculpture stood on top of the pyramid.",
+            "evidence": "Archaeology magazine; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The pyramid-shaped roof was crowned with a sculpture of a four-horse chariot.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What brought the great tomb down?",
+          "choices": [
+            {
+              "label": "An enemy army smashed it",
+              "next": "b4a"
+            },
+            {
+              "label": "Earthquakes in the Middle Ages",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was never finished",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Armies came and went; earthquakes ruined it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The city was attacked again and again.",
+            "truth": "Earthquakes in the Middle Ages brought it down.",
+            "evidence": "Merriam-Webster; Archaeology magazine; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Earthquakes in the Middle Ages brought it down. In the 1850s British digs with Ottoman permits brought statues like these to London."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was finished, and stood for over 1,000 years.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mausolus died before it was done.",
+            "truth": "His wife carried on the work; earthquakes in the Middle Ages brought it down.",
+            "evidence": "Merriam-Webster; Archaeology magazine; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

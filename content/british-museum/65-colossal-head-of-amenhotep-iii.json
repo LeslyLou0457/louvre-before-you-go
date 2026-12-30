@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-colossal-head-of-amenhotep-iii",
+    "title": "Colossal head of Amenhotep III",
+    "artist": "Egypt, from Karnak",
+    "year": "18th Dynasty, about 1370 BC",
+    "image": "/images/british-museum-colossal-head-of-amenhotep-iii.jpg",
+    "imageCredit": "Photo: Gary Todd, via Wikimedia Commons · CC0",
+    "medium": "Red granite",
+    "dimensions": "2.9 m high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-colossal-head-of-amenhotep-iii-1",
+      "order": 1,
+      "title": "A face made over",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This red granite head of Amenhotep III comes from the temple of Mut at Karnak. It wears the double crown of Upper and Lower Egypt. A later king, Ramesses II, took the statue over and had its lips made thinner.",
+      "sources": [
+        "https://artsandculture.google.com/asset/colossal-granite-head-of-amenhotep-iii/RQF2fc7BKOn1Hg",
+        "https://en.wikipedia.org/wiki/Colossal_red_granite_statue_of_Amenhotep_III"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "King Amenhotep III had many statues of himself made at Thebes. This giant head, 2.9 metres high, is from one of them.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely at his mouth. Someone else got to this face after him."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What crown does he wear?",
+          "choices": [
+            {
+              "label": "A crown of feathers",
+              "next": "b1a"
+            },
+            {
+              "label": "The crown of Upper Egypt only",
+              "next": "b1b"
+            },
+            {
+              "label": "The double crown of Egypt",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No feathers: it is the tall double crown of Upper and Lower Egypt.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The crown rises tall above his head.",
+            "truth": "He wears the double crown of Upper and Lower Egypt.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "It is the double crown, joining Upper and Lower Egypt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The tall top part stands out most.",
+            "truth": "He wears the double crown of Upper and Lower Egypt.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The double crown of Upper and Lower Egypt.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "A later king took this statue over. Who?",
+          "choices": [
+            {
+              "label": "Ramesses II",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Nobody: it is unchanged",
+              "next": "b2b"
+            },
+            {
+              "label": "Henry Salt, who sold it",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Ramesses II seems to have reworked it.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It was changed: the face was reworked for a later king.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face looks smooth and whole.",
+            "truth": "Ramesses II seems to have reworked the statue.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Salt sold it to the museum, but the reworking was ancient.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Salt did own it before the museum.",
+            "truth": "Ramesses II seems to have reworked the statue.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was changed on the face?",
+          "choices": [
+            {
+              "label": "A beard was added",
+              "next": "b3a"
+            },
+            {
+              "label": "The lips were made thinner",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "The nose was recut",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The change was to the mouth: the lips were made thinner.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The chin looks broken off.",
+            "truth": "The lips were made thinner.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Amenhotep's full lips were reworked into thinner ones.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The record points to the mouth: the lips were made thinner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The nose is damaged today.",
+            "truth": "The lips were made thinner.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why would a king rework an older king's statue?",
+          "choices": [
+            {
+              "label": "To repair damage",
+              "next": "b4a"
+            },
+            {
+              "label": "To make it look older",
+              "next": "b4b"
+            },
+            {
+              "label": "To take it over as his own",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was not a repair: the statue was taken over.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The head is broken from its body.",
+            "truth": "Later kings sometimes usurped earlier statues as their own.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The aim was to make it his own, not older.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a very old statue.",
+            "truth": "Later kings sometimes usurped earlier statues as their own.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Later kings sometimes usurped statues, re-carving names and sometimes faces.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Where at Karnak was it found?",
+          "choices": [
+            {
+              "label": "In the temple of the goddess Mut",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "In the Valley of the Kings",
+              "next": "b5b"
+            },
+            {
+              "label": "In a royal tomb",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. It was found in the temple of the goddess Mut at Karnak."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "It was found at a temple, the temple of Mut.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds right for a king.",
+            "truth": "It was found in the temple of Mut at Karnak.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It was found at a temple, the temple of Mut, not a tomb.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows a king.",
+            "truth": "It was found in the temple of Mut at Karnak.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

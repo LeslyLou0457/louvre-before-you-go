@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-olduvai-chopping-tool",
+    "title": "Olduvai chopping tool",
+    "artist": "Olduvai Gorge, Tanzania",
+    "year": "about 1.8 million years ago",
+    "image": "/images/british-museum-olduvai-chopping-tool.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-olduvai-chopping-tool-1",
+      "order": 1,
+      "title": "The first sharp edge",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Early humans at Olduvai Gorge made sharp edges by knocking flakes off a stone with another stone. They used such tools to butcher animals. Oldowan tools are the oldest widely accepted stone tool tradition, and this kind is the oldest object in the British Museum.",
+      "sources": [
+        "https://artsandculture.google.com/asset/stone-chopping-tools/swEDLeGu7OrzPQ",
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode2/",
+        "https://en.wikipedia.org/wiki/Oldowan",
+        "https://en.wikipedia.org/wiki/Olduvai_Gorge",
+        "https://commons.wikimedia.org/wiki/File:Olduvai_stone_chopping_tool_british_museum.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This chipped stone was shaped by early humans at Olduvai Gorge in Tanzania, nearly two million years ago.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "If you saw it on the ground, you might walk past. But look at that one sharp edge."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did its maker get that sharp edge?",
+          "choices": [
+            {
+              "label": "By grinding it on sand",
+              "next": "b1a"
+            },
+            {
+              "label": "By knocking off flakes with a stone",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It broke that way by chance",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not ground: flakes were knocked off with another stone.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The surface looks worn smooth in places.",
+            "truth": "The maker struck flakes off with another stone, leaving a sharp edge.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. A few blows with another stone took off flakes and left a sharp edge.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Stones can break by chance, but these blows were deliberate.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks like an ordinary broken cobble.",
+            "truth": "The maker struck flakes off with another stone, leaving a sharp edge.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How do Oldowan tools rank among human tools?",
+          "choices": [
+            {
+              "label": "Late copies of metal tools",
+              "next": "b2a"
+            },
+            {
+              "label": "Middling: neither early nor late",
+              "next": "b2b"
+            },
+            {
+              "label": "Among the very oldest",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not copies: they are the oldest recognised stone tools.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The edge works like a modern blade.",
+            "truth": "Oldowan tools are the oldest widely accepted stone tool tradition.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not middling: they are the oldest recognised stone tools.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Later tools, like hand axes, were finer.",
+            "truth": "Oldowan tools are the oldest widely accepted stone tool tradition.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. They are the oldest widely accepted stone tools; this kind is the museum's oldest object.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What were tools like this used for?",
+          "choices": [
+            {
+              "label": "Butchering animals",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Weaving baskets",
+              "next": "b3b"
+            },
+            {
+              "label": "Lighting fires",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Cutting meat and getting into bones; how the meat was obtained is still debated."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not weaving: butchering animals.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Its edge could cut plant stems.",
+            "truth": "Tools like this were used to butcher animals.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not for fire: for butchering animals.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a hard stone that could be struck.",
+            "truth": "Tools like this were used to butcher animals.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

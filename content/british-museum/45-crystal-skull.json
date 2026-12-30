@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-crystal-skull",
+    "title": "Crystal skull",
+    "artist": "Probably made in Europe",
+    "year": "19th century",
+    "image": "/images/british-museum-crystal-skull.jpg",
+    "imageCredit": "Photo: Rafał Chałgasiewicz, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Rock crystal (quartz)"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-crystal-skull-1",
+      "order": 1,
+      "title": "The skull that fooled the experts",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This rock-crystal skull was once thought to be Aztec. Microscope studies found marks of rotary carving tools that ancient Mexico did not have, and its crystal comes from Brazil or Madagascar. It was probably carved in Germany in the 19th century, and no crystal skull has ever come from a documented excavation.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/crystal-skulls",
+        "https://en.wikipedia.org/wiki/Crystal_skull"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A human skull, carved from clear rock crystal. For years it was thought to be ancient, made by the Aztecs of Mexico. Then scientists looked very closely.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. It stares right back at you. Don't trust it just yet."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who was it once said to have been made by?",
+          "choices": [
+            {
+              "label": "Ancient Egyptians",
+              "next": "b1a"
+            },
+            {
+              "label": "A famous modern artist",
+              "next": "b1b"
+            },
+            {
+              "label": "The Aztecs of Mexico",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. The claim was Mexico: the Aztecs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks very ancient.",
+            "truth": "It was thought to be Aztec work from Mexico.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No artist's name is attached. It was sold as Aztec.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is very finely made.",
+            "truth": "It was once thought to be Aztec.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It was thought to be an ancient Aztec carving. Studies later showed it was not.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What gave it away under the microscope?",
+          "choices": [
+            {
+              "label": "Marks of modern rotary cutting tools",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A maker's name scratched inside",
+              "next": "b2b"
+            },
+            {
+              "label": "Traces of modern glue",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The teeth were cut with spinning tools that ancient Mexico did not have.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No signature. The tool marks told the story.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "You might look for a signature.",
+            "truth": "The marks of rotary tools showed it was recent.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No glue. The giveaway was how it was carved.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks smooth and seamless.",
+            "truth": "It was carved with rotary tools.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does its crystal come from?",
+          "choices": [
+            {
+              "label": "The mountains of Mexico",
+              "next": "b3a"
+            },
+            {
+              "label": "Brazil or Madagascar, far from ancient Mexico",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "It is glass made to look like crystal",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. This kind of crystal comes from Brazil or Madagascar.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was said to be Aztec.",
+            "truth": "The crystal comes from Brazil or Madagascar.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. That crystal was out of reach for the peoples of ancient Mexico.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It is real quartz crystal, just not from Mexico.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is perfectly clear.",
+            "truth": "It is quartz from Brazil or Madagascar.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Has any crystal skull come from a proper excavation?",
+          "choices": [
+            {
+              "label": "Yes, many from Aztec temples",
+              "next": "b4a"
+            },
+            {
+              "label": "Just one, in Mexico City",
+              "next": "b4b"
+            },
+            {
+              "label": "No, not one",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "None has. That is one reason they are doubted.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Skulls are common in Aztec art.",
+            "truth": "No crystal skull comes from a documented dig.",
+            "evidence": "National Geographic; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not even one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The trail leads to Mexico.",
+            "truth": "None comes from a documented excavation.",
+            "evidence": "Wikipedia; National Geographic."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Right. No crystal skull has come from a documented excavation. The skulls studied were made in the 19th century or later, probably in Germany."
+        }
+      }
+    }
+  ]
+}

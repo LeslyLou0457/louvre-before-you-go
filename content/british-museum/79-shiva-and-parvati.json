@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-shiva-and-parvati",
+    "title": "Shiva and Parvati sculpture",
+    "artist": "Odisha, India",
+    "year": "12th–13th century AD",
+    "image": "/images/british-museum-shiva-and-parvati.jpg",
+    "imageCredit": "Photo: Steve F-E-Cameron (Merlin-UK) via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "TBD"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-shiva-and-parvati-1",
+      "order": 1,
+      "title": "A god's two sides",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Shiva's bull and Parvati's lion sit beneath them. Shiva's trident shows his active side and his rosary his meditative side. Their elephant-headed son Ganesh, god of good luck and beginnings, appears too: here Shiva is a family man as well as a fierce god.",
+      "sources": [
+        "https://artsandculture.google.com/asset/shiva-and-parvati-sculpture/QAEUoWzOtaZ_Zw",
+        "https://en.wikipedia.org/wiki/Shiva",
+        "https://en.wikipedia.org/wiki/Ganesha",
+        "https://en.wikipedia.org/wiki/Nandi_(bull)",
+        "https://kevinstandagephotography.wordpress.com/2021/04/07/indian-artifacts-at-the-british-museum-asian-gallery/"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This large stone carving shows the Hindu god Shiva with the goddess Parvati, his wife, seated close together.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely: every object they hold, and every animal at their feet, tells you something about them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which animal sits beneath Shiva's feet?",
+          "choices": [
+            {
+              "label": "A bull, his mount",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A lion",
+              "next": "b1b"
+            },
+            {
+              "label": "An elephant",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The bull is Shiva's mount; Parvati's lion is beside it.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The lion is there too, but it belongs to Parvati; Shiva's is the bull.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A lion is carved at the bottom.",
+            "truth": "Shiva's mount is the bull; the lion goes with Parvati.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not an elephant: a bull. The elephant head belongs to Ganesh, their son.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "An elephant-headed figure is carved near the bottom.",
+            "truth": "Shiva's mount is the bull; the elephant-headed figure is Ganesh.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Shiva raises a trident above Parvati. What does it show?",
+          "choices": [
+            {
+              "label": "His meditative side",
+              "next": "b2a"
+            },
+            {
+              "label": "A fishing spear",
+              "next": "b2b"
+            },
+            {
+              "label": "His active side",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "That is the rosary in his other hand; the trident shows his active side.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He holds a rosary too, a sign of meditation.",
+            "truth": "The trident, his weapon, shows Shiva's active side.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not for fishing: the trident is Shiva's weapon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It has three sharp prongs, like a fork for fish.",
+            "truth": "The trident, his weapon, shows Shiva's active side.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The trident is Shiva's weapon and shows his active side.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the small elephant-headed god near the bottom?",
+          "choices": [
+            {
+              "label": "A temple elephant",
+              "next": "b3a"
+            },
+            {
+              "label": "Ganesh, their son",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Shiva's bull in disguise",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not an animal: Ganesh, the son of Shiva and Parvati.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Temple carvings often include animals, like the bull and lion here.",
+            "truth": "He is Ganesh, their son, god of good luck and of beginnings.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Ganesh is god of good luck, called on at the start of any new venture.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The bull is carved separately; this is Ganesh, their son.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He sits near the animals at their feet.",
+            "truth": "He is Ganesh, their son, god of good luck and of beginnings.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Besides a fierce god, how does this carving show Shiva?",
+          "choices": [
+            {
+              "label": "As a family man",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "As a lonely hermit",
+              "next": "b4b"
+            },
+            {
+              "label": "As a king at court",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He sits with his wife Parvati, and their son Ganesh is shown below."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He can be a meditating yogi, but here he is with his wife and son.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He holds a rosary, a sign of meditation.",
+            "truth": "Here Shiva is a householder, with his wife Parvati and their son Ganesh.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He is a god with his family, not a king at court.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He wears a tall crown and jewels.",
+            "truth": "Here Shiva is a householder, with his wife Parvati and their son Ganesh.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

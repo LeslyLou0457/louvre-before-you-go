@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-vindolanda-tablets",
+    "title": "Vindolanda tablets (the birthday invitation)",
+    "artist": "Roman Britain; from the fort of Vindolanda, Northumberland",
+    "year": "about AD 100",
+    "image": "/images/british-museum-vindolanda-tablets.jpg",
+    "imageCredit": "Photo: Fæ, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Ink on thin wood"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-vindolanda-tablets-1",
+      "order": 1,
+      "title": "Party invitations from the Roman frontier",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Vindolanda tablets are thin wooden tablets written in ink at a Roman fort near Hadrian's Wall, around AD 100, and first found in 1973. They hold army business and private letters, from socks and underpants to a request for beer. This one invites Sulpicia Lepidina, the commander's wife, to a birthday party, and may be the earliest writing in Latin by a woman. They survived in wet, airless ground.",
+      "sources": [
+        "https://www.nationalgeographic.com/premium/article/vindolanda-roman-fort-england",
+        "https://www.cnn.com/travel/hadrians-wall-women-history-vindolanda/",
+        "https://en.wikipedia.org/wiki/Vindolanda_tablets"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Around AD 100, at the Roman fort of Vindolanda in northern England, people wrote letters in ink on thin slips of wood. This one is a party invitation. The first tablets were found in 1973.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Nineteen hundred years old, and it's about a birthday party. I'd go."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "A soldier at the fort was sent a parcel. What was in it?",
+          "choices": [
+            {
+              "label": "A new sword and shield",
+              "next": "b1a"
+            },
+            {
+              "label": "Socks, sandals and underpants",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Love letters from Rome",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not weapons. The letter lists clothes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a soldier.",
+            "truth": "The parcel held socks, sandals and underpants.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. One letter lists socks, two pairs of sandals and two pairs of underpants.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "No. The parcel was practical: clothes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It came with a letter.",
+            "truth": "It held socks, sandals and underpants.",
+            "evidence": "Wikipedia; National Geographic."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who sent this birthday invitation?",
+          "choices": [
+            {
+              "label": "Claudia Severa, to Sulpicia Lepidina",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The emperor Hadrian",
+              "next": "b2b"
+            },
+            {
+              "label": "A soldier, to his mother",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Claudia Severa invited Lepidina, wife of the fort's commander, to her birthday party.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. It came from a woman named Claudia Severa.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hadrian's Wall is nearby.",
+            "truth": "Claudia Severa sent it to Sulpicia Lepidina.",
+            "evidence": "National Geographic; CNN."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not a soldier. It is a letter between two women.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was an army fort.",
+            "truth": "Claudia Severa wrote to Sulpicia Lepidina.",
+            "evidence": "CNN; National Geographic."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why is this tablet so special?",
+          "choices": [
+            {
+              "label": "It is the only letter that survives",
+              "next": "b3a"
+            },
+            {
+              "label": "It is signed by Hadrian",
+              "next": "b3b"
+            },
+            {
+              "label": "It may be the earliest writing in Latin by a woman",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Far from it: there are many tablets. This one is special for its writer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is very fragile.",
+            "truth": "It may be the earliest writing in Latin by a woman.",
+            "evidence": "Wikipedia; CNN."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "No emperor. Its writer was a woman.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It comes from near his wall.",
+            "truth": "It may be the earliest known Latin writing by a woman.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. It is thought to be the earliest known example of a woman writing in Latin.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did thin wood survive for 1,900 years?",
+          "choices": [
+            {
+              "label": "It was painted to protect it",
+              "next": "b4a"
+            },
+            {
+              "label": "Wet ground sealed it away from air",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was kept in a library",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No paint. The ground itself kept it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It looks dark and coated.",
+            "truth": "It was sealed in wet ground without air.",
+            "evidence": "National Geographic; CNN."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Layers of the fort were sealed under clay and turf, and the soaked, airless ground stopped it rotting.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. It was buried in the ground at the fort, then dug up.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a written document.",
+            "truth": "It survived buried in waterlogged ground.",
+            "evidence": "CNN; National Geographic."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Which of these did a cavalry officer ask for?",
+          "choices": [
+            {
+              "label": "More beer",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "A bigger wall",
+              "next": "b5b"
+            },
+            {
+              "label": "Fresh horses",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. A cavalry officer asked his commander to send more beer: his men had run out."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No. The tablets are about daily life, and one asks for beer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Hadrian's Wall was nearby.",
+            "truth": "An officer asked for more beer.",
+            "evidence": "Wikipedia; National Geographic."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He led horsemen, but this request was for beer.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a cavalry officer.",
+            "truth": "He asked for beer.",
+            "evidence": "National Geographic; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

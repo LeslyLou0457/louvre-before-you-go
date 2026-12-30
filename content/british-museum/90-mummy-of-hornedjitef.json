@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-mummy-of-hornedjitef",
+    "title": "Inner coffin of Hornedjitef",
+    "artist": "TBD",
+    "year": "3rd century BC",
+    "image": "/images/british-museum-mummy-of-hornedjitef.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "TBD"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-mummy-of-hornedjitef-1",
+      "order": 1,
+      "title": "Ready for eternity",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Egyptians preserved the body so that the dead could live on in the afterlife, and sent them with amulets and spells for the journey. We know who Hornedjitef was because hieroglyphs were deciphered in the 1820s, and today scans show his body without unwrapping it.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode1/",
+        "https://en.wikipedia.org/wiki/Ancient_Egyptian_funerary_practices",
+        "https://en.wikipedia.org/wiki/Mummy",
+        "https://en.wikipedia.org/wiki/Egyptian_hieroglyphs",
+        "https://commons.wikimedia.org/wiki/File:Hornedjitef_mummy_british_museum.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This gilded face belongs to the inner coffin of Hornedjitef, an Egyptian priest who died in the third century BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Two coffins, one inside the other, and a mummy inside them. He planned for a very long journey."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why did Egyptians preserve the body as a mummy?",
+          "choices": [
+            {
+              "label": "To scare away tomb robbers",
+              "next": "b1a"
+            },
+            {
+              "label": "So the dead could live on",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "To show the body in public",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not to scare robbers: to let the dead live on.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mummies look frightening today.",
+            "truth": "Egyptians preserved the body so the dead could live on in the afterlife.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. They believed a preserved body let the dead live beyond death, in the afterlife.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not for show: the aim was life after death.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Mummies are on show in museums now.",
+            "truth": "Egyptians preserved the body so the dead could live on in the afterlife.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What did he take to help him on the journey after death?",
+          "choices": [
+            {
+              "label": "Amulets and spells",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Gold coins to pay a ferryman",
+              "next": "b2b"
+            },
+            {
+              "label": "A map of the roads of Egypt",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Charms, amulets and spells were meant to protect him on the dangerous journey.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not coins: charms, amulets and spells.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His coffin shines with gold.",
+            "truth": "He took charms, amulets and spells for the journey to the afterlife.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not roads: amulets and spells for the journey.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A journey suggests a map.",
+            "truth": "He took charms, amulets and spells for the journey to the afterlife.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What first told scholars who Hornedjitef was?",
+          "choices": [
+            {
+              "label": "A label from the tomb robbers",
+              "next": "b3a"
+            },
+            {
+              "label": "A DNA test",
+              "next": "b3b"
+            },
+            {
+              "label": "Reading the hieroglyphs on his coffins",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No such label: the coffins' own hieroglyphs told them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His name is not written anywhere in our letters.",
+            "truth": "Once hieroglyphs could be read, the coffin inscriptions named him.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Science helps now, but his name came from reading the coffin texts.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Scientists study mummies with modern tests.",
+            "truth": "Once hieroglyphs could be read, the coffin inscriptions named him.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Hieroglyphs had just been deciphered, so the coffin texts could be read.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How do scientists look inside a mummy today?",
+          "choices": [
+            {
+              "label": "By unwrapping it",
+              "next": "b4a"
+            },
+            {
+              "label": "By scanning it",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They cannot: it is too old",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "That damages it; today they scan instead.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The body lies hidden under the wrappings.",
+            "truth": "Scans let scientists see inside a mummy without unwrapping it.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Scans show bones and teeth without unwrapping or harming the body."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "They can: scans show bones and teeth.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He died over two thousand years ago.",
+            "truth": "Scans let scientists see inside a mummy without unwrapping it.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

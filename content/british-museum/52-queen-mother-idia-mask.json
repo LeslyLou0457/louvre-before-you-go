@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-queen-mother-idia-mask",
+    "title": "Queen Mother Idia mask",
+    "artist": "Edo people, Kingdom of Benin (Nigeria)",
+    "year": "16th century",
+    "image": "/images/british-museum-queen-mother-idia-mask.jpg",
+    "imageCredit": "Photo: Andreas Praefcke, via Wikimedia Commons · public domain",
+    "medium": "Ivory"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-queen-mother-idia-mask-1",
+      "order": 1,
+      "title": "The only woman who went to war",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This 16th-century ivory mask from the Kingdom of Benin is linked with Idia, mother of King Esigie. She helped her son win a civil war, and he made her the first Queen Mother, a rank like a senior chief's. Edo tradition remembers her as \"the only woman who went to war\". British troops looted Benin's royal palace in 1897; in 1977 a copy of this mask became the emblem of FESTAC, the great festival of Black arts in Lagos.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/meet-10-hardest-working-moms-history",
+        "https://edition.cnn.com/style/article/dennis-osadebe-nigeria-pop-art-afrofuturism-spc-intl/index.html",
+        "https://www.cnn.com/2018/06/29/africa/nigerias-stolen-treasures",
+        "https://en.wikipedia.org/wiki/Benin_ivory_mask",
+        "https://en.wikipedia.org/wiki/Idia"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small ivory mask comes from the Kingdom of Benin, in today's Nigeria, in the 16th century. It shows a royal woman: Idia, mother of King Esigie.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at that calm face. Now guess: what did this woman do that no woman before her had done?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How did Idia win her title of Queen Mother?",
+          "choices": [
+            {
+              "label": "She was simply born a princess",
+              "next": "b1a"
+            },
+            {
+              "label": "She helped her son win a war for the throne",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "She ruled alone after the king died",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The title was earned, and it was new.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears royal beads and a crown.",
+            "truth": "Her son created the title to thank her for her help in his wars.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. When Esigie fought his half-brother in a civil war, Idia helped him win. He made her the first Queen Mother, with powers like a senior chief's, a role usually held by men.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "She ruled with her son, not alone.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She held real power at the court.",
+            "truth": "Esigie made her Queen Mother for helping him win his wars.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Edo tradition gives Idia a famous nickname. What is it?",
+          "choices": [
+            {
+              "label": "\"The only woman who went to war\"",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "\"The weaver of Benin\"",
+              "next": "b2b"
+            },
+            {
+              "label": "\"The mother of the river\"",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Benin's oral tradition remembers her as the only woman who went to war.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No: she is remembered for war, not weaving.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The collar looks like woven braid.",
+            "truth": "Tradition calls her \"the only woman who went to war\".",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "A mother, yes, but of a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is famous as a mother.",
+            "truth": "She was the king's mother, remembered as \"the only woman who went to war\".",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "In 1977 a copy of this mask became the emblem of what?",
+          "choices": [
+            {
+              "label": "A London exhibition about Benin",
+              "next": "b3a"
+            },
+            {
+              "label": "The Oba's royal seal",
+              "next": "b3b"
+            },
+            {
+              "label": "FESTAC, a festival of Black arts in Lagos",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The mask is in London, but the emblem was made in Nigeria.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mask itself is kept in London.",
+            "truth": "A replica was the emblem of FESTAC, a festival of Black arts held in Lagos in 1977.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It was royal, but in 1977 it became a festival's emblem.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a royal mask.",
+            "truth": "A replica was the emblem of the 1977 FESTAC festival in Lagos.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The Second World Festival of Black Arts and Culture, held in Lagos in 1977, chose a replica of this mask as its official emblem. It became a symbol of modern Nigeria.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "How did the mask come to Britain?",
+          "choices": [
+            {
+              "label": "British troops looted Benin's royal palace in 1897",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The Oba sent it to Queen Victoria as a gift",
+              "next": "b4b"
+            },
+            {
+              "label": "Nigeria sold it after the 1977 festival",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. In 1897 a British army sacked Benin's royal palace in a punitive expedition and took thousands of artworks."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It was taken, not given.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a royal treasure, and Britain had a queen.",
+            "truth": "It was taken when British troops looted the palace in 1897.",
+            "evidence": "CNN; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "1977 is when Nigeria copied it, not sold it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mask became famous in 1977.",
+            "truth": "It had been in Britain since the looting of 1897.",
+            "evidence": "CNN; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

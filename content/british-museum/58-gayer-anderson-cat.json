@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-gayer-anderson-cat",
+    "title": "Gayer-Anderson cat",
+    "artist": "Egypt",
+    "year": "Late Period (7th–4th century BC)",
+    "image": "/images/british-museum-gayer-anderson-cat.jpg",
+    "imageCredit": "Photo: Oxyman, via Wikimedia Commons · CC BY 2.5",
+    "medium": "Bronze with gold and silver",
+    "dimensions": "42 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-gayer-anderson-cat-1",
+      "order": 1,
+      "title": "A goddess in cat form",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This bronze cat from ancient Egypt's Late Period stands for the goddess Bastet. She wears gold rings in her ears and nose and a protective wedjat-eye amulet on her chest. The statue is named after Major Robert Gayer-Anderson, who gave it to the British Museum.",
+      "sources": [
+        "https://artsandculture.google.com/asset/bronze-figure-of-a-seated-cat/0AGz5rhMtxdjvA",
+        "https://en.wikipedia.org/wiki/Gayer-Anderson_cat"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This bronze cat was made in Egypt in the Late Period, more than 2,300 years ago. It is 42 cm high.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A cat after my own heart. But she is no ordinary pet. Look at her jewellery."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "This cat stands for which Egyptian goddess?",
+          "choices": [
+            {
+              "label": "No goddess: she is a pet's portrait",
+              "next": "b1a"
+            },
+            {
+              "label": "Bastet",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A sky goddess with a scarab crown",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She looks like a real cat, but she stands for a goddess.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks like a real, alert cat.",
+            "truth": "The cat represents the goddess Bastet.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The cat stands for Bastet, an Egyptian goddess shown as a cat.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "A scarab does sit on her head, but she is Bastet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A scarab beetle sits on her head.",
+            "truth": "The cat represents Bastet.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Look at her chest. What protective charm hangs there?",
+          "choices": [
+            {
+              "label": "A small bell",
+              "next": "b2a"
+            },
+            {
+              "label": "A gold coin",
+              "next": "b2b"
+            },
+            {
+              "label": "A wedjat eye",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "No bell: it is a protective eye amulet.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She wears a collar.",
+            "truth": "A protective wedjat-eye amulet hangs on her chest.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She does wear gold, but in her ears and nose.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She wears gold rings.",
+            "truth": "The charm on her chest is a wedjat-eye amulet.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. She wears a protective wedjat-eye amulet on her collar.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What jewellery does she wear on her head?",
+          "choices": [
+            {
+              "label": "Gold rings in her ear and nose",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A golden crown",
+              "next": "b3b"
+            },
+            {
+              "label": "Nothing at all",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. She wears gold rings in her ear and her nose.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Her gold is in her ear and nose, not a crown.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She stands for a goddess.",
+            "truth": "She wears gold rings in her ear and nose.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Look again: gold rings shine in her ear and nose.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bronze body is plain green-brown.",
+            "truth": "She wears gold rings in her ear and nose.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why is she called the Gayer-Anderson cat?",
+          "choices": [
+            {
+              "label": "She was found in a town called Gayer",
+              "next": "b4a"
+            },
+            {
+              "label": "After the man who gave her to the museum",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "After a real cat she was modelled on",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The name is a person's, not a town's.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds like a place.",
+            "truth": "She is named after Major Robert Gayer-Anderson, who gave her to the museum.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. She is named after Major Robert Grenville Gayer-Anderson, who gave her to the British Museum."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "She is lifelike, but the name is her donor's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She looks like a real, alert cat.",
+            "truth": "She is named after her donor, Major Robert Gayer-Anderson.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

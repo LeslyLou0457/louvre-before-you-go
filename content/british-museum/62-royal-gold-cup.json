@@ -1,0 +1,323 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-royal-gold-cup",
+    "title": "The Royal Gold Cup",
+    "artist": "France",
+    "year": "late 14th century",
+    "image": "/images/british-museum-royal-gold-cup.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Gold, enamel and pearls",
+    "dimensions": "23.6 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-royal-gold-cup-1",
+      "order": 1,
+      "title": "A cup that crossed kingdoms",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This solid gold cup, enamelled with the life of St Agnes, was made for the French royal family. It passed to English kings, who added a band of Tudor roses, and left for Spain in 1604 as part of a peace. Augustus Franks brought it to the British Museum in 1892.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-royal-gold-cup/zwF4sCRR9JXYHw",
+        "https://en.wikipedia.org/wiki/Royal_Gold_Cup"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This cup of solid gold was made in France in the late 1300s. Its bright enamel scenes tell a saint's life.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "French kings, English kings, a Spanish convent, then London. This cup has travelled more than I have."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The enamel scenes tell the life of which saint?",
+          "choices": [
+            {
+              "label": "Joan of Arc",
+              "next": "b1a"
+            },
+            {
+              "label": "St Agnes",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "The Virgin Mary",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not Joan of Arc: these scenes tell the life of St Agnes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cup was made in France.",
+            "truth": "The scenes show the life and miracles of St Agnes.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The scenes tell the life and miracles of St Agnes.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Holy figures appear inside, but the story round the cup is St Agnes's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Religious figures fill the enamels.",
+            "truth": "The scenes show the life and miracles of St Agnes.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In 1391 the cup was given to King Charles VI of France. By whom?",
+          "choices": [
+            {
+              "label": "His uncle, the Duke of Berry",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "The Pope",
+              "next": "b2b"
+            },
+            {
+              "label": "The King of England",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. His uncle Jean, Duke of Berry, gave it to him in 1391.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the Pope: it was a family gift from his uncle.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cup shows a saint's life.",
+            "truth": "The Duke of Berry, the king's uncle, gave it.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "English kings owned it later; in 1391 it came from his uncle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "English kings did own it later.",
+            "truth": "The Duke of Berry, the king's uncle, gave it.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "It may first have been meant for Charles V. Why him?",
+          "choices": [
+            {
+              "label": "Agnes was his queen's name",
+              "next": "b3a"
+            },
+            {
+              "label": "He collected only gold cups",
+              "next": "b3b"
+            },
+            {
+              "label": "He was born on St Agnes' day",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The link is his birthday, not a queen's name.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The cup was a gift within a royal family.",
+            "truth": "Charles V was born on St Agnes' day.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "He owned many works showing St Agnes; the link is his birthday.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a royal gold cup.",
+            "truth": "Charles V was born on St Agnes' day, 21 January.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Charles V was born on 21 January, St Agnes' day; he died before it could be given.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "A band of Tudor roses was added to the stem. Under which king?",
+          "choices": [
+            {
+              "label": "Henry VIII",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Charles VI",
+              "next": "b4b"
+            },
+            {
+              "label": "James I",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The band of enamelled Tudor roses dates from Henry VIII's time.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "He received the cup, but the Tudor roses are English, from Henry VIII's reign.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was the cup's first known owner.",
+            "truth": "The Tudor rose band was added under Henry VIII.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "His band is the other one, with the 1604 peace inscription.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He also added a band.",
+            "truth": "The Tudor rose band was added under Henry VIII.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why did the cup leave England in 1604?",
+          "choices": [
+            {
+              "label": "It was taken as war booty",
+              "next": "b5a"
+            },
+            {
+              "label": "It marked a peace with Spain",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "It was sold to pay debts",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It left at the end of a war, but as a gift for the peace.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "England and Spain had been at war.",
+            "truth": "It went to Spain with the peace of 1604.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. It went to Spain with the peace of 1604, as its added inscription records.",
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It was not sold then; it went as part of the 1604 peace.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It later was sold, by a Spanish convent.",
+            "truth": "It went to Spain with the peace of 1604.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who put in his own money to bring it to the museum?",
+          "choices": [
+            {
+              "label": "Queen Victoria",
+              "next": "b6a"
+            },
+            {
+              "label": "Baron Pichon",
+              "next": "b6b"
+            },
+            {
+              "label": "Augustus Franks",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Not the queen: a museum keeper, Augustus Franks.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a royal cup.",
+            "truth": "Augustus Wollaston Franks put in his own money.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "He bought it in Paris and sold it on; Franks paid for the museum.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He did own it before London.",
+            "truth": "Augustus Wollaston Franks put in his own money.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. Franks bought it for £8,000, and public money and his own paid for it by 1892."
+        }
+      }
+    }
+  ]
+}

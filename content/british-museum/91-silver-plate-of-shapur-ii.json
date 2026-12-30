@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-silver-plate-of-shapur-ii",
+    "title": "Silver plate of Shapur II",
+    "artist": "TBD",
+    "year": "4th century AD",
+    "image": "/images/british-museum-silver-plate-of-shapur-ii.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Gilded silver"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-silver-plate-of-shapur-ii-1",
+      "order": 1,
+      "title": "The king who keeps order",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Shapur II ruled the Sasanian Empire for about 70 years (309–379). Zoroastrianism was its state religion, which teaches a struggle between good and evil. For centuries the Sasanians were the great rival of Rome.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode43/",
+        "https://en.wikipedia.org/wiki/Shapur_II",
+        "https://en.wikipedia.org/wiki/Sasanian_Empire",
+        "https://en.wikipedia.org/wiki/Zoroastrianism",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Shapur_II_Plate.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This gilded silver plate shows the Sasanian king Shapur II hunting, a picture of royal power in fourth-century Iran.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Tip it in candlelight and the gold catches: the crown, the clothes, the animals."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was the state religion of Shapur's empire?",
+          "choices": [
+            {
+              "label": "Zoroastrianism",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Islam",
+              "next": "b1b"
+            },
+            {
+              "label": "Christianity",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Zoroastrianism, founded by the prophet Zoroaster, was the Sasanian state religion.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Islam came later, after Muslim armies conquered the empire.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Iran is a Muslim country today.",
+            "truth": "Zoroastrianism was the state religion of the Sasanian Empire.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not Christianity: Shapur's empire was Zoroastrian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Christianity is another ancient faith of the region.",
+            "truth": "Zoroastrianism was the state religion of the Sasanian Empire.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does Zoroastrianism teach about the world?",
+          "choices": [
+            {
+              "label": "It repeats in endless cycles",
+              "next": "b2a"
+            },
+            {
+              "label": "There are no gods at all",
+              "next": "b2b"
+            },
+            {
+              "label": "A struggle between good and evil",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not endless cycles: the world will be renewed in the end.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Seasons and stars come round again and again.",
+            "truth": "Zoroastrianism teaches a struggle between good and evil.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not godless: it centres on a good god, Ahura Mazda.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is named after a prophet, not a god.",
+            "truth": "Zoroastrianism teaches a struggle between good and evil.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Good and order struggle against evil and chaos. Whether that makes one god or two is debated.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How long did Shapur II reign?",
+          "choices": [
+            {
+              "label": "About seven years",
+              "next": "b3a"
+            },
+            {
+              "label": "About seventy years",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Only a few months",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not seven: about seventy, from 309 to 379.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Seventy years sounds impossibly long for one reign.",
+            "truth": "Shapur II reigned for about 70 years, from 309 to 379.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. He reigned from 309 to 379, about 70 years.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far longer: about 70 years.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The plate shows a dangerous royal hunt.",
+            "truth": "Shapur II reigned for about 70 years, from 309 to 379.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which empire was the Sasanians' great rival?",
+          "choices": [
+            {
+              "label": "Rome",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The Aztec Empire",
+              "next": "b4b"
+            },
+            {
+              "label": "Ancient Egypt of the pharaohs",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. For centuries the Sasanian Empire was Rome's equal and rival in the Middle East."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not the Aztecs: the great rival was Rome.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both are famous ancient empires.",
+            "truth": "The Sasanians' great rival was Rome, including the Eastern Roman Empire.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the pharaohs: the great rival was Rome.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egypt lies in the same part of the world.",
+            "truth": "The Sasanians' great rival was Rome, including the Eastern Roman Empire.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

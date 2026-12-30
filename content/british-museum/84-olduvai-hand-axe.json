@@ -1,0 +1,234 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-olduvai-hand-axe",
+    "title": "Olduvai hand axe",
+    "artist": "Olduvai Gorge, Tanzania",
+    "year": "about 1.2 million years ago",
+    "image": "/images/british-museum-olduvai-hand-axe.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-olduvai-hand-axe-1",
+      "order": 1,
+      "title": "The Stone Age pocket knife",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Hand axes were worked on both sides into a symmetrical shape, with an edge all round. They had many uses, earning the name \"Swiss Army knife\" of the Stone Age, and spread from Africa across Asia and Europe. Why they were made so beautiful is still debated.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode3/",
+        "https://artsandculture.google.com/asset/olduvai-hand-axe/HgHVxIklNUSS6Q",
+        "https://en.wikipedia.org/wiki/Hand_axe",
+        "https://en.wikipedia.org/wiki/Acheulean",
+        "https://en.wikipedia.org/wiki/Olduvai_Gorge",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Olduvai_handaxe.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This hand axe was shaped at Olduvai Gorge in Tanzania, about 1.2 million years ago.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Turn it over. Both sides were chipped with care, all the way round."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was new about hand axes, compared with older choppers?",
+          "choices": [
+            {
+              "label": "Worked on both sides, symmetrically",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Made of metal",
+              "next": "b1b"
+            },
+            {
+              "label": "Just one sharp point",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Both faces were shaped, giving a balanced form with an edge all round.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not metal: stone, shaped with great care.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The edges look as sharp as a blade.",
+            "truth": "Hand axes were worked symmetrically on both sides.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It has a point, but its edge runs all the way round.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "One end is pointed.",
+            "truth": "Hand axes were worked symmetrically on both sides.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why is the hand axe called a Stone Age \"Swiss Army knife\"?",
+          "choices": [
+            {
+              "label": "It folded up",
+              "next": "b2a"
+            },
+            {
+              "label": "It had many uses",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "It was only for felling trees",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "It did not fold: the nickname means it had many uses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Swiss Army knives fold.",
+            "truth": "A hand axe could do many jobs: cutting, scraping, piercing.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Point and edges could cut, scrape and pierce: an all-purpose tool.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "It could cut wood, but it did many other jobs too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "\"Axe\" is in its name.",
+            "truth": "A hand axe could do many jobs: cutting, scraping, piercing.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why were some hand axes shaped so beautifully?",
+          "choices": [
+            {
+              "label": "Only to be sharper",
+              "next": "b3a"
+            },
+            {
+              "label": "Made later by machine",
+              "next": "b3b"
+            },
+            {
+              "label": "Debated: tool, or also for show",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Sharpness matters, but such fine shaping went beyond use; why is debated.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A hand axe is a cutting tool.",
+            "truth": "Scholars debate it: a working tool, or also for display or ritual.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not by machine: it was knapped by hand; why so finely is debated.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The symmetry looks almost machine-made.",
+            "truth": "Scholars debate it: a working tool, or also for display or ritual.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Some see an all-purpose tool; others think fine ones were for display or ritual.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Where did hand-axe makers take this technology?",
+          "choices": [
+            {
+              "label": "Nowhere: it stayed in Tanzania",
+              "next": "b4a"
+            },
+            {
+              "label": "Across Africa, Asia and Europe",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Straight to the Americas",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It began in Africa but spread far beyond.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This one was found at Olduvai Gorge.",
+            "truth": "Hand axes spread across Africa and into Asia and Europe.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Hand axes spread across Africa and on into Asia and Europe."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the Americas: across Africa, Asia and Europe.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum's series says hand axes spread \"across the world\".",
+            "truth": "Hand axes spread across Africa and into Asia and Europe.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

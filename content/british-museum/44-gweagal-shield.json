@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-gweagal-shield",
+    "title": "Shield, long called the Gweagal shield",
+    "artist": "Aboriginal Australian",
+    "year": "TBD",
+    "image": "/images/british-museum-gweagal-shield.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA",
+    "medium": "Red mangrove wood"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-gweagal-shield-1",
+      "order": 1,
+      "title": "Whose shield is this?",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "For decades this Aboriginal shield was told as the one dropped on 29 April 1770, when two Gweagal men opposed Captain Cook's landing at Botany Bay. Research published in 2018 found its red mangrove wood grows only well north of Botany Bay, and that its hole was not made by a gun, so it is probably not that shield. It is still probably the earliest surviving shield from Australia's east coast, and a descendant of the Gweagal warriors has campaigned for its return.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode89/",
+        "https://www.abc.net.au/news/2021-01-25/gweagal-shield-and-captain-cook-origins-questions/12941610",
+        "https://en.wikipedia.org/wiki/Gweagal_shield"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "On 29 April 1770, Captain Cook's boats came ashore at Botany Bay. Two Gweagal men stood to stop them. Cook's party fired muskets; the men withdrew, leaving spears and a shield behind.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. One shield, one beach, and a big question: is this really it?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why does the red mangrove wood matter?",
+          "choices": [
+            {
+              "label": "It is the wood Cook's sailors used",
+              "next": "b1a"
+            },
+            {
+              "label": "It grows far north of Botany Bay",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "It shows the shield is a modern copy",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No. It is Aboriginal work, and the wood is the clue to where it came from.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The shield has a British story.",
+            "truth": "Red mangrove grows hundreds of kilometres north of Botany Bay.",
+            "evidence": "Wikipedia; ABC News."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Red mangrove grows hundreds of kilometres to the north, so the shield is probably not from Botany Bay.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a copy. It is an early Aboriginal shield; the wood points to a place, not a date.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The finding changed the shield's story.",
+            "truth": "The wood suggests it came from further north.",
+            "evidence": "ABC News; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What made the hole near the middle?",
+          "choices": [
+            {
+              "label": "Not a gunshot, experts found",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A musket ball fired by Cook's party",
+              "next": "b2b"
+            },
+            {
+              "label": "A nail for hanging it in the museum",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Right. A firearms expert checked it, and it was not made by a musket ball.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That was the old story. Tests found it is not a gunshot.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cook's party did fire muskets that day.",
+            "truth": "A firearms expert found the hole was not made by a gun.",
+            "evidence": "Wikipedia; ABC News."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No. Experts tested the hole, and found it was not made by a gun.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a simple hole.",
+            "truth": "Tests showed it is not a gunshot hole.",
+            "evidence": "ABC News; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Is this the shield dropped at Botany Bay in 1770?",
+          "choices": [
+            {
+              "label": "Yes, that has been proved",
+              "next": "b3a"
+            },
+            {
+              "label": "No, it is a fake made in London",
+              "next": "b3b"
+            },
+            {
+              "label": "It was long said to be; new research says probably not",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not proved. Research in 2018 found it probably is not.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was shown for years as Cook's 1770 shield.",
+            "truth": "New research makes the link unlikely.",
+            "evidence": "Wikipedia; ABC News."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is a real, early Aboriginal shield. Only its link to 1770 is in doubt.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its story has been overturned.",
+            "truth": "It is genuine Aboriginal work, probably from further north.",
+            "evidence": "ABC News; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. For decades, the museum told it as Cook's 1770 shield. Research published in 2018 found the link scant.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Why does the shield still matter, whatever its story?",
+          "choices": [
+            {
+              "label": "It is made of gold underneath",
+              "next": "b4a"
+            },
+            {
+              "label": "It is probably the earliest surviving east-coast shield",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was the last shield ever made there",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "No. It is plain wood. Its value is its age and history.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is guarded in a famous museum.",
+            "truth": "It is probably the earliest surviving shield from Australia's east coast.",
+            "evidence": "Wikipedia; ABC News."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It is probably the earliest surviving shield used by Aboriginal people on Australia's east coast.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the last: it is probably the earliest one that survives.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is very old.",
+            "truth": "It is probably the earliest surviving east-coast shield.",
+            "evidence": "ABC News; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Who is asking for the shield to go back to Australia?",
+          "choices": [
+            {
+              "label": "A descendant of the Gweagal warriors",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Captain Cook's descendants",
+              "next": "b5b"
+            },
+            {
+              "label": "Nobody; it has already gone back",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. Rodney Kelly, who traces his family to the men on the beach, campaigns for its return. The museum says UK law forbids it."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "No. The campaign comes from the Aboriginal side.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Cook's name is tied to it.",
+            "truth": "Rodney Kelly, a descendant of the Gweagal men, leads the campaign.",
+            "evidence": "Wikipedia; ABC News."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "It visited Australia for an exhibition, then returned to London.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was shown in Australia.",
+            "truth": "It was lent for an exhibition and came back; the campaign goes on.",
+            "evidence": "ABC News; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

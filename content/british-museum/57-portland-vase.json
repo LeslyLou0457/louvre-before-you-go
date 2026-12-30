@@ -1,0 +1,276 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-portland-vase",
+    "title": "Portland Vase",
+    "artist": "Roman, probably made in Rome",
+    "year": "late 1st century BC–early 1st century AD",
+    "image": "/images/british-museum-portland-vase.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Cameo glass"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-portland-vase-1",
+      "order": 1,
+      "title": "Smashed, and put back together three times",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Portland Vase is the finest piece of Roman cameo glass: dark blue glass with a white layer carved into figures, made around the time of the emperor Augustus. It is named after the Dukes of Portland, who owned it; Josiah Wedgwood borrowed it to copy it in jasperware. In 1845 a visitor smashed it into hundreds of pieces. It was rebuilt in 1845, again in 1948, and again in 1988–89.",
+      "sources": [
+        "https://lcm2.web.rug.nl/wp-content/uploads/2025/12/Smith-The-Portland-Vase-in-Oddy-The-art-of-the-conservator-1992.pdf",
+        "https://en.wikipedia.org/wiki/Portland_Vase"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This glass vase was made in the Roman world about 2,000 years ago, around the time of the emperor Augustus. It came to the British Museum in 1810.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look closely. Can you spot any cracks? There should be hundreds."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How were the white figures made?",
+          "choices": [
+            {
+              "label": "Painted on with white paint",
+              "next": "b1a"
+            },
+            {
+              "label": "Stuck on as separate pieces of white stone",
+              "next": "b1b"
+            },
+            {
+              "label": "Carved out of a layer of white glass over the blue",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "They are glass, not paint.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The figures look flat and white, like a painting.",
+            "truth": "A layer of white glass over the blue was carved away to leave the figures.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The figures stand out, but they are part of the glass.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The figures stand out from the blue like added pieces.",
+            "truth": "They were carved out of a white glass layer covering the blue glass.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The blue vase was covered with a thin layer of white glass, and a skilled cutter carved it away to leave the figures standing out.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where does the name \"Portland\" come from?",
+          "choices": [
+            {
+              "label": "The Dukes of Portland, who owned it",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Sir William Hamilton, who sold it",
+              "next": "b2b"
+            },
+            {
+              "label": "A Roman town called Portlandia",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The vase is named after the Portland family. The 3rd Duke of Portland bought it in 1786, and the family lent it to the museum, which bought it in 1945.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "He owned it, but sold it to the family it is named after.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He owned it before the Portland family.",
+            "truth": "It is named after the Dukes of Portland, who owned it next.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The name comes from its owners, not a town.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The vase is Roman.",
+            "truth": "The Portland family owned it.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which famous potter borrowed it to make copies?",
+          "choices": [
+            {
+              "label": "Lord Elgin",
+              "next": "b3a"
+            },
+            {
+              "label": "Josiah Wedgwood",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A Roman workshop, long ago",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Elgin brought marbles from Athens, not copies of this vase.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He brought ancient treasures to London.",
+            "truth": "Josiah Wedgwood borrowed it to copy it.",
+            "evidence": "Sandra Smith (British Museum); National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Duke lent the vase to Josiah Wedgwood, who copied it, not in glass but in his black and white jasperware.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The original is Roman; the famous copies are English.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The vase itself was made in the Roman world.",
+            "truth": "Josiah Wedgwood borrowed it to make his jasperware copies.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to the vase in 1845?",
+          "choices": [
+            {
+              "label": "It was stolen and later found",
+              "next": "b4a"
+            },
+            {
+              "label": "It was sent to Rome for an exhibition",
+              "next": "b4b"
+            },
+            {
+              "label": "A visitor smashed it into hundreds of pieces",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It never left the museum; it was broken.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was a precious treasure on show.",
+            "truth": "A visitor smashed it into hundreds of pieces.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "It stayed in London, where it was smashed.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It was found near Rome.",
+            "truth": "A visitor smashed it in the museum in 1845.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. On 7 February 1845 a visitor who called himself William Lloyd brought a heavy object down on its case. Vase and case shattered.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why was the vandal punished only for breaking the glass case?",
+          "choices": [
+            {
+              "label": "The law only covered damage worth up to £5",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "The museum forgave him",
+              "next": "b5b"
+            },
+            {
+              "label": "Nobody could prove who did it",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The damage law then only covered objects worth up to £5, so he could be charged with breaking the case but not the priceless vase. He was fined £3."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "The museum brought charges; the law was the problem.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His punishment was very light.",
+            "truth": "The law only covered damage up to £5, so only the case counted.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He was caught at once.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The case and vase lay in pieces.",
+            "truth": "He was arrested; the law only covered damage up to £5.",
+            "evidence": "Sandra Smith (British Museum); Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

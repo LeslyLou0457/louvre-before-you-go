@@ -1,0 +1,233 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hebrew-astrolabe",
+    "title": "Hebrew astrolabe",
+    "artist": "Spain (probably)",
+    "year": "14th century",
+    "image": "/images/british-museum-hebrew-astrolabe.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "TBD"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hebrew-astrolabe-1",
+      "order": 1,
+      "title": "The heavens in your hand",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "An astrolabe could tell the time and find latitude from the sun or stars; Muslims also used it to find the direction of Mecca. This Jewish one comes from Spain, where Muslims, Christians and Jews lived side by side, until the Jews were ordered to convert or leave in 1492.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode62/",
+        "https://en.wikipedia.org/wiki/Astrolabe",
+        "https://en.wikipedia.org/wiki/La_Convivencia",
+        "https://en.wikipedia.org/wiki/Alhambra_Decree",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Hebrew_astrolabe.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This metal disc is an astrolabe, a portable model of the heavens, made for a Jewish owner in medieval Spain.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hold the whole sky in one palm. Turn the plates, line up a star, and read the hour."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What could you do with an astrolabe?",
+          "choices": [
+            {
+              "label": "Predict earthquakes",
+              "next": "b1a"
+            },
+            {
+              "label": "Tell time and find position by the stars",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Weigh precious metals",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not earthquakes: it read the sky, for time and position.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a complicated scientific dial.",
+            "truth": "An astrolabe could tell the time and find your latitude from the sun or stars.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. It told the time and found latitude by sun or stars; it could survey too.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not for weighing: for reading the sky and surveying.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Its flat metal plates look like parts of a fine balance.",
+            "truth": "An astrolabe could tell the time and find your latitude from the sun or stars.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why did astrolabes matter so much in the Islamic world?",
+          "choices": [
+            {
+              "label": "They called people to prayer aloud",
+              "next": "b2a"
+            },
+            {
+              "label": "They were only for decoration",
+              "next": "b2b"
+            },
+            {
+              "label": "They found the direction of Mecca",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They make no sound; they helped work out prayer times and direction.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Prayer times were part of their use.",
+            "truth": "Astrolabes helped Muslims find the direction of Mecca for prayer.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Many are beautiful, but they were working instruments.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This one is finely decorated.",
+            "truth": "Astrolabes helped Muslims find the direction of Mecca for prayer.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Astrolabes helped find the direction of Mecca and set prayer times.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the Spanish word \"convivencia\" describe?",
+          "choices": [
+            {
+              "label": "Three faiths living side by side",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A royal wedding feast",
+              "next": "b3b"
+            },
+            {
+              "label": "Full equality between faiths",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes: Muslims, Christians and Jews in medieval Spain. How tolerant it really was is debated.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a feast: Muslims, Christians and Jews living side by side.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "\"Living together\" can sound like marriage.",
+            "truth": "Convivencia means \"living together\": Muslims, Christians and Jews in medieval Spain.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They lived side by side, but how equal or tolerant is debated.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Medieval Spain is often praised as a model of tolerance.",
+            "truth": "Convivencia means \"living together\": Muslims, Christians and Jews in medieval Spain.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to Spain's Jews in 1492?",
+          "choices": [
+            {
+              "label": "They were made Spain's rulers",
+              "next": "b4a"
+            },
+            {
+              "label": "They were ordered to convert or leave",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Nothing changed for them",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "The opposite: they were ordered to convert or leave.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a costly, finely made instrument.",
+            "truth": "In 1492 Spain's unconverted Jews were ordered to leave the country.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. A 1492 decree expelled Jews who would not convert; convivencia was over."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Much changed: those who did not convert were expelled.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The three faiths had lived side by side for centuries.",
+            "truth": "In 1492 Spain's unconverted Jews were ordered to leave the country.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

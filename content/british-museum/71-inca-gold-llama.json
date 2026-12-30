@@ -1,0 +1,322 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-inca-gold-llama",
+    "title": "Gold llama figurine",
+    "artist": "Inca",
+    "year": "TBD",
+    "image": "/images/british-museum-inca-gold-llama.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Gold"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-inca-gold-llama-1",
+      "order": 1,
+      "title": "A small gift for the mountains",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Tiny gold llamas like this were offerings in capacocha, an Inca state ritual held at key moments such as a ruler's death. Chosen children received sets of small human and llama figures in gold, silver and shell, some dressed in miniature clothes, and were sacrificed with them on high mountains.",
+      "sources": [
+        "https://artsandculture.google.com/asset/miniature-gold-llama-figurine/DAEDo7zhcSTr-Q",
+        "https://en.wikipedia.org/wiki/Capacocha"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This little gold llama is Inca. Figures like it were offerings in a solemn Inca state ritual called capacocha.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Small enough for your palm, yet made for the gods of the mountains."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What were little figures like this made for?",
+          "choices": [
+            {
+              "label": "Toys for Inca children",
+              "next": "b1a"
+            },
+            {
+              "label": "Offerings in a ritual",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Money for trade",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not toys: offerings in a religious ritual.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is small, like a toy.",
+            "truth": "They were offerings in the Inca ritual of capacocha.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. They were offerings in capacocha, an Inca state ritual.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They were not money: they were offerings.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of gold.",
+            "truth": "They were offerings in the Inca ritual of capacocha.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the capacocha offerings end up?",
+          "choices": [
+            {
+              "label": "On high mountains",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "In the sea",
+              "next": "b2b"
+            },
+            {
+              "label": "In the king's palace",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. They were left in high-altitude burials on mountains.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not the sea: high on mountains.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Gold offerings could go anywhere.",
+            "truth": "They ended up on high mountains.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The rite began in the capital, but the offerings went to the mountains.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The ritual began in Cuzco.",
+            "truth": "They ended up on high mountains.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What other figures came in a set with llamas?",
+          "choices": [
+            {
+              "label": "Jaguars",
+              "next": "b3a"
+            },
+            {
+              "label": "Snakes",
+              "next": "b3b"
+            },
+            {
+              "label": "Small human figures",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not jaguars: small human figures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A set of animals sounds natural.",
+            "truth": "Sets paired llamas with small human figures.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The sets held human figures, not snakes.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is another sacred-looking animal.",
+            "truth": "Sets paired llamas with small human figures.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Sets held small human and llama figures.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Besides gold, what were such figures made of?",
+          "choices": [
+            {
+              "label": "Silver and shell",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Iron and glass",
+              "next": "b4b"
+            },
+            {
+              "label": "Jade and bone",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Silver and shell too.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Not iron or glass: silver and shell.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They sound like common metals and materials.",
+            "truth": "They were also made of silver and shell.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not jade: silver and shell.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Jade sounds precious.",
+            "truth": "They were also made of silver and shell.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How were some of the figures dressed?",
+          "choices": [
+            {
+              "label": "Painted with stripes",
+              "next": "b5a"
+            },
+            {
+              "label": "In tiny woven clothes",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "They were never dressed",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "They wore real tiny clothes, not paint.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The gold is plain, so decoration seems missing.",
+            "truth": "Some figures wore miniature clothes and feather headdresses.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. Miniature woven clothing and feather headdresses.",
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Some wore miniature clothes and feather headdresses.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "This llama is bare today.",
+            "truth": "Some figures wore miniature clothes and feather headdresses.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "When was capacocha held?",
+          "choices": [
+            {
+              "label": "Every week",
+              "next": "b6a"
+            },
+            {
+              "label": "Only at harvest",
+              "next": "b6b"
+            },
+            {
+              "label": "At key moments, like a ruler's death",
+              "next": "b6c",
+              "correct": true
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "It was rare: held at key moments.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Offerings sound like a regular habit.",
+            "truth": "It was held at key moments, such as a ruler's death.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "It was held at key moments in the ruler's life and the empire.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Offerings sound like harvest rituals.",
+            "truth": "It was held at key moments, such as a ruler's death.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Yes. For example on the death of an Inca ruler."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-indus-seal",
+    "title": "Indus seal",
+    "artist": "TBD",
+    "year": "2500–2000 BC",
+    "image": "/images/british-museum-indus-seal.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons (cropped) · CC BY-SA 3.0",
+    "medium": "Soapstone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-indus-seal-1",
+      "order": 1,
+      "title": "A stamp from a lost civilisation",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Indus seals were pressed into clay to mark goods and ownership. Their signs have never been deciphered. Seals like this helped archaeologists recognise a forgotten civilisation, whose cities show no palaces and whose rulers are still unknown.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode13/",
+        "https://en.wikipedia.org/wiki/Indus_script",
+        "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation",
+        "https://commons.wikimedia.org/wiki/File:AHOTW_Indus_stamp-seal.JPG"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This small carved stone comes from the Indus civilisation, which flourished in today's Pakistan and north-west India.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A tiny stone, a few strange signs above an animal. Somebody once pressed it into soft clay."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was a seal like this used for?",
+          "choices": [
+            {
+              "label": "Grinding spices",
+              "next": "b1a"
+            },
+            {
+              "label": "Worn only as a charm",
+              "next": "b1b"
+            },
+            {
+              "label": "Pressing a mark into clay",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not for grinding: it was pressed into clay to leave a mark.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a small, hard piece of stone.",
+            "truth": "Seals were pressed into clay to mark goods and ownership.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Many were pierced, perhaps to wear, but their job was stamping clay.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is small enough to wear.",
+            "truth": "Seals were pressed into clay to mark goods and ownership.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Pressed into clay, it marked ownership or goods for trade.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Can scholars read the signs on Indus seals?",
+          "choices": [
+            {
+              "label": "No, not yet",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Yes, since the 1920s",
+              "next": "b2b"
+            },
+            {
+              "label": "Yes, they are Egyptian hieroglyphs",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The Indus script has never been deciphered; the texts are short and no bilingual text is known.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Attempts began then, but none has been accepted.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "People have tried to decipher them for about a century.",
+            "truth": "The Indus script has not been deciphered.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not hieroglyphs: a separate script nobody can read.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Some signs are little pictures, like hieroglyphs.",
+            "truth": "The Indus script has not been deciphered.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did seals like this change history books?",
+          "choices": [
+            {
+              "label": "They named the first kings of India",
+              "next": "b3a"
+            },
+            {
+              "label": "They led to a forgotten civilisation",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They proved trade with China",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No names can be read, and no kings are known.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A seal sounds like something a ruler would use.",
+            "truth": "Seals helped lead archaeologists to a forgotten civilisation.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Seals helped prompt digs at Harappa, revealing a lost civilisation of great cities.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Seals were traded far, but to the Middle East and central Asia.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Seals like this travelled far from home.",
+            "truth": "Seals helped lead archaeologists to a forgotten civilisation.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who ruled the great Indus cities?",
+          "choices": [
+            {
+              "label": "Unknown: no palaces have been found",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Pharaohs, as in Egypt",
+              "next": "b4b"
+            },
+            {
+              "label": "Generals, from fortresses",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. The planned cities suggest some authority, but no palaces or royal tombs show who ruled."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No pharaohs or kings are known here.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum's series compares the Indus to ancient Egypt.",
+            "truth": "No palaces or rulers are known; who ran the cities is unclear.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No generals or palaces are known; who ruled is unclear.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The cities were large and wealthy.",
+            "truth": "No palaces or rulers are known; who ran the cities is unclear.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-amaravati-sculptures",
+    "title": "Drum slab from the Great Stupa",
+    "artist": "Amaravati, India",
+    "year": "TBD",
+    "image": "/images/british-museum-amaravati-sculptures.jpg",
+    "imageCredit": "Photo: Gryffindor, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Limestone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-amaravati-sculptures-1",
+      "order": 1,
+      "title": "A stupa carved on a stupa",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Many early slabs at Amaravati were turned round and recarved when the stupa was rebuilt. The first side showed the Buddha through symbols like an empty throne and footprints. The later side shows the Great Stupa itself, helping scholars picture how it once looked.",
+      "sources": [
+        "https://artsandculture.google.com/asset/limestone-drum-slab-with-carving-on-two-sides/4AEcxZFtSX80_g",
+        "https://en.wikipedia.org/wiki/Amaravati_Stupa",
+        "https://en.wikipedia.org/wiki/Amaravati_Marbles",
+        "https://en.wikipedia.org/wiki/Aniconism_in_Buddhism",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Asia_14.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This limestone slab once faced the round lower wall, or drum, of the Great Stupa at Amaravati in India.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A stupa, carved on a slab that once covered a stupa. Now look at the back too."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why is this slab carved on both sides?",
+          "choices": [
+            {
+              "label": "Two sculptors worked on it at once",
+              "next": "b1a"
+            },
+            {
+              "label": "It was turned and recarved later",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "So it could stand free in a hall",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The two sides were carved centuries apart, not at once.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Both faces are richly carved.",
+            "truth": "The slab was turned round and recarved when the stupa was rebuilt.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. When the stupa was rebuilt, early slabs were turned round and recarved on the back.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was not free-standing: it was fixed to the stupa's drum.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Each face is a complete picture.",
+            "truth": "The slab was turned round and recarved when the stupa was rebuilt.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "On the slab's first side, how was the Buddha shown?",
+          "choices": [
+            {
+              "label": "Through symbols, like an empty throne",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "As a seated statue",
+              "next": "b2b"
+            },
+            {
+              "label": "As a crowned king",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes: a throne, footprints and a tree. Most scholars read this as the Buddha shown by symbols; some say it shows worship at holy places.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not a statue: an empty throne and footprints stand in his place.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The later side shows him as a standing figure.",
+            "truth": "The first side shows an empty throne, footprints and a tree, with no human Buddha.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No king appears: an empty throne and footprints stand in his place.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A throne suggests a king.",
+            "truth": "The first side shows an empty throne, footprints and a tree, with no human Buddha.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Why do scholars value carvings of the stupa like this one?",
+          "choices": [
+            {
+              "label": "They prove it was built in a year",
+              "next": "b3a"
+            },
+            {
+              "label": "They are the only Amaravati carvings",
+              "next": "b3b"
+            },
+            {
+              "label": "They show how the stupa once looked",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It was built and rebuilt in phases over centuries.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The carving shows one finished building.",
+            "truth": "Such carvings help show what the Great Stupa once looked like.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Far from it: many other railing and drum sculptures survive.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This one slab shows the whole building.",
+            "truth": "Such carvings help show what the Great Stupa once looked like.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. The stupa is ruined, and carvings like this help reconstruct its look."
+        }
+      }
+    }
+  ]
+}

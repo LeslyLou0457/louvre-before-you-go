@@ -1,0 +1,278 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-statue-of-a-a-from-rurutu",
+    "title": "Statue of A'a",
+    "artist": "Rurutu, Austral Islands, Polynesia",
+    "year": "16th–17th century",
+    "image": "/images/british-museum-statue-of-a-a-from-rurutu.jpg",
+    "imageCredit": "Photo: Paul Hudson, via Wikimedia Commons · CC BY 2.0",
+    "medium": "Wood",
+    "dimensions": "117 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-statue-of-a-a-from-rurutu-1",
+      "order": 1,
+      "title": "A god made of gods",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "A'a was carved on Rurutu in Polynesia. Thirty small figures form his face and body. He is hollow: in 1821 missionaries found 24 small gods inside, but he was probably made to hold an ancestor's bones. The islanders gave him up in 1821 as a sign of their conversion to Christianity.",
+      "sources": [
+        "https://artsandculture.google.com/asset/sculpture-of-a-deity-known-as-a%E2%80%99a/uwFxHgzKrAVLjw",
+        "https://artsandculture.google.com/story/containing-the-divine-a-sculpture-of-the-pacific-god-a-a-the-british-museum/NAWxkHU7R6rvJQ",
+        "https://en.wikipedia.org/wiki/Statue_of_A%27a_from_Rurutu"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A'a is a wooden figure, 117 cm high, carved on the island of Rurutu in Polynesia. He was given up to missionaries in 1821.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Look at his face. Those are not just eyes and a nose. Count the little people."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What forms his eyes, nose and mouth?",
+          "choices": [
+            {
+              "label": "Shells set into the wood",
+              "next": "b1a"
+            },
+            {
+              "label": "Small carved figures",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Painted lines",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No shells: the features are small carved figures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bumps on the face look like inlays.",
+            "truth": "Small figures form features such as the eyes, nose and mouth.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Little figures springing from his body form the eyes, nose and mouth.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "The features are carved, not painted: small figures form them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The face is hard to read from a distance.",
+            "truth": "Small figures form features such as the eyes, nose and mouth.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many small figures cover him?",
+          "choices": [
+            {
+              "label": "30",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "12",
+              "next": "b2b"
+            },
+            {
+              "label": "100",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Thirty small figures are carved on his surface.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There are more: thirty.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Only some are easy to spot at first.",
+            "truth": "Thirty small figures are carved on him.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Fewer than that: thirty.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He looks crowded with figures.",
+            "truth": "Thirty small figures are carved on him.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "A panel on his back opens. What did missionaries find inside in 1821?",
+          "choices": [
+            {
+              "label": "Nothing: he is solid",
+              "next": "b3a"
+            },
+            {
+              "label": "Gold and pearls",
+              "next": "b3b"
+            },
+            {
+              "label": "24 small gods",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "He is hollow, and he was not empty.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "From the front he looks like a solid block.",
+            "truth": "In 1821, 24 small gods were found inside.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not treasure: small gods.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A hidden space suggests a hidden treasure.",
+            "truth": "In 1821, 24 small gods were found inside.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. When the back panel was removed, 24 small gods were inside.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What was the hollow probably made to hold?",
+          "choices": [
+            {
+              "label": "The bones of an ancestor",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "The 24 small gods",
+              "next": "b4b"
+            },
+            {
+              "label": "Food offerings",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Its size and shape suggest the skull and bones of an ancestor; the small gods were probably put in later, to carry them.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That was long believed, but the cavity's size and shape point to an ancestor's bones.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "That is what was found inside.",
+            "truth": "It was probably made to hold an ancestor's bones.",
+            "evidence": "British Museum story; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The evidence points to an ancestor's bones, not food.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A hollow body looks like a container for anything.",
+            "truth": "It was probably made to hold an ancestor's bones.",
+            "evidence": "British Museum story; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why did the islanders give A'a away in 1821?",
+          "choices": [
+            {
+              "label": "To sell him to a collector",
+              "next": "b5a"
+            },
+            {
+              "label": "To mark their conversion to Christianity",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "As a gift to a visiting king",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "He was not sold: he was given up as a sign of conversion.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He ended up in a museum.",
+            "truth": "He was given to missionaries as a symbol of conversion to Christianity.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. They gave him to London Missionary Society missionaries on Ra'iatea as a symbol of conversion."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He went to missionaries, not a king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was sent away by ship.",
+            "truth": "He was given to missionaries as a symbol of conversion to Christianity.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

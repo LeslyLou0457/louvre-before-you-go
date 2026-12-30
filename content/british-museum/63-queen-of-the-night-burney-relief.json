@@ -1,0 +1,369 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-queen-of-the-night-burney-relief",
+    "title": "Queen of the Night (Burney Relief)",
+    "artist": "Babylonia (southern Iraq)",
+    "year": "Old Babylonian, about 1800–1750 BC",
+    "image": "/images/british-museum-queen-of-the-night-burney-relief.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Fired clay",
+    "dimensions": "49.5 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-queen-of-the-night-burney-relief-1",
+      "order": 1,
+      "title": "A goddess no one can name",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Babylonian clay plaque shows a winged goddess with bird's talons, standing on lions between two owls. Scholars still disagree on who she is: Ishtar and her sister Ereshkigal, queen of the Underworld, are both proposed. She was once painted red, black and white.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-queen-of-the-night/eQEfwhChzs0z6A",
+        "https://en.wikipedia.org/wiki/Burney_Relief"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This clay plaque was made in Babylonia, in southern Iraq, about 3,800 years ago. A winged goddess stands in high relief.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Wings, horns, owls and lions. She has every sign of a goddess, but which one?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who is the goddess?",
+          "choices": [
+            {
+              "label": "Certainly Ishtar",
+              "next": "b1a"
+            },
+            {
+              "label": "A real Babylonian queen",
+              "next": "b1b"
+            },
+            {
+              "label": "No one knows for sure",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Ishtar is one strong idea, but it is not settled.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Ishtar was linked with lions.",
+            "truth": "She cannot be identified for sure; Ishtar and Ereshkigal are both proposed.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Her horns and wings mark a goddess, not a human queen.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is called the Queen of the Night.",
+            "truth": "She is a goddess, though which one is unclear.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Right. She may be Ishtar or her sister Ereshkigal; scholars still disagree.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which birds stand at her sides?",
+          "choices": [
+            {
+              "label": "Owls",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Eagles",
+              "next": "b2b"
+            },
+            {
+              "label": "Doves",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Two owls flank her.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Her feet are a bird of prey's, but the birds beside her are owls.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Her feet end in talons.",
+            "truth": "Two owls stand at her sides.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "No doves: the birds are owls, with big round eyes.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She holds her hands up gently.",
+            "truth": "Two owls stand at her sides.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does she stand on?",
+          "choices": [
+            {
+              "label": "Two sphinxes",
+              "next": "b3a"
+            },
+            {
+              "label": "Two lions",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A throne",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No sphinxes: she stands on the backs of two lions.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The beasts have calm, human-looking faces.",
+            "truth": "She stands on two lions.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. She stands on the backs of two lions.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She is a queen, but she stands on lions, not a throne.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is called a queen.",
+            "truth": "She stands on two lions.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at her feet. What are they like?",
+          "choices": [
+            {
+              "label": "Talons of a bird of prey",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Human feet in sandals",
+              "next": "b4b"
+            },
+            {
+              "label": "A lion's paws",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Her legs end in the talons of a bird of prey.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Her body is human, but her feet are talons.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The rest of her body is human.",
+            "truth": "Her feet are bird's talons.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The lions are under her; her own feet are talons.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Lions are right under her feet.",
+            "truth": "Her feet are bird's talons.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Her wings hang down and the background was black. What may that suggest?",
+          "choices": [
+            {
+              "label": "She is flying up to heaven",
+              "next": "b5a"
+            },
+            {
+              "label": "She brings the sunrise",
+              "next": "b5b"
+            },
+            {
+              "label": "The Underworld and night",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Hanging wings point down, to the Underworld, not up.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Wings make you think of flying.",
+            "truth": "Hanging wings and a black background may point to the Underworld and night.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "The black background points to night, not dawn.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She holds two ring symbols that look like suns.",
+            "truth": "The black background may refer to night.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. Hanging wings may mark a goddess of the Underworld; the black may mean night.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Why is it called the Burney Relief?",
+          "choices": [
+            {
+              "label": "It was found at Burney",
+              "next": "b6a"
+            },
+            {
+              "label": "After its owner at the time",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "After the curator who bought it",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Burney is a person's name, not a place.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds like a place.",
+            "truth": "It is named after Sidney Burney, its owner in the 1930s.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q7"
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. It is named after Sidney Burney, who owned it when it was published in 1936.",
+          "next": "q7"
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "The museum bought it in 2003; the name comes from an earlier owner.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The museum did buy it.",
+            "truth": "It is named after Sidney Burney, its owner in the 1930s.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q7"
+        },
+        "q7": {
+          "type": "question",
+          "text": "Was the plaque always this sandy clay colour?",
+          "choices": [
+            {
+              "label": "No, it was painted red, black and white",
+              "next": "b7a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it was left bare",
+              "next": "b7b"
+            },
+            {
+              "label": "No, it was covered in gold",
+              "next": "b7c"
+            }
+          ]
+        },
+        "b7a": {
+          "type": "branch",
+          "text": "Right. Traces show it was painted red, black and white."
+        },
+        "b7b": {
+          "type": "branch",
+          "text": "Traces of paint survive: red, black and white.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks bare today.",
+            "truth": "It was originally painted red, black and white.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b7c": {
+          "type": "branch",
+          "text": "Gold is not among its colours; red, black and white are.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She wears a necklace and bracelets.",
+            "truth": "It was originally painted red, black and white.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

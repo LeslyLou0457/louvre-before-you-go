@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-turquoise-mask-of-tezcatlipoca",
+    "title": "Turquoise mask of Tezcatlipoca",
+    "artist": "Aztec or Mixtec",
+    "year": "TBD",
+    "image": "/images/british-museum-turquoise-mask-of-tezcatlipoca.jpg",
+    "imageCredit": "Photo: Simon Burchell, via Wikimedia Commons · CC BY 3.0",
+    "medium": "Mosaic on a skull"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-turquoise-mask-of-tezcatlipoca-1",
+      "order": 1,
+      "title": "The Smoking Mirror",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This mask is a human skull covered in turquoise mosaic, with eyes of iron pyrite. It is believed to show Tezcatlipoca, \"Smoking Mirror\", a god linked to obsidian and one of four creator gods. It was probably worn by priests in ceremonies.",
+      "sources": [
+        "https://artsandculture.google.com/asset/mosaic-mask-of-tezcatlipoca/0gHRmF7lJ3MC6w",
+        "https://en.wikipedia.org/wiki/Tezcatlipoca",
+        "https://commons.wikimedia.org/wiki/File:British_Museum_Aztec_or_Mixtec_Tezcatlipoca_mask.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This mask was made over a real human skull, covered in mosaic. It is believed to show the god Tezcatlipoca.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Under all that turquoise is a real skull. Now look into those eyes. They shine like metal."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What are the shining eyes made of?",
+          "choices": [
+            {
+              "label": "Gold",
+              "next": "b1a"
+            },
+            {
+              "label": "Obsidian",
+              "next": "b1b"
+            },
+            {
+              "label": "Iron pyrite",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not gold: polished iron pyrite.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They shine like gold.",
+            "truth": "The eyes are polished iron pyrite.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Obsidian was his material, but the eyes are iron pyrite.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Obsidian is linked to this god.",
+            "truth": "The eyes are polished iron pyrite.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. The eyes are iron pyrite.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What does the name Tezcatlipoca mean?",
+          "choices": [
+            {
+              "label": "Shining Sun",
+              "next": "b2a"
+            },
+            {
+              "label": "Smoking Mirror",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Turquoise Skull",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not the sun: \"Smoking Mirror\".",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The eyes shine.",
+            "truth": "Tezcatlipoca means \"Smoking Mirror\".",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. \"Smoking Mirror\", from the Nahuatl language.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "That describes the mask, not the name: \"Smoking Mirror\".",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The mask is a turquoise skull.",
+            "truth": "Tezcatlipoca means \"Smoking Mirror\".",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which stone was he linked to, used for making mirrors?",
+          "choices": [
+            {
+              "label": "Obsidian",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Turquoise",
+              "next": "b3b"
+            },
+            {
+              "label": "Jade",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Obsidian, used to make mirrors.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "The mask is covered in it, but his stone was obsidian.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mask is covered in turquoise.",
+            "truth": "He was linked to obsidian.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "His stone was obsidian.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Green-blue stones fill the mask.",
+            "truth": "He was linked to obsidian.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who probably wore this mask?",
+          "choices": [
+            {
+              "label": "A dead king, in his tomb",
+              "next": "b4a"
+            },
+            {
+              "label": "Priests, in ceremonies",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "Warriors, in battle",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "It was made to be worn, probably in ceremonies.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is made from a skull.",
+            "truth": "It was probably worn in ceremonies, likely by priests.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Its straps let it be worn, probably by priests in sacred rites.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "It was for ceremonies, not battle.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The face looks fierce.",
+            "truth": "It was probably worn in ceremonies, likely by priests.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Tezcatlipoca was one of how many creator gods?",
+          "choices": [
+            {
+              "label": "Four",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Three",
+              "next": "b5b"
+            },
+            {
+              "label": "Twelve",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. He was one of four creator gods."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Three other gods shared the creation with him: four in all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Three other creator gods are named with him.",
+            "truth": "He was one of four creator gods.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Fewer: four.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He was linked to many things, from the night sky to obsidian.",
+            "truth": "He was one of four creator gods.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

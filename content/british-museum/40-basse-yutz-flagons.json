@@ -1,0 +1,230 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-basse-yutz-flagons",
+    "title": "Basse-Yutz flagons",
+    "artist": "Celtic, Iron Age; found at Basse-Yutz, north-eastern France",
+    "year": "about 450 BC",
+    "image": "/images/british-museum-basse-yutz-flagons.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Bronze, with coral inlay"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-basse-yutz-flagons-1",
+      "order": 1,
+      "title": "Two jugs, three dogs and a duck",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The Basse-Yutz flagons are a pair of Celtic bronze wine jugs made around 450 BC and found by workmen in north-eastern France in 1927. Their shape was borrowed from Italian flagons, but the animals, a dog for a handle and a duck on the spout, are their own. Their coral, now faded white, was once bright red. Many experts first thought they were too fine to be genuine.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode28/",
+        "https://en.wikipedia.org/wiki/Basse_Yutz_Flagons"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two almost identical bronze jugs, about 2,500 years old. Workmen stumbled on them in 1927 at Basse-Yutz, in north-eastern France. Look at the top: animals crowd around the lid and spout.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. Count the animals on top. I'll wait. There's one you might miss."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What sits at the very tip of the spout?",
+          "choices": [
+            {
+              "label": "A tiny snake",
+              "next": "b1a"
+            },
+            {
+              "label": "Another dog",
+              "next": "b1b"
+            },
+            {
+              "label": "A little duck",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "No snake. It is a little bird: a duck.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The spout is long and thin.",
+            "truth": "A small bronze duck sits on the spout.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "The dogs are on the handle and lid. The spout has a duck.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Dogs are everywhere else on top.",
+            "truth": "The handle is a dog, and a duck sits on the spout.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. A tiny bronze duck sits at the end of the spout.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The coral looks pale now. What colour was it once?",
+          "choices": [
+            {
+              "label": "Bright red",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Pure white, as now",
+              "next": "b2b"
+            },
+            {
+              "label": "Deep blue",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Time has faded it, but it was once bright red against the shining bronze.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "It has faded. It was once brightly coloured.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "That is how it looks today.",
+            "truth": "The coral was once bright red.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not blue. The coral was red.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The bronze itself now looks blue-green.",
+            "truth": "It was bright red, now faded.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where did the idea for the flagon shape come from?",
+          "choices": [
+            {
+              "label": "Egypt",
+              "next": "b3a"
+            },
+            {
+              "label": "Italy, from Etruscan flagons",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They invented it from nothing",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Some palm-leaf patterns echo Egypt, but the jug shape came from Italy.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Egyptian shapes do appear in the decoration.",
+            "truth": "The flagon shape was borrowed from Italy.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The shape copies Italian flagons, but the Celtic makers added touches of their own, like the duck.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They borrowed the shape from Italy, then changed it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nothing else looks quite like them.",
+            "truth": "The idea of the shape came from Italy.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "When they were found, what did many experts think?",
+          "choices": [
+            {
+              "label": "That they were Roman",
+              "next": "b4a"
+            },
+            {
+              "label": "That they were worthless",
+              "next": "b4b"
+            },
+            {
+              "label": "That they were too fine to be genuine",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not Roman. They are older, Celtic work of about 450 BC.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They are very polished work.",
+            "truth": "Many thought they were too sophisticated to be genuine.",
+            "evidence": "BBC/British Museum; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "The museum paid £5,000 for them, a big sum.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Many doubted them.",
+            "truth": "The British Museum bought them for £5,000.",
+            "evidence": "Wikipedia; BBC/British Museum."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. Many suspected fakes. The British Museum bought them anyway, for £5,000, and research has shown they are ancient."
+        }
+      }
+    }
+  ]
+}

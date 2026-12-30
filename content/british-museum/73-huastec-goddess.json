@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-huastec-goddess",
+    "title": "Huastec goddess",
+    "artist": "Huastec, Gulf Coast of Mexico",
+    "year": "900–1450",
+    "image": "/images/british-museum-huastec-goddess.jpg",
+    "imageCredit": "Photo: Gryffindor, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-huastec-goddess-1",
+      "order": 1,
+      "title": "The goddess who ate filth",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This Huastec stone goddess from Mexico's Gulf Coast is linked to Tlazolteotl, an earth goddess of fertility. She was believed to eat filth, or sin, and turn it into healthy life. The Aztecs conquered the Huastec region in the 15th century and took her into their own beliefs.",
+      "sources": [
+        "https://artsandculture.google.com/asset/sculpture-of-a-huastec-goddess/HAHG3zgipdJMFQ",
+        "https://en.wikipedia.org/wiki/Tlaz%C5%8Dlte%C5%8Dtl",
+        "https://en.wikipedia.org/wiki/Huastec_civilization"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This stone goddess comes from the Huastec region on the Gulf Coast of Mexico. She wears a large headdress.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "She stands stiff and still, hands on her belly. Her job, though, was anything but calm."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which goddess is she linked to?",
+          "choices": [
+            {
+              "label": "The moon goddess",
+              "next": "b1a"
+            },
+            {
+              "label": "Tlazolteotl",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A queen of the Huastec",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "She is linked to Tlazolteotl, an earth goddess.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her face is calm and serene.",
+            "truth": "She is linked to Tlazolteotl.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Tlazolteotl, a goddess of the earth and of fertility.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not a queen: a goddess, Tlazolteotl.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She wears a grand headdress.",
+            "truth": "She is linked to Tlazolteotl.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Which theme does she stand for?",
+          "choices": [
+            {
+              "label": "Fertility",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "War",
+              "next": "b2b"
+            },
+            {
+              "label": "The sea",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. Fertility runs through Huastec art, and Tlazolteotl is a goddess of fertility.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not war: fertility.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Her pose is stiff, like a guard.",
+            "truth": "She stands for fertility.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The Huastec lived by the coast, but she stands for fertility.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Huastec region lies on the coast.",
+            "truth": "She stands for fertility.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What was Tlazolteotl believed to eat?",
+          "choices": [
+            {
+              "label": "Flowers",
+              "next": "b3a"
+            },
+            {
+              "label": "Maize",
+              "next": "b3b"
+            },
+            {
+              "label": "Filth, or sin",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not flowers: filth, or sin.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She is a goddess of fertility and life.",
+            "truth": "She was believed to eat filth, or sin.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not maize: filth, or sin.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Fertility suggests crops.",
+            "truth": "She was believed to eat filth, or sin.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. She was thought to consume filth and turn it into healthy life.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who conquered the Huastec region in the 15th century?",
+          "choices": [
+            {
+              "label": "The Spanish",
+              "next": "b4a"
+            },
+            {
+              "label": "The Aztecs",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "The Maya",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not the Spanish: the Aztecs conquered the region in the 15th century.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Spanish learned about the Huastec.",
+            "truth": "The Aztecs conquered the Huastec region in the 15th century.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. The Aztecs (Mexica) conquered the region in the 15th century.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not the Maya: the Aztecs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name comes to mind for ancient Mexico.",
+            "truth": "The Aztecs conquered the Huastec region in the 15th century.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "What did the Aztecs do with this goddess?",
+          "choices": [
+            {
+              "label": "Took her into their own beliefs",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "Banned her worship",
+              "next": "b5b"
+            },
+            {
+              "label": "Sent her statues to Spain",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. The Aztecs venerated her and folded the Huastec goddess into their Tlazolteotl."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "They did the opposite: they venerated her.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They were the conquerors.",
+            "truth": "The Aztecs took her into their own beliefs.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Not to Spain: they took her into their own beliefs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Spanish heard of her from the Aztecs.",
+            "truth": "The Aztecs took her into their own beliefs.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

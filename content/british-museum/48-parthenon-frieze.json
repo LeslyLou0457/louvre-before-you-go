@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-parthenon-frieze",
+    "title": "Parthenon frieze",
+    "artist": "Greek, from the Parthenon, Athens",
+    "year": "5th century BC",
+    "image": "/images/british-museum-parthenon-frieze.jpg",
+    "imageCredit": "Photo: Claire H., via Wikimedia Commons · CC BY-SA 2.0",
+    "medium": "Marble"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-parthenon-frieze-1",
+      "order": 1,
+      "title": "Half a ribbon of marble",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The frieze was a band of carved marble about 160 metres long, high on the walls of Athena's temple, the Parthenon, in the 5th century BC. Lord Elgin had about half of it removed in the early 1800s, and Parliament bought it for the British Museum in 1816. Most of the rest is in the Acropolis Museum in Athens. Greece asks for it back; the museum says it was legally acquired and the law stops it giving it away.",
+      "sources": [
+        "https://www.cnn.com/2014/12/05/world/europe/uk-elgin-marbles-russia/index.html",
+        "https://edition.cnn.com/style/article/british-museum-parthenon-marbles-greece",
+        "https://www.nationalgeographic.com/history/history-magazine/article/parthenon-sculptures-british-museum-controversy",
+        "https://en.wikipedia.org/wiki/Parthenon_Frieze",
+        "https://en.wikipedia.org/wiki/Elgin_Marbles"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "The Parthenon was Athena's temple in Athens, built in the 5th century BC. High up on its walls ran a long band of carved marble: the frieze. Today it is mostly split between two cities.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Picture a stone ribbon wrapped around a temple. Now picture half of it in London and much of the rest in Athens."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Laid end to end, how long was the whole frieze?",
+          "choices": [
+            {
+              "label": "About 16 metres",
+              "next": "b1a"
+            },
+            {
+              "label": "About 160 metres",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "About 1.6 kilometres",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Ten times longer than that.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "This photo shows only a few metres of it.",
+            "truth": "The whole frieze was about 160 metres long.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The frieze ran about 160 metres around the building.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Long, but not that long.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It ran right around a very big temple.",
+            "truth": "It was about 160 metres long.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How much of the frieze is here in London?",
+          "choices": [
+            {
+              "label": "All of it",
+              "next": "b2a"
+            },
+            {
+              "label": "Just one or two blocks",
+              "next": "b2b"
+            },
+            {
+              "label": "About half",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Athens has a big share too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "This gallery is long and full of it.",
+            "truth": "A large part is in the Acropolis Museum in Athens.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "That is true of some other museums, not this one.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Several museums hold only single blocks or fragments.",
+            "truth": "London has about half of the frieze.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. About half of the frieze is in London. Much of the rest is in Athens, and a few fragments are scattered in other museums.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Lord Elgin had it shipped to Britain. How did the museum get it?",
+          "choices": [
+            {
+              "label": "Parliament bought it from him in 1816",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "Greece sold it to Britain",
+              "next": "b3b"
+            },
+            {
+              "label": "Elgin left it to the museum as a gift",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. Elgin's men removed the sculptures in the early 1800s. In 1816 Parliament bought them for £35,000 and gave them to the British Museum.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Greece had no say then.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The sculptures came from Greece.",
+            "truth": "Greece was then ruled by the Ottoman Empire, and Elgin was Britain's ambassador to it.",
+            "evidence": "CNN; National Geographic."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It was a sale, not a gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The collection still carries Elgin's name.",
+            "truth": "Parliament paid Elgin £35,000 for it in 1816.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Greece wants it back. What does the museum say?",
+          "choices": [
+            {
+              "label": "Greece has never formally asked",
+              "next": "b4a"
+            },
+            {
+              "label": "Athens has nowhere to show it",
+              "next": "b4b"
+            },
+            {
+              "label": "It was legally acquired, and the law stops it giving it away",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Greece has asked again and again.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The frieze has stayed in London for two centuries.",
+            "truth": "Greece has long called for the sculptures' return.",
+            "evidence": "CNN; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "That argument is old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The frieze is huge.",
+            "truth": "The Acropolis Museum opened in 2009 with space designed for the Parthenon sculptures.",
+            "evidence": "National Geographic; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "That is the museum's case: Elgin acquired it legally, and British law forbids the museum to dispose of its collection. Greece answers that the sculptures were taken illegally and belong together in Athens.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "In 2014 a Parthenon sculpture from this collection was lent abroad. A first! Where to?",
+          "choices": [
+            {
+              "label": "Athens, for a visit home",
+              "next": "b5a"
+            },
+            {
+              "label": "The Hermitage in St Petersburg",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "Nowhere: none has ever left London",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Athens.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Greece is the country that asks for them.",
+            "truth": "The loan went to the Hermitage in St Petersburg, Russia, and it caused controversy.",
+            "evidence": "CNN; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. In December 2014 one Parthenon figure went to Russia's Hermitage for its 250th anniversary. It was the first time the museum had lent one abroad, and the loan was controversial."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Until 2014 that was true.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "For almost two centuries none had been lent abroad.",
+            "truth": "In 2014 one figure went to the Hermitage in St Petersburg.",
+            "evidence": "CNN; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

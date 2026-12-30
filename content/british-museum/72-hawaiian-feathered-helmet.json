@@ -1,0 +1,277 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hawaiian-feathered-helmet",
+    "title": "Feathered helmet (mahiole)",
+    "artist": "Hawaiʻi",
+    "year": "TBD",
+    "image": "/images/british-museum-hawaiian-feathered-helmet.jpg",
+    "imageCredit": "Photo: Geni, via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Feathers and plant fibre"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hawaiian-feathered-helmet-1",
+      "order": 1,
+      "title": "Feathers for a chief",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Hawaiian feather helmets, mahiole, were worn by chiefs, together with feather cloaks. A basketry frame of ʻieʻie vine was covered with olonā fibre netting, and small feathers were tied to it. Helmets like this were collected on Captain Cook's voyages.",
+      "sources": [
+        "https://artsandculture.google.com/asset/hawaiian-feather-helmet/RQFHggEharPuvA",
+        "https://artsandculture.google.com/asset/feathered-helmet-mahiole/kQEP1h7NI43zgA",
+        "https://en.wikipedia.org/wiki/Mahiole"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "In Hawaiʻi, helmets like this were called mahiole. Every feather on it was tied on by hand.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "No metal, no leather. Just a woven frame, string and feathers. Who wore something this precious?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who wore these helmets?",
+          "choices": [
+            {
+              "label": "Chiefs",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Every warrior",
+              "next": "b1b"
+            },
+            {
+              "label": "Dancers at festivals",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. They were worn by Hawaiian chiefs, signs of the highest rank.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "They were worn in battle, but only by chiefs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a helmet.",
+            "truth": "Feather helmets were worn by chiefs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not dancers: chiefs.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The bright feathers look festive.",
+            "truth": "Feather helmets were worn by chiefs.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What is the helmet's frame made of?",
+          "choices": [
+            {
+              "label": "Carved wood",
+              "next": "b2a"
+            },
+            {
+              "label": "Coconut shell",
+              "next": "b2b"
+            },
+            {
+              "label": "Woven ʻieʻie vine",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not wood: woven roots of the ʻieʻie vine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It holds a firm shape.",
+            "truth": "The frame is basketry of ʻieʻie vine.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not shell: woven ʻieʻie vine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is rounded like a shell.",
+            "truth": "The frame is basketry of ʻieʻie vine.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A basketry frame woven from the roots of the ʻieʻie vine.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How were the feathers fixed on?",
+          "choices": [
+            {
+              "label": "Glued with tree sap",
+              "next": "b3a"
+            },
+            {
+              "label": "Tied to a fibre net",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Sewn onto cloth",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not glued: tied to a fibre net.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The feathers lie flat and smooth.",
+            "truth": "The feathers were tied to netting of olonā fibre.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. They were tied to a net of olonā fibre over the frame.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not cloth: a net of olonā fibre.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Sewing sounds like the way to fix feathers.",
+            "truth": "The feathers were tied to netting of olonā fibre.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What were they worn with?",
+          "choices": [
+            {
+              "label": "Feather cloaks",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Metal armour",
+              "next": "b4b"
+            },
+            {
+              "label": "Masks of wood",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Chiefs wore them with feather cloaks.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No metal: they went with feather cloaks.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a helmet.",
+            "truth": "They were worn with feather cloaks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Not masks: feather cloaks.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The helmet leaves the face open.",
+            "truth": "They were worn with feather cloaks.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Whose voyages brought helmets like this to Europe?",
+          "choices": [
+            {
+              "label": "Christopher Columbus",
+              "next": "b5a"
+            },
+            {
+              "label": "Captain James Cook",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "A Hawaiian royal embassy",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Not Columbus: Captain Cook's voyages.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "His name often comes first for voyages.",
+            "truth": "Helmets like this were collected on Captain Cook's voyages.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. At least sixteen were collected on Cook's voyages; one in the museum possibly came from his third voyage."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "They were made in Hawaiʻi, but Cook's voyages collected them.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The helmets were made in Hawaiʻi.",
+            "truth": "Helmets like this were collected on Captain Cook's voyages.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

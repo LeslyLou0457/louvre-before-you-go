@@ -1,0 +1,185 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-han-lacquer-cup",
+    "title": "Han lacquer cup",
+    "artist": "China",
+    "year": "Han dynasty",
+    "image": "/images/british-museum-han-lacquer-cup.jpg",
+    "imageCredit": "Photo: BabelStone via Wikimedia Commons · CC0",
+    "medium": "Lacquer"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-han-lacquer-cup-1",
+      "order": 1,
+      "title": "Many hands, one cup",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Han lacquer was made step by step by different specialists, in workshops organised by the state. The craft was already thousands of years old in China.",
+      "sources": [
+        "https://artsandculture.google.com/asset/chinese-han-lacquer-cup/1AGl-6dn8sVOvg",
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode34/",
+        "https://en.wikipedia.org/wiki/Chinese_lacquerware"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This lacquer cup was made in China under the Han dynasty, when lacquer workshops were run on a large scale.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "One cup, many pairs of hands. Each worker did just one step before passing it on."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "How was a Han lacquer cup like this made?",
+          "choices": [
+            {
+              "label": "Step by step, by different workers",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "By one master in a day",
+              "next": "b1b"
+            },
+            {
+              "label": "Cast in metal",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The work was divided, and each stage had its own specialist.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not one person: many specialists, step by step.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The smooth finish looks like one skilled hand.",
+            "truth": "Different workers did each step, from core to polish.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Its handles shine like metal, but the cup is lacquer, built up in steps.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The handles shine like metal.",
+            "truth": "It is lacquer, made step by step by different workers.",
+            "evidence": "British Museum record and BBC transcript; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who organised lacquer workshops in the Han dynasty?",
+          "choices": [
+            {
+              "label": "Families working alone",
+              "next": "b2a"
+            },
+            {
+              "label": "Traveling merchants",
+              "next": "b2b"
+            },
+            {
+              "label": "The government",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not alone: lacquer making was organised by the state.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fine handwork can look like a family craft.",
+            "truth": "The Han government organised lacquer production and divided the work.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Not merchants: the state organised the workshops.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a costly luxury for sale.",
+            "truth": "The Han government organised lacquer production and divided the work.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Han lacquer making was organised by the state, with the work divided up.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How old was lacquer making in China when this cup was made?",
+          "choices": [
+            {
+              "label": "A new invention",
+              "next": "b3a"
+            },
+            {
+              "label": "Thousands of years old",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A few decades old",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not new: lacquer in China was already thousands of years old.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The shiny surface looks modern.",
+            "truth": "Lacquer had been made in China for thousands of years.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Lacquer in China goes back thousands of years before the Han."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The Han's organised workshops were new-style, but lacquer itself was thousands of years old.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Han workshops used new, organised ways of working.",
+            "truth": "Lacquer had been made in China for thousands of years.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
