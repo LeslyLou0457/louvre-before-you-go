@@ -1,0 +1,232 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-clovis-point",
+    "title": "Clovis point",
+    "artist": "TBD",
+    "year": "about 13,000 years ago",
+    "image": "/images/british-museum-clovis-point.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-clovis-point-1",
+      "order": 1,
+      "title": "A spear point in the New World",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Clovis points were spear points used by Ice Age hunters across North America, often of mammoths. Their makers' ancestors came from north-east Asia. Clovis was once thought to be the first American culture, but older sites now challenge that, and their part in the mammoths' extinction is still debated.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode5/",
+        "https://en.wikipedia.org/wiki/Clovis_point",
+        "https://en.wikipedia.org/wiki/Clovis_culture",
+        "https://commons.wikimedia.org/wiki/File:Clovis_spear_point,_British_Museum.jpg"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This stone spear point was made in North America by a Clovis hunter, about 13,000 years ago.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Its shaft is long gone. Just the sharp stone tip is left, chipped on both sides."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which big animal are Clovis hunters best known for hunting?",
+          "choices": [
+            {
+              "label": "Mammoths",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Dinosaurs",
+              "next": "b1b"
+            },
+            {
+              "label": "Whales",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Mammoths are the animal most often found at Clovis sites, with bison next.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not dinosaurs: mammoths, and also bison.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Both are huge animals that died out.",
+            "truth": "Clovis hunters are best known for hunting mammoths, and bison too.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Not whales: mammoths, and also bison.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The point looks strong enough for very large prey.",
+            "truth": "Clovis hunters are best known for hunting mammoths, and bison too.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did the Clovis people's ancestors come from?",
+          "choices": [
+            {
+              "label": "Europe, across the Atlantic",
+              "next": "b2a"
+            },
+            {
+              "label": "Africa, directly",
+              "next": "b2b"
+            },
+            {
+              "label": "North-east Asia",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not Europe: genetics points to north-east Asia.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The museum's series says modern humans had already settled Europe.",
+            "truth": "Their ancestors came from north-east Asia.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Humans began in Africa, but these people came via north-east Asia.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The museum's series traces all humans back to Africa.",
+            "truth": "Their ancestors came from north-east Asia.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Genetic studies link them, like other Native Americans, to north-east Asia and Siberia.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Were the Clovis people the very first Americans?",
+          "choices": [
+            {
+              "label": "Yes, beyond any doubt",
+              "next": "b3a"
+            },
+            {
+              "label": "Once thought so; older sites now challenge it",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "No, people came 100,000 years ago",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "That was long the view, but older sites now challenge it.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The museum's 2010 series called them the likely first people.",
+            "truth": "Clovis was once thought first; most researchers now accept older sites.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The 2010 series called earlier evidence arguable; most researchers now accept sites over a thousand years older.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Far too early: the oldest accepted sites are much younger than that.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Humans had spread across Asia and Europe long before.",
+            "truth": "Clovis was once thought first; most researchers now accept older sites.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Did Clovis hunters wipe out the mammoths?",
+          "choices": [
+            {
+              "label": "Debated: hunting, climate, or both",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Yes, it is proven",
+              "next": "b4b"
+            },
+            {
+              "label": "No, mammoths still live",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Some blame human hunting; others point to climate change or a mix of causes."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Some experts think so, but it is not proven; climate changed too.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The mammoths vanished soon after Clovis hunters appeared.",
+            "truth": "Scholars still debate how far hunting and climate change each caused it.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Mammoths died out in North America long ago.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The word \"mammoth\" is still in everyday use.",
+            "truth": "Scholars still debate how far hunting and climate change each caused it.",
+            "evidence": "BBC transcript of the British Museum series; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
