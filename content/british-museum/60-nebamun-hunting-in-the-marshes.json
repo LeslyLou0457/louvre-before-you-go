@@ -1,0 +1,324 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-nebamun-hunting-in-the-marshes",
+    "title": "Nebamun hunting in the marshes",
+    "artist": "Egypt, tomb-chapel of Nebamun, Thebes",
+    "year": "18th Dynasty, about 1350 BC",
+    "image": "/images/british-museum-nebamun-hunting-in-the-marshes.jpg",
+    "imageCredit": "Photo: Wikimedia Commons · public domain",
+    "medium": "Painted plaster"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-nebamun-hunting-in-the-marshes-1",
+      "order": 1,
+      "title": "A cat with a golden eye",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "Nebamun, a scribe and grain accountant at Thebes, had himself painted hunting birds in the marshes with his wife and daughter. His cat has a gilded eye, which hints that it may also stand for the sun god. The caption says he is enjoying himself and seeing beauty.",
+      "sources": [
+        "https://artsandculture.google.com/asset/nebamun-hunting-in-the-marshes-fragment-of-a-scene-from-the-tomb-chapel-of-nebamun/WwExBtEl3-WDgg",
+        "https://www.dailyartmagazine.com/painting-of-the-week-fowling-in-the-marshes/",
+        "https://www.history.com/articles/ancient-egyptian-outdoor-recreation",
+        "https://en.wikipedia.org/wiki/Tomb_of_Nebamun"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Nebamun was a scribe and grain accountant at the temple of Amun at Thebes. This scene comes from the walls of his tomb-chapel, painted around 1350 BC.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Birds in the air, fish below the boat, butterflies everywhere. And on the left, a cat at work."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What is the stick in Nebamun's raised hand for?",
+          "choices": [
+            {
+              "label": "A spear for fishing",
+              "next": "b1a"
+            },
+            {
+              "label": "A staff to show his rank",
+              "next": "b1b"
+            },
+            {
+              "label": "Throwing at birds",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Fish swim below, but this stick is for birds.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Fish swim below the boat.",
+            "truth": "It is a throwing stick for hitting birds.",
+            "evidence": "DailyArt; History.com."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "He was an official, but here the stick is a hunting weapon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Nebamun was an official.",
+            "truth": "It is a throwing stick for hitting birds.",
+            "evidence": "DailyArt; History.com."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It is a throwing stick, used to hit birds.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "In his other hand he holds three herons. Why?",
+          "choices": [
+            {
+              "label": "He has already caught them",
+              "next": "b2a"
+            },
+            {
+              "label": "They are decoys",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "They are pets from home",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "They are not his catch; they are decoys.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He holds the birds in his hand.",
+            "truth": "The three herons are decoys to lure other birds.",
+            "evidence": "DailyArt; History.com."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. Three decoy herons lure other birds close.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "The family pet here is the cat; the herons are decoys.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The family has brought its cat along.",
+            "truth": "The three herons are decoys to lure other birds.",
+            "evidence": "DailyArt; History.com."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who is the small girl in the boat below him?",
+          "choices": [
+            {
+              "label": "His daughter",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "His wife",
+              "next": "b3b"
+            },
+            {
+              "label": "A servant girl",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. His young daughter sits in the boat, holding his leg.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "His wife, Hatshepsut, stands behind him; the girl is their daughter.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The other woman is easy to miss on the right.",
+            "truth": "The girl is his daughter; his wife Hatshepsut stands behind him.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "She is small, but she is his daughter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "She is painted much smaller than him.",
+            "truth": "The girl is Nebamun's daughter.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Look at the cat's eye. What is special about it?",
+          "choices": [
+            {
+              "label": "It is a real gemstone",
+              "next": "b4a"
+            },
+            {
+              "label": "It is gilded",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "It was added in modern times",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Not a stone: the eye was gilded with gold leaf.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The eye catches the light.",
+            "truth": "The cat's eye is gilded.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. It is the only known gilding in a Theban tomb-chapel painting.",
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The gold was found during restoration in the early 2000s, not added then.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The gold looks fresh.",
+            "truth": "Gold leaf was found in the cat's eye during restoration.",
+            "evidence": "History.com; British Museum record."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "Why might the cat be more than a family pet?",
+          "choices": [
+            {
+              "label": "It guards the tomb from thieves",
+              "next": "b5a"
+            },
+            {
+              "label": "It is Nebamun reborn as a cat",
+              "next": "b5b"
+            },
+            {
+              "label": "It may stand for the sun god",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It is shown hunting birds, not guarding the tomb.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A tomb needs protecting.",
+            "truth": "The cat may also stand for the sun god hunting the enemies of light.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Nebamun is the striding man; the cat may stand for the sun god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The marshes stand for rebirth.",
+            "truth": "The cat may also stand for the sun god hunting the enemies of light.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. The cat may also be the sun god hunting the enemies of light.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "The hieroglyphic caption says Nebamun is doing what?",
+          "choices": [
+            {
+              "label": "Enjoying himself and seeing beauty",
+              "next": "b6a",
+              "correct": true
+            },
+            {
+              "label": "Counting the temple's grain",
+              "next": "b6b"
+            },
+            {
+              "label": "Praying for a good harvest",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "Yes. The caption shows him enjoying himself and seeing beauty."
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "That was his job, but here he is at leisure.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He was a grain accountant.",
+            "truth": "The caption says he is enjoying himself and seeing beauty.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          }
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "The caption is about pleasure, not prayer.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It comes from a tomb-chapel.",
+            "truth": "The caption says he is enjoying himself and seeing beauty.",
+            "evidence": "British Museum record; DailyArt; History.com."
+          }
+        }
+      }
+    }
+  ]
+}
