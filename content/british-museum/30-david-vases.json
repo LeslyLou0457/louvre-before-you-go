@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-david-vases",
+    "title": "David Vases",
+    "artist": "China, Yuan dynasty",
+    "year": "AD 1351",
+    "image": "/images/british-museum-david-vases.jpg",
+    "imageCredit": "Photo: Patche99z, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Blue-and-white porcelain",
+    "dimensions": "Just over 60 cm high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-david-vases-1",
+      "order": 1,
+      "title": "Dated to the year",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "The David Vases are a pair of blue-and-white porcelain temple vases whose inscriptions date them to 1351, under the Mongol Yuan dynasty. That date showed fine blue-and-white was made before the Ming. A man named Zhang Wenjin gave them to a temple with an incense burner, now lost. They are named after Sir Percival David, who reunited the pair in 1935.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode64/",
+        "https://en.wikipedia.org/wiki/David_Vases"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Two tall porcelain vases, painted in cobalt blue under the glaze. A dragon flies round each one among clouds, and two elephant heads form the handles at the neck.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. They look like your grandmother's best china. But they're about 700 years old."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Why are these vases so important to historians?",
+          "choices": [
+            {
+              "label": "Their inscriptions date them to before the Ming dynasty",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "They are the first porcelain ever made",
+              "next": "b1b"
+            },
+            {
+              "label": "They belonged to Kublai Khan",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Blue-and-white was thought to begin under the Ming. Dated 1351, under the Mongol Yuan, these proved it was older.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "No. Their value is their date, not a first.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are famous, early pieces.",
+            "truth": "Their dated inscriptions showed fine blue-and-white was made before the Ming.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "They date from the Mongol age, but were given to a temple by a private donor.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They were made under the Mongol Yuan dynasty.",
+            "truth": "A man named Zhang Wenjin offered them to a temple.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What were the vases made for?",
+          "choices": [
+            {
+              "label": "For an emperor's palace",
+              "next": "b2a"
+            },
+            {
+              "label": "For flowers in a family home",
+              "next": "b2b"
+            },
+            {
+              "label": "As an offering to a temple",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Dragons suit an emperor, but these went to a temple.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Each has a dragon on it.",
+            "truth": "They were offered to a temple as altar vases.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They were flower vases, but for a temple altar, not a home.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are shaped like flower vases.",
+            "truth": "They were made to be offered at a temple.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Their inscriptions say a man named Zhang Wenjin gave them, with an incense burner.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What part of the original set is missing?",
+          "choices": [
+            {
+              "label": "A third vase",
+              "next": "b3a"
+            },
+            {
+              "label": "An incense burner",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Two porcelain lids",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. The pair is complete; the missing piece was different.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A pair looks like it could be part of a bigger set.",
+            "truth": "The lost piece is an incense burner.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Vases and incense burner made one altar set. The burner has never been found.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "No lids are mentioned. The inscription names an incense burner.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The tops are open.",
+            "truth": "The set also had an incense burner, now lost.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Who was the \"David\" in their name?",
+          "choices": [
+            {
+              "label": "Sir Percival David, a collector who reunited the pair",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "King David, from the Bible",
+              "next": "b4b"
+            },
+            {
+              "label": "The potter who made them",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. He bought them from two separate collections and brought them together in 1935."
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No connection. The name is a modern collector's.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The name sounds biblical.",
+            "truth": "They are named after Sir Percival David, the collector.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "No. The name is the collector's, not the maker's.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The name could be a maker's.",
+            "truth": "Sir Percival David collected them; their inscriptions name the donor, Zhang Wenjin.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}

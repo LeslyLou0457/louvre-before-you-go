@@ -1,0 +1,184 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-hedwig-glass-beaker",
+    "title": "Hedwig glass beaker",
+    "artist": "Place disputed",
+    "year": "probably 12th century",
+    "image": "/images/british-museum-hedwig-glass-beaker.jpg",
+    "imageCredit": "Photo: Mike Peel (www.mikepeel.net), via Wikimedia Commons · CC BY-SA 4.0",
+    "medium": "Cut glass"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-hedwig-glass-beaker-1",
+      "order": 1,
+      "title": "A miracle in glass",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This thick cut-glass beaker, decorated with a lion, a griffin and an eagle, is one of a small group named after St Hedwig, Duchess of Silesia, whose water was said to turn into wine. Made of soda-ash glass, the beakers were most probably made by Muslim glass-makers, though exactly where is still debated. Treasured in Europe's church treasuries, some were made into chalices and reliquaries.",
+      "sources": [
+        "https://www.bbc.co.uk/ahistoryoftheworld/about/transcripts/episode57/",
+        "https://en.wikipedia.org/wiki/Hedwig_glass"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A thick, smoky-coloured glass, carved all round in deep relief: a lion and a griffin with an eagle between them. Only a small group of beakers like this survives.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hello from Lesly. It's heavy, chunky and very old. And it has a miracle story attached."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Which miracle was Hedwig's glass famous for?",
+          "choices": [
+            {
+              "label": "It never broke, however often it fell",
+              "next": "b1a"
+            },
+            {
+              "label": "It healed anyone who drank from it",
+              "next": "b1b"
+            },
+            {
+              "label": "The water in it turned into wine",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "The beakers did survive, but because they were treasured.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A dozen or so fragile glasses survived the centuries.",
+            "truth": "The legend says the water in her glass turned into wine.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not her famous miracle. Hers was about wine.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a precious holy cup.",
+            "truth": "The water in her glass was said to turn into wine.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. St Hedwig, Duchess of Silesia, drank only water, and legend says it turned to wine in her glass.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who most probably made the Hedwig beakers?",
+          "choices": [
+            {
+              "label": "Muslim glass-makers",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "Monks in Hedwig's Silesia",
+              "next": "b2b"
+            },
+            {
+              "label": "Glass-makers in ancient Rome",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes, most probably. Exactly where they worked is still debated.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "No. The beakers don't look like anything made in medieval Europe.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "They are named after a Silesian saint.",
+            "truth": "They were most probably made by Muslim glass-makers.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Too early. They date from the Middle Ages.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "They look very old.",
+            "truth": "They were made in the Middle Ages, most probably by Muslim craftsmen.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How did such fragile glasses survive for centuries?",
+          "choices": [
+            {
+              "label": "They were buried in a desert",
+              "next": "b3a"
+            },
+            {
+              "label": "They were treasured in churches and noble collections",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "They were too thick to break",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No. They survived above ground, in Europe.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Broken pieces of such beakers have turned up in digs.",
+            "truth": "They were kept in church treasuries and princely collections.",
+            "evidence": "A History of the World (BBC and British Museum); Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Some were even given precious-metal mounts and turned into chalices or reliquaries."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "They are thick, but glass still breaks. Care saved them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The glass is very thick.",
+            "truth": "They were cherished in church treasuries and princely collections.",
+            "evidence": "Wikipedia; A History of the World (BBC and British Museum)."
+          }
+        }
+      }
+    }
+  ]
+}
