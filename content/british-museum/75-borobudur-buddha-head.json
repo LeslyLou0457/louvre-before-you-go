@@ -1,0 +1,231 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-borobudur-buddha-head",
+    "title": "Borobudur Buddha head",
+    "artist": "Java, Indonesia",
+    "year": "9th century AD",
+    "image": "/images/british-museum-borobudur-buddha-head.jpg",
+    "imageCredit": "Photo: BabelStone via Wikimedia Commons · CC0",
+    "medium": "Volcanic stone"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-borobudur-buddha-head-1",
+      "order": 1,
+      "title": "Hundreds of quiet faces",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This head belonged to one of the hundreds of seated Buddhas on Borobudur, a huge Buddhist monument built on Java around 800. The bump on top is a mark of a Buddha's wisdom. Many Borobudur heads were taken away, and some are now in museums abroad, like this one.",
+      "sources": [
+        "https://artsandculture.google.com/asset/borobudur-buddha-head/OAGWJnXbpHuiFg",
+        "https://en.wikipedia.org/wiki/Borobudur",
+        "https://en.wikipedia.org/wiki/Ushnisha"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This head was carved from volcanic stone for Borobudur, a huge Buddhist monument on Java built around 800.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Hundreds of stone Buddhas once sat on that monument. This calm face belonged to one of them."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What was this head once part of?",
+          "choices": [
+            {
+              "label": "A giant standing Buddha cut from a cliff",
+              "next": "b1a"
+            },
+            {
+              "label": "A seated Buddha statue on the monument",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A carved scene on a wall",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "It comes from one of many seated Buddhas on Borobudur.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The head is big and heavy.",
+            "truth": "It belonged to one of the hundreds of seated Buddha statues on Borobudur.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Borobudur had hundreds of seated Buddhas, and this head comes from one.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Borobudur's walls do carry carved scenes, but this head comes from a seated Buddha statue.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Borobudur's walls are covered with carved scenes.",
+            "truth": "It belonged to one of the seated Buddha statues.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How many Buddha statues sat on Borobudur?",
+          "choices": [
+            {
+              "label": "Just 72",
+              "next": "b2a"
+            },
+            {
+              "label": "Only one, a giant",
+              "next": "b2b"
+            },
+            {
+              "label": "Several hundred",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "72 sit inside small stupas at the top, but there were hundreds in all.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "72 Buddhas sit inside small stupas with holes in their sides.",
+            "truth": "Borobudur had hundreds of seated Buddhas.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "There were hundreds, not one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "One famous statue is easy to imagine.",
+            "truth": "Borobudur had hundreds of seated Buddhas.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Hundreds of seated Buddhas lined the monument.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "What does the bump on top of the head stand for?",
+          "choices": [
+            {
+              "label": "Wisdom, a mark of a Buddha",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "A royal crown",
+              "next": "b3b"
+            },
+            {
+              "label": "Just a bun of hair",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. It is one of a Buddha's special marks, a sign of wisdom or enlightenment.",
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "It is not a crown but a mark of a Buddha's wisdom.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sits on top of the head like a crown.",
+            "truth": "It is one of a Buddha's special marks, a sign of wisdom.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It looks like a bun, but it is a sign of wisdom.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a bun of hair.",
+            "truth": "It is one of a Buddha's special marks, a sign of wisdom.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What happened to many of Borobudur's Buddha heads?",
+          "choices": [
+            {
+              "label": "A volcano buried them",
+              "next": "b4a"
+            },
+            {
+              "label": "They were taken to museums abroad",
+              "next": "b4b",
+              "correct": true
+            },
+            {
+              "label": "They were never carved",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "They were taken away, and some went to museums abroad.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The head is carved from volcanic stone.",
+            "truth": "Heads were removed, and some are now in museums such as the British Museum.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Yes. Heads were removed, and this one is now in the British Museum."
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "The statues had heads; many were later removed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A headless statue can look complete.",
+            "truth": "Heads were removed, and some are now in museums such as the British Museum.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
