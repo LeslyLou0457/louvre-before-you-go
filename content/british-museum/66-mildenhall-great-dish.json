@@ -1,0 +1,323 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-mildenhall-great-dish",
+    "title": "Great Dish from the Mildenhall Treasure",
+    "artist": "Roman Britain, found at West Row, Mildenhall, Suffolk",
+    "year": "4th century AD",
+    "image": "/images/british-museum-mildenhall-great-dish.jpg",
+    "imageCredit": "Photo: JMiall, via Wikimedia Commons · CC BY-SA 3.0",
+    "medium": "Silver",
+    "dimensions": "60.5 cm across"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-mildenhall-great-dish-1",
+      "order": 1,
+      "title": "A party on a plate",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This late-Roman silver dish, found in Suffolk, has the sea god Oceanus at its centre, with dolphins in his hair and a beard of seaweed. Around him sea nymphs ride sea creatures, and in the outer ring Bacchus, god of wine, leads a revel where Hercules has drunk too much.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-great-dish-from-the-mildenhall-treasure/GAGRYY229ztwuQ",
+        "https://en.wikipedia.org/wiki/Mildenhall_Treasure"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This great silver dish was made in the 4th century AD. It was found in Suffolk, England, in the 1940s.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Three rings of figures, and in the middle a face staring right at you. Start from the centre."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Whose face stares out from the centre?",
+          "choices": [
+            {
+              "label": "Oceanus, god of the sea",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Medusa",
+              "next": "b1b"
+            },
+            {
+              "label": "Bacchus",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The face is Oceanus, the god of the sea.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not Medusa: it is Oceanus, the sea god.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The face stares out with wild hair.",
+            "truth": "The central face is Oceanus.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Bacchus is on the dish, but in the outer ring; the centre is Oceanus.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Bacchus is the star of the outer ring.",
+            "truth": "The central face is Oceanus.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "What swims out of his hair?",
+          "choices": [
+            {
+              "label": "Snakes",
+              "next": "b2a"
+            },
+            {
+              "label": "Fish caught in a net",
+              "next": "b2b"
+            },
+            {
+              "label": "Dolphins",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not snakes: dolphins.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The wavy shapes in his hair curl like snakes.",
+            "truth": "Dolphins emerge from his hair.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They are sea creatures, but dolphins, and free.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a sea god.",
+            "truth": "Dolphins emerge from his hair.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Dolphins swim in his hair, and his beard is made of seaweed.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Who leads the party in the wide outer ring?",
+          "choices": [
+            {
+              "label": "Hercules",
+              "next": "b3a"
+            },
+            {
+              "label": "Bacchus, god of wine",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Neptune with his trident",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Hercules is there, but he is not leading: he has drunk too much.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is a famous hero, and he is there.",
+            "truth": "Bacchus, god of wine, leads the revel.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Bacchus leads the music, dancing and drinking, with his panther.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "The sea belongs to the centre; the outer ring is Bacchus's party.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The centre of the dish is all sea.",
+            "truth": "Bacchus, god of wine, leads the revel.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What state is the hero Hercules in?",
+          "choices": [
+            {
+              "label": "Drunk and staggering",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Winning a wrestling match",
+              "next": "b4b"
+            },
+            {
+              "label": "Leading the dance",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Hercules has been overcome by wine and staggers, held up by satyrs.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "No contest here: wine has beaten him.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is a hero.",
+            "truth": "Hercules is drunk, overcome by wine.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "He is in the dance, but staggering, not leading.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is in the middle of the revel.",
+            "truth": "Hercules is drunk, overcome by wine.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "About how heavy is the dish?",
+          "choices": [
+            {
+              "label": "About 1 kg",
+              "next": "b5a"
+            },
+            {
+              "label": "About 80 kg",
+              "next": "b5b"
+            },
+            {
+              "label": "About 8 kg",
+              "next": "b5c",
+              "correct": true
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It is much heavier: about 8 kg of silver.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a dish.",
+            "truth": "It weighs about 8 kg.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Too much: it weighs about 8 kg.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is solid silver and very large.",
+            "truth": "It weighs about 8 kg.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q6"
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Yes. It weighs about 8.3 kg.",
+          "next": "q6"
+        },
+        "q6": {
+          "type": "question",
+          "text": "Who rides the sea creatures in the inner ring?",
+          "choices": [
+            {
+              "label": "Roman soldiers",
+              "next": "b6a"
+            },
+            {
+              "label": "Sea nymphs",
+              "next": "b6b",
+              "correct": true
+            },
+            {
+              "label": "Satyrs",
+              "next": "b6c"
+            }
+          ]
+        },
+        "b6a": {
+          "type": "branch",
+          "text": "No soldiers: sea nymphs ride the sea creatures.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a Roman dish.",
+            "truth": "Sea nymphs ride sea creatures in the inner ring.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        },
+        "b6b": {
+          "type": "branch",
+          "text": "Yes. Sea nymphs ride sea creatures, among them tritons."
+        },
+        "b6c": {
+          "type": "branch",
+          "text": "Satyrs dance in the outer ring; the inner ring has sea nymphs.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Satyrs are on the dish too.",
+            "truth": "Sea nymphs ride sea creatures in the inner ring.",
+            "evidence": "British Museum record; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
