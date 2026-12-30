@@ -1,0 +1,276 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-royal-game-of-ur",
+    "title": "Royal Game of Ur",
+    "artist": "Royal Cemetery, Ur (southern Iraq)",
+    "year": "3rd millennium BC",
+    "image": "/images/british-museum-royal-game-of-ur.jpg",
+    "imageCredit": "Photo: BabelStone, via Wikimedia Commons · CC0",
+    "medium": "Inlaid board"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-royal-game-of-ur-1",
+      "order": 1,
+      "title": "A game with its rules still written down",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This board for a two-player race game was dug up by Leonard Woolley in the 1920s in the Royal Cemetery of Ur, in Iraq, and dates from the 3rd millennium BC. It has twenty squares; each player had seven pieces and threw four-sided pyramid dice. We know how it was played because a Babylonian scribe wrote rules for the game on a clay tablet in 177–176 BC, which British Museum curator Irving Finkel deciphered.",
+      "sources": [
+        "https://csclub.uwaterloo.ca/~pbarfuss/On_the_Rules_for_the_Royal_Game_of_Ur.pdf",
+        "https://en.wikipedia.org/wiki/Royal_Game_of_Ur"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "This board comes from the Royal Cemetery of Ur, in today's Iraq. It is more than 4,000 years old, and it is a game for two players.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Pull up a chair. Before I tell you the rules, count the squares."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who dug up this board, and when?",
+          "choices": [
+            {
+              "label": "The archaeologist Leonard Woolley, in the 1920s",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A Babylonian scribe, in 177 BC",
+              "next": "b1b"
+            },
+            {
+              "label": "Lord Elgin's workmen, in the 1800s",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Woolley excavated the Royal Cemetery at Ur in the 1920s and early 1930s and found five game boards.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "A scribe did write about the game, but he did not dig it up.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A Babylonian scribe is part of its story.",
+            "truth": "Woolley excavated the boards in the 1920s; the scribe wrote down rules in 177–176 BC.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Elgin's men worked in Athens, not Iraq.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Elgin's workmen did bring ancient pieces to this museum.",
+            "truth": "Woolley excavated it at the Royal Cemetery of Ur in the 1920s.",
+            "evidence": "Irving Finkel; National Geographic; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Count the squares. How many are there?",
+          "choices": [
+            {
+              "label": "Sixty-four, like a chessboard",
+              "next": "b2a"
+            },
+            {
+              "label": "Twelve",
+              "next": "b2b"
+            },
+            {
+              "label": "Twenty",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Far fewer: twenty.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a board of squares, like a chessboard.",
+            "truth": "The board has twenty squares, which is why scholars also call it the Game of Twenty Squares.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Twelve sit in the big block; there are eight more.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The larger block has twelve squares.",
+            "truth": "Counting the bridge and the small block, there are twenty.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. A block of twelve, a bridge of two and a block of six make twenty. Scholars also call it the Game of Twenty Squares.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "How many pieces did each player have?",
+          "choices": [
+            {
+              "label": "Five",
+              "next": "b3a"
+            },
+            {
+              "label": "Seven",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "Just one each",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Five is the number of rosettes, not pieces.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The board has five flower-like rosettes.",
+            "truth": "Each player had seven pieces.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Each of the two players had seven identical pieces. The goal was to race all of yours along the course and off the board first.",
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "There are seven each in the photo.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "One piece each sounds like a simple race.",
+            "truth": "Each player had seven pieces.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "What did players throw to see how far they could move?",
+          "choices": [
+            {
+              "label": "Six-sided cubes, like today's dice",
+              "next": "b4a"
+            },
+            {
+              "label": "Coins, heads or tails",
+              "next": "b4b"
+            },
+            {
+              "label": "Four-sided, pyramid-shaped dice",
+              "next": "b4c",
+              "correct": true
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Their dice had four sides, not six.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "We think of dice as cubes.",
+            "truth": "Players threw four-sided, pyramid-shaped dice.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Close in spirit: each die gave a yes-or-no score, but it was a pyramid.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Each throw has a simple marked or unmarked result.",
+            "truth": "Players threw pyramid-shaped dice with marked tips.",
+            "evidence": "Irving Finkel; Wikipedia."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Yes. The dice were tetrahedrons, little pyramids. Marked tips facing up told you how many squares to move.",
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "How do we know how the game was played?",
+          "choices": [
+            {
+              "label": "A clay tablet written by a Babylonian scribe",
+              "next": "b5a",
+              "correct": true
+            },
+            {
+              "label": "The rules were painted on the back of the board",
+              "next": "b5b"
+            },
+            {
+              "label": "An Egyptian papyrus",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "Yes. In 177–176 BC the scribe Itti-Marduk-balatu wrote rules on a clay tablet. British Museum curator Irving Finkel deciphered it. It even promises fortunes, like \"You will draw fine beer\"."
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "A tablet shows a drawing of the board, but the board carries no rules.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The rules tablet does show a drawing of the board.",
+            "truth": "The rules come from a clay tablet written in 177–176 BC.",
+            "evidence": "Irving Finkel; Wikipedia."
+          }
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "Egyptians played it too, but the rules come from Babylon.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Boards for this game were also found in Egypt.",
+            "truth": "The rules survive on a Babylonian clay tablet of 177–176 BC.",
+            "evidence": "Irving Finkel; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
