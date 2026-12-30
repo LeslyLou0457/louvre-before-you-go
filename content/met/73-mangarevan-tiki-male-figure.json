@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-mangarevan-tiki-male-figure",
+    "title": "Mangarevan tiki (male figure)",
+    "artist": "Mangarevan artist",
+    "year": "Early 19th century",
+    "image": "/images/met-mangarevan-tiki-male-figure.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Wood",
+    "dimensions": "H. 98.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/313654"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-mangarevan-tiki-male-figure-1",
+      "order": 1,
+      "title": "One of the few left",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This god figure comes from Mangareva, a small island in the Pacific. When the islanders converted to Christianity in the 1830s, nearly all their sculptures were destroyed, so very few survive. Nobody knows for sure which god it shows; one idea is Rongo, a god of growing food.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/313654",
+        "https://en.wikipedia.org/wiki/Mangareva_Statue"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A tall, slender wooden man with a large head and a simple, calm face; one arm is gone.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "A god from a tiny Pacific island. Almost all his companions are gone. What happened?"
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Where is Mangareva?",
+          "choices": [
+            {
+              "label": "In the Caribbean",
+              "next": "b1a"
+            },
+            {
+              "label": "Off the coast of Africa",
+              "next": "b1b"
+            },
+            {
+              "label": "In the Pacific Ocean",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Another sea of islands, but not this one.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a small island far away.",
+            "truth": "In the Pacific Ocean.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "An island, but in the Pacific.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is far from New York.",
+            "truth": "In the Pacific Ocean.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. It is a small island far out in the Pacific.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Why do so few Mangarevan figures survive?",
+          "choices": [
+            {
+              "label": "They were destroyed when the islanders converted to Christianity",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "They were all lost in a volcano",
+              "next": "b2b"
+            },
+            {
+              "label": "Wood rots, so they all decayed",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. In the 1830s, with the conversion, nearly all the old god figures were destroyed; only a few, like this one, left the island.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "People, not nature, destroyed them.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a remote island.",
+            "truth": "They were destroyed after the conversion to Christianity.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Wood can decay, but these were deliberately destroyed.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is made of wood.",
+            "truth": "They were destroyed after the conversion to Christianity.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Which god does this figure show?",
+          "choices": [
+            {
+              "label": "A sea god who caused storms",
+              "next": "b3a"
+            },
+            {
+              "label": "No one is sure; it may be Rongo, linked to growing food",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A portrait of a chief",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "No source names a storm god.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Mangareva is surrounded by the ocean.",
+            "truth": "No one is sure; one idea is Rongo, linked to growing food.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. Experts suggest Rongo, a god tied to crops and the rain that feeds them, but the identity is not certain."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not a portrait: it is thought to be a god.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It shows a standing man.",
+            "truth": "No one is sure; one idea is Rongo, linked to growing food.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
