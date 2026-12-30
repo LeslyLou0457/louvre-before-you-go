@@ -67,12 +67,23 @@ export const STROOPWAFEL_CAT_LINES = [
   "Full belly, happy cat. Dank je wel for sharing the learning with me!",
 ] as const;
 
+/** New York bagels at The Met (approved mockup, 29 Dec 2026). */
+export const BAGEL_CAT_LINES = [
+  "Thanks! Everything bagel next time?",
+  "Bagels, lox, coffee. New York, I love you.",
+  "Every answer was one more bagel. I'm stuffed, and you're a little wiser.",
+  "That was the whole dozen and then some! Come back tomorrow and I'll be hungry again.",
+  "Sesame seeds on my whiskers and a new story in your pocket. A very New York deal.",
+  "Full belly, happy cat. Thanks a bunch for sharing the learning with me!",
+] as const;
+
 const POOLS: Partial<Record<Bar, readonly string[]>> = {
   baguette: FULL_CAT_LINES,
   "hot-dog": HOT_DOG_CAT_LINES,
   spaghetti: SPAGHETTI_CAT_LINES,
   tanghulu: TANGHULU_CAT_LINES,
   stroopwafel: STROOPWAFEL_CAT_LINES,
+  bagel: BAGEL_CAT_LINES,
 };
 
 /** `look` "newyork" (MoMA) has its own hot dog lines. */

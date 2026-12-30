@@ -1,6 +1,6 @@
 // The food progress bar (PRODUCT.md "Baguette progress" and "05 · Five
 // museums"): the museum's country food along the bottom of a level (baguette,
-// long pasta, hot dog, tanghulu or stroopwafels), with Lulu the silver tabby biting into it.
+// long pasta, hot dog, tanghulu, stroopwafels or bagels), with Lulu the silver tabby biting into it.
 // Each answered question is one more share eaten: the scalloped bite edge moves
 // along and Lulu moves with it, her mouth on the crust. Tied to the same
 // `answered` count as "Question n / N", so a resumed level shows the same
@@ -10,14 +10,14 @@
 
 import { useId, type CSSProperties } from "react";
 import { Baguette, LuluBite } from "@/doodles/cats";
-import { hotDogSvg, pastaSvg, stroopwafelSvg, tanghuluLayout, tanghuluSvg } from "@/doodles/foods";
+import { bagelSvg, hotDogSvg, pastaSvg, stroopwafelSvg, tanghuluLayout, tanghuluSvg } from "@/doodles/foods";
 import type { Bar } from "@/lib/museums";
 import { useMuseum } from "@/lib/museum-context";
 
 const CAT = 46; // px
 const LEAD = Math.round(CAT * 0.6); // room left of the loaf so Lulu fits at 0
 
-const LABEL: Record<Bar, string> = { baguette: "baguette", spaghetti: "spaghetti", "hot-dog": "hot dog", tanghulu: "tanghulu", stroopwafel: "stroopwafels" };
+const LABEL: Record<Bar, string> = { baguette: "baguette", spaghetti: "spaghetti", "hot-dog": "hot dog", tanghulu: "tanghulu", stroopwafel: "stroopwafels", bagel: "bagels" };
 
 export default function FoodBar({
   answered,
@@ -36,10 +36,10 @@ export default function FoodBar({
   const done = share >= 1;
   const n = Math.min(answered, total);
   // Where the bite edge sits along the food (0 to 1): the baguette v1 geometry,
-  // which the pasta, the hot dog and the stroopwafels share; the tanghulu's first hawthorn left.
+  // which the pasta, the hot dog, the stroopwafels and the bagels share; the tanghulu's first hawthorn left.
   const edge = food === "tanghulu" ? tanghuluLayout(total, n).edge : Math.max(0, (925 * share - 20) / 1000);
   const svg =
-    food === "hot-dog" ? hotDogSvg(share, uid, cats === "newyork") : food === "spaghetti" ? pastaSvg(share, uid) : food === "tanghulu" ? tanghuluSvg(total, n, uid) : food === "stroopwafel" ? stroopwafelSvg(share, uid) : "";
+    food === "hot-dog" ? hotDogSvg(share, uid, cats === "newyork") : food === "spaghetti" ? pastaSvg(share, uid) : food === "tanghulu" ? tanghuluSvg(total, n, uid) : food === "stroopwafel" ? stroopwafelSvg(share, uid) : food === "bagel" ? bagelSvg(share, uid) : "";
   return (
     <div
       role="progressbar"

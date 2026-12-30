@@ -29,6 +29,12 @@
 //                      with a band of windows) and the Kurokawa wing (an
 //                      oval) behind TT, a wheat-field floor (approved Van
 //                      Gogh Museum mockup, 29 Dec 2026)
+//   met       The Met  autumn dusk on Fifth Avenue: Central Park trees in red,
+//                      orange and gold, one tall park tree between tag and
+//                      TT, the museum's long front behind TT (three arches,
+//                      paired columns, banners), the steps and a fountain,
+//                      the avenue with its lane line (approved Met mockup,
+//                      29 Dec 2026)
 
 import type { CatLook } from "@/lib/museums";
 
@@ -43,6 +49,7 @@ export const BACKDROP_SKY: Record<CatLook, string> = {
   beijing: "#2a6a73",
   amsterdam: "#34507e",
   vgm: "#3f8a8c",
+  met: "#3b4a86",
 };
 
 const r = (n: number) => n.toFixed(1);
@@ -229,7 +236,36 @@ function vgm(): string {
   return oval + cube + twig + blossoms + sunflower + ground + swirl;
 }
 
-const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam, vgm };
+function met(): string {
+  const STONE = "#b7b0c6", STONE2 = "#a199b4", ARCH = "#2b3260", ROAD = "#25294a", LIT = "#f3e3a6";
+  const leaves = ["#c9532f", "#d9822b", "#e0b03a", "#a8552f", "#7f8f3a"];
+  // Central Park's autumn trees, a low band behind everything.
+  const crown = (x: number, y: number, rr: number, c: string) => `<path d="M${x - rr},${y} q${rr * 0.2},${-rr * 1.2} ${rr},${-rr * 1.1} q${rr * 0.9},${-rr * 0.2} ${rr},${rr * 1.1} q${-rr},${rr * 0.5} ${-rr * 2},0Z" fill="${c}"/>`;
+  const park = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => crown(178 + k * 15, 120 + (k % 3) * 3, 11 + (k % 2) * 3, leaves[k % 5])).join("");
+  // The museum's front behind TT: a raised centre with three arched bays between paired columns, banners, wings.
+  const pair = (x: number) => `<rect x="${x}" y="98" width="4" height="60" fill="#cfc9da"/><rect x="${x + 6}" y="98" width="4" height="60" fill="#cfc9da"/>`;
+  const bay = (x: number) => `<path d="M${x - 9},160 V112 Q${x},98 ${x + 9},112 V160Z" fill="${ARCH}"/><rect x="${x - 5}" y="140" width="10" height="20" fill="${LIT}" opacity=".35"/>`;
+  const banner = (x: number, c: string) => `<path d="M${x},100 h9 v26 l-4.5,-4 l-4.5,4Z" fill="${c}"/>`;
+  const front =
+    `<rect x="176" y="118" width="144" height="56" fill="${STONE2}"/>` +
+    [182, 196, 300].map((x) => `<rect x="${x}" y="126" width="7" height="12" fill="${LIT}" opacity=".5"/><rect x="${x}" y="146" width="7" height="12" fill="${LIT}" opacity=".5"/>`).join("") +
+    `<rect x="210" y="86" width="100" height="88" fill="${STONE}"/><rect x="206" y="80" width="108" height="8" fill="${STONE2}"/>` +
+    pair(212) + pair(240) + pair(266) + pair(294) +
+    bay(233) + bay(260) + bay(287) +
+    banner(224, "#b8423a") + banner(252, "#3e63a8") + banner(278, "#3f6b4a");
+  // The steps, a fountain jet, and Fifth Avenue.
+  const steps = `<path d="M196,174 H320 V190 H186Z" fill="#cfc8bb"/><path d="M193,179 H320 M190,184 H320" stroke="#b5ad9f" stroke-width="1.5"/>`;
+  const fountain = `<ellipse cx="300" cy="172" rx="16" ry="3.5" fill="#8fb4cf"/><path d="M292,171 q8,-18 16,0" stroke="#e8f3f8" stroke-width="2" fill="none"/>`;
+  // One tall park tree between the tag and TT.
+  const tree = `<path d="M150,190 V72" stroke="#4e3426" stroke-width="4" stroke-linecap="round"/><path d="M150,96 l-9,-10 M150,84 l8,-9" stroke="#4e3426" stroke-width="2.5" stroke-linecap="round"/>
+${crown(141, 78, 10, "#a8482c")}${crown(159, 76, 10, "#bf9334")}${crown(150, 64, 13, "#b8692b")}${crown(146, 88, 8, "#bf9334")}${crown(156, 90, 7, "#a8482c")}
+<g fill="#e0b03a">${[[128, 150], [168, 164], [142, 176]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.8" transform="rotate(30 ${x} ${y})"/>`).join("")}</g>`;
+  const sky = `<path d="M30,26 q6,-10 16,-4 q8,-8 16,2 q10,0 8,8 h-42 q-6,0 2,-6Z" fill="#e9eef8" opacity=".5"/><circle cx="276" cy="30" r="10" fill="#f6ecd2"/><circle cx="282" cy="26" r="9" fill="${BACKDROP_SKY.met}"/>${star(206, 20, 3, "#f6ecd2")}${star(104, 16, 3, "#f6ecd2")}`;
+  const street = `<path d="M2,190 Q160,186 318,190 L318,208 L2,208Z" fill="${ROAD}"/><path d="M8,200 H312" stroke="#e0b03a" stroke-width="1.6" stroke-dasharray="12 9" opacity=".7"/>`;
+  return sky + park + front + steps + fountain + tree + street;
+}
+
+const DRAW: Record<CatLook, () => string> = { paris, florence, usa, newyork, beijing, amsterdam, vgm, met };
 
 /** The panel: sky, city and ground, clipped to the rounded card, under paper grain. Needs `filters(u)` in defs. */
 export function countdownBackdrop(u: string, look: CatLook): string {
