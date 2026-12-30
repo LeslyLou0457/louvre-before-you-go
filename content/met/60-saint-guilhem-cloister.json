@@ -1,0 +1,187 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-saint-guilhem-cloister",
+    "title": "Saint-Guilhem Cloister",
+    "artist": "French",
+    "year": "late 12th–early 13th century",
+    "image": "/images/met-saint-guilhem-cloister.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Limestone",
+    "dimensions": "919.5 x 726.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/472181"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-saint-guilhem-cloister-1",
+      "order": 1,
+      "title": "A French cloister in Manhattan",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "These carved columns and capitals come from the abbey of Saint-Guilhem-le-Désert in southern France, founded in 804 by William of Gellone, a noble of Charlemagne's time. The American sculptor George Grey Barnard bought the stones in France before the First World War, and in 1925 his collection was bought for the museum.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/472181",
+        "https://en.wikipedia.org/wiki/Saint-Guilhem-le-D%C3%A9sert_Abbey",
+        "https://en.wikipedia.org/wiki/The_Cloisters"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A garden courtyard ringed by stone columns. The capitals on top burst with carved leaves and vines.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "These stones once stood around a monastery garden in France. They crossed the ocean to stand here."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Who founded the abbey these stones come from?",
+          "choices": [
+            {
+              "label": "King Louis XIV",
+              "next": "b1a"
+            },
+            {
+              "label": "William of Gellone, in 804",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "Charlemagne himself",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Not the founder.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "He is a famous French king.",
+            "truth": "William of Gellone founded it in 804.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. Guilhem, or William, a noble of Charlemagne's time, founded the monastery in 804.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Close: the founder belonged to Charlemagne's world, but was William.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The founder lived in Charlemagne's time.",
+            "truth": "William of Gellone founded it.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Who bought the stones in France and brought them to America?",
+          "choices": [
+            {
+              "label": "The French government, as a gift",
+              "next": "b2a"
+            },
+            {
+              "label": "A Hollywood film studio",
+              "next": "b2b"
+            },
+            {
+              "label": "The sculptor George Grey Barnard",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Not a state gift.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The stones are French.",
+            "truth": "The sculptor George Grey Barnard bought them.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A private American buyer, yes, but a sculptor, not a studio.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The buyer was American.",
+            "truth": "George Grey Barnard bought them.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. The American sculptor and collector bought these and other medieval cloister pieces in France before the First World War.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did the cloister enter the museum's collection?",
+          "choices": [
+            {
+              "label": "In 1925, when Barnard's collection was bought",
+              "next": "b3a",
+              "correct": true
+            },
+            {
+              "label": "In 1810",
+              "next": "b3b"
+            },
+            {
+              "label": "In 1990, after a long loan",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Yes. In 1925 Barnard sold his collection to John D. Rockefeller Jr., who bought it for the museum."
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Far too early.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The stones are very old.",
+            "truth": "It entered the collection in 1925.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "It came much earlier.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The Cloisters museum feels timeless.",
+            "truth": "It entered the collection in 1925.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

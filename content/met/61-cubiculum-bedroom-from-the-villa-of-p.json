@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-cubiculum-bedroom-from-the-villa-of-p",
+    "title": "Cubiculum (bedroom) from the Villa of P. Fannius Synistor at Boscoreale",
+    "artist": "Roman",
+    "year": "ca. 50–40 BCE",
+    "image": "/images/met-cubiculum-bedroom-from-the-villa-of-p.jpg",
+    "imageCredit": "Image: The Metropolitan Museum of Art · public domain (CC0)",
+    "medium": "Fresco",
+    "dimensions": "265.4 x 334 x 583.4 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/247017"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-cubiculum-bedroom-from-the-villa-of-p-1",
+      "order": 1,
+      "title": "A Roman bedroom painted with views",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This painted bedroom comes from a country villa near Pompeii that was buried when Vesuvius erupted in 79 CE, which preserved its walls. Painted columns divide the side walls into panels full of buildings, gardens and landscapes. The room has been at the Met since 1903.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/247017",
+        "https://en.wikipedia.org/wiki/Villa_Boscoreale"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Step into a small Roman room. Every wall is painted with columns, buildings and gardens, as if windows opened onto a sunny world outside.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "Someone slept here more than two thousand years ago, surrounded by painted views instead of windows."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What preserved these wall paintings for so long?",
+          "choices": [
+            {
+              "label": "The eruption of Vesuvius",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "A desert climate",
+              "next": "b1b"
+            },
+            {
+              "label": "A flood of river mud",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. The villa was buried by the eruption of Mount Vesuvius in 79 CE, like nearby Pompeii.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not desert: a volcano did it.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The colours look so fresh.",
+            "truth": "The eruption of Vesuvius buried the villa.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "It was buried, but by a volcano.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The villa was buried.",
+            "truth": "Vesuvius buried the villa in 79 CE.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "How are the side walls divided?",
+          "choices": [
+            {
+              "label": "Into two halves by a doorway",
+              "next": "b2a"
+            },
+            {
+              "label": "They are not divided: one big scene",
+              "next": "b2b"
+            },
+            {
+              "label": "Into four sections by painted columns",
+              "next": "b2c",
+              "correct": true
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "There are more parts than two.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The room has a doorway.",
+            "truth": "Painted columns divide them into four sections.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "They are divided.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The views seem to flow on.",
+            "truth": "Painted columns make four sections.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Yes. Each side wall is split into four sections by painted columns, framing views of buildings and gardens.",
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "When did the room come to the Met?",
+          "choices": [
+            {
+              "label": "In 1979, for the eruption's 1,900th anniversary",
+              "next": "b3a"
+            },
+            {
+              "label": "In 1903",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "In 2007",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Much earlier.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The eruption date is famous.",
+            "truth": "It came in 1903.",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. The Met has owned the room since 1903, soon after the villa was dug up."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "That year it became a highlight of the new Roman galleries, but it arrived long before.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It was newly displayed in 2007.",
+            "truth": "It came to the Met in 1903.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}
