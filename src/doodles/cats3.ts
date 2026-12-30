@@ -439,6 +439,29 @@ ${pts.map(([x, y, c]) => fl(x, y, c)).join("")}<path d="M72,58 q3,-6 6,0 M124,58
 <path d="M136,26 Q156,16 162,40 Q150,34 140,38Z" fill="#f2c14e"/></g>`;
 }
 
+/** Lulu's black bowler hat with a red band and a tiny teacup pin (the British Museum, London). Centred on (x, y). */
+export function bowler(x: number, y: number, s: number, u: string, rot = -8): string {
+  return `<g filter="url(#p${u})" transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+<path d="M-46,6 Q-44,-2 -30,0 Q-30,-36 0,-38 Q30,-36 30,0 Q44,-2 46,6 Q0,14 -46,6Z" fill="#26221f"/>
+<path d="M-30,-4 Q0,2 30,-4 L30,-12 Q0,-6 -30,-12Z" fill="#b3122e"/>
+<path d="M-18,-30 q10,-6 22,-4" stroke="#4a443e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g transform="translate(18 -8)"><path d="M-6,-5 h12 q-1,8 -6,8 q-5,0 -6,-8Z" fill="#f6f3ec"/><path d="M-5,-2 h10" stroke="#2a4fb0" stroke-width="1.4"/><path d="M6,-3 q4,0 3,3 q-1,2 -4,2" fill="none" stroke="#f6f3ec" stroke-width="1.4"/><ellipse cx="0" cy="4" rx="8" ry="1.8" fill="#f6f3ec"/></g></g>`;
+}
+
+/** TT's necktie in deep red with little ivory chess kings, a nod to the Lewis Chessmen (the British Museum). Same space as TIE; `s` enlarges it from the knot. */
+export function chessTie(u: string, s = 1): string {
+  const d = "M92,110 L108,110 L104,118 L110,148 L100,160 L90,148 L96,118Z";
+  const king = (x: number, y: number) => `<g transform="translate(${x} ${y})"><path d="M-3,5 h6 l-1,-6 q2,-2 0,-4 h-4 q-2,2 0,4Z" fill="#f2e6c8"/><circle cx="0" cy="-6" r="1.6" fill="#f2e6c8"/></g>`;
+  return `<g transform="translate(100 112) scale(${s}) translate(-100 -112)"><clipPath id="ct${u}"><path d="${d}"/></clipPath>
+<path d="${d}" fill="#8e1b2c"/><g clip-path="url(#ct${u})">${king(100, 126)}${king(96, 141)}${king(104, 152)}
+<path d="M88,133 h24 M88,147 h24" stroke="#c9a060" stroke-width="1" stroke-dasharray="2 2"/></g>
+<path d="M92,110 L108,110 L104,118 L96,118Z" fill="#6e1422"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="1.2"/></g>`;
+}
+
+/** Small gold cats sitting tall, for Lesly's turban in London (after the Gayer-Anderson Cat). */
+const goldCat = (x: number, y: number, k = 1.5) =>
+  `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3,6 q-2,-6 0,-10 l-1,-4 l2,2 h2 l2,-2 l-1,4 q2,4 0,10Z" fill="#e0b54a"/><circle cx="1" cy="2" r=".7" fill="#1d3f7a"/></g>`;
+
 /** Lulu's hat in each look, on the sitting body or the head (top near (100, 50)). */
 const luluHat = (u: string, look: CatLook, y = 44) =>
   look === "usa"
@@ -455,7 +478,9 @@ const luluHat = (u: string, look: CatLook, y = 44) =>
               ? painterCap(100, y - 4, 1.1, u)
               : look === "met"
                 ? deliCap(100, y - 4, 1.1, u)
-                : beret(104, 34, 1, u);
+                : look === "london"
+                  ? bowler(100, y - 6, 1.05, u)
+                  : beret(104, 34, 1, u);
 
 const svgOpen = (vb: string, title: string, extra = "") =>
   `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'} ${extra}>`;
@@ -513,6 +538,8 @@ export function luluGuideSvg(u: string, title = "", look: CatLook = "paris"): st
       ? `<path d="M0,0 L40,13 L0,26Z" fill="#5fa3a0"/>${almondSprig(12, 14, 0.5, 0)}`
       : look === "met"
       ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><path d="M0,0 L40,13 L0,26Z" fill="#fbf9f5"/><g clip-path="url(#f${u})"><rect x="0" y="0" width="40" height="5" fill="#2357a8"/><rect x="0" y="21" width="40" height="5" fill="#2357a8"/></g><g transform="translate(12 13)"><circle r="5.6" fill="#dfa65b" stroke="${INK}" stroke-width=".9"/><circle r="1.7" fill="#fbf9f5"/></g>`
+      : look === "london"
+      ? `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="40" height="26" fill="#23305e"/><path d="M0,0 L40,26 M0,26 L40,0" stroke="#fbf9f5" stroke-width="5"/><path d="M0,0 L40,26 M0,26 L40,0" stroke="#cf3a2c" stroke-width="1.8"/><path d="M16,0 v26 M0,13 h40" stroke="#fbf9f5" stroke-width="7"/><path d="M16,0 v26 M0,13 h40" stroke="#cf3a2c" stroke-width="4"/></g>`
       : look === "beijing"
       ? `<path d="M0,0 L40,13 L0,26Z" fill="#e3a92f"/><path d="M0,0 L40,13 L0,26" fill="none" stroke="#c8302a" stroke-width="3"/><g transform="translate(13 13) rotate(45)"><rect x="-4" y="-4" width="8" height="8" fill="#c8302a"/></g>`
       : `<clipPath id="f${u}"><path d="M0,0 L40,13 L0,26Z"/></clipPath><g clip-path="url(#f${u})"><rect x="0" y="0" width="14" height="26" fill="#2a3f8f"/><rect x="14" y="0" width="13" height="26" fill="#fbf9f5"/><rect x="27" y="0" width="13" height="26" fill="#cf3a2c"/></g>`;
@@ -580,11 +607,12 @@ export function leslyAvatar(u: string, look: CatLook = "paris") {
       ? `<g transform="translate(100 38) scale(1.07 1.29) translate(-100 -20)">${boogieScarf(u)}</g>`
       : look === "met"
       ? `<g transform="translate(100 38) scale(1.07 1.29) translate(-100 -20)">${millefleursWrap(u)}</g>`
-      : `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="#2f55b0"/>` +
-        `<path d="M54,70 Q100,52 148,70" fill="none" stroke="#21418e" stroke-width="4" stroke-linecap="round"/>` +
+      : `<g filter="url(#p${u})"><path d="M40,92 Q42,40 100,38 Q158,40 162,92 Q132,72 100,74 Q68,72 40,92Z" fill="${look === "london" ? "#1f5fa8" : "#2f55b0"}"/>` +
+        `<path d="M54,70 Q100,52 148,70" fill="none" stroke="${look === "london" ? "#174c88" : "#21418e"}" stroke-width="4" stroke-linecap="round"/>` +
         `<path d="M140,42 Q166,30 172,62 Q158,54 146,58Z" fill="#f2c14e"/></g>` +
         (look === "amsterdam" ? `<g filter="url(#p${u})">${tulip(152, 58, 1.1, 24)}</g>` : "") +
-        (look === "vgm" ? `<g filter="url(#p${u})">${almondSprig(148, 56, 1.25, 8)}</g>` : "")) +
+        (look === "vgm" ? `<g filter="url(#p${u})">${almondSprig(148, 56, 1.25, 8)}</g>` : "") +
+        (look === "london" ? `<g filter="url(#p${u})">${[[62, 76], [82, 62], [104, 56], [126, 60], [144, 72]].map(([cx, cy]) => goldCat(cx, cy, 1.7)).join("")}</g>` : "")) +
     `<g filter="url(#p${u})">${muzzle(x, y, s, "#fffaf0")}</g>` +
     nose(x, y, s) +
     whiskers(x, y, s) +
@@ -669,7 +697,7 @@ ${patch(u, 276, 128, 14, 20, 21, "#6e5c4b", 0.3, CREAM)}${patch(u, 226, 150, 18,
 <g filter="url(#p${u})"><path d="${HEADP}" fill="${FUR}"/></g>
 <g clip-path="url(#k${u})">${stripe(u, "M84,48 L86,62 M100,46 L100,62 M116,48 L114,62", "#4a3c30", 6)}${stripe(u, "M42,90 Q52,92 58,100 M158,90 Q148,92 142,100", DARK, 6)}</g>
 <g filter="url(#p${u})">${muzzle(100, 78, 1, CREAM)}</g>
-<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF_SHORT : look === "newyork" ? gridTie(u) : look === "amsterdam" ? delftTie(u) : look === "vgm" ? brushTie(u) : look === "met" ? lotusTie(u) : TIE}</g></g>
+<g class="tie"><g filter="url(#p${u})" transform="translate(0 24)">${look === "florence" ? VIOLA_SCARF : look === "beijing" ? KNOT_SCARF_SHORT : look === "newyork" ? gridTie(u) : look === "amsterdam" ? delftTie(u) : look === "vgm" ? brushTie(u) : look === "met" ? lotusTie(u) : look === "london" ? chessTie(u) : TIE}</g></g>
 ${eyes(100, 72, 1.25)}${nose(100, 78, 1.1)}${mouthOpen(100, 76, 0.9)}${whiskers(100, 78, 1.1, "#2a2420")}
 ${look === "usa" ? cap(96, 52, 1.3, u, TT_CAP) : ""}
 </g></g>

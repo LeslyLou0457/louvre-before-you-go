@@ -12,6 +12,7 @@
 import { buildLouvreMap, WING_NAMES, type MapDrawing, type WingName } from "@/doodles/map";
 import { buildMomaMap, MOMA_BUILDINGS } from "@/doodles/map-moma";
 import { buildNgaMap, NGA_BUILDINGS } from "@/doodles/map-nga";
+import { buildBmMap, BM_BUILDINGS } from "@/doodles/map-bm";
 import { buildMetMap, MET_BUILDINGS } from "@/doodles/map-met";
 import { buildRijksMap, RIJKS_BUILDINGS } from "@/doodles/map-rijks";
 import { buildVgmMap, VGM_BUILDINGS } from "@/doodles/map-vgm";
@@ -122,6 +123,12 @@ const WORDS: Record<string, Omit<MapWords, "namedFloors" | "roomWord" | "total">
     start: "the Great Hall, up the Fifth Avenue steps",
     aria: "Schematic cut through The Met Fifth Avenue on the edge of Central Park: floors G, 1 and 2 behind the front with its three arches, with Egypt, Greece and Rome and arms and armor on floor 1, paintings, Asia and Islamic art on floor 2, and the Lehman galleries on floor G; The Met Cloisters stands apart, uptown in Fort Tryon Park. Each building is a button.",
   },
+  "british-museum": {
+    heading: "One building, three floors round the Great Court",
+    unit: "building",
+    start: "the main entrance on Great Russell Street",
+    aria: "Schematic cut through the British Museum from Great Russell Street: the upper floors with Egypt, the Middle East, Britain and Europe and Japan; the ground floor with Egypt's sculpture, the Assyrian reliefs, Greece and Rome and Asia; the lower floor with Africa; the portico's pediment and the Great Court's glass roof on top. The building is a button.",
+  },
   rijksmuseum: {
     heading: "Four floors through time, and a pavilion",
     unit: "building",
@@ -204,7 +211,7 @@ export function getMapData(museum = "louvre"): MapData {
   });
 
   const names: readonly string[] =
-    museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : museum === "palace-museum" ? PALACE_PARTS : museum === "moma" ? MOMA_BUILDINGS : museum === "rijksmuseum" ? RIJKS_BUILDINGS : museum === "van-gogh-museum" ? VGM_BUILDINGS : museum === "met" ? MET_BUILDINGS : NGA_BUILDINGS;
+    museum === "louvre" ? WING_NAMES : museum === "uffizi" ? UFFIZI_BUILDINGS : museum === "palace-museum" ? PALACE_PARTS : museum === "moma" ? MOMA_BUILDINGS : museum === "rijksmuseum" ? RIJKS_BUILDINGS : museum === "van-gogh-museum" ? VGM_BUILDINGS : museum === "met" ? MET_BUILDINGS : museum === "british-museum" ? BM_BUILDINGS : NGA_BUILDINGS;
   const text = Object.fromEntries(
     names.map((n) => {
       const w = wings.find((x) => x.name === n)!;
@@ -231,7 +238,9 @@ export function getMapData(museum = "louvre"): MapData {
                   ? buildVgmMap(text)
                   : museum === "met"
                     ? buildMetMap(text)
-                    : buildNgaMap(text),
+                    : museum === "british-museum"
+                      ? buildBmMap(text)
+                      : buildNgaMap(text),
     wings,
     chapters,
     offMap: book.chapters.reduce((n, c) => n + c.works.length, 0) - onMap.length,

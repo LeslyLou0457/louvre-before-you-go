@@ -415,6 +415,49 @@ export function MetDoodle(p: DoodleProps) {
   );
 }
 
+/** The British Museum's cover drawing: Smirke's portico, a pediment over eight Ionic columns and the steps, plane trees either side, a red bus passing. */
+export function BmDoodle(p: DoodleProps) {
+  const stone = "#E4DCC8", stoned = "#CFC4AA";
+  return (
+    <Svg viewBox="0 0 64 60" {...p}>
+      {/* sky swash */}
+      <path d="M4 16 C9 9 23 6 37 6.6 C48 7 58 9.4 59.8 14.2 C57 15.6 51 14.2 46 15.2 C39 16.6 32 15 25 16.2 C17 17.6 9 20.2 4 16 Z" fill="#c9d3e3" />
+      {/* plane trees either side */}
+      {[[7, 24, "#6f8f3a"], [12, 22, "#86a24a"], [52, 22, "#86a24a"], [57, 24, "#6f8f3a"]].map(([x, y, c]) => (
+        <circle key={`${x}`} cx={x as number} cy={y as number} r="4.4" fill={c as string} />
+      ))}
+      {/* the pediment and entablature */}
+      <path d="M14 18.4 L32 9.6 L50 18.4 Z" fill={stone} />
+      <path d="M18.5 17.4 L32 11.2 L45.5 17.4 Z" fill={stoned} />
+      <rect x="14" y="18.4" width="36" height="3" fill={stone} />
+      <rect x="14" y="21.2" width="36" height="1" fill={stoned} />
+      {/* eight Ionic columns with their scrolls */}
+      {[16, 20.5, 25, 29.5, 34, 38.5, 43, 47.5].map((x) => (
+        <g key={x}>
+          <rect x={x - 0.9} y="22.4" width="1.8" height="14.6" fill="#f4efe2" />
+          <circle cx={x - 0.9} cy="22.8" r="0.7" fill={stoned} />
+          <circle cx={x + 0.9} cy="22.8" r="0.7" fill={stoned} />
+        </g>
+      ))}
+      <rect x="29.6" y="27.6" width="4.8" height="9.4" fill="#2b2b2b" />
+      {/* the steps */}
+      <path d="M12 37 H52 L54 39 H10 Z" fill={stoned} />
+      {/* a red double-decker passing */}
+      <rect x="44" y="30.6" width="15" height="8.4" rx="1.4" fill="#c8302a" />
+      <path d="M45.4 32.2 h12 M45.4 35.6 h12" stroke="#cfe0e6" strokeWidth="1.6" strokeDasharray="2 1" />
+      {/* the ground band with the district's name, one ink line on top */}
+      <path d="M3 39 L61 39 L60.6 48.6 Q32 49.4 3.4 48.6 Z" fill="#ece8de" />
+      <path d="M2.5 39 Q20 38.2 32 38.8 T61.5 38.6" {...stroke} strokeWidth={2.2} />
+      <text x="32" y="46.6" textAnchor="middle" fontSize="7" fontWeight="700" letterSpacing="0.6" fill={ink} style={{ fontFamily: "var(--font-hand)" }}>
+        BLOOMSBURY
+      </text>
+      <text x="32" y="57.6" textAnchor="middle" fontSize="6.4" fontWeight="700" letterSpacing="1" fill="var(--color-ultramarine)" style={{ fontFamily: "var(--font-hand)" }}>
+        LONDON
+      </text>
+    </Svg>
+  );
+}
+
 /** The Rijksmuseum's cover drawing: Cuypers' red-brick front with two spired towers, arched windows, the passage, a bike. (No street name: decoration only.) */
 export function RijksDoodle(p: DoodleProps) {
   const brick = "#A4472F", slate = "#4A5563", stone = "#E4D8C0", glass = "#BFD3DA";
