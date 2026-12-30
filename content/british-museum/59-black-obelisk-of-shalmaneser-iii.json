@@ -1,0 +1,279 @@
+{
+  "museum": {
+    "id": "british-museum",
+    "name": "The British Museum",
+    "city": "London"
+  },
+  "artwork": {
+    "id": "british-museum-black-obelisk-of-shalmaneser-iii",
+    "title": "Black Obelisk of Shalmaneser III",
+    "artist": "Neo-Assyrian, from Nimrud",
+    "year": "reign of Shalmaneser III (858–824 BC)",
+    "image": "/images/british-museum-black-obelisk-of-shalmaneser-iii.jpg",
+    "imageCredit": "Photo: Gary Todd, via Wikimedia Commons · CC0",
+    "medium": "Black limestone",
+    "dimensions": "about 2 m high"
+  },
+  "speakers": {
+    "guide": {
+      "name": "Lesly",
+      "kind": "guide",
+      "avatar": "guide"
+    }
+  },
+  "lessons": [
+    {
+      "id": "british-museum-black-obelisk-of-shalmaneser-iii-1",
+      "order": 1,
+      "title": "Five kings bow",
+      "start": "n1",
+      "narrator": "guide",
+      "takeaway": "This black limestone obelisk from Nimrud praises the Assyrian king Shalmaneser III. Five scenes of tribute wrap around its four sides. One caption names Jehu of Israel, a king known from the Bible.",
+      "sources": [
+        "https://artsandculture.google.com/asset/the-black-obelisk-of-shalmaneser-iii/KgEVw2i89-H2Aw",
+        "https://oracc.museum.upenn.edu/nimrud/livesofobjects/blackobelisk/",
+        "https://www.kchanson.com/ANCDOCS/meso/obelisk.html",
+        "https://en.wikipedia.org/wiki/Black_Obelisk_of_Shalmaneser_III"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "Austen Henry Layard dug up this obelisk in 1846 at Nimrud, the ancient Assyrian capital Kalhu, in northern Iraq.",
+          "voice": {
+            "speaker": "guide",
+            "kind": "imagined",
+            "text": "I stand for King Shalmaneser III and his chief minister. Walk all the way round me."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "Count the carved bands. How many tribute scenes wrap around it?",
+          "choices": [
+            {
+              "label": "Five",
+              "next": "b1a",
+              "correct": true
+            },
+            {
+              "label": "Four",
+              "next": "b1b"
+            },
+            {
+              "label": "Twenty",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Yes. Five tribute scenes wrap around it, each across all four sides.",
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Four is the number of sides; each of the five scenes runs across all four.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The obelisk has four sides.",
+            "truth": "There are five tribute scenes, each across the four sides.",
+            "evidence": "British Museum record; Hanson's edition of the captions."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Twenty is the number of panels: five scenes times four sides.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "You can count twenty separate panels.",
+            "truth": "The twenty panels make up five tribute scenes.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The second scene's caption names a king from the Bible. Who?",
+          "choices": [
+            {
+              "label": "Omri",
+              "next": "b2a"
+            },
+            {
+              "label": "Jehu of Israel",
+              "next": "b2b",
+              "correct": true
+            },
+            {
+              "label": "Shalmaneser himself",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Omri is named, but the tribute is Jehu's: the tribute of Jehu, son of Omri.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The caption does name Omri.",
+            "truth": "The caption reads the tribute of Jehu, son of Omri.",
+            "evidence": "British Museum record; Hanson's translation."
+          },
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "Yes. The caption records the tribute of Jehu, son of Omri, about 841 BC.",
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Shalmaneser is the Assyrian king receiving the tribute, not a Bible king.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "He is the king the obelisk is about.",
+            "truth": "The kneeling king in the second scene is named as Jehu.",
+            "evidence": "British Museum record; Hanson's translation."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "The caption calls Jehu \"son of Omri\". Was he?",
+          "choices": [
+            {
+              "label": "Yes, Omri's eldest son",
+              "next": "b3a"
+            },
+            {
+              "label": "No one can tell",
+              "next": "b3b"
+            },
+            {
+              "label": "No, he seized the throne",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "The caption says so, but Jehu was not of Omri's family.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "The caption says son of Omri.",
+            "truth": "Jehu was a usurper who took the throne from Omri's line.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "We can: the record of his reign says he took the throne as a usurper.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "An old caption is hard to check.",
+            "truth": "Jehu was a usurper, not one of Omri's family.",
+            "evidence": "British Museum record; Wikipedia."
+          },
+          "next": "q4"
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Right. Jehu was a usurper, not one of Omri's family.",
+          "next": "q4"
+        },
+        "q4": {
+          "type": "question",
+          "text": "Which animals are brought as tribute?",
+          "choices": [
+            {
+              "label": "Camels, elephants and monkeys",
+              "next": "b4a",
+              "correct": true
+            },
+            {
+              "label": "Horses only",
+              "next": "b4b"
+            },
+            {
+              "label": "No animals, only gold",
+              "next": "b4c"
+            }
+          ]
+        },
+        "b4a": {
+          "type": "branch",
+          "text": "Yes. Two-humped camels, elephants and monkeys are among the tribute.",
+          "next": "q5"
+        },
+        "b4b": {
+          "type": "branch",
+          "text": "Horses come too, but so do camels, elephants and monkeys.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Horses do appear in the first scene.",
+            "truth": "The captions list camels, elephants and monkeys among the tribute.",
+            "evidence": "British Museum record; Hanson's translation."
+          },
+          "next": "q5"
+        },
+        "b4c": {
+          "type": "branch",
+          "text": "Gold and silver come, but live animals too.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Most of the bearers carry vessels.",
+            "truth": "The captions list camels, elephants and monkeys.",
+            "evidence": "British Museum record; Hanson's translation."
+          },
+          "next": "q5"
+        },
+        "q5": {
+          "type": "question",
+          "text": "The long inscription lists campaigns up to which year of his reign?",
+          "choices": [
+            {
+              "label": "His 10th year",
+              "next": "b5a"
+            },
+            {
+              "label": "His 31st year",
+              "next": "b5b",
+              "correct": true
+            },
+            {
+              "label": "His 50th year",
+              "next": "b5c"
+            }
+          ]
+        },
+        "b5a": {
+          "type": "branch",
+          "text": "It goes much further, to his thirty-first year.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "A short list would fit a small monument.",
+            "truth": "The annals run to the thirty-first year of his reign.",
+            "evidence": "British Museum record; Hanson's translation."
+          }
+        },
+        "b5b": {
+          "type": "branch",
+          "text": "Yes. It lists the campaigns of thirty-one years."
+        },
+        "b5c": {
+          "type": "branch",
+          "text": "He reigned about 34 years, from 858 to 824 BC.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A long list sounds like a long reign.",
+            "truth": "The annals run to his thirty-first year.",
+            "evidence": "British Museum record; Hanson's translation."
+          }
+        }
+      }
+    }
+  ]
+}
