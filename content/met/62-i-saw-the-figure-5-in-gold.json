@@ -1,0 +1,186 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-i-saw-the-figure-5-in-gold",
+    "title": "I Saw the Figure 5 in Gold",
+    "artist": "Charles Demuth",
+    "year": "1928",
+    "image": "/images/met-i-saw-the-figure-5-in-gold.jpg",
+    "imageCredit": "Image: Wikimedia Commons, photo of the Met's painting · public domain in the US",
+    "medium": "Oil, graphite, ink, and gold leaf on paperboard (Upson board)",
+    "dimensions": "90.2 x 76.2 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/488315"
+  },
+  "speakers": {
+    "demuth": {
+      "name": "Charles Demuth",
+      "kind": "artist",
+      "avatar": "demuth"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-i-saw-the-figure-5-in-gold-1",
+      "order": 1,
+      "title": "A portrait without a face",
+      "start": "n1",
+      "narrator": "demuth",
+      "takeaway": "Demuth's painting is a portrait of his friend, the poet William Carlos Williams, made without showing his face. It is built from Williams's poem \"The Great Figure\", about a red fire engine with a gold 5 rushing through the city, and the title quotes two lines of that poem.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/488315",
+        "https://en.wikipedia.org/wiki/I_Saw_the_Figure_5_in_Gold"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A big gold 5 leaps out of a red shape, with smaller 5s behind it, streetlamps glowing and lines rushing past.",
+          "voice": {
+            "speaker": "demuth",
+            "kind": "imagined",
+            "text": "This is a portrait of my friend the poet. You won't find his face. Look for his poem instead."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "The painting is a portrait. Of whom?",
+          "choices": [
+            {
+              "label": "Demuth himself",
+              "next": "b1a"
+            },
+            {
+              "label": "A New York fire chief",
+              "next": "b1b"
+            },
+            {
+              "label": "The poet William Carlos Williams",
+              "next": "b1c",
+              "correct": true
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "His initials are in it, but the portrait is of a friend.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "His initials \"C.D.\" appear at the bottom.",
+            "truth": "It portrays the poet William Carlos Williams.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Not a firefighter.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "A fire engine fills the picture.",
+            "truth": "It portrays the poet William Carlos Williams.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Yes. Demuth painted his friend not as a face but through the images of one of his poems.",
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "The gold 5 belongs to what?",
+          "choices": [
+            {
+              "label": "A fire engine",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "A house number",
+              "next": "b2b"
+            },
+            {
+              "label": "A baseball shirt",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. The 5 is painted on a red fire engine racing through the city at night.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "A number in the street, but on a moving fire engine.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "Numbers mark buildings.",
+            "truth": "It is on a fire engine.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not sport.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "Players wear big numbers.",
+            "truth": "The 5 is on a fire engine.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "Where does the title come from?",
+          "choices": [
+            {
+              "label": "A street sign Demuth saw",
+              "next": "b3a"
+            },
+            {
+              "label": "Two lines of a poem by Williams",
+              "next": "b3b",
+              "correct": true
+            },
+            {
+              "label": "A newspaper headline",
+              "next": "b3c"
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "It comes from words, but a poem's words.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It sounds like something seen in the street.",
+            "truth": "It quotes Williams's poem \"The Great Figure\".",
+            "evidence": "The Met; Wikipedia."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Yes. \"I saw the figure 5 / in gold\" are lines from Williams's poem \"The Great Figure\"."
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Not the news.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It sounds like a report of something seen.",
+            "truth": "It quotes a poem.",
+            "evidence": "The Met; Wikipedia."
+          }
+        }
+      }
+    }
+  ]
+}

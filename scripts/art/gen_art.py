@@ -3609,6 +3609,18 @@ for x, y in [(90, 136), (96, 140), (104, 140), (110, 136), (100, 143), (93, 131)
 g += nose(116, "#C89A74")
 NEW["hokusai"] = (g, eyes(104, s=2.2, c="#2A2420"), mouth(132, "#A86A58"))
 
+# --- Charles Demuth: after photographs of the 1920s: slim, long face, dark hair combed smoothly back
+# from a high forehead, dark eyebrows, clean-shaven, a pale shirt collar and dark tie under a grey
+# jacket.
+g = P(SH, "#5A5A60") + P("M86,148 L100,166 L114,148 L110,160 L90,160Z", "#F2EFE8")
+g += P("M96,150 L104,150 L102,178 L98,178Z", "#2A2A3A")
+g += P(NECK, "#EAC6A8") + P(FACE, "#EECDB0")
+g += P("M66,92 C62,64 78,46 100,46 C122,46 138,62 134,92 C130,76 122,64 108,62 C94,60 78,66 70,80 C68,84 67,88 66,92Z", "#2A2220")
+g += S("M80,64 C92,56 110,54 124,60", "#4A3C36", 1.6, .6)
+g += S("M80,94 C85,91 90,91 95,93", "#2A2220", 2.6, .95) + S("M105,93 C110,91 115,91 120,94", "#2A2220", 2.6, .95)
+g += nose(118, "#D4A688")
+NEW["demuth"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(134, "#B06A5E"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
