@@ -3621,6 +3621,19 @@ g += S("M80,94 C85,91 90,91 95,93", "#2A2220", 2.6, .95) + S("M105,93 C110,91 11
 g += nose(118, "#D4A688")
 NEW["demuth"] = (g, eyes(105, s=2.4, c="#2A2018"), mouth(134, "#B06A5E"))
 
+# --- Georgia O'Keeffe: after Stieglitz's photographs of the 1920s-30s: long oval face, dark hair
+# pulled tight and parted in the middle, strong straight dark brows, no make-up, black dress with a
+# small white collar.
+g = P(SH, "#1E1E24") + P(NECK, "#E6C2A4")
+g += P("M82,150 L100,164 L118,150 L120,160 L100,172 L80,160Z", "#F4F1EA")
+g += P("M64,118 C58,90 64,62 80,52 C90,46 110,46 120,52 C136,62 142,90 136,118 C132,112 130,104 130,96 L70,96 C70,104 68,112 64,118Z", "#2A1F1C")
+g += P(FACE, "#EAC8AA")
+g += P("M68,96 C64,66 80,46 100,46 C120,46 136,66 132,96 C128,80 120,66 108,62 L100,60 L92,62 C80,66 72,80 68,96Z", "#2A1F1C")
+g += S("M100,48 L100,62", "#1A1412", 1.4, .8)
+g += S("M80,93 C85,90 91,90 96,92", "#2A1F1C", 3.0, .95) + S("M104,92 C109,90 115,90 120,93", "#2A1F1C", 3.0, .95)
+g += nose(118, "#D2A486")
+NEW["okeeffe"] = (g, eyes(104, s=2.3, c="#2A2018"), mouth(134, "#A8645A"))
+
 for n in ["leonardo","delacroix","ingres","david","caravaggio","titian","michelangelo","botticelli","vaneyck","rembrandt","rubens","poussin","rigaud","durer"]:
     HEADS[n] = split_v1(n)
 HEADS.update(NEW)
