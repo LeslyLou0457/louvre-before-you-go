@@ -1,0 +1,189 @@
+{
+  "museum": {
+    "id": "met",
+    "name": "The Metropolitan Museum of Art",
+    "city": "New York"
+  },
+  "artwork": {
+    "id": "met-cow-s-skull-red-white-and-blue",
+    "title": "Cow's Skull: Red, White, and Blue",
+    "artist": "Georgia O'Keeffe",
+    "year": "1931",
+    "image": "/images/met-cow-s-skull-red-white-and-blue.jpg",
+    "imageCredit": "Image: Georgia O'Keeffe Museum catalogue photo of the Met's painting · public domain in the US",
+    "medium": "Oil on canvas",
+    "dimensions": "101.3 x 91.1 cm",
+    "museumUrl": "https://www.metmuseum.org/art/collection/search/488694"
+  },
+  "speakers": {
+    "okeeffe": {
+      "name": "Georgia O'Keeffe",
+      "kind": "artist",
+      "avatar": "okeeffe",
+      "pronoun": "her"
+    }
+  },
+  "lessons": [
+    {
+      "id": "met-cow-s-skull-red-white-and-blue-1",
+      "order": 1,
+      "title": "An American painting",
+      "start": "n1",
+      "narrator": "okeeffe",
+      "takeaway": "O'Keeffe began spending part of each year in New Mexico in 1929 and collected bones from the desert. Here a bleached cow's skull hangs before stripes of red, white and blue, the colours of the American flag. She painted it while city men talked of writing the Great American Novel, and decided to make an American painting of her own.",
+      "sources": [
+        "https://www.metmuseum.org/art/collection/search/488694",
+        "https://en.wikipedia.org/wiki/Cow%27s_Skull:_Red,_White,_and_Blue",
+        "https://en.wikipedia.org/wiki/Georgia_O%27Keeffe",
+        "https://collections.okeeffemuseum.org/object/8788"
+      ],
+      "nodes": {
+        "n1": {
+          "type": "story",
+          "text": "A bleached cow's skull with long horns hangs in front of stripes: red at the edges, white and blue, a black band down the middle.",
+          "voice": {
+            "speaker": "okeeffe",
+            "kind": "imagined",
+            "text": "The men in the city kept talking about the Great American Novel. I had a cow's skull. So I made an American painting."
+          },
+          "next": "q1"
+        },
+        "q1": {
+          "type": "question",
+          "text": "What do the red, white and blue stripes point to?",
+          "choices": [
+            {
+              "label": "A barber's pole",
+              "next": "b1a"
+            },
+            {
+              "label": "America, in the colours of its flag",
+              "next": "b1b",
+              "correct": true
+            },
+            {
+              "label": "A circus tent",
+              "next": "b1c"
+            }
+          ]
+        },
+        "b1a": {
+          "type": "branch",
+          "text": "Stripes, but the meaning is national.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a pattern of coloured stripes.",
+            "truth": "America, through the colours of its flag.",
+            "evidence": "The Met; Wikipedia; O'Keeffe Museum."
+          },
+          "next": "q2"
+        },
+        "b1b": {
+          "type": "branch",
+          "text": "Yes. The red, white and blue tie the desert skull to the American spirit.",
+          "next": "q2"
+        },
+        "b1c": {
+          "type": "branch",
+          "text": "Bold stripes, but she meant her country.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "The stripes look like hanging cloth.",
+            "truth": "America, through the colours of its flag.",
+            "evidence": "The Met; Wikipedia; O'Keeffe Museum."
+          },
+          "next": "q2"
+        },
+        "q2": {
+          "type": "question",
+          "text": "Where did O'Keeffe gather bones like this?",
+          "choices": [
+            {
+              "label": "In the New Mexico desert",
+              "next": "b2a",
+              "correct": true
+            },
+            {
+              "label": "At a butcher's shop in New York",
+              "next": "b2b"
+            },
+            {
+              "label": "At a natural history museum",
+              "next": "b2c"
+            }
+          ]
+        },
+        "b2a": {
+          "type": "branch",
+          "text": "Yes. From 1929 she spent part of each year in the Southwest and collected bones from the desert floor.",
+          "next": "q3"
+        },
+        "b2b": {
+          "type": "branch",
+          "text": "She lived in New York, but she found her bones in the desert.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "She lived in New York with Stieglitz.",
+            "truth": "In the New Mexico desert.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "b2c": {
+          "type": "branch",
+          "text": "Not from a museum.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It looks like a specimen.",
+            "truth": "In the New Mexico desert.",
+            "evidence": "The Met; Wikipedia."
+          },
+          "next": "q3"
+        },
+        "q3": {
+          "type": "question",
+          "text": "As she painted, what was O'Keeffe thinking of?",
+          "choices": [
+            {
+              "label": "A cowboy film",
+              "next": "b3a"
+            },
+            {
+              "label": "A death in her family",
+              "next": "b3b"
+            },
+            {
+              "label": "City men talking about the Great American Novel",
+              "next": "b3c",
+              "correct": true
+            }
+          ]
+        },
+        "b3a": {
+          "type": "branch",
+          "text": "Not a film.",
+          "correction": {
+            "kind": "myth",
+            "tempting": "It is a cow's skull.",
+            "truth": "City men's talk of the Great American Novel.",
+            "evidence": "Wikipedia; O'Keeffe Museum."
+          }
+        },
+        "b3b": {
+          "type": "branch",
+          "text": "Not a death: she was thinking about America.",
+          "correction": {
+            "kind": "near-miss",
+            "tempting": "It is a skull.",
+            "truth": "City men's talk of the Great American Novel.",
+            "evidence": "Wikipedia; O'Keeffe Museum."
+          }
+        },
+        "b3c": {
+          "type": "branch",
+          "text": "Yes. Men in the East kept talking of the Great American Novel, so she decided to make her skull an American painting."
+        }
+      }
+    }
+  ]
+}
